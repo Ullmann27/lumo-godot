@@ -157,7 +157,7 @@ Für die Revisionszuordnung wurden anschließend beide tatsächlichen 18-Strecke
 | `wolkensturm_3300` | 4 → 4 | 26 → 26 | 2 → 2 | 6 → 6 | Ja |
 | `kristallflut_2800` | 3 → 2 | 21 → 27 | 2 → 0 | 5 → 5 | Ja |
 
-Gleiche Zähler bei Candy Cloud und Wolkensturm bedeuten keine unveränderte Position: Dort verschieben sich die tatsächlichen Pläne. Bei allen 18 Strecken bleiben die Anzahl und Identität der eigenen Themenaufgaben und Passagen erhalten. Wirkliche Verlagerungen der Produktions-Tunnelgeometrie wurden nur bei Dschungel-Tempel, Candy Cloud und Desert Drift festgestellt; zusätzliche Unterschiede in anderen Tunnel-Dictionaries betreffen reservierte Bereiche, nicht deren Baupositionen.
+Gleiche Zähler bei Candy Cloud und Wolkensturm bedeuten keine unveränderte Position: Dort verschieben sich die tatsächlichen Pläne. Bei allen 18 Strecken bleiben die gezählten eigenen Themenaufgaben und Passagen erhalten; die acht eigenen Dschungelherz-Kuppen sowie die Winter-Kuppen, Gletscherspalte und Brücke wurden zusätzlich einzeln geprüft. Wirkliche Verlagerungen der Produktions-Tunnelgeometrie wurden nur bei Dschungel-Tempel, Candy Cloud und Desert Drift festgestellt; zusätzliche Unterschiede in anderen Tunnel-Dictionaries betreffen reservierte Bereiche, nicht deren Baupositionen.
 
 Die 16 als geändert ausgewiesenen Strecken brauchen eine neue Kursrevision. Zauberwald und Riesengarten bekommen allein wegen dieser Warnplanung keine neue Geometrierevision. Eine gemeinsame Fahrverhaltensrevision wegen des zeitbasierten Gripintegrators bleibt ein eigener, übergreifender Grund für die Zuordnung von Rekorden. Materialänderungen werden nicht als neuer Kursweg ausgegeben.
 

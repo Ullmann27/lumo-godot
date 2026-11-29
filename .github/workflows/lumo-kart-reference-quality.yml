@@ -54,6 +54,7 @@ jobs:
           python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
             --output quality-proof/mechanics --import-project --timeout 900 \
             --case 'kart_reference_quality_regression.gd:[ReferenceQuality] PASS' \
+            --case 'kart_speed_measurement_regression.gd:[KartSpeedMeasurement] PASS' \
             --case 'kart_reference_course_contract.gd:REFERENCE_COURSE_CONTRACT' \
             --case 'kart_reference_rival_regression.gd:[ReferenceRivals] PASS' \
             --case 'kart_lumo_tail_motion_regression.gd:[LumoTailMotion] PASS' \
@@ -61,6 +62,7 @@ jobs:
             --case 'kart_sonnenhafen_obstruction_regression.gd:[RoadObstruction] PASS' \
             --case 'kart_surface_grip_regression.gd:KART_SURFACE_GRIP_OK' \
             --case 'kart_chase_follow_regression.gd:[KartChaseFollow]' \
+            --case 'kart_hud_controls_regression.gd:KART_HUD_CONTROLS_OK' \
             --case 'kart_reference_lighting_regression.gd:REFERENCE_LIGHTING_REGRESSION' \
             --case 'kart_record_revision_regression.gd:[KartRecordRevisions] PASS' \
             --case 'kart_harbor_route_regression.gd:[KartHarborRoutes]' \
@@ -77,6 +79,14 @@ jobs:
             godot --headless --path . --audio-driver Dummy --single-threaded-scene \
             --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
             --part=tiefenrausch_hitches "--capture=$GITHUB_WORKSPACE/quality-proof/mine-hitches"
+      - name: Preserve immediate mine hitch diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-MINE-HITCH-DIAGNOSTICS-${{ github.run_id }}-${{ github.run_attempt }}
+          path: quality-proof/mine-hitches*
+          retention-days: 30
+          if-no-files-found: warn
       - name: Render success and intentional failure states
         if: ${{ !cancelled() && steps.source_checks.outcome == 'success' }}
         env:
@@ -140,6 +150,7 @@ jobs:
           python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
             --output quality-proof/import --import-project --timeout 900
       - name: Drive complete reference course with real renderer
+        id: race_capture
         env:
           LUMO_COURSE: ${{ matrix.course }}
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-race-user
@@ -155,12 +166,19 @@ jobs:
             "--video=$GITHUB_WORKSPACE/quality-proof/video"
           test -n "$(find quality-proof/captures -type f -name '*.png' -print -quit)"
       - name: Encode continuous runtime captures and verify video provenance
+        if: always()
         env:
           LUMO_COURSE: ${{ matrix.course }}
+          LUMO_RACE_STEP_OUTCOME: ${{ steps.race_capture.outcome }}
         run: |
-          python3 tools/quality_refresh/encode_capture_video.py \
-            --frames quality-proof/video \
-            --output "quality-proof/$LUMO_COURSE.mp4" --remove-frames
+          if test -s quality-proof/video/video.json && test -s quality-proof/video/frame_000001.jpg; then
+            python3 tools/quality_refresh/encode_capture_video.py \
+              --frames quality-proof/video \
+              --output "quality-proof/$LUMO_COURSE.mp4" --remove-frames \
+              --source-acceptance "$LUMO_RACE_STEP_OUTCOME"
+          else
+            printf '%s\n' 'No finalized runtime sequence is available; preserve any incomplete evidence without encoding it.'
+          fi
       - name: Preserve complete race and frame evidence
         if: always()
         uses: actions/upload-artifact@v4

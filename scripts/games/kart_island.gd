@@ -1733,9 +1733,9 @@ func _apply_responsive_layout() -> void:
 		button.add_theme_font_size_override("font_size", roundi((15.0 if short_landscape else 21.0) * ui_scale))
 	for button in pause_navigation.get_children():
 		if button is Button:
-			button.custom_minimum_size.y = (44.0 if compact else 76.0) * ui_scale
+			button.custom_minimum_size.y = (48.0 if compact else 76.0) * ui_scale
 			button.custom_minimum_size.x = maxf(
-				44.0 * ui_scale, (modal_width - 24.0 * ui_scale) * 0.5
+				48.0 * ui_scale, (modal_width - 24.0 * ui_scale) * 0.5
 			)
 			button.add_theme_font_size_override(
 				"font_size", roundi((15.0 if compact else 18.0) * ui_scale)

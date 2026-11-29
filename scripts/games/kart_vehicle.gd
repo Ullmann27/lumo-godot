@@ -27,6 +27,7 @@ const CINEMA_FINISH = preload("res://scripts/games/visual/kart_cinema_materials.
 const PRODUCTION_VEHICLE = preload("res://scripts/games/kart_production_vehicle.gd")
 const PRODUCTION_DRIVER = preload("res://scripts/games/kart_production_driver.gd")
 const PRODUCTION_LUMO_SEAT = preload("res://scripts/games/kart_production_lumo_seat.gd")
+const TYRE_SPARKS = preload("res://scripts/games/kart_tyre_sparks.gd")
 const CARBON := Color("0b1019")
 const GUNMETAL := Color("2a3342")
 ## Leuchtstärke aller Neonteile: stark genug fürs Glühen, aber noch farbig (kein weißes Ausbrennen).
@@ -799,13 +800,7 @@ func _build_production_vehicle() -> bool:
 		flames.append(flame)
 	for pivot in wheel_pivots:
 		if not bool(pivot.get_meta("front")):
-			var spark := _mesh(self, _loft([
-				Vector4(0, 0.07, 0.013, 0), Vector4(0.2, 0.03, 0.035, 0),
-				Vector4(0.45, 0.002, 0.002, 0)
-			], false, 12, 2), pivot.position + Vector3(0, -0.29, 0.14), ICE, 0, 0.3, 2.0)
-			spark.hide()
-			spark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			sparks.append(spark)
+			sparks.append(TYRE_SPARKS.create(self, pivot.position + Vector3(0, -0.29, 0.14), ICE))
 	var stance: float = 0.91 if body == "glider" else (1.10 if body == "turbo" else 1.0)
 	for side in [-1.0, 1.0]:
 		var lamp := _box(self, Vector3(side * 0.242 * stance, 0.683, 1.065),
@@ -1173,10 +1168,7 @@ func _make_wheel(side: float, axle: float, stance: float) -> void:
 		var coil := _ring(self, spring_start.lerp(spring_end, 0.19 + float(loop) * 0.13), 0.048, 0.063, ICE, 0.48)
 		coil.quaternion = Quaternion(Vector3.UP, (spring_end - spring_start).normalized())
 	if axle > 0:
-		var spark := _mesh(self, _loft([Vector4(0, 0.07, 0.013, 0), Vector4(0.2, 0.03, 0.035, 0), Vector4(0.45, 0.002, 0.002, 0)], false, 12, 2), pivot.position + Vector3(0, -0.29, 0.14), ICE, 0, 0.3, 2.0)
-		spark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		spark.hide()
-		sparks.append(spark)
+		sparks.append(TYRE_SPARKS.create(self, pivot.position + Vector3(0, -0.29, 0.14), ICE))
 
 
 func _make_steering_wheel() -> void:
@@ -1879,10 +1871,7 @@ func _make_kit_wheel(side: float, axle: float, radius: float, width: float, trac
 		var coil := _ring(self, spring_start.lerp(spring_end, 0.22 + float(loop) * 0.16), 0.045, 0.058, spec.accent, 0.35)
 		coil.quaternion = Quaternion(Vector3.UP, (spring_end - spring_start).normalized())
 	if axle > 0:
-		var spark := _mesh(self, _loft([Vector4(0, 0.07, 0.013, 0), Vector4(0.2, 0.03, 0.035, 0), Vector4(0.45, 0.002, 0.002, 0)], false, 12, 2), hub + Vector3(0, -radius + 0.07, 0.14), neon, 0, 0.3, 2.0)
-		spark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		spark.hide()
-		sparks.append(spark)
+		sparks.append(TYRE_SPARKS.create(self, hub + Vector3(0, -radius + 0.07, 0.14), neon))
 
 
 func _racing_sleeve_frame(side: float, fraction: float) -> Transform3D:
@@ -2587,10 +2576,8 @@ func set_drift_spark_tier(tier: int) -> void:
 	if next_tier == drift_spark_tier:
 		return
 	drift_spark_tier = next_tier
-	var color: Color = ICE if next_tier < 2 else ORANGE
-	var glow: float = 2.0 if next_tier == 0 else (2.4 if next_tier == 1 else 2.8)
 	for spark in sparks:
-		spark.material_override = _mat(color, 0.0, 0.3, glow)
+		TYRE_SPARKS.set_tier(spark, next_tier)
 
 
 func set_braking(amount: float) -> void:
@@ -2646,9 +2633,10 @@ func _process(delta: float) -> void:
 			else (0.7 if reduced_motion else 0.85 + sin(animation_time * 30) * 0.18)
 		)
 	for spark in sparks:
-		spark.visible = motion_drift and absf(motion_steer) > 0.2 and motion_speed > 1.0
-		var spark_boost: float = 1.0 + 0.18 * maxf(0, drift_spark_tier)
-		spark.scale.z = (0.9 + sin(animation_time * 23.0) * 0.3) * spark_boost
+		spark.visible = motion_drift and absf(motion_steer) > 0.2 and motion_speed > 1.0 \
+			and not driver_airborne and not driver_hit_active and not far_detail
+		if spark.visible:
+			TYRE_SPARKS.update(spark, animation_time, motion_speed, motion_steer, reduced_motion)
 	for lamp in brake_lights:
 		lamp.visible = motion_brake > 0.05 and not far_detail
 	detail_check_time -= delta
