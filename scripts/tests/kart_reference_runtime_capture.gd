@@ -52,6 +52,8 @@ func _run() -> void:
 		DirAccess.make_dir_recursive_absolute(video)
 	root.size = Vector2i(1280, 720)
 	_require(Engine.get_version_info().string.begins_with("4.6.3"), "Pinned Godot 4.6.3")
+	_require(video.is_empty() or DisplayServer.get_name() != "headless",
+		"Requested whole-race video requires a display renderer")
 	game = load("res://scenes/games/kart_island.tscn").instantiate()
 	root.add_child(game)
 	game.set_physics_process(false)
@@ -92,7 +94,9 @@ func _run() -> void:
 	_write(output.path_join("runtime_" + part + ".json"), report)
 	if not video.is_empty():
 		_write(video.path_join("video.json"), {"fps": VIDEO_FPS, "width": 1280, "height": 720,
-			"frames": video_frame, "mode": "deterministic_input_replay", "measured_device_fps": false,
+			"frames": video_frame, "image_capture_available": DisplayServer.get_name() != "headless",
+			"mode": "deterministic_input_replay" if DisplayServer.get_name() != "headless" else "headless_physics_only",
+			"measured_device_fps": false,
 			"simulated_seconds": float(video_frame) / VIDEO_FPS, "track": part})
 	game.abandoned = true
 	game.queue_free()
@@ -291,7 +295,9 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 					attempts += 1
 				if int(event.get("actor", -1)) == index and str(event.event) == "rival_spatial_landing" and str(event.get("classification", "")) == PRECISION.LANDING_ZONE:
 					valid_landings += 1
-			var passed_jumps: int = maxi(0, floori((game.opponent_distances[index] - float(RULES.data(game.world).precision_jump.gap_end) - 10.0) / game.track_length) + 1)
+			var jump: Dictionary = RULES.data(game.world).precision_jump
+			var cleared_landing: float = float(jump.take_off) + float(jump.landing_max) + 2.0
+			var passed_jumps: int = maxi(0, floori((game.opponent_distances[index] - cleared_landing) / game.track_length) + 1)
 			report.rivals[index]["recorded_spatial_launches"] = attempts
 			report.rivals[index]["recorded_valid_landings"] = valid_landings
 			_require(attempts >= passed_jumps, id + ": rival %d physically launches on every completed jump passage" % index)
@@ -485,8 +491,9 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 		if follow_rival >= 0:
 			_rival_review_camera(follow_rival)
 		if tick % 4 == 0:
-			clip_frames += 1
-			await _video_frame_to(clip_dir, clip_frames)
+			var captured: bool = await _video_frame_to(clip_dir, clip_frames + 1)
+			if captured:
+				clip_frames += 1
 		elif tick % 60 == 0:
 			await process_frame
 		if game.loop_state.active:
@@ -516,10 +523,13 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 		"real_movement_metres_excluding_rescues": path_metres,
 		"landing": game.last_precision_landing, "events": game.reference_runtime.evidence.duplicate(true),
 		"loop_samples": loop_samples, "clip_frames": clip_frames,
+		"image_capture_available": DisplayServer.get_name() != "headless",
 		"camera": "rival review chase camera" if follow_rival >= 0 else "normal player race camera",
 		"hitch_seconds": 0.1 if hitch else 0.0}
 	_write(clip_dir.path_join("video.json"), {"fps": VIDEO_FPS, "width": 1280, "height": 720,
-		"frames": clip_frames, "mode": "deterministic_input_replay", "measured_device_fps": false,
+		"frames": clip_frames, "image_capture_available": DisplayServer.get_name() != "headless",
+		"mode": "deterministic_input_replay" if DisplayServer.get_name() != "headless" else "headless_physics_only",
+		"measured_device_fps": false,
 		"classification": "explicit approach fixture then genuine input-controlled physics",
 		"camera": "rival review chase camera" if follow_rival >= 0 else "normal player race camera",
 		"scenario": name, "hitch_seconds": 0.1 if hitch else 0.0,
@@ -640,18 +650,23 @@ func _capture(name: String) -> void:
 
 
 func _video_frame() -> void:
-	video_frame += 1
-	await _video_frame_to(video, video_frame)
+	var captured: bool = await _video_frame_to(video, video_frame + 1)
+	if captured:
+		video_frame += 1
 
 
-func _video_frame_to(directory: String, index: int) -> void:
+func _video_frame_to(directory: String, index: int) -> bool:
 	await process_frame
 	if DisplayServer.get_name() == "headless":
-		return
+		return false
 	await RenderingServer.frame_post_draw
 	var picture: Image = root.get_texture().get_image()
-	if not picture.is_empty():
-		picture.save_jpg(directory.path_join("frame_%06d.jpg" % index), 0.90)
+	_require(not picture.is_empty(), "Video frame %d: rendered framebuffer is available" % index)
+	if picture.is_empty():
+		return false
+	var saved: bool = picture.save_jpg(directory.path_join("frame_%06d.jpg" % index), 0.90) == OK
+	_require(saved, "Video frame %d: image saved in %s" % [index, directory])
+	return saved
 
 
 func _timing_summary() -> Dictionary:

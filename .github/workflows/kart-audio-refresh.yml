@@ -4,6 +4,7 @@ on:
     branches:
       - fix/kart-distinct-engine-audio-20261129
       - integration/lumo-fleet-audio-20261129
+      - integration/lumo-four-chat-zero-20261129
   pull_request:
     paths:
       - 'scripts/games/kart_audio.gd'

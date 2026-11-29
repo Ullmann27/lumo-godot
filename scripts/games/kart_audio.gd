@@ -16,6 +16,7 @@ const MUSIC_THEMES := {
 	"desert_drift": "mountain", "learning_lab": "neon", "riesengarten_2400": "forest",
 	"windwerk_3000": "coast", "vulkanexpress_3100": "mountain", "wolkensturm_3300": "coast",
 	"kristallflut_2800": "neon", "jungle_emerald_3600": "forest",
+	"apex_lagune": "coast", "tiefenrausch": "mountain",
 	"jungle_emerald_3600/main": "forest", "jungle_emerald_3600/calm": "forest",
 	"jungle_emerald_3600/final": "forest",
 	"wolkenwerkstatt": "coast", "eisturm": "mountain", "dschungeltempel": "forest",

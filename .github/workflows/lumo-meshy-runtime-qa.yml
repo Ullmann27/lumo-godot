@@ -1,7 +1,7 @@
 name: LUMO Meshy production runtime QA
 on:
   push:
-    branches: [asset/lumo-meshy-intake-20261123, fix/lumo-2077-driver-lod-qa-20261124, integration/lumo-fleet-audio-20261129]
+    branches: [asset/lumo-meshy-intake-20261123, fix/lumo-2077-driver-lod-qa-20261124, integration/lumo-fleet-audio-20261129, integration/lumo-four-chat-zero-20261129]
     paths:
       - assets/kart/production/meshy/**
       - assets/kart/production/meshy_lods/**

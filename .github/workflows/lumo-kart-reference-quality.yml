@@ -2,7 +2,7 @@ name: LUMO Kart Apex and Tiefenrausch source acceptance
 
 on:
   push:
-    branches: [feature/apex-tiefenrausch-20261129, feature/apex-tiefenrausch-qa-20261129]
+    branches: [feature/apex-tiefenrausch-20261129, feature/apex-tiefenrausch-qa-20261129, integration/lumo-four-chat-zero-20261129]
   workflow_dispatch:
 
 permissions:
@@ -61,8 +61,23 @@ jobs:
             --case 'kart_surface_grip_regression.gd:KART_SURFACE_GRIP_OK' \
             --case 'kart_chase_follow_regression.gd:[KartChaseFollow]' \
             --case 'kart_reference_lighting_regression.gd:REFERENCE_LIGHTING_REGRESSION' \
+            --case 'kart_reference_visibility_regression.gd:REFERENCE_VISIBILITY_REGRESSION' \
+            --case 'kart_catalog_warning_regression.gd:CATALOG_WARNING_REGRESSION' \
             --case 'kart_record_revision_regression.gd:[KartRecordRevisions] PASS' \
             --case 'kart_harbor_route_regression.gd:[KartHarborRoutes]'
+      - name: Drive both harbor routes and all rival jump approaches
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-route-user
+        run: |
+          set -euo pipefail
+          for part in harbor rivals; do
+            mkdir -p "quality-proof/$part"
+            python3 tools/run_godot_probe.py --timeout 900 --required '[ReferenceRuntime] PASS' \
+              --log "quality-proof/$part.log" -- \
+              godot --headless --path . --audio-driver Dummy --single-threaded-scene \
+              --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+              "--part=$part" "--capture=$GITHUB_WORKSPACE/quality-proof/$part"
+          done
       - name: Verify full mine race with repeated adverse frame times
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-hitches-user

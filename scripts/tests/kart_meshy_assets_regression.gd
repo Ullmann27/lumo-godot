@@ -203,6 +203,66 @@ func _family_visibility(kart: PRODUCTION, id: String, selected: int) -> void:
 		if kart.meshy_lod_meshes.size() == 3:
 			_check(kart.meshy_lod_meshes[level].is_visible_in_tree() == (level == selected),
 				id + " exactly one original-derived exterior at selected LOD%d" % selected)
+	_feedback(kart, id, selected)
+
+
+func _feedback_material(kart: PRODUCTION, level: int, material_name: String) -> StandardMaterial3D:
+	var feedback: MeshInstance3D = kart.asset_root.find_child(
+		"MeshyFeedbackLOD%d_%s" % [level, kart.design], true, false
+	) as MeshInstance3D
+	if feedback == null or feedback.mesh == null:
+		return null
+	for surface: int in range(feedback.mesh.get_surface_count()):
+		var original: Material = feedback.mesh.surface_get_material(surface)
+		if original != null and original.resource_name == material_name:
+			return feedback.get_active_material(surface) as StandardMaterial3D
+	return null
+
+
+func _feedback(kart: PRODUCTION, id: String, selected: int) -> void:
+	var names: Array[String] = ["RearBrakeLens", "InsetCyanLens"]
+	for level: int in range(3):
+		var source: MeshInstance3D = kart.asset_root.find_child("LOD%d" % level, true, false) as MeshInstance3D
+		var feedback: MeshInstance3D = kart.asset_root.find_child(
+			"MeshyFeedbackLOD%d_%s" % [level, id], true, false
+		) as MeshInstance3D
+		_check(source != null and feedback != null and feedback.mesh != null,
+			id + " real feedback geometry is retained at LOD%d" % level)
+		if source == null or feedback == null or feedback.mesh == null:
+			continue
+		_check(feedback.is_visible_in_tree() == (level == selected),
+			id + " only the selected feedback LOD is visible")
+		_check(feedback.global_transform.is_equal_approx(source.global_transform),
+			id + " retained lenses keep their imported transform at LOD%d" % level)
+		var expected: Dictionary = {}
+		for surface: int in range(source.mesh.get_surface_count()):
+			var original: Material = source.mesh.surface_get_material(surface)
+			if original != null and names.has(original.resource_name):
+				expected[original.resource_name] = source.mesh.surface_get_arrays(surface)
+		_check(expected.size() == names.size() and feedback.mesh.get_surface_count() == expected.size(),
+			id + " exactly the two driven lens surfaces remain at LOD%d" % level)
+		for surface: int in range(feedback.mesh.get_surface_count()):
+			var original: Material = feedback.mesh.surface_get_material(surface)
+			_check(original != null and expected.has(original.resource_name),
+				id + " feedback contains no duplicated body panel")
+			if original == null or not expected.has(original.resource_name):
+				continue
+			var retained: Array = feedback.mesh.surface_get_arrays(surface)
+			var imported: Array = expected[original.resource_name]
+			_check(retained == imported,
+				id + " feedback uses the exact imported lens vertices, indices and attributes")
+			_check(feedback.get_active_material(surface) == _feedback_material(kart, 0, original.resource_name),
+				id + " feedback state is shared within its LOD family")
+	var brake: StandardMaterial3D = _feedback_material(kart, selected, "RearBrakeLens")
+	_check(brake != null, id + " selected LOD exposes a driven brake lens")
+	if brake != null:
+		kart.set_braking(0.0)
+		_check(is_equal_approx(brake.emission_energy_multiplier, 0.35),
+			id + " selected LOD shows released brake state")
+		kart.set_braking(1.0)
+		_check(brake.emission_enabled and is_equal_approx(brake.emission_energy_multiplier, 2.6),
+			id + " selected LOD shows actual full brake state")
+		kart.set_braking(0.0)
 
 
 func _vehicle(id: String) -> void:
@@ -322,6 +382,8 @@ func _material_ownership() -> void:
 			var kart: PRODUCTION = PRODUCTION.new()
 			var look: Dictionary = stock.duplicate(true)
 			look.paint = selected
+			look.neon = selected
+			look.neon_custom = true
 			root.add_child(kart)
 			_check(kart.build(id, look, stock), id + " independently painted family build")
 			vehicles.append(kart)
@@ -335,6 +397,9 @@ func _material_ownership() -> void:
 				await _settle_frame()
 				_check(kart.meshy_lod_meshes[level].get_active_material(0) == finish,
 					id + " own paint material is shared across its three exteriors")
+				var neon: StandardMaterial3D = _feedback_material(kart, level, "InsetCyanLens")
+				_check(neon != null and neon.emission.is_equal_approx(selected),
+					id + " selected workshop neon reaches every real lens LOD")
 		var original_material: StandardMaterial3D = vehicles[0].meshy_close_mesh.mesh.surface_get_material(0) as StandardMaterial3D
 		var original_factor: Color = original_material.albedo_color
 		var edited_finish: ShaderMaterial = finishes[1] as ShaderMaterial
