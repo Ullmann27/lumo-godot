@@ -101,19 +101,45 @@ func _build_water() -> void:
 	var plane: float = float(zone.get("plane", (float(zone.start) + float(zone.end)) * 0.5))
 	var basis: Basis = world.frame(plane)
 	var width: float = float(world.road_width_at(plane))
+	var sign_mesh := BoxMesh.new()
+	sign_mesh.size = Vector3(3.3, 1.9, 0.22)
+	var sign_material: StandardMaterial3D = _material(Color("122b40"))
+	var nozzle_mesh := CylinderMesh.new()
+	nozzle_mesh.top_radius = 0.43
+	nozzle_mesh.bottom_radius = 0.35
+	nozzle_mesh.height = 0.90
+	nozzle_mesh.radial_segments = 20
+	var nozzle_material: StandardMaterial3D = _material(Color("31566a"))
+	nozzle_material.metallic = 0.45
 	for lane_index in range(3):
 		var lane: float = (float(lane_index) - 1.0) * width / 3.0
-		var label: Label3D = _label(self, "↓", world.position_at(plane, lane) + basis.y * 5.3, 0.045)
+		var signal_centre: Vector3 = world.position_at(plane, lane) + basis.y * 5.5 + basis.z * 0.66
+		var plate := MeshInstance3D.new()
+		plate.name = "WaterLaneSignal%d" % lane_index
+		plate.mesh = sign_mesh
+		plate.material_override = sign_material
+		plate.transform = Transform3D(basis, signal_centre)
+		add_child(plate)
+		var label: Label3D = _label(self, "↓", signal_centre + basis.z * 0.13, 0.021)
 		label.basis = basis
+		label.outline_size = 5
 		signals.append(label)
+		var nozzle := MeshInstance3D.new()
+		nozzle.name = "WaterLaneNozzle%d" % lane_index
+		nozzle.mesh = nozzle_mesh
+		nozzle.material_override = nozzle_material
+		nozzle.transform = Transform3D(basis, world.position_at(plane, lane) + basis.y * 4.85)
+		add_child(nozzle)
 		# A continuous translucent stream on each lane, not a per-frame particle
 		# allocation. The active mesh and its contact window share water_state.
 		var stream := MeshInstance3D.new()
 		var mesh := CylinderMesh.new()
-		mesh.top_radius = 1.80
+		mesh.top_radius = 0.35
 		mesh.bottom_radius = 2.20
 		mesh.height = 4.6
-		mesh.radial_segments = 12
+		mesh.radial_segments = 24
+		mesh.cap_top = false
+		mesh.cap_bottom = false
 		stream.mesh = mesh
 		var material := ShaderMaterial.new()
 		material.shader = WATERFALL_SHADER
