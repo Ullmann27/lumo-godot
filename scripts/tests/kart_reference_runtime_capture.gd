@@ -768,6 +768,11 @@ func _capture(name: String) -> void:
 			"player_transform": game.player.global_transform,
 			"render_cost_counters_only": true, "device_frame_time_measurement": false,
 		}
+		if "--scene-inventory" in OS.get_cmdline_user_args():
+			var inventory: Dictionary = preload("res://scripts/tests/kart_scene_render_inventory.gd").capture(game, game.world, game.camera)
+			var inventory_file: String = name + "_scene.json"
+			_write(output.path_join(inventory_file), inventory)
+			facts["scene_inventory_file"] = inventory_file
 		rendered_frames.append(facts)
 		_write(output.path_join(name + "_frame.json"), facts)
 

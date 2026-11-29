@@ -4,6 +4,7 @@ extends RefCounted
 ## The original road, guards, collision and checkpoints remain the only driving authority.
 
 const ROUTES = preload("res://scripts/games/kart_adventure_routes.gd")
+const WALL_FINISH = preload("res://scripts/games/kart_catalog_tunnel_finish.gd")
 const HALF_WIDTH := 8.15
 const SHOULDER := 2.2
 const ROOF := 7.6
@@ -75,15 +76,26 @@ static func build(world) -> void:
 	var segments: int = 12 if world.low_detail else 20
 	var sections: int = maxi(2, ceili((finish - start) / (5.0 if world.low_detail else 2.6)))
 	var grounded: bool = str(span.covered_type) == "hillside"
+	var detailed_surface: bool = WALL_FINISH.PROFILES.has(str(world.track_id))
 	for index in range(sections):
 		var d0: float = lerpf(start, finish, float(index) / sections)
 		var d1: float = lerpf(start, finish, float(index + 1) / sections)
 		var ring0: PackedVector3Array = cross_section(world, d0, segments)
 		var ring1: PackedVector3Array = cross_section(world, d1, segments)
+		var v0: float = 0.0
+		var v1: float = 0.0
 		for side in range(ring0.size() - 1):
 			var tint: Color = Color(palette[0]).lerp(Color(palette[1]), 0.13 + float((side + index / 3) % 3) * 0.065)
-			# Inward normals are intentional; no backface switch hides inverted topology.
-			_quad(inner, ring0[side], ring1[side], ring1[side + 1], ring0[side + 1], tint)
+			var next_v0: float = v0 + ring0[side].distance_to(ring0[side + 1])
+			var next_v1: float = v1 + ring1[side].distance_to(ring1[side + 1])
+			# Same vertices, normals and winding; UVs use the actual vault arc.
+			if detailed_surface:
+				_quad_textured(inner, ring0[side], ring1[side], ring1[side + 1], ring0[side + 1], tint,
+					PackedVector2Array([Vector2(d0, v0), Vector2(d1, v1), Vector2(d1, next_v1), Vector2(d0, next_v0)]))
+			else:
+				_quad(inner, ring0[side], ring1[side], ring1[side + 1], ring0[side + 1], tint)
+			v0 = next_v0
+			v1 = next_v1
 		if grounded:
 			_cover_hill(cover, world, d0, d1, Color(palette[1]), start, finish)
 		else:
@@ -96,7 +108,8 @@ static func build(world) -> void:
 	_portal(portals, world, start, segments, Color(palette[2]), false)
 	_portal(portals, world, finish, segments, Color(palette[2]), true)
 	var technical: bool = str(span.theme) in ["city", "galaxy", "lab"]
-	_mesh(root, "ContinuousInnerVault", inner, Color(palette[0]), 0.50 if technical else 0.84, 0.24 if technical else 0.0)
+	var vault: MeshInstance3D = _mesh(root, "ContinuousInnerVault", inner, Color(palette[0]), 0.50 if technical else 0.84, 0.24 if technical else 0.0)
+	WALL_FINISH.apply(vault, str(world.track_id), bool(world.low_detail))
 	_mesh(root, "SolidHillsideCover" if grounded else "GalleryOuterHull", cover, Color(palette[1]), 0.88, 0.0)
 	_mesh(root, "CarvedEntranceAndExit", portals, Color(palette[2]), 0.65, 0.12 if technical else 0.0)
 	var batches: Dictionary = {}
@@ -208,7 +221,19 @@ static func _quad(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: V
 			surface.add_vertex(points[index])
 
 
-static func _mesh(parent: Node3D, name: String, surface: SurfaceTool, color: Color, roughness: float, metal: float) -> void:
+static func _quad_textured(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3,
+		color: Color, uv: PackedVector2Array) -> void:
+	var points: Array[Vector3] = [a, b, c, d]
+	for triangle: Vector3i in [Vector3i(0, 1, 2), Vector3i(0, 2, 3)]:
+		var normal: Vector3 = (points[triangle.y] - points[triangle.x]).cross(points[triangle.z] - points[triangle.x]).normalized()
+		surface.set_normal(normal)
+		surface.set_color(color)
+		for index: int in [triangle.x, triangle.z, triangle.y]:
+			surface.set_uv(uv[index])
+			surface.add_vertex(points[index])
+
+
+static func _mesh(parent: Node3D, name: String, surface: SurfaceTool, color: Color, roughness: float, metal: float) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.name = name
 	node.mesh = surface.commit()
@@ -222,6 +247,7 @@ static func _mesh(parent: Node3D, name: String, surface: SurfaceTool, color: Col
 	# Existing world ambient illumination keeps road readability on mobile.
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(node)
+	return node
 
 
 static func _put(batches: Dictionary, kind: String, at: Vector3, size: Vector3, color: Color,
