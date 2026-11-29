@@ -25,6 +25,9 @@ var fixture_lane: float = INF
 var fixture_lane_switch_time: float = INF
 var fixture_lane_after: float = INF
 var fixture_ignore_shark: bool = false
+var fixture_drift_requested: bool = false
+var fixture_drift_release_time: float = INF
+var fixture_drift_release: Dictionary = {}
 var frame_times: Array[float] = []
 var rendered_frames: Array[Dictionary] = []
 var _seen_events: int = 0
@@ -70,6 +73,9 @@ func _run() -> void:
 					await _race(id)
 		"states":
 			await _states()
+		"water_and_drift":
+			await _water_fixtures()
+			await _coast_drift_fixture()
 		"harbor":
 			await _harbor_fixtures()
 		"rivals":
@@ -123,6 +129,9 @@ func _start(id: String) -> void:
 	fixture_lane_switch_time = INF
 	fixture_lane_after = INF
 	fixture_ignore_shark = false
+	fixture_drift_requested = false
+	fixture_drift_release_time = INF
+	fixture_drift_release.clear()
 	_seen_events = 0
 	frame_times.clear()
 	game._update_camera(STEP, true)
@@ -219,7 +228,16 @@ func _pilot() -> void:
 	game.brake = clampf(1.0 - desired / maxf(1.0, engine_target), 0.0, 1.0)
 	if game.speed > desired + 3.0:
 		game.brake = 1.0
-	game.drifting = false
+	if fixture_drift_requested and game.elapsed >= fixture_drift_release_time:
+		var charged: float = float(game.drift_charge)
+		var boost_before: float = float(game.boost_time)
+		game._release_drift()
+		fixture_drift_requested = false
+		fixture_drift_release = {"time": float(game.elapsed), "charge": charged,
+			"boost_before": boost_before, "boost_after": float(game.boost_time),
+			"tier_counts": game.drift_tier_count.duplicate(), "source": "production drift button release"}
+	elif not fixture_drift_requested:
+		game.drifting = false
 
 
 func _race(id: String, recurrent_hitches: bool = false) -> void:
@@ -420,6 +438,7 @@ func _states() -> void:
 	await _fixture("loop_complete_with_100ms_hitch", 540, true)
 	_require(game.loop_count == 1, "Full actual loop traversal, including delayed frame")
 	await _water_fixtures()
+	await _coast_drift_fixture()
 	await _shark_fixtures()
 	await _rival_approaches()
 	await _harbor_fixtures()
@@ -499,6 +518,9 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 	var loop_samples: Array[Dictionary] = []
 	var loop_views: Dictionary = {}
 	var flight_view: bool = false
+	var drift_view: bool = false
+	var release_view: bool = false
+	var peak_drift_charge: float = 0.0
 	var actual_steps: int = 0
 	var path_metres: float = 0.0
 	var previous: Vector3 = game.player.position
@@ -506,6 +528,13 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 	for tick in range(steps):
 		_tick(hitch and tick == 12)
 		actual_steps += 1
+		peak_drift_charge = maxf(peak_drift_charge, float(game.drift_charge))
+		if fixture_drift_requested and not drift_view and game.drift_charge >= game.DRIFT_TIERS[0]:
+			drift_view = true
+			await _capture(name + "_charged_drift")
+		if not fixture_drift_release.is_empty() and not release_view:
+			release_view = true
+			await _capture(name + "_drift_release")
 		if game.reset_count == previous_resets:
 			path_metres += game.player.position.distance_to(previous)
 		previous = game.player.position
@@ -544,6 +573,7 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 		"real_movement_metres_excluding_rescues": path_metres,
 		"landing": game.last_precision_landing, "events": game.reference_runtime.evidence.duplicate(true),
 		"loop_samples": loop_samples, "clip_frames": clip_frames,
+		"peak_drift_charge": peak_drift_charge, "drift_button_release": fixture_drift_release.duplicate(true),
 		"camera": "rival review chase camera" if follow_rival >= 0 else "normal player race camera",
 		"hitch_seconds": 0.1 if hitch else 0.0}
 	_write(clip_dir.path_join("video.json"), {"fps": VIDEO_FPS, "width": 1280, "height": 720,
@@ -606,6 +636,33 @@ func _water_fixtures() -> void:
 	report.water_recovery = {"initial_grip": initial_grip, "final_grip": final_grip,
 		"wet_warning": "visible surface and wave symbol", "active_jet_during_recovery": false}
 	_write(output.path_join("water_recovery_surface.json"), report)
+
+
+func _coast_drift_fixture() -> void:
+	await _start("apex_lagune")
+	var coast: Dictionary = {}
+	for section: Dictionary in RULES.data(game.world).sections:
+		if str(section.id) == "coast":
+			coast = section
+	_require(not coast.is_empty(), "The coast drift uses the resolved S-curve section")
+	if coast.is_empty():
+		return
+	_pose(float(coast.start) + 12.0, 0.0, 32.0)
+	fixture_speed = 32.0
+	fixture_lane = 0.0
+	fixture_drift_requested = true
+	fixture_drift_release_time = game.elapsed + 2.0
+	game._press_drift()
+	await _fixture("apex_coast_drift_release", 270)
+	_require(not fixture_drift_release.is_empty(), "The production drift button is actually released")
+	_require(float(fixture_drift_release.get("charge", 0.0)) >= float(game.DRIFT_TIERS[0]),
+		"Real grounded steering accumulates a drift tier")
+	_require(float(fixture_drift_release.get("boost_after", 0.0)) > float(fixture_drift_release.get("boost_before", 0.0)),
+		"Releasing the real drift input awards its boost")
+	_require(not game.drifting and is_zero_approx(game.drift_charge), "Drift release clears held input and charge")
+	_require(game.reset_count == 0 and game.wall_contacts == 0, "Coastal drift and release remain controllable")
+	_require(game.previous_road_distance > float(coast.start) + 80.0,
+		"The drift fixture drives forward through the actual coastal road")
 
 
 func _shark_fixtures() -> void:
