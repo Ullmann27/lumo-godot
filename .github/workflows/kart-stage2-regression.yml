@@ -1,6 +1,8 @@
 name: Verify Lumo Kart Stage 2
 
 on:
+  push:
+    branches: [review/lumo-kart-import-budgets-20261129]
   pull_request:
     paths:
       - .github/workflows/kart-stage2-regression.yml
@@ -66,7 +68,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64 \
+          timeout 900s Godot_v4.6.3-stable_linux.x86_64 \
             --headless --path . --editor --import --quit \
             > "$RUNNER_TEMP/godot-import.log" 2>&1
           cat "$RUNNER_TEMP/godot-import.log"

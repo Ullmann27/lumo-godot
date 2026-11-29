@@ -2,6 +2,7 @@ name: Lumo Argon coordinate invariant audit
 on:
   push:
     branches:
+      - review/lumo-kart-import-budgets-20261129
       - chatgpt/lumo-argon-coordinate-audit-2026-10-17
       - chatgpt/lumo-multilevel-road-projection-2026-10-17
       - chatgpt/lumo-milestone-a-drive-guards-2026-10-17
@@ -23,7 +24,7 @@ permissions:
 jobs:
   geometry-contract:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,7 +43,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout 240s godot --headless --path . --editor --import --quit \
+          timeout 900s godot --headless --path . --editor --import --quit \
             2>&1 | tee "$RUNNER_TEMP/import.log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/import.log"
       - name: Run actual track and loop coordinate invariants

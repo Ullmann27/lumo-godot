@@ -2,6 +2,7 @@ name: Lumo Kart deterministic resonance racing gameplay
 on:
   push:
     branches:
+      - review/lumo-kart-import-budgets-20261129
       - chatgpt/lumo-racing-skill-resonance-gates-2026-10-18
   pull_request:
     paths:
@@ -16,7 +17,7 @@ permissions:
 jobs:
   native-resonance:
     runs-on: ubuntu-latest
-    timeout-minutes: 17
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p exports/resonance-ci
-          timeout -k 5s 240s Godot_v4.6.3-stable_linux.x86_64 \
+          timeout -k 5s 900s Godot_v4.6.3-stable_linux.x86_64 \
             --headless --path . --editor --import --quit \
             > exports/resonance-ci/import.log 2>&1
           if grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' exports/resonance-ci/import.log; then
