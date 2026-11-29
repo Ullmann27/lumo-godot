@@ -1,0 +1,101 @@
+{
+  "run_id": 46295685590,
+  "job_id": 141449002938,
+  "artifact_id": 15323963207,
+  "run_url": "https://github.com/Ullmann27/lumo-lernen/actions/runs/46295685590",
+  "artifact_bytes": 49210,
+  "artifact_sha256": "829834293fb430f21038d78ba9fea72d71c5335b129279a0d1539e9ff701dc67",
+  "runtime_engine": "4.6.3.stable.official.7d41c59c4",
+  "identity": {
+    "apk_runtime_pin": "b28667005e1db285c69b4142565b11c23b86ad12",
+    "test_revision": "331423a8c06a6a9961d552e60c7ce47bf4d1af38",
+    "changed_paths": [
+      "scripts/tests/kart_rival_ai_regression.gd"
+    ],
+    "production_files_unchanged": true
+  },
+  "driving_checks": 28,
+  "scene_release_checks": 6,
+  "global_audio_release_checks": 1,
+  "checks_total": 35,
+  "scene_releases": [
+    {
+      "track": "jungle_emerald_3600",
+      "level": "gemuetlich",
+      "tracked_playbacks": 9,
+      "scene_released": true,
+      "audio_released": true,
+      "elapsed_ms": 91
+    },
+    {
+      "track": "jungle_emerald_3600",
+      "level": "flott",
+      "tracked_playbacks": 9,
+      "scene_released": true,
+      "audio_released": true,
+      "elapsed_ms": 65
+    },
+    {
+      "track": "jungle_emerald_3600",
+      "level": "pro",
+      "tracked_playbacks": 8,
+      "scene_released": true,
+      "audio_released": true,
+      "elapsed_ms": 125
+    },
+    {
+      "track": "jungle_temple",
+      "level": "gemuetlich",
+      "tracked_playbacks": 9,
+      "scene_released": true,
+      "audio_released": true,
+      "elapsed_ms": 23
+    },
+    {
+      "track": "jungle_temple",
+      "level": "flott",
+      "tracked_playbacks": 7,
+      "scene_released": true,
+      "audio_released": true,
+      "elapsed_ms": 71
+    },
+    {
+      "track": "jungle_temple",
+      "level": "pro",
+      "tracked_playbacks": 8,
+      "scene_released": true,
+      "audio_released": true,
+      "elapsed_ms": 106
+    }
+  ],
+  "tracked_playbacks_total": 50,
+  "global_release": {
+    "tracked_playbacks": 0,
+    "audio_released": true,
+    "elapsed_ms": 0
+  },
+  "rival_log_errors_warnings_or_leaks": 0,
+  "tracked_import_changes": [
+    "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import"
+  ],
+  "tracked_import_delta": "Only uid=\"uid://doi1ro1mlahsg\" added to the learning actor GLB import.",
+  "untracked_import_byproduct_count": 258,
+  "untracked_groups": {
+    "uid": 224,
+    "png": 18,
+    "glb.import": 16
+  },
+  "assets_audio_entries_in_working_tree": 0,
+  "import_warning": "Nested project.godot at res://tools/lumo_kart_art/review ignored.",
+  "stage2_limit": "Original Stage2 job did not retain a changed-file list. This artifact proves only the independently repeated full import on identical production files.",
+  "original_file_sha256": {
+    "ENGINE.txt": "1e07780c365549219ffd8e6bd120a818c80424e8295d4ee7451c10d0ed0fa84f",
+    "IMPORT-DIFF-STAT.txt": "59262f791f7d4719f69d3cf6188e6014d998d7d8186ea5b9dfe11377a4d46e3c",
+    "IMPORT-DIFF.patch": "3e4544d40b608db5fc94c9d69922eae4757a40775544bc4502cb3840765aba45",
+    "NATIVE-COMMIT.txt": "03a9828c37c358e69a193d72858a2aef1d3d51c23e17fe482cb8ffb31c022d03",
+    "PRODUCTION-IDENTITY.json": "f72fec641618ee2bd3347771100f4b434cf716545750c55a21acc2a3f2a60965",
+    "WORKING-TREE.txt": "9cccc9298def56b865204e9655c3b554c1893abac3c072bf54d01e91d576cb30",
+    "import-first.log": "c5a41ce7ded339a89908bc71c3805f590cff04caead603c61377dd930ca03a52",
+    "rival-verbose.log": "4432de678ba3d14728c0f9979f8f229cfdb79723d47e0a118bc02f7e106173f5"
+  }
+}

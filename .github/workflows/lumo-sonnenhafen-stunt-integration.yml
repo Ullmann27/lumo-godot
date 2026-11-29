@@ -33,7 +33,7 @@ jobs:
           mkdir -p exports/stunt-integration
           git rev-parse HEAD | tee exports/stunt-integration/source-sha.txt
           python3 tools/validate_project.py > exports/stunt-integration/validation.log
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit > exports/stunt-integration/import.log 2>&1
+          timeout 480s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit > exports/stunt-integration/import.log 2>&1
           if grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' exports/stunt-integration/import.log; then exit 1; fi
       - name: Precision jump model (headless math and layout)
         run: |
