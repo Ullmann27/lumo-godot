@@ -3,8 +3,8 @@ extends RefCounted
 ## Positions the existing adapter and solves only leg and tail joint angles.
 ## The authored actor, skeleton proportions, clips and chassis remain unchanged.
 
-## From the kart's DriverSeat marker (top of the seat cushion) to the adapter
-## origin: Lumo's hip joints end up 6.5 cm above the cushion, pelvis centred.
+## The authored DriverSeat marker supplies the nominal adapter placement.
+## The visible cushion is fitted separately to the evaluated buttock skin.
 const SEAT_TO_ADAPTER := Vector3(0.0, -0.637, 0.052)
 ## Pedal contact inside the footwell, in Coachwork space (see build_karts.py).
 const PEDAL_SUPPORT := Vector3(0.15, 0.2295, -0.40)
@@ -18,6 +18,10 @@ const SOLE_CLEARANCE := 0.003
 const SEAT_CLEARANCE := 0.008
 const MAX_SEAT_CORRECTION := 0.18
 const TAIL_MOTION = preload("res://scripts/games/kart_lumo_tail_motion.gd")
+const SOLE_SKIN = preload("res://scripts/games/kart_lumo_sole_skin.gd")
+var sole_skin_report: Dictionary = {}
+var _pelvis_support_samples: Array = []
+var _cockpit: Node3D
 var kart: Node3D
 var skeleton: Skeleton3D
 var tail_motion: RefCounted = TAIL_MOTION.new()
@@ -52,6 +56,10 @@ func bind_visual(vehicle: Node3D, adapter) -> bool:
 	_adapter = adapter
 	skeleton = adapter.actor.skeleton
 	if skeleton == null or skeleton.get_bone_count() != 65:
+		return false
+	sole_skin_report = SOLE_SKIN.apply(adapter.actor, skeleton)
+	if not bool(sole_skin_report.get("active", false)):
+		push_error("Original Lumo sole fitting failed: " + str(sole_skin_report))
 		return false
 	for tail_name in TAIL_BONES:
 		var bone := skeleton.find_bone(tail_name)
@@ -126,11 +134,165 @@ func bind_visual(vehicle: Node3D, adapter) -> bool:
 		foot_targets.append(support + Vector3.UP * SOLE_CLEARANCE - contact)
 	_fit_sole_height()
 	_capture_sole_contacts()
+	if not _install_physical_supports(vehicle):
+		return false
 	if vehicle.production_vehicle.has_method("sprung_node"):
 		_sprung_body = vehicle.production_vehicle.sprung_node() as Node3D
 		if is_instance_valid(_sprung_body):
 			_body_frame = kart.global_transform.affine_inverse() * _sprung_body.global_transform
+	if not adapter.bind_production_controls():
+		return false
 	return true
+
+
+func _install_physical_supports(vehicle: Node3D) -> bool:
+	if not vehicle.production_vehicle.has_method("install_driver_cockpit"):
+		return false
+	_capture_pelvis_support_samples()
+	if _pelvis_support_samples.is_empty():
+		return false
+	_read_skin_poses()
+	var to_kart := kart.global_transform.affine_inverse() * skeleton.global_transform
+	var hips := (to_kart * skeleton.get_bone_global_pose(_legs[0][0]).origin
+		+ to_kart * skeleton.get_bone_global_pose(_legs[1][0]).origin) * 0.5
+	var knees := (to_kart * skeleton.get_bone_global_pose(_legs[0][1]).origin
+		+ to_kart * skeleton.get_bone_global_pose(_legs[1][1]).origin) * 0.5
+	var thigh_axis := knees - hips
+	if thigh_axis.length_squared() < 0.0001:
+		return false
+	# The original buttocks are largely weighted to Thigh.L/Thigh.R and
+	# blend a little with TailBase. Root/SpineLower alone samples the waist.
+	# Keep the proximal upper leg; a bent knee must not set the seat height.
+	var proximal: Array = []
+	var low := INF
+	for record: Dictionary in _pelvis_support_samples:
+		var point := to_kart * _skin_point(record)
+		var along := (point - hips).dot(thigh_axis) / thigh_axis.length_squared()
+		if along > 0.70:
+			continue
+		proximal.append(record)
+		low = minf(low, point.y)
+	_pelvis_support_samples = proximal
+	var selected: Array = []
+	var center := Vector3.ZERO
+	for record: Dictionary in _pelvis_support_samples:
+		var point := to_kart * _skin_point(record)
+		if point.y <= low + 0.018:
+			selected.append(record)
+			center += point
+	if selected.is_empty() or not is_finite(low):
+		return false
+	_pelvis_support_samples = selected
+	center /= float(selected.size())
+	# Vertex density differs across the two halves of the original mesh.
+	# The real hip midpoint keeps the cushion centred beneath both buttocks.
+	center.x = hips.x
+	center.y = low - SEAT_CLEARANCE
+	var bounds_min := Vector3.INF
+	var bounds_max := -Vector3.INF
+	for side_name: String in ["L", "R"]:
+		for point: Vector3 in _foot_vertices(side_name, Transform3D.IDENTITY):
+			bounds_min = bounds_min.min(point)
+			bounds_max = bounds_max.max(point)
+	if not bounds_min.is_finite() or not bounds_max.is_finite():
+		return false
+	_cockpit = vehicle.production_vehicle.install_driver_cockpit(
+		kart, center, support_points, AABB(bounds_min, bounds_max - bounds_min))
+	if not is_instance_valid(_cockpit):
+		return false
+	var contact := physical_support_evidence()
+	var distance: float = contact.seat.distance_m
+	seat_contact_error = absf(distance - SEAT_CLEARANCE)
+	seat_contact_verified = is_finite(distance) and distance >= 0.0 and seat_contact_error < 0.003
+	return seat_contact_verified
+
+
+func _capture_pelvis_support_samples() -> void:
+	for item in _adapter.actor.find_children("*", "MeshInstance3D", true, false):
+		var mesh := item as MeshInstance3D
+		if mesh.skin == null:
+			continue
+		var bones := PackedInt32Array()
+		var binds: Array[Transform3D] = []
+		var pelvis: Array[bool] = []
+		var tail: Array[bool] = []
+		for bind: int in range(mesh.skin.get_bind_count()):
+			var bone := mesh.skin.get_bind_bone(bind)
+			if bone < 0:
+				bone = skeleton.find_bone(mesh.skin.get_bind_name(bind))
+			if bone < 0:
+				return
+			bones.append(bone)
+			binds.append(mesh.skin.get_bind_pose(bind))
+			var label := skeleton.get_bone_name(bone)
+			pelvis.append(label in ["Root", "Pelvis", "SpineLower", "Thigh.L", "Thigh.R"])
+			# TailBase blending is part of the anatomical rump, not free fur.
+			tail.append(label.begins_with("Tail") and label != "TailBase")
+		for surface: int in range(mesh.mesh.get_surface_count()):
+			var arrays := mesh.mesh.surface_get_arrays(surface)
+			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var joints: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+			if vertices.is_empty() or joints.is_empty():
+				continue
+			var stride: int = joints.size() / vertices.size()
+			for vertex: int in range(vertices.size()):
+				var pelvis_weight := 0.0
+				var tail_weight := 0.0
+				for slot: int in range(stride):
+					var offset := vertex * stride + slot
+					if pelvis[joints[offset]]:
+						pelvis_weight += weights[offset]
+					if tail[joints[offset]]:
+						tail_weight += weights[offset]
+				if pelvis_weight < 0.65 or tail_weight > 0.05:
+					continue
+				var record := {"bones": PackedInt32Array(),
+					"points": PackedVector3Array(), "weights": PackedFloat32Array()}
+				for slot: int in range(stride):
+					var offset := vertex * stride + slot
+					if weights[offset] <= 0.0:
+						continue
+					var bind: int = joints[offset]
+					record.bones.append(bones[bind])
+					record.points.append(binds[bind] * vertices[vertex])
+					record.weights.append(weights[offset])
+				_pelvis_support_samples.append(record)
+
+
+## QA samples use evaluated visible skin and actual cushion/pedal triangles.
+## The original endpoint/SOLE_CLEARANCE checks remain separate IK diagnostics.
+func physical_support_evidence() -> Dictionary:
+	if not is_instance_valid(_cockpit):
+		return {"active": false}
+	_read_skin_poses()
+	var result := {"active": true, "up": [_pedal_up.x, _pedal_up.y, _pedal_up.z],
+		"sole_skin": sole_skin_report, "feet": [], "seat": {}}
+	for side: int in range(2):
+		result.feet.append(_support_evidence(_sole_samples[side],
+			"Pedal_L" if side == 0 else "Pedal_R"))
+	result.seat = _support_evidence(_pelvis_support_samples, "SeatCushion")
+	return result
+
+
+func _support_evidence(records: Array, part: String) -> Dictionary:
+	var to_kart := kart.global_transform.affine_inverse() * skeleton.global_transform
+	var low := INF
+	var points: Array[Vector3] = []
+	for record: Dictionary in records:
+		var point := to_kart * _skin_point(record)
+		points.append(point)
+		low = minf(low, point.dot(_pedal_up))
+	var selected: Array = []
+	var nearest := INF
+	for point: Vector3 in points:
+		if point.dot(_pedal_up) > low + 0.001:
+			continue
+		selected.append([point.x, point.y, point.z])
+		nearest = minf(nearest, float(_cockpit.support_distance(point, _pedal_up, part)))
+	return {"part": part, "points": selected, "surface_found": is_finite(nearest),
+		"distance_m": nearest if is_finite(nearest) else -1.0,
+		"expected_gap_m": SEAT_CLEARANCE if part == "SeatCushion" else SOLE_CLEARANCE}
 
 
 func _fit_seat_surface(vehicle: Node3D, adapter: Node3D) -> bool:

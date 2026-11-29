@@ -36,6 +36,10 @@ const SHELL_DIRECTORY := "res://assets/kart/production/fleet/"
 const MESHY_SHELL_DIRECTORY := "res://assets/kart/production/meshy/"
 const MESHY_CLOSE_MARGIN := Vector3(0.96, 0.96, 0.96)
 const MESHY_MATERIAL = preload("res://scripts/games/kart_meshy_material.gd")
+const DRIVER_FIT_BOUNDS = preload("res://scripts/games/kart_driver_fit_bounds.gd")
+const DRIVER_COCKPIT = preload("res://scripts/games/kart_driver_cockpit.gd")
+const VISIBLE_GEOMETRY = preload("res://scripts/games/kart_visible_geometry.gd")
+const DRIVER_LOD_FAMILY = preload("res://scripts/games/kart_driver_lod_family.gd")
 const LOD_HYSTERESIS := 2.0
 ## Lackart (matt/metallic/perlmutt), Startnummer und Fantasie-Aufkleber je Kart-Design.
 const FINISH = preload("res://scripts/games/kart_vehicle_finish.gd")
@@ -75,8 +79,12 @@ var _dressing: Array[Node3D] = []
 var _showcase_meshes: Array[MeshInstance3D] = []
 var shell_path := ""
 var meshy_shell_path := ""
+var _driver_cockpit: Node3D
 var meshy_close_mesh: MeshInstance3D
 var stock_close_mesh: MeshInstance3D
+var _meshy_family: Array[MeshInstance3D] = []
+var _meshy_family_expected: Dictionary = {}
+var _meshy_family_error := ""
 ## Austauschbare Anbauteile (Radaufsätze, Auspuffblenden), siehe kart_tuning.gd und
 ## tools/lumo_kart_art/karts/build_parts.py. Wurzel jedes Teils = sein Montagepunkt.
 const PARTS_PATH := "res://assets/kart/production/parts/kart_parts.glb"
@@ -252,16 +260,26 @@ func _install_shell(look: Dictionary, stock: Dictionary) -> bool:
 	stock_close_mesh = shell.find_child("LOD0", true, false) as MeshInstance3D
 	if stock_close_mesh == null:
 		return false
+	_meshy_family_expected = DRIVER_LOD_FAMILY.for_design(design)
 	var meshy_ready := _install_meshy_close_shell(shell, stock_close_mesh)
 	if meshy_ready:
 		_apply_meshy_paint(look, stock)
+		if not _meshy_family_expected.is_empty() and not _install_meshy_family(shell):
+			# A missing family uses all three original authored Fleet levels.
+			# Never switch from one silhouette to a different one mid-race.
+			_lod_meshes[0].erase(meshy_close_mesh)
+			source_paths.erase(meshy_shell_path)
+			meshy_close_mesh.free()
+			meshy_close_mesh = null
+			meshy_shell_path = ""
+			meshy_ready = false
 	for level in range(3):
 		var mesh := shell.find_child("LOD%d" % level, true, false) as MeshInstance3D
 		if mesh == null:
 			return false
-		if level == 0 and meshy_ready:
+		if meshy_ready and (level == 0 or not _meshy_family.is_empty()):
 			# Keep the proven authored shell in the tree as an immediate fallback,
-			# but never draw it underneath the new close-range Meshy shell.
+			# but never draw it underneath a matching Meshy family member.
 			mesh.visible = false
 			continue
 		_lod_meshes[level].append(mesh)
@@ -315,6 +333,11 @@ func _install_meshy_close_shell(shell: Node3D, target_mesh: MeshInstance3D) -> b
 
 	var target_box := target_mesh.get_aabb()
 	var source_box := source_transform * visual.get_aabb()
+	var calibrated: Dictionary = DRIVER_FIT_BOUNDS.for_design(design)
+	if not calibrated.is_empty():
+		target_box = calibrated.target_box
+		source_box = calibrated.source_box
+		visual.set_meta("fit_revision", calibrated.revision)
 	if (
 		target_box.size.x <= 0.001 or target_box.size.y <= 0.001 or target_box.size.z <= 0.001
 		or source_box.size.x <= 0.001 or source_box.size.y <= 0.001 or source_box.size.z <= 0.001
@@ -349,10 +372,108 @@ func _install_meshy_close_shell(shell: Node3D, target_mesh: MeshInstance3D) -> b
 	visual.set_meta("fit_scale", local_scale)
 	visual.set_meta("fit_yaw", -PI / 2.0)
 	visual.set_meta("source_path", meshy_shell_path)
+	visual.set_meta("source_import_transform", source_transform)
 	meshy_close_mesh = visual
 	_lod_meshes[0].append(visual)
 	source_paths.append(meshy_shell_path)
 	return true
+
+
+## Stage both derivatives before activating any of them. The generated family
+## shares the exact near-mesh fit and actual painted material instances.
+func _install_meshy_family(shell: Node3D) -> bool:
+	var entry := _meshy_family_expected
+	var paths: Array = entry.get("paths", [])
+	var slots: Array = entry.get("material_slots", [])
+	if paths.size() != 2 or str(entry.get("near_path", "")) != meshy_shell_path \
+		or slots.size() != meshy_close_mesh.mesh.get_surface_count():
+		_meshy_family_error = "invalid_family_contract"
+		return false
+	var staged: Array[MeshInstance3D] = []
+	for index: int in range(2):
+		var path := str(paths[index])
+		if not ResourceLoader.exists(path):
+			_meshy_family_error = "missing_family_member:" + path
+			break
+		var packed := _scene(path)
+		if packed == null:
+			_meshy_family_error = "unimported_family_member:" + path
+			break
+		var imported := packed.instantiate() as Node3D
+		var found: MeshInstance3D = imported as MeshInstance3D
+		if found == null and imported != null:
+			var meshes := imported.find_children("*", "MeshInstance3D", true, false)
+			if meshes.size() == 1:
+				found = meshes[0] as MeshInstance3D
+		if found == null or found.mesh == null \
+			or found.mesh.get_surface_count() != slots.size():
+			if imported != null:
+				imported.free()
+			_meshy_family_error = "different_family_surface_contract:" + path
+			break
+		var imported_transform := _relative_transform(found, null)
+		var near_transform: Transform3D = meshy_close_mesh.get_meta("source_import_transform")
+		if not imported_transform.is_equal_approx(near_transform):
+			imported.free()
+			_meshy_family_error = "different_family_source_transform:" + path
+			break
+		var visual := MeshInstance3D.new()
+		visual.name = "MeshyLOD%d_%s" % [index + 1, design]
+		visual.mesh = found.mesh
+		visual.transform = meshy_close_mesh.transform
+		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		visual.set_meta("source_path", path)
+		visual.set_meta("fit_revision", meshy_close_mesh.get_meta("fit_revision", ""))
+		visual.set_meta("family_revision", DRIVER_LOD_FAMILY.REVISION)
+		for surface: int in range(slots.size()):
+			visual.set_surface_override_material(surface, meshy_close_mesh.get_active_material(surface))
+		imported.free()
+		staged.append(visual)
+	if staged.size() != 2:
+		for visual: MeshInstance3D in staged:
+			visual.free()
+		return false
+	_meshy_family = [meshy_close_mesh]
+	for index: int in range(2):
+		var visual: MeshInstance3D = staged[index]
+		shell.add_child(visual)
+		_lod_meshes[index + 1].append(visual)
+		source_paths.append(str(paths[index]))
+		_meshy_family.append(visual)
+	meshy_close_mesh.set_meta("family_revision", DRIVER_LOD_FAMILY.REVISION)
+	return true
+
+
+## Review data is read from the actual loaded instances, never from the registry
+## alone. The capture gate rejects enabled families that fell back to Fleet.
+func lod_family_evidence() -> Dictionary:
+	var expected := not _meshy_family_expected.is_empty()
+	var active := _meshy_family.size() == 3
+	var members: Array = []
+	var same_fit := active
+	var same_materials := active
+	for index: int in range(_meshy_family.size()):
+		var visual: MeshInstance3D = _meshy_family[index]
+		same_fit = same_fit and visual.transform.is_equal_approx(meshy_close_mesh.transform)
+		var materials: Array = []
+		for surface: int in range(visual.mesh.get_surface_count()):
+			var material := visual.get_active_material(surface)
+			var near_material := meshy_close_mesh.get_active_material(surface)
+			same_materials = same_materials and material != null and material == near_material
+			materials.append(material.get_instance_id() if material != null else 0)
+		members.append({"level": index, "path": str(visual.get_meta("source_path", "")),
+			"visible": visual.visible, "material_instance_ids": materials,
+			"triangles": VISIBLE_GEOMETRY.triangle_count(visual.mesh)})
+	var shown := 0
+	for member: Dictionary in members:
+		shown += int(bool(member.visible))
+	return {"expected": expected, "active": active, "error": _meshy_family_error,
+		"same_fit": same_fit, "same_material_instances": same_materials,
+		"only_selected_level_visible": active and shown == 1 and bool(members[lod_level].visible),
+		"selected_level": lod_level, "members": members,
+		"expected_asset_sha256": [str(_meshy_family_expected.get("near_sha256", ""))]
+			+ (_meshy_family_expected.get("sha256", []) as Array) if expected else [],
+		"revision": DRIVER_LOD_FAMILY.REVISION if active else ""}
 
 
 func _apply_meshy_paint(look: Dictionary, stock: Dictionary) -> void:
@@ -489,6 +610,25 @@ func sprung_node() -> Node3D:
 	return _sprung_body
 
 
+func install_driver_cockpit(
+	kart: Node3D, seat_top: Vector3, pedals: Array[Vector3], shoe_bounds: AABB
+) -> Node3D:
+	if is_instance_valid(_driver_cockpit):
+		return _driver_cockpit
+	if not is_instance_valid(_sprung_body):
+		return null
+	var candidate: Node3D = DRIVER_COCKPIT.new()
+	_sprung_body.add_child(candidate)
+	# Support coordinates are measured once in the real kart frame. Subsequent
+	# suspension motion is owned solely by the existing SprungBody hierarchy.
+	candidate.global_transform = kart.global_transform
+	if not candidate.build(kart, seat_top, pedals, shoe_bounds):
+		candidate.queue_free()
+		return null
+	_driver_cockpit = candidate
+	return _driver_cockpit
+
+
 func apply_motion(spin_phase: float, steer: float) -> void:
 	var steering := clampf(steer, -1.0, 1.0) if is_finite(steer) else 0.0
 	for index in range(wheel_rotors.size()):
@@ -544,7 +684,7 @@ func set_preview_detail(enabled: bool) -> void:
 
 func _sync_showcase() -> void:
 	for mesh in _showcase_meshes:
-		mesh.visible = _preview_detail and lod_level == 0
+		mesh.visible = _preview_detail and lod_level == 0 and _meshy_family.is_empty()
 
 
 func showcase_mesh_count() -> int:

@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "base_review_commit": "0648f414ea09ab36f0c028231a1edee4a6698cf2",
+  "driver_source_commit": "df1ba481b298169b84b33748a157dc068e1c6f28",
+  "overlay_blob": "5222fd6577578f6658b4aeb540e282955a42aab9",
+  "files": [
+    {
+      "path": "scripts/games/kart_production_vehicle.gd",
+      "bytes": 34797,
+      "sha256": "706613ca0f63e95ac017011390a80b61c3844d5216207589cbfbb08904ab7d44",
+      "git_blob_sha": "83d46df8e92f0ff38cf81cef4e745288034b4312"
+    },
+    {
+      "path": "scripts/games/kart_production_lumo_seat.gd",
+      "bytes": 28139,
+      "sha256": "f09e624e6a52fd24d84f18e398c883d65f2c0395c6dbfc70f7759f723b96a723",
+      "git_blob_sha": "ab509fc4ec0ffbdd9936018b405b3d251aaa2ad8"
+    },
+    {
+      "path": "scripts/games/kart_lumo_sole_skin.gd",
+      "bytes": 9166,
+      "sha256": "24827298d01f9a5e8cc8b194366dbd7fe4f8b9fe0a4ca7016881856a737e9daa",
+      "git_blob_sha": "1a7f4ac8f7ae2805d1f0e0aa77e5bc41f2817637"
+    },
+    {
+      "path": "scripts/games/kart_lumo_control_fit.gd",
+      "bytes": 7283,
+      "sha256": "5844435aff62fdfc1be209b8f0944891fb0df035b2f55d408b60a095bc7b714f",
+      "git_blob_sha": "6cef4731d790e23e6cdd0b1861c3e5775ed790e0"
+    },
+    {
+      "path": "scripts/games/kart_driver_cockpit.gd",
+      "bytes": 5652,
+      "sha256": "a5e42fe4204fd7a1b9ea122b8b6f66b1bcfd35a7aa2c02002bd08462af5c14a2",
+      "git_blob_sha": "3d5b04bd1ac3bf3d90d8ec3899e71f58bd6e9d03"
+    },
+    {
+      "path": "scripts/games/kart_visible_geometry.gd",
+      "bytes": 2990,
+      "sha256": "cc2047617de7077802bb84a65e4fea0aaaf6112540cc01c6c5266884eb1842c3",
+      "git_blob_sha": "5de53dcbe9352e9f1c7fe7c0a2d7626df8768499"
+    },
+    {
+      "path": "scripts/games/kart_driver_fit_bounds.gd",
+      "bytes": 1272,
+      "sha256": "05caf287f6d79ae1f7ffb4bd728b30d15e0c4cde1e4715a8d29f61891c791a92",
+      "git_blob_sha": "c94a5786177652bb7b0224a21b53485d08d83a10"
+    },
+    {
+      "path": "scripts/games/kart_driver_lod_family.gd",
+      "bytes": 827,
+      "sha256": "48f60fc1b13138ab3451684aaa48247b0f334030337b240238cc5b1069aaee4c",
+      "git_blob_sha": "98d81cf777745032e4d409e4affcf4925fb914db"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+      "bytes": 15746,
+      "sha256": "3db3538431d1db987fd1d71618a9d604e372d425e4e7eedacccf2bacdf6bffd1",
+      "git_blob_sha": "e38b0425731e8eb79ce11bcd8ecf44045c32d738"
+    },
+    {
+      "path": "assets/kart/production/fleet/comet.glb",
+      "bytes": 1981764,
+      "sha256": "5d3e0cf9909fefe5d10e7a648a164b6e3e5d0c2ba8a7ba9877655db0fc76df89",
+      "git_blob_sha": "0aa0a9a9eeb98b0f73b9df97b501cc70add436d9"
+    },
+    {
+      "path": "assets/kart/production/fleet/comet.glb.import",
+      "bytes": 1050,
+      "sha256": "011e425d30b343194cafac194da8a40d06b8fdf02cda6a76b64141cab5e01766",
+      "git_blob_sha": "d6f5e23bc1804acbec380fb3c4c32aa3a06b8792"
+    },
+    {
+      "path": "assets/kart/production/meshy/comet.glb",
+      "bytes": 7172216,
+      "sha256": "d4cddf2d37620c34bec36f0f68a541f3be0fb6b6945d0db2ee29e8464e1e99f1",
+      "git_blob_sha": "918b6e4cfadf0612472e2392831457c96116c2af"
+    },
+    {
+      "path": "assets/kart/production/meshy/comet.glb.import",
+      "bytes": 1048,
+      "sha256": "0bba6d111c08dfa2755398abc733d69cb9f1a48626510efeb5828c7e4373aad0",
+      "git_blob_sha": "ca49b6936da6df7f0a3b48282b2e125393604bb3"
+    },
+    {
+      "path": "assets/kart/production/meshy/comet_0.png",
+      "bytes": 3301176,
+      "sha256": "a935390c5197e92790198f00fe3e18633c20e921ee83476a4643310ed237e06b",
+      "git_blob_sha": "8e27a5d80856b2591655908e9a7892a74a28e2d3"
+    },
+    {
+      "path": "assets/kart/production/meshy/comet_0.png.import",
+      "bytes": 1020,
+      "sha256": "b8f9f953833fdf90e0f8afad65e0ef04e8c78c09d3b092dc7c425581bf82628d",
+      "git_blob_sha": "789162daaaa5cb561dce625839b9763846c75365"
+    },
+    {
+      "path": "assets/kart/production/meshy/manifest.json",
+      "bytes": 3493,
+      "sha256": "4b7eb9ab99d3d22db21d9c5958ed727559b6ba0fe0c0e4e1e16df79c22b6571f",
+      "git_blob_sha": "1571d4c5887577cfdecf502c06980323cfe62afe"
+    },
+    {
+      "path": "assets/kart/production/tail_passage/lods/comet_lod1.glb",
+      "bytes": 738516,
+      "sha256": "e15eb26856ad9e7594d345a18003b9d12ad06dbe5fc05cbaec4cfbb1dff78856",
+      "git_blob_sha": "cb2eb5c515f8628d4123071e1441880bc8420783"
+    },
+    {
+      "path": "assets/kart/production/tail_passage/lods/comet_lod1.glb.import",
+      "bytes": 1077,
+      "sha256": "5c924c38c89930263d99f1a4c9ac87f4935ce39d36ca23b9144bda55228e5798",
+      "git_blob_sha": "58019b40de9731bd0bdfe4d2fda7c7202b21e5b3"
+    },
+    {
+      "path": "assets/kart/production/tail_passage/lods/comet_lod2.glb",
+      "bytes": 460544,
+      "sha256": "8263c7394aac54d4261adae9110aca207b5f4be2a24404d14e547aa884360af3",
+      "git_blob_sha": "8a3c3fe62f2d9f521509568abdad9f11b97a716f"
+    },
+    {
+      "path": "assets/kart/production/tail_passage/lods/comet_lod2.glb.import",
+      "bytes": 1077,
+      "sha256": "67bbd65d7dc2c71ad66dd6676c8aad602db83f26346400bfb5eda6716501f1cd",
+      "git_blob_sha": "d01d81481107fad1a39caeee0411e91c878a6ade"
+    },
+    {
+      "path": "assets/kart/production/tail_passage/lod_families.json",
+      "bytes": 19604,
+      "sha256": "f6254ab7086047e8582cb4f9e610b509388eef342089c9ac566e519961dfd982",
+      "git_blob_sha": "c8ad2599b9ae7b0209f0ffb6bd8f27ceacfc27eb"
+    },
+    {
+      "path": "assets/kart/production/tail_passage/runtime_fit.json",
+      "bytes": 925,
+      "sha256": "f0af6bfd766e3ad70923e1579a73dfe18ec4b8aae11998af77255a159d1437ee",
+      "git_blob_sha": "242b5a1e34b2ec01fa9b8fce7e4e69f211c1a748"
+    },
+    {
+      "path": "assets/kart/production/tail_passage/r02_driver_clearance.json",
+      "bytes": 220203,
+      "sha256": "f804da5b54189a3399f402a88903e75cac38b011cc347415831df73e0213f3af",
+      "git_blob_sha": "daec55d7a89b12f5b33c7f99bcbdb281d2aedaff"
+    },
+    {
+      "path": "assets/kart/production/tail_passage/surface_imports.json",
+      "bytes": 2812,
+      "sha256": "981acfcd36693cba7c721d2f0bb462367bdc56a69b6ce571aa6ab1d37aead9eb",
+      "git_blob_sha": "9f0a2a7a5b4f389a3f3a3828558aa2a96b59aaa4"
+    }
+  ],
+  "meshy_manifest_difference": [
+    {
+      "path": "/vehicles/2/bytes",
+      "before": 4038768,
+      "after": 7172216
+    },
+    {
+      "path": "/vehicles/2/sha256",
+      "before": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+      "after": "d4cddf2d37620c34bec36f0f68a541f3be0fb6b6945d0db2ee29e8464e1e99f1"
+    }
+  ],
+  "preserved_product_owners": [
+    "scripts/games/kart_vehicle.gd",
+    "scripts/games/kart_fx/kart_drive_fx.gd",
+    "all current FX shaders, tracks, camera, environment and input code"
+  ],
+  "scope": "Comet-only race-camera review, original df1 candidate GLBs with separately verified compression-disabled / generated-LOD-disabled imports. Not a product, fleet, art or device release.",
+  "reported_local_numerical_proof": {
+    "recovery_commit": "111a4aabc8c3f346edf5227f7be6242f2eb62d01",
+    "current_clearance_sha256": "ff826bed2cdcc9a3f87555d002564fd2ee365f50503465b68cdd8dd10b87a873",
+    "cases": 27,
+    "passed": true,
+    "scope": "Single Comet; current body/tail/closed-hull/actual-seat-and-pedal surfaces"
+  },
+  "review_pending": [
+    "Normal race-camera images and equipped animation",
+    "Other 23 designs and real fleet integration",
+    "Long-session/device performance"
+  ],
+  "binary_publication": "All five binary blobs were created through authorized Git Data calls and returned exactly their independently computed Git SHA; no geometry was regenerated."
+}
