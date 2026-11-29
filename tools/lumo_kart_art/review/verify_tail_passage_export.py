@@ -57,6 +57,10 @@ def mesh_y_fit(source, fleet):
                for x in (0, 1) for y in (0, 1) for z in (0, 1)]
     source_low, source_size = box(corners)
     target_low, target_size = box(mesh_surface(fleet, target_index)[0])
+    calibrated = source.document.get("asset", {}).get("extras", {}).get("lumo_tail_passage", {}).get("runtime_fit")
+    if calibrated is not None:
+        source_low, source_size = Vector(calibrated["source_min"]), Vector(calibrated["source_size"])
+        target_low, target_size = Vector(calibrated["target_min"]), Vector(calibrated["target_size"])
     scale = Vector((target_size.z / source_size.x, target_size.y / source_size.y,
                     target_size.x / source_size.z)) * 0.96
     yaw = Matrix.Rotation(-np.pi / 2.0, 3, "Y")
@@ -83,6 +87,8 @@ def run(args):
         topology = capture["topology"][0]
         tail_faces = topology["tail_faces"]
         tail_ids = sorted({i for face in tail_faces for i in face})
+        body_faces = topology["body_faces"]
+        body_ids = sorted({i for face in body_faces for i in face})
         designs = args.designs.split(",") if args.designs else capture["designs"]
         if not designs or len(set(designs)) != len(designs) or any(design not in capture["designs"] for design in designs):
             raise ValueError("Invalid or repeated design selection")
@@ -100,6 +106,8 @@ def run(args):
             assets[relative.as_posix()] = fleet.sha256
             if "lumo_tail_passage" not in fleet.document.get("asset", {}).get("extras", {}):
                 raise ValueError("Candidate fleet has no authored passage revision: " + design)
+            revision = fleet.document["asset"]["extras"]["lumo_tail_passage"]["revision"]
+            inspect_body = revision.startswith("driver_passage_")
             meshy_path = Path("assets/kart/production/meshy") / (design + ".glb")
             has_meshy = "res://" + meshy_path.as_posix() in source_hashes
             if has_meshy:
@@ -109,6 +117,13 @@ def run(args):
             meshy = StaticGLB(args.candidate_root / meshy_path) if has_meshy else None
             if meshy is not None:
                 assets[meshy_path.as_posix()] = meshy.sha256
+                if inspect_body:
+                    registry_path = args.candidate_root / "assets/kart/production/tail_passage/runtime_fit.json"
+                    fit_record = json.loads(registry_path.read_text())["fits"][design]
+                    expected_fit = {**meshy.document["asset"]["extras"]["lumo_tail_passage"]["runtime_fit"],
+                                    "authored_meshy_sha256": meshy.sha256}
+                    if fit_record != expected_fit:
+                        raise ValueError("Runtime fit registry differs from the authored candidate: " + design)
             for level in range(3):
                 if level == 0 and meshy is not None:
                     points, faces, transform = mesh_y_fit(meshy, fleet)
@@ -139,18 +154,31 @@ def run(args):
                         raise ValueError("Original skin topology mismatch: " + pose_key)
                     tail = BVHTree.FromPolygons(skin, tail_faces, all_triangles=True)
                     crossings = len(hull.overlap(tail))
+                    body_crossings = 0
+                    body_inside = 0
+                    if inspect_body:
+                        driver_body = BVHTree.FromPolygons(skin, body_faces, all_triangles=True)
+                        body_crossings = len(hull.overlap(driver_body))
+                        body_inside = sum(geometry.strictly_inside(skin[i], tree, bounds)
+                                          for tree, bounds in solids for i in body_ids
+                                          if geometry.in_bounds(skin[i], bounds, -geometry.EPSILON))
                     inside = sum(geometry.strictly_inside(skin[i], tree, bounds)
                                  for tree, bounds in solids for i in tail_ids
                                  if geometry.in_bounds(skin[i], bounds, -geometry.EPSILON))
                     gap = min(hull.find_nearest(skin[i])[3] for i in tail_ids)
                     key = "%s_%s_lod%d" % (design, phase, level)
-                    if crossings or inside:
-                        failures.append({"key": key, "crossings": crossings, "inside_vertices": inside})
+                    if crossings or inside or body_crossings or body_inside:
+                        failures.append({"key": key, "crossings": crossings, "inside_vertices": inside,
+                                         "body_crossings": body_crossings, "contained_body_vertices": body_inside})
                     rows.append({"key": key, "crossings": crossings, "inside_vertices": inside,
+                                 "body_surface_checked": inspect_body, "body_crossings": body_crossings,
+                                 "contained_body_vertices": body_inside,
                                  "minimum_sampled_vertex_gap_m": gap,
                                  "closed_components": len(solids), "open_or_nonmanifold_components": len(shells) - len(solids)})
                 print(json.dumps({"design": design, "lod": level,
                                   "crossings": sum(row["crossings"] for row in rows[-len(capture["phases"]):]),
+                                  "body_crossings": sum(row["body_crossings"] for row in rows[-len(capture["phases"]):]),
+                                  "contained_body_vertices": sum(row["contained_body_vertices"] for row in rows[-len(capture["phases"]):]),
                                   "inside_vertices": sum(row["inside_vertices"] for row in rows[-len(capture["phases"]):])}), flush=True)
     expected_samples = len(designs) * len(capture["phases"]) * 3
     if len(rows) != expected_samples:

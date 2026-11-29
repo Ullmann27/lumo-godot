@@ -4,9 +4,26 @@ extends RefCounted
 ## Old record keys are retained; a new rule selects a new key without migration.
 
 const PHYSICS_REVISION: String = "p20261129-r2"
+## Exact before/after World-build survey: warning footprints changed physical
+## kickers, boost pads or narrow passages on these sixteen legacy courses.
+## Zauberwald and Riesengarten retain their unchanged authored course revision.
 const COURSE_REVISIONS: Dictionary = {
+	"sonnenhafen": "20261129-r2",
+	"bergwelt": "20261129-r2",
+	"holo_city": "20261129-r2",
+	"crystal_canyon": "20261129-r2",
+	"jungle_temple": "20261129-r2",
+	"candy_cloud": "20261129-r2",
+	"volcano_night": "20261129-r2",
 	"winter_sprint": "20261129-r2", # Authored ice footprint replaces the template gap.
+	"galaxy_ringway": "20261129-r2",
+	"desert_drift": "20261129-r2",
+	"learning_lab": "20261129-r2",
 	"jungle_emerald_3600": "20261129-r2", # Hazard spacing includes its warning approach.
+	"windwerk_3000": "20261129-r2",
+	"vulkanexpress_3100": "20261129-r2",
+	"wolkensturm_3300": "20261129-r2",
+	"kristallflut_2800": "20261129-r2",
 }
 
 

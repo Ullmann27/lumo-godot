@@ -26,12 +26,12 @@ func _initialize() -> void:
 		_check(REVISIONS.can_resume(same_course_older_physics, definition), id + ": same course resumes after handling update")
 		_check(REVISIONS.can_resume("", definition) == str(definition.course_revision).is_empty(), id + ": legacy position resumes only on unchanged course")
 		_check(REVISIONS.can_resume("earlier-incompatible-course", definition, true), id + ": completed result remains available for reward acknowledgement")
-		if id in ["winter_sprint", "jungle_emerald_3600"]:
-			_check(definition.course_revision == "20261129-r2", id + ": authored mechanical change is versioned")
+		if id in ["zauberwald", "riesengarten_2400"]:
+			_check(definition.course_revision == "", id + ": actual unchanged World plan keeps its course revision")
 		elif TRACKS.REFERENCES.has(id):
 			_check(definition.course_revision == TRACKS.REFERENCES.REVISION, id + ": authored reference revision retained")
 		else:
-			_check(definition.course_revision == "", id + ": no invented course-layout change")
+			_check(definition.course_revision == "20261129-r2", id + ": actual changed World plan is versioned")
 	var source: Dictionary = {"id": "fixture", "name": "fixture", "track_revision": "older-course", "points": PackedVector3Array([Vector3(1, 2, 3)])}
 	var before: Dictionary = source.duplicate(true)
 	var annotated: Dictionary = REVISIONS.annotate(source)
@@ -48,7 +48,7 @@ func _initialize() -> void:
 	_check(not REVISIONS.can_resume("20261129-r1", {"course_revision": "20261129-r2"}), "changed reference geometry rejects old active position")
 	_check(not REVISIONS.can_resume("c_p20261129-r2", {"course_revision": ""}), "malformed course prefix does not become unversioned")
 	_check(not REVISIONS.can_resume("unknown-format", {"course_revision": ""}), "unknown revision does not silently pass")
-	for id: String in ["winter_sprint", "jungle_emerald_3600", "apex_lagune", "tiefenrausch", "sonnenhafen"]:
+	for id: String in ["winter_sprint", "jungle_emerald_3600", "apex_lagune", "tiefenrausch", "sonnenhafen", "zauberwald", "riesengarten_2400"]:
 		_check_records(id)
 		_check_shared_ghost(id)
 	var report: Dictionary = {"engine": Engine.get_version_info().string, "checks": checks,

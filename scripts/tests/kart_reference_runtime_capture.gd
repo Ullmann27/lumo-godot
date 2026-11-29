@@ -291,7 +291,9 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 					attempts += 1
 				if int(event.get("actor", -1)) == index and str(event.event) == "rival_spatial_landing" and str(event.get("classification", "")) == PRECISION.LANDING_ZONE:
 					valid_landings += 1
-			var passed_jumps: int = maxi(0, floori((game.opponent_distances[index] - float(RULES.data(game.world).precision_jump.gap_end) - 10.0) / game.track_length) + 1)
+			var jump: Dictionary = RULES.data(game.world).precision_jump
+			var cleared_landing: float = float(jump.take_off) + float(jump.landing_max) + 2.0
+			var passed_jumps: int = maxi(0, floori((game.opponent_distances[index] - cleared_landing) / game.track_length) + 1)
 			report.rivals[index]["recorded_spatial_launches"] = attempts
 			report.rivals[index]["recorded_valid_landings"] = valid_landings
 			_require(attempts >= passed_jumps, id + ": rival %d physically launches on every completed jump passage" % index)

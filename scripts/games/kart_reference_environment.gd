@@ -29,13 +29,14 @@ static func build(world, geometry_only: bool) -> void:
 		actions._build_pad(world, pad, CYAN)
 	if not world.loop_layout.is_empty():
 		var loop: Script = load("res://scripts/games/kart_physical_loop.gd")
-		loop.build_track(world, world.loop_layout, {"deck_color": Color("354250"),
+		loop.build_track(world, world.loop_layout, {"deck_color": Color("465361"),
 			"chevron_color": CYAN, "edge_color": RED, "wall_color": WOOD,
-			"wall_glow": GOLD, "spine_color": Color("4b4041"), "chevron_spacing": 12.0})
+			"wall_glow": GOLD, "spine_color": Color("4b4041"), "chevron_spacing": 22.0})
 	_start_finish(world)
 	_navigation(world, data)
 	if not geometry_only:
 		_lighting(world)
+		_clouds(world, data)
 		if str(world.track_id) == "apex_lagune":
 			_apex(world, data)
 		else:
@@ -67,7 +68,11 @@ static func _quad(tool: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vect
 		uc: Vector2 = Vector2.ONE, ud: Vector2 = Vector2.DOWN) -> void:
 	var points: Array[Vector3] = [a, b, c, d]
 	var uv: Array[Vector2] = [ua, ub, uc, ud]
-	for index: int in [0, 1, 2, 0, 2, 3]:
+	# Godot fronts use clockwise winding. A cull-disabled surface with the
+	# opposite winding is still drawn but receives back-face lighting; this
+	# made the asphalt almost black and produced unstable shadow stripes.
+	var order: Array = [0, 2, 1, 0, 3, 2] if (b - a).cross(c - a).dot(normal) > 0.0 else [0, 1, 2, 0, 2, 3]
+	for index: int in order:
 		tool.set_normal(normal)
 		tool.set_uv(uv[index])
 		tool.add_vertex(points[index])
@@ -122,7 +127,7 @@ static func _road(world, data: Dictionary) -> void:
 	world.add_child(root)
 	var asphalt := ShaderMaterial.new()
 	asphalt.shader = ASPHALT
-	asphalt.set_shader_parameter("road_tint", Color("303945") if str(world.track_id) == "apex_lagune" else Color("34414d"))
+	asphalt.set_shader_parameter("road_tint", Color("454d5b") if str(world.track_id) == "apex_lagune" else Color("465361"))
 	asphalt.set_shader_parameter("detail_amount", 0.45 if world.low_detail else 1.0)
 	asphalt.set_shader_parameter("dampness", 0.0)
 	var pale: StandardMaterial3D = _material(WHITE, 0.74)
@@ -309,6 +314,9 @@ static func _lighting(world) -> void:
 	env.fog_density = 0.00044 if mine else 0.00020
 	env.fog_light_color = Color("36576c") if mine else Color("68b4d6")
 	env.fog_aerial_perspective = 0.14
+	# Default1 replaces the whole sky with a flat fog colour, even when the
+	# physical scene uses only a thin distance haze. Keep the blue gradient.
+	env.fog_sky_affect = 0.08
 	var environment := WorldEnvironment.new()
 	environment.name = "ReferenceEnvironment"
 	environment.environment = env
@@ -321,10 +329,10 @@ static func _lighting(world) -> void:
 	# Keep the established low profile within its shadow budget. Route edges,
 	# warning symbols and landing frames are geometry/emission in both profiles.
 	sun.shadow_enabled = LIGHTING.shadow_enabled(world.low_detail)
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance = 65.0 if world.low_detail else 115.0
-	sun.shadow_bias = 0.06
-	sun.shadow_normal_bias = 0.55
+	sun.shadow_bias = 0.12
+	sun.shadow_normal_bias = 0.70
 	world.add_child(sun)
 	var fill := DirectionalLight3D.new()
 	fill.name = "ReferenceSkyFill"
@@ -337,6 +345,37 @@ static func _lighting(world) -> void:
 		"shadow_distance_m": sun.directional_shadow_max_distance,
 		"dynamic_shadow_lights": 1 if sun.shadow_enabled else 0,
 		"measured_device_performance": false})
+
+
+static func _clouds(world, data: Dictionary) -> void:
+	# One static batch provides a layered summer skyline in both renderers.
+	# It owns no light/shadow or gameplay cue and stays outside the course.
+	var clusters: int = 10 if world.low_detail else 18
+	var instances := MultiMesh.new()
+	instances.transform_format = MultiMesh.TRANSFORM_3D
+	instances.use_colors = true
+	instances.mesh = world._shape("ball")
+	instances.instance_count = clusters * 5
+	for index in range(clusters):
+		var d: float = float(data.length) * (float(index) + 0.35) / float(clusters)
+		var side: float = -1.0 if index % 2 == 0 else 1.0
+		var centre: Vector3 = world.position_at(d, side * (310.0 + float(index % 3) * 35.0))
+		centre.y = 96.0 + float(index % 4) * 11.0
+		for puff in range(5):
+			var offset := Vector3((float(puff) - 2.0) * 13.0, sin(float(puff) * 1.8) * 4.0, cos(float(puff) * 1.3) * 7.0)
+			var size := Vector3(19.0 + float((index + puff) % 3) * 4.0, 7.0 + float(puff % 3) * 2.5, 14.0)
+			instances.set_instance_transform(index * 5 + puff, Transform3D(Basis.IDENTITY.scaled(size), centre + offset))
+			instances.set_instance_color(index * 5 + puff, Color("e7f2f8") if puff % 2 == 0 else Color("f6fafb"))
+	var node := MultiMeshInstance3D.new()
+	node.name = "ReferenceSummerClouds"
+	node.multimesh = instances
+	var material: StandardMaterial3D = _material(Color.WHITE, 1.0)
+	material.vertex_color_use_as_albedo = true
+	material.vertex_color_is_srgb = true
+	node.material_override = material
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	world.add_child(node)
+	world.set_meta("reference_cloud_instances", instances.instance_count)
 
 
 static func _water(world, center: Vector3, size: Vector2, label: String) -> void:
@@ -362,10 +401,32 @@ static func _beam(world, a: Vector3, b: Vector3, width: float, color: Color) -> 
 
 
 static func _reference_meshes(world) -> void:
-	if not world.meshes.has("reference_terrace"):
-		var outline: Array[Vector2] = [Vector2(1.0, -1.0), Vector2(0.98, -0.68),
-			Vector2(0.89, -0.20), Vector2(0.75, 0.0), Vector2(0.0, 0.0)]
-		world.meshes["reference_terrace"] = world.SHAPES.profile(outline, 20, 0.035)
+	if not world.meshes.has("reference_cliff_rock"):
+		var stone := _new_surface()
+		var turf := _new_surface()
+		var layers: Array[Vector2] = [Vector2(1.07, -1.0), Vector2(1.0, -0.72),
+			Vector2(0.86, -0.30), Vector2(0.73, 0.0)]
+		for side in range(18):
+			var a: float = TAU * float(side) / 18.0
+			var b: float = TAU * float(side + 1) / 18.0
+			for layer in range(layers.size() - 1):
+				var aa: Vector3 = _cliff_vertex(a, layers[layer])
+				var ab: Vector3 = _cliff_vertex(b, layers[layer])
+				var bc: Vector3 = _cliff_vertex(b, layers[layer + 1])
+				var bd: Vector3 = _cliff_vertex(a, layers[layer + 1])
+				var outward: Vector3 = Vector3(cos((a + b) * 0.5), 0.16, sin((a + b) * 0.5)).normalized()
+				var normal: Vector3 = (ab - aa).cross(bc - aa).normalized()
+				if normal.dot(outward) < 0.0:
+					normal = -normal
+				_quad(stone, aa, ab, bc, bd, normal)
+			# The cap uses the rock's exact irregular perimeter, rather than a
+			# separate visible cylinder. Houses retain their flat seating plane.
+			for p: Vector3 in [Vector3.ZERO, _cliff_vertex(a, layers[-1]), _cliff_vertex(b, layers[-1])]:
+				turf.set_normal(Vector3.UP)
+				turf.set_uv(Vector2(p.x, p.z))
+				turf.add_vertex(p)
+		world.meshes["reference_cliff_rock"] = stone.commit()
+		world.meshes["reference_cliff_turf"] = turf.commit()
 	if not world.meshes.has("reference_palm_frond"):
 		var leaf := _new_surface()
 		for segment in range(9):
@@ -531,14 +592,21 @@ static func _apex(world, data: Dictionary) -> void:
 		_waterfall(world, float(tunnel.end) - 15.0, 1.0, 18.0)
 
 
+static func _cliff_vertex(angle: float, layer: Vector2) -> Vector3:
+	var irregular: float = 1.0 + sin(angle * 5.0 + 0.4) * 0.075 + sin(angle * 11.0) * 0.045
+	var ledge: float = sin(angle * 7.0 + layer.y * 2.0) * 0.035 * sin(-layer.y * PI)
+	return Vector3(cos(angle) * layer.x * irregular, layer.y + ledge,
+		sin(angle) * layer.x * irregular)
+
+
 static func _island_cliff(world, at: Vector3, size: float) -> void:
 	var data: Dictionary = world.get_meta(COURSES.META, {})
 	var floor_y: float = float(data.get("sea_level", at.y - size * 1.2)) - 5.0
 	var height: float = maxf(9.0, at.y - floor_y)
-	# A defined flat upper surface keeps houses, palms and the lighthouse seated.
-	world._prop("reference_terrace", at, Vector3(size, height, size * 0.85), Color("bc9465"))
-	world._prop("cylinder", at + Vector3.UP * 0.025,
-		Vector3(size * 0.735, 0.05, size * 0.625), Color("4e8a49"))
+	var rotation := Basis(Vector3.UP, sin(at.x * 0.031 + at.z * 0.047) * PI)
+	world._prop("reference_cliff_rock", at, Vector3(size, height, size * 0.85), Color("bc9465"), rotation)
+	world._prop("reference_cliff_turf", at + Vector3.UP * 0.002,
+		Vector3(size, 1.0, size * 0.85), Color("4e8a49"), rotation)
 
 
 static func _palm(world, at: Vector3, scale: float) -> void:
@@ -920,28 +988,85 @@ static func _landing_portal(world, jump: Dictionary) -> void:
 static func _cavern(world, begin: float, end: float, half: float, height: float) -> void:
 	var course: Dictionary = world.get_meta(COURSES.META)
 	var spiral_end: float = float(course.segment_ends[4])
-	# A 190m-wide tube wound around a 65m spiral intersects itself and its
-	# other decks. Build one shared chamber for the whole spiral instead.
 	_spiral_chamber(world, begin, spiral_end)
 	begin = spiral_end + 82.0
+	var clearance: Dictionary = _loop_cavern_envelope(world, course.loop, half, height)
 	var tool: SurfaceTool = _new_surface()
-	var count: int = ceili((end - begin) / 70.0)
+	var count: int = ceili((end - begin) / 35.0)
 	for index in range(count):
 		var a: float = lerpf(begin, end, float(index) / float(count))
 		var b: float = lerpf(begin, end, float(index + 1) / float(count))
 		var ba: Basis = world.frame(a)
 		var bb: Basis = world.frame(b)
-		for arc in range(14):
-			var t0: float = PI * float(arc) / 14.0
-			var t1: float = PI * float(arc + 1) / 14.0
-			var offset_a: float = sin(float(index) * 1.7 + float(arc)) * 10.0
-			var offset_b: float = sin(float(index + 1) * 1.7 + float(arc)) * 10.0
-			var aa: Vector3 = world.position_at(a) + ba.x * cos(t0) * (half + offset_a) + Vector3.UP * (sin(t0) * height - 35.0)
-			var ab: Vector3 = world.position_at(a) + ba.x * cos(t1) * (half + offset_a) + Vector3.UP * (sin(t1) * height - 35.0)
-			var bc: Vector3 = world.position_at(b) + bb.x * cos(t1) * (half + offset_b) + Vector3.UP * (sin(t1) * height - 35.0)
-			var bd: Vector3 = world.position_at(b) + bb.x * cos(t0) * (half + offset_b) + Vector3.UP * (sin(t0) * height - 35.0)
-			_quad(tool, aa, ab, bc, bd, (-ba.x * cos((t0 + t1) * 0.5) - Vector3.UP * sin((t0 + t1) * 0.5)).normalized())
-	_mesh(world, "GreatMineCavern", tool, _material(Color("354655"), 0.95))
+		var wa: float = _cavern_loop_weight(clearance, a)
+		var wb: float = _cavern_loop_weight(clearance, b)
+		var half_a: float = lerpf(half, float(clearance.half), wa)
+		var half_b: float = lerpf(half, float(clearance.half), wb)
+		var height_a: float = lerpf(height, float(clearance.height), wa)
+		var height_b: float = lerpf(height, float(clearance.height), wb)
+		for arc in range(24):
+			var t0: float = PI * float(arc) / 24.0
+			var t1: float = PI * float(arc + 1) / 24.0
+			# Shared angle/distance coordinates give identical adjoining
+			# vertices. Per-quad noise previously left cracks between strips.
+			var aa: Vector3 = _cavern_vertex(world.position_at(a), ba, a, t0, half_a, height_a)
+			var ab: Vector3 = _cavern_vertex(world.position_at(a), ba, a, t1, half_a, height_a)
+			var bc: Vector3 = _cavern_vertex(world.position_at(b), bb, b, t1, half_b, height_b)
+			var bd: Vector3 = _cavern_vertex(world.position_at(b), bb, b, t0, half_b, height_b)
+			var inward: Vector3 = (-ba.x * cos((t0 + t1) * 0.5) - Vector3.UP * sin((t0 + t1) * 0.5)).normalized()
+			_quad(tool, aa, ab, bc, bd, inward)
+	# Render and physical boundary derive from exactly these triangles.
+	_mesh(world, "GreatMineCavern", tool, _stone_material(Color("344a5b")), true)
+	world.set_meta("reference_loop_cavern_envelope", clearance)
+
+
+static func _loop_cavern_envelope(world, data: Dictionary, half: float, height: float) -> Dictionary:
+	var result: Dictionary = {"half": half, "height": height, "begin": 0.0, "end": 0.0,
+		"max_lateral": 0.0, "max_height": 0.0, "clearance_m": 65.0}
+	if data.is_empty():
+		return result
+	var loop: Script = load("res://scripts/games/kart_physical_loop.gd")
+	var origin: Vector3 = world.position_at(float(data.start))
+	var axis: Basis = world.frame(float(data.start))
+	var lateral: float = 0.0
+	var high: float = 0.0
+	for index in range(129):
+		var u: float = float(index) / 128.0
+		var centre: Vector3 = loop.point(world, data, u)
+		var frame: Basis = loop.frame_at(world, data, u)
+		# Include both road edges, the actual chase position and its near
+		# sight corridor. No fitted chamber may cut a valid racing view.
+		var points: Array[Vector3] = [
+			centre - frame.x * (loop.half_width_of(data) + 4.0),
+			centre + frame.x * (loop.half_width_of(data) + 4.0),
+			centre + frame.z * 7.2 + frame.y * 3.5,
+			centre - frame.z * 24.0 + frame.y * 3.5]
+		for p: Vector3 in points:
+			var relative: Vector3 = p - origin
+			lateral = maxf(lateral, absf(relative.dot(axis.x)))
+			high = maxf(high, relative.dot(axis.y))
+	var wide: float = maxf(half, (lateral + 55.0) * 1.55)
+	var ellipse_fraction: float = sqrt(maxf(0.1, 1.0 - pow((lateral + 10.0) / wide, 2.0)))
+	result.half = wide
+	result.height = maxf(height, (high + 65.0 + 35.0) / ellipse_fraction)
+	result.begin = float(data.start)
+	result.end = float(data.start) + loop.advance_of(data)
+	result.max_lateral = lateral
+	result.max_height = high
+	return result
+
+
+static func _cavern_loop_weight(envelope: Dictionary, distance: float) -> float:
+	if float(envelope.end) <= float(envelope.begin):
+		return 0.0
+	return smoothstep(float(envelope.begin) - 280.0, float(envelope.begin) - 140.0, distance) * (
+		1.0 - smoothstep(float(envelope.end) + 140.0, float(envelope.end) + 280.0, distance))
+
+
+static func _cavern_vertex(at: Vector3, basis: Basis, distance: float, angle: float,
+		half: float, height: float) -> Vector3:
+	var variation: float = sin(distance * 0.012 + angle * 5.0) * 5.0 + sin(distance * 0.035 - angle * 9.0) * 2.0
+	return at + basis.x * cos(angle) * (half + variation) + Vector3.UP * (sin(angle) * height - 35.0)
 
 
 static func _spiral_chamber(world, begin: float, end: float) -> void:

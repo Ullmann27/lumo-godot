@@ -108,3 +108,4 @@ func _check(condition: bool, text: String) -> void:
 	if not condition:
 		failures.append(text)
 		printerr("[CatalogWarning] FAIL: ", text)
+

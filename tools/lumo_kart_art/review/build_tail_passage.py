@@ -149,15 +149,37 @@ def mesh_topology(obj):
     return result
 
 
-def prepare_cutter(spec, material_count):
-    polygons = [(list(np.asarray(spec["vertices"])[face]), material_count - 1)
-                for face in spec["faces"]]
-    cutter = create_mesh("TailPassageOperand", polygons, material_count, 0)
-    cutter.hide_render = True
-    return cutter
+def prepare_cutters(spec, material_count):
+    result = []
+    for index, volume in enumerate(spec.get("volumes", [spec])):
+        # The measured operand is already indexed and closed. Expanding it to
+        # separate render triangles and welding at sub-micrometre tolerance
+        # can leave duplicate vertices at its elevated top plane.
+        name = "DriverPassageOperand_%d" % index
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata(volume["vertices"], [], volume["faces"])
+        mesh.update()
+        cutter = bpy.data.objects.new(name, mesh)
+        bpy.context.collection.objects.link(cutter)
+        for material in range(material_count):
+            mesh.materials.append(bpy.data.materials.get("Material_%d" % material)
+                                  or bpy.data.materials.new("Material_%d" % material))
+        for face in mesh.polygons:
+            face.material_index = material_count - 1
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        bm.to_mesh(mesh)
+        bm.free()
+        topology = mesh_topology(cutter)
+        if topology["boundary_edges"] or topology["nonmanifold_edges"]:
+            raise ValueError("Invalid measured clearance operand: " + json.dumps(topology))
+        cutter.hide_render = True
+        result.append(cutter)
+    return result
 
 
-def finish_passage(obj, cutter, liner_index, thin_panel):
+def finish_passage(obj, cutters, liner_index, thin_panel):
     bpy.context.view_layer.objects.active = obj
     if thin_panel:
         # Clipping removes only source surface portions inside the passage.
@@ -174,14 +196,19 @@ def finish_passage(obj, cutter, liner_index, thin_panel):
         modifier.use_rim = True
         modifier.material_offset = liner_index + 1
         modifier.material_offset_rim = liner_index + 1
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
     else:
-        modifier = obj.modifiers.new("Physical tail passage", "BOOLEAN")
-        modifier.operation = "DIFFERENCE"
-        modifier.solver = "EXACT"
-        modifier.use_self = True
-        modifier.use_hole_tolerant = True
-        modifier.object = cutter
-    bpy.ops.object.modifier_apply(modifier=modifier.name)
+        for cutter in cutters:
+            modifier = obj.modifiers.new("Physical driver passage", "BOOLEAN")
+            modifier.operation = "DIFFERENCE"
+            modifier.solver = "EXACT"
+            modifier.use_self = True
+            modifier.use_hole_tolerant = True
+            modifier.object = cutter
+            bpy.ops.object.modifier_apply(modifier=modifier.name)
+            stage = mesh_topology(obj)
+            print(json.dumps({"boolean_step": cutter.name, "boundary_edges": stage["boundary_edges"],
+                              "nonmanifold_edges": stage["nonmanifold_edges"]}), flush=True)
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     bmesh.ops.delete(bm, geom=[edge for edge in bm.edges if edge.is_wire], context="EDGES")
@@ -197,6 +224,9 @@ def finish_passage(obj, cutter, liner_index, thin_panel):
         edge[weights] = 1.0 if len(edge.link_faces) == 2 and liner_index in kinds and len(kinds) > 1 else 0.0
     bm.to_mesh(obj.data)
     bm.free()
+    before_bevel = mesh_topology(obj)
+    print(json.dumps({"before_lip_bevel": before_bevel["boundary_edges"],
+                      "nonmanifold_edges": before_bevel["nonmanifold_edges"]}), flush=True)
     if not thin_panel:
         bevel = obj.modifiers.new("Rounded tail passage lip", "BEVEL")
         bevel.limit_method = "WEIGHT"
@@ -302,7 +332,8 @@ def export_mesh(obj, original_triangles, original_normals, transform, uv_count, 
 def build_mesh(asset, mesh_index, transform, spec, thin_panel):
     mesh = asset.document["meshes"][mesh_index]
     liner_index = len(asset.document.get("materials", []))
-    planes = [(np.asarray(row[:3]), row[3]) for row in spec["planes"]]
+    plane_sets = [[(np.asarray(row[:3]), row[3]) for row in volume["planes"]]
+                  for volume in spec.get("volumes", [spec])]
     uv_count = 2 if any("TEXCOORD_1" in p["attributes"] for p in mesh["primitives"]) else 1
     polygons, triangles, normals = [], [], []
     normal_transform = transform.to_3x3().inverted().transposed()
@@ -328,12 +359,15 @@ def build_mesh(asset, mesh_index, transform, spec, thin_panel):
             normals.append([transformed_normals[index] for index in face])
             rows = [np.asarray(tuple(transformed[index]) + tuple(value for channel in uv for value in channel[index]))
                     for index in face]
-            selected = subtract_surface(rows, planes) if thin_panel else [rows]
+            selected = [rows]
+            if thin_panel:
+                for planes in plane_sets:
+                    selected = [part for polygon in selected for part in subtract_surface(polygon, planes)]
             polygons.extend((polygon, primitive["material"]) for polygon in selected)
     obj = create_mesh("TailPassage_" + str(mesh_index), polygons, liner_index + 1, uv_count)
     before = mesh_topology(obj)
-    cutter = prepare_cutter(spec, liner_index + 1)
-    after = finish_passage(obj, cutter, liner_index, thin_panel)
+    cutters = prepare_cutters(spec, liner_index + 1)
+    after = finish_passage(obj, cutters, liner_index, thin_panel)
     result = export_mesh(obj, triangles, normals, transform, uv_count, liner_index)
     original = np.asarray(source_positions)
     generated = np.concatenate([part["attributes"]["POSITION"] for part in result])
@@ -341,18 +375,77 @@ def build_mesh(asset, mesh_index, transform, spec, thin_panel):
                                  np.max(np.abs(original.max(axis=0) - generated.max(axis=0)))))
     # Full shell extrema determine the existing runtime fit. A material change
     # or accidentally deleted body must never be accepted as a successful hole.
-    if thin_panel and bound_difference > 0.001:
+    if thin_panel and bound_difference > 0.001 and not spec.get("freeze_original_fit", False):
         raise ValueError("Meshy fit bounds changed by %.6f source units" % bound_difference)
     report = {"mesh": mesh_index, "source_triangles": len(triangles),
               "output_triangles": sum(len(part["indices"]) // 3 for part in result),
               "before": before, "after": after, "source_bounds_max_change": bound_difference,
               "method": "clipped surface with bounded closed inner panel" if thin_panel else "closed solid difference"}
     bpy.data.objects.remove(obj, do_unlink=True)
-    bpy.data.objects.remove(cutter, do_unlink=True)
+    for cutter in cutters:
+        bpy.data.objects.remove(cutter, do_unlink=True)
     return result, report
 
 
+def original_fit_boxes(asset, source_root, design, spec):
+    mesh_node = next(index for index, node in enumerate(asset.document["nodes"]) if "mesh" in node)
+    mesh_index = asset.document["nodes"][mesh_node]["mesh"]
+    source_points = np.concatenate([asset.array(p["attributes"]["POSITION"])
+                                   for p in asset.document["meshes"][mesh_index]["primitives"]])
+    low, high = source_points.min(axis=0), source_points.max(axis=0)
+    source_transform = node_transforms(asset.document)[mesh_node]
+    corners = np.asarray([tuple(source_transform @ Vector((x, y, z)))
+                          for x in (low[0], high[0]) for y in (low[1], high[1]) for z in (low[2], high[2])])
+    fleet_path = Path("assets/kart/production/fleet") / (design + ".glb")
+    fleet = StaticGLB(source_root / fleet_path)
+    if fleet.sha256 != spec["asset_sha256"]["res://" + fleet_path.as_posix()]:
+        raise ValueError("Original fleet fit source differs from measured provenance")
+    target_index = next(node["mesh"] for node in fleet.document["nodes"] if node.get("name") == "LOD0")
+    target = np.concatenate([fleet.array(p["attributes"]["POSITION"])
+                             for p in fleet.document["meshes"][target_index]["primitives"]])
+    return {"target_min": target.min(axis=0).tolist(), "target_size": np.ptp(target, axis=0).tolist(),
+            "source_min": corners.min(axis=0).tolist(), "source_size": np.ptp(corners, axis=0).tolist(),
+            "original_fleet_sha256": fleet.sha256, "original_meshy_sha256": asset.sha256}
+
+
+def write_runtime_fit(output_root, spec, spec_sha, results):
+    path = output_root / "assets/kart/production/tail_passage/runtime_fit.json"
+    registry = {"revision": spec["revision"], "spec_sha256": spec_sha, "fits": {}}
+    if path.exists():
+        previous = json.loads(path.read_text())
+        if previous.get("spec_sha256") == spec_sha:
+            registry = previous
+    for row in results:
+        if row.get("runtime_fit"):
+            registry["fits"][Path(row["path"]).stem] = {**row["runtime_fit"], "authored_meshy_sha256": row["sha256"]}
+    if not registry["fits"]:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(registry, indent=2) + "\n")
+    # A preloaded GDScript data resource is exported by Godot automatically.
+    # The fit owner remains kart_production_vehicle; this only provides the
+    # original measured boxes so a real opening cannot resize the entire car.
+    text = ('extends RefCounted\n## Generated original fit boxes for authored driver openings.\n'
+            + 'const REVISION: String = ' + json.dumps(registry["revision"]) + '\n'
+            + 'const ENTRIES: Dictionary = ' + json.dumps(registry["fits"], indent="\t") + '\n\n'
+            + 'static func for_design(design: String) -> Dictionary:\n'
+            + '\tvar entry: Dictionary = ENTRIES.get(design, {})\n'
+            + '\tif entry.is_empty():\n\t\treturn {}\n'
+            + '\treturn {"target_box": AABB(_vector(entry.target_min), _vector(entry.target_size)),\n'
+            + '\t\t"source_box": AABB(_vector(entry.source_min), _vector(entry.source_size)), "revision": REVISION}\n\n'
+            + 'static func _vector(values: Array) -> Vector3:\n'
+            + '\treturn Vector3(float(values[0]), float(values[1]), float(values[2]))\n')
+    script = output_root / "scripts/games/kart_driver_fit_bounds.gd"
+    script.parent.mkdir(parents=True, exist_ok=True)
+    script.write_text(text)
+
+
 def build_asset(source_root, output_root, design, category, spec, spec_sha):
+    if "platform_volumes" in spec:
+        platform = spec["platform_of"][design]
+        tail = {key: spec[key] for key in ("vertices", "faces", "planes")}
+        spec = {**spec, "volumes": [tail] + spec["platform_volumes"][platform],
+                "freeze_original_fit": category == "meshy"}
     relative = Path("assets/kart/production") / category / (design + ".glb")
     source = source_root / relative
     expected = spec["asset_sha256"].get("res://" + relative.as_posix())
@@ -371,6 +464,7 @@ def build_asset(source_root, output_root, design, category, spec, spec_sha):
         return {"path": relative.as_posix(), "status": "already_authored", "sha256": asset.sha256}
     if asset.sha256 != expected:
         raise ValueError("Original asset hash mismatch: " + str(relative))
+    runtime_fit = original_fit_boxes(asset, source_root, design, spec) if spec.get("freeze_original_fit", False) else None
     bpy.ops.wm.read_factory_settings(use_empty=True)
     transforms = node_transforms(asset.document)
     selected = {}
@@ -393,8 +487,11 @@ def build_asset(source_root, output_root, design, category, spec, spec_sha):
     revision = {"revision": spec["revision"], "source_sha256": asset.sha256,
                 "spec_sha256": spec_sha, "panel_thickness_m": 0.004,
                 "solid_rim_bevel_m": 0.002 if category == "fleet" else 0.0,
+                "clearance_volumes": [volume.get("id", "tail_passage") for volume in spec.get("volumes", [spec])],
                 "generator_sha256": generator_sha, "geometry_writer_sha256": writer_sha,
                 "authoring_engine": "Blender " + bpy.app.version_string}
+    if runtime_fit is not None:
+        revision["runtime_fit"] = runtime_fit
     output = output_root / relative
     # Author to a sibling staging file. An interrupted or rejected export never
     # replaces a usable source asset.
@@ -404,6 +501,8 @@ def build_asset(source_root, output_root, design, category, spec, spec_sha):
     row = {"path": relative.as_posix(), "status": "authored", "source_sha256": asset.sha256,
            "sha256": result.sha256, "images_preserved_exactly": True, "materials_preserved_exactly": True,
            "meshes": meshes}
+    if runtime_fit is not None:
+        row["runtime_fit"] = runtime_fit
     print(json.dumps(row), flush=True)
     return row
 
@@ -414,9 +513,10 @@ def main():
     parser.add_argument("--output-root", type=Path, default=ROOT)
     parser.add_argument("--only", action="append")
     parser.add_argument("--category", action="append", choices=("fleet", "meshy"))
+    parser.add_argument("--spec", type=Path, default=ROOT / SPEC_PATH)
     parser.add_argument("--report", type=Path, default=ROOT / "evidence/quality_refresh/tail_passage_build.json")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    raw = (ROOT / SPEC_PATH).read_bytes()
+    raw = args.spec.read_bytes()
     spec = json.loads(raw)
     spec_sha = hashlib.sha256(raw).hexdigest()
     designs = args.only or spec["designs"]
@@ -438,6 +538,7 @@ def main():
               "remaining": "Re-import and capture the exported GLBs with the actual production adapter; check all tail poses, surfaces, contained volume and race-camera images."}
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2) + "\n")
+    write_runtime_fit(args.output_root, spec, spec_sha, results)
     if failures:
         raise SystemExit(1)
 

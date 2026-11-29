@@ -2,9 +2,9 @@
 """Prepare an isolated, dependency-scoped Godot project for a concrete test.
 
 It preserves each existing res:// path and source byte. It follows literal
-resource references without rewriting scripts, supplies no mock resources, and
-does not copy application autoloads. Tests that need an autoload must use the
-complete project. The dependency manifest makes the limited scope explicit.
+resource references without rewriting scripts and supplies no mock resources.
+By default it omits application autoloads; --project-settings preserves the exact
+application settings and real autoloads. The manifest makes either scope explicit.
 """
 
 from __future__ import annotations
@@ -29,6 +29,8 @@ def main() -> None:
     parser.add_argument("--entry", action="append", required=True)
     parser.add_argument("--asset-prefix", action="append", default=[])
     parser.add_argument("--asset", action="append", default=[])
+    parser.add_argument("--project-settings", action="store_true",
+                        help="Use the exact source project.godot, including real autoloads; no substitute singletons")
     args = parser.parse_args()
     root = args.root.resolve()
     output = args.output.resolve()
@@ -38,6 +40,9 @@ def main() -> None:
         parser.error("Choose a fresh harness directory; existing evidence is preserved")
     output.mkdir(parents=True, exist_ok=True)
     pending = list(args.entry) + list(args.asset)
+    project_text = (root / "project.godot").read_text() if args.project_settings else ""
+    if project_text:
+        pending.extend(re.findall(r'["\']\*?res://([^"\'\n]+)["\']', project_text))
     for prefix in args.asset_prefix:
         directory = (root / prefix).resolve()
         if root not in directory.parents or not directory.is_dir():
@@ -78,13 +83,18 @@ def main() -> None:
         if sidecar.is_file():
             pending.append(relative + ".import")
         files.append({"path": relative, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)})
-    (output / "project.godot").write_text(
-        'config_version=5\n\n[application]\nconfig/name="LUMO isolated source test"\n'
-        '\n[editor]\nimport/use_multiple_threads=false\n'
-        '\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n'
-    )
+    if project_text:
+        (output / "project.godot").write_text(project_text)
+    else:
+        (output / "project.godot").write_text(
+            'config_version=5\n\n[application]\nconfig/name="LUMO isolated source test"\n'
+            '\n[editor]\nimport/use_multiple_threads=false\n'
+            '\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n'
+        )
     manifest = {
-        "scope": "Dependency-scoped test project; no application autoloads or replaced game code",
+        "scope": ("Dependency-scoped test project with exact application settings and real autoloads; no replaced game code"
+                  if project_text else "Dependency-scoped test project; no application autoloads or replaced game code"),
+        "source_project_settings_sha256": hashlib.sha256(project_text.encode()).hexdigest() if project_text else None,
         "source": str(root), "entries": args.entry, "files": sorted(files, key=lambda item: item["path"]),
         "unresolved_literals": sorted(missing),
     }

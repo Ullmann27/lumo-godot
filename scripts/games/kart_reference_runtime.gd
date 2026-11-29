@@ -231,6 +231,12 @@ func advance_race(game: Variant, delta: float) -> void:
 	if not is_instance_valid(game.player) or game.paused:
 		return
 	LIGHTING.update(world, float(game.distance), delta)
+	if is_instance_valid(game.kart_audio):
+		var selected_score: String = game.kart_audio.update_reference_course(world)
+		if not selected_score.is_empty():
+			evidence.append({"event": "course_music_transition", "actor": -1,
+				"time": game.elapsed, "distance": game.previous_road_distance, "score": selected_score,
+				"crossfade_seconds": 1.2, "audio_output_measured": false})
 	var seconds: float = float(game.elapsed)
 	_update_water_visuals(seconds)
 	if is_instance_valid(shark):

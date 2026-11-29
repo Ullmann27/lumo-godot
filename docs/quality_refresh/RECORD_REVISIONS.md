@@ -10,11 +10,16 @@ um drei getrennte Felder:
 | `physics_revision` | Gemeinsame Handlingregel, aktuell `p20261129-r2` für die zeitabhängig exponentielle Haftungsantwort. |
 | `track_revision` | Kompatibilitätsschlüssel für Bestzeiten und Geister: Physikrevision allein oder `c<course_revision>_<physics_revision>`. |
 
-Winter-Sprint und Dschungel erhalten ausdrücklich die Kursrevision
-`20261129-r2`. Die beiden Referenzstrecken übernehmen ihre im gemeinsamen
-Kursplan erklärte Revision. Weitere mechanische Änderungen sind anhand des
-tatsächlichen Vorher-/Nachher-Plans zuzuordnen; ein reiner Materialwechsel
-erzeugt keine erfundene Änderung des Streckenverlaufs.
+Ein tatsächlicher Vorher-/Nachhervergleich der 18 bestehenden Welten belegt
+geänderte Kicker, Beschleunigungsfelder oder Engstellen auf genau 16 Strecken.
+Sie erhalten ausdrücklich die Kursrevision `20261129-r2`: Sonnenhafen,
+Himmelsinseln, Hologramm-City, Crystal Canyon, Jungle Temple, Candy Cloud,
+Volcano Night, Winter-Sprint, Galaxy Ringway, Desert Drift, Learning Lab,
+Dschungel, Windwerk, Vulkanexpress, Wolkensturm und Kristallflut.
+Zauberwald und Riesengarten behalten ihre bisherige Kursrevision.
+Die beiden Referenzstrecken übernehmen ihre im gemeinsamen Kursplan erklärte
+Revision. Ein reiner Materialwechsel erzeugt keine erfundene Änderung des
+Streckenverlaufs.
 
 ## Beste Zeiten und Geister bleiben erhalten
 
@@ -44,7 +49,7 @@ für einen neuen gültigen Geist gesperrt.
 ## Prüfung
 
 `scripts/tests/kart_record_revision_regression.gd` hat in Godot
-`4.6.3.stable.official.7d41c59c4` tatsächlich **268 Prüfungen** bestanden.
+`4.6.3.stable.official.7d41c59c4` tatsächlich **306 Prüfungen** bestanden.
 Der Test verwendet die tatsächliche Records-Klasse mit einer ausschließlich
 für diesen Lauf erzeugten Datei. Er speichert alte Daten, schreibt einen
 gültigen Rekord unter der neuen Revision und lädt beide Generationen erneut.
@@ -55,7 +60,15 @@ Die Anwendung behält ohne ausdrücklich injizierten Testpfad ihre bisherige
 Datei `user://kart_holographic_records.cfg`. Die Testdatei wird anschließend
 entfernt; ein vorhandener Nutzerspielstand wird dabei nicht bearbeitet.
 
-Der lokale Bericht `evidence/record_revisions.json` dokumentiert diesen
-Quellen- und Persistenztest. Die tatsächliche Wiederaufnahme innerhalb
-der vollständigen Rennszene benötigt zusätzlich deren Laufzeitprüfung.
-Dieser Bericht enthält keine Aussage über Grafikqualität oder Geräte-FPS.
+Der Bericht `evidence/record_revisions.json` dokumentiert den vorherigen
+268-Prüfungen-Stand. Nach der Erweiterung wurde der Test zweimal tatsächlich
+mit 306 erfolgreichen Prüfungen ausgeführt. Die Ausführungsumgebung ging vor
+dem Hochladen seines neuen Rohberichts verloren.
+`evidence/record_revisions_306_recovery_summary.json` ist deshalb ausdrücklich
+eine aus den sichtbaren Werkzeugausgaben übertragene Zusammenfassung und kein
+vorgeblicher Originalbericht. Der nachfolgende vollständige CI-Lauf muss den
+aktuellen Quellenstand erneut prüfen.
+
+Die tatsächliche Wiederaufnahme innerhalb der vollständigen Rennszene benötigt
+zusätzlich deren Laufzeitprüfung. Diese Berichte enthalten keine Aussage über
+Grafikqualität oder Geräte-FPS.
