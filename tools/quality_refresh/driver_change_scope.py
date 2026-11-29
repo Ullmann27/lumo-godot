@@ -21,7 +21,7 @@ SEEDS = (
 )
 RESOURCE = re.compile(r"res://([^\s\"'\)\]\}]+)")
 PREFIXES = (
-    "assets/", "scenes/characters/", "scripts/characters/",
+    "assets/characters/", "scenes/characters/", "scripts/characters/",
     "scripts/tests/helpers/", "tools/lumo_kart_art/",
     "scripts/games/kart_vehicle", "scripts/games/kart_production_",
     "scripts/games/kart_lumo_", "scripts/games/kart_driver_",
@@ -65,6 +65,19 @@ def driver_workflow_inputs(source: str) -> str:
     return source.split("\njobs:\n", 1)[0] + driver
 
 
+def is_driver_input(path: str, dependencies: set[str]) -> bool:
+    """Match the measured fixture, including dynamically selected hull files.
+
+    Track GLBs and unrelated world shaders cannot change this standalone kart
+    fixture. Literal resources still win over that separation, and a change to
+    any driver source/loader or shared execution setting always schedules it.
+    """
+    if path in dependencies or path in ALWAYS or path.startswith(PREFIXES):
+        return True
+    return (path.startswith("assets/kart/production/")
+            and not path.startswith("assets/kart/production/tracks/"))
+
+
 def main() -> None:
     dependencies = source_dependencies()
     event_path = os.environ.get("GITHUB_EVENT_PATH")
@@ -88,8 +101,7 @@ def main() -> None:
                 subprocess.run(["git", "fetch", "--depth=1", "origin", before],
                                cwd=ROOT, check=True, timeout=120)
             changed = git("diff", "--name-only", before, current).splitlines()
-            relevant = [path for path in changed if path in dependencies or path in ALWAYS
-                        or path.startswith(PREFIXES)]
+            relevant = [path for path in changed if is_driver_input(path, dependencies)]
             workflow = ".github/workflows/lumo-kart-reference-quality.yml"
             if workflow in changed:
                 previous_workflow = git("show", before + ":" + workflow)

@@ -6,6 +6,7 @@ const RAMP = preload("res://scripts/games/track_pieces/kart_ramp_piece.gd")
 const ASPHALT = preload("res://assets/shaders/kart_reference_asphalt.gdshader")
 const STONE_SHADER = preload("res://assets/shaders/kart_reference_stone.gdshader")
 const BAY_VISUALS = preload("res://scripts/games/kart_reference_bay_visuals.gd")
+const MOUNTAIN = preload("res://scripts/games/kart_reference_mountain_world.gd")
 const ARCHITECTURE = preload("res://scripts/games/kart_reference_architecture.gd")
 const LIGHTING = preload("res://scripts/games/kart_reference_light_profile.gd")
 const WATER = preload("res://assets/shaders/kart_reference_water.gdshader")
@@ -989,18 +990,7 @@ static func _mine(world, data: Dictionary) -> void:
 			var hut: Vector3 = p + basis.x * (half + 32.0)
 			_mining_hut(world, hut, basis)
 	_loop_supports(world, data.loop)
-	for index in range(18):
-		var d: float = lerpf(float(e[9]), float(data.length), (float(index) + 0.4) / 18.0)
-		var p: Vector3 = world.position_at(d, -60.0 - float(index % 4) * 12.0)
-		if not world._near_road(p, 20.0):
-			world._prop("mountain", p - Vector3.UP * 35.0, Vector3(90, 110 + index % 4 * 12, 100), Color("66817a"))
-			if index % 3 == 0:
-				_mining_hut(world, p + Vector3.UP * 15.0, world.frame(d))
-	for d: float in [60.0, 115.0, float(e[9]) + 120.0, float(e[10]) - 70.0]:
-		var at: Vector3 = world.position_at(d, -32.0)
-		_island_cliff(world, at, 25.0)
-		world._prop("fir", at + Vector3.UP * 0.03, Vector3(4, 14, 4), Color("407a60"))
-	_waterfall(world, float(e[9]) + 90.0, -1.0, 45.0)
+	MOUNTAIN.build(world, data)
 	for d: float in [200.0, float(data.precision_jump.gap_end) + 8.0, float(e[7]) + 70.0]:
 		var light := OmniLight3D.new()
 		light.name = "MineLandmarkWarmLight"
