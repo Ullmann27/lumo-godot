@@ -6,10 +6,40 @@
   "source_head_sha": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
   "selections": [
     {
-      "motif": "apex_water",
-      "artifact_id": 15328879529,
-      "artifact_name": "LUMO-KART-REFERENCE-apex_lagune-46306611283",
-      "png": "captures/apex_lagune_water.png"
+      "motif": "legacy_bergwelt_mechanic",
+      "artifact_id": 15329171822,
+      "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
+      "png": "legacy/bergwelt_catalog_mechanic.png"
+    },
+    {
+      "motif": "legacy_candy_cloud_mechanic",
+      "artifact_id": 15329171822,
+      "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
+      "png": "legacy/candy_cloud_catalog_mechanic.png"
+    },
+    {
+      "motif": "legacy_holo_city_mechanic",
+      "artifact_id": 15329171822,
+      "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
+      "png": "legacy/holo_city_catalog_mechanic.png"
+    },
+    {
+      "motif": "legacy_jungle_emerald_3600_mechanic",
+      "artifact_id": 15329171822,
+      "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
+      "png": "legacy/jungle_emerald_3600_catalog_mechanic.png"
+    },
+    {
+      "motif": "legacy_jungle_temple_mechanic",
+      "artifact_id": 15329171822,
+      "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
+      "png": "legacy/jungle_temple_catalog_mechanic.png"
+    },
+    {
+      "motif": "legacy_kristallflut_2800_mechanic",
+      "artifact_id": 15329171822,
+      "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
+      "png": "legacy/kristallflut_2800_catalog_mechanic.png"
     }
   ]
 }
