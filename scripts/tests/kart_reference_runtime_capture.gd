@@ -56,6 +56,7 @@ func _run() -> void:
 	match part:
 		"apex_lagune", "tiefenrausch":
 			await _race(part)
+			await _reference_views(part)
 		"legacy":
 			for id: String in TRACKS.IDS:
 				if id not in COURSES.IDS:
@@ -284,9 +285,35 @@ func _pose(at: float, lane: float, speed: float, seconds: float = 0.0) -> void:
 	game._update_camera(STEP, true)
 
 
+func _reference_views(id: String) -> void:
+	# Staged review images remain separate from the uninterrupted race video.
+	game.finished = false
+	game.finish_cine_left = 0.0
+	game.racing = true
+	game.paused = false
+	game.modal.hide()
+	var cameras: Array[Dictionary] = []
+	for motif: Dictionary in RULES.data(game.world).get("camera_motifs", []):
+		var d: float = float(motif.distance)
+		_pose(d, 0.0, 0.0, 0.6)
+		game.reference_runtime.advance_race(game, STEP)
+		await _capture("reference_" + str(motif.ref) + "_race_camera")
+		var chase: Transform3D = game.camera.transform
+		var frame: Basis = game.world.frame(d)
+		var focus: Vector3 = game.player.position + frame.y * 1.0
+		game.camera.position = focus + frame.z * 10.0 + frame.x * 6.0 + frame.y * 5.5
+		game.camera.look_at(game.race_root.to_global(focus - frame.z * 6.0), frame.y)
+		await _capture("reference_" + str(motif.ref) + "_review_camera")
+		cameras.append({"ref": motif.ref, "road_distance": d,
+			"race_camera": chase, "review_camera": game.camera.transform,
+			"classification": "staged engine view; not a driven success-state proof"})
+	_write(output.path_join(id + "_reference_cameras.json"), {"views": cameras})
+
+
 func _states() -> void:
 	for entry: Dictionary in [
 		{"name": "precision_valid", "speed": 42.0, "lane": 0.0, "expected": PRECISION.LANDING_ZONE},
+		{"name": "precision_valid_offset", "speed": 39.0, "lane": -1.6, "expected": PRECISION.LANDING_ZONE},
 		{"name": "precision_short", "speed": 18.0, "lane": 0.0, "expected": PRECISION.LANDING_SHORT},
 		{"name": "precision_long", "speed": 75.0, "lane": 0.0, "expected": PRECISION.LANDING_LONG},
 		{"name": "precision_side", "speed": 42.0, "lane": 6.4, "expected": PRECISION.LANDING_SIDE}]:

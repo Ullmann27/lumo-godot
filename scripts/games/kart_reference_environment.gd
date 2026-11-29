@@ -676,6 +676,12 @@ static func _mine(world, data: Dictionary) -> void:
 
 
 static func _cavern(world, begin: float, end: float, half: float, height: float) -> void:
+	var course: Dictionary = world.get_meta(COURSES.META)
+	var spiral_end: float = float(course.segment_ends[4])
+	# A 190m-wide tube wound around a 65m spiral intersects itself and its
+	# other decks. Build one shared chamber for the whole spiral instead.
+	_spiral_chamber(world, begin, spiral_end)
+	begin = spiral_end + 82.0
 	var tool: SurfaceTool = _new_surface()
 	var count: int = ceili((end - begin) / 70.0)
 	for index in range(count):
@@ -694,6 +700,72 @@ static func _cavern(world, begin: float, end: float, half: float, height: float)
 			var bd: Vector3 = world.position_at(b) + bb.x * cos(t0) * (half + offset_b) + Vector3.UP * (sin(t0) * height - 35.0)
 			_quad(tool, aa, ab, bc, bd, (-ba.x * cos((t0 + t1) * 0.5) - Vector3.UP * sin((t0 + t1) * 0.5)).normalized())
 	_mesh(world, "GreatMineCavern", tool, _material(Color("354655"), 0.95))
+
+
+static func _spiral_chamber(world, begin: float, end: float) -> void:
+	var centre := Vector3.ZERO
+	var lower: float = INF
+	var upper: float = -INF
+	for index in range(128):
+		var point: Vector3 = world.position_at(lerpf(begin, end, float(index) / 127.0))
+		centre += point
+		lower = minf(lower, point.y)
+		upper = maxf(upper, point.y)
+	centre /= 128.0
+	var radius: float = 0.0
+	for index in range(128):
+		var point: Vector3 = world.position_at(lerpf(begin, end, float(index) / 127.0))
+		radius = maxf(radius, Vector2(point.x - centre.x, point.z - centre.z).length())
+	radius += 70.0
+	var floor_y: float = lower - 110.0
+	var wall_y: float = upper + 28.0
+	var roof_y: float = upper + 82.0
+	var wall: SurfaceTool = _new_surface()
+	var roof: SurfaceTool = _new_surface()
+	var portals: Array[Vector3] = []
+	for index in range(ceili(float(world.length) / 8.0)):
+		var point: Vector3 = world.position_at(float(index) * 8.0)
+		var radial: float = Vector2(point.x - centre.x, point.z - centre.z).length()
+		if absf(radial - radius) < 28.0 and point.y < wall_y:
+			portals.append(point)
+	for arc in range(64):
+		var a: float = TAU * float(arc) / 64.0
+		var b: float = TAU * float(arc + 1) / 64.0
+		var radial_a := Vector3(cos(a), 0.0, sin(a))
+		var radial_b := Vector3(cos(b), 0.0, sin(b))
+		var ra: float = radius + 4.0 * sin(a * 7.0) + 2.0 * sin(a * 17.0)
+		var rb: float = radius + 4.0 * sin(b * 7.0) + 2.0 * sin(b * 17.0)
+		for band in range(16):
+			var y0: float = lerpf(floor_y, wall_y, float(band) / 16.0)
+			var y1: float = lerpf(floor_y, wall_y, float(band + 1) / 16.0)
+			var middle: Vector3 = centre + (radial_a * ra + radial_b * rb) * 0.5
+			middle.y = (y0 + y1) * 0.5
+			var opening: bool = false
+			for portal: Vector3 in portals:
+				if Vector2(middle.x - portal.x, middle.z - portal.z).length() < 26.0 and middle.y > portal.y - 12.0 and middle.y < portal.y + 28.0:
+					opening = true
+					break
+			if opening:
+				continue
+			_quad(wall, Vector3(centre.x + radial_a.x * ra, y0, centre.z + radial_a.z * ra),
+				Vector3(centre.x + radial_b.x * rb, y0, centre.z + radial_b.z * rb),
+				Vector3(centre.x + radial_b.x * rb, y1, centre.z + radial_b.z * rb),
+				Vector3(centre.x + radial_a.x * ra, y1, centre.z + radial_a.z * ra), -(radial_a + radial_b).normalized())
+		# A small intentional skylight remains at the top. No spiralling
+		# duplicate ceilings cross any of the two driving decks.
+		for ring in range(8):
+			var outer: float = lerpf(1.0, 0.12, float(ring) / 8.0)
+			var inner: float = lerpf(1.0, 0.12, float(ring + 1) / 8.0)
+			var y_outer: float = lerpf(wall_y, roof_y, sin((1.0 - outer) * PI * 0.5))
+			var y_inner: float = lerpf(wall_y, roof_y, sin((1.0 - inner) * PI * 0.5))
+			_quad(roof, Vector3(centre.x + radial_a.x * ra * outer, y_outer, centre.z + radial_a.z * ra * outer),
+				Vector3(centre.x + radial_b.x * rb * outer, y_outer, centre.z + radial_b.z * rb * outer),
+				Vector3(centre.x + radial_b.x * rb * inner, y_inner, centre.z + radial_b.z * rb * inner),
+				Vector3(centre.x + radial_a.x * ra * inner, y_inner, centre.z + radial_a.z * ra * inner), Vector3.DOWN)
+	_mesh(world, "SharedSpiralChamberWalls", wall, _material(Color("354b59"), 0.96))
+	_mesh(world, "SharedSpiralChamberRoof", roof, _material(Color("29404d"), 0.97))
+	world.set_meta("reference_spiral_chamber", {"centre": centre, "radius": radius,
+		"floor": floor_y, "wall_top": wall_y, "roof": roof_y, "source_begin": begin, "source_end": end})
 
 
 static func _mining_hut(world, at: Vector3, basis: Basis) -> void:

@@ -13,6 +13,8 @@ uniform float surface_grit : hint_range(0.0, 1.0) = 0.0;
 // Course identity: 0 asphalt, 1 forest path, 2 stone slabs, 3 sand, 4 snow and
 // ice, 5 basalt with lava cracks, 6 star glass, 7 laboratory tiles.
 uniform int surface_style = 0;
+// Winter's real low-grip zones are explicit road meshes, not noise patches.
+uniform bool authored_ice_only = false;
 uniform vec4 detail_tint : source_color = vec4(0.5, 0.5, 0.5, 1.0);
 // 1 keeps the surface colour readable instead of mirroring the sky.
 uniform float surface_matte : hint_range(0.0, 1.0) = 0.0;
@@ -115,7 +117,7 @@ void fragment() {
 			themed_roughness = 0.95;
 		} else if (surface_style == 4) {
 			// Packed snow, tyre grooves and glossy blue ice sheets.
-			float ice = smoothstep(0.56, 0.74, value_noise(UV * 0.28 + vec2(7.3, 1.9)));
+			float ice = authored_ice_only ? 0.0 : smoothstep(0.56, 0.74, value_noise(UV * 0.28 + vec2(7.3, 1.9)));
 			float groove = rut * (0.6 + 0.4 * sin(UV.x * 18.0));
 			themed = road_tint.rgb * (0.90 + broad * 0.12) * (1.0 - groove * 0.11);
 			themed = mix(themed, detail_tint.rgb, ice * 0.58);

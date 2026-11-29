@@ -2086,9 +2086,18 @@ func _physics_process(delta: float) -> void:
 		# Bound physical travel, not the wall clock: every elapsed second is
 		# simulated. This preserves swept lips, collisions and ordered gates at
 		# x5, including a 100-ms rendering hitch, without accepting teleports.
-		var maximum: float = maxf(absf(speed), REFERENCE_RULES.reference_speed(kart_factors) * 5.0)
+		var maximum: float = maxf(absf(speed), physical_velocity.length())
+		var acceleration_bound: float = POWERTRAIN.acceleration(kart_factors, false) * BOOST_ACCELERATION_MULTIPLIER
+		if not spatial_flight.is_empty():
+			maximum = maxf(maximum, (spatial_flight.velocity as Vector3).length())
 		for rival: LumoRaceKart in opponents:
 			maximum = maxf(maximum, absf(rival.motion_speed))
+			var flight: Variant = rival.get_meta(RIVAL_FLIGHT.STATE_KEY) if rival.has_meta(RIVAL_FLIGHT.STATE_KEY) else null
+			if flight is Dictionary and bool(flight.get("spatial", false)) and bool(flight.get("active", false)):
+				maximum = maxf(maximum, (flight.velocity as Vector3).length())
+		# Bound this frame's possible acceleration/contact impulse. Normal road
+		# driving remains one tick; x5 and delayed frames receive smaller steps.
+		maximum += acceleration_bound * delta + CONTACT_IMPULSE * 2.0 + 18.0 * delta
 		var steps: int = maxi(1, ceili(delta / REFERENCE_RULES.simulation_step(maximum)))
 		for _step in range(steps):
 			_race_physics_step(delta / float(steps))

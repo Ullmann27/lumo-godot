@@ -13,6 +13,11 @@ const SNOW_ICE: int = 4
 const BASALT_LAVA: int = 5
 const STAR_GLASS: int = 6
 const LAB_TILES: int = 7
+## The contact rule consumes the same resolved pieces that build the visible
+## ice. No random shader patch changes grip and no actor receives an exemption.
+const ICE_GRIP_FACTOR: float = 0.18
+const PIECES_META: StringName = &"track_pieces"
+const SURFACE_REVISION: String = "20261129-ice-1"
 
 ## tint: main colour, detail: second colour of the style, marking: lane paint
 ## that stays readable on this ground, matte: asphalt only.
@@ -66,6 +71,61 @@ static func apply(material: ShaderMaterial, track_id: String) -> void:
 	material.set_shader_parameter("detail_tint", entry.detail)
 	material.set_shader_parameter("surface_style", int(entry.style))
 	material.set_shader_parameter("surface_matte", float(entry.matte))
+	material.set_shader_parameter("authored_ice_only", track_id == "winter_sprint")
+
+
+## One authored lane choice on Winter-Sprint. The surrounding 156–434 m
+## corridor was checked against the integrated action, thrill and passage plan.
+## The icy inside lane keeps its speed but resists abrupt direction changes;
+## the broad packed-snow lane on the right retains normal grip.
+static func authored_markers(world) -> Array:
+	if str(world.track_id) != "winter_sprint":
+		return []
+	return [{"name": "WinterIceLane", "type": "hazard_zone", "distance": 360.0,
+		"lane": -2.65, "params": {"kind": "ice", "length": 40.0, "width": 4.2,
+			"grip_factor": ICE_GRIP_FACTOR, "warning_lead_m": 120.0,
+			"warning_speed_mps": 75.0, "safe_lane": 2.5,
+			"warning_text": "EIS LINKS\nRechts sicher", "authored_surface": true}}]
+
+
+## Kept separate from the piece's own placement check: spectacle planning must
+## leave this authored run-up, ice band and recovery corridor available.
+static func reserved_ranges(world) -> Array:
+	var result: Array = []
+	for marker: Dictionary in authored_markers(world):
+		result.append(Vector2(float(marker.distance) - float(marker.params.warning_lead_m),
+			float(marker.distance) + float(marker.params.length) + 20.0))
+	return result
+
+
+## Surface contact is a property of the resolved road, shared by human and AI.
+## Call only for grounded vehicles. A rejected/unbuilt marker cannot affect grip.
+static func get_surface_grip(world, distance: float, lateral: float, _actor: int = -1) -> float:
+	var result: float = 1.0
+	for piece: Dictionary in world.get_meta(PIECES_META, []):
+		if str(piece.get("type", "")) != "hazard_zone":
+			continue
+		var params: Dictionary = piece.get("params", {})
+		if str(params.get("kind", "")) != "ice":
+			continue
+		if distance < float(piece.start) or distance > float(piece.end):
+			continue
+		if absf(lateral - float(piece.lane)) > float(params.width) * 0.5:
+			continue
+		result = minf(result, clampf(float(params.get("grip_factor", ICE_GRIP_FACTOR)), 0.05, 1.0))
+	return result
+
+
+## Exact exponential response for a constant steering target over this step.
+## The response time is measured in seconds, not in number of physics ticks.
+## This is the only ice-direction integrator; TrackPieces.race_tick is HUD-only
+## for ice, so player and rivals cannot accidentally stack different effects.
+static func blend_velocity(previous: Vector3, target: Vector3, base_rate: float,
+	grip_factor: float, delta: float) -> Vector3:
+	if delta <= 0.0:
+		return previous
+	var rate: float = maxf(base_rate, 0.0) * clampf(grip_factor, 0.0, 1.0)
+	return previous.lerp(target, 1.0 - exp(-rate * delta))
 
 
 ## Kulissen-Paket: Pfuetzen/Naesse je Strecke (0 trocken .. 1 nass nach Regen).
