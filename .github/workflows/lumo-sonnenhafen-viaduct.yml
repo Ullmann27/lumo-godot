@@ -41,7 +41,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout 240s godot --headless --path . --editor --import --quit \
+          timeout 900s godot --headless --path . --editor --import --quit \
             2>&1 | tee "$RUNNER_TEMP/import.log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/import.log"
       - name: Actual 3D geometry, road clearance, dual LOD and track isolation

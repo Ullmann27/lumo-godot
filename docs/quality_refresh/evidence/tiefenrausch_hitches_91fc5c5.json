@@ -1,0 +1,724 @@
+{
+	"adapter": "",
+	"capture_camera": "gameplay chase; separately labelled reference and rival review views",
+	"device_performance_measured": false,
+	"display_server": "headless",
+	"engine": {
+		"build": "official",
+		"hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+		"hex": 263683,
+		"major": 4,
+		"minor": 6,
+		"patch": 3,
+		"status": "stable",
+		"string": "4.6.3-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"fold7_60fps": "NOT_MEASURED",
+	"graphics_profile": "high",
+	"image_capture_available": false,
+	"input_source": "deterministic test driver; no human playtest",
+	"os": "Linux",
+	"part": "tiefenrausch_hitches",
+	"passed": true,
+	"project_default_rendering_method": "forward_plus",
+	"rendered_frame_observations": [],
+	"rendering_driver": "vulkan",
+	"rendering_method": "forward_plus",
+	"resolution": [
+		1280,
+		720
+	],
+	"runs": [
+		{
+			"checkpoints": 16,
+			"device_performance": "NOT_MEASURED",
+			"difficulty": "flott",
+			"driver": "fox",
+			"events": [
+				{
+					"actor": -1,
+					"audio_output_measured": false,
+					"crossfade_seconds": 1.2,
+					"distance": 252.91076230281,
+					"event": "course_music_transition",
+					"score": "crystal_canyon",
+					"time": 6.09999999999998
+				},
+				{
+					"actor": 4,
+					"event": "rival_spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00101470947265625,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8373)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.000916)"
+					},
+					"origin": "(484.6152, -23.465, -121.8361)",
+					"time": 29.9833333333329,
+					"velocity": "(38.8623, 8.530749, -0.000916)"
+				},
+				{
+					"event": "spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": 0.0303497314453125,
+						"longitudinal": 0.28363037109375,
+						"position": "(536.3989, -27.965, -121.806)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32778612350482,
+						"velocity": "(39.0, -15.33918, 0.024247)"
+					},
+					"origin": "(484.6152, -23.465, -121.8382)",
+					"time": 30.5499999999995,
+					"velocity": "(39.0, 8.560975, 0.024247)"
+				},
+				{
+					"actor": 2,
+					"event": "rival_spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.0009765625,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8373)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.000916)"
+					},
+					"origin": "(484.6152, -23.465, -121.8361)",
+					"time": 30.7999999999995,
+					"velocity": "(38.8623, 8.530749, -0.000916)"
+				},
+				{
+					"actor": 4,
+					"actual_position": "(536.1143, -27.965, -121.8373)",
+					"classification": "ziel",
+					"error_m": 0.0001220703125,
+					"event": "rival_spatial_landing",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00101470947265625,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8373)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.000916)"
+					},
+					"time": 31.2999999999995
+				},
+				{
+					"actor": 0,
+					"event": "rival_spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00290679931640625,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8392)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.002747)"
+					},
+					"origin": "(484.6152, -23.465, -121.8356)",
+					"time": 31.8666666666661,
+					"velocity": "(38.8623, 8.530749, -0.002747)"
+				},
+				{
+					"actual_position": "(536.3994, -27.965, -121.8059)",
+					"classification": "ziel",
+					"event": "spatial_landing",
+					"launch_forecast": {
+						"classification": "ziel",
+						"lateral": 0.0303497314453125,
+						"longitudinal": 0.28363037109375,
+						"position": "(536.3989, -27.965, -121.806)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32778612350482,
+						"velocity": "(39.0, -15.33918, 0.024247)"
+					},
+					"time": 31.8833333333328
+				},
+				{
+					"actor": 3,
+					"event": "rival_spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00104522705078125,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8373)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.000916)"
+					},
+					"origin": "(484.6152, -23.465, -121.8361)",
+					"time": 32.0666666666661,
+					"velocity": "(38.8623, 8.530749, -0.000916)"
+				},
+				{
+					"actor": 2,
+					"actual_position": "(536.1143, -27.965, -121.8373)",
+					"classification": "ziel",
+					"error_m": 0.0001220703125,
+					"event": "rival_spatial_landing",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.0009765625,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8373)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.000916)"
+					},
+					"time": 32.1166666666661
+				},
+				{
+					"actor": 1,
+					"event": "rival_spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00147247314453125,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8378)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.001373)"
+					},
+					"origin": "(484.6152, -23.465, -121.836)",
+					"time": 32.6166666666661,
+					"velocity": "(38.8623, 8.530749, -0.001373)"
+				},
+				{
+					"actor": 0,
+					"actual_position": "(536.1143, -27.965, -121.8392)",
+					"classification": "ziel",
+					"error_m": 0.00006103515625,
+					"event": "rival_spatial_landing",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00290679931640625,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8392)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.002747)"
+					},
+					"time": 33.1999999999994
+				},
+				{
+					"actor": 3,
+					"actual_position": "(536.1143, -27.965, -121.8373)",
+					"classification": "ziel",
+					"error_m": 0.0001220703125,
+					"event": "rival_spatial_landing",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00104522705078125,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8373)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.000916)"
+					},
+					"time": 33.3833333333327
+				},
+				{
+					"actor": 1,
+					"actual_position": "(536.1143, -27.965, -121.8378)",
+					"classification": "ziel",
+					"error_m": 0.0000615101453149691,
+					"event": "rival_spatial_landing",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00147247314453125,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8378)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.001373)"
+					},
+					"time": 33.9499999999994
+				},
+				{
+					"event": "loop_entry",
+					"fraction": 0.0315978433482695,
+					"lateral": 4.1794490814209,
+					"speed": 239.85,
+					"time": 40.9611111111094
+				},
+				{
+					"distance": 2849.74956112428,
+					"event": "loop_exit",
+					"progress": 1.0,
+					"speed": 243.719995818238,
+					"time": 45.2733333333303
+				},
+				{
+					"actor": -1,
+					"audio_output_measured": false,
+					"crossfade_seconds": 1.2,
+					"distance": 3850.09857266702,
+					"event": "course_music_transition",
+					"score": "bergwelt",
+					"time": 58.7499999999956
+				},
+				{
+					"actor": -1,
+					"audio_output_measured": false,
+					"crossfade_seconds": 1.2,
+					"distance": 254.005399621357,
+					"event": "course_music_transition",
+					"score": "crystal_canyon",
+					"time": 110.199999999993
+				},
+				{
+					"actor": 2,
+					"event": "rival_spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00150299072265625,
+						"longitudinal": -2.22314453125,
+						"position": "(533.8921, -27.965, -121.8378)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.30455951479958,
+						"velocity": "(37.77282, -15.19048, -0.001373)"
+					},
+					"origin": "(484.6152, -23.465, -121.836)",
+					"time": 132.333333333328,
+					"velocity": "(37.77282, 8.291595, -0.001373)"
+				},
+				{
+					"actor": 4,
+					"event": "rival_spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00101470947265625,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8373)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.000916)"
+					},
+					"origin": "(484.6152, -23.465, -121.8361)",
+					"time": 133.333333333329,
+					"velocity": "(38.8623, 8.530749, -0.000916)"
+				},
+				{
+					"event": "spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": 0.04241943359375,
+						"longitudinal": 1.60675048828125,
+						"position": "(537.722, -27.965, -121.7939)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.33988344679914,
+						"velocity": "(39.63538, -15.41745, 0.033347)"
+					},
+					"origin": "(484.6152, -23.465, -121.8386)",
+					"time": 133.499999999996,
+					"velocity": "(39.63538, 8.70045, 0.033347)"
+				},
+				{
+					"actor": 2,
+					"actual_position": "(533.8909, -27.965, -121.8378)",
+					"classification": "ziel",
+					"error_m": 0.00115966796875,
+					"event": "rival_spatial_landing",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00150299072265625,
+						"longitudinal": -2.22314453125,
+						"position": "(533.8921, -27.965, -121.8378)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.30455951479958,
+						"velocity": "(37.77282, -15.19048, -0.001373)"
+					},
+					"time": 133.649999999996
+				},
+				{
+					"actor": 4,
+					"actual_position": "(536.1143, -27.965, -121.8373)",
+					"classification": "ziel",
+					"error_m": 0.0001220703125,
+					"event": "rival_spatial_landing",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00101470947265625,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8373)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.000916)"
+					},
+					"time": 134.666666666664
+				},
+				{
+					"actual_position": "(537.7214, -27.965, -121.7938)",
+					"classification": "ziel",
+					"event": "spatial_landing",
+					"launch_forecast": {
+						"classification": "ziel",
+						"lateral": 0.04241943359375,
+						"longitudinal": 1.60675048828125,
+						"position": "(537.722, -27.965, -121.7939)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.33988344679914,
+						"velocity": "(39.63538, -15.41745, 0.033347)"
+					},
+					"time": 134.83333333333
+				},
+				{
+					"actor": 3,
+					"event": "rival_spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.0010528564453125,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8374)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.000916)"
+					},
+					"origin": "(484.6152, -23.465, -121.8361)",
+					"time": 137.483333333333,
+					"velocity": "(38.8623, 8.530749, -0.000916)"
+				},
+				{
+					"actor": 3,
+					"actual_position": "(536.1144, -27.965, -121.8373)",
+					"classification": "ziel",
+					"error_m": 0.00006103515625,
+					"event": "rival_spatial_landing",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.0010528564453125,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8374)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.000916)"
+					},
+					"time": 138.81111111111
+				},
+				{
+					"actor": 0,
+					"event": "rival_spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.0028839111328125,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8392)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.002747)"
+					},
+					"origin": "(484.6152, -23.465, -121.8355)",
+					"time": 139.949999999997,
+					"velocity": "(38.8623, 8.530749, -0.002747)"
+				},
+				{
+					"actor": 0,
+					"actual_position": "(536.1135, -27.965, -121.8392)",
+					"classification": "ziel",
+					"error_m": 0.000915813376195729,
+					"event": "rival_spatial_landing",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.0028839111328125,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8392)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517086916273,
+						"velocity": "(38.8623, -15.32233, -0.002747)"
+					},
+					"time": 141.272222222219
+				},
+				{
+					"actor": 1,
+					"event": "rival_spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00238037109375,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8387)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517095164247,
+						"velocity": "(38.8623, -15.32233, -0.002136)"
+					},
+					"origin": "(484.6152, -23.465, -121.8359)",
+					"time": 141.321428571425,
+					"velocity": "(38.8623, 8.53075, -0.002136)"
+				},
+				{
+					"actor": 1,
+					"actual_position": "(536.1138, -27.965, -121.8393)",
+					"classification": "ziel",
+					"error_m": 0.000815489154774696,
+					"event": "rival_spatial_landing",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.00238037109375,
+						"longitudinal": -0.0008544921875,
+						"position": "(536.1144, -27.965, -121.8387)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.32517095164247,
+						"velocity": "(38.8623, -15.32233, -0.002136)"
+					},
+					"time": 142.644444444442
+				},
+				{
+					"event": "loop_entry",
+					"fraction": 0.859236992367163,
+					"lateral": 4.15725088119507,
+					"speed": 239.85,
+					"time": 143.833333333331
+				},
+				{
+					"distance": 9030.75590878053,
+					"event": "loop_exit",
+					"progress": 1.0,
+					"speed": 243.719786233245,
+					"time": 148.149999999999
+				},
+				{
+					"actor": -1,
+					"audio_output_measured": false,
+					"crossfade_seconds": 1.2,
+					"distance": 3850.25312055904,
+					"event": "course_music_transition",
+					"score": "bergwelt",
+					"time": 160.716666666673
+				}
+			],
+			"finished": true,
+			"hitch_step_interval": 17,
+			"kart": "comet",
+			"kind": "whole_race_input_only",
+			"lap_coordinate_length": 6181.00634765625,
+			"loops_completed": 2,
+			"maximum_progress": 12362.590035981,
+			"measured_peak_mps": 239.721363425255,
+			"measured_peak_ratio": 4.99729569102946,
+			"measured_reference_mps": 47.9702179431915,
+			"physics_owner": "same production controller and bounded internal substeps",
+			"real_movement_metres_excluding_rescues": 13748.7121471744,
+			"recurrent_hitch_seconds": 0.1,
+			"resets": 0,
+			"rivals": [
+				{
+					"distance": 11793.2862184592,
+					"flight_rescues": 0,
+					"kart": "duenenspur",
+					"landings": 2,
+					"loops": 2,
+					"recorded_spatial_launches": 2,
+					"recorded_valid_landings": 2
+				},
+				{
+					"distance": 11694.1740720819,
+					"flight_rescues": 0,
+					"kart": "schneewacht",
+					"landings": 2,
+					"loops": 2,
+					"recorded_spatial_launches": 2,
+					"recorded_valid_landings": 2
+				},
+				{
+					"distance": 12434.2319913618,
+					"flight_rescues": 0,
+					"kart": "kristallfalter",
+					"landings": 2,
+					"loops": 2,
+					"recorded_spatial_launches": 2,
+					"recorded_valid_landings": 2
+				},
+				{
+					"distance": 11997.7738367276,
+					"flight_rescues": 0,
+					"kart": "hafenflitzer",
+					"landings": 2,
+					"loops": 2,
+					"recorded_spatial_launches": 2,
+					"recorded_valid_landings": 2
+				},
+				{
+					"distance": 12390.3751307684,
+					"flight_rescues": 0,
+					"kart": "glutstrom",
+					"landings": 2,
+					"loops": 2,
+					"recorded_spatial_launches": 2,
+					"recorded_valid_landings": 2
+				}
+			],
+			"script_step_ms": {
+				"max": 59.425,
+				"meaning": "CPU time for manually advanced scripted physics and vehicle animation; not rendering FPS",
+				"median": 4.027,
+				"p95": 20.622,
+				"samples": 9597
+			},
+			"sections": {
+				"daylight": {
+					"camera_position": "(487.7024, -74.29335, -1747.849)",
+					"elapsed": 51.749999999996,
+					"road_distance": 3545.64497689464,
+					"screenshot": "tiefenrausch_daylight.png"
+				},
+				"entry": {
+					"camera_position": "(79.47285, 94.555, -0.000037)",
+					"elapsed": 2.58333333333333,
+					"road_distance": 84.2728433238808,
+					"screenshot": "tiefenrausch_entry.png"
+				},
+				"loop": {
+					"camera_position": "(1035.972, -74.40926, -929.4885)",
+					"elapsed": 41.4166666666648,
+					"road_distance": 2565.69915151853,
+					"screenshot": "tiefenrausch_loop.png"
+				},
+				"precision": {
+					"camera_position": "(500.8393, -18.67022, -121.8281)",
+					"elapsed": 31.0833333333328,
+					"road_distance": 1359.07955600794,
+					"screenshot": "tiefenrausch_precision.png"
+				},
+				"return": {
+					"camera_position": "(-60.30326, 56.97444, -1842.841)",
+					"elapsed": 64.666666666662,
+					"road_distance": 4149.30320937492,
+					"screenshot": "tiefenrausch_return.png"
+				},
+				"runout": {
+					"camera_position": "(699.9484, -73.6431, -1380.376)",
+					"elapsed": 46.5833333333299,
+					"road_distance": 3123.33210301309,
+					"screenshot": "tiefenrausch_runout.png"
+				},
+				"speed": {
+					"camera_position": "(615.802, -25.91961, -121.8434)",
+					"elapsed": 33.666666666666,
+					"road_distance": 1474.05142742868,
+					"screenshot": "tiefenrausch_speed.png"
+				},
+				"spiral": {
+					"camera_position": "(419.8522, 72.6865, -122.4945)",
+					"elapsed": 10.3333333333334,
+					"road_distance": 455.53652840131,
+					"screenshot": "tiefenrausch_spiral.png"
+				}
+			},
+			"simulated_seconds": 206.983333333376,
+			"speed_measurement": {
+				"excluded": "rescue, restore and flight displacement",
+				"formula": "maximum complete 250ms sum of actual per-substep world path / actual summed simulation seconds; same method for peak and normal",
+				"method": "qualified_world_path_250ms_v2",
+				"normal": {
+					"completed_windows": 7,
+					"contributing_substep_pieces": 105,
+					"maximum_mps": 47.9702179431915,
+					"maximum_window_metres": 11.9925544857979,
+					"maximum_window_seconds": 0.25,
+					"method": "qualified_world_path_250ms_v2",
+					"settling_seconds": 0.25,
+					"window_seconds": 0.25
+				},
+				"normal_excludes": "boost, catch-up/item/dive speed modifiers, contact, drift, braking, landing, flight, rescue; then 250ms settling",
+				"normal_maximum_window": {
+					"end_time": 3.16666666666666,
+					"gameplay_factor": 1.0,
+					"mps": 47.9702179431915,
+					"path_metres": 11.9925544857979,
+					"road_distance": 112.254986264044,
+					"seconds": 0.25
+				},
+				"normal_samples": 105,
+				"peak": {
+					"completed_windows": 28,
+					"contributing_substep_pieces": 1149,
+					"maximum_mps": 239.721363425255,
+					"maximum_window_metres": 59.9303408563137,
+					"maximum_window_seconds": 0.25,
+					"method": "qualified_world_path_250ms_v2",
+					"settling_seconds": 0.25,
+					"window_seconds": 0.25
+				},
+				"peak_maximum_window": {
+					"end_time": 143.574999999998,
+					"mps": 239.721363425255,
+					"path_metres": 59.9303408563137,
+					"road_distance": 2420.52346941789,
+					"seconds": 0.25
+				},
+				"peak_zone": {
+					"end": 3540.78939118544,
+					"factor": 5.0,
+					"full_end": 2455.75244100861,
+					"full_start": 1752.06754553002,
+					"reference": "same_vehicle_normal_top_speed",
+					"runout_end": 3540.78939118544,
+					"runout_start": 2840.75423239164,
+					"start": 1480.06754553002
+				},
+				"raw_instantaneous_normal_candidate": {
+					"delta": 0.0166666666666667,
+					"gameplay_factor": 1.06351496729029,
+					"landing_settle": 0.0,
+					"mps": 49.8446559906006,
+					"path_metres": 0.83074426651001,
+					"position": "(-112.4431, 88.57812, -594.7313)",
+					"previous_position": "(-112.2005, 88.57198, -595.5258)",
+					"rival_contact_timer": 0.0,
+					"road_distance": 5491.27659081601,
+					"scalar_speed": 48.3036977380646,
+					"time": 91.4666666666604,
+					"velocity_mps": 49.8429107666016
+				},
+				"reference_conditions": "same vehicle and factors; sustained ordinary unmodified straight, near-level surface"
+			},
+			"static_memory_bytes": 351804509.0,
+			"steps": 9597,
+			"track": "tiefenrausch",
+			"vehicle_factors": {
+				"accel": 1.0,
+				"boost_power": 1.0,
+				"boost_time": 1.0,
+				"brake": 1.0,
+				"grip": 1.0,
+				"offroad": 0.54,
+				"speed": 1.0,
+				"stability": 0.45,
+				"turn": 1.0
+			},
+			"wall_contacts": 0
+		}
+	],
+	"simulation_step_seconds": 0.0166666666666667,
+	"video_fps": 15
+}

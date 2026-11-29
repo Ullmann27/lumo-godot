@@ -8,6 +8,7 @@ const RIVAL_LIMIT := {"low": 1, "medium": 2, "high": 3}
 const MUSIC_PATH := "res://assets/audio/kart/%s.ogg"
 const JUNGLE_ID := "jungle_emerald_3600"
 const JUNGLE_AMBIENCE = preload("res://scripts/games/kart_jungle_audio.gd")
+const REFERENCE_LIGHTING = preload("res://scripts/games/kart_reference_lighting.gd")
 ## Hook items-neu: Töne der erweiterten Items (gleicher Ordner items/).
 const ITEM_EXT_REGISTRY = preload("res://scripts/games/kart_items/ext/kart_item_ext_registry.gd")
 const TRACKS := ["sonnenhafen", "zauberwald", "bergwelt", "holo_city"]
@@ -255,6 +256,14 @@ func play_track(track_id: Variant) -> void:
 	if track == JUNGLE_ID:
 		_play_music(_jungle_music("main"))
 		return
+	# These original score recordings are already licensed project assets.
+	# Keep the new course ID for ambience while selecting an available score.
+	if track == "apex_lagune":
+		_play_music("sonnenhafen")
+		return
+	if track == "tiefenrausch":
+		_play_music("bergwelt")
+		return
 	if track not in PARCOURS_MUSIC and not COURSE_CATALOG.TRACKS.any(func(entry: Dictionary): return str(entry.id) == track):
 		track = "sonnenhafen"
 	_play_music(track)
@@ -314,6 +323,28 @@ func update_course_state(delta: float, distance: float, length: float, final_lap
 	if is_instance_valid(_ambience):
 		_ambience.set_audio_state(_blocked() or finished, effects_volume)
 		_ambience.advance(delta, listener)
+
+
+## The mine's existing two original scores follow the same authored portal
+## transition as its light. Hysteresis prevents repeated crossfades if a kart
+## brakes or reverses at the threshold. All mute/pause/volume rules stay here.
+## Return only a successfully selected score for runtime evidence.
+func update_reference_course(world: Node) -> String:
+	if _track_id != "tiefenrausch" or _blocked() or not is_instance_valid(world):
+		return ""
+	if not world.has_meta(REFERENCE_LIGHTING.STATE_META):
+		return ""
+	var state: Dictionary = world.get_meta(REFERENCE_LIGHTING.STATE_META)
+	var weight: float = float(state.get("weight", 0.0))
+	var desired: String = ""
+	if weight > 0.62:
+		desired = "crystal_canyon"
+	elif weight < 0.38:
+		desired = "bergwelt"
+	if desired.is_empty() or desired == _current:
+		return ""
+	_play_music(desired, true)
+	return desired if _current == desired else ""
 
 
 func _jungle_music(variation: String) -> String:

@@ -25,7 +25,10 @@ func _run() -> void:
 		for item in world.get_children():
 			if not item is MultiMeshInstance3D:
 				continue
-			if not item.name.begins_with("Decor_mountain_"):
+			# The twelve original backdrops are now authored coastal headlands.
+			# Keep checking their actual complete geometry in both LODs; the
+			# former mountain-only name filter silently found zero instances.
+			if not item.name.begins_with("Decor_coastal_headland_"):
 				continue
 			var mm: MultiMesh = item.multimesh
 			assert(mm != null and mm.mesh != null)

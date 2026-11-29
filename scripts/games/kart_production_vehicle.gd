@@ -56,6 +56,9 @@ var _pivot_bases: Array[Basis] = []
 var _rotor_bases: Array[Basis] = []
 var _steering_basis := Basis.IDENTITY
 var _materials: Dictionary = {}
+## Own dynamic finishes until all child mesh instances have released their RIDs.
+## Surface overrides alone are destroyed before the MeshInstance3D renderer base.
+var _owned_meshy_materials: Array[Material] = []
 var _brake_finish: StandardMaterial3D
 var _braking := -1.0
 var _near_distance := 16.0
@@ -361,6 +364,7 @@ func _apply_meshy_paint(look: Dictionary, stock: Dictionary) -> void:
 		var original := meshy_close_mesh.mesh.surface_get_material(surface) as StandardMaterial3D
 		var paint: Material = MESHY_MATERIAL.create(original, factory, selected)
 		if paint != null:
+			_owned_meshy_materials.append(paint)
 			meshy_close_mesh.set_surface_override_material(surface, paint)
 
 

@@ -10,6 +10,8 @@ const GARDEN = preload("res://scripts/games/garden/kart_garden_course.gd")
 const WINDWERK = preload("res://scripts/games/windwerk/kart_windwerk_course.gd")
 ## Signatur-Strecken mit eigener Welt (scripts/games/kart_signature/, Team B1).
 const SIGNATURE = preload("res://scripts/games/kart_signature/kart_signature_tracks.gd")
+const REFERENCES = preload("res://scripts/games/kart_reference_courses.gd")
+const RECORD_REVISION = preload("res://scripts/games/kart_record_revision.gd")
 static var IDS: Array[String] = _all_ids()
 
 static func _all_ids() -> Array[String]:
@@ -19,11 +21,18 @@ static func _all_ids() -> Array[String]:
 	result.append(GARDEN.ID)
 	result.append(WINDWERK.ID)
 	result.append_array(SIGNATURE.IDS)
+	result.append_array(REFERENCES.IDS)
 	result.make_read_only()
 	return result
 
 
 static func definition(id: String) -> Dictionary:
+	return RECORD_REVISION.annotate(_unversioned_definition(id))
+
+
+static func _unversioned_definition(id: String) -> Dictionary:
+	if REFERENCES.has(id):
+		return REFERENCES.definition(id)
 	if SIGNATURE.has(id):
 		return SIGNATURE.definition(id)
 	if id == WINDWERK.ID:

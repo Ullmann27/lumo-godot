@@ -5,6 +5,7 @@ const KART = preload("res://scripts/games/kart_vehicle.gd")
 const FINISH = preload("res://scripts/games/visual/kart_cinema_materials.gd")
 const FLEET = preload("res://scripts/games/kart_fleet.gd")
 const PRODUCTION = preload("res://scripts/games/kart_production_vehicle.gd")
+const MESHY_MATERIAL = preload("res://scripts/games/kart_meshy_material.gd")
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -24,9 +25,37 @@ func _check_imported_finish(kart: LumoRaceKart) -> void:
 		for index in range(meshes.size()):
 			for surface in range(meshes[index].mesh.get_surface_count()):
 				var active := meshes[index].get_active_material(surface)
-				assert(active is StandardMaterial3D, "Imported authored PBR remains active")
+				if active is ShaderMaterial:
+					_check_meshy_source_contract(meshes[index], surface, active as ShaderMaterial)
+				else:
+					assert(active is StandardMaterial3D, "Imported authored PBR remains active")
 				assert(active == originals[index][surface], "Quality cannot replace authored material resources")
 	assert(meshes.size() >= 30, "All three imported LODs retain their material families")
+
+
+## Only the deliberately narrow Meshy paint adapter may replace an imported
+## material. Its source texture, coordinates and PBR operands remain exact.
+func _check_meshy_source_contract(mesh: MeshInstance3D, surface: int, active: ShaderMaterial) -> void:
+	assert(active.shader == MESHY_MATERIAL.PAINT_SHADER,
+		"Imported surfaces may use only the explicitly supported Meshy shader")
+	var source := mesh.mesh.surface_get_material(surface) as StandardMaterial3D
+	assert(source != null, "Meshy finish retains its real imported source material")
+	assert(MESHY_MATERIAL._supports_finish(source),
+		"Rich authored PBR must not be converted to the albedo-only paint adapter")
+	assert(active.get_shader_parameter("original_albedo") == source.albedo_texture,
+		"Meshy finish retains the actual original albedo texture")
+	var factor: Color = active.get_shader_parameter("original_albedo_factor")
+	var scale: Vector3 = active.get_shader_parameter("source_uv_scale")
+	var offset: Vector3 = active.get_shader_parameter("source_uv_offset")
+	assert(factor.is_equal_approx(source.albedo_color), "Imported albedo factor is preserved")
+	assert(scale.is_equal_approx(source.uv1_scale), "Imported UV scale is preserved")
+	assert(offset.is_equal_approx(source.uv1_offset), "Imported UV offset is preserved")
+	assert(is_equal_approx(float(active.get_shader_parameter("factory_roughness")), source.roughness),
+		"Imported roughness remains the paint shader source operand")
+	assert(is_equal_approx(float(active.get_shader_parameter("factory_metallic")), source.metallic),
+		"Imported metallic remains the paint shader source operand")
+	assert(is_equal_approx(float(active.get_shader_parameter("factory_specular")), source.metallic_specular),
+		"Imported specular remains the paint shader source operand")
 
 func _run() -> void:
 	for identity in FLEET.ids():

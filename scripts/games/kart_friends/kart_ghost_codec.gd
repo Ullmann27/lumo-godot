@@ -293,12 +293,15 @@ static func bytes_from_text(text: String) -> PackedByteArray:
 	return Marshalls.base64_to_raw(body)
 
 
-## Strecken-Version: Passagen-Kennung plus Prüfsumme der Mittellinie. Wird eine Strecke
-## umgebaut, ändert sich die Mittellinie und damit die Version – ohne Liste von Hand.
+## Strecken-Version: Passagen-Kennung und Prüfsumme von Mittellinie plus maßgeblicher
+## Strecken-/Physikrevision. Auch neue Haftung oder Gefahren bei gleicher Geometrie
+## erhalten dadurch keine scheinbar kompatiblen Geister aus früheren Regeln.
 static func track_version(world: Object, track_id: String, track_length: float) -> String:
 	var passages: Script = load("res://scripts/games/kart_passages.gd")
 	var suffix: String = str(passages.ghost_suffix(track_id)).trim_prefix("_")
 	var parts := PackedStringArray([str(roundi(track_length * 2.0))])
+	var tracks: Script = load("res://scripts/games/kart_tracks.gd")
+	parts.append(str(tracks.definition(track_id).get("track_revision", "")))
 	if is_instance_valid(world) and world.has_method("reset_transform") and track_length > 0.0:
 		for i in range(48):
 			var origin: Vector3 = world.reset_transform(track_length * float(i) / 48.0, 0.0).origin
