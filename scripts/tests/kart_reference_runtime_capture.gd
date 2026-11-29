@@ -276,11 +276,11 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		report.measured_reference_mps = runtime.measured_normal_mps
 		report.measured_peak_mps = runtime.measured_peak_mps
 		report.measured_peak_ratio = runtime.measured_peak_ratio
-		report.speed_measurement = {"normal_samples": runtime._reference_samples,
-			"formula": "maximum real position displacement / simulation delta; peak / measured normal maximum",
-			"reference_conditions": "same vehicle and factors; ordinary road; no boost, hit, flight or rescue; near normal top speed; straight, near-level surface",
-			"peak_zone": RULES.data(game.world).get("speed_zone", {}).duplicate(true),
-			"excluded": "rescue, restore and flight displacement"}
+		report.speed_measurement = runtime.speed_measurement_report()
+		report.speed_measurement["normal_samples"] = runtime._reference_samples
+		report.speed_measurement["reference_conditions"] = "same vehicle and factors; sustained ordinary unmodified straight, near-level surface"
+		report.speed_measurement["peak_zone"] = RULES.data(game.world).get("speed_zone", {}).duplicate(true)
+		report.speed_measurement["excluded"] = "rescue, restore and flight displacement"
 		_require(absf(float(runtime.measured_peak_ratio) - float(runtime.measured_peak_mps) / maxf(0.01, float(runtime.measured_normal_mps))) < 0.000001,
 			id + ": reported speed ratio equals the final measured numerator and denominator")
 		for index in range(game.opponents.size()):

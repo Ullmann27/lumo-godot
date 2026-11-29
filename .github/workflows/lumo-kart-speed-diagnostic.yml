@@ -1,0 +1,58 @@
+name: LUMO bounded speed measurement diagnosis
+
+on:
+  push:
+    branches: [review/lumo-kart-speed-meter-20261129]
+    paths:
+      - .github/workflows/lumo-kart-speed-diagnostic.yml
+      - scripts/games/kart_speed_measurement.gd
+      - scripts/tests/kart_speed_measurement_regression.gd
+      - scripts/games/kart_reference_runtime.gd
+      - scripts/tests/kart_reference_runtime_capture.gd
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lumo-kart-speed-meter-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  LUMO_INSTALL_BLENDER: '0'
+
+jobs:
+  measured-mine-hitches:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare exact Godot 4.6.3 engine
+        run: bash tools/quality_refresh/setup_ci.sh
+      - name: Import exact candidate and verify the motion-only meter
+        run: |
+          python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
+            --output quality-proof/meter --import-project --timeout 600 \
+            --case 'kart_speed_measurement_regression.gd:[KartSpeedMeasurement] PASS'
+      - name: Measure two real mine laps with repeated 100 ms steps
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-speed-meter-hitches-user
+        run: |
+          set -euo pipefail
+          mkdir -p quality-proof/mine-hitches
+          python3 tools/run_godot_probe.py --timeout 600 --required '[ReferenceRuntime] PASS' \
+            --log quality-proof/mine-hitches.log -- \
+            godot --headless --path . --audio-driver Dummy --single-threaded-scene \
+            --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+            --part=tiefenrausch_hitches "--capture=$GITHUB_WORKSPACE/quality-proof/mine-hitches"
+      - name: Preserve exact motion and qualification diagnostics including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-SPEED-DIAGNOSTIC-${{ github.run_id }}-${{ github.run_attempt }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error

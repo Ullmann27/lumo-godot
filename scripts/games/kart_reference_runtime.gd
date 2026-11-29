@@ -4,6 +4,7 @@ extends Node3D
 const RULES = preload("res://scripts/games/kart_reference_rules.gd")
 const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const LIGHTING = preload("res://scripts/games/kart_reference_lighting.gd")
+const SPEED_MEASUREMENT = preload("res://scripts/games/kart_speed_measurement.gd")
 var world: Variant
 var course: Dictionary = {}
 var shark: Node3D
@@ -33,6 +34,11 @@ var measured_normal_mps: float = 0.0
 var previous_sample_position: Vector3 = Vector3.ZERO
 var previous_sample_valid: bool = false
 var _reference_samples: int = 0
+var _normal_meter = SPEED_MEASUREMENT.new()
+var _peak_meter = SPEED_MEASUREMENT.new()
+var raw_normal_candidate_maximum: Dictionary = {}
+var normal_maximum_window: Dictionary = {}
+var peak_maximum_window: Dictionary = {}
 
 
 func setup(race_world: Variant) -> void:
@@ -460,25 +466,64 @@ func harbor_contact(game: Variant, impact: float) -> void:
 
 func _measure(game: Variant, delta: float) -> void:
 	var current: Vector3 = game.player.position
+	var path_metres: float = current.distance_to(previous_sample_position) if previous_sample_valid else 0.0
+	var normal_qualified: bool = false
+	var peak_qualified: bool = false
+	var gameplay_factor: float = 1.0
 	if previous_sample_valid and delta > 0.0 and not game.airborne and not holding_player(float(game.elapsed)):
-		var measured: float = current.distance_to(previous_sample_position) / delta
+		var measured: float = path_metres / delta
 		# Rescue/restore movement never qualifies as a speed measurement.
 		if measured <= maxf(10.0, absf(float(game.speed)) * 1.12):
 			var reference: float = RULES.reference_speed(game.kart_factors)
-			var factor: float = RULES.speed_factor(world, float(game.previous_road_distance))
-			if factor < 1.001 and absf(float(game.speed) - reference) < reference * 0.015 and game.boost_time <= 0.0 and game.hit_timer <= 0.0 and absf(float(game.steering)) < 0.04 and absf(world.frame(float(game.previous_road_distance)).z.y) < 0.02:
-				measured_normal_mps = maxf(measured_normal_mps, measured)
-				_reference_samples += 1
+			var d: float = float(game.previous_road_distance)
+			var factor: float = RULES.speed_factor(world, d)
+			var legacy_candidate: bool = factor < 1.001 and absf(float(game.speed) - reference) < reference * 0.015 and game.boost_time <= 0.0 and game.hit_timer <= 0.0 and absf(float(game.steering)) < 0.04 and absf(world.frame(d).z.y) < 0.02
+			if legacy_candidate:
+				gameplay_factor = float(game._gameplay_speed_factor()) * float(world.dive_factor(d))
+				# Retain the old instantaneous candidate and its conditions. It
+				# is diagnostic evidence, never silently clamped to a target.
+				if measured > float(raw_normal_candidate_maximum.get("mps", 0.0)):
+					raw_normal_candidate_maximum = {"mps": measured, "time": game.elapsed,
+						"road_distance": d, "delta": delta, "path_metres": path_metres,
+						"scalar_speed": game.speed, "velocity_mps": game.physical_velocity.length(),
+						"gameplay_factor": gameplay_factor, "rival_contact_timer": game.rival_contact_timer,
+						"landing_settle": game.landing_settle, "position": current,
+						"previous_position": previous_sample_position}
+				normal_qualified = absf(gameplay_factor - 1.0) < 0.0001 and game.rival_contact_timer <= 0.0 and game.landing_settle <= 0.0 and not game.drifting and maxf(float(game.brake), float(game.control_brake)) < 0.001
 			var speed_zone: Dictionary = course.get("speed_zone", {})
-			var in_measuring_interval: bool = not speed_zone.is_empty() and game.previous_road_distance >= float(speed_zone.full_start) and game.previous_road_distance <= float(speed_zone.full_end)
-			if factor > 4.999 and _reference_samples >= 10 and in_measuring_interval:
-				measured_peak_mps = maxf(measured_peak_mps, measured)
-			# Later ordinary-road samples may improve the measured baseline.
-			# Always report the quotient of the actual stored numerator and
-			# denominator, never a ratio frozen against an earlier maximum.
-			measured_peak_ratio = measured_peak_mps / measured_normal_mps if measured_normal_mps > 0.0 else 0.0
+			var in_measuring_interval: bool = not speed_zone.is_empty() and d >= float(speed_zone.full_start) and d <= float(speed_zone.full_end)
+			peak_qualified = factor > 4.999 and _normal_meter.completed_windows > 0 and in_measuring_interval
+	var previous_normal: float = _normal_meter.maximum_mps
+	var previous_peak: float = _peak_meter.maximum_mps
+	_normal_meter.sample(path_metres, delta, normal_qualified)
+	_peak_meter.sample(path_metres, delta, peak_qualified)
+	_reference_samples = _normal_meter.contributing_substep_pieces
+	measured_normal_mps = _normal_meter.maximum_mps
+	measured_peak_mps = _peak_meter.maximum_mps
+	if measured_normal_mps > previous_normal:
+		normal_maximum_window = {"end_time": float(game.elapsed) - _normal_meter.maximum_completion_lag,
+			"road_distance": game.previous_road_distance, "path_metres": _normal_meter.maximum_metres,
+			"seconds": _normal_meter.maximum_duration, "mps": measured_normal_mps,
+			"gameplay_factor": gameplay_factor}
+	if measured_peak_mps > previous_peak:
+		peak_maximum_window = {"end_time": float(game.elapsed) - _peak_meter.maximum_completion_lag,
+			"road_distance": game.previous_road_distance, "path_metres": _peak_meter.maximum_metres,
+			"seconds": _peak_meter.maximum_duration, "mps": measured_peak_mps}
+	# Later ordinary windows may improve the baseline. Report only the ratio
+	# of the current, independently measured path/time values on both sides.
+	measured_peak_ratio = measured_peak_mps / measured_normal_mps if measured_normal_mps > 0.0 else 0.0
 	previous_sample_position = current
 	previous_sample_valid = true
+
+
+func speed_measurement_report() -> Dictionary:
+	return {"method": SPEED_MEASUREMENT.METHOD,
+		"normal": _normal_meter.report(), "peak": _peak_meter.report(),
+		"normal_maximum_window": normal_maximum_window.duplicate(true),
+		"peak_maximum_window": peak_maximum_window.duplicate(true),
+		"raw_instantaneous_normal_candidate": raw_normal_candidate_maximum.duplicate(true),
+		"normal_excludes": "boost, catch-up/item/dive speed modifiers, contact, drift, braking, landing, flight, rescue; then 250ms settling",
+		"formula": "maximum complete 250ms sum of actual per-substep world path / actual summed simulation seconds; same method for peak and normal"}
 
 
 func telemetry() -> Dictionary:
