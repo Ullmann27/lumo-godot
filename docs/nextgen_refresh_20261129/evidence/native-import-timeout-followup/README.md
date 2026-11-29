@@ -1,0 +1,9 @@
+# Drei begrenzt korrigierte Erstimport-Timeouts
+
+Die drei ursprünglichen Jobs brachen am 29. November 2026 beim Erstimport mit dem 240-Sekunden-Limit und Exit 124 ab. Die kleinen Originalartefakte wurden noch vor dem Executorverlust tatsächlich heruntergeladen und gegen die GitHub-Archivprüfsummen geprüft. Alle drei vollständigen Importlogs enthielten keine ERROR-, Compile-, Parse- oder Shaderfehler. Die letzten Importfortschritte und exakten Rohlog-Hashes stehen in `actual-import-artifacts.json`; die ursprünglichen ZIPs sind über ihre gespeicherten Actions-Artefakt-IDs nachvollziehbar.
+
+Die Korrektur setzt ausschließlich den Erstimport auf 600 Sekunden und ergänzt `--single-threaded-scene`. Die Importprüfung weist künftig jede `ERROR:`-Zeile sowie `Compile Error:` ab. Sämtliche vorhandenen späteren Regressionen, Pflichtmarker, Einzellimits, Auslöser und Berechtigungen bleiben erhalten. Video erhält 34 Minuten Gesamtbudget, Rival 30; die bestehenden 25 Minuten von Sonnenhafen genügen bereits und bleiben unverändert.
+
+**Prüfstatus offen:** Während der vorbereitete YAML-/Bash-/Fixture-Aufruf wartete, wurde der Executor unavailable. Es liegt dafür kein Ausführungsergebnis vor. Der wartende Aufruf wurde beendet; kein PASS wird behauptet. `verify_workflows.py` ist das vollständige noch nicht ausgeführte Prüfskript für die mitgelieferten Vorher-/Nachherdateien. Es prüft 15 Shellblöcke und 33 synthetische Log-/Exitfälle und startet keinen echten Godot-Import. Der korrigierte tatsächliche CI-Lauf muss die vollständige Abnahme liefern.
+
+Video und Rival verwendeten den protokollierten GitHub-PR-Merge-Checkout; Sonnenhafen den expliziten Kopf `994ae475`. Diese Unterscheidung bleibt in `job-timeout-evidence.json` erhalten. Keine Referenz wurde durch diesen Handoff aktualisiert. Die 96 Hosttests am nativen `994ae475` liegen unabhängig im unverknüpften Hostcommit `7bc2a2c7c7f9a7852779f658b8bfba81a2d8c00e`; der veröffentlichte Hostref bleibt `715fe8e`.

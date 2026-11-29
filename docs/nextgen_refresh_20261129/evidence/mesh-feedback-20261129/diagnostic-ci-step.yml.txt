@@ -1,0 +1,23 @@
+- name: Diagnose imported feedback fingerprints before runtime regressions
+  shell: bash
+  run: |
+    set -euo pipefail
+    mkdir -p meshy-proof/feedback-fingerprints
+    probe="$RUNNER_TEMP/lumo-feedback-fingerprint-probe.gd"
+    cp docs/nextgen_refresh_20261129/evidence/mesh-feedback-20261129/probe_feedback_fingerprints.gd.txt "$probe"
+    godot --headless --path . --script "$probe" --check-only > meshy-proof/feedback-fingerprints/parse.log 2>&1
+    cat meshy-proof/feedback-fingerprints/parse.log
+    if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:|\] FAIL' meshy-proof/feedback-fingerprints/parse.log; then
+      exit 1
+    fi
+    for renderer in gl_compatibility forward_plus mobile; do
+      log="meshy-proof/feedback-fingerprints/$renderer.log"
+      timeout 180s godot --headless --path . --rendering-method "$renderer" --script "$probe" -- \
+        --design=comet,glider \
+        --output-dir="$GITHUB_WORKSPACE/meshy-proof/feedback-fingerprints/$renderer" > "$log" 2>&1
+      cat "$log"
+      if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:|\] FAIL' "$log"; then
+        exit 1
+      fi
+      grep -F '[MeshyFingerprintProbe] CAPTURED: 2 representative families;' "$log"
+    done

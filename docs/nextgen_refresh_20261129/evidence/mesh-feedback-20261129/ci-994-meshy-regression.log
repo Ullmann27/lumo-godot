@@ -1,0 +1,203 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[MeshyKart] FAIL: comet Meshy close shell
+[MeshyKart] FAIL: comet exact Meshy path
+[MeshyKart] FAIL: comet source provenance
+[MeshyKart] FAIL: comet complete original-derived exterior family
+[MeshyKart] FAIL: comet keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: comet keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: comet keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] FAIL: gecko_velo Meshy close shell
+[MeshyKart] FAIL: gecko_velo exact Meshy path
+[MeshyKart] FAIL: gecko_velo source provenance
+[MeshyKart] FAIL: gecko_velo complete original-derived exterior family
+[MeshyKart] FAIL: gecko_velo keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: gecko_velo keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: gecko_velo keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] FAIL: boru_rally Meshy close shell
+[MeshyKart] FAIL: boru_rally exact Meshy path
+[MeshyKart] FAIL: boru_rally source provenance
+[MeshyKart] FAIL: boru_rally complete original-derived exterior family
+[MeshyKart] FAIL: boru_rally keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: boru_rally keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: boru_rally keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] FAIL: glider Meshy close shell
+[MeshyKart] FAIL: glider exact Meshy path
+[MeshyKart] FAIL: glider source provenance
+[MeshyKart] FAIL: glider complete original-derived exterior family
+[MeshyKart] FAIL: glider keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: glider keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: glider keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] FAIL: nala_comet Meshy close shell
+[MeshyKart] FAIL: nala_comet exact Meshy path
+[MeshyKart] FAIL: nala_comet source provenance
+[MeshyKart] FAIL: nala_comet complete original-derived exterior family
+[MeshyKart] FAIL: nala_comet keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: nala_comet keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: nala_comet keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] FAIL: noa_tide Meshy close shell
+[MeshyKart] FAIL: noa_tide exact Meshy path
+[MeshyKart] FAIL: noa_tide source provenance
+[MeshyKart] FAIL: noa_tide complete original-derived exterior family
+[MeshyKart] FAIL: noa_tide keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: noa_tide keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: noa_tide keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] FAIL: iva_aurora Meshy close shell
+[MeshyKart] FAIL: iva_aurora exact Meshy path
+[MeshyKart] FAIL: iva_aurora source provenance
+[MeshyKart] FAIL: iva_aurora complete original-derived exterior family
+[MeshyKart] FAIL: iva_aurora keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: iva_aurora keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: iva_aurora keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] FAIL: turbo Meshy close shell
+[MeshyKart] FAIL: turbo exact Meshy path
+[MeshyKart] FAIL: turbo source provenance
+[MeshyKart] FAIL: turbo complete original-derived exterior family
+[MeshyKart] FAIL: turbo keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: turbo keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: turbo keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] FAIL: zuri_volt Meshy close shell
+[MeshyKart] FAIL: zuri_volt exact Meshy path
+[MeshyKart] FAIL: zuri_volt source provenance
+[MeshyKart] FAIL: zuri_volt complete original-derived exterior family
+[MeshyKart] FAIL: zuri_volt keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: zuri_volt keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: zuri_volt keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] FAIL: blitz Meshy close shell
+[MeshyKart] FAIL: blitz exact Meshy path
+[MeshyKart] FAIL: blitz source provenance
+[MeshyKart] FAIL: blitz complete original-derived exterior family
+[MeshyKart] FAIL: blitz keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: blitz keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: blitz keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] FAIL: terra Meshy close shell
+[MeshyKart] FAIL: terra exact Meshy path
+[MeshyKart] FAIL: terra source provenance
+[MeshyKart] FAIL: terra complete original-derived exterior family
+[MeshyKart] FAIL: terra keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: terra keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: terra keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] FAIL: koloss Meshy close shell
+[MeshyKart] FAIL: koloss exact Meshy path
+[MeshyKart] FAIL: koloss source provenance
+[MeshyKart] FAIL: koloss complete original-derived exterior family
+[MeshyKart] FAIL: koloss keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: koloss keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: koloss keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] FAIL: phantom Meshy close shell
+[MeshyKart] FAIL: phantom exact Meshy path
+[MeshyKart] FAIL: phantom source provenance
+[MeshyKart] FAIL: phantom complete original-derived exterior family
+[MeshyKart] FAIL: phantom keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: phantom keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: phantom keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] FAIL: stella Meshy close shell
+[MeshyKart] FAIL: stella exact Meshy path
+[MeshyKart] FAIL: stella source provenance
+[MeshyKart] FAIL: stella complete original-derived exterior family
+[MeshyKart] FAIL: stella keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: stella keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: stella keeps its existing functional light surfaces at LOD2
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+          at: _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] _vehicle (res://scripts/tests/kart_meshy_assets_regression.gd:592)
+              [1] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] fallback missing LOD2 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] fallback unreduced LOD2 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] fallback shifted LOD2 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] fallback missing UV0 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] FAIL: missing prepared LOD2 has a specific fallback reason
+[MeshyKart] fallback missing prepared LOD2 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] fallback wrong prepared family teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] fallback changed light fit teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] fallback changed body vertices teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] fallback malformed prepared metadata teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] fallback changed prepared geometry teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] fallback hidden automatic LOD teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+SCRIPT ERROR: Cannot call method 'get_active_material' on a null value.
+          at: _material_ownership (res://scripts/tests/kart_meshy_assets_regression.gd:669)
+          GDScript backtrace (most recent call first):
+              [0] _material_ownership (res://scripts/tests/kart_meshy_assets_regression.gd:669)
+              [1] _run (res://scripts/tests/kart_meshy_assets_regression.gd:766)
+              [2] _incomplete_families (res://scripts/tests/kart_meshy_assets_regression.gd:651)
+              [3] _settle_frame (res://scripts/tests/kart_meshy_assets_regression.gd:186)
+[MeshyKart] high garage teardown tracked=0 scene_released=true audio_released=true elapsed_ms=3
+[MeshyKart] low garage teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] checks=1068 failures=99

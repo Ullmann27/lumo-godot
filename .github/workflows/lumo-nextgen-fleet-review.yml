@@ -298,6 +298,49 @@ jobs:
         run: |
           set -euo pipefail
           python3 production/tools/art/verify_meshy_feedback_rasters.py --proof-dir "$RUNNER_TEMP/fleet-proof" --source-sha "$PRODUCT_REVISION"
+      - name: Expose bounded source-bound images for remote review
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import textwrap
+
+          proof = Path(os.environ['RUNNER_TEMP']) / 'fleet-proof'
+          files = sorted((proof / 'overview').glob('*.jpg'))
+          assert len(files) == 11, 'Expected five fleet and six feedback contact sheets'
+          for identity in ('glider', 'nala_comet'):
+              for level in range(3):
+                  files.append(proof / 'captures' / f'{identity}_lod{level}_front_three_quarter.png')
+          remaining = 8 * 1024 * 1024
+          emitted = []
+          skipped = []
+          for path in files:
+              data = path.read_bytes()
+              relative = path.relative_to(proof).as_posix()
+              if len(data) > 2 * 1024 * 1024 or len(data) > remaining:
+                  skipped.append(relative)
+                  continue
+              metadata = {'file': relative, 'bytes': len(data),
+                          'sha256': hashlib.sha256(data).hexdigest(),
+                          'mime_type': 'image/jpeg' if path.suffix == '.jpg' else 'image/png',
+                          'product_source_commit': os.environ['PRODUCT_REVISION']}
+              print('LUMO_REVIEW_IMAGE_BEGIN ' + json.dumps(metadata, sort_keys=True))
+              for chunk in textwrap.wrap(base64.b64encode(data).decode('ascii'), 12000):
+                  print('LUMO_REVIEW_IMAGE_DATA ' + chunk)
+              print('LUMO_REVIEW_IMAGE_END')
+              emitted.append(metadata)
+              remaining -= len(data)
+          index = {'product_source_commit': os.environ['PRODUCT_REVISION'],
+                   'scope': 'Unmodified CI raster bytes for remote visual review; full files remain in the artifact.',
+                   'emitted': emitted, 'skipped_due_to_preview_budget': skipped}
+          (proof / 'remote-review-image-index.json').write_text(json.dumps(index, indent=2) + '\n')
+          print('[RemoteFleetReview] images=' + str(len(emitted)) + ' skipped=' + str(len(skipped)))
+          PY
       - name: Preserve exact renderer evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4

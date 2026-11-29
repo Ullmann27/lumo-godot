@@ -19,6 +19,14 @@ on:
       - scripts/games/kart_meshy_material.gd
       - assets/shaders/kart_meshy_paint.gdshader
       - config/kart-action-qa.json
+      - scripts/tests/kart_cinema_kart_regression.gd
+      - docs/nextgen_refresh_20261129/evidence/mesh-feedback-20261129/probe_feedback_fingerprints.gd.txt
+      - docs/nextgen_refresh_20261129/evidence/cinema_material_contract/cinema_material_contract_probe.gd.txt
+      - docs/nextgen_refresh_20261129/evidence/cinema_material_contract/run_cinema_material_contract_probe.py
+      - docs/nextgen_refresh_20261129/evidence/native-import-timeout-followup/verify_workflows.py
+      - .github/workflows/kart-video-visual-grade.yml
+      - .github/workflows/lumo-sonnenhafen-2003-aerial-qa.yml
+      - .github/workflows/kart-rival-feedback.yml
       - .github/workflows/lumo-meshy-runtime-qa.yml
   pull_request:
     paths:
@@ -48,6 +56,14 @@ on:
       - scripts/games/kart_meshy_material.gd
       - assets/shaders/kart_meshy_paint.gdshader
       - config/kart-action-qa.json
+      - scripts/tests/kart_cinema_kart_regression.gd
+      - docs/nextgen_refresh_20261129/evidence/mesh-feedback-20261129/probe_feedback_fingerprints.gd.txt
+      - docs/nextgen_refresh_20261129/evidence/cinema_material_contract/cinema_material_contract_probe.gd.txt
+      - docs/nextgen_refresh_20261129/evidence/cinema_material_contract/run_cinema_material_contract_probe.py
+      - docs/nextgen_refresh_20261129/evidence/native-import-timeout-followup/verify_workflows.py
+      - .github/workflows/kart-video-visual-grade.yml
+      - .github/workflows/lumo-sonnenhafen-2003-aerial-qa.yml
+      - .github/workflows/kart-rival-feedback.yml
       - .github/workflows/lumo-meshy-runtime-qa.yml
   workflow_dispatch:
 permissions:
@@ -85,6 +101,50 @@ jobs:
             exit 1
           fi
           python3 tools/validate_project.py | tee meshy-proof/validator.log
+      - name: Diagnose imported feedback fingerprints before runtime regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p meshy-proof/feedback-fingerprints
+          probe="$RUNNER_TEMP/lumo-feedback-fingerprint-probe.gd"
+          cp docs/nextgen_refresh_20261129/evidence/mesh-feedback-20261129/probe_feedback_fingerprints.gd.txt "$probe"
+          godot --headless --path . --script "$probe" --check-only > meshy-proof/feedback-fingerprints/parse.log 2>&1
+          cat meshy-proof/feedback-fingerprints/parse.log
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:|\] FAIL' meshy-proof/feedback-fingerprints/parse.log; then
+            exit 1
+          fi
+          for renderer in gl_compatibility forward_plus mobile; do
+            log="meshy-proof/feedback-fingerprints/$renderer.log"
+            timeout 180s godot --headless --path . --rendering-method "$renderer" --script "$probe" -- \
+              --design=comet,glider \
+              --output-dir="$GITHUB_WORKSPACE/meshy-proof/feedback-fingerprints/$renderer" > "$log" 2>&1
+            cat "$log"
+            if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:|\] FAIL' "$log"; then
+              exit 1
+            fi
+            grep -F '[MeshyFingerprintProbe] CAPTURED: 2 representative families;' "$log"
+          done
+      - name: Verify scoped import workflow contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/lumo-ci-contracts"
+          "$RUNNER_TEMP/lumo-ci-contracts/bin/python" -m pip install --disable-pip-version-check --quiet 'PyYAML==6.0.3'
+          "$RUNNER_TEMP/lumo-ci-contracts/bin/python" docs/nextgen_refresh_20261129/evidence/native-import-timeout-followup/verify_workflows.py \
+            --repo "$GITHUB_WORKSPACE" \
+            --report-dir "$GITHUB_WORKSPACE/meshy-proof/import-timeout-contracts" \
+            2>&1 | tee meshy-proof/import-timeout-contracts-runner.log
+      - name: Verify exact Cinema material binding with real negative cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 docs/nextgen_refresh_20261129/evidence/cinema_material_contract/run_cinema_material_contract_probe.py \
+            --godot "$RUNNER_TEMP/godot/godot" \
+            --project "$GITHUB_WORKSPACE" \
+            --test-file "$GITHUB_WORKSPACE/scripts/tests/kart_cinema_kart_regression.gd" \
+            --output "$GITHUB_WORKSPACE/meshy-proof/cinema-material-contract" \
+            2>&1 | tee meshy-proof/cinema-material-contract-runner.log
+          grep -F '[CinemaMaterialProbeRunner] PASS: exact helper RED/GREEN, 11 scoped negative cases, unchanged sources' meshy-proof/cinema-material-contract-runner.log
       - name: Verify complete driver roster and all 27 imported LOD source files
         shell: bash
         run: |

@@ -1,0 +1,496 @@
+﻿2026-11-29T20:56:05.3258441Z Current runner version: '2.338.2'
+2026-11-29T20:56:05.3314481Z ##[group]Runner Image Provisioner
+2026-11-29T20:56:05.3315536Z Hosted Compute Agent
+2026-11-29T20:56:05.3316222Z Version: 20261111.635
+2026-11-29T20:56:05.3317092Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T20:56:05.3318022Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T20:56:05.3318942Z Worker ID: {86f7b99f-1265-48f4-b5a4-a0b6a3a0cf0f}
+2026-11-29T20:56:05.3320043Z Region: eastus2
+2026-11-29T20:56:05.3320817Z Cloud: Azure
+2026-11-29T20:56:05.3321533Z ##[endgroup]
+2026-11-29T20:56:05.3323228Z ##[group]Operating System
+2026-11-29T20:56:05.3324103Z Ubuntu
+2026-11-29T20:56:05.3324790Z 24.04.5
+2026-11-29T20:56:05.3325483Z LTS
+2026-11-29T20:56:05.3326097Z ##[endgroup]
+2026-11-29T20:56:05.3326748Z ##[group]Runner Image
+2026-11-29T20:56:05.3327559Z Image: ubuntu-24.04
+2026-11-29T20:56:05.3328283Z Version: 20261122.23.1
+2026-11-29T20:56:05.3330078Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-29T20:56:05.3332167Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-29T20:56:05.3333412Z ##[endgroup]
+2026-11-29T20:56:05.3334897Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T20:56:05.3337008Z Contents: read
+2026-11-29T20:56:05.3337751Z Metadata: read
+2026-11-29T20:56:05.3338420Z ##[endgroup]
+2026-11-29T20:56:05.3341089Z Secret source: Actions
+2026-11-29T20:56:05.3342187Z Cache mode: write
+2026-11-29T20:56:05.3343138Z Prepare workflow directory
+2026-11-29T20:56:05.3715342Z Prepare all required actions
+2026-11-29T20:56:05.3771731Z Getting action download info
+2026-11-29T20:56:05.5420803Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-29T20:56:05.6755120Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-29T20:56:05.9453633Z Complete job name: runtime
+2026-11-29T20:56:06.0174560Z ##[group]Run actions/checkout@v4
+2026-11-29T20:56:06.0175252Z with:
+2026-11-29T20:56:06.0175640Z   ref: 994ae4750cd2ddb051ee2399b744538df696b631
+2026-11-29T20:56:06.0176132Z   persist-credentials: false
+2026-11-29T20:56:06.0176551Z   repository: Ullmann27/lumo-godot
+2026-11-29T20:56:06.0179788Z   token: ***
+2026-11-29T20:56:06.0180145Z   ssh-strict: true
+2026-11-29T20:56:06.0180497Z   ssh-user: git
+2026-11-29T20:56:06.0180836Z   clean: true
+2026-11-29T20:56:06.0181202Z   sparse-checkout-cone-mode: true
+2026-11-29T20:56:06.0181622Z   fetch-depth: 1
+2026-11-29T20:56:06.0181964Z   fetch-tags: false
+2026-11-29T20:56:06.0182320Z   show-progress: true
+2026-11-29T20:56:06.0182672Z   lfs: false
+2026-11-29T20:56:06.0182997Z   submodules: false
+2026-11-29T20:56:06.0183351Z   set-safe-directory: true
+2026-11-29T20:56:06.0183754Z   allow-unsafe-pr-checkout: false
+2026-11-29T20:56:06.0184330Z ##[endgroup]
+2026-11-29T20:56:06.2354865Z Syncing repository: Ullmann27/lumo-godot
+2026-11-29T20:56:06.2356819Z ##[group]Getting Git version info
+2026-11-29T20:56:06.2357756Z Working directory is '/home/runner/work/lumo-godot/lumo-godot'
+2026-11-29T20:56:06.2358711Z [command]/usr/bin/git version
+2026-11-29T20:56:06.2408353Z git version 2.56.1
+2026-11-29T20:56:06.2423511Z ##[endgroup]
+2026-11-29T20:56:06.2434770Z Temporarily overriding HOME='/home/runner/work/_temp/c1f830d2-32cd-4c5e-b19c-96a39f2e3a06' before making global git config changes
+2026-11-29T20:56:06.2436077Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T20:56:06.2438886Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lumo-godot/lumo-godot
+2026-11-29T20:56:06.2480611Z Deleting the contents of '/home/runner/work/lumo-godot/lumo-godot'
+2026-11-29T20:56:06.2484308Z ##[group]Initializing the repository
+2026-11-29T20:56:06.2487028Z [command]/usr/bin/git init /home/runner/work/lumo-godot/lumo-godot
+2026-11-29T20:56:06.2561157Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T20:56:06.2562465Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T20:56:06.2563498Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T20:56:06.2564340Z hint: call:
+2026-11-29T20:56:06.2564715Z hint:
+2026-11-29T20:56:06.2565359Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T20:56:06.2566248Z hint:
+2026-11-29T20:56:06.2567059Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T20:56:06.2568339Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T20:56:06.2568981Z hint:
+2026-11-29T20:56:06.2569364Z hint: 	git branch -m <name>
+2026-11-29T20:56:06.2570094Z hint:
+2026-11-29T20:56:06.2570991Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T20:56:06.2572331Z Initialized empty Git repository in /home/runner/work/lumo-godot/lumo-godot/.git/
+2026-11-29T20:56:06.2575110Z [command]/usr/bin/git remote add origin https://github.com/Ullmann27/lumo-godot
+2026-11-29T20:56:06.2615506Z ##[endgroup]
+2026-11-29T20:56:06.2616213Z ##[group]Disabling automatic garbage collection
+2026-11-29T20:56:06.2618479Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T20:56:06.2645085Z ##[endgroup]
+2026-11-29T20:56:06.2645742Z ##[group]Setting up auth
+2026-11-29T20:56:06.2650170Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T20:56:06.2679082Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T20:56:06.2991770Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T20:56:06.3021690Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T20:56:06.3224459Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T20:56:06.3255824Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T20:56:06.3472162Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T20:56:06.3511663Z ##[endgroup]
+2026-11-29T20:56:06.3512351Z ##[group]Fetching the repository
+2026-11-29T20:56:06.3523565Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 994ae4750cd2ddb051ee2399b744538df696b631
+2026-11-29T20:56:23.2792674Z From https://github.com/Ullmann27/lumo-godot
+2026-11-29T20:56:23.2800732Z  * branch            994ae4750cd2ddb051ee2399b744538df696b631 -> FETCH_HEAD
+2026-11-29T20:56:23.2802253Z ##[endgroup]
+2026-11-29T20:56:23.2802858Z ##[group]Determining the checkout info
+2026-11-29T20:56:23.2803460Z ##[endgroup]
+2026-11-29T20:56:23.2803739Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T20:56:23.2859388Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T20:56:23.2884427Z ##[group]Checking out the ref
+2026-11-29T20:56:23.2887434Z [command]/usr/bin/git checkout --progress --force 994ae4750cd2ddb051ee2399b744538df696b631
+2026-11-29T20:56:24.3230873Z Updating files:  20% (1946/9531)
+2026-11-29T20:56:24.3791132Z Updating files:  21% (2002/9531)
+2026-11-29T20:56:24.4218870Z Updating files:  22% (2097/9531)
+2026-11-29T20:56:24.4763700Z Updating files:  23% (2193/9531)
+2026-11-29T20:56:24.5134751Z Updating files:  24% (2288/9531)
+2026-11-29T20:56:24.5455087Z Updating files:  25% (2383/9531)
+2026-11-29T20:56:24.5642427Z Updating files:  26% (2479/9531)
+2026-11-29T20:56:24.5796520Z Updating files:  27% (2574/9531)
+2026-11-29T20:56:24.6014790Z Updating files:  28% (2669/9531)
+2026-11-29T20:56:24.6252191Z Updating files:  29% (2764/9531)
+2026-11-29T20:56:24.6559840Z Updating files:  30% (2860/9531)
+2026-11-29T20:56:24.6862803Z Updating files:  31% (2955/9531)
+2026-11-29T20:56:24.7156749Z Updating files:  32% (3050/9531)
+2026-11-29T20:56:24.7487518Z Updating files:  33% (3146/9531)
+2026-11-29T20:56:24.7840777Z Updating files:  34% (3241/9531)
+2026-11-29T20:56:24.7896416Z Updating files:  35% (3336/9531)
+2026-11-29T20:56:24.7935179Z Updating files:  36% (3432/9531)
+2026-11-29T20:56:24.8050677Z Updating files:  37% (3527/9531)
+2026-11-29T20:56:24.9094287Z Updating files:  38% (3622/9531)
+2026-11-29T20:56:24.9427121Z Updating files:  39% (3718/9531)
+2026-11-29T20:56:25.1207391Z Updating files:  40% (3813/9531)
+2026-11-29T20:56:25.1337276Z Updating files:  41% (3908/9531)
+2026-11-29T20:56:25.1391157Z Updating files:  42% (4004/9531)
+2026-11-29T20:56:25.1427822Z Updating files:  43% (4099/9531)
+2026-11-29T20:56:25.1495527Z Updating files:  44% (4194/9531)
+2026-11-29T20:56:25.1536996Z Updating files:  45% (4289/9531)
+2026-11-29T20:56:25.1578379Z Updating files:  46% (4385/9531)
+2026-11-29T20:56:25.1623453Z Updating files:  47% (4480/9531)
+2026-11-29T20:56:25.1653629Z Updating files:  48% (4575/9531)
+2026-11-29T20:56:25.1754231Z Updating files:  49% (4671/9531)
+2026-11-29T20:56:25.1809182Z Updating files:  50% (4766/9531)
+2026-11-29T20:56:25.1859863Z Updating files:  51% (4861/9531)
+2026-11-29T20:56:25.1930795Z Updating files:  52% (4957/9531)
+2026-11-29T20:56:25.1973778Z Updating files:  53% (5052/9531)
+2026-11-29T20:56:25.2015533Z Updating files:  54% (5147/9531)
+2026-11-29T20:56:25.2124281Z Updating files:  55% (5243/9531)
+2026-11-29T20:56:25.2199916Z Updating files:  56% (5338/9531)
+2026-11-29T20:56:25.2257742Z Updating files:  57% (5433/9531)
+2026-11-29T20:56:25.2390850Z Updating files:  58% (5528/9531)
+2026-11-29T20:56:25.2723536Z Updating files:  59% (5624/9531)
+2026-11-29T20:56:25.2929774Z Updating files:  60% (5719/9531)
+2026-11-29T20:56:25.2984803Z Updating files:  61% (5814/9531)
+2026-11-29T20:56:25.2987997Z Updating files:  62% (5910/9531)
+2026-11-29T20:56:25.3218958Z Updating files:  62% (5911/9531)
+2026-11-29T20:56:25.3394878Z Updating files:  63% (6005/9531)
+2026-11-29T20:56:25.3459412Z Updating files:  64% (6100/9531)
+2026-11-29T20:56:25.3840939Z Updating files:  65% (6196/9531)
+2026-11-29T20:56:25.4165193Z Updating files:  66% (6291/9531)
+2026-11-29T20:56:25.4465378Z Updating files:  67% (6386/9531)
+2026-11-29T20:56:25.4638564Z Updating files:  68% (6482/9531)
+2026-11-29T20:56:25.5288712Z Updating files:  69% (6577/9531)
+2026-11-29T20:56:25.6707990Z Updating files:  70% (6672/9531)
+2026-11-29T20:56:25.7276538Z Updating files:  71% (6768/9531)
+2026-11-29T20:56:25.7716079Z Updating files:  72% (6863/9531)
+2026-11-29T20:56:25.7930150Z Updating files:  73% (6958/9531)
+2026-11-29T20:56:25.7971986Z Updating files:  74% (7053/9531)
+2026-11-29T20:56:25.8024118Z Updating files:  75% (7149/9531)
+2026-11-29T20:56:25.8072319Z Updating files:  76% (7244/9531)
+2026-11-29T20:56:25.8115352Z Updating files:  77% (7339/9531)
+2026-11-29T20:56:25.8167892Z Updating files:  78% (7435/9531)
+2026-11-29T20:56:25.8220569Z Updating files:  79% (7530/9531)
+2026-11-29T20:56:25.8276801Z Updating files:  80% (7625/9531)
+2026-11-29T20:56:25.8322457Z Updating files:  81% (7721/9531)
+2026-11-29T20:56:25.8366802Z Updating files:  82% (7816/9531)
+2026-11-29T20:56:25.8415357Z Updating files:  83% (7911/9531)
+2026-11-29T20:56:25.8458088Z Updating files:  84% (8007/9531)
+2026-11-29T20:56:25.8491952Z Updating files:  85% (8102/9531)
+2026-11-29T20:56:25.8527993Z Updating files:  86% (8197/9531)
+2026-11-29T20:56:25.8565716Z Updating files:  87% (8292/9531)
+2026-11-29T20:56:25.8601983Z Updating files:  88% (8388/9531)
+2026-11-29T20:56:25.8641754Z Updating files:  89% (8483/9531)
+2026-11-29T20:56:25.8679416Z Updating files:  90% (8578/9531)
+2026-11-29T20:56:25.8714723Z Updating files:  91% (8674/9531)
+2026-11-29T20:56:25.8753112Z Updating files:  92% (8769/9531)
+2026-11-29T20:56:25.8794495Z Updating files:  93% (8864/9531)
+2026-11-29T20:56:25.8835920Z Updating files:  94% (8960/9531)
+2026-11-29T20:56:25.8877252Z Updating files:  95% (9055/9531)
+2026-11-29T20:56:25.8919294Z Updating files:  96% (9150/9531)
+2026-11-29T20:56:25.9005747Z Updating files:  97% (9246/9531)
+2026-11-29T20:56:25.9080686Z Updating files:  98% (9341/9531)
+2026-11-29T20:56:25.9136974Z Updating files:  99% (9436/9531)
+2026-11-29T20:56:25.9222395Z Updating files: 100% (9531/9531)
+2026-11-29T20:56:25.9223041Z Updating files: 100% (9531/9531), done.
+2026-11-29T20:56:25.9251217Z Note: switching to '994ae4750cd2ddb051ee2399b744538df696b631'.
+2026-11-29T20:56:25.9251575Z 
+2026-11-29T20:56:25.9251820Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T20:56:25.9252398Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T20:56:25.9252953Z state without impacting any branches by switching back to a branch.
+2026-11-29T20:56:25.9253159Z 
+2026-11-29T20:56:25.9253311Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T20:56:25.9253706Z do so (now or later) by using -c with the switch command. Example:
+2026-11-29T20:56:25.9253933Z 
+2026-11-29T20:56:25.9254020Z   git switch -c <new-branch-name>
+2026-11-29T20:56:25.9254159Z 
+2026-11-29T20:56:25.9254241Z Or undo this operation with:
+2026-11-29T20:56:25.9254372Z 
+2026-11-29T20:56:25.9254448Z   git switch -
+2026-11-29T20:56:25.9254547Z 
+2026-11-29T20:56:25.9254721Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T20:56:25.9254953Z 
+2026-11-29T20:56:25.9255176Z HEAD is now at 994ae47 Fix fleet LOD geometry and bind prepared brake feedback to every detail level
+2026-11-29T20:56:25.9451801Z ##[endgroup]
+2026-11-29T20:56:25.9493730Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T20:56:25.9515926Z 994ae4750cd2ddb051ee2399b744538df696b631
+2026-11-29T20:56:25.9524444Z ##[group]Removing auth
+2026-11-29T20:56:25.9527792Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T20:56:25.9554119Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T20:56:25.9767847Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T20:56:25.9791526Z http.https://github.com/.extraheader
+2026-11-29T20:56:25.9797861Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T20:56:25.9825597Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T20:56:26.0028405Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T20:56:26.0054850Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T20:56:26.0255502Z ##[endgroup]
+2026-11-29T20:56:26.0457230Z ##[group]Run set -euo pipefail
+2026-11-29T20:56:26.0457584Z [36;1mset -euo pipefail[0m
+2026-11-29T20:56:26.0457839Z [36;1mmkdir -p "$RUNNER_TEMP/godot" meshy-proof[0m
+2026-11-29T20:56:26.0458149Z [36;1mcurl --fail --location --retry 3 --max-time 180 \[0m
+2026-11-29T20:56:26.0458646Z [36;1m  https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip \[0m
+2026-11-29T20:56:26.0459070Z [36;1m  -o "$RUNNER_TEMP/godot/engine.zip"[0m
+2026-11-29T20:56:26.0459568Z [36;1mprintf '%s  %s\n' d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3 "$RUNNER_TEMP/godot/engine.zip" | sha256sum -c -[0m
+2026-11-29T20:56:26.0460301Z [36;1munzip -q "$RUNNER_TEMP/godot/engine.zip" -d "$RUNNER_TEMP/godot"[0m
+2026-11-29T20:56:26.0460711Z [36;1mmv "$RUNNER_TEMP/godot/Godot_v4.6.3-stable_linux.x86_64" "$RUNNER_TEMP/godot/godot"[0m
+2026-11-29T20:56:26.0461066Z [36;1mecho "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"[0m
+2026-11-29T20:56:26.0502561Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T20:56:26.0503041Z ##[endgroup]
+2026-11-29T20:56:26.0666092Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-11-29T20:56:26.0666698Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-11-29T20:56:26.0667013Z 
+2026-11-29T20:56:26.1038402Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-11-29T20:56:26.1038923Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-11-29T20:56:26.7240561Z 
+2026-11-29T20:56:26.7241282Z 100 68.4M  100 68.4M    0     0   104M      0 --:--:-- --:--:-- --:--:--  104M
+2026-11-29T20:56:26.7768808Z /home/runner/work/_temp/godot/engine.zip: OK
+2026-11-29T20:56:27.6190462Z ##[group]Run set -euo pipefail
+2026-11-29T20:56:27.6190745Z [36;1mset -euo pipefail[0m
+2026-11-29T20:56:27.6191146Z [36;1mgodot --headless --single-threaded-scene --path . --editor --import --quit > meshy-proof/import.log 2>&1[0m
+2026-11-29T20:56:27.6191750Z [36;1mif grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' meshy-proof/import.log; then[0m
+2026-11-29T20:56:27.6192179Z [36;1m  exit 1[0m
+2026-11-29T20:56:27.6192339Z [36;1mfi[0m
+2026-11-29T20:56:27.6192594Z [36;1mpython3 tools/validate_project.py | tee meshy-proof/validator.log[0m
+2026-11-29T20:56:27.6232966Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T20:56:27.6233248Z ##[endgroup]
+2026-11-29T20:59:49.9577659Z validate_project.py - root = /home/runner/work/lumo-godot/lumo-godot
+2026-11-29T20:59:49.9578204Z ============================================================
+2026-11-29T20:59:49.9578554Z [PASS] project: project.godot
+2026-11-29T20:59:49.9578949Z [PASS] dir: scenes/app/
+2026-11-29T20:59:49.9579199Z [PASS] dir: scenes/hub/
+2026-11-29T20:59:49.9579461Z [PASS] dir: scenes/characters/
+2026-11-29T20:59:49.9579922Z [PASS] dir: scenes/games/
+2026-11-29T20:59:49.9580206Z [PASS] dir: scripts/app/
+2026-11-29T20:59:49.9580481Z [PASS] dir: scripts/camera/
+2026-11-29T20:59:49.9580791Z [PASS] dir: scripts/characters/
+2026-11-29T20:59:49.9581092Z [PASS] dir: scripts/hub/
+2026-11-29T20:59:49.9581350Z [PASS] dir: scripts/systems/
+2026-11-29T20:59:49.9581629Z [PASS] dir: scripts/ui/
+2026-11-29T20:59:49.9581888Z [PASS] dir: assets/manifests/
+2026-11-29T20:59:49.9582155Z [PASS] dir: assets/models/
+2026-11-29T20:59:49.9582424Z [PASS] dir: assets/materials/
+2026-11-29T20:59:49.9582717Z [PASS] dir: assets/textures/
+2026-11-29T20:59:49.9582998Z [PASS] dir: assets/shaders/
+2026-11-29T20:59:49.9583261Z [PASS] dir: tools/
+2026-11-29T20:59:49.9583495Z [PASS] scene: scenes/app/boot.tscn
+2026-11-29T20:59:49.9583717Z [PASS] scene: scenes/app/intro_3d.tscn
+2026-11-29T20:59:49.9584071Z [PASS] scene: scenes/app/home_3d.tscn
+2026-11-29T20:59:49.9584439Z [PASS] scene: scenes/app/loading_screen.tscn
+2026-11-29T20:59:49.9584826Z [PASS] scene: scenes/hub/hub_portal.tscn
+2026-11-29T20:59:49.9585142Z [PASS] scene: scenes/hub/star_field.tscn
+2026-11-29T20:59:49.9585382Z [PASS] scene: scenes/characters/lumo_companion.tscn
+2026-11-29T20:59:49.9585642Z [PASS] scene: scenes/default_env.tres
+2026-11-29T20:59:49.9585861Z [PASS] script: scripts/app/app_boot.gd
+2026-11-29T20:59:49.9586089Z [PASS] script: scripts/app/scene_router.gd
+2026-11-29T20:59:49.9586326Z [PASS] script: scripts/app/mobile_runtime.gd
+2026-11-29T20:59:49.9586586Z [PASS] script: scripts/app/intro_controller.gd
+2026-11-29T20:59:49.9586836Z [PASS] script: scripts/app/home_controller.gd
+2026-11-29T20:59:49.9587094Z [PASS] script: scripts/camera/mobile_touch_camera.gd
+2026-11-29T20:59:49.9587359Z [PASS] script: scripts/characters/lumo_companion.gd
+2026-11-29T20:59:49.9587615Z [PASS] script: scripts/hub/portal_interaction.gd
+2026-11-29T20:59:49.9587859Z [PASS] script: scripts/hub/star_field.gd
+2026-11-29T20:59:49.9588109Z [PASS] script: scripts/systems/performance_manager.gd
+2026-11-29T20:59:49.9588371Z [PASS] script: scripts/systems/asset_loader.gd
+2026-11-29T20:59:49.9588609Z [PASS] script: scripts/systems/event_bus.gd
+2026-11-29T20:59:49.9589140Z [PASS] script: scripts/systems/settings_store.gd
+2026-11-29T20:59:49.9589388Z [PASS] script: scripts/systems/audio_manager.gd
+2026-11-29T20:59:49.9589838Z [PASS] script: scripts/systems/game_soundscape.gd
+2026-11-29T20:59:49.9590095Z [PASS] script: scripts/ui/mobile_safe_area.gd
+2026-11-29T20:59:49.9590320Z [PASS] autoload: EventBus
+2026-11-29T20:59:49.9590520Z [PASS] autoload: PerformanceManager
+2026-11-29T20:59:49.9590735Z [PASS] autoload: SceneRouter
+2026-11-29T20:59:49.9590933Z [PASS] autoload: MobileRuntime
+2026-11-29T20:59:49.9591122Z [PASS] autoload: AssetLoader
+2026-11-29T20:59:49.9591307Z [PASS] autoload: SettingsStore
+2026-11-29T20:59:49.9591499Z [PASS] autoload: AudioManager
+2026-11-29T20:59:49.9591883Z [PASS] autoload: GameSoundscape
+2026-11-29T20:59:49.9592100Z [PASS] manifest: valid JSON, 0 model entries
+2026-11-29T20:59:49.9592400Z [PASS] asset-pack: present: assets/generated/lumo3d_assets
+2026-11-29T20:59:49.9592702Z [PASS] asset-pack-manifest: valid JSON, 175 assets in counts
+2026-11-29T20:59:49.9592990Z [PASS] asset-pack-png-count: 176 PNG files
+2026-11-29T20:59:49.9593256Z [PASS] asset-pack-category: textures/albedo: 12 PNGs
+2026-11-29T20:59:49.9593523Z [PASS] asset-pack-category: textures/normal: 12 PNGs
+2026-11-29T20:59:49.9593790Z [PASS] asset-pack-category: textures/emission: 23 PNGs
+2026-11-29T20:59:49.9594050Z [PASS] asset-pack-category: particles: 32 PNGs
+2026-11-29T20:59:49.9594298Z [PASS] asset-pack-category: billboards: 28 PNGs
+2026-11-29T20:59:49.9594550Z [PASS] asset-pack-category: portals: 20 PNGs
+2026-11-29T20:59:49.9594810Z [PASS] asset-pack-category: sky_gradients: 12 PNGs
+2026-11-29T20:59:49.9595066Z [PASS] asset-pack-category: ui_panels: 16 PNGs
+2026-11-29T20:59:49.9595309Z [PASS] asset-pack-category: masks: 20 PNGs
+2026-11-29T20:59:49.9595545Z [PASS] generated-material: mat_grass_magic.tres
+2026-11-29T20:59:49.9595808Z [PASS] generated-material: mat_stone_warm.tres
+2026-11-29T20:59:49.9596135Z [PASS] generated-material: mat_wood_warm.tres
+2026-11-29T20:59:49.9596386Z [PASS] generated-material: mat_hologrid_cyan.tres
+2026-11-29T20:59:49.9596639Z [PASS] generated-material: mat_crystal_floor.tres
+2026-11-29T20:59:49.9596881Z [PASS] generated-material: mat_portal_learn.tres
+2026-11-29T20:59:49.9597123Z [PASS] generated-material: mat_portal_games.tres
+2026-11-29T20:59:49.9597366Z [PASS] generated-material: mat_portal_parent.tres
+2026-11-29T20:59:49.9597614Z [PASS] generated-material: mat_sky_backdrop.tres
+2026-11-29T20:59:49.9597873Z [PASS] generated-material: mat_billboard_crystal.tres
+2026-11-29T20:59:49.9598143Z [PASS] generated-material: mat_billboard_book.tres
+2026-11-29T20:59:49.9598398Z [PASS] generated-material: mat_particle_gold.tres
+2026-11-29T20:59:49.9598637Z [PASS] central-manifest: textures: 12 IDs
+2026-11-29T20:59:49.9598873Z [PASS] central-manifest: normal_maps: 12 IDs
+2026-11-29T20:59:49.9599138Z [PASS] central-manifest: emission_maps: 23 IDs
+2026-11-29T20:59:49.9599373Z [PASS] central-manifest: particles: 32 IDs
+2026-11-29T20:59:49.9599938Z [PASS] central-manifest: billboards: 28 IDs
+2026-11-29T20:59:49.9600284Z [PASS] central-manifest: portals: 20 IDs
+2026-11-29T20:59:49.9600629Z [PASS] central-manifest: sky: 12 IDs
+2026-11-29T20:59:49.9600956Z [PASS] central-manifest: ui: 16 IDs
+2026-11-29T20:59:49.9601290Z [PASS] central-manifest: masks: 20 IDs
+2026-11-29T20:59:49.9601631Z [PASS] central-manifest: materials: 13 IDs
+2026-11-29T20:59:49.9601974Z [PASS] home-island-material: home_controller references generated island material
+2026-11-29T20:59:49.9602346Z [PASS] home-sky: home_controller references mat_sky_backdrop
+2026-11-29T20:59:49.9602669Z [PASS] home-billboards: home_controller references billboard materials
+2026-11-29T20:59:49.9603006Z [PASS] home-portal-materials: all 3 portal materials wired
+2026-11-29T20:59:49.9603293Z [PASS] portal-content: scenes/games/star_collect.tscn
+2026-11-29T20:59:49.9603560Z [PASS] portal-content: scenes/games/learn_card.tscn
+2026-11-29T20:59:49.9603832Z [PASS] portal-content: scenes/games/parent_settings.tscn
+2026-11-29T20:59:49.9604295Z [PASS] portal-content: scripts/games/star_collect_game.gd
+2026-11-29T20:59:49.9604564Z [PASS] portal-content: scripts/games/learn_card.gd
+2026-11-29T20:59:49.9604836Z [PASS] portal-content: scripts/games/parent_settings.gd
+2026-11-29T20:59:49.9605114Z [PASS] lumo-reference: 10 PNG sheets in reference/
+2026-11-29T20:59:49.9605418Z [PASS] lumo-reference-manifest: lumo_reference_manifest.json valide
+2026-11-29T20:59:49.9605757Z [PASS] lumo-system: scenes/characters/lumo/lumo_character.tscn
+2026-11-29T20:59:49.9606058Z [PASS] lumo-system: scenes/characters/lumo/lumo_showcase.tscn
+2026-11-29T20:59:49.9606389Z [PASS] lumo-system: scripts/characters/lumo/lumo_character_controller.gd
+2026-11-29T20:59:49.9606849Z [PASS] lumo-system: scripts/characters/lumo/lumo_behavior_controller.gd
+2026-11-29T20:59:49.9607196Z [PASS] lumo-system: scripts/characters/lumo/lumo_animation_state.gd
+2026-11-29T20:59:49.9607504Z [PASS] lumo-system: scripts/characters/lumo/lumo_eye_system.gd
+2026-11-29T20:59:49.9607817Z [PASS] lumo-system: scripts/characters/lumo/lumo_mouth_system.gd
+2026-11-29T20:59:49.9608148Z [PASS] lumo-system: scripts/characters/lumo/lumo_reference_board.gd
+2026-11-29T20:59:49.9608454Z [PASS] lumo-system: scripts/app/showcase_controller.gd
+2026-11-29T20:59:49.9608709Z [PASS] no-flutter: absent: pubspec.yaml
+2026-11-29T20:59:49.9608926Z [PASS] no-flutter: absent: lib/main.dart
+2026-11-29T20:59:49.9609139Z [PASS] tool: tools/build_web.sh
+2026-11-29T20:59:49.9609337Z [PASS] tool: tools/build_web_bundle.sh
+2026-11-29T20:59:49.9609544Z [PASS] tool: tools/build_android.sh
+2026-11-29T20:59:49.9609993Z [PASS] tool: tools/setup_android_keystore.sh
+2026-11-29T20:59:49.9610216Z [PASS] tool: tools/install_android.sh
+2026-11-29T20:59:49.9610430Z [PASS] tool: tools/logcat_lumo.sh
+2026-11-29T20:59:49.9610638Z [PASS] tool: tools/serve_web.py
+2026-11-29T20:59:49.9610834Z [PASS] tool: tools/fetch_assets.py
+2026-11-29T20:59:49.9611040Z [PASS] tool: tools/validate_project.py
+2026-11-29T20:59:49.9611257Z [PASS] docs: CLAUDE.md enthaelt 'mobile'
+2026-11-29T20:59:49.9611477Z [PASS] docs: CLAUDE.md enthaelt 'boot'
+2026-11-29T20:59:49.9611684Z [PASS] docs: CLAUDE.md enthaelt 'home'
+2026-11-29T20:59:49.9611903Z [PASS] docs: CLAUDE.md enthaelt 'performance'
+2026-11-29T20:59:49.9612140Z ============================================================
+2026-11-29T20:59:49.9612365Z SUMMARY: 120 PASS / 0 WARN / 0 FAIL
+2026-11-29T20:59:49.9612562Z RESULT: PASS (0 warnings)
+2026-11-29T20:59:49.9650823Z ##[group]Run set -euo pipefail
+2026-11-29T20:59:49.9651255Z [36;1mset -euo pipefail[0m
+2026-11-29T20:59:49.9651574Z [36;1mpython3 - <<'PY'[0m
+2026-11-29T20:59:49.9651866Z [36;1mimport hashlib[0m
+2026-11-29T20:59:49.9652147Z [36;1mimport json[0m
+2026-11-29T20:59:49.9652417Z [36;1mimport struct[0m
+2026-11-29T20:59:49.9652698Z [36;1mimport subprocess[0m
+2026-11-29T20:59:49.9652997Z [36;1mfrom pathlib import Path[0m
+2026-11-29T20:59:49.9653297Z [36;1m[0m
+2026-11-29T20:59:49.9653591Z [36;1mroot = Path('assets/kart/production/drivers')[0m
+2026-11-29T20:59:49.9654163Z [36;1mroster = json.loads(Path('assets/characters/rivals/roster.json').read_text())[0m
+2026-11-29T20:59:49.9654759Z [36;1mmanifest = json.loads((root / 'manifest.json').read_text())[0m
+2026-11-29T20:59:49.9655306Z [36;1mexpected = {'lion', 'owl', 'rabbit', 'squirrel', 'turtle', 'frog',[0m
+2026-11-29T20:59:49.9655744Z [36;1m            'otter', 'badger', 'cat'}[0m
+2026-11-29T20:59:49.9656285Z [36;1mentries = [row for row in roster['opponents'] if 'kart' in row['games']][0m
+2026-11-29T20:59:49.9656800Z [36;1massert len(entries) == len(expected)[0m
+2026-11-29T20:59:49.9657191Z [36;1massert {row['id'] for row in entries} == expected[0m
+2026-11-29T20:59:49.9657576Z [36;1mproof = [][0m
+2026-11-29T20:59:49.9657850Z [36;1mfor row in entries:[0m
+2026-11-29T20:59:49.9658168Z [36;1m    assert row['runtimeReady'] is True, row['id'][0m
+2026-11-29T20:59:49.9658414Z [36;1m    identity = row['id'][0m
+2026-11-29T20:59:49.9658699Z [36;1m    filenames = ('driver.glb', 'driver_lod1.glb', 'driver_lod2.glb')[0m
+2026-11-29T20:59:49.9659196Z [36;1m    paths = [root / identity / name for name in filenames][0m
+2026-11-29T20:59:49.9659559Z [36;1m    assert row['godotLods'] == ['res://' + p.as_posix() for p in paths], identity[0m
+2026-11-29T20:59:49.9660314Z [36;1m    for level, path in enumerate(paths):[0m
+2026-11-29T20:59:49.9660602Z [36;1m        assert path.is_file() and not path.is_symlink(), path[0m
+2026-11-29T20:59:49.9660883Z [36;1m        raw = path.read_bytes()[0m
+2026-11-29T20:59:49.9661107Z [36;1m        assert len(raw) >= 20, path[0m
+2026-11-29T20:59:49.9661381Z [36;1m        magic, version, length = struct.unpack_from('<4sII', raw)[0m
+2026-11-29T20:59:49.9661725Z [36;1m        assert (magic, version, length) == (b'glTF', 2, len(raw)), path[0m
+2026-11-29T20:59:49.9662067Z [36;1m        json_length, chunk = struct.unpack_from('<I4s', raw, 12)[0m
+2026-11-29T20:59:49.9662414Z [36;1m        assert chunk == b'JSON' and 20 + json_length <= len(raw), path[0m
+2026-11-29T20:59:49.9662734Z [36;1m        gltf = json.loads(raw[20:20 + json_length])[0m
+2026-11-29T20:59:49.9663006Z [36;1m        assert gltf['asset']['version'] == '2.0', path[0m
+2026-11-29T20:59:49.9663358Z [36;1m        assert gltf.get('meshes') and gltf.get('skins') and gltf.get('animations'), path[0m
+2026-11-29T20:59:49.9663762Z [36;1m        proof.append({'id': identity, 'lod': level, 'path': path.as_posix(),[0m
+2026-11-29T20:59:49.9664132Z [36;1m                      'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})[0m
+2026-11-29T20:59:49.9664449Z [36;1mby_path = {row['path']: row for row in proof}[0m
+2026-11-29T20:59:49.9664709Z [36;1massert len(proof) == len(by_path) == 27[0m
+2026-11-29T20:59:49.9665089Z [36;1m# Since 19113a97 the checksum manifest covers all nine delivered drivers[0m
+2026-11-29T20:59:49.9665477Z [36;1m# (six authored originals plus otter, badger and cat); verify every one.[0m
+2026-11-29T20:59:49.9665835Z [36;1massert {row['id'] for row in manifest['drivers']} == expected[0m
+2026-11-29T20:59:49.9666124Z [36;1mfor row in manifest['drivers']:[0m
+2026-11-29T20:59:49.9666356Z [36;1m    assert len(row['lods']) == 3, row['id'][0m
+2026-11-29T20:59:49.9666621Z [36;1m    assert {lod['file'] for lod in row['lods']} == {[0m
+2026-11-29T20:59:49.9666913Z [36;1m        p['path'] for p in proof if p['id'] == row['id']}[0m
+2026-11-29T20:59:49.9667333Z [36;1m    for lod in row['lods']:[0m
+2026-11-29T20:59:49.9667558Z [36;1m        actual = by_path[lod['file']][0m
+2026-11-29T20:59:49.9667831Z [36;1m        assert actual['bytes'] == lod['bytes'], lod['file'][0m
+2026-11-29T20:59:49.9668128Z [36;1m        assert actual['sha256'] == lod['sha256'], lod['file'][0m
+2026-11-29T20:59:49.9668479Z [36;1mPath('meshy-proof/driver-lod-source.json').write_text(json.dumps({[0m
+2026-11-29T20:59:49.9668781Z [36;1m    'status': 'PASS',[0m
+2026-11-29T20:59:49.9669088Z [36;1m    'commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),[0m
+2026-11-29T20:59:49.9669517Z [36;1m    'scope': 'GLB source integrity and roster mapping, not a render or device test',[0m
+2026-11-29T20:59:49.9670028Z [36;1m    'models': proof,[0m
+2026-11-29T20:59:49.9670218Z [36;1m}, indent=2) + '\n')[0m
+2026-11-29T20:59:49.9670494Z [36;1mprint('[DriverLOD] PASS: 9 imported rival identities and 27 GLB sources')[0m
+2026-11-29T20:59:49.9670789Z [36;1mPY[0m
+2026-11-29T20:59:49.9707813Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T20:59:49.9708086Z ##[endgroup]
+2026-11-29T20:59:50.0950753Z [DriverLOD] PASS: 9 imported rival identities and 27 GLB sources
+2026-11-29T20:59:50.1044112Z ##[group]Run set -euo pipefail
+2026-11-29T20:59:50.1044394Z [36;1mset -euo pipefail[0m
+2026-11-29T20:59:50.1044590Z [36;1mprobes=([0m
+2026-11-29T20:59:50.1044776Z [36;1m  kart_meshy_assets_regression[0m
+2026-11-29T20:59:50.1045019Z [36;1m  kart_production_vehicle_regression[0m
+2026-11-29T20:59:50.1045254Z [36;1m  kart_fleet_regression[0m
+2026-11-29T20:59:50.1045614Z [36;1m  kart_vehicle_regression[0m
+2026-11-29T20:59:50.1045846Z [36;1m  kart_dyno_parts_regression[0m
+2026-11-29T20:59:50.1046066Z [36;1m  kart_extra_drivers_regression[0m
+2026-11-29T20:59:50.1046284Z [36;1m  kart_evolution_regression[0m
+2026-11-29T20:59:50.1046482Z [36;1m)[0m
+2026-11-29T20:59:50.1046648Z [36;1mfor probe in "${probes[@]}"; do[0m
+2026-11-29T20:59:50.1046865Z [36;1m  log="meshy-proof/${probe}.log"[0m
+2026-11-29T20:59:50.1047253Z [36;1m  godot --headless --path . --script "res://scripts/tests/${probe}.gd" --check-only >> "$log" 2>&1[0m
+2026-11-29T20:59:50.1047817Z [36;1m  timeout 420s godot --headless --path . --script "res://scripts/tests/${probe}.gd" >> "$log" 2>&1[0m
+2026-11-29T20:59:50.1048189Z [36;1m  cat "$log"[0m
+2026-11-29T20:59:50.1048553Z [36;1m  if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:|\] FAIL' "$log"; then[0m
+2026-11-29T20:59:50.1048925Z [36;1m    exit 1[0m
+2026-11-29T20:59:50.1049092Z [36;1m  fi[0m
+2026-11-29T20:59:50.1049252Z [36;1mdone[0m
+2026-11-29T20:59:50.1049583Z [36;1mgrep -E '^EXTRA_DRIVERS_PASS checks=[1-9][0-9]* failures=0$' meshy-proof/kart_extra_drivers_regression.log[0m
+2026-11-29T20:59:50.1050464Z [36;1mgrep -F '[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props' meshy-proof/kart_meshy_assets_regression.log[0m
+2026-11-29T20:59:50.1051076Z [36;1mgrep -F '[ProductionKart] PASS:' meshy-proof/kart_production_vehicle_regression.log[0m
+2026-11-29T20:59:50.1051481Z [36;1mgrep -F '[KartFleet] PASS:' meshy-proof/kart_fleet_regression.log[0m
+2026-11-29T20:59:50.1088860Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T20:59:50.1089144Z ##[endgroup]
+2026-11-29T20:59:53.9736362Z ##[error]Process completed with exit code 1.
+2026-11-29T20:59:53.9821243Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T20:59:53.9821491Z with:
+2026-11-29T20:59:53.9821691Z   name: lumo-meshy-runtime-proof-46309271153
+2026-11-29T20:59:53.9821927Z   path: meshy-proof/
+2026-11-29T20:59:53.9822121Z   retention-days: 14
+2026-11-29T20:59:53.9822294Z   if-no-files-found: warn
+2026-11-29T20:59:53.9822481Z   compression-level: 6
+2026-11-29T20:59:53.9822658Z   overwrite: false
+2026-11-29T20:59:53.9822837Z   include-hidden-files: false
+2026-11-29T20:59:53.9823038Z ##[endgroup]
+2026-11-29T20:59:54.1252934Z (node:3206) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T20:59:54.1253515Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T20:59:54.1316309Z With the provided path, there will be 4 files uploaded
+2026-11-29T20:59:54.1316936Z Artifact name is valid!
+2026-11-29T20:59:54.1317141Z Root directory input is valid!
+2026-11-29T20:59:54.3439829Z Beginning upload of artifact content to blob storage
+2026-11-29T20:59:54.3722131Z (node:3206) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T20:59:54.4245208Z Uploaded bytes 39318
+2026-11-29T20:59:54.4451477Z Finished uploading artifact content to blob storage!
+2026-11-29T20:59:54.4452259Z SHA256 digest of uploaded artifact zip is 18121e0ab67ed3d84369637c24f97618f7b4a3d9b83154ef11214c24bc09b6d8
+2026-11-29T20:59:54.4454128Z Finalizing artifact upload
+2026-11-29T20:59:54.7472189Z Artifact lumo-meshy-runtime-proof-46309271153.zip successfully finalized. Artifact ID 15329710284
+2026-11-29T20:59:54.7472998Z Artifact lumo-meshy-runtime-proof-46309271153 has been successfully uploaded! Final size is 39318 bytes. Artifact ID is 15329710284
+2026-11-29T20:59:54.7478491Z Artifact download URL: https://github.com/Ullmann27/lumo-godot/actions/runs/46309271153/artifacts/15329710284
+2026-11-29T20:59:54.7684707Z Post job cleanup.
+2026-11-29T20:59:54.8409480Z [command]/usr/bin/git version
+2026-11-29T20:59:54.8441674Z git version 2.56.1
+2026-11-29T20:59:54.8471008Z Temporarily overriding HOME='/home/runner/work/_temp/fded8210-23ef-4d23-abc5-a80d7d58f285' before making global git config changes
+2026-11-29T20:59:54.8472362Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T20:59:54.8475840Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lumo-godot/lumo-godot
+2026-11-29T20:59:54.8507676Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T20:59:54.8536672Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T20:59:54.8753661Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T20:59:54.8782971Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T20:59:54.8993893Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T20:59:54.9022598Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T20:59:54.9364252Z Cleaning up orphan processes
+2026-11-29T20:59:54.9652556Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
