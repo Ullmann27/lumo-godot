@@ -15,7 +15,6 @@ limits do not replace independent full-skin or actual distance-render review.
 
 from collections import defaultdict, deque
 import copy
-import hashlib
 import heapq
 import math
 
@@ -171,7 +170,10 @@ class UVReference:
                 if np.all(self.low[index] <= high) and np.all(self.high[index] >= low)]
 
     def certify(self, face, chart, deviation_limit, normal_limit=MAX_NORMAL_ANGLE_DEG):
-        key = (int(chart), *map(int, face))
+        if (not math.isfinite(deviation_limit) or deviation_limit <= 0
+                or not math.isfinite(normal_limit) or not 0 < normal_limit < 180):
+            raise ValueError("Diagnostic deviation and normal limits must be finite and positive")
+        key = (int(chart), *map(int, face), float(deviation_limit), float(normal_limit))
         if key in self.cache:
             return self.cache[key]
         self.queries += 1
@@ -233,6 +235,9 @@ class UVReference:
 
 class EndpointReducer:
     def __init__(self, part, transform, spec, deviation_limit, normal_limit=MAX_NORMAL_ANGLE_DEG):
+        if (not math.isfinite(deviation_limit) or deviation_limit <= 0
+                or not math.isfinite(normal_limit) or not 0 < normal_limit < 180):
+            raise ValueError("Diagnostic deviation and normal limits must be finite and positive")
         self.part = part
         self.attributes = {name: np.asarray(values).copy() for name, values in part["attributes"].items()}
         self.faces = [tuple(map(int, face)) for face in np.asarray(part["indices"]).reshape(-1, 3)]

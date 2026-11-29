@@ -124,6 +124,61 @@ jobs:
           blender -b -t 1 --python-exit-code 1 --python-expr \
             "import pathlib,sys,unittest; p=pathlib.Path('tools/lumo_kart_art/review'); sys.path.insert(0,str(p)); names=['test_gltf_geometry_writer','test_meshy_surface_clearance','test_meshy_surface_contract','test_driver_clearance_export','test_meshy_far_clearance']; result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(names)); sys.exit(0 if result.wasSuccessful() else 1)" \
             2>&1 | tee quality-proof/export-contracts.log
+      - name: Bind every current production asset and source file
+        run: |
+          python3 tools/lumo_kart_art/review/snapshot_clearance_inputs.py \
+            --output quality-proof/source-before.json
+      - name: Regenerate the actual source-bound Comet near family
+        run: |
+          set -euo pipefail
+          blender -b -t 1 --python-exit-code 1 \
+            --python tools/lumo_kart_art/review/build_driver_clearance_fleet.py -- \
+            --source-root "$GITHUB_WORKSPACE" \
+            --output-root "$GITHUB_WORKSPACE/quality-proof/candidates" \
+            --spec "$GITHUB_WORKSPACE/assets/kart/production/tail_passage/r03_driver_clearance.json" \
+            --only comet --close-only 2>&1 | tee quality-proof/comet-near-generation.log
+      - name: Recheck all nine complete skin poses against actual near exports
+        run: |
+          set -uo pipefail
+          blender -b -t 1 --python-exit-code 1 \
+            --python tools/lumo_kart_art/review/verify_driver_clearance_export.py -- \
+            --capture "$RUNNER_TEMP/r03-source/driver_source_300846.zip" \
+            --spec "$GITHUB_WORKSPACE/assets/kart/production/tail_passage/r03_driver_clearance.json" \
+            --candidate-root "$GITHUB_WORKSPACE/quality-proof/candidates" \
+            --original-root "$GITHUB_WORKSPACE" --designs comet --levels=0 \
+            --output "$GITHUB_WORKSPACE/quality-proof/comet-near-export.json" \
+            2>&1 | tee quality-proof/comet-near-export.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 2 ]; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('quality-proof/comet-near-export.json').read_text())
+          assert report['status'] == 'PARTIAL' and not report['failures']
+          assert len(report['samples']) == 18 and not report['complete_matrix']
+          print('COMET_NEAR_DIAGNOSTIC_PARTIAL: 18 actual cases; complete production matrix still required')
+          PY
+      - name: Prepare the identical Godot renderer
+        run: bash tools/quality_refresh/setup_ci.sh
+      - name: Import source for real Comet rendering
+        run: |
+          python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
+            --output quality-proof/import --import-project --timeout 900
+      - name: Render the regenerated near candidate beside the original
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/r03-comet-render-user
+        run: |
+          set -euo pipefail
+          python3 tools/run_godot_probe.py --timeout 360 \
+            --required '[DriverClearanceCandidate] CAPTURED:' \
+            --log quality-proof/comet-near-render.log -- \
+            xvfb-run -a -s '-screen 0 1280x900x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene \
+            --script res://scripts/tests/kart_driver_clearance_candidate_capture.gd -- \
+            --close-only "--output=$GITHUB_WORKSPACE/quality-proof/near-render" \
+            "--candidate-root=$GITHUB_WORKSPACE/quality-proof/candidates/assets/kart/production/driver_clearance"
       - name: Generate the isolated Comet family with strict original distance budgets
         run: |
           set -euo pipefail
@@ -133,6 +188,13 @@ jobs:
             --output-root "$GITHUB_WORKSPACE/quality-proof/candidates" \
             --spec "$GITHUB_WORKSPACE/assets/kart/production/tail_passage/r03_driver_clearance.json" \
             --only comet 2>&1 | tee quality-proof/comet-generation.log
+      - name: Verify unchanged originals and shaders after all attempted work
+        if: always()
+        run: |
+          if [ -f quality-proof/source-before.json ]; then
+            python3 tools/lumo_kart_art/review/snapshot_clearance_inputs.py \
+              --compare quality-proof/source-before.json --output quality-proof/source-after.json
+          fi
       - name: Preserve exact diagnostics including every failure
         if: always()
         uses: actions/upload-artifact@v4

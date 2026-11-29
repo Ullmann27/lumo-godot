@@ -179,5 +179,29 @@ class FarClearanceTests(unittest.TestCase):
             np.testing.assert_array_equal(first["attributes"][name], second["attributes"][name])
 
 
+    def test_cached_complete_domain_result_cannot_bypass_a_tighter_limit(self):
+        attributes = {"POSITION": np.asarray([[0, 0, 0], [1, 0, 0], [1, 1, 0],
+                                              [0, 1, 0], [.5, .5, .01]], dtype="<f4"),
+                      "NORMAL": np.tile([0., 0., 1.], (5, 1)),
+                      "TEXCOORD_0": np.asarray([[0, 0], [1, 0], [1, 1], [0, 1], [.5, .5]])}
+        faces = np.asarray([[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]])
+        reference = UVReference(attributes, faces, np.eye(4))
+        self.assertGreater(reference.certify([0, 1, 2], 0, .018)["maximum_position_deviation_m"], .009)
+        with self.assertRaisesRegex(ValueError, "position deviation"):
+            reference.certify([0, 1, 2], 0, .008)
+
+    def test_nonfinite_and_nonpositive_limits_cannot_disable_the_contract(self):
+        attributes, faces = grid(2)
+        reference = UVReference(attributes, faces, np.eye(4))
+        for value in (float("nan"), float("inf"), float("-inf"), 0.0, -1.0):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, "finite and positive"):
+                    reference.certify(faces[0], 0, value)
+                with self.assertRaisesRegex(ValueError, "finite and positive"):
+                    reference.certify(faces[0], 0, .008, value)
+                with self.assertRaisesRegex(ValueError, "finite and positive"):
+                    EndpointReducer(part(attributes, faces), np.eye(4), far_away(), value)
+
+
 if __name__ == "__main__":
     unittest.main()
