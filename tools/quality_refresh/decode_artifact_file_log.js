@@ -1,6 +1,6 @@
-/* Read-only decoder for LUMO_IMAGE_REVIEW_V1 log records.
+/* Read-only decoder for LUMO_FILE_REVIEW_V1 log records.
  * No network, filesystem, image conversion or implicit display.
- * Evaluate this file and call decodeArtifactImageLog(logText, expected).
+ * Evaluate this file and call decodeArtifactFileLog(logText, expected).
  */
 function lumoSha256(bytes) {
   const k = new Uint32Array([
@@ -72,10 +72,11 @@ function decodeArtifactFileLog(logText, expected) {
   const prefix="LUMO_FILE_REVIEW_V1 ";
   const records=[];
   for(const line of logText.split(/\r?\n/)) {
-    const at=line.indexOf(prefix);if(at<0)continue;
-    const stamp=line.slice(0,at);
+    const clean=line.replace(/^\uFEFF/,"");
+    const at=clean.indexOf(prefix);if(at<0)continue;
+    const stamp=clean.slice(0,at);
     if(stamp && !/^\d{4}-\d{2}-\d{2}T[\d:.]+Z\s+$/.test(stamp))continue;
-    records.push(JSON.parse(line.slice(at+prefix.length)));
+    records.push(JSON.parse(clean.slice(at+prefix.length)));
   }
   check(records.length>=4 && !records.some(x=>x.kind==="ERROR"),"Missing or failed file relay");
   const one=kind=>{const matches=records.filter(x=>x.kind===kind);check(matches.length===1,"Missing or duplicate "+kind);return matches[0];};
@@ -129,6 +130,54 @@ function decodeArtifactFileLog(logText, expected) {
     result.image_url="data:image/png;base64,"+encoded;
   } else {
     check(begin.mime_type==="application/json","Unexpected file type");
+    result.text=typeof TextDecoder!=="undefined"?new TextDecoder("utf-8",{fatal:true}).decode(bytes)
+      :decodeURIComponent(Array.from(bytes,x=>"%"+x.toString(16).padStart(2,"0")).join(""));
+    result.value=JSON.parse(result.text);
+  }
+  return result;
+}
+
+/* Join independently verified original file parts. Selection commits may differ:
+ * each log is verified against its own explicit selection commit before joining.
+ * Original source, member identity, every part hash and the full file hash agree.
+ */
+function joinArtifactFileParts(parts) {
+  const check=(ok,message)=>{if(!ok)throw new Error(message);};
+  check(Array.isArray(parts)&&parts.length>0,"No verified file parts");
+  const ordered=parts.slice().sort((a,b)=>a.metadata.part_index-b.metadata.part_index);
+  const first=ordered[0],meta=first.metadata;
+  check(meta&&Number.isInteger(meta.bytes)&&meta.bytes>0&&meta.bytes<=16*1024*1024,
+    "Invalid whole-file size");
+  check(meta.part_count===Math.ceil(meta.bytes/(1536*1024))&&ordered.length===meta.part_count,
+    "Incomplete whole-file parts");
+  const identityKeys=["repository","source_run_id","source_run_attempt","source_head_sha",
+    "artifact_id","artifact_name","artifact_zip_sha256","file_key","member_path",
+    "bytes","sha256","mime_type","part_count"];
+  const bytes=new Uint8Array(meta.bytes);
+  let offset=0,encoded="";
+  for(let index=0;index<ordered.length;index++) {
+    const part=ordered[index],row=part.metadata;
+    for(const key of identityKeys)check(row[key]===meta[key],"Part identity mismatch: "+key);
+    check(row.part_index===index&&row.part_offset===offset,"Missing or duplicate file part");
+    const data=lumoDecodeBase64(part.base64);
+    check(data.length===row.part_bytes&&data.length===Math.min(1536*1024,meta.bytes-offset),
+      "Wrong file part size");
+    check(lumoSha256(data)===row.part_sha256,"File part digest mismatch");
+    if(index<ordered.length-1)check(!part.base64.includes("="),"Unexpected intermediate padding");
+    bytes.set(data,offset);offset+=data.length;encoded+=part.base64;
+  }
+  check(offset===meta.bytes&&lumoSha256(bytes)===meta.sha256,"Whole-file digest mismatch");
+  const result={provenance:first.provenance,metadata:meta,
+    selection_commits:[...new Set(ordered.map(x=>x.metadata.selection_commit))],
+    part_metadata:ordered.map(x=>x.metadata),base64:encoded,complete:true};
+  if(meta.mime_type==="image/png") {
+    check(bytes.length>=33&&[137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v),"Invalid PNG");
+    const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+    check(JSON.stringify([view.getUint32(16,false),view.getUint32(20,false)])===JSON.stringify(meta.pixels),
+      "PNG dimensions mismatch");
+    result.image_url="data:image/png;base64,"+encoded;
+  } else {
+    check(meta.mime_type==="application/json","Unexpected file type");
     result.text=typeof TextDecoder!=="undefined"?new TextDecoder("utf-8",{fatal:true}).decode(bytes)
       :decodeURIComponent(Array.from(bytes,x=>"%"+x.toString(16).padStart(2,"0")).join(""));
     result.value=JSON.parse(result.text);
