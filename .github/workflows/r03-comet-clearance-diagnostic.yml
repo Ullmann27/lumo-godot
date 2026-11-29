@@ -73,6 +73,7 @@ jobs:
           awk '$2 == "blender-4.3.2-linux-x64.tar.xz" {print $0}' \
             quality-proof/setup/blender-4.3.2.sha256 > "$RUNNER_TEMP/r03-blender/SHA256SUMS"
           test "$(wc -l < "$RUNNER_TEMP/r03-blender/SHA256SUMS")" -eq 1
+          test "$(cut -d ' ' -f1 "$RUNNER_TEMP/r03-blender/SHA256SUMS")" = 4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
           (cd "$RUNNER_TEMP/r03-blender" && sha256sum --check --strict SHA256SUMS)
           tar -xJf "$RUNNER_TEMP/r03-blender/blender-4.3.2-linux-x64.tar.xz" \
             -C "$RUNNER_TEMP/r03-blender"
@@ -116,13 +117,13 @@ jobs:
           set -euo pipefail
           blender -b -t 1 --python-exit-code 1 \
             --python tools/lumo_kart_art/review/test_clearance_cutter.py \
-            > quality-proof/clearance-cutter.log 2>&1
+            2>&1 | tee quality-proof/clearance-cutter.log
           blender -b -t 1 --python-exit-code 1 \
             --python tools/lumo_kart_art/review/test_tail_fleet_geometry.py \
-            > quality-proof/tail-geometry.log 2>&1
+            2>&1 | tee quality-proof/tail-geometry.log
           blender -b -t 1 --python-exit-code 1 --python-expr \
             "import pathlib,sys,unittest; p=pathlib.Path('tools/lumo_kart_art/review'); sys.path.insert(0,str(p)); names=['test_gltf_geometry_writer','test_meshy_surface_clearance','test_meshy_surface_contract','test_driver_clearance_export','test_meshy_far_clearance']; result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(names)); sys.exit(0 if result.wasSuccessful() else 1)" \
-            > quality-proof/export-contracts.log 2>&1
+            2>&1 | tee quality-proof/export-contracts.log
       - name: Generate the isolated Comet family with strict original distance budgets
         run: |
           set -euo pipefail

@@ -59,16 +59,18 @@ class FarClearanceTests(unittest.TestCase):
         return StaticGLB(path)
 
     def test_planar_interior_reduction_is_exact_and_real_export_keeps_original_endpoints(self):
-        attributes, faces = grid()
+        # Dyadic geometry AND UVs are exactly affine after float32 export.
+        # A 1/12 grid has an actual ~89 nm field difference after UV rounding.
+        attributes, faces = grid(8)
         reducer = EndpointReducer(part(attributes, faces), np.eye(4), far_away(), .008)
-        result, facts = reducer.reduce(220)
+        result, facts = reducer.reduce(96)
         asset = self.export(result)
         primitive = asset.document["meshes"][0]["primitives"][0]
         meta = primitive["extras"]["lumo_surface_clearance"]
         self.assertEqual(meta["schema"], SCHEMA)
         self.assertEqual(meta["role"], "bounded_far_exterior")
         actual = asset.array(primitive["indices"]).reshape(-1, 3)
-        self.assertLessEqual(len(actual), 220)
+        self.assertLessEqual(len(actual), 96)
         self.assertGreater(facts["edge_collapses"], 0)
         self.assertLessEqual(facts["maximum_complete_domain_position_deviation_m"], 1e-12)
         original_indices = meta["retained_reference_vertices"]
