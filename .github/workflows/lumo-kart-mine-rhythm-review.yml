@@ -1,0 +1,101 @@
+name: LUMO Kart mine r3 measured rhythm review
+
+on:
+  push:
+    branches: [review/lumo-kart-mine-r3-20261129]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lumo-kart-mine-rhythm-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  mine-rhythm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare exact Godot 4.6.3 and software display
+        run: bash tools/quality_refresh/setup_ci.sh
+      - name: Import once and verify dependent course and record contracts
+        id: source_contract
+        run: |
+          python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
+            --output quality-proof/source --import-project --timeout 900 \
+            --case 'kart_reference_quality_regression.gd:[ReferenceQuality] PASS' \
+            --case 'kart_reference_course_contract.gd:REFERENCE_COURSE_CONTRACT' \
+            --case 'kart_record_revision_regression.gd:[KartRecordRevisions] PASS'
+      - name: Verify revised road against original approach and actual physical loop
+        id: geometry_contract
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-mine-rhythm-geometry-user
+        run: |
+          python3 tools/run_godot_probe.py --timeout 600 --required '[MineRhythm] PASS' \
+            --log quality-proof/mine-rhythm.log -- \
+            godot --headless --path . --audio-driver Dummy --single-threaded-scene \
+            --script res://scripts/tests/kart_mine_rhythm_regression.gd -- \
+            "--report=$GITHUB_WORKSPACE/quality-proof/mine-rhythm.json"
+      - name: Drive two mine laps with recurrent 100 ms simulation hitches
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-mine-rhythm-hitches-user
+        run: |
+          mkdir -p quality-proof/mine-hitches
+          python3 tools/run_godot_probe.py --timeout 900 --required '[ReferenceRuntime] PASS' \
+            --log quality-proof/mine-hitches.log -- \
+            godot --headless --path . --audio-driver Dummy --single-threaded-scene \
+            --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+            --part=tiefenrausch_hitches "--capture=$GITHUB_WORKSPACE/quality-proof/mine-hitches"
+      - name: Preserve immediate measured mine rhythm and hitch diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-MINE-R3-HITCHES-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            quality-proof/source/
+            quality-proof/mine-rhythm*
+            quality-proof/mine-hitches*
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Record the complete ordinary-input mine race in the gameplay camera
+        id: race_capture
+        if: ${{ !cancelled() && steps.source_contract.outcome == 'success' && steps.geometry_contract.outcome == 'success' }}
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-mine-rhythm-race-user
+        run: |
+          mkdir -p quality-proof/captures quality-proof/video
+          python3 tools/run_godot_probe.py --timeout 2400 --required '[ReferenceRuntime] PASS' \
+            --log quality-proof/race.log -- \
+            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene --resolution 1280x720 \
+            --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+            --part=tiefenrausch "--capture=$GITHUB_WORKSPACE/quality-proof/captures" \
+            "--video=$GITHUB_WORKSPACE/quality-proof/video"
+      - name: Encode finalized capture while preserving its actual acceptance status
+        if: always()
+        env:
+          LUMO_RACE_STEP_OUTCOME: ${{ steps.race_capture.outcome }}
+        run: |
+          if test -s quality-proof/video/video.json && test -s quality-proof/video/frame_000001.jpg; then
+            python3 tools/quality_refresh/encode_capture_video.py \
+              --frames quality-proof/video --output quality-proof/tiefenrausch.mp4 --remove-frames \
+              --source-acceptance "$LUMO_RACE_STEP_OUTCOME"
+          else
+            printf '%s\n' 'No finalized full race is available; incomplete evidence remains unchanged.'
+          fi
+      - name: Preserve full source, geometry, driving, imagery and encoding evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-MINE-R3-FULLRACE-${{ github.run_id }}-${{ github.run_attempt }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error

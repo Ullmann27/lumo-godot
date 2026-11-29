@@ -29,7 +29,7 @@ func _initialize() -> void:
 		if id in ["zauberwald", "riesengarten_2400"]:
 			_check(definition.course_revision == "", id + ": actual unchanged World plan keeps its course revision")
 		elif TRACKS.REFERENCES.has(id):
-			var authored_revision: String = "20261129-r3" if id == "apex_lagune" else "20261129-r2"
+			var authored_revision: String = "20261129-r3"
 			_check(definition.course_revision == authored_revision, id + ": independently versioned reference geometry retained")
 		else:
 			_check(definition.course_revision == "20261129-r2", id + ": actual changed World plan is versioned")
@@ -37,7 +37,10 @@ func _initialize() -> void:
 	var apex_definition: Dictionary = TRACKS.definition("apex_lagune")
 	var mine_definition: Dictionary = TRACKS.definition("tiefenrausch")
 	_check(not REVISIONS.can_resume(previous_reference_revision, apex_definition), "Apex r2 active position cannot resume on the changed coastal S")
-	_check(REVISIONS.can_resume(previous_reference_revision, mine_definition), "Unchanged Mine r2 position remains resumable")
+	_check(not REVISIONS.can_resume(previous_reference_revision, mine_definition), "Mine r2 active position cannot resume on the shorter mountain return")
+	_check(REVISIONS.can_resume(previous_reference_revision, mine_definition, true), "Completed Mine r2 reward remains acknowledgeable")
+	_check(str(mine_definition.track_revision) != previous_reference_revision, "Mine r3 selects a separate record epoch")
+	_check_records("tiefenrausch", previous_reference_revision)
 	_check(REVISIONS.can_resume(previous_reference_revision, apex_definition, true), "Completed Apex r2 reward remains acknowledgeable")
 	_check(str(apex_definition.track_revision) != previous_reference_revision, "Apex r3 selects a separate record epoch")
 	_check_records("apex_lagune", previous_reference_revision)

@@ -8,6 +8,7 @@ const IDS: Array[String] = ["apex_lagune", "tiefenrausch"]
 const META: StringName = &"reference_course"
 const REVISION: String = "20261129-r2"
 const APEX_REVISION: String = "20261129-r3"
+const MINE_REVISION: String = "20261129-r3"
 static var _plans: Dictionary = {}
 
 
@@ -71,12 +72,14 @@ static func _segments(id: String) -> Array:
 		{"s": 180.0, "h": -28.0},
 		{"turn": 120.0, "r": 450.0, "ramp": 75.0, "h": -78.0},
 		{"s": 360.0, "h": -78.0},
-		{"s": 700.0, "h": -78.0},
-		{"turn": 60.0, "r": 180.0, "ramp": 30.0, "h": -30.0},
-		{"free": true, "h": 45.0},
-		{"turn": 90.0, "r": 130.0, "ramp": 30.0, "h": 80.0},
+		# The long braking path folds back around the cavern. Its radius
+		# keeps the same x5-compatible radius while removing the long return.
+		{"turn": 135.0, "r": 450.0, "ramp": 60.0, "h": -78.0},
+		{"turn": -30.0, "r": 180.0, "ramp": 25.0, "h": -18.0},
+		{"free": true, "h": 15.0},
+		{"turn": 67.5, "r": 130.0, "ramp": 25.0, "h": 35.0},
 		{"free": true, "h": 92.0},
-		{"turn": 90.0, "r": 130.0, "ramp": 30.0, "h": 92.0},
+		{"turn": 67.5, "r": 130.0, "ramp": 25.0, "h": 92.0},
 	]
 
 
@@ -89,7 +92,7 @@ static func plan(id: String) -> Dictionary:
 	var authored: Dictionary = _authored_geometry(spec, planar_ends)
 	var curve: Curve3D = authored.curve
 	var ends: Array[float] = authored.ends
-	var data: Dictionary = {"id": id, "revision": APEX_REVISION if id == IDS[0] else REVISION, "curve": curve, "length": curve.get_baked_length(),
+	var data: Dictionary = {"id": id, "revision": APEX_REVISION if id == IDS[0] else MINE_REVISION, "curve": curve, "length": curve.get_baked_length(),
 		"segment_ends": ends, "sections": [], "checkpoints": [], "tunnels": [], "loop": {},
 		"water_window": {}, "shark_bay": {}, "precision_jump": {}, "speed_zone": {}, "width_keys": []}
 	if id == IDS[0]:
@@ -117,7 +120,7 @@ static func _authored_geometry(spec: Dictionary, planar_ends: Array[float]) -> D
 			{"start": planar_ends[17] + 35.0, "end": planar_ends[18] - 35.0, "amplitude": 28.0, "cycles": 1.5},
 		]
 	else:
-		waves = [{"start": planar_ends[11] + 60.0, "end": planar_ends[12] - 60.0, "amplitude": 65.0, "cycles": 2.5}]
+		waves = [{"start": planar_ends[11] + 60.0, "end": planar_ends[12] - 60.0, "amplitude": 22.0, "cycles": 1.5}]
 	for wave: Dictionary in waves:
 		var begin: float = float(wave.start)
 		var end: float = float(wave.end)
@@ -135,6 +138,23 @@ static func _authored_geometry(spec: Dictionary, planar_ends: Array[float]) -> D
 			var envelope: float = pow(sin(PI * u), 2.0)
 			var lateral: float = sin(TAU * float(wave.cycles) * u) * envelope * float(wave.amplitude)
 			points[i] += direction * lateral
+	if str(spec.ID) == IDS[1]:
+		# Leave the entire physical loop and the first 60 m of its exit exactly
+		# level. Rise only after that reserved landing/contact corridor.
+		var heights: Array[Vector2] = [
+			Vector2(planar_ends[7] + 60.0, -78.0),
+			Vector2(planar_ends[8], -30.0), Vector2(planar_ends[9], -18.0),
+			Vector2(planar_ends[10], 15.0), Vector2(planar_ends[11], 35.0),
+			Vector2(planar_ends[12], 92.0), Vector2(planar_ends[13], 92.0)]
+		for index in range(points.size()):
+			var metre: float = float(planar[index])
+			if metre < heights[0].x:
+				continue
+			for key in range(1, heights.size()):
+				if metre <= heights[key].x:
+					points[index].y = lerpf(heights[key - 1].y, heights[key].y,
+						smoothstep(heights[key - 1].x, heights[key].x, metre))
+					break
 	var curve := Curve3D.new()
 	curve.bake_interval = 0.2
 	for i in range(points.size() + 1):
@@ -238,9 +258,9 @@ static func _mine_plan(data: Dictionary) -> void:
 	_section(data, "precision", "Sprung in den Stollen", e[4], e[5], "H03", "Tempo und seitliche Ausrichtung auf die Tunnelöffnung bringen.", "Prognostizierter Landepunkt und beleuchteter Öffnungsrand.", "Beschleunigen, bremsen oder seitlich nachführen.", "Tatsächliche Landung innerhalb der markierten Fläche.", "Zu kurz, zu weit oder seitlich: sichere Rücksetzung.", Vector3(24, 34, 43))
 	_section(data, "speed", "Tiefenrausch ×5", e[5], e[6], "H04", "Im breiten, weit sichtbaren Beschleunigungsbogen bleiben.", "Geschwindigkeitsbogen und durchgehende Kurvenpfeile.", "Gas für fünffaches Referenztempo, Bremse bleibt wirksam.", "Gemessene Weltbewegung erreicht ×5.", "Bremsen bleibt jederzeit möglich.", Vector3(90, 160, 220))
 	_section(data, "loop", "Bergwerks-Looping", e[6], e[7], "H05", "Die volle 360-Grad-Fahrbahn durchfahren.", "Loop ist bereits vor dem Beschleunigungsabschnitt sichtbar.", "Mittige Einfahrt und kontrollierte Lenkung.", "Durchgehende Überkopfbewegung bis zur Ausfahrt.", "Zu wenig Tempo führt zur definierten sicheren Rücksetzung.", Vector3(110, 170, 220))
-	_section(data, "runout", "Kontrollierter Auslauf", e[7], e[8], "H06", "Tempo vor der Ausfahrtskurve zurücknehmen.", "Drei Bremsbögen und zunehmendes Tageslicht.", "Früh sanft bremsen oder später stärker.", "Normales Karttempo vor engeren Kurven.", "Randkontakt kostet Tempo; keine blinde Kuppe.", Vector3(60, 90, 120))
+	_section(data, "runout", "Kontrollierter Auslauf", e[7], e[8], "H06", "Im weiten Bremsbogen Tempo abbauen und Richtung Tal drehen.", "Drei Bremsbögen und zunehmendes Tageslicht.", "Früh sanft bremsen oder später stärker.", "Normales Karttempo vor engeren Kurven.", "Randkontakt kostet Tempo; keine blinde Kuppe.", Vector3(60, 90, 120))
 	_section(data, "daylight", "Wasserfall-Ausfahrt", e[8], e[10], "H06", "Der Bergstraße zurück ins Tageslicht folgen.", "Helle Öffnung, Wasserfall und Talpanorama.", "Panoramaline oder spätere Innenlinie.", "Kontrollierte Rückkehr in die Bergwelt.", "Zusätzliches Bremsen kostet Rundenzeit.", Vector3(30, 42, 50))
-	_section(data, "return", "Bergkamm und Heimkehr", e[10], data.length, "H06", "Weite Bergwechselkurven und kurze Überholabschnitte verbinden.", "Steinmarken, Hütten und die Startanlage als Zielpunkt.", "Driftrhythmus oder ruhige Außenlinie.", "Vollständiger Rundenschluss auf demselben Kurs.", "Kein Abkürzen über eine andere Höhlenebene.", Vector3(31, 43, 51))
+	_section(data, "return", "Bergkamm und Heimkehr", e[10], data.length, "H06", "Die kurze Berg-S-Kurve und den letzten Überholbogen verbinden.", "Steinmarken, Hütten und die Startanlage als Zielpunkt.", "Driftrhythmus oder ruhige Außenlinie.", "Vollständiger Rundenschluss auf demselben Kurs.", "Kein Abkürzen über eine andere Höhlenebene.", Vector3(31, 43, 51))
 	var lip: float = float(e[4]) + 56.0
 	data.precision_jump = _jump(lip, 20.0, 4.5, 18.0, 36.0, 67.0, 5.4, "mine_precision")
 	data.speed_zone = {"start": float(e[5]) + 18.0, "full_start": float(e[5]) + 290.0,
