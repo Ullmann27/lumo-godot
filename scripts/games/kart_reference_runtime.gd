@@ -7,6 +7,7 @@ const LIGHTING = preload("res://scripts/games/kart_reference_lighting.gd")
 const SPEED_MEASUREMENT = preload("res://scripts/games/kart_speed_measurement.gd")
 const BAY_VISUALS = preload("res://scripts/games/kart_reference_bay_visuals.gd")
 const WATERFALL_SHADER = preload("res://assets/shaders/kart_waterfall.gdshader")
+const WET_LANES = preload("res://scripts/games/kart_water_lane_marks.gd")
 var world: Variant
 var course: Dictionary = {}
 var shark: Node3D
@@ -17,6 +18,7 @@ var shark_signal: Label3D
 var splash_rings: Array[MeshInstance3D] = []
 var signals: Array[Label3D] = []
 var jets: Array[MeshInstance3D] = []
+var wet_lanes: Array[MeshInstance3D] = []
 var target_marker: Node3D
 var target_ring: MeshInstance3D
 var target_label: Label3D
@@ -123,6 +125,7 @@ func _build_water() -> void:
 		stream.scale.z = 0.32
 		add_child(stream)
 		jets.append(stream)
+		wet_lanes.append(WET_LANES.build(self, world, zone, lane_index))
 
 
 func _build_shark() -> void:
@@ -194,16 +197,12 @@ func _ring_transform() -> Transform3D:
 	return Transform3D(world.frame(d), world.position_at(d) + Vector3.UP * float(bay.ring_height))
 
 
-func advance_race(game: Variant, delta: float) -> void:
-	if not is_instance_valid(game.player) or game.paused:
+func sync_visuals(game: Variant, delta: float = 0.0) -> void:
+	# A capture/restore can synchronise the visible state without running a
+	# second contact query, advancing an actor, emitting audio or measuring speed.
+	if not is_instance_valid(game.player):
 		return
 	LIGHTING.update(world, float(game.distance), delta)
-	if is_instance_valid(game.kart_audio):
-		var selected_score: String = game.kart_audio.update_reference_course(world)
-		if not selected_score.is_empty():
-			evidence.append({"event": "course_music_transition", "actor": -1,
-				"time": game.elapsed, "distance": game.previous_road_distance, "score": selected_score,
-				"crossfade_seconds": 1.2, "audio_output_measured": false})
 	var seconds: float = float(game.elapsed)
 	_update_water_visuals(seconds)
 	if is_instance_valid(shark):
@@ -214,6 +213,19 @@ func advance_race(game: Variant, delta: float) -> void:
 		BAY_VISUALS.advance_fire(world, seconds)
 		_update_shark_cues(seconds, state)
 	_update_prediction(game)
+
+
+func advance_race(game: Variant, delta: float) -> void:
+	if not is_instance_valid(game.player) or game.paused:
+		return
+	sync_visuals(game, delta)
+	if is_instance_valid(game.kart_audio):
+		var selected_score: String = game.kart_audio.update_reference_course(world)
+		if not selected_score.is_empty():
+			evidence.append({"event": "course_music_transition", "actor": -1,
+				"time": game.elapsed, "distance": game.previous_road_distance, "score": selected_score,
+				"crossfade_seconds": 1.2, "audio_output_measured": false})
+	var seconds: float = float(game.elapsed)
 	if not game.racing or game.finished:
 		_previous(game)
 		last_seconds = seconds
@@ -244,9 +256,11 @@ func _update_water_visuals(seconds: float) -> void:
 	var zone: Dictionary = course.get("water_window", {})
 	for index in range(signals.size()):
 		var state: Dictionary = RULES.water_state(zone, seconds, index)
-		signals[index].text = "×" if bool(state.active) else ("!" if bool(state.warn) else "↓")
-		signals[index].modulate = Color("ff5555") if bool(state.active) else (Color("ffd15c") if bool(state.warn) else Color("75f5b8"))
+		var recovery: bool = str(state.phase) == "recovery"
+		signals[index].text = "×" if bool(state.active) else ("!" if bool(state.warn) else ("↓ ≈" if recovery else "↓"))
+		signals[index].modulate = Color("ff5555") if bool(state.active) else (Color("ffd15c") if bool(state.warn) else (Color("80d7e7") if recovery else Color("75f5b8")))
 		jets[index].visible = bool(state.active)
+		WET_LANES.update(wet_lanes[index], state, seconds)
 
 
 func _update_shark_cues(seconds: float, state: Dictionary) -> void:
