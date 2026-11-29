@@ -1,0 +1,56 @@
+name: LUMO bounded shark fire ring and tyre spark component review
+on:
+  push:
+    branches: [feature/kart-bay-rig-20261129]
+permissions:
+  contents: read
+concurrency:
+  group: lumo-kart-bay-rig-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  LUMO_INSTALL_BLENDER: '0'
+jobs:
+  component-render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare pinned Godot 4.6.3 and software display
+        run: |
+          bash tools/quality_refresh/setup_ci.sh
+          printf '%s\n' 'Standalone shark/fire-ring/contact-spark component diagnostic only. No full course, driver, gameplay or device-performance acceptance.' > quality-proof/SCOPE.txt
+      - name: Import only the explicit minimal bay rig
+        run: |
+          python3 tools/run_godot_probe.py --timeout 120 --required 'Godot Engine v4.6.3' \
+            --log quality-proof/bay-rig-import.log -- \
+            godot --headless --path . --editor --import --quit
+      - name: Validate actual generated shark and ring geometry
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-bay-geometry-user
+          LUMO_BAY_REVIEW_DIR: ${{ github.workspace }}/quality-proof/bay-geometry
+        run: |
+          python3 tools/run_godot_probe.py --timeout 120 --required 'BAY_COMPONENT_GEOMETRY' \
+            --log quality-proof/bay-geometry.log -- \
+            godot --headless --path . --script res://scripts/tests/kart_bay_visual_review.gd
+      - name: Render actual shark ring and three drift charge views
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-bay-rig-user
+          LUMO_BAY_REVIEW_DIR: ${{ github.workspace }}/quality-proof/bay-rig
+        run: |
+          python3 tools/run_godot_probe.py --timeout 180 --required 'BAY_COMPONENT_RENDER_OK frames=7' \
+            --log quality-proof/bay-rig-render.log -- \
+            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . \
+            --rendering-method gl_compatibility --audio-driver Dummy \
+            --script res://scripts/tests/kart_bay_visual_review.gd
+      - name: Preserve all original component frames and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-BAY-RIG-${{ github.run_id }}-${{ github.run_attempt }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error
