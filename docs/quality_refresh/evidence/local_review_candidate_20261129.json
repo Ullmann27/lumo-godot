@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "base_commit": "7f6c33517f842bb45875c7f04bf6cbf0a6208744",
+  "branch": "review/lumo-kart-local-candidate-20261129",
+  "status": "UNVERIFIED_COMBINED_REVIEW_CANDIDATE",
+  "scope": {
+    "mine_source": "81b2e07b358907cdc49e6b7c10e982d9545bcc76",
+    "production_driver_hulls": "unchanged from 7f6c33517f842bb45875c7f04bf6cbf0a6208744",
+    "winter_revision": "unchanged",
+    "settlement_and_open_sea_candidates": false,
+    "android_export": false
+  },
+  "evidence": {
+    "mine_normal": {
+      "run_id": 46313698864,
+      "elapsed_seconds": 159.066666666688,
+      "checkpoints": 16,
+      "loops": 2,
+      "resets": 0,
+      "wall_hits": 0,
+      "measured_speed_ratio": 4.99775457494117
+    },
+    "mine_recurring_100ms": {
+      "elapsed_seconds": 159.150000000018,
+      "checkpoints": 16,
+      "loops": 2,
+      "resets": 0,
+      "wall_hits": 0,
+      "measured_speed_ratio": 4.9977379598445
+    },
+    "modes": {
+      "engine": "4.6.3.stable.official.7d41c59c4",
+      "clean_pass": true,
+      "driven_whole_races": false,
+      "raw_log_sha256": "1c499253bf7419d6394106274074bed4f083220f51c28c31c8dd64e34fc84dcf"
+    },
+    "inventory": {
+      "checks": 31,
+      "engine": "4.6.3",
+      "passed": true
+    },
+    "drive_fx": {
+      "state_assertions": 50,
+      "state_assertions_passed": true,
+      "complete_gate_passed": false,
+      "resources_reported_at_exit": 12,
+      "later_diagnostic_exit_signal": 9
+    }
+  },
+  "pending": [
+    "combined clean import and source gates",
+    "water/boost shader compilation and original race-camera images",
+    "DriveFX complete clean teardown",
+    "recorded scene inventory on the combined candidate",
+    "signed Android APK and emulator checks",
+    "full fleet clearance and visual acceptance",
+    "physical Android performance"
+  ],
+  "video_provenance": {
+    "mine_source_commit": "81b2e07b358907cdc49e6b7c10e982d9545bcc76",
+    "has_audio": false,
+    "device_fps_measured": false
+  },
+  "files": [
+    {
+      "path": "assets/shaders/kart_reference_mountain.gdshader",
+      "sha": "db2f739110beb04ddedc7bf4deb6edfa47f2f5c4"
+    },
+    {
+      "path": "docs/quality_refresh/MINE_R3_CURVATURE_REVIEW.md",
+      "sha": "efd0646dab872a9b78bda6753b816e420d6ada8f"
+    },
+    {
+      "path": "docs/quality_refresh/MOUNTAIN_EXTERIOR_R3.md",
+      "sha": "97e8114e0d2e4c84649e18baddea8b5a5c412861"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mine_r2_geometry_baseline.json",
+      "sha": "5c959eaf782f64089fd414472a80986c22e2a75b"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mine_r3_curvature_diagnostic_1c682d59.json",
+      "sha": "2c476bc9e79e87c82e0d34b7768a1ab740692d6b"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mine_r3_curvature_diagnostic_83d56265.json",
+      "sha": "544017614b719ba9386220cef5a47ce75a711524"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mine_r3_geometry_candidate.json",
+      "sha": "a50bb9eee54714c1f97e8656831c20b2040b4efa"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mine_r3_world_geometry_stdout_adec5984.json",
+      "sha": "a500f785413348e17014af731b216774a380289a"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mountain_exterior_r3_source_geometry.json",
+      "sha": "3561780c42ae002db0c4ab7b13a5ede19181f21e"
+    },
+    {
+      "path": "scripts/games/kart_reference_architecture.gd",
+      "sha": "96882bd5615d1dfd617860b45f0f7cf54a468f05"
+    },
+    {
+      "path": "scripts/games/kart_reference_courses.gd",
+      "sha": "38657c424f89cb61366f88bbe380c686b6de7fea"
+    },
+    {
+      "path": "scripts/games/kart_reference_environment.gd",
+      "sha": "aba27cf06ef953889b86855bc922bafe476f62fc"
+    },
+    {
+      "path": "scripts/games/kart_reference_mountain_world.gd",
+      "sha": "2ab489f8daf3bf0fec02e8f583a2306da9436dcc"
+    },
+    {
+      "path": "scripts/games/kart_reference_terrain_cut.gd",
+      "sha": "0cbbdd3cc2766e30148cd9a8c5fc6f13ba5ce707"
+    },
+    {
+      "path": "scripts/tests/kart_curve_review_metrics.gd",
+      "sha": "dfad7612acff85c10c08e557392bccb240ea79d7"
+    },
+    {
+      "path": "scripts/tests/kart_mine_rhythm_regression.gd",
+      "sha": "1442d6f1aa704250c5194b7ce93cf5463c46b55b"
+    },
+    {
+      "path": "scripts/tests/kart_record_revision_regression.gd",
+      "sha": "9adc61fa3db223978d41b07ab23f9efcd3f22373"
+    },
+    {
+      "path": "scripts/tests/kart_reference_mountain_geometry.gd",
+      "sha": "f82311f18b47deab276221f503d4b556c746bf1d"
+    },
+    {
+      "path": "scripts/tests/kart_reference_mountain_world_survey.gd",
+      "sha": "742b45df8c1ff453524bc863d6f2d03cf13d915b"
+    },
+    {
+      "path": "scripts/tests/kart_reference_runtime_capture.gd",
+      "sha": "f7de53c341d28e002831d07cb6a6057a6eb2531c"
+    },
+    {
+      "path": "scripts/games/kart_island.gd",
+      "sha": "ac861f036bef22d82da6973b327f19edfd7bce66"
+    },
+    {
+      "path": "scripts/tests/kart_modes_regression.gd",
+      "sha": "f33677f46d6a971e6fd75fcf6f69645085b0d34a"
+    },
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+      "sha": "9bee187219a8a131e97fca4588ce1f7349a31987"
+    },
+    {
+      "path": "scripts/tests/kart_scene_render_inventory.gd",
+      "sha": "0ade36e241be4900e32e2da7fce55c09df7161b0"
+    },
+    {
+      "path": "scripts/tests/kart_scene_render_inventory_regression.gd",
+      "sha": "3cc989b5433c55dc2c197fb1b170b202efb04ffe"
+    },
+    {
+      "path": "scripts/games/kart_water_window_streams.gd",
+      "sha": "96af5d7ce9732c4bb8f5163b1d441320eca3aae4"
+    },
+    {
+      "path": "assets/shaders/kart_water_window_streams.gdshader",
+      "sha": "65a16f09fef530fd445e3a1f458a2000b125a899"
+    },
+    {
+      "path": "scripts/games/kart_vehicle.gd",
+      "sha": "9bcb8a3d78703feb3802a3c60718c78af28f6a35"
+    },
+    {
+      "path": "scripts/games/kart_fx/kart_drive_fx.gd",
+      "sha": "44481710a509f6bbd4793758b6768f594b1e7c9a"
+    },
+    {
+      "path": "scripts/tests/kart_drive_fx_regression.gd",
+      "sha": "bc3b28de1420751384097dd763af1b02ca3298e8"
+    },
+    {
+      "path": "assets/shaders/kart_fx_flame.gdshader",
+      "sha": "6ee0b7100ea1612f76402e08be9c585e678c4a53"
+    },
+    {
+      "path": "assets/shaders/kart_fx_speedlines.gdshader",
+      "sha": "5ce1161ebd469abd7ce1e0d603888de625df9cc1"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/scene_inventory_4_6_3_31.json",
+      "sha": "51890a0c702a013f68ae6ba79802e5d92924c675"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/font_transition_diagnosis_dee508ed.json",
+      "sha": "0f5712e21e80f4b2b85379765f88a4dc56b38e77"
+    },
+    {
+      "path": "docs/quality_refresh/DRIVE_FX_OWNER_REVIEW_20261129.md",
+      "sha": "f095c81191f9646460279da53bf55ca1947c724a"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/drive_fx_owner_20261129.json",
+      "sha": "b9dcc8b59e167912661960c4742f1d2d96b18007"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/modes_4_6_3_local.json",
+      "sha": "992d98d002815e7b039394b7e6942fc543bbdfaa"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/modes_4_6_3_local.log",
+      "sha": "c47c3581790a59c2cecf07f39427df10852ca459"
+    },
+    {
+      "path": ".github/workflows/kart-stage2-regression.yml",
+      "sha": "af7080efca03638e2c44e884fccbde91d7f2be8a"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mine_r3_81b2e07b/captures/runtime_tiefenrausch.json",
+      "sha": "36e75e4630fc3f56cb9c59e0f8c4c4571576e6d9"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mine_r3_81b2e07b/mine-hitches/runtime_tiefenrausch_hitches.json",
+      "sha": "3ab407439ebd721965823e445daf3bf0fce6f65e"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mine_r3_81b2e07b/mountain/world.json",
+      "sha": "f942a2d68132fb399d2299c0e426d9f2d1fc9307"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mine_r3_81b2e07b/mountain/visibility.json",
+      "sha": "c9c2e2b2fcfeb67c74598af2b79b592a78df1816"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mine_r3_81b2e07b/mine-rhythm.json",
+      "sha": "aa740b82b202e59edf10316e74a784079a5b846d"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mine_r3_81b2e07b/source/acceptance.json",
+      "sha": "687ccea199c6aa54b214e24e8683a361c0d689a6"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mine_r3_81b2e07b/tiefenrausch.encoding.json",
+      "sha": "0ee3116146134c4e80763b31697cd87948fb41c1"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/mine_r3_81b2e07b/original_index.json",
+      "sha": "72a7b5a0ea97dd6d3c6663fa2cd15904fc254ffa"
+    }
+  ]
+}

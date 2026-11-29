@@ -2014,6 +2014,10 @@ func _on_modal_visibility_changed() -> void:
 
 func _end_result_view() -> void:
 	result_view = false
+	# Result widgets own their font and dp scaling. End that subtree before
+	# ordinary modal layout resumes, so a scaled result font is never cached
+	# as an unscaled base on the next cup race or pause dialog.
+	_clear_column(modal_column)
 	if is_instance_valid(player):
 		var animator = player.get("lumo_animation")
 		if is_instance_valid(animator):

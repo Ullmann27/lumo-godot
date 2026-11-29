@@ -2,7 +2,7 @@ extends RefCounted
 ## A bounded set of continuous streams and short ground splashes. The runtime
 ## owns visibility and time; this renderer never advances a hazard or a kart.
 const WATER_SHADER = preload("res://assets/shaders/kart_water_window_streams.gdshader")
-const STREAMS: int = 30
+const STREAMS: int = 18
 const RINGS: int = 13
 const SIDES: int = 6
 static var shared_mesh: ArrayMesh
@@ -14,6 +14,7 @@ static func build() -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.name = "WaterWindowPhysicalSpray"
 	node.mesh = shared_mesh
+	node.custom_aabb = AABB(Vector3(-2.3, -2.3, -0.8), Vector3(4.6, 4.7, 1.6))
 	var material := ShaderMaterial.new()
 	material.shader = WATER_SHADER
 	node.material_override = material
@@ -49,7 +50,7 @@ static func _mesh() -> ArrayMesh:
 				var tangent: Vector3 = (_point(stream, minf(1.0, u + 0.001)) - _point(stream, maxf(0.0, u - 0.001))).normalized()
 				var right: Vector3 = tangent.cross(Vector3.FORWARD).normalized()
 				var around: Vector3 = tangent.cross(right).normalized()
-				var radius: float = lerpf(0.036, 0.065, u) * (0.88 + 0.12 * sin(phase * TAU))
+				var radius: float = lerpf(0.018, 0.032, u) * (0.88 + 0.12 * sin(phase * TAU))
 				for side in range(SIDES):
 					var angle: float = TAU * float(side) / SIDES
 					var normal: Vector3 = right * cos(angle) + around * sin(angle)
@@ -63,6 +64,10 @@ static func _mesh() -> ArrayMesh:
 					surface.set_uv(coordinates[corner])
 					surface.set_color(Color(phase, 0.0, 0.0, 1.0))
 					surface.add_vertex(points[corner])
+		# Eight deterministic moving beads per strand use the same race clock.
+		# A single indexed surface keeps the near spray below the old budget.
+		for drop in range(8):
+			_add_drop(surface, phase, float(drop) / 8.0)
 		# Low, short ejected droplets make road contact visible. They stay
 		# inside the existing 2.2 by .70 metre hazard footprint.
 		var edge: Vector3 = _point(stream, 1.0)
@@ -80,3 +85,15 @@ static func _mesh() -> ArrayMesh:
 			surface.add_vertex(vertices[corner])
 	surface.index()
 	return surface.commit()
+
+
+static func _add_drop(surface: SurfaceTool, phase: float, offset: float) -> void:
+	# The shader orients each small quad to the real camera and masks it to a
+	# soft droplet. Its centre still follows the identical race-clock stream.
+	var vertices: Array[Vector3] = [Vector3(-1.0, -1.0, 0.0), Vector3(1.0, -1.0, 0.0),
+		Vector3(1.0, 1.0, 0.0), Vector3(-1.0, 1.0, 0.0)]
+	for index: int in [0, 1, 2, 0, 2, 3]:
+		surface.set_normal(Vector3.BACK)
+		surface.set_uv(Vector2(0.027 + 0.027 * fposmod(phase * 17.31 + offset * 3.0, 1.0), offset))
+		surface.set_color(Color(phase, 0.0, 1.0, 1.0))
+		surface.add_vertex(vertices[index])

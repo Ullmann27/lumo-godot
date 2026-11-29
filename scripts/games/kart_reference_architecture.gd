@@ -7,6 +7,8 @@ const SHADER = preload("res://assets/creative/village3d/shaders/village_building
 const ALBEDO = preload("res://assets/creative/village3d/textures/village_atlas_albedo.png")
 const NORMAL = preload("res://assets/creative/village3d/textures/village_atlas_normal.png")
 const MODULES: Dictionary = {
+	"wall_planks": preload("res://assets/creative/lumo_world/sonnenhafen/kit/wall_planks.glb"),
+	"roof_bay_slate": preload("res://assets/creative/lumo_world/sonnenhafen/kit/roof_bay_slate.glb"),
 	"wall_plaster": preload("res://assets/creative/lumo_world/sonnenhafen/kit/wall_plaster.glb"),
 	"window_sash": preload("res://assets/creative/lumo_world/sonnenhafen/kit/window_sash.glb"),
 	"shutters": preload("res://assets/creative/lumo_world/sonnenhafen/kit/shutters.glb"),
@@ -31,6 +33,7 @@ const HALF_DEPTH: float = 4.8
 const PLASTER_MEAN := Vector3(0.8104, 0.7377, 0.59075)
 const TILE_MEAN := Vector3(0.39586, 0.10768, 0.04026)
 const PLANK_MEAN := Vector3(0.41933, 0.19519, 0.06745)
+const SLATE_MEAN := Vector3(0.09633, 0.13743, 0.20116)
 static var _parts: Dictionary = {}
 static var _meshes: Dictionary = {}
 
@@ -130,6 +133,52 @@ static func villa_mesh(variant: int) -> ArrayMesh:
 		_append(tool, "roof_end", end_transform, wall_factor)
 		_append(tool, "roof_end_trim", end_transform)
 	_append(tool, "chimney", Transform3D(Basis.IDENTITY, Vector3(-3.5, 11.0, -1.0)))
+	_meshes[key] = _finish_mesh(tool, key)
+	return _meshes[key]
+
+
+static func mountain_hut(world, at: Vector3, basis: Basis, variant: int) -> void:
+	var key: String = PREFIX + "mountain_hut_%d" % posmod(variant, 3)
+	world.meshes[key] = mountain_hut_mesh(posmod(variant, 3))
+	world._prop(key, at, Vector3.ONE, Color.WHITE, basis)
+
+
+static func mountain_hut_mesh(variant: int) -> ArrayMesh:
+	var key: String = PREFIX + "mountain_hut_%d" % posmod(variant, 3)
+	if _meshes.has(key):
+		return _meshes[key]
+	var timber: Color = [Color("a47a52"), Color("92734f"), Color("ab825b")][posmod(variant, 3)]
+	var roof: Color = [Color("536876"), Color("5a6c78"), Color("4c6470")][posmod(variant, 3)]
+	var boards: Color = _factor(timber, PLANK_MEAN)
+	var slate: Color = _factor(roof, SLATE_MEAN)
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for face in range(4):
+		var turn := Basis(Vector3.UP, float(face) * PI * 0.5)
+		for bay in range(3):
+			var x: float = (float(bay) - 1.0) * BAY
+			var transform := Transform3D(turn, turn * Vector3(x, 0.0, HALF_DEPTH))
+			_append(tool, "wall_planks", transform, boards)
+			_append(tool, "door_house" if face == 0 and bay == 1 else "window_sash", transform)
+			_append(tool, "plinth", transform)
+			if face == 0 and bay != 1:
+				_append(tool, "flower_box", transform)
+				_append(tool, "shutters", transform, _factor(Color("52747b"), PLANK_MEAN))
+			var band := transform
+			band.origin += Vector3.UP * STOREY
+			_append(tool, "cornice", band)
+	for bay in range(3):
+		_append(tool, "roof_bay_slate", Transform3D(Basis.IDENTITY,
+			Vector3((float(bay) - 1.0) * BAY, STOREY, 0.0)), slate)
+	for side: float in [-1.0, 1.0]:
+		var turn := Basis(Vector3.UP, 0.0 if side > 0.0 else PI)
+		var transform := Transform3D(turn, Vector3(side * HALF_DEPTH, STOREY, 0.0))
+		_append(tool, "roof_end", transform, _factor(timber, PLASTER_MEAN))
+		_append(tool, "roof_end_trim", transform)
+	for x: float in [-HALF_DEPTH, HALF_DEPTH]:
+		for z: float in [-HALF_DEPTH, HALF_DEPTH]:
+			_append(tool, "corner", Transform3D(Basis.IDENTITY, Vector3(x, 0.0, z)))
+	_append(tool, "chimney", Transform3D(Basis.IDENTITY, Vector3(-2.5, 7.0, -1.0)))
 	_meshes[key] = _finish_mesh(tool, key)
 	return _meshes[key]
 

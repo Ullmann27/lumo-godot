@@ -1,0 +1,405 @@
+{
+  "artifact_id": 15331602917,
+  "expected_sha256": "275d0f0eeba8e3581fc97a44a84356a06012da08b3828ecf94438d1a3ba7f863",
+  "expected_size": 132163200,
+  "source_commit": "81b2e07b358907cdc49e6b7c10e982d9545bcc76",
+  "source_run_id": 46313698864,
+  "files": [
+    {
+      "member": "HOST.txt",
+      "bytes": 128,
+      "sha256": "f150a34adacfefe0b20cf3a30ba58f672a32dfd14b01fc47c9ef39c2b9a3a3bd",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/HOST.txt"
+    },
+    {
+      "member": "SOURCE-COMMIT.txt",
+      "bytes": 41,
+      "sha256": "788b6e2d6767004da84843b771237dc8e0cf7ca9ef11acc2a8f11f79f056012a",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/SOURCE-COMMIT.txt"
+    },
+    {
+      "member": "SCOPE.txt",
+      "bytes": 136,
+      "sha256": "f7dd7cf5b260847c9ddfa9e2083e52c9014b42f6dec87c04b843f00fa0c6aae4",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/SCOPE.txt"
+    },
+    {
+      "member": "ENGINE.txt",
+      "bytes": 32,
+      "sha256": "1e07780c365549219ffd8e6bd120a818c80424e8295d4ee7451c10d0ed0fa84f",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/ENGINE.txt"
+    },
+    {
+      "member": "captures/mine_daylight_reveal.png",
+      "bytes": 802854,
+      "sha256": "f26ff340b53dd3b9e696487a1814f9f9d9b79288fe1e75d49b3a6848d916fa14",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/mine_daylight_reveal.png"
+    },
+    {
+      "member": "captures/mine_home_ridge.png",
+      "bytes": 735530,
+      "sha256": "34e77b3d3562d5eac6dada13ca260ac29d0a928756ac6d45ff1f308fe5971495",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/mine_home_ridge.png"
+    },
+    {
+      "member": "captures/mine_daylight_reveal_frame.json",
+      "bytes": 903,
+      "sha256": "aa966b99450b2aef12e5c3b862fffcd14ebec21e4402ef662da0a755a7a3798e",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/mine_daylight_reveal_frame.json"
+    },
+    {
+      "member": "captures/mine_home_ridge_frame.json",
+      "bytes": 894,
+      "sha256": "9b9042760d373ea2521829fb0ccbc64d49ec3668f05d394f7ec39d0ff1a5a5dd",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/mine_home_ridge_frame.json"
+    },
+    {
+      "member": "captures/mine_return_hamlet.png",
+      "bytes": 785966,
+      "sha256": "3db7759bffefdca3dac79628f646314bae88bc34ed79b53f821bc728de920a33",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/mine_return_hamlet.png"
+    },
+    {
+      "member": "captures/mine_return_hamlet_frame.json",
+      "bytes": 888,
+      "sha256": "165655cc99b6aaabf08ce616a27cff86f7abb40794f7e7e01b4002427cd40fdb",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/mine_return_hamlet_frame.json"
+    },
+    {
+      "member": "captures/mine_valley_viaduct.png",
+      "bytes": 779980,
+      "sha256": "20199f889c008ffa0e0d9a6dff42526fb02459a76c393b8fbd09b1ec32e67b13",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/mine_valley_viaduct.png"
+    },
+    {
+      "member": "captures/mine_valley_viaduct_frame.json",
+      "bytes": 897,
+      "sha256": "9018492fc259dd9739a39afc841d52d16b10fbe86d28620055d7dc8e7b96d1ec",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/mine_valley_viaduct_frame.json"
+    },
+    {
+      "member": "captures/reference_H04_race_camera.png",
+      "bytes": 700157,
+      "sha256": "7248eef951714e187de8524aad34848c1e208f79ef18297eff532c903b6de2b9",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/reference_H04_race_camera.png"
+    },
+    {
+      "member": "captures/reference_H04_race_camera_frame.json",
+      "bytes": 874,
+      "sha256": "3f8ccc4c73df3e5c8858306188ec939403716c545d868bafc9a0d6cf23a0f68f",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/reference_H04_race_camera_frame.json"
+    },
+    {
+      "member": "captures/reference_H04_review_camera.png",
+      "bytes": 701428,
+      "sha256": "bbb53db33ce353d3c827f8ed308ef8b63f3be809eab98fcb5454bf48a5e02ae7",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/reference_H04_review_camera.png"
+    },
+    {
+      "member": "captures/reference_H05_race_camera.png",
+      "bytes": 686478,
+      "sha256": "955eb64a7ca300f096c6ff32c3a5c4b0c1cd16e331b84da37552cc912894bfdb",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/reference_H05_race_camera.png"
+    },
+    {
+      "member": "captures/reference_H04_review_camera_frame.json",
+      "bytes": 875,
+      "sha256": "ed52967f00c4a7e0dfb308283dbfad550962ec95e5a7daad2952031121feaf85",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/reference_H04_review_camera_frame.json"
+    },
+    {
+      "member": "captures/reference_H05_race_camera_frame.json",
+      "bytes": 876,
+      "sha256": "d0a84fcce18c52993e81ced4904a514e6d87de2614b4eac55d46834900236ea3",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/reference_H05_race_camera_frame.json"
+    },
+    {
+      "member": "captures/reference_H05_review_camera.png",
+      "bytes": 663719,
+      "sha256": "9edeb82777c7924d64fffaa6b7a488476640b22c94d81b37e275e6455298ce1d",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/reference_H05_review_camera.png"
+    },
+    {
+      "member": "captures/reference_H05_review_camera_frame.json",
+      "bytes": 877,
+      "sha256": "7bd11a61d03934e89dad3ad67ccd430a7020f7b155e48fe0a186c4512ec0f38e",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/reference_H05_review_camera_frame.json"
+    },
+    {
+      "member": "captures/runtime_tiefenrausch.json",
+      "bytes": 51419,
+      "sha256": "694ecd5112ecf72dd80c157b6d1654b4abd8be4912d2c32ef7e04e4e19a74d1c",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/runtime_tiefenrausch.json"
+    },
+    {
+      "member": "captures/tiefenrausch_daylight.png",
+      "bytes": 924390,
+      "sha256": "61aa650ed0271f037b15464cc134f88610114ef9d8619a726ec0f9f2286191b0",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_daylight.png"
+    },
+    {
+      "member": "captures/tiefenrausch_daylight_frame.json",
+      "bytes": 903,
+      "sha256": "551149db7d2e775c32ecc9267a9e377c27260483b942ff9d564fec24288d46aa",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_daylight_frame.json"
+    },
+    {
+      "member": "captures/tiefenrausch_entry.png",
+      "bytes": 796831,
+      "sha256": "6917e7a343a047b3f4c3ccc11592c1e4b56e2c70bd9f1d78c2e9a4bd2f0d4241",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_entry.png"
+    },
+    {
+      "member": "captures/tiefenrausch_entry_frame.json",
+      "bytes": 822,
+      "sha256": "5c40733dff1c0e2eb84a0d24c6bdb098e90429a1b5385fc8493a7a48f45feca5",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_entry_frame.json"
+    },
+    {
+      "member": "captures/tiefenrausch_finish.png",
+      "bytes": 622196,
+      "sha256": "6c40ac885a9443bf6a14a9b99cbd1c2e944629bf16a3e3a01b0338a0ea9d582c",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_finish.png"
+    },
+    {
+      "member": "captures/tiefenrausch_finish_frame.json",
+      "bytes": 880,
+      "sha256": "c4c7a7fdb81d246ccfcd480aee3abbd86e40eb1f81ca003c74afae31b1ab7acb",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_finish_frame.json"
+    },
+    {
+      "member": "captures/tiefenrausch_loop.png",
+      "bytes": 542076,
+      "sha256": "daa6b730aefa2c832d47c0ead8edb4886e4eef8373f93131bd45dfa8437c340f",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_loop.png"
+    },
+    {
+      "member": "captures/tiefenrausch_loop_frame.json",
+      "bytes": 885,
+      "sha256": "863265c2d7d943177f8abe48ff0d1d0bfd05b83418591d51c5c8422dfde5c2ab",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_loop_frame.json"
+    },
+    {
+      "member": "captures/tiefenrausch_precision.png",
+      "bytes": 725394,
+      "sha256": "0d155062cc08cea978af1a99b370f75c2fcc92d3bb8405700e352812cebb7e69",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_precision.png"
+    },
+    {
+      "member": "captures/tiefenrausch_precision_frame.json",
+      "bytes": 880,
+      "sha256": "aea8d0819042c6b98b455bf976e73db5721c7a094fcfee0d1940655c7dd63ef9",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_precision_frame.json"
+    },
+    {
+      "member": "captures/tiefenrausch_race.json",
+      "bytes": 31580,
+      "sha256": "9b6219277ee95c46868fa41bf24744e3e97f378cb0bcaf9162362bd1fae55571",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_race.json"
+    },
+    {
+      "member": "captures/tiefenrausch_reference_cameras.json",
+      "bytes": 968,
+      "sha256": "e4713a041a52b3143cb00fbf05dd3fc2c3e6ba22985eedd13d1076d4250d0586",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_reference_cameras.json"
+    },
+    {
+      "member": "captures/tiefenrausch_return.png",
+      "bytes": 786337,
+      "sha256": "1bbdf1417a44c263816beed50af53c8412048277c0979c5b78d623ee8cca2f0a",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_return.png"
+    },
+    {
+      "member": "captures/tiefenrausch_return_frame.json",
+      "bytes": 887,
+      "sha256": "9f62bdae9193c86b1451bce07ecaf02c1a4399f986c7f73e09da9f4b37fef9ea",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_return_frame.json"
+    },
+    {
+      "member": "captures/tiefenrausch_runout.png",
+      "bytes": 914815,
+      "sha256": "90526152ffb9d62fe26974d0846c2acbba3bd5337a9cf71f4d6cc0db2dfcd7c3",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_runout.png"
+    },
+    {
+      "member": "captures/tiefenrausch_runout_frame.json",
+      "bytes": 895,
+      "sha256": "a98fab2930746eea1d2e2b91522eb06af59764b6e3fa7f85d218e4b9abaaa06f",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_runout_frame.json"
+    },
+    {
+      "member": "captures/tiefenrausch_speed.png",
+      "bytes": 783179,
+      "sha256": "19d113ed726c3d9073933b409576ebef44a94e80175046c1d39cf0781ca8496b",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_speed.png"
+    },
+    {
+      "member": "captures/tiefenrausch_speed_frame.json",
+      "bytes": 893,
+      "sha256": "577d93b2ab1041bfb7135771158fd73eb274e04edf813dc74a356b978bf121f5",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_speed_frame.json"
+    },
+    {
+      "member": "captures/tiefenrausch_spiral_frame.json",
+      "bytes": 880,
+      "sha256": "786e3849567472888a9bbeccee1251eb520ca75d310fa859f8a5c83b79255ef4",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_spiral_frame.json"
+    },
+    {
+      "member": "captures/tiefenrausch_spiral.png",
+      "bytes": 761220,
+      "sha256": "dbf30c458b6d2f2124a90453ee703841de2e8edf3da0c95e9d7f78c979ab3ced",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_spiral.png"
+    },
+    {
+      "member": "captures/tiefenrausch_start.png",
+      "bytes": 737517,
+      "sha256": "970fc88db2fdece32e37320ed91b75bdd3002436deb3ca11cfb6384544fb4343",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_start.png"
+    },
+    {
+      "member": "captures/tiefenrausch_start_frame.json",
+      "bytes": 846,
+      "sha256": "88492fd71b292e1ed0840d0764ded84e7a1ff72d385fc798f772763b333c0460",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/captures/tiefenrausch_start_frame.json"
+    },
+    {
+      "member": "mine-hitches/runtime_tiefenrausch_hitches.json",
+      "bytes": 34524,
+      "sha256": "67328aa9e0c88013228c34f493675189616196798c7a3a776a5343fdf00e43e7",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/mine-hitches/runtime_tiefenrausch_hitches.json"
+    },
+    {
+      "member": "mine-hitches/tiefenrausch_race.json",
+      "bytes": 31572,
+      "sha256": "2461d3cb5fdf980addd74fccaf3a6a46e958c52038ea7c9ac01d948cc682e057",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/mine-hitches/tiefenrausch_race.json"
+    },
+    {
+      "member": "mine-hitches.log",
+      "bytes": 1143,
+      "sha256": "7a3764a79a71810df6a100f160ffbc5d13fbf21c22b024516d1fb8ff919c7839",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/mine-hitches.log"
+    },
+    {
+      "member": "mine-rhythm.json",
+      "bytes": 1082,
+      "sha256": "1ef45c094bd373dedaf04d8ad81c0ec04f3ab52924cb92c8487b2e34fe00b1a8",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/mine-rhythm.json"
+    },
+    {
+      "member": "mine-rhythm.log",
+      "bytes": 1288,
+      "sha256": "e5b021446924a792b7a18061dd6e9bc281fdd3ae5999fcae2b3114f9323127dc",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/mine-rhythm.log"
+    },
+    {
+      "member": "mountain/source.json",
+      "bytes": 2535,
+      "sha256": "7d1334b8a763dd520763acb9d6301e368dbe698fe7db9124a8def6de5bfa908f",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/mountain/source.json"
+    },
+    {
+      "member": "mountain/visibility.json",
+      "bytes": 6835,
+      "sha256": "ee43fcd9af05cb5100c9e24b776e4279c207bba81bbd0e3661fcb8320959f67f",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/mountain/visibility.json"
+    },
+    {
+      "member": "mountain/source.log",
+      "bytes": 2648,
+      "sha256": "f50b10bba8effc92c198e7c1f7b5f3ff64c20edd197dad50edfe5186f1d3ab42",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/mountain/source.log"
+    },
+    {
+      "member": "mountain/visibility.log",
+      "bytes": 5020,
+      "sha256": "1c427d5f9e96d094001c2f89d519cb66117c4bb0c8d1b178d3cf08bb780ea419",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/mountain/visibility.log"
+    },
+    {
+      "member": "mountain/world.json",
+      "bytes": 28951,
+      "sha256": "5326be6e294de411664f1d9bfaeb9030294a43ff0eb315f79a9cc7321204d955",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/mountain/world.json"
+    },
+    {
+      "member": "mountain/world.log",
+      "bytes": 516,
+      "sha256": "c22ccdf0165203e8dc326fd5891465f28c6d19d5d829e7f01fb0c58c45a02dc2",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/mountain/world.log"
+    },
+    {
+      "member": "race.log",
+      "bytes": 1691,
+      "sha256": "4136e7311652709b3a18d1a684194c50439752b0ce45d5a1c34066bb76a38628",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/race.log"
+    },
+    {
+      "member": "source/acceptance.json",
+      "bytes": 254340,
+      "sha256": "8698c60a8f646ecde8e8fcb8061e97bbbdd4be5243c7b037387950827c022818",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/source/acceptance.json"
+    },
+    {
+      "member": "source/import.log",
+      "bytes": 818525,
+      "sha256": "411e99faef1676bf879487b3e96a55262e50ca05cbf8ef33bb056b7047a62ae7",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/source/import.log"
+    },
+    {
+      "member": "source/isolated-user-data/godot/app_userdata/Lumo 3D/logs/godot.log",
+      "bytes": 526,
+      "sha256": "fc4e432213a11ecda20fc67217edf9895083a5f149bbf28901cf539b573faaa0",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/source/isolated-user-data/godot/app_userdata/Lumo 3D/logs/godot.log"
+    },
+    {
+      "member": "source/isolated-user-data/godot/app_userdata/Lumo 3D/logs/godot2026-11-29T21.47.24.log",
+      "bytes": 804,
+      "sha256": "4cad8115801ebff46a3a2632b09c11248d8f6d5bc6707b02155f9e333716728e",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/source/isolated-user-data/godot/app_userdata/Lumo 3D/logs/godot2026-11-29T21.47.24.log"
+    },
+    {
+      "member": "source/isolated-user-data/godot/app_userdata/Lumo 3D/logs/godot2026-11-29T21.47.25.log",
+      "bytes": 3916,
+      "sha256": "46a600e8397c79d294dfd712f71291d9c43daf9383cd2837427b0cd5c028665d",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/source/isolated-user-data/godot/app_userdata/Lumo 3D/logs/godot2026-11-29T21.47.25.log"
+    },
+    {
+      "member": "source/kart_record_revision_regression.log",
+      "bytes": 526,
+      "sha256": "fc4e432213a11ecda20fc67217edf9895083a5f149bbf28901cf539b573faaa0",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/source/kart_record_revision_regression.log"
+    },
+    {
+      "member": "source/kart_reference_course_contract.log",
+      "bytes": 3916,
+      "sha256": "46a600e8397c79d294dfd712f71291d9c43daf9383cd2837427b0cd5c028665d",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/source/kart_reference_course_contract.log"
+    },
+    {
+      "member": "source/kart_reference_quality_regression.log",
+      "bytes": 804,
+      "sha256": "4cad8115801ebff46a3a2632b09c11248d8f6d5bc6707b02155f9e333716728e",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/source/kart_reference_quality_regression.log"
+    },
+    {
+      "member": "tiefenrausch.encoding.json",
+      "bytes": 366869,
+      "sha256": "f1b4534a21a979d49dd6ee4e5e13b829207c8f529213f60643107f02557b3bf9",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/tiefenrausch.encoding.json"
+    },
+    {
+      "member": "tiefenrausch.mp4",
+      "bytes": 118387934,
+      "sha256": "8f853a1f3124e272f724750de37023ac381ba7df74f845a160c4caed56e60a53",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/tiefenrausch.mp4"
+    },
+    {
+      "member": "video/video.json",
+      "bytes": 199,
+      "sha256": "5397ae6143ac3c99def9efab5273bb090f99ea631acf0d71e7b8e5f00a9e4de9",
+      "path": "/tmp/lumo-quality-evidence-mine81b2e07b/video/video.json"
+    }
+  ]
+}

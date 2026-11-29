@@ -1,0 +1,32 @@
+{
+	"checks": 44,
+	"engine": "4.6.3-stable (official)",
+	"failures": [],
+	"geometry": {
+		"baseline_maximum_error_m": 0.0,
+		"length_m": 5262.021484375,
+		"loop_clearance_extra_margin_m": 6.0,
+		"loop_clearance_margin_m": 41.4198133654291,
+		"loop_sample_intervals": 256,
+		"maximum_return_grade": 0.175077864340137,
+		"minimum_runout_radius_m": 447.141579333684,
+		"nearest_loop_u": 1.0,
+		"nearest_road_m": 2910.0,
+		"raw_2m_minimum_runout_radius_m": 400.265910551304,
+		"return_m": 861.885892208502,
+		"road_sample_step_m": 6.0,
+		"runout_m": 1121.58946174907,
+		"stable_curvature_measurement": {
+			"local_deviation_reference": "quadratic through actual 0/8/16m road samples",
+			"maximum_deviation_at_m": 2900.0,
+			"maximum_local_deviation_m": 0.00152198295108974,
+			"minimum_at_m": 3266.0,
+			"minimum_radius_m": 447.141579333684,
+			"radius_span_m": 8.0,
+			"raw_2m_minimum_radius_m": 400.265910551304
+		},
+		"vertical_separation_filter_m": 12.0
+	},
+	"passed": true,
+	"scope": "Authored geometry and actual World/PhysicalLoop path; no played lap, render or device timing"
+}

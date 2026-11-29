@@ -1,0 +1,158 @@
+{
+  "provenance": {
+    "date_utc": "2026-11-29",
+    "source": "Exact successful Godot 4.6.3 stdout JSON preserved from mountain_geometry_r3.log before executor became unavailable; JSON indentation normalized, not a byte-identical copy of the local file.",
+    "command": "Godot_v4.6.3-stable_linux.x86_64 --headless --path /tmp/lumo-reference-art-kit --script res://scripts/tests/kart_reference_mountain_geometry.gd",
+    "exit_code": 0,
+    "marker": "REFERENCE_MOUNTAIN_GEOMETRY_OK",
+    "course_blob": "38657c424f89cb61366f88bbe380c686b6de7fea",
+    "source_blobs": [
+      {
+        "path": "scripts/games/kart_reference_mountain_world.gd",
+        "sha": "85caeeac0c284adec38ee1b18166f23b29dee3d8",
+        "length": 28595
+      },
+      {
+        "path": "scripts/games/kart_reference_terrain_cut.gd",
+        "sha": "0cbbdd3cc2766e30148cd9a8c5fc6f13ba5ce707",
+        "length": 6358
+      },
+      {
+        "path": "scripts/games/kart_reference_architecture.gd",
+        "sha": "96882bd5615d1dfd617860b45f0f7cf54a468f05",
+        "length": 11440
+      },
+      {
+        "path": "scripts/games/kart_reference_environment.gd",
+        "sha": "581b38109bf3ed8e9ee98d428c9a0c78e6239410",
+        "length": 61997
+      },
+      {
+        "path": "assets/shaders/kart_reference_mountain.gdshader",
+        "sha": "db2f739110beb04ddedc7bf4deb6edfa47f2f5c4",
+        "length": 1572
+      },
+      {
+        "path": "scripts/tests/kart_reference_mountain_geometry.gd",
+        "sha": "f82311f18b47deab276221f503d4b556c746bf1d",
+        "length": 8286
+      },
+      {
+        "path": "scripts/tests/kart_reference_mountain_world_survey.gd",
+        "sha": "742b45df8c1ff453524bc863d6f2d03cf13d915b",
+        "length": 6540
+      }
+    ]
+  },
+  "result": {
+    "bad_normals": 0,
+    "bad_winding": 0,
+    "component_build_ms": 1225.248,
+    "course_length_m": 5262.021484375,
+    "course_revision": "20261129-r3",
+    "device_performance": false,
+    "engine": {
+      "build": "official",
+      "hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+      "hex": 263683,
+      "major": 4,
+      "minor": 6,
+      "patch": 3,
+      "status": "stable",
+      "string": "4.6.3-stable (official)",
+      "timestamp": 0
+    },
+    "failure_count": 0,
+    "failures": [],
+    "highest_terrain_relative_to_road_m": -0.948633440536833,
+    "huts": [
+      {
+        "bounds_max": "Vector3(5.3100004, 9.2, 5.9999995)",
+        "bounds_min": "Vector3(-5.3100004, -0.3, -5.4)",
+        "lods": 3,
+        "triangles": 2464,
+        "variant": 0
+      },
+      {
+        "bounds_max": "Vector3(5.3100004, 9.2, 5.9999995)",
+        "bounds_min": "Vector3(-5.3100004, -0.3, -5.4)",
+        "lods": 3,
+        "triangles": 2464,
+        "variant": 1
+      },
+      {
+        "bounds_max": "Vector3(5.3100004, 9.2, 5.9999995)",
+        "bounds_min": "Vector3(-5.3100004, -0.3, -5.4)",
+        "lods": 3,
+        "triangles": 2464,
+        "variant": 2
+      }
+    ],
+    "layout": {
+      "bridge": "(4765.841, 4861.841)",
+      "course_revision": "20261129-r3",
+      "hut_distances": [
+        4546.65619384194,
+        4900.02940964743,
+        5106.88202377747
+      ],
+      "intervals": [
+        "(0.0, 180.0)",
+        "(4162.312, 5262.021)"
+      ],
+      "measured_device_performance": false,
+      "physics_changed": false,
+      "return_end": 5262.021484375,
+      "return_length_m": 861.885892208502,
+      "return_start": 4400.1355921665,
+      "review_views": [
+        {
+          "distance": 4190.31233153652,
+          "key": "mine_daylight_reveal",
+          "section": "daylight"
+        },
+        {
+          "distance": 4506.65619384194,
+          "key": "mine_return_hamlet",
+          "section": "return"
+        },
+        {
+          "distance": 4739.84082042658,
+          "key": "mine_valley_viaduct",
+          "section": "return"
+        },
+        {
+          "distance": 5066.88202377747,
+          "key": "mine_home_ridge",
+          "section": "return"
+        }
+      ],
+      "revision": "20261129-mountain-exterior1",
+      "status": "RENDER_REVIEW_PENDING",
+      "visual_acceptance": false,
+      "waterfall_distance": 4257.44163578851
+    },
+    "minimum_waterfall_clearance_m": 11.5270118713379,
+    "passed": true,
+    "production_world_built": false,
+    "rendered": false,
+    "road_clearance_samples": 1610,
+    "scope": "authored_curve_original_assets_emitted_geometry",
+    "terrain_tiles": 50,
+    "terrain_triangles": 26826,
+    "tunnel_cut_frame_source": "curve_component_probe",
+    "tunnel_intrusions": 0,
+    "valley_water_triangles": 2266,
+    "viaduct_ravine_depth_m": 36,
+    "visual_acceptance": false,
+    "water_tunnel_intrusions": 0,
+    "worst_road_distance_m": 4162.3125
+  },
+  "additional_check": {
+    "script": "scripts/tests/kart_reference_mountain_world_survey.gd",
+    "mode": "--check-only",
+    "exit_code": 0,
+    "actual_world_execution": "pending_full_project_runner",
+    "visual_acceptance": false
+  }
+}

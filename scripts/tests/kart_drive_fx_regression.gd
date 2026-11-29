@@ -18,6 +18,19 @@ var checks: int = 0
 var failures: Array[String] = []
 var along: float = 0.0
 
+## Observe the frame dispatched by the real production advance path, then
+## execute its real flame batching and anchor ownership without replacing it.
+class OwnerFrameProbe extends DRIVE_FX:
+	var dispatched_forward := Vector3.ZERO
+	var dispatched_up := Vector3.ZERO
+
+	func _kart_flames(kart: Node3D, forward: Vector3, up: Vector3, boosting: bool, age: float, glow: float, scale: float, seed: float) -> void:
+		if is_instance_valid(race) and kart == race.player:
+			dispatched_forward = forward
+			dispatched_up = up
+		super._kart_flames(kart, forward, up, boosting, age, glow, scale, seed)
+
+
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -52,25 +65,35 @@ func _run() -> void:
 	_check(fx.get_child_count() == 7, "3 particle/mark batches, speed lines, flames, impact light, photo finish")
 	_check(fx.profile == "high", "effects follow the race quality profile")
 	_check(fx.owns_engine_sound(), "layered engine replaces the single sine")
-	await _cruise_is_quiet()
-	await _rail_contact()
-	await _braking()
-	await _boost_and_reduced_motion()
-	await _drift_tiers()
-	await _launch_and_landing()
-	await _rivals()
-	await _extras()
-	await _round_two()
-	await _pause_freezes()
-	await _budgets()
-	_surfaces()
-	await _photo_finish()
+	var owner_only := OS.get_cmdline_user_args().has("--boost-owner-only")
+	if owner_only:
+		await _boost_and_reduced_motion()
+		await _boost_owner_lifecycle()
+		await _pause_freezes()
+	else:
+		await _cruise_is_quiet()
+		await _rail_contact()
+		await _braking()
+		await _boost_and_reduced_motion()
+		await _boost_owner_lifecycle()
+		await _drift_tiers()
+		await _launch_and_landing()
+		await _rivals()
+		await _extras()
+		await _round_two()
+		await _pause_freezes()
+		await _budgets()
+		_surfaces()
+		await _photo_finish()
 	game.abandoned = true
 	game.queue_free()
 	await process_frame
 	await create_timer(0.1).timeout
 	if failures.is_empty():
-		print("[KartDriveFx] PASS %d checks: rail, brake, boost, drift, launch, landing, rivals, pause, budgets, surfaces" % checks)
+		if owner_only:
+			print("[KartDriveFxOwner] PASS %d checks: actual spatial frame, ownership, pause, anchors, teardown, new race" % checks)
+		else:
+			print("[KartDriveFx] PASS %d checks: rail, brake, boost, drift, launch, landing, rivals, pause, budgets, surfaces" % checks)
 		quit(0)
 	else:
 		print("[KartDriveFx] FAIL ", failures)
@@ -210,9 +233,17 @@ func _boost_and_reduced_motion() -> void:
 	_check(int(state.counts.get("heat", 0)) > 0, "heat wisps above the jets")
 	_check(int(state.counts.get("swirl", 0)) > 0, "air swirls around the kart")
 	_check(state.speed_lines and state.line_intensity > 0.5, "speed lines at the screen edge during turbo")
+	game.player._process(STEP)
+	_check(fx.flames.visible, "The actual shared boost flame batch is visible")
+	for anchor: Node3D in game.player.flames:
+		_check(not anchor.visible and int(anchor.get_meta(&"kart_boost_visual_owner", 0)) == fx.get_instance_id(),
+			"One boost visual owner prevents a white fallback mesh inside the actual flame")
 	game.boost_time = 0.0
 	_tick(40)
 	_check(not fx.visual_state().speed_lines, "speed lines leave after the turbo")
+	game.player._process(STEP)
+	for anchor: Node3D in game.player.flames:
+		_check(not anchor.has_meta(&"kart_boost_visual_owner"), "Ending boost restores the vehicle-owned exhaust presentation")
 	# Reduced motion: same events, but no jolt, no FOV punch, no speed lines.
 	_clean(22.0)
 	game.reduced_motion = true
@@ -229,6 +260,125 @@ func _boost_and_reduced_motion() -> void:
 	_check(int(fx.counts.get("rail_sparks", 0)) > 0, "reduced motion still shows the sparks")
 	_check(fx.shake == 0.0 and fx.camera_shake() == Vector3.ZERO, "reduced motion: no camera jolt")
 	game.reduced_motion = false
+
+
+
+func _boost_owner_lifecycle() -> void:
+	var ordinary_fx: Node3D = fx
+	ordinary_fx.reset()
+	var probe := OwnerFrameProbe.new()
+	game.race_root.add_child(probe)
+	probe.bind_race(game)
+	probe.set_process(false)
+	probe.set_physics_process(false)
+	game.drive_fx = probe
+	fx = probe
+	_clean(22.0)
+	game.boost_time = 2.0
+	for orientation: Basis in [
+		Basis(Vector3.RIGHT, PI * 0.5),
+		Basis(Vector3.FORWARD, PI),
+	]:
+		probe.reset()
+		_place(along)
+		game.player.global_basis = orientation
+		game.player_heading = 0.0
+		game._update_vehicles(STEP)
+		_check(probe.dispatched_forward.is_equal_approx(-orientation.z)
+			and probe.dispatched_up.is_equal_approx(orientation.y),
+			"Actual player flame dispatch retains the vertical/inverted vehicle frame")
+		_check(probe.flames.used >= 3, "Spatially oriented boost still draws the actual shared flame batch")
+
+	_clean(22.0)
+	game.boost_time = 2.0
+	_tick(1)
+	var owner_id := probe.get_instance_id()
+	var flame_time: float = probe.flames.fx_time
+	var flame_count: int = probe.flames.used
+	game.paused = true
+	for _frame in range(3):
+		game._update_vehicles(STEP)
+		game.player._process(STEP)
+	_check(probe.flames.fx_time == flame_time and probe.flames.used == flame_count,
+		"Pause freezes the already owned real flame batch")
+	for anchor: Node3D in game.player.flames:
+		_check(not anchor.visible and int(anchor.get_meta(&"kart_boost_visual_owner", 0)) == owner_id,
+			"Paused boost retains exactly the previous visual owner")
+	game.paused = false
+	game._update_vehicles(STEP)
+	game.player._process(STEP)
+	for anchor: Node3D in game.player.flames:
+		_check(not anchor.visible and int(anchor.get_meta(&"kart_boost_visual_owner", 0)) == owner_id,
+			"Resume reclaims the live batch without showing its fallback")
+
+	var detached: Node3D = game.player.flames[0]
+	var anchor_parent: Node = detached.get_parent()
+	var anchor_transform := detached.transform
+	anchor_parent.remove_child(detached)
+	game._update_vehicles(STEP)
+	_check(not detached.has_meta(&"kart_boost_visual_owner"),
+		"A detached exhaust cannot retain or reacquire a batch claim")
+	anchor_parent.add_child(detached)
+	detached.transform = anchor_transform
+	game._update_vehicles(STEP)
+	_check(int(detached.get_meta(&"kart_boost_visual_owner", 0)) == owner_id,
+		"A reattached live exhaust can safely rejoin the batch")
+
+	var retiring := MeshInstance3D.new()
+	game.player.add_child(retiring)
+	game.player.flames.push_front(retiring)
+	retiring.queue_free()
+	game._update_vehicles(STEP)
+	_check(not retiring.has_meta(&"kart_boost_visual_owner"),
+		"An exhaust queued for deletion is never claimed or sampled")
+	game.player.flames.erase(retiring)
+
+	var live_player: Node3D = game.player
+	game.player = null
+	probe.advance(STEP)
+	_check(probe.flames.used == 0 and not probe.flames.visible and not probe.flames.light.visible,
+		"Losing the player clears the previously rendered boost and its light")
+	for anchor: Node3D in live_player.flames:
+		_check(not anchor.has_meta(&"kart_boost_visual_owner"),
+			"Losing the player releases its previously claimed exhausts")
+	game.player = live_player
+	game._update_vehicles(STEP)
+	_check(probe.flames.used >= 3, "A valid restored player can rebuild the real flame batch")
+	var player_parent: Node = live_player.get_parent()
+	var player_transform := live_player.transform
+	player_parent.remove_child(live_player)
+	probe.advance(STEP)
+	_check(probe.flames.used == 0 and not probe.flames.visible,
+		"A detached player clears its batch without reading an invalid global frame")
+	player_parent.add_child(live_player)
+	live_player.transform = player_transform
+	game._update_vehicles(STEP)
+	_check(probe.flames.used >= 3, "Reattaching the live player restores the real flame batch")
+
+	game.drive_fx = ordinary_fx
+	fx = ordinary_fx
+	probe.get_parent().remove_child(probe)
+	probe.queue_free()
+	game.player._process(STEP)
+	for anchor: Node3D in game.player.flames:
+		_check(not anchor.has_meta(&"kart_boost_visual_owner") and anchor.visible,
+			"FX teardown returns exhaust presentation to the still living vehicle")
+	game._update_vehicles(STEP)
+	for anchor: Node3D in game.player.flames:
+		_check(int(anchor.get_meta(&"kart_boost_visual_owner", 0)) == fx.get_instance_id(),
+			"The live race effect can claim ownership after a separate FX teardown")
+
+	var previous_owner: int = fx.get_instance_id()
+	await _new_race()
+	_check(fx.get_instance_id() != previous_owner, "A new race has a distinct effects owner")
+	_clean(22.0)
+	game.boost_time = 2.0
+	_tick(1)
+	game.player._process(STEP)
+	for anchor: Node3D in game.player.flames:
+		_check(not anchor.visible and int(anchor.get_meta(&"kart_boost_visual_owner", 0)) == fx.get_instance_id(),
+			"A new race claims only its own live boost anchors")
+	_clean()
 
 
 func _drift_tiers() -> void:
@@ -506,9 +656,18 @@ func _budgets() -> void:
 
 func _new_race() -> void:
 	if is_instance_valid(game):
+		var previous_game: Node = game
 		game.abandoned = true
 		game.queue_free()
-		await process_frame
+		# SceneTree.process_frame is emitted before deferred frees complete.
+		# Do not overlap another complete race with a still retiring one.
+		for _frame in range(4):
+			await process_frame
+			if not is_instance_valid(previous_game):
+				break
+		_check(not is_instance_valid(previous_game), "The previous actual race is freed before its successor is built")
+		if is_instance_valid(previous_game):
+			return
 	game = load("res://scenes/games/kart_island.tscn").instantiate()
 	root.add_child(game)
 	game.set_physics_process(false)

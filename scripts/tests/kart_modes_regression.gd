@@ -14,6 +14,9 @@ func _start(mode: String, track: String = "sonnenhafen") -> void:
 	await process_frame
 
 func _run() -> void:
+	# Headless windows otherwise start at 64 x 64. Exercise the full cup at
+	# the intended canvas, and check that transient size explicitly below.
+	root.size = Vector2i(1280, 720)
 	scene = load("res://scenes/games/kart_island.tscn")
 	game = scene.instantiate()
 	root.add_child(game)
@@ -26,6 +29,7 @@ func _run() -> void:
 	game._pause()
 	game._finish()
 	assert(game.finished and game.result_payload.mode == "training")
+	await _check_result_layout_ownership()
 	await _start("race")
 	game.checkpoint_index = 0
 	game.distance = game.track_length * 0.5
@@ -139,3 +143,35 @@ func _run() -> void:
 	# AudioServer releases stopped stream playbacks on its asynchronous mix thread.
 	await create_timer(0.12).timeout
 	quit(0)
+
+
+func _check_result_layout_ownership() -> void:
+	# Reproduce the real lifecycle: rendered result, transient small window,
+	# hide, then ordinary responsive layout before a new race is created.
+	var completed_payload: Dictionary = game.result_payload.duplicate(true)
+	game._show_result()
+	assert(game.result_view and game.modal_column.get_child_count() > 0)
+	root.size = Vector2i(64, 64)
+	await process_frame
+	game._apply_responsive_layout()
+	var result_nodes: Array[Node] = []
+	result_nodes.assign(game.modal_column.get_children())
+	assert(game.result_view and not result_nodes.is_empty())
+	game.modal.hide()
+	assert(not game.result_view and game.modal_column.get_child_count() == 0,
+		"Ending the result releases its independently scaled UI before generic layout")
+	for node: Node in result_nodes:
+		assert(node.get_parent() == null and node.is_queued_for_deletion(),
+			"An obsolete result widget cannot be reinterpreted as an unscaled dialog")
+	game._apply_responsive_layout()
+	root.size = Vector2i(1280, 720)
+	await process_frame
+	game._apply_responsive_layout()
+	game._show_result()
+	assert(game.result_view and game.modal_column.get_child_count() > 0,
+		"A completed result can be rebuilt after resize without retaining stale widgets")
+	assert(game.result_payload == completed_payload,
+		"UI lifecycle and reopening cannot change the completed reward or result identity")
+	game.modal.hide()
+	assert(not game.result_view and game.modal_column.get_child_count() == 0)
+	print("[KartModesTests] result layout ownership PASS: 64x64 transition and 1280x720 reopen")

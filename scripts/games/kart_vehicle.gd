@@ -2617,21 +2617,23 @@ func _process(delta: float) -> void:
 		_update_body_motion(delta)
 	# A restrained exhaust pilot light gives cruising karts a sense of speed.
 	# Full plasma remains boost-only; reduced-motion keeps the original policy.
-	var cruising_exhaust: bool = motion_speed > 7.0 and not reduced_motion and not far_detail
+	var cruising_exhaust: bool = motion_speed > 7.0 and motion_brake < 0.15 and not reduced_motion and not far_detail
 	for flame in flames:
-		flame.visible = (motion_boost and motion_speed > 0.5) or cruising_exhaust
+		flame.visible = ((motion_boost and motion_speed > 0.5) or cruising_exhaust) \
+			and not flame.has_meta(&"kart_boost_visual_owner")
 		if not flame.has_meta("boost_finish"):
 			flame.set_meta("boost_finish", flame.material_override)
+			flame.set_meta("cruise_finish", _mat(Color("287eaa"), 0.0, 0.56, 0.20))
 		# GL Compatibility can clip bright plasma to white. Normal cruising
 		# uses a dim blue finish; boosting restores the original full emission.
 		flame.material_override = (
-			_mat(Color("287eaa"), 0.0, 0.56, 0.20)
+			flame.get_meta("cruise_finish")
 			if cruising_exhaust and not motion_boost else flame.get_meta("boost_finish")
 		)
-		flame.scale.z = (
-			0.24 if cruising_exhaust and not motion_boost
-			else (0.7 if reduced_motion else 0.85 + sin(animation_time * 30) * 0.18)
-		)
+		var pilot_light: bool = cruising_exhaust and not motion_boost
+		var flame_width: float = 0.40 if pilot_light else 1.0
+		var flame_length: float = 0.30 if pilot_light else (0.7 if reduced_motion else 0.85 + sin(animation_time * 30) * 0.18)
+		flame.scale = Vector3(flame_width, flame_width, flame_length)
 	for spark in sparks:
 		spark.visible = motion_drift and absf(motion_steer) > 0.2 and motion_speed > 1.0 \
 			and not driver_airborne and not driver_hit_active

@@ -66,11 +66,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64 \
+          timeout 900s Godot_v4.6.3-stable_linux.x86_64 \
             --headless --path . --editor --import --quit \
             > "$RUNNER_TEMP/godot-import.log" 2>&1
           cat "$RUNNER_TEMP/godot-import.log"
-          if grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/godot-import.log"; then
+          if grep -E 'ERROR:|SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/godot-import.log"; then
             echo "Rejected Godot error output in $RUNNER_TEMP/godot-import.log"
             exit 1
           fi
@@ -129,7 +129,7 @@ jobs:
             --headless --path . --script res://scripts/tests/kart_track_contract.gd \
             > "$RUNNER_TEMP/track-contract.log" 2>&1
           cat "$RUNNER_TEMP/track-contract.log"
-          if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/track-contract.log"; then
+          if grep -E 'ERROR:|SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/track-contract.log"; then
             echo "Rejected Godot error output in $RUNNER_TEMP/track-contract.log"
             exit 1
           fi
@@ -194,7 +194,7 @@ jobs:
             --headless --path . --script res://scripts/tests/kart_sky_halo_authoring_contract.gd \
             > "$RUNNER_TEMP/sky-halo-contract.log" 2>&1
           cat "$RUNNER_TEMP/sky-halo-contract.log"
-          if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/sky-halo-contract.log"; then
+          if grep -E 'ERROR:|SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/sky-halo-contract.log"; then
             echo "Rejected Godot error output in $RUNNER_TEMP/sky-halo-contract.log"
             exit 1
           fi
@@ -209,7 +209,7 @@ jobs:
             --script res://scripts/tests/kart_entry_artwork_regression.gd \
             > "$RUNNER_TEMP/game-entry.log" 2>&1
           cat "$RUNNER_TEMP/game-entry.log"
-          if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:|ERROR: Failed to load' "$RUNNER_TEMP/game-entry.log"; then exit 1; fi
+          if grep -E 'ERROR:|SCRIPT ERROR:|Assertion failed|Parse Error:|ERROR: Failed to load' "$RUNNER_TEMP/game-entry.log"; then exit 1; fi
           grep -F '[KartEntry] PASS:' "$RUNNER_TEMP/game-entry.log"
 
       - name: Actual threaded Kart loading, timeout, Retry and loaded-scene navigation
@@ -244,7 +244,7 @@ jobs:
             --headless --path . --script res://scripts/tests/kart_physics_regression.gd \
             > "$RUNNER_TEMP/kart-physics.log" 2>&1
           cat "$RUNNER_TEMP/kart-physics.log"
-          if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-physics.log"; then
+          if grep -E 'ERROR:|SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-physics.log"; then
             echo "Rejected Godot error output in $RUNNER_TEMP/kart-physics.log"
             exit 1
           fi
@@ -265,7 +265,7 @@ jobs:
               --headless --audio-driver Dummy --path . \
               --script "res://scripts/tests/$name.gd" > "$dir/run.log" 2>&1
             cat "$dir/run.log"
-            if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$dir/run.log"; then exit 1; fi
+            if grep -E 'ERROR:|SCRIPT ERROR:|Assertion failed|Parse Error:' "$dir/run.log"; then exit 1; fi
             python3 - "$dir/$evidence" "$expected" <<'PY'
           import json, sys
           from pathlib import Path
@@ -293,7 +293,7 @@ jobs:
               --path . --rendering-method gl_compatibility --audio-driver Dummy \
               --script res://scripts/tests/kart_modal_backdrop_regression.gd > "$dir/run.log" 2>&1
           cat "$dir/run.log"
-          if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$dir/run.log"; then exit 1; fi
+          if grep -E 'ERROR:|SCRIPT ERROR:|Assertion failed|Parse Error:' "$dir/run.log"; then exit 1; fi
           grep -F '[LumoBackdrop] PASS:40' "$dir/run.log"
           python3 - "$dir" <<'PY'
           import json, sys
@@ -330,7 +330,7 @@ jobs:
             --headless --path . --script res://scripts/tests/kart_modes_regression.gd \
             > "$RUNNER_TEMP/kart-modes.log" 2>&1
           cat "$RUNNER_TEMP/kart-modes.log"
-          if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-modes.log"; then
+          if grep -E 'ERROR:|SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-modes.log"; then
             echo "Rejected Godot error output in $RUNNER_TEMP/kart-modes.log"
             exit 1
           fi
@@ -350,7 +350,7 @@ jobs:
             --script res://scripts/tests/kart_pause_layout_regression.gd \
             > "$RUNNER_TEMP/kart-fold.log" 2>&1
           cat "$RUNNER_TEMP/kart-fold.log"
-          if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-fold.log"; then
+          if grep -E 'ERROR:|SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-fold.log"; then
             echo "Rejected Godot error output in $RUNNER_TEMP/kart-fold.log"
             exit 1
           fi
@@ -471,6 +471,9 @@ jobs:
           from pathlib import Path
           source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
           assert source == os.environ['LUMO_EXPECT_SOURCE']
+          subprocess.run(['git', 'diff', '--name-status', 'HEAD', '--'], check=True)
+          Path('exports/character-review/tracked-source.diff').write_bytes(
+              subprocess.check_output(['git', 'diff', '--no-ext-diff', '--no-color', 'HEAD', '--']))
           subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--'], check=True)
           output = Path('exports/character-review')
           checks = {}

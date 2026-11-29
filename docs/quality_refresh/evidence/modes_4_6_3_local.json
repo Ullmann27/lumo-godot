@@ -1,0 +1,24 @@
+{
+  "scope": "actual_game_mode_transitions_and_result_layout_lifecycle",
+  "complete_driven_laps_proved_by_this_test": false,
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "base_commit": "7f6c33517f842bb45875c7f04bf6cbf0a6208744",
+  "island_git_blob": "ac861f036bef22d82da6973b327f19edfd7bce66",
+  "test_git_blob": "f33677f46d6a971e6fd75fcf6f69645085b0d34a",
+  "engine_errors": [],
+  "log_sha256": "1c499253bf7419d6394106274074bed4f083220f51c28c31c8dd64e34fc84dcf",
+  "log_lines": 84,
+  "markers": [
+    "[KartModesTests] result layout ownership PASS: 64x64 transition and 1280x720 reopen",
+    "[KartModesTests] PASS: 20-race star cup without tasks, legacy learn_cup -> cup, arena completion, training completion, ordered gates, persistent interpolated ghost, durable earned unlocks"
+  ],
+  "result": "PASS",
+  "initial_window": [
+    1280,
+    720
+  ],
+  "explicit_transient_window": [
+    64,
+    64
+  ]
+}

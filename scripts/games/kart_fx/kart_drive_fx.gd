@@ -124,6 +124,10 @@ var _zoom_offset: float = 0.0
 var _racing_speed: float = 0.0
 var _rival_afterglow: Dictionary = {}
 var _rival_ground: Dictionary = {}
+## Only the exhaust anchors actually drawn by this batch relinquish their
+## fallback mesh. Distant unbatched rivals and standalone vehicles keep it.
+var _owned_boost_anchors: Array[Node3D] = []
+const BOOST_OWNER_META: StringName = &"kart_boost_visual_owner"
 
 
 func _ready() -> void:
@@ -227,6 +231,7 @@ func _apply_profile(next: String) -> void:
 
 
 func reset() -> void:
+	_release_boost_anchors()
 	if not is_instance_valid(sparks):
 		return
 	sparks.clear()
@@ -300,6 +305,7 @@ func _restore_zoom() -> void:
 
 
 func _exit_tree() -> void:
+	_release_boost_anchors()
 	photo_finish.stop()
 	_restore_zoom()
 	_restore_camera()
@@ -385,7 +391,10 @@ func landed(impact: float, surface_frame: Basis) -> void:
 
 
 func advance(delta: float) -> void:
-	if not is_instance_valid(race) or not is_instance_valid(race.player):
+	if not is_instance_valid(race) or not _is_live_spatial_node(race.player):
+		_release_boost_anchors()
+		if is_instance_valid(flames):
+			flames.clear()
 		return
 	var kart: Node3D = race.player
 	_restore_tilt()
@@ -396,6 +405,7 @@ func advance(delta: float) -> void:
 		_contacts.clear()
 		_apply_tilt(kart)
 		return
+	_release_boost_anchors()
 	var step := clampf(delta, 0.0, 0.1)
 	_clock += step
 	var focus := kart.global_position
@@ -424,10 +434,11 @@ func advance(delta: float) -> void:
 	var boosting: bool = float(race.boost_time) > 0.0 and speed > 0.5
 	var drifting: bool = bool(race.drifting) and absf(float(race.steering)) > 0.2 and speed > 1.0 and grounded
 	var tier := _drift_tier(float(race.drift_charge)) if drifting else 0
-	var heading: float = float(race.player_heading)
-	var frame: Basis = kart.get_parent().global_basis if kart.get_parent() is Node3D else Basis.IDENTITY
-	var forward := (frame * Vector3(-sin(heading), 0.0, -cos(heading))).normalized()
-	var up := (frame * Vector3.UP).normalized()
+	# The driven kart supplies the same full spatial frame as a rival. This
+	# remains valid on banked roads and through vertical/inverted loop travel.
+	var frame: Basis = kart.global_basis.orthonormalized()
+	var forward := -frame.z
+	var up := frame.y
 	var right := forward.cross(up).normalized()
 	var raw_accel := (float(race.speed) - _previous_speed) / maxf(step, 0.001)
 	_previous_speed = float(race.speed)
@@ -699,7 +710,7 @@ func _rail_hit(kart: Node3D, at: Vector3, outward: Vector3, up: Vector3, into: f
 func _boost_effects(kart: Node3D, forward: Vector3, up: Vector3, right: Vector3, speed: float, step: float, started: bool) -> void:
 	var exhausts: Array[Node3D] = []
 	for flame in kart.flames:
-		if is_instance_valid(flame) and exhausts.size() < 2:
+		if _is_live_spatial_node(flame) and exhausts.size() < 2:
 			exhausts.append(flame)
 	var rate := 45.0 * float(budget.rate)
 	for index in range(exhausts.size()):
@@ -829,7 +840,7 @@ func _lead_confetti(kart: Node3D, up: Vector3) -> void:
 func _backfire(kart: Node3D, forward: Vector3) -> void:
 	_backfire_cooldown = 1.4
 	for flame in kart.flames:
-		if not is_instance_valid(flame):
+		if not _is_live_spatial_node(flame):
 			continue
 		var at: Vector3 = flame.global_position
 		sparks.spawn(at, -forward * 2.0, 0.42 * _size(), 0.1, 0.0, 0.13, 0.0, Color(1.0, 0.55, 0.2, 0.9),
@@ -877,7 +888,7 @@ func _update_flash(step: float) -> void:
 func _kart_flames(kart: Node3D, forward: Vector3, up: Vector3, boosting: bool, age: float, glow: float, scale: float, seed: float) -> void:
 	var exhausts: Array[Node3D] = []
 	for flame_anchor in kart.flames:
-		if is_instance_valid(flame_anchor) and exhausts.size() < 2:
+		if _is_live_spatial_node(flame_anchor) and exhausts.size() < 2:
 			exhausts.append(flame_anchor)
 	if exhausts.is_empty():
 		return
@@ -886,6 +897,7 @@ func _kart_flames(kart: Node3D, forward: Vector3, up: Vector3, boosting: bool, a
 		middle += anchor.global_position
 	middle /= float(exhausts.size())
 	if boosting:
+		_claim_boost_anchors(exhausts)
 		var mach := clampf(1.0 - age / 0.55, 0.0, 1.0)
 		var length := (1.5 + 0.2 * sin(_clock * 4.0 + seed)) * scale
 		for index in range(exhausts.size()):
@@ -894,7 +906,7 @@ func _kart_flames(kart: Node3D, forward: Vector3, up: Vector3, boosting: bool, a
 				Color("ff7a1c"), seed + float(index))
 		var drop := maxf(0.0, (middle - kart.global_position).dot(up) - 0.03)
 		flames.ground_glow(middle - forward * 0.9 * scale - up * drop, -forward, up, 1.1 * scale, 1.0, Color(1.0, 0.55, 0.22))
-		flames.light_at(middle - forward * 0.6, 1.6 * scale, Color(1.0, 0.62, 0.3))
+		flames.light_at(middle - forward * 0.6, 0.7 * scale, Color(1.0, 0.62, 0.3))
 		_count("flame", 1)
 	elif glow > 0.01:
 		for anchor in exhausts:
@@ -1221,3 +1233,24 @@ func visual_state() -> Dictionary:
 		"camera_fov": camera_rig.fov,
 		"camera_landings": camera_rig.landings,
 	}
+
+
+func _is_live_spatial_node(node: Variant) -> bool:
+	return is_instance_valid(node) and node is Node3D and node.is_inside_tree() \
+		and not node.is_queued_for_deletion()
+
+
+func _claim_boost_anchors(anchors: Array[Node3D]) -> void:
+	for anchor: Node3D in anchors:
+		if not _is_live_spatial_node(anchor):
+			continue
+		anchor.set_meta(BOOST_OWNER_META, get_instance_id())
+		anchor.visible = false
+		_owned_boost_anchors.append(anchor)
+
+
+func _release_boost_anchors() -> void:
+	for anchor: Node3D in _owned_boost_anchors:
+		if is_instance_valid(anchor) and int(anchor.get_meta(BOOST_OWNER_META, 0)) == get_instance_id():
+			anchor.remove_meta(BOOST_OWNER_META)
+	_owned_boost_anchors.clear()

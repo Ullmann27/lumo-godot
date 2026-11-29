@@ -1,0 +1,84 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 24 ms
+[Kart] completed: mode=training track=sonnenhafen stars=1 place=1
+[KartModesTests] result layout ownership PASS: 64x64 transition and 1280x720 reopen
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Kart] race_world_ready: sonnenhafen mode=cup
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Kart] completed: mode=cup track=sonnenhafen stars=3 place=1
+[Kart] race_world_ready: zauberwald mode=cup
+[KartDetail] zauberwald low {"facade":0,"life":8,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":16,"props":5468},"wear":8} 3 ms
+[Kart] completed: mode=cup track=zauberwald stars=3 place=1
+[Kart] race_world_ready: bergwelt mode=cup
+[KartDetail] bergwelt low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":7,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 4 ms
+[Kart] completed: mode=cup track=bergwelt stars=3 place=1
+[Kart] race_world_ready: holo_city mode=cup
+[KartDetail] holo_city low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 4 ms
+[Kart] completed: mode=cup track=holo_city stars=3 place=1
+[Kart] race_world_ready: crystal_canyon mode=cup
+[KartDetail] crystal_canyon low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 6 ms
+[Kart] completed: mode=cup track=crystal_canyon stars=3 place=1
+[Kart] race_world_ready: jungle_temple mode=cup
+[KartDetail] jungle_temple low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 4 ms
+[Kart] completed: mode=cup track=jungle_temple stars=3 place=1
+[Kart] race_world_ready: candy_cloud mode=cup
+[KartDetail] candy_cloud low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 4 ms
+[Kart] completed: mode=cup track=candy_cloud stars=3 place=1
+[Kart] race_world_ready: volcano_night mode=cup
+[KartDetail] volcano_night low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":16,"props":15436},"wear":8} 4 ms
+[Kart] completed: mode=cup track=volcano_night stars=3 place=1
+[Kart] race_world_ready: winter_sprint mode=cup
+[KartDetail] winter_sprint low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":18,"props":15436},"wear":9} 4 ms
+[Kart] completed: mode=cup track=winter_sprint stars=3 place=1
+[Kart] race_world_ready: galaxy_ringway mode=cup
+[KartDetail] galaxy_ringway low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 4 ms
+[Kart] completed: mode=cup track=galaxy_ringway stars=3 place=1
+[Kart] race_world_ready: desert_drift mode=cup
+[KartDetail] desert_drift low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 4 ms
+[Kart] completed: mode=cup track=desert_drift stars=3 place=1
+[Kart] race_world_ready: learning_lab mode=cup
+[KartDetail] learning_lab low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 4 ms
+[Kart] completed: mode=cup track=learning_lab stars=3 place=1
+[Kart] race_world_ready: jungle_emerald_3600 mode=cup
+[KartDetail] jungle_emerald_3600 low {"facade":0,"life":16,"light":0,"props":0,"scenery_skips":17,"stage":5,"triangles":{"banner":4,"decal":24,"props":10596},"wear":12} 5 ms
+[Kart] completed: mode=cup track=jungle_emerald_3600 stars=3 place=1
+[Kart] race_world_ready: riesengarten_2400 mode=cup
+[KartDetail] riesengarten_2400 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 4 ms
+[Kart] completed: mode=cup track=riesengarten_2400 stars=3 place=1
+[Kart] race_world_ready: windwerk_3000 mode=cup
+[KartDetail] windwerk_3000 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":28,"props":15436},"wear":14} 4 ms
+[Kart] completed: mode=cup track=windwerk_3000 stars=3 place=1
+[Kart] race_world_ready: vulkanexpress_3100 mode=cup
+[KartDetail] vulkanexpress_3100 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15436},"wear":12} 4 ms
+[Kart] completed: mode=cup track=vulkanexpress_3100 stars=3 place=1
+[Kart] race_world_ready: wolkensturm_3300 mode=cup
+[KartDetail] wolkensturm_3300 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 4 ms
+[Kart] completed: mode=cup track=wolkensturm_3300 stars=3 place=1
+[Kart] race_world_ready: kristallflut_2800 mode=cup
+[KartDetail] kristallflut_2800 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15436},"wear":12} 4 ms
+[Kart] completed: mode=cup track=kristallflut_2800 stars=3 place=1
+[Kart] race_world_ready: apex_lagune mode=cup
+[Kart] completed: mode=cup track=apex_lagune stars=3 place=1
+[Kart] race_world_ready: tiefenrausch mode=cup
+[Kart] completed: mode=cup track=tiefenrausch stars=3 place=1
+[Kart] race_world_ready: sonnenhafen mode=cup
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Kart] race_world_ready: sonnenhafen mode=arena
+[Kart] completed: mode=arena track=sonnenhafen stars=3 place=1
+[Kart] race_world_ready: sonnenhafen mode=time_trial
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartModesTests] PASS: 20-race star cup without tasks, legacy learn_cup -> cup, arena completion, training completion, ordered gates, persistent interpolated ghost, durable earned unlocks
