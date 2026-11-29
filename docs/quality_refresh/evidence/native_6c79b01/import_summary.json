@@ -1,0 +1,41 @@
+{
+  "stage": "import",
+  "source_commit": "6c79b01a9f38a3d9e04113eb49e016e91565f50b",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "command": [
+    "/tmp/lumo-native-tools/Godot_v4.6.3-stable_linux.x86_64",
+    "--path",
+    "/tmp/lumo-native-review",
+    "--headless",
+    "--editor",
+    "--import"
+  ],
+  "tracked_changes_before": "",
+  "mem_available_before_bytes": 2041683968,
+  "device_fps_measured": false,
+  "fold7_tested": false,
+  "input": "scripted fixture or deterministic controller; no human playtest",
+  "state": "completed",
+  "exit_code": 0,
+  "wall_seconds": 115.97661523300121,
+  "process_peak_rss_linux_kib": 983940,
+  "mem_available_after_bytes": 2935324672,
+  "engine_error_count": 0,
+  "engine_error_lines": [],
+  "tracked_changes_after": "",
+  "log": "/tmp/lumo-native-evidence/import_6c79b01/engine.log",
+  "log_sha256": "70165dc266fc3a98eeb85b643203b10e76f070fbc2c4f6d308a517f76c7dbd0a",
+  "output_files": [
+    {
+      "path": "engine.log",
+      "bytes": 765118
+    }
+  ],
+  "runtime_report_passed": null,
+  "rendered_frame_count": 0,
+  "adapter": null,
+  "renderer": null,
+  "passed": true
+}

@@ -1,0 +1,202 @@
+{
+  "artifact_id": 15331881328,
+  "source_commit": "df1ba481b298169b84b33748a157dc068e1c6f28",
+  "archive_bytes": 73578321,
+  "archive_sha256": "3e70dc6a3e168d7267a2695d5ba9cbec1c11f712b24e50058218158fa010fecd",
+  "extraction_scope": "All candidate members and after-import surface buffers, original bytes; previous seven JSON and 25 selected PNG remain separately indexed. Not all archive members were extracted.",
+  "files": [
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/fleet/comet.glb",
+      "bytes": 1981764,
+      "sha256": "5d3e0cf9909fefe5d10e7a648a164b6e3e5d0c2ba8a7ba9877655db0fc76df89",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/fleet/comet.glb"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/fleet/comet.glb.import",
+      "bytes": 1091,
+      "sha256": "50cfd56caead37380b6c01d3cbc5263a7f24868b5eab48c80b59ab98befebe96",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/fleet/comet.glb.import"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/meshy/comet.glb",
+      "bytes": 7172216,
+      "sha256": "d4cddf2d37620c34bec36f0f68a541f3be0fb6b6945d0db2ee29e8464e1e99f1",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/meshy/comet.glb"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/meshy/comet.glb.import",
+      "bytes": 1047,
+      "sha256": "cc51bc64221ff85e4ee52fee5f37136fb25cdf1347ceb528757348924436339a",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/meshy/comet.glb.import"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/meshy/comet_0.png",
+      "bytes": 3301176,
+      "sha256": "a935390c5197e92790198f00fe3e18633c20e921ee83476a4643310ed237e06b",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/meshy/comet_0.png"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/meshy/comet_0.png.import",
+      "bytes": 1061,
+      "sha256": "6dfae3460b7c01b79141be8d3a13aebf13bac2ead6a8cb92a822f553d35aeb0c",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/meshy/comet_0.png.import"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/meshy/manifest.json",
+      "bytes": 3493,
+      "sha256": "4b7eb9ab99d3d22db21d9c5958ed727559b6ba0fe0c0e4e1e16df79c22b6571f",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/meshy/manifest.json"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/tail_passage/lod_families.json",
+      "bytes": 19604,
+      "sha256": "f6254ab7086047e8582cb4f9e610b509388eef342089c9ac566e519961dfd982",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/tail_passage/lod_families.json"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/tail_passage/lods/comet_lod1.glb",
+      "bytes": 738516,
+      "sha256": "e15eb26856ad9e7594d345a18003b9d12ad06dbe5fc05cbaec4cfbb1dff78856",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/tail_passage/lods/comet_lod1.glb"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/tail_passage/lods/comet_lod1.glb.import",
+      "bytes": 1076,
+      "sha256": "1a953dab61451ff440662f6a499b2bcb4ea3742bcf2a76bd15d6b62b632508b7",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/tail_passage/lods/comet_lod1.glb.import"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/tail_passage/lods/comet_lod2.glb",
+      "bytes": 460544,
+      "sha256": "8263c7394aac54d4261adae9110aca207b5f4be2a24404d14e547aa884360af3",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/tail_passage/lods/comet_lod2.glb"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/tail_passage/lods/comet_lod2.glb.import",
+      "bytes": 1076,
+      "sha256": "24eadd8d5929db3aed9e6200573b444b25420e8e14a5d1de79e8b6721e4b06ae",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/tail_passage/lods/comet_lod2.glb.import"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/tail_passage/r02_driver_clearance.json",
+      "bytes": 220203,
+      "sha256": "f804da5b54189a3399f402a88903e75cac38b011cc347415831df73e0213f3af",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/tail_passage/r02_driver_clearance.json"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/tail_passage/runtime_fit.json",
+      "bytes": 925,
+      "sha256": "f0af6bfd766e3ad70923e1579a73dfe18ec4b8aae11998af77255a159d1437ee",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/tail_passage/runtime_fit.json"
+    },
+    {
+      "member": "driver-authoring/candidate/assets/kart/production/tail_passage/surface_imports.json",
+      "bytes": 1975,
+      "sha256": "3f606d0af96a8904bf79c4c3a40a68061d8994f98a6a8f20f0cac29c4afdcc4f",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/assets/kart/production/tail_passage/surface_imports.json"
+    },
+    {
+      "member": "driver-authoring/candidate/scripts/games/kart_driver_fit_bounds.gd",
+      "bytes": 1272,
+      "sha256": "05caf287f6d79ae1f7ffb4bd728b30d15e0c4cde1e4715a8d29f61891c791a92",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/scripts/games/kart_driver_fit_bounds.gd"
+    },
+    {
+      "member": "driver-authoring/candidate/scripts/games/kart_driver_fit_bounds.gd.uid",
+      "bytes": 20,
+      "sha256": "a70f0463891ad8c207013ab14e00a9e4b1c64107147d39348221a76a19faaa52",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/scripts/games/kart_driver_fit_bounds.gd.uid"
+    },
+    {
+      "member": "driver-authoring/candidate/scripts/games/kart_driver_lod_family.gd",
+      "bytes": 827,
+      "sha256": "48f60fc1b13138ab3451684aaa48247b0f334030337b240238cc5b1069aaee4c",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/scripts/games/kart_driver_lod_family.gd"
+    },
+    {
+      "member": "driver-authoring/candidate/scripts/games/kart_driver_lod_family.gd.uid",
+      "bytes": 19,
+      "sha256": "63b8b1f510e0ac035d5e5ff39aa879792bc2c5bc65a3b903465e6c9b8cbc6860",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/candidate/scripts/games/kart_driver_lod_family.gd.uid"
+    },
+    {
+      "member": "driver-authoring/import_surface_after/asset00_mesh00_surface00.indices.bin",
+      "bytes": 221032,
+      "sha256": "1bc9d62db7f1efdbd9f5509f60325be3f9a7e194c25b1d74e6ca5029686e5325",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after/asset00_mesh00_surface00.indices.bin"
+    },
+    {
+      "member": "driver-authoring/import_surface_after/asset00_mesh00_surface00.vertices.bin",
+      "bytes": 653392,
+      "sha256": "c288923d07f5993a60d71519f0f9865635ae824de7645d89e99bf023cd4a7b89",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after/asset00_mesh00_surface00.vertices.bin"
+    },
+    {
+      "member": "driver-authoring/import_surface_after/asset00_mesh00_surface01.indices.bin",
+      "bytes": 240376,
+      "sha256": "05f9ba222816b3ecdc882d892a66df49c3c872c4cbf90337a28cf851a6bdecfe",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after/asset00_mesh00_surface01.indices.bin"
+    },
+    {
+      "member": "driver-authoring/import_surface_after/asset00_mesh00_surface01.vertices.bin",
+      "bytes": 198112,
+      "sha256": "ad9be725fa2e39fdfe248c89533f4bfbc41708312fdeaf3bd322ffa1214885e9",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after/asset00_mesh00_surface01.vertices.bin"
+    },
+    {
+      "member": "driver-authoring/import_surface_after/asset01_mesh00_surface00.indices.bin",
+      "bytes": 50056,
+      "sha256": "b942688aab36270a1bb8f6945a8695d948404915610d5ed24731db1310c1125b",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after/asset01_mesh00_surface00.indices.bin"
+    },
+    {
+      "member": "driver-authoring/import_surface_after/asset01_mesh00_surface00.vertices.bin",
+      "bytes": 80080,
+      "sha256": "b0b4b39b7f0b52a579401d7db8b9562b389a1c07053ffda9e6c551f5b17dd543",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after/asset01_mesh00_surface00.vertices.bin"
+    },
+    {
+      "member": "driver-authoring/import_surface_after/asset01_mesh00_surface01.indices.bin",
+      "bytes": 69664,
+      "sha256": "5bc99cd1845344ac12e9059a0aad5b499489c5102d657bb6b7597ccfd19a3a3c",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after/asset01_mesh00_surface01.indices.bin"
+    },
+    {
+      "member": "driver-authoring/import_surface_after/asset01_mesh00_surface01.vertices.bin",
+      "bytes": 73720,
+      "sha256": "269d80f799ada97088e7d6bdda1b3aa07917f5e75cc603e59fc122924f553903",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after/asset01_mesh00_surface01.vertices.bin"
+    },
+    {
+      "member": "driver-authoring/import_surface_after/asset02_mesh00_surface00.indices.bin",
+      "bytes": 24256,
+      "sha256": "9228454e705e45827040884e168ab63097d4e3271e6397f90c6af57041a4b45d",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after/asset02_mesh00_surface00.indices.bin"
+    },
+    {
+      "member": "driver-authoring/import_surface_after/asset02_mesh00_surface00.vertices.bin",
+      "bytes": 51424,
+      "sha256": "89befd571f2a869ee4509e7240fdcc0c6ee7b334f1f1496bf214cfd6b440088c",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after/asset02_mesh00_surface00.vertices.bin"
+    },
+    {
+      "member": "driver-authoring/import_surface_after/asset02_mesh00_surface01.indices.bin",
+      "bytes": 43864,
+      "sha256": "b57744520c5eddfa5b3c3de35930911a10f7396fc7ae84af073070e481ebffeb",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after/asset02_mesh00_surface01.indices.bin"
+    },
+    {
+      "member": "driver-authoring/import_surface_after/asset02_mesh00_surface01.vertices.bin",
+      "bytes": 45784,
+      "sha256": "7ab989b1d0d15b3b2c43b5538ba58cc0abc803a112ec3e1a46ac076e46a5a575",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after/asset02_mesh00_surface01.vertices.bin"
+    },
+    {
+      "member": "driver-authoring/import_surface_after/capture.json",
+      "bytes": 7861,
+      "sha256": "0f9afdf04f14f640aec40b971c24f64d990564fdb862e356e1fa0ef85e976bea",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after/capture.json"
+    }
+  ],
+  "transport_removed_after_verified_extraction": true
+}
