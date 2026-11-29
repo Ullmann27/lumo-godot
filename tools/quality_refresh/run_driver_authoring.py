@@ -265,10 +265,33 @@ def run_review(args):
             raise ValueError("Selected design was not in the measured source")
         b = [args.blender, "-b", "-t", "1", "--python-exit-code", "1", "--python"]
         tools = ROOT / "tools/lumo_kart_art/review"
+        donor_arguments = []
+        if args.current_driver_operands:
+            donor_output = output / "current_operand_donors"
+            if not execute(output, stages, "import_current_original_donor_assets",
+                           [sys.executable, ROOT / "tools/quality_refresh/run_acceptance.py",
+                            "--godot", args.godot, "--output", output / "donor-import",
+                            "--import-project", "--timeout", "900"], 1000):
+                return False
+            if not execute(output, stages, "current_corrected_operand_donor_capture",
+                           [sys.executable, ROOT / "tools/run_godot_probe.py",
+                            "--timeout", "900", "--required", "[TailFleet] CAPTURE PASS",
+                            "--log", output / "donor-capture-probe.log", "--",
+                            args.godot, "--path", ROOT, "--single-threaded-scene", "--headless",
+                            "--script", "res://scripts/tests/kart_tail_fleet_capture.gd", "--",
+                            "--designs=comet,glider,turbo", "--lods=1", "--output=" + str(donor_output)],
+                           1000, "[TailFleet] CAPTURE PASS"):
+                return False
+            if not execute(output, stages, "current_operand_union_regression",
+                           b + [tools / "test_driver_operand_union.py"], 120,
+                           "[DriverOperandUnion] PASS 3"):
+                return False
+            donor_arguments = ["--current-capture", donor_output]
+            report["current_operand_donor_capture_sha256"] = sha256(donor_output / "captures.json")
         derived = candidate / "assets/kart/production/tail_passage/r02_driver_clearance.json"
         if not execute(output, stages, "derive_measured_driver_spaces",
                        b + [tools / "build_driver_clearance_spec.py", "--", "--capture", compact,
-                            "--source-root", ROOT, "--output", derived], 600, "MEASURED_OPERANDS_AUTHORED"):
+                            "--source-root", ROOT, "--output", derived] + donor_arguments, 600, "MEASURED_OPERANDS_AUTHORED"):
             return False
         build = b + [tools / "build_tail_passage.py", "--", "--source-root", ROOT,
                      "--output-root", candidate, "--spec", derived, "--report", output / "asset_build.json"]
@@ -401,6 +424,7 @@ def run_review(args):
         report["source_code_sha256"] = {
             str(path.relative_to(ROOT)): sha256(path) for path in [
                 ROOT / "tools/lumo_kart_art/review/build_driver_clearance_spec.py",
+                ROOT / "tools/lumo_kart_art/review/test_driver_operand_union.py",
                 ROOT / "tools/lumo_kart_art/review/build_tail_passage.py",
                 ROOT / "tools/lumo_kart_art/review/build_driver_lod_family.py",
                 ROOT / "scripts/games/kart_driver_lod_family.gd",
@@ -430,6 +454,8 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=ROOT / "quality-proof/driver-authoring")
     parser.add_argument("--repository", default="Ullmann27/lumo-godot")
     parser.add_argument("--designs", default="comet")
+    parser.add_argument("--current-driver-operands", action="store_true",
+                        help="Capture all current corrected platform poses before authoring the fleet")
     parser.add_argument("--godot", default="godot")
     parser.add_argument("--blender", default="blender")
     args = parser.parse_args()

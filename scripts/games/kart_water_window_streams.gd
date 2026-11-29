@@ -2,7 +2,7 @@ extends RefCounted
 ## A bounded set of continuous streams and short ground splashes. The runtime
 ## owns visibility and time; this renderer never advances a hazard or a kart.
 const WATER_SHADER = preload("res://assets/shaders/kart_water_window_streams.gdshader")
-const STREAMS: int = 30
+const STREAMS: int = 18
 const RINGS: int = 13
 const SIDES: int = 6
 static var shared_mesh: ArrayMesh
@@ -14,6 +14,7 @@ static func build() -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.name = "WaterWindowPhysicalSpray"
 	node.mesh = shared_mesh
+	node.custom_aabb = AABB(Vector3(-2.3, -2.3, -0.8), Vector3(4.6, 4.7, 1.6))
 	var material := ShaderMaterial.new()
 	material.shader = WATER_SHADER
 	node.material_override = material
@@ -29,7 +30,7 @@ static func update(node: MeshInstance3D, seconds: float) -> void:
 static func _point(stream: int, u: float) -> Vector3:
 	var angle: float = TAU * float(stream) / STREAMS
 	var band: float = 1.0 if stream % 3 != 0 else 0.54
-	var radial: float = lerpf(0.29, 2.12 * band, pow(u, 1.55))
+	var radial: float = lerpf(0.29, 2.12 * band, 1.0 - pow(1.0 - u, 2.4))
 	var wobble: float = sin(u * TAU * 1.5 + angle * 2.0) * 0.025 * sin(PI * u)
 	return Vector3(cos(angle) * (radial + wobble), 2.3 - u * 4.53, sin(angle) * radial * 0.31)
 
@@ -49,7 +50,7 @@ static func _mesh() -> ArrayMesh:
 				var tangent: Vector3 = (_point(stream, minf(1.0, u + 0.001)) - _point(stream, maxf(0.0, u - 0.001))).normalized()
 				var right: Vector3 = tangent.cross(Vector3.FORWARD).normalized()
 				var around: Vector3 = tangent.cross(right).normalized()
-				var radius: float = lerpf(0.036, 0.065, u) * (0.88 + 0.12 * sin(phase * TAU))
+				var radius: float = lerpf(0.024, 0.043, u) * (0.88 + 0.12 * sin(phase * TAU))
 				for side in range(SIDES):
 					var angle: float = TAU * float(side) / SIDES
 					var normal: Vector3 = right * cos(angle) + around * sin(angle)
@@ -63,6 +64,10 @@ static func _mesh() -> ArrayMesh:
 					surface.set_uv(coordinates[corner])
 					surface.set_color(Color(phase, 0.0, 0.0, 1.0))
 					surface.add_vertex(points[corner])
+		# Eight deterministic moving beads per strand use the same race clock.
+		# A single indexed surface keeps the near spray below the old budget.
+		for drop in range(8):
+			_add_drop(surface, phase, float(drop) / 8.0)
 		# Low, short ejected droplets make road contact visible. They stay
 		# inside the existing 2.2 by .70 metre hazard footprint.
 		var edge: Vector3 = _point(stream, 1.0)
@@ -80,3 +85,15 @@ static func _mesh() -> ArrayMesh:
 			surface.add_vertex(vertices[corner])
 	surface.index()
 	return surface.commit()
+
+
+static func _add_drop(surface: SurfaceTool, phase: float, offset: float) -> void:
+	var vertices: Array[Vector3] = [Vector3.UP, Vector3.RIGHT, Vector3.FORWARD,
+		Vector3.LEFT, Vector3.BACK, Vector3.DOWN]
+	var triangles: Array[int] = [0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 1,
+		5, 2, 1, 5, 3, 2, 5, 4, 3, 5, 1, 4]
+	for index in triangles:
+		surface.set_normal(vertices[index])
+		surface.set_uv(Vector2(0.027 + 0.027 * fposmod(phase * 17.31 + offset * 3.0, 1.0), offset))
+		surface.set_color(Color(phase, 0.0, 1.0, 1.0))
+		surface.add_vertex(vertices[index])

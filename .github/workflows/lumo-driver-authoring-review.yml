@@ -48,7 +48,8 @@ jobs:
             tools/lumo_kart_art/review/verify_tail_passage_export.py \
             tools/lumo_kart_art/review/verify_tail_fleet.py \
             tools/lumo_kart_art/review/test_tail_fleet_geometry.py \
-            tools/lumo_kart_art/review/test_driver_support_geometry.py
+            tools/lumo_kart_art/review/test_driver_support_geometry.py \
+            tools/lumo_kart_art/review/test_driver_operand_union.py
       - name: Prepare pinned Godot and display dependencies
         run: bash tools/quality_refresh/setup_ci.sh
       - name: Install the exact measured Blender version
@@ -67,12 +68,21 @@ jobs:
             *) exit 1 ;;
           esac
           echo "DRIVER_DESIGNS=$designs" >> "$GITHUB_ENV"
+          if [ "$REVIEW_GROUP" = "comet-review" ]; then
+            echo "DRIVER_CURRENT_OPERANDS=0" >> "$GITHUB_ENV"
+          else
+            echo "DRIVER_CURRENT_OPERANDS=1" >> "$GITHUB_ENV"
+          fi
       - name: Author and inspect the selected exact production family
         env:
           GH_TOKEN: ${{ github.token }}
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-driver-authoring-user
         run: |
-          python3 tools/quality_refresh/run_driver_authoring.py \
+          donor_args=()
+          if [ "$DRIVER_CURRENT_OPERANDS" = "1" ]; then
+            donor_args+=(--current-driver-operands)
+          fi
+          python3 tools/quality_refresh/run_driver_authoring.py "${donor_args[@]}" \
             --designs="$DRIVER_DESIGNS" --repository Ullmann27/lumo-godot \
             --output "$GITHUB_WORKSPACE/quality-proof/driver-authoring"
       - name: Preserve source provenance, candidates, failures and actual views

@@ -1062,6 +1062,17 @@ static func _cavern(world, begin: float, end: float, half: float, height: float)
 			var bd: Vector3 = _cavern_vertex(world.position_at(b), bb, b, t0, half_b, height_b)
 			var inward: Vector3 = (-ba.x * cos((t0 + t1) * 0.5) - Vector3.UP * sin((t0 + t1) * 0.5)).normalized()
 			_quad(tool, aa, ab, bc, bd, inward)
+		# Close the lower half-space at the exact same mantle edge vertices.
+		# The former upper-only shell exposed the daylight sky beneath the
+		# speed passage and the inverted loop whenever the spiral lake ended.
+		var left_a: Vector3 = _cavern_vertex(world.position_at(a), ba, a, PI, half_a, height_a)
+		var right_a: Vector3 = _cavern_vertex(world.position_at(a), ba, a, 0.0, half_a, height_a)
+		var left_b: Vector3 = _cavern_vertex(world.position_at(b), bb, b, PI, half_b, height_b)
+		var right_b: Vector3 = _cavern_vertex(world.position_at(b), bb, b, 0.0, half_b, height_b)
+		var floor_normal: Vector3 = (right_a - left_a).cross(right_b - left_a).normalized()
+		if floor_normal.y < 0.0:
+			floor_normal = -floor_normal
+		_quad(tool, left_a, right_a, right_b, left_b, floor_normal)
 	# Render and physical boundary derive from exactly these triangles.
 	_mesh(world, "GreatMineCavern", tool, _stone_material(Color("344a5b")), true)
 	world.set_meta("reference_loop_cavern_envelope", clearance)

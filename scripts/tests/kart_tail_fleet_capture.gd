@@ -252,6 +252,11 @@ func _family_evidence(kart: Node3D, key: String) -> Dictionary:
 		else:
 			var expected: Array = family.expected_asset_sha256
 			for index: int in range(family.members.size()):
+				if require_coherent_lods and index > 0:
+					var budget := 10000 if index == 1 else 6000
+					var actual_triangles: int = family.members[index].triangles
+					if actual_triangles <= 0 or actual_triangles > budget:
+						failures.append(key + " actual loaded LOD exceeds its closed-mesh budget: " + str(actual_triangles))
 				var path: String = family.members[index].path
 				if not asset_hashes.has(path):
 					asset_hashes[path] = FileAccess.get_sha256(path)

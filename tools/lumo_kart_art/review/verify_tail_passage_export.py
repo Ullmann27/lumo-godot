@@ -103,6 +103,14 @@ def coherent_meshy_level(root, design, near, fleet, level, family):
     if slots != family["material_slots"]:
         raise ValueError("Derived LOD material surfaces were reordered: " + design)
     points, faces = mesh_surface(child, mesh)
+    budget = {1: 10000, 2: 6000}[level]
+    preferred = {1: 10000, 2: 5000}[level]
+    if len(faces) != row.get("triangles") or len(faces) > budget:
+        raise ValueError("Actual delivered coherent LOD exceeds its fixed triangle ceiling: " + design)
+    if row.get("triangle_budget") != budget or lineage.get("triangle_budget") != budget \
+            or row.get("triangle_target") != preferred \
+            or row.get("preferred_triangle_target_met") != (len(faces) <= preferred):
+        raise ValueError("LOD target/budget provenance differs from actual geometry: " + design)
     _, _, transform = mesh_y_fit(near, fleet)
     return points, faces, transform, row["path"], child.sha256
 
