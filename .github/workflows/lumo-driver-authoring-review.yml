@@ -1,0 +1,60 @@
+name: LUMO isolated Comet driver authoring review
+
+on:
+  push:
+    branches: [review/lumo-driver-authoring-r02-20261129]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: lumo-driver-authoring-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  LUMO_INSTALL_BLENDER: '0'
+
+jobs:
+  comet-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile the exact authoring and geometry sources
+        run: |
+          python3 -m py_compile \
+            tools/quality_refresh/run_driver_authoring.py \
+            tools/lumo_kart_art/review/build_driver_clearance_spec.py \
+            tools/lumo_kart_art/review/build_tail_passage.py \
+            tools/lumo_kart_art/review/gltf_mesh_geometry.py \
+            tools/lumo_kart_art/review/verify_tail_passage_export.py \
+            tools/lumo_kart_art/review/verify_tail_fleet.py \
+            tools/lumo_kart_art/review/test_tail_fleet_geometry.py
+      - name: Prepare pinned Godot and display dependencies
+        run: bash tools/quality_refresh/setup_ci.sh
+      - name: Install the exact measured Blender version
+        run: |
+          python3 tools/quality_refresh/run_driver_authoring.py --install-blender \
+            --output "$GITHUB_WORKSPACE/quality-proof/driver-authoring"
+      - name: Author and inspect only Comet before expanding to the fleet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-driver-authoring-user
+        run: |
+          python3 tools/quality_refresh/run_driver_authoring.py \
+            --designs=comet --repository Ullmann27/lumo-godot \
+            --output "$GITHUB_WORKSPACE/quality-proof/driver-authoring"
+      - name: Preserve source provenance, candidates, failures and actual views
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-DRIVER-AUTHORING-COMET-${{ github.run_id }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error

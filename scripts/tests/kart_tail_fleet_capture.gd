@@ -64,6 +64,7 @@ func _skin(kart: Node3D) -> Dictionary:
 	var points := PackedVector3Array()
 	var tail_faces: Array = []
 	var body_faces: Array = []
+	var attachment_faces: Array = []
 	var weights: Array = []
 	for row: Dictionary in raw:
 		var start: int = points.size()
@@ -73,8 +74,11 @@ func _skin(kart: Node3D) -> Dictionary:
 			tail_faces.append([start + int(face[0]), start + int(face[1]), start + int(face[2])])
 		for face: Array in row.body_faces:
 			body_faces.append([start + int(face[0]), start + int(face[1]), start + int(face[2])])
+		for face: Array in row.attachment_faces:
+			attachment_faces.append([start + int(face[0]), start + int(face[1]), start + int(face[2])])
 		weights.append_array(row.vertex_weights)
-	return {"points": points, "tail_faces": tail_faces, "body_faces": body_faces, "weights": weights}
+	return {"points": points, "tail_faces": tail_faces, "body_faces": body_faces,
+		"attachment_faces": attachment_faces, "weights": weights}
 
 
 func _capture_vehicle(kart: Node3D) -> Dictionary:
@@ -133,7 +137,8 @@ func _capture(kart: Node3D, design: String, phase: String, level: int) -> void:
 	var skin: Dictionary = _skin(kart)
 	var points: PackedVector3Array = skin.points
 	if topology.is_empty():
-		topology.append({"vertex_count": points.size(), "tail_faces": skin.tail_faces, "body_faces": skin.body_faces, "weights": skin.weights})
+		topology.append({"vertex_count": points.size(), "tail_faces": skin.tail_faces, "body_faces": skin.body_faces,
+			"attachment_faces": skin.attachment_faces, "weights": skin.weights})
 	elif int(topology[0].vertex_count) != points.size() or topology[0].tail_faces != skin.tail_faces:
 		failures.append(design + " original skin topology changed between captures")
 	if points.is_empty() or skin.tail_faces.is_empty():
@@ -189,6 +194,10 @@ func _run() -> void:
 			failures.append(design + " missing production shell or original Lumo seat adapter")
 			kart.free()
 			continue
+		if kart.lumo_animation.actor.model_load_kind != "imported_packed_scene":
+			failures.append(design + " original driver was not loaded from the imported production asset")
+			kart.free()
+			continue
 		kart.position = Vector3(2.1, 0.7, -3.0)
 		kart.quaternion = Quaternion(Vector3.UP, 0.37)
 		for path: String in kart.production_vehicle.source_paths:
@@ -213,6 +222,7 @@ func _run() -> void:
 		"res://scripts/games/kart_lumo_tail_motion.gd",
 		"res://scripts/games/kart_vehicle.gd",
 		"res://scripts/games/kart_production_vehicle.gd",
+		"res://scripts/games/kart_driver_fit_bounds.gd",
 		"res://scripts/characters/lumo/lumo_kart_animation_adapter.gd",
 		"res://scripts/characters/lumo/lumo_rigged_actor.gd",
 		"res://scripts/tests/helpers/kart_driver_skin_probe.gd",

@@ -36,6 +36,7 @@ const SHELL_DIRECTORY := "res://assets/kart/production/fleet/"
 const MESHY_SHELL_DIRECTORY := "res://assets/kart/production/meshy/"
 const MESHY_CLOSE_MARGIN := Vector3(0.96, 0.96, 0.96)
 const MESHY_MATERIAL = preload("res://scripts/games/kart_meshy_material.gd")
+const DRIVER_FIT_BOUNDS = preload("res://scripts/games/kart_driver_fit_bounds.gd")
 const LOD_HYSTERESIS := 2.0
 ## Lackart (matt/metallic/perlmutt), Startnummer und Fantasie-Aufkleber je Kart-Design.
 const FINISH = preload("res://scripts/games/kart_vehicle_finish.gd")
@@ -312,6 +313,11 @@ func _install_meshy_close_shell(shell: Node3D, target_mesh: MeshInstance3D) -> b
 
 	var target_box := target_mesh.get_aabb()
 	var source_box := source_transform * visual.get_aabb()
+	var calibrated: Dictionary = DRIVER_FIT_BOUNDS.for_design(design)
+	if not calibrated.is_empty():
+		target_box = calibrated.target_box
+		source_box = calibrated.source_box
+		visual.set_meta("fit_revision", calibrated.revision)
 	if (
 		target_box.size.x <= 0.001 or target_box.size.y <= 0.001 or target_box.size.z <= 0.001
 		or source_box.size.x <= 0.001 or source_box.size.y <= 0.001 or source_box.size.z <= 0.001

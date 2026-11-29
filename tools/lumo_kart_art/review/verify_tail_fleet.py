@@ -135,7 +135,7 @@ def transformed(points, values):
     return [basis @ point + origin for point in points]
 
 
-def run(samples_path: Path, output_path: Path) -> bool:
+def run(samples_path: Path, output_path: Path, require_body_clearance: bool = False) -> bool:
     capture = json.loads((samples_path / "captures.json").read_text())
     failures = list(capture["failures"])
     if not capture["topology"]:
@@ -144,6 +144,15 @@ def run(samples_path: Path, output_path: Path) -> bool:
     tail_faces = topology["tail_faces"]
     body_faces = topology["body_faces"]
     weights = topology["weights"]
+    if require_body_clearance and "attachment_faces" not in topology:
+        raise ValueError("Full body clearance requires captured attachment transition faces")
+    complete_body_faces = body_faces + topology.get("attachment_faces", [])
+    body_vertices = sorted({i for face in complete_body_faces for i in face})
+    # Grasping the real steering rim intentionally brings fingers/palms into
+    # contact. Only those hand faces are exempt for that one mechanical part.
+    wheel_body_faces = [face for face in complete_body_faces if not any(
+        weights[i]["dominant_bone"].startswith(("Hand.", "Wrist.", "Finger_")) for i in face)]
+    wheel_body_vertices = sorted({i for face in wheel_body_faces for i in face})
     free_tail_faces = {
         index for index, face in enumerate(tail_faces)
         if any(weights[v]["dominant_bone"] in ("Tail1", "Tail2", "Tail3", "TailTip") for v in face)}
@@ -163,6 +172,12 @@ def run(samples_path: Path, output_path: Path) -> bool:
         tail = BVHTree.FromPolygons(skin, tail_faces, all_triangles=True)
         body = BVHTree.FromPolygons(skin, body_faces, all_triangles=True)
         tail_bounds = point_bounds([skin[index] for index in tail_vertices])
+        complete_body = BVHTree.FromPolygons(skin, complete_body_faces, all_triangles=True) if require_body_clearance else None
+        wheel_body = BVHTree.FromPolygons(skin, wheel_body_faces, all_triangles=True) if require_body_clearance else None
+        body_bounds = point_bounds([skin[index] for index in body_vertices]) if require_body_clearance else None
+        body_parts = Counter()
+        body_contained = Counter()
+        selected_hulls = 0
         parts = Counter()
         contained = Counter()
         minimum_gap = None
@@ -172,9 +187,20 @@ def run(samples_path: Path, output_path: Path) -> bool:
             local, faces, shells = geometry[piece["geometry"]]
             points = transformed(local, piece["transform"])
             bounds = point_bounds(points)
-            if not bounds_overlap(bounds, tail_bounds, 0.12):
+            name = piece["node"].rsplit("/", 1)[-1]
+            if name.startswith("MeshyLOD0_") or (name in ("LOD0", "LOD1", "LOD2") and "/Shell_" in piece["node"]):
+                selected_hulls += 1
+            check_body = require_body_clearance and bounds_overlap(bounds, body_bounds, 0.02)
+            if not bounds_overlap(bounds, tail_bounds, 0.12) and not check_body:
                 continue
             obstacle = BVHTree.FromPolygons(points, faces, all_triangles=True)
+            permitted_hand_contact = "/SteeringWheel/" in piece["node"]
+            tested_body = wheel_body if permitted_hand_contact else complete_body
+            tested_body_vertices = wheel_body_vertices if permitted_hand_contact else body_vertices
+            if check_body:
+                body_hits = obstacle.overlap(tested_body)
+                if body_hits:
+                    body_parts[piece["node"]] += len(body_hits)
             hits = obstacle.overlap(tail)
             if hits:
                 parts[piece["node"]] += len(hits)
@@ -189,13 +215,23 @@ def run(samples_path: Path, output_path: Path) -> bool:
                 closed_count += 1
                 shell_bounds = point_bounds([points[index] for index in shell["vertices"]])
                 candidates = [index for index in tail_vertices if in_bounds(skin[index], shell_bounds, -EPSILON)]
-                if not candidates:
+                body_candidates = [index for index in tested_body_vertices if in_bounds(skin[index], shell_bounds, -EPSILON)] if check_body else []
+                if not candidates and not body_candidates:
                     continue
                 solid = BVHTree.FromPolygons(points, shell["faces"], all_triangles=True)
                 inside = sum(strictly_inside(skin[index], solid, shell_bounds) for index in candidates)
                 if inside:
                     contained[piece["node"]] += inside
+                body_inside = sum(strictly_inside(skin[index], solid, shell_bounds) for index in body_candidates)
+                if body_inside:
+                    body_contained[piece["node"]] += body_inside
         free_hits = [(a, b) for a, b in body.overlap(tail) if b in free_tail_faces]
+        if require_body_clearance and selected_hulls == 0:
+            failures.append(sample["key"] + ": no actual selected production hull was captured")
+        if body_parts:
+            failures.append(f"{sample['key']}: {sum(body_parts.values())} body/vehicle surface intersections")
+        if body_contained:
+            failures.append(f"{sample['key']}: {sum(body_contained.values())} body vertices inside vehicle solids")
         if parts:
             failures.append(f"{sample['key']}: {sum(parts.values())} tail/vehicle surface intersections")
         if contained:
@@ -205,14 +241,21 @@ def run(samples_path: Path, output_path: Path) -> bool:
         result = {**sample, "tail_vehicle_intersections": sum(parts.values()), "vehicle_parts": dict(parts),
                   "contained_tail_vertices": sum(contained.values()), "containing_vehicle_parts": dict(contained),
                   "closed_vehicle_components_near_tail": closed_count, "open_vehicle_components_near_tail": open_count,
-                  "free_tail_body_intersections": len(free_hits), "minimum_sampled_vertex_gap_m": minimum_gap}
+                  "free_tail_body_intersections": len(free_hits), "minimum_sampled_vertex_gap_m": minimum_gap,
+                  "full_body_clearance_checked": require_body_clearance, "body_vehicle_intersections": sum(body_parts.values()),
+                  "body_vehicle_parts": dict(body_parts), "contained_body_vertices": sum(body_contained.values()),
+                  "containing_body_parts": dict(body_contained), "selected_production_hulls": selected_hulls}
         results.append(result)
         print(json.dumps({"key": sample["key"], "vehicle_intersections": sum(parts.values()),
                           "contained_vertices": sum(contained.values()), "free_tail_body": len(free_hits),
-                          "parts": dict(parts), "vertex_gap_m": minimum_gap}), flush=True)
+                          "parts": dict(parts), "vertex_gap_m": minimum_gap,
+                          "body_intersections": sum(body_parts.values()), "contained_body_vertices": sum(body_contained.values()),
+                          "body_parts": dict(body_parts)}), flush=True)
     report = {"status": "PASS" if not failures and results else "FAIL", "failures": failures,
               "method": "Blender triangle BVH overlap on current visible Godot vehicle surfaces and evaluated original skinned tail, plus three-direction parity for tail vertices inside edge-connected closed vehicle components. Split render vertices are welded geometrically to 1e-7 metres. Self-check includes distal-tail triangles; the anatomical TailBase attachment is excluded from the free-tail/body test.",
               "limits": "Open/non-manifold artistic meshes have no asserted solid interior; surface crossings are still checked. A vehicle component entirely enclosed by an open tail patch without any crossed surfaces is not a certified solid-volume test. Sampled vertex gap is not a conservative triangle-to-triangle clearance. Device performance and visible-animation review remain separate checks.",
+              "full_body_clearance_checked": require_body_clearance,
+              "body_contact_rule": "When enabled, all captured body and attachment surfaces are checked against every visible vehicle piece. Only hand/wrist/finger faces may grasp the mechanical SteeringWheel mesh. This does not exempt head, torso or limbs from that wheel.",
               "engine": capture["engine"], "designs": capture["designs"], "phases": capture["phases"],
               "lods": capture["lods"], "sample_count": len(results), "samples": results,
               "seat_sha256": capture["seat_sha256"], "vehicle_sha256": capture["vehicle_sha256"],
@@ -227,5 +270,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--samples", type=Path, default=Path("/tmp/lumo-tail-fleet"))
     parser.add_argument("--output", type=Path, default=Path("/tmp/lumo-tail-fleet/report.json"))
+    parser.add_argument("--require-body-clearance", action="store_true")
     arguments = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    raise SystemExit(0 if run(arguments.samples, arguments.output) else 1)
+    raise SystemExit(0 if run(arguments.samples, arguments.output, arguments.require_body_clearance) else 1)
