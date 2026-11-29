@@ -146,18 +146,26 @@ func _check_variant(variant: String) -> void:
 
 func _check_tuning() -> void:
 	var reference = _kart("comet")
-	var stock := reference.production_vehicle.meshy_close_mesh.get_active_material(0) as StandardMaterial3D
-	_require(stock != null and stock.albedo_texture != null, "Stock close shell draws its original texture")
+	var source := reference.production_vehicle.meshy_close_mesh.mesh.surface_get_material(0) as StandardMaterial3D
+	var stock := _close_paint(reference)
+	_require(source != null and source.albedo_texture != null, "Imported close shell retains its original source texture")
+	_require(stock != null and stock.get_shader_parameter("original_albedo") == source.albedo_texture, "Stock close finish draws the exact original texture")
+	_require(stock.get_shader_parameter("original_albedo_factor").is_equal_approx(source.albedo_color), "Stock finish retains the imported albedo factor")
+	_require(not stock.get_shader_parameter("repaint_enabled"), "Factory finish never recolours the original albedo")
+	var factory_colour: Color = stock.get_shader_parameter("selected_paint")
 	var edited = _kart("comet")
 	edited.set_look({"paint": Color("b3202a"), "trim": Color.WHITE, "accent": Color("ffc23a"),
 		"rim": Color("e8b34c"), "rim_neon": true, "neon": Color("ff44bb"), "neon_custom": true})
 	var finish := _close_paint(edited)
 	_require(finish != null and finish.get_shader_parameter("selected_paint").is_equal_approx(Color("b3202a")), "Workshop paint reaches the visible Meshy shell")
-	_require(finish.get_shader_parameter("original_albedo") == stock.albedo_texture, "The selected paint preserves the baked details")
+	_require(finish != stock and finish.get_shader_parameter("repaint_enabled"), "Each tuned vehicle owns an independent enabled paint finish")
+	_require(finish.get_shader_parameter("original_albedo") == source.albedo_texture, "The selected paint preserves the baked details")
+	_require(finish.get_shader_parameter("original_albedo_factor").is_equal_approx(source.albedo_color), "The selected paint preserves the imported albedo factor")
 	_require(_material(edited, "BrushedAluminium", true).albedo_color.is_equal_approx(Color("e8b34c")), "Workshop rim selection reaches the wheel surfaces")
 	edited.production_vehicle.set_lod(1)
 	_require(_material(edited, "InsetCyanLens").emission.is_equal_approx(Color("ff44bb")), "Workshop neon reaches the actual light surfaces")
 	_require(reference.production_vehicle.meshy_close_mesh.get_active_material(0) == stock, "A tuned vehicle cannot mutate shared stock materials")
+	_require(not stock.get_shader_parameter("repaint_enabled") and stock.get_shader_parameter("selected_paint").is_equal_approx(factory_colour), "Tuning a second vehicle leaves the factory finish unchanged")
 	for level in [1, 2]:
 		edited.production_vehicle.set_lod(level)
 		_require(_material(edited, "_paint").albedo_color.is_equal_approx(Color("b3202a")), "Paint survives every distant LOD")

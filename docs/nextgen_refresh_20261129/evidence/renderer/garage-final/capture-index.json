@@ -1,0 +1,65 @@
+{
+  "scope": "Actual complete garage and tuning UI; software GL, not Android. Before restores exact baseline material shader/vehicle script and stat typography; all other source is candidate. Auto rotation may differ between process starts.",
+  "images": [
+    {
+      "path": "after/garage-kart-1280x720.png",
+      "bytes": 592257,
+      "sha256": "2832ad03aaf87d04cb2f93dbad4fb6d2e369aa4d8fc3a75e9d8b4b4216bb5978"
+    },
+    {
+      "path": "after/garage-kart-412x915.png",
+      "bytes": 291253,
+      "sha256": "ba0fe95a22c749dc385a056c0db6d13a1ad764e3db7d741dbd33223b76b9eef3"
+    },
+    {
+      "path": "after/garage-kart-690x829.png",
+      "bytes": 406793,
+      "sha256": "6f371a4d6c06d6e0984a1e659fce4b32e7abaf4a62fcfbf6a1afff55eb7dc54e"
+    },
+    {
+      "path": "after/werkstatt-1280x720.png",
+      "bytes": 191905,
+      "sha256": "017ea89c9c8e01f76e02879b7d7c0f094d15df8d95f0ba86abaf5df440d1eca7"
+    },
+    {
+      "path": "after/werkstatt-412x915.png",
+      "bytes": 154177,
+      "sha256": "a090d32c64bf9457bdd520817ddbb035390805afa55fe5d47ca8ae2bacd36d8f"
+    },
+    {
+      "path": "after/werkstatt-690x829.png",
+      "bytes": 123888,
+      "sha256": "2426d52df02969ac1c4c09fbce223386634d906930ad73aa3feb638ba054f5b9"
+    },
+    {
+      "path": "before/garage-kart-1280x720.png",
+      "bytes": 588965,
+      "sha256": "e2d7e377d6d8413edc7c17b258cde1138d53426f44a9482194522587dc7af490"
+    },
+    {
+      "path": "before/garage-kart-412x915.png",
+      "bytes": 284661,
+      "sha256": "2c47c6bd8fe925ac90a3d505d71fb3a91774bf89129ce4d3fabb27299c8fc085"
+    },
+    {
+      "path": "before/garage-kart-690x829.png",
+      "bytes": 400941,
+      "sha256": "978c721fdab76fb1908e88c0065e03231d6799c2742510f9afa3e445675e5551"
+    },
+    {
+      "path": "before/werkstatt-1280x720.png",
+      "bytes": 191380,
+      "sha256": "08111843b6014cae153820a540397485d1c93a18fe33eb00d5a02f5128ab3ad3"
+    },
+    {
+      "path": "before/werkstatt-412x915.png",
+      "bytes": 146720,
+      "sha256": "18a485302d77ba8e504cb99c3b64b1fdc8b18d5018dd07e3e2dca8d0e3430e60"
+    },
+    {
+      "path": "before/werkstatt-690x829.png",
+      "bytes": 121319,
+      "sha256": "41f91716d7bb3b93b2200156d9ab7fdacfb4852f06e15be12cd8c2f9a6df0faf"
+    }
+  ]
+}
