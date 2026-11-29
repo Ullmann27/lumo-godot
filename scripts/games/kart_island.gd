@@ -2014,6 +2014,10 @@ func _on_modal_visibility_changed() -> void:
 
 func _end_result_view() -> void:
 	result_view = false
+	# Result widgets own their font and dp scaling. End that subtree before
+	# ordinary modal layout resumes, so a scaled result font is never cached
+	# as an unscaled base on the next cup race or pause dialog.
+	_clear_column(modal_column)
 	if is_instance_valid(player):
 		var animator = player.get("lumo_animation")
 		if is_instance_valid(animator):
@@ -2090,7 +2094,12 @@ func _advance_garden_world(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not is_finite(delta) or delta <= 0.0:
+	if not is_finite(delta) or delta < 0.0:
+		return
+	if delta == 0.0:
+		# Restore/rebuild callers may request a visual refresh with no time
+		# advance. Keep it separate from all movement, events and timers.
+		_sync_frozen_race_visuals()
 		return
 	if is_instance_valid(reference_runtime) and racing and not paused and not finished:
 		# Bound physical travel, not the wall clock: every elapsed second is
@@ -2113,6 +2122,19 @@ func _physics_process(delta: float) -> void:
 			_race_physics_step(delta / float(steps))
 	else:
 		_race_physics_step(delta)
+
+
+func _sync_frozen_race_visuals() -> void:
+	if menu_active or not is_instance_valid(player) or track_length <= 0.0:
+		return
+	if mode != "arena":
+		var lap: int = int(distance / track_length)
+		for index in range(gems.size()):
+			gems[index].visible = not collected.has(_gem_key(lap, index))
+		_sync_item_box_visibility()
+	if is_instance_valid(reference_runtime):
+		reference_runtime.sync_visuals(self)
+	_update_hud()
 
 
 func _race_physics_step(delta: float) -> void:
@@ -3964,6 +3986,7 @@ func _track_events() -> void:
 				drift_charge, hit_timer > 0.0
 			)
 			item_box_collected[item_key] = true
+			item_boxes[i].visible = false
 			item = str(reward.item)
 			if is_instance_valid(drive_feedback):
 				drive_feedback.collect_item(item_boxes[i].global_position, item)

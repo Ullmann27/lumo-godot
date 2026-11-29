@@ -1,9 +1,10 @@
 extends SceneTree
 ## Read actual imported render surfaces and import settings for the closed-hull
-## A/B experiment. A settings write is explicit and limited to compression.
+## A/B experiment. Settings writes are explicit and scoped to the listed newly authored hulls.
 var paths: Array[String] = []
 var destination := ""
 var disable_compression := false
+var disable_generated_lods := false
 var failures: Array[String] = []
 
 
@@ -19,6 +20,8 @@ func _initialize() -> void:
 			destination = argument.trim_prefix("--output=")
 		elif argument == "--disable-compression":
 			disable_compression = true
+		elif argument == "--disable-generated-lods":
+			disable_generated_lods = true
 	call_deferred("_run")
 
 
@@ -55,19 +58,27 @@ func _import_options(path: String) -> Dictionary:
 
 func _change_import(path: String) -> Dictionary:
 	var before := _import_options(path)
-	if bool(before.get("meshes/force_disable_compression", false)):
+	var option := "meshes/force_disable_compression" if disable_compression else "meshes/generate_lods"
+	var value := disable_compression
+	if disable_compression and bool(before.get(option, false)):
 		failures.append("The requested compression control was already enabled: " + path)
 		return {}
+	if disable_generated_lods:
+		if not bool(before.get("meshes/force_disable_compression", false)):
+			failures.append("Explicit LOD ownership requires the proven closed uncompressed import: " + path)
+			return {}
+		if not bool(before.get("meshes/generate_lods", true)):
+			failures.append("Generated LODs were already disabled before this control: " + path)
+			return {}
 	var file := ConfigFile.new()
 	if file.load(path + ".import") != OK:
 		return {}
-	file.set_value("params", "meshes/force_disable_compression", true)
+	file.set_value("params", option, value)
 	if file.save(path + ".import") != OK:
-		failures.append("Could not save the explicit compression control: " + path)
+		failures.append("Could not save the explicit import control: " + path)
 	return {"path": path, "source_sha256": FileAccess.get_sha256(path),
-		"before": before, "after": _import_options(path),
+		"changed_option": option, "before": before, "after": _import_options(path),
 		"import_configuration_sha256": FileAccess.get_sha256(path + ".import")}
-
 
 func _capture_asset(path: String, asset_index: int) -> Dictionary:
 	var scene := ResourceLoader.load(path) as PackedScene
@@ -137,17 +148,20 @@ func _capture_asset(path: String, asset_index: int) -> Dictionary:
 
 
 func _run() -> void:
+	if disable_compression and disable_generated_lods:
+		failures.append("Compression causality and explicit LOD ownership must be separate controls")
 	if paths.is_empty() or destination.is_empty():
 		failures.append("Explicit production assets and output directory are required")
 	DirAccess.make_dir_recursive_absolute(destination)
 	var assets: Array = []
 	if failures.is_empty():
 		for index: int in range(paths.size()):
-			assets.append(_change_import(paths[index]) if disable_compression else _capture_asset(paths[index], index))
+			assets.append(_change_import(paths[index]) if disable_compression or disable_generated_lods else _capture_asset(paths[index], index))
 	var output := FileAccess.open(destination + "/capture.json", FileAccess.WRITE)
 	output.store_string(JSON.stringify({"status": "PASS" if failures.is_empty() else "FAIL",
 		"failures": failures, "engine": Engine.get_version_info().string,
-		"mode": "explicit_compression_control" if disable_compression else "original_imported_render_surfaces",
+		"mode": "explicit_compression_control" if disable_compression else (
+			"explicit_authored_lod_control" if disable_generated_lods else "original_imported_render_surfaces"),
 		"assets": assets, "gameplay_acceptance": false, "device_measurement": false}, "\t"))
 	output.close()
 	print("[DriverImportSurface] ", "PASS" if failures.is_empty() else "FAIL", " assets=", assets.size())

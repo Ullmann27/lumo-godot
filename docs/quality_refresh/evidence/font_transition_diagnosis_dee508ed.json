@@ -1,0 +1,574 @@
+{
+  "source_commit": "dee508edc8798b39dd61e68742e6cdde2dffc910",
+  "source_stage2_run": 46313875603,
+  "source_stage2_job": 141506187429,
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "scope": "Isolated reproduction of unchanged source layout methods and result widgets, same Nunito font blobs; not a full mode regression rerun. No project sources changed.",
+  "cases": {
+    "original": {
+      "log_sha256": "6e1e131feed8e28b84e0b536f5d899476d0e1ac1ab40f18f54e960496917e086",
+      "font_glyph_errors": 2,
+      "other_errors": [],
+      "snapshots": [
+        {
+          "labels": [
+            {
+              "base": -1,
+              "font": 240,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@13",
+              "text": "Gesamtzeit"
+            },
+            {
+              "base": -1,
+              "font": 260,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@14",
+              "text": "01:20.000"
+            },
+            {
+              "base": -1,
+              "font": 240,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@19",
+              "text": "Beste Runde"
+            },
+            {
+              "base": -1,
+              "font": 260,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@20",
+              "text": "01:20.000"
+            },
+            {
+              "base": -1,
+              "font": 240,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@25",
+              "text": "Sterne gesammelt"
+            },
+            {
+              "base": -1,
+              "font": 260,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@26",
+              "text": "0"
+            },
+            {
+              "base": -1,
+              "font": 240,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@31",
+              "text": "Belohnung"
+            },
+            {
+              "base": -1,
+              "font": 260,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@32",
+              "text": "+3"
+            },
+            {
+              "base": -1,
+              "font": 240,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@37",
+              "text": "Streckenpass · 0/3 Ziele\nWähle deine Linie und erreiche das Ziel."
+            },
+            {
+              "base": -1,
+              "font": 260,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@38",
+              "text": ""
+            },
+            {
+              "base": -1,
+              "font": 200,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@Label@41",
+              "text": "GESAMTWERTUNG · PUNKTE"
+            },
+            {
+              "base": -1,
+              "font": 220,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@43",
+              "text": "1. Lumo  12  ← DU"
+            },
+            {
+              "base": -1,
+              "font": 220,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@44",
+              "text": "2. Mika  10"
+            }
+          ],
+          "result_view": true,
+          "stage": "before_transition",
+          "ui_scale": 20,
+          "viewport": "(1280.0, 1280.0)",
+          "window": "(64, 64)"
+        },
+        {
+          "labels": [
+            {
+              "base": 240,
+              "font": 4800,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@13",
+              "text": "Gesamtzeit"
+            },
+            {
+              "base": 260,
+              "font": 5200,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@14",
+              "text": "01:20.000"
+            },
+            {
+              "base": 240,
+              "font": 4800,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@19",
+              "text": "Beste Runde"
+            },
+            {
+              "base": 260,
+              "font": 5200,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@20",
+              "text": "01:20.000"
+            },
+            {
+              "base": 240,
+              "font": 4800,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@25",
+              "text": "Sterne gesammelt"
+            },
+            {
+              "base": 260,
+              "font": 5200,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@26",
+              "text": "0"
+            },
+            {
+              "base": 240,
+              "font": 4800,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@31",
+              "text": "Belohnung"
+            },
+            {
+              "base": 260,
+              "font": 5200,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@32",
+              "text": "+3"
+            },
+            {
+              "base": 240,
+              "font": 4800,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@37",
+              "text": "Streckenpass · 0/3 Ziele\nWähle deine Linie und erreiche das Ziel."
+            },
+            {
+              "base": 260,
+              "font": 5200,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@38",
+              "text": ""
+            },
+            {
+              "base": 200,
+              "font": 4000,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@Label@41",
+              "text": "GESAMTWERTUNG · PUNKTE"
+            },
+            {
+              "base": 220,
+              "font": 4400,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@43",
+              "text": "1. Lumo  12  ← DU"
+            },
+            {
+              "base": 220,
+              "font": 4400,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@44",
+              "text": "2. Mika  10"
+            }
+          ],
+          "result_view": false,
+          "stage": "after_transition",
+          "ui_scale": 20,
+          "viewport": "(1280.0, 1280.0)",
+          "window": "(64, 64)"
+        }
+      ]
+    },
+    "native_window": {
+      "log_sha256": "9ea91d814bfe6469e4ee061a1e42a85b3c8bb68ee2062c2dc8a08dd5f31f6162",
+      "font_glyph_errors": 0,
+      "other_errors": [],
+      "snapshots": [
+        {
+          "labels": [
+            {
+              "base": -1,
+              "font": 22,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@13",
+              "text": "Gesamtzeit"
+            },
+            {
+              "base": -1,
+              "font": 27,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@14",
+              "text": "01:20.000"
+            },
+            {
+              "base": -1,
+              "font": 22,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@19",
+              "text": "Beste Runde"
+            },
+            {
+              "base": -1,
+              "font": 27,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@20",
+              "text": "01:20.000"
+            },
+            {
+              "base": -1,
+              "font": 22,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@25",
+              "text": "Sterne gesammelt"
+            },
+            {
+              "base": -1,
+              "font": 27,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@26",
+              "text": "0"
+            },
+            {
+              "base": -1,
+              "font": 22,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@31",
+              "text": "Belohnung"
+            },
+            {
+              "base": -1,
+              "font": 27,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@32",
+              "text": "+3"
+            },
+            {
+              "base": -1,
+              "font": 17,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@37",
+              "text": "Streckenpass · 0/3 Ziele\nWähle deine Linie und erreiche das Ziel."
+            },
+            {
+              "base": -1,
+              "font": 27,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@38",
+              "text": ""
+            },
+            {
+              "base": -1,
+              "font": 13,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@Label@41",
+              "text": "GESAMTWERTUNG · PUNKTE"
+            },
+            {
+              "base": -1,
+              "font": 16,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@43",
+              "text": "1. Lumo  12  ← DU"
+            },
+            {
+              "base": -1,
+              "font": 16,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@44",
+              "text": "2. Mika  10"
+            }
+          ],
+          "result_view": true,
+          "stage": "before_transition",
+          "ui_scale": 1,
+          "viewport": "(1280.0, 720.0)",
+          "window": "(1280, 720)"
+        },
+        {
+          "labels": [
+            {
+              "base": 22,
+              "font": 22,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@13",
+              "text": "Gesamtzeit"
+            },
+            {
+              "base": 27,
+              "font": 27,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@14",
+              "text": "01:20.000"
+            },
+            {
+              "base": 22,
+              "font": 22,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@19",
+              "text": "Beste Runde"
+            },
+            {
+              "base": 27,
+              "font": 27,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@20",
+              "text": "01:20.000"
+            },
+            {
+              "base": 22,
+              "font": 22,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@25",
+              "text": "Sterne gesammelt"
+            },
+            {
+              "base": 27,
+              "font": 27,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@26",
+              "text": "0"
+            },
+            {
+              "base": 22,
+              "font": 22,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@31",
+              "text": "Belohnung"
+            },
+            {
+              "base": 27,
+              "font": 27,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@32",
+              "text": "+3"
+            },
+            {
+              "base": 17,
+              "font": 17,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@37",
+              "text": "Streckenpass · 0/3 Ziele\nWähle deine Linie und erreiche das Ziel."
+            },
+            {
+              "base": 27,
+              "font": 27,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@38",
+              "text": ""
+            },
+            {
+              "base": 13,
+              "font": 13,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@Label@41",
+              "text": "GESAMTWERTUNG · PUNKTE"
+            },
+            {
+              "base": 16,
+              "font": 16,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@43",
+              "text": "1. Lumo  12  ← DU"
+            },
+            {
+              "base": 16,
+              "font": 16,
+              "has_base": true,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@44",
+              "text": "2. Mika  10"
+            }
+          ],
+          "result_view": false,
+          "stage": "after_transition",
+          "ui_scale": 1,
+          "viewport": "(1280.0, 720.0)",
+          "window": "(1280, 720)"
+        }
+      ]
+    },
+    "clear_owned_result": {
+      "log_sha256": "73ed62f4d40b981971e8c607277aa0ecd74f67b1057667e3da828d3db5ba8dc1",
+      "font_glyph_errors": 0,
+      "other_errors": [],
+      "snapshots": [
+        {
+          "labels": [
+            {
+              "base": -1,
+              "font": 240,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@13",
+              "text": "Gesamtzeit"
+            },
+            {
+              "base": -1,
+              "font": 260,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@14",
+              "text": "01:20.000"
+            },
+            {
+              "base": -1,
+              "font": 240,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@19",
+              "text": "Beste Runde"
+            },
+            {
+              "base": -1,
+              "font": 260,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@20",
+              "text": "01:20.000"
+            },
+            {
+              "base": -1,
+              "font": 240,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@25",
+              "text": "Sterne gesammelt"
+            },
+            {
+              "base": -1,
+              "font": 260,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@26",
+              "text": "0"
+            },
+            {
+              "base": -1,
+              "font": 240,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@31",
+              "text": "Belohnung"
+            },
+            {
+              "base": -1,
+              "font": 260,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@32",
+              "text": "+3"
+            },
+            {
+              "base": -1,
+              "font": 240,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@37",
+              "text": "Streckenpass · 0/3 Ziele\nWähle deine Linie und erreiche das Ziel."
+            },
+            {
+              "base": -1,
+              "font": 260,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@38",
+              "text": ""
+            },
+            {
+              "base": -1,
+              "font": 200,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@Label@41",
+              "text": "GESAMTWERTUNG · PUNKTE"
+            },
+            {
+              "base": -1,
+              "font": 220,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@43",
+              "text": "1. Lumo  12  ← DU"
+            },
+            {
+              "base": -1,
+              "font": 220,
+              "has_base": false,
+              "path": "/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@44",
+              "text": "2. Mika  10"
+            }
+          ],
+          "result_view": true,
+          "stage": "before_transition",
+          "ui_scale": 20,
+          "viewport": "(1280.0, 1280.0)",
+          "window": "(64, 64)"
+        },
+        {
+          "labels": [],
+          "result_view": false,
+          "stage": "after_transition",
+          "ui_scale": 20,
+          "viewport": "(1280.0, 1280.0)",
+          "window": "(64, 64)"
+        }
+      ]
+    }
+  },
+  "font_blobs": {
+    "Nunito-Black.ttf": "9e7743ebb7efc2bda51e99eda079cb9b2061f566",
+    "Nunito-Bold.ttf": "e289ba049b167e4fd0e5ba5f537fa3f4b94a92fb"
+  },
+  "cause": "A just-hidden result subtree loses the modal_column exclusion when result_view becomes false. Its labels have not yet acquired the generic base-font metadata because the result kit owned their layout. The generic first pass caches their already device-scaled result font, then multiplies by ui_scale again. In the real headless test the unconfigured 64x64 Window expands to a 1280x1280 logical viewport, ui_scale=20.",
+  "minimal_fix_proposal": "Clear the expired result subtree at _end_result_view using existing _clear_column before the general layout can traverse it; also configure and assert a realistic window size in kart_modes_regression. Preserve a focused ownership-transition regression at ui_scale != 1, including the headless 64x64 diagnostic.",
+  "reproduction": {
+    "helper_sources": {
+      "harness.gd": "extends Node\nconst RESULT_KIT = preload(\"res://scripts/games/kart_result_kit.gd\")\nconst WIDGETS = preload(\"res://scripts/games/kart_result_widgets.gd\")\nconst UI = preload(\"res://scripts/games/kart_ui_theme.gd\")\nvar garage: Control\nvar reference_landing: Control\nvar map_panel: Control\nvar player: Node3D\nvar safe_ui: Control\nvar modal: PanelContainer\nvar modal_padding: MarginContainer\nvar modal_column: VBoxContainer\nvar modal_backdrop: Control\nvar result_view := false\nvar result_scale := 1.0\nvar result_focus := Vector2.ZERO\nvar result_free := Vector2.ONE\n\nfunc build_result() -> void:\n\tsafe_ui = Control.new()\n\tsafe_ui.name = \"RaceSafeArea\"\n\tsafe_ui.theme = UI.create()\n\tsafe_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)\n\tadd_child(safe_ui)\n\tmodal_backdrop = Control.new()\n\tsafe_ui.add_child(modal_backdrop)\n\tmodal = PanelContainer.new()\n\tmodal.set_anchors_and_offsets_preset(Control.PRESET_CENTER)\n\tmodal.offset_left = -310\n\tmodal.offset_right = 310\n\tmodal.offset_top = -260\n\tmodal.offset_bottom = 260\n\tmodal.add_theme_stylebox_override(\"panel\", _style(Color(\"0b1b32\"), 24))\n\tsafe_ui.add_child(modal)\n\tmodal.visibility_changed.connect(_on_modal_visibility_changed)\n\tvar modal_body := VBoxContainer.new()\n\tmodal.add_child(modal_body)\n\tvar scroll := ScrollContainer.new()\n\tscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED\n\tscroll.size_flags_vertical = Control.SIZE_EXPAND_FILL\n\tmodal_body.add_child(scroll)\n\tmodal_padding = MarginContainer.new()\n\tmodal_padding.size_flags_horizontal = Control.SIZE_EXPAND_FILL\n\tscroll.add_child(modal_padding)\n\tmodal_column = VBoxContainer.new()\n\tmodal_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL\n\tmodal_padding.add_child(modal_column)\n\tmodal.hide()\n\t# No result nodes exist during the initial generic layout, just as in Island.\n\t_apply_ui_scale(safe_ui, _ui_scale())\n\tvar stats := WIDGETS.Stats.new()\n\tstats.text = \"Gesamtzeit   01:20.000\\nBeste Runde   01:20.000\\nSterne gesammelt   0\\nBelohnung   +3 Sterne\"\n\tmodal_column.add_child(stats)\n\tvar pass_row := WIDGETS.Row.new().setup(\"pass\", \"Streckenpass · 0/3 Ziele\\nWähle deine Linie und erreiche das Ziel.\")\n\tpass_row.name = \"TrackPassResult\"\n\tmodal_column.add_child(pass_row)\n\tmodal_column.add_child(WIDGETS.Standings.new().setup([{\"name\":\"Lumo\",\"points\":12,\"id\":0,\"me\":true},{\"name\":\"Mika\",\"points\":10,\"id\":1,\"me\":false}]))\n\tresult_view = true\n\tmodal.show()\n\tlayout_result_now()\n\nfunc _ui_scale() -> float:\n\tvar viewport_size := get_viewport().get_visible_rect().size\n\tvar window_size := Vector2(get_window().size)\n\treturn maxf(viewport_size.x / window_size.x, viewport_size.y / window_size.y)\n\nfunc layout_result_now() -> void:\n\tvar display_size := Vector2(get_window().size)\n\t_layout_result(_ui_scale(), clampf(minf(display_size.x, display_size.y) * 0.025, 10.0, 22.0), display_size)\n\nfunc snapshot(label: String) -> Dictionary:\n\tvar nodes: Array = []\n\t_collect(modal_column, nodes)\n\tvar report := {\"stage\":label,\"window\":str(get_window().size),\"viewport\":str(get_viewport().get_visible_rect().size),\"ui_scale\":_ui_scale(),\"result_view\":result_view,\"labels\":nodes}\n\tprint(\"FONT_DIAG \",JSON.stringify(report))\n\treturn report\n\nfunc _collect(node: Node, output: Array) -> void:\n\tif node is Label:\n\t\toutput.append({\"path\":str(node.get_path()),\"text\":node.text,\"font\":node.get_theme_font_size(\"font_size\"),\"has_base\":node.has_meta(\"kart_base_font_size\"),\"base\":node.get_meta(\"kart_base_font_size\",-1)})\n\tfor child in node.get_children():\n\t\t_collect(child,output)\n\nfunc transition(clear_result: bool) -> void:\n\tmodal.hide()\n\tif clear_result:\n\t\t_clear_column(modal_column)\n\t_apply_ui_scale(safe_ui, _ui_scale())\n\tfor side in [\"left\",\"right\",\"top\",\"bottom\"]:\n\t\tmodal_padding.add_theme_constant_override(\"margin_\"+side,roundi(8.0*_ui_scale()))\n\nfunc _apply_ui_scale(control: Node, ui_scale: float) -> void:\n\t# These controls own their device-dp layout. In particular, the minimap\n\t# fits its child minimum to the actual gap between the HUD and pedals.\n\t# Recursing here would restore a larger cached minimum after a resize.\n\tif control == garage or control == reference_landing or control == map_panel:\n\t\treturn\n\t# Die Ergebnistafel skaliert ihre Bausteine selbst (_apply_result_scale).\n\tif result_view and control == modal_column:\n\t\treturn\n\tif control is Control:\n\t\tvar ui_control: Control = control\n\t\tif not ui_control.has_meta(\"kart_base_minimum_size\"):\n\t\t\tui_control.set_meta(\"kart_base_minimum_size\", ui_control.custom_minimum_size)\n\t\tui_control.custom_minimum_size = (\n\t\t\tui_control.get_meta(\"kart_base_minimum_size\") * ui_scale\n\t\t)\n\t\tif ui_control is Label or ui_control is Button:\n\t\t\tif not ui_control.has_meta(\"kart_base_font_size\"):\n\t\t\t\tui_control.set_meta(\"kart_base_font_size\", ui_control.get_theme_font_size(\"font_size\"))\n\t\t\tui_control.add_theme_font_size_override(\n\t\t\t\t\"font_size\", roundi(float(ui_control.get_meta(\"kart_base_font_size\")) * ui_scale)\n\t\t\t)\n\tfor child in control.get_children():\n\t\t_apply_ui_scale(child, ui_scale)\n\n\n## Per-course contact width; every legacy track keeps its original values.\n\nfunc _layout_result(ui_scale: float, margin_dp: float, display_size: Vector2) -> void:\n\tvar margin: float = margin_dp * ui_scale\n\tvar area: Vector2 = safe_ui.size\n\tvar landscape: bool = display_size.x >= display_size.y * 1.3\n\tvar panel_width: float = area.x - margin * 2.0\n\tvar available: float = area.y - margin * 2.0\n\tif landscape:\n\t\tpanel_width = minf(panel_width, area.x * 0.45)\n\telse:\n\t\tpanel_width = minf(panel_width, 660.0 * ui_scale)\n\t\t# Über der Tafel bleibt Platz für Lumo im Kart.\n\t\tavailable = minf(available, maxf(area.y * 0.6, 340.0 * ui_scale))\n\tvar factor: float = clampf(panel_width / (RESULT_KIT.DESIGN_WIDTH * ui_scale), 0.42, 2.2)\n\tvar cheer: Control = modal_column.get_node_or_null(\"ResultCheer\")\n\tif cheer != null:\n\t\tcheer.visible = true\n\tvar needed: float = _apply_result_scale(factor * ui_scale, ui_scale, panel_width)\n\tfor stage in range(6):\n\t\tif needed <= available:\n\t\t\tbreak\n\t\tif stage == 0 and cheer != null:\n\t\t\tcheer.visible = false\n\t\telse:\n\t\t\tfactor = maxf(0.42, factor * clampf(available / needed, 0.7, 0.97))\n\t\tneeded = _apply_result_scale(factor * ui_scale, ui_scale, panel_width)\n\tif not landscape:\n\t\tvar fitted_width: float = minf(panel_width, RESULT_KIT.DESIGN_WIDTH * factor * ui_scale * 1.14)\n\t\tif fitted_width < panel_width:\n\t\t\tpanel_width = fitted_width\n\t\t\tneeded = _apply_result_scale(factor * ui_scale, ui_scale, panel_width)\n\tvar height: float = minf(needed, area.y - margin * 2.0)\n\t_order_result_actions(needed > height)\n\tif landscape:\n\t\tmodal.offset_right = area.x * 0.5 - margin\n\t\tmodal.offset_left = modal.offset_right - panel_width\n\t\tmodal.offset_top = -height * 0.5\n\t\tmodal.offset_bottom = height * 0.5\n\telse:\n\t\tmodal.offset_left = -panel_width * 0.5\n\t\tmodal.offset_right = panel_width * 0.5\n\t\tmodal.offset_bottom = area.y * 0.5 - margin\n\t\tmodal.offset_top = modal.offset_bottom - height\n\t# Freie Fläche für das Kart: links neben bzw. über der Tafel.\n\tvar viewport_size: Vector2 = get_viewport().get_visible_rect().size\n\tvar origin: Vector2 = safe_ui.global_position\n\tif landscape:\n\t\tvar free_right: float = origin.x + area.x * 0.5 + modal.offset_left\n\t\tresult_free = Vector2(clampf(free_right / viewport_size.x, 0.2, 1.0), 1.0)\n\t\tresult_focus = Vector2(result_free.x * 0.5, 0.52)\n\telse:\n\t\tvar free_bottom: float = origin.y + area.y * 0.5 + modal.offset_top\n\t\tresult_free = Vector2(1.0, clampf(free_bottom / viewport_size.y, 0.2, 1.0))\n\t\tresult_focus = Vector2(0.5, result_free.y * 0.57)\n\tmodal.queue_redraw()\n\n\n## Setzt den Maßstab aller Bausteine und liefert die Höhe, die die Tafel bei\n## dieser Breite braucht (Rahmen, Inhalt, Aktionen).\n\nfunc _apply_result_scale(unit: float, dp: float, panel_width: float) -> float:\n\tresult_scale = unit\n\tvar frame := StyleBoxEmpty.new()\n\tframe.content_margin_left = 14.0 * unit\n\tframe.content_margin_right = 14.0 * unit\n\tframe.content_margin_top = 2.0 * unit\n\tframe.content_margin_bottom = 14.0 * unit\n\tmodal.add_theme_stylebox_override(\"panel\", frame)\n\tfor side in [\"left\", \"right\", \"top\", \"bottom\"]:\n\t\tmodal_padding.add_theme_constant_override(\"margin_\" + side, 0)\n\tmodal_column.add_theme_constant_override(\"separation\", roundi(8.0 * unit))\n\tvar inner: float = maxf(1.0, panel_width - frame.get_minimum_size().x)\n\tvar total: float = frame.get_minimum_size().y\n\tvar rows: int = 0\n\tfor child in modal_column.get_children():\n\t\tif not (child is Control) or child.is_queued_for_deletion():\n\t\t\tcontinue\n\t\tvar height: float = _scale_result_node(child, unit, dp, inner)\n\t\tif child.visible:\n\t\t\ttotal += height\n\t\t\trows += 1\n\ttotal += float(maxi(0, rows - 1) * modal_column.get_theme_constant(\"separation\"))\n\t# Ein Pixel Luft, damit Rundungen keinen Scrollbalken erzeugen.\n\treturn ceilf(total) + 2.0\n\n\n## Normal stehen die Aktionen am Ende der Tafel. Bei Platzmangel (`early`)\n## folgen sie direkt auf die Wertzeilen, vor Streckenpass, Bestzeit und Cup-Wertung.\n\nfunc _scale_result_node(node: Control, unit: float, dp: float, width: float) -> float:\n\tif node is BoxContainer and not node.has_method(\"apply_result_scale\"):\n\t\t# Aktionszeile: zwei Knöpfe nebeneinander, auf sehr schmalen Tafeln gestapelt.\n\t\tnode.add_theme_constant_override(\"separation\", roundi(10.0 * unit))\n\t\tnode.vertical = width < 300.0 * dp\n\t\tvar tallest: float = 0.0\n\t\tvar stacked: float = 0.0\n\t\tfor child in node.get_children():\n\t\t\tchild.apply_result_scale(unit, dp)\n\t\t\ttallest = maxf(tallest, child.custom_minimum_size.y)\n\t\t\tstacked += child.custom_minimum_size.y\n\t\tif node.vertical:\n\t\t\treturn stacked + float(maxi(0, node.get_child_count() - 1) * node.get_theme_constant(\"separation\"))\n\t\treturn tallest\n\tif node.has_method(\"apply_result_scale\"):\n\t\tnode.apply_result_scale(unit, dp)\n\t\treturn node.result_height(width)\n\tif node is Label:\n\t\tif not node.has_meta(\"kart_result_font_size\"):\n\t\t\tnode.set_meta(\"kart_result_font_size\", node.get_theme_font_size(\"font_size\"))\n\t\tvar font_size: int = RESULT_KIT.font_size(float(node.get_meta(\"kart_result_font_size\")), unit, dp)\n\t\tnode.add_theme_font_size_override(\"font_size\", font_size)\n\t\treturn ceilf(node.get_theme_font(\"font\").get_multiline_string_size(\n\t\t\tnode.text, HORIZONTAL_ALIGNMENT_LEFT, width, font_size\n\t\t).y) + 2.0\n\treturn node.get_combined_minimum_size().y\n\nfunc _order_result_actions(early: bool) -> void:\n\tvar rows: Array[Node] = []\n\tfor row_name in [\"ResultMainActions\", \"ResultMoreActions\", \"ResultCheer\"]:\n\t\tif modal_column.has_node(row_name):\n\t\t\trows.append(modal_column.get_node(row_name))\n\tvar stats: Node = modal_column.get_node_or_null(\"ResultStats\")\n\tvar first: int = modal_column.get_child_count() - rows.size()\n\tif early and stats != null:\n\t\tfirst = stats.get_index() + 1\n\tfor index in range(rows.size()):\n\t\tif rows[index].get_index() != first + index:\n\t\t\tmodal_column.move_child(rows[index], first + index)\n\nfunc _end_result_view() -> void:\n\tresult_view = false\n\tif is_instance_valid(player):\n\t\tvar animator = player.get(\"lumo_animation\")\n\t\tif is_instance_valid(animator):\n\t\t\tanimator.clear_attention_target()\n\tmodal.add_theme_stylebox_override(\"panel\", _style(Color(\"0b1b32\"), 24))\n\tmodal_column.add_theme_constant_override(\"separation\", 10)\n\tmodal.queue_redraw()\n\nfunc _on_modal_visibility_changed() -> void:\n\tif not modal.visible and result_view:\n\t\t_end_result_view()\n\tmodal_backdrop.visible = modal.visible and not result_view\n\nfunc _style(color: Color, radius: int = 18) -> StyleBoxFlat:\n\tvar style := StyleBoxFlat.new()\n\tstyle.bg_color = Color(0.045, 0.10, 0.18, 0.96) if color.r > 0.75 and color.g > 0.65 else color\n\tstyle.border_color = Color(0.43, 0.77, 0.94, 0.42)\n\tstyle.set_border_width_all(1)\n\tstyle.set_corner_radius_all(radius)\n\tstyle.set_content_margin_all(14)\n\tstyle.shadow_color = Color(0.07, 0.16, 0.24, 0.22)\n\tstyle.shadow_size = 6\n\tstyle.shadow_offset = Vector2(0, 4)\n\treturn style\n\nfunc _clear_column(column: VBoxContainer) -> void:\n\tfor child in column.get_children():\n\t\tcolumn.remove_child(child)\n\t\tchild.queue_free()\n",
+      "main.gd": "extends SceneTree\nfunc _initialize() -> void:\n\tcall_deferred(\"_run\")\nfunc _run() -> void:\n\tvar native := \"--native-size\" in OS.get_cmdline_user_args()\n\tvar clear_result := \"--clear-result\" in OS.get_cmdline_user_args()\n\tprint(\"INITIAL_WINDOW \", root.size)\n\troot.content_scale_size = Vector2i(1280,720)\n\tif native:\n\t\troot.size = Vector2i(1280,720)\n\tvar harness = load(\"res://harness.gd\").new()\n\troot.add_child(harness)\n\tharness.build_result()\n\tawait process_frame\n\tharness.layout_result_now()\n\tharness.snapshot(\"before_transition\")\n\tharness.transition(clear_result)\n\tharness.snapshot(\"after_transition\")\n\tawait process_frame\n\tharness.queue_free()\n\tawait process_frame\n\tquit(0)\n",
+      "project.godot": "config_version=5\n[application]\nconfig/name=\"Font transition diagnostic\"\n[display]\nwindow/size/viewport_width=720\nwindow/size/viewport_height=1280\nwindow/stretch/mode=\"canvas_items\"\nwindow/stretch/aspect=\"expand\"\n[rendering]\nrenderer/rendering_method=\"gl_compatibility\"\n",
+      "scripts/games/kart_ui_theme.gd": "extends RefCounted\n## Lumo Next Gen: one shared, low-cost native Godot UI skin.\n## Keeps the exact Nunito font files shared with the Flutter application.\nconst BODY = preload(\"res://assets/fonts/Nunito-Bold.ttf\")\nconst HEADING = preload(\"res://assets/fonts/Nunito-Black.ttf\")\nconst NIGHT := Color(\"03193f\")\nconst NAVY := Color(\"061839\")\nconst GLASS := Color(\"082851\")\nconst CYAN := Color(\"53ddfd\")\nconst GOLD := Color(\"ffc94a\")\nconst WHITE := Color(\"f7fbff\")\nconst MUTED := Color(\"b8c8df\")\n\n\nstatic func create() -> Theme:\n\tvar result := Theme.new()\n\tresult.default_font = BODY\n\tresult.default_font_size = 22\n\tresult.set_font(\"font\", \"Button\", BODY)\n\tresult.set_font(\"font\", \"Label\", BODY)\n\tresult.set_color(\"font_color\", \"Label\", WHITE)\n\tresult.set_color(\"font_color\", \"Button\", WHITE)\n\treturn result\n\n\n## The same four corner radii, spacing and semantic accents serve the 3D hub\n## and the Kart start flow. This is a real 9-patch-like StyleBox, not a screenshot.\nstatic func premium_panel(accent: Color = CYAN, selected: bool = false) -> StyleBoxFlat:\n\tvar style := StyleBoxFlat.new()\n\tstyle.bg_color = Color(0.018, 0.085, 0.20, 0.95)\n\tif selected:\n\t\tstyle.bg_color = Color(0.035, 0.19, 0.32, 0.97)\n\tstyle.border_color = accent if selected else accent.darkened(0.26)\n\tstyle.border_color.a = 0.95 if selected else 0.74\n\tstyle.set_border_width_all(2 if selected else 1)\n\tstyle.set_corner_radius_all(22)\n\tstyle.set_content_margin_all(12)\n\tstyle.shadow_color = Color(accent.r, accent.g, accent.b, 0.23 if selected else 0.12)\n\tstyle.shadow_size = 10 if selected else 5\n\tstyle.shadow_offset = Vector2(0, 3)\n\treturn style\n\n\nstatic func premium_button(button: Button, accent: Color = CYAN, gold_action: bool = false) -> void:\n\tbutton.theme = create()\n\tbutton.add_theme_font_override(\"font\", HEADING)\n\tbutton.custom_minimum_size.y = maxf(button.custom_minimum_size.y, 56.0)\n\tbutton.focus_mode = Control.FOCUS_ALL\n\tvar normal := premium_panel(accent, false)\n\tif gold_action:\n\t\tnormal.bg_color = GOLD\n\t\tnormal.border_color = Color(\"fff5ba\")\n\t\tnormal.shadow_color = Color(1, 0.65, 0.12, 0.24)\n\tvar hover := normal.duplicate() as StyleBoxFlat\n\thover.bg_color = Color(\"ffe678\") if gold_action else Color(\"12476b\")\n\thover.border_color = Color(\"fff9d3\") if gold_action else accent\n\thover.shadow_size = 12\n\tvar pressed := hover.duplicate() as StyleBoxFlat\n\tpressed.shadow_size = 3\n\tbutton.add_theme_stylebox_override(\"normal\", normal)\n\tbutton.add_theme_stylebox_override(\"hover\", hover)\n\tbutton.add_theme_stylebox_override(\"pressed\", pressed)\n\tbutton.add_theme_stylebox_override(\"focus\", hover)\n\tvar disabled := normal.duplicate() as StyleBoxFlat\n\tdisabled.bg_color = Color(\"26364b\")\n\tdisabled.border_color = Color(\"455971\")\n\tbutton.add_theme_stylebox_override(\"disabled\", disabled)\n\tvar face := NAVY if gold_action else WHITE\n\tfor state in [\"font_color\", \"font_hover_color\", \"font_pressed_color\", \"font_focus_color\"]:\n\t\tbutton.add_theme_color_override(state, face)\n\tbutton.add_theme_color_override(\"font_disabled_color\", MUTED)\n",
+      "scripts/games/kart_result_kit.gd": "extends RefCounted\n## Zieleinlauf-Bausatz: Farben, Schrift, Flächen und Vektor-Icons der Ergebnisanzeige.\n##\n## TEXTUR-TAUSCH AN EINER STELLE: Liegt unter TEXTURE_DIR eine PNG mit einem der\n## Namen aus TEXTURE_IDS, zeichnen Abzeichen, Zeilen, Icons und Knöpfe diese\n## Textur statt der Vektorform. Ohne Datei bleibt alles wie hier gezeichnet.\n## Zahl, „PLATZ“ und alle Werte bleiben immer echter Text.\nconst UI = preload(\"res://scripts/games/kart_ui_theme.gd\")\nconst TEXTURE_DIR := \"res://assets/kart/result/\"\nconst TEXTURE_IDS: Array[String] = [\n\t\"badge_gold\", \"badge_silver\", \"badge_bronze\", \"badge_neutral\",\n\t\"row\", \"button_primary\", \"button_secondary\", \"button_small\",\n\t\"icon_time\", \"icon_lap\", \"icon_token\", \"icon_reward\", \"icon_crystal\",\n\t\"icon_pass\", \"icon_record\", \"icon_cup\", \"icon_notice\", \"star\"\n]\n## Entwurfsbreite der Tafel; alle Maße der Ergebnisanzeige beziehen sich darauf.\nconst DESIGN_WIDTH: float = 560.0\nconst NAVY_TEXT := Color(\"1a2450\")\nconst ROW_TEXT := Color(\"eaf3ff\")\nconst VALUE_TEXT := Color(\"ffffff\")\nconst CYAN := Color(\"53ddfd\")\nconst TIERS: Dictionary = {\n\t\"gold\": {\n\t\t\"light\": Color(\"fff7c2\"), \"mid\": Color(\"ffcf3f\"), \"dark\": Color(\"d9870a\"),\n\t\t\"deep\": Color(\"7a3d00\"), \"glow\": Color(\"ffb21a\")\n\t},\n\t\"silver\": {\n\t\t\"light\": Color(\"ffffff\"), \"mid\": Color(\"d3dfee\"), \"dark\": Color(\"8496b1\"),\n\t\t\"deep\": Color(\"33425d\"), \"glow\": Color(\"bfe2ff\")\n\t},\n\t\"bronze\": {\n\t\t\"light\": Color(\"ffe0bd\"), \"mid\": Color(\"f3a05a\"), \"dark\": Color(\"b25a20\"),\n\t\t\"deep\": Color(\"5c2709\"), \"glow\": Color(\"ff9a4a\")\n\t},\n\t\"neutral\": {\n\t\t\"light\": Color(\"f4fcff\"), \"mid\": Color(\"bfe8fc\"), \"dark\": Color(\"5aa7d6\"),\n\t\t\"deep\": Color(\"0b2f52\"), \"glow\": Color(\"53ddfd\")\n\t},\n}\nstatic var _textures: Dictionary = {}\nstatic var _display_font: FontVariation\nstatic var _spaced_font: FontVariation\nstatic var _metal_shader: Shader\n\n\n## Die eine Stelle für gerenderte Texturen (siehe Kopfkommentar). Null = selbst zeichnen.\nstatic func texture(id: String) -> Texture2D:\n\tif not _textures.has(id):\n\t\tvar path: String = TEXTURE_DIR + id + \".png\"\n\t\t_textures[id] = load(path) if ResourceLoader.exists(path) else null\n\treturn _textures[id]\n\n\nstatic func tier_name(place: int, ranked: bool) -> String:\n\tif not ranked:\n\t\treturn \"neutral\"\n\tmatch place:\n\t\t1:\n\t\t\treturn \"gold\"\n\t\t2:\n\t\t\treturn \"silver\"\n\t\t3:\n\t\t\treturn \"bronze\"\n\treturn \"neutral\"\n\n\nstatic func tier(place: int, ranked: bool) -> Dictionary:\n\treturn TIERS[tier_name(place, ranked)]\n\n\n## Schräg gestellte Nunito Black für Zahl, „PLATZ“ und Knöpfe (kein fremder Font).\nstatic func display_font() -> FontVariation:\n\tif _display_font == null:\n\t\t_display_font = FontVariation.new()\n\t\t_display_font.base_font = UI.HEADING\n\t\t_display_font.variation_transform = Transform2D(Vector2(1.0, 0.19), Vector2(0.0, 1.0), Vector2.ZERO)\n\treturn _display_font\n\n\nstatic func spaced_font() -> FontVariation:\n\tif _spaced_font == null:\n\t\t_spaced_font = FontVariation.new()\n\t\t_spaced_font.base_font = UI.BODY\n\t\t_spaced_font.spacing_glyph = 2\n\treturn _spaced_font\n\n\n## Metallverlauf mit Horizontkante; die Schrift liefert nur die Deckkraft.\nstatic func metal_material(colors: Dictionary, y_top: float, y_bottom: float) -> ShaderMaterial:\n\tif _metal_shader == null:\n\t\t_metal_shader = Shader.new()\n\t\t_metal_shader.code = \"\"\"shader_type canvas_item;\nuniform vec4 c_top : source_color = vec4(1.0);\nuniform vec4 c_mid : source_color = vec4(1.0);\nuniform vec4 c_low : source_color = vec4(1.0);\nuniform vec4 c_bottom : source_color = vec4(1.0);\nuniform float y_top = 0.0;\nuniform float y_bottom = 100.0;\nuniform float horizon = 0.58;\nvarying float local_y;\nvoid vertex() {\n\tlocal_y = VERTEX.y;\n}\nvoid fragment() {\n\tfloat t = clamp((local_y - y_top) / max(1.0, y_bottom - y_top), 0.0, 1.0);\n\tvec3 upper = mix(c_top.rgb, c_mid.rgb, smoothstep(0.0, horizon, t));\n\tvec3 lower = mix(c_low.rgb, c_bottom.rgb, smoothstep(horizon, 1.0, t));\n\tCOLOR = vec4(mix(upper, lower, smoothstep(horizon - 0.02, horizon + 0.02, t)), COLOR.a);\n}\n\"\"\"\n\tvar material := ShaderMaterial.new()\n\tmaterial.shader = _metal_shader\n\tmaterial.set_shader_parameter(\"c_top\", colors.light)\n\tmaterial.set_shader_parameter(\"c_mid\", colors.mid)\n\tmaterial.set_shader_parameter(\"c_low\", colors.dark)\n\tmaterial.set_shader_parameter(\"c_bottom\", (colors.mid as Color).lerp(colors.light, 0.35))\n\tmaterial.set_shader_parameter(\"y_top\", y_top)\n\tmaterial.set_shader_parameter(\"y_bottom\", y_bottom)\n\treturn material\n\n\n## Dunkle Glaszeile mit Neonrand; `accent` färbt Rand und Schimmer.\nstatic func row_style(scale: float, accent: Color = CYAN) -> StyleBoxFlat:\n\tvar style := StyleBoxFlat.new()\n\tstyle.bg_color = Color(0.022, 0.078, 0.215, 0.92)\n\tstyle.border_color = Color(accent.r, accent.g, accent.b, 0.55)\n\tstyle.set_border_width_all(maxi(1, roundi(1.4 * scale)))\n\tstyle.set_corner_radius_all(roundi(13.0 * scale))\n\tstyle.content_margin_left = 12.0 * scale\n\tstyle.content_margin_right = 16.0 * scale\n\tstyle.content_margin_top = 3.0 * scale\n\tstyle.content_margin_bottom = 3.0 * scale\n\tstyle.shadow_color = Color(0.0, 0.02, 0.08, 0.5)\n\tstyle.shadow_size = roundi(5.0 * scale)\n\tstyle.shadow_offset = Vector2(0, 3.0 * scale)\n\tstyle.anti_aliasing_size = 1.2\n\treturn style\n\n\n## Halbdurchsichtige Tafel hinter Zeilen und Knöpfen; die 3D-Szene bleibt sichtbar.\nstatic func plate_style(scale: float) -> StyleBoxFlat:\n\tvar style := StyleBoxFlat.new()\n\tstyle.bg_color = Color(0.016, 0.055, 0.16, 0.68)\n\tstyle.border_color = Color(0.33, 0.78, 1.0, 0.85)\n\tstyle.set_border_width_all(maxi(1, roundi(2.0 * scale)))\n\tstyle.set_corner_radius_all(roundi(24.0 * scale))\n\tstyle.shadow_color = Color(0.18, 0.55, 1.0, 0.3)\n\tstyle.shadow_size = roundi(14.0 * scale)\n\tstyle.anti_aliasing_size = 1.2\n\treturn style\n\n\nstatic func font_size(design: float, scale: float, dp: float, minimum_dp: float = 12.0) -> int:\n\treturn maxi(roundi(minimum_dp * dp), roundi(design * scale))\n\n\n## Abgerundetes Rechteck mit echtem Farbverlauf von oben nach unten.\nstatic func draw_gradient_box(\n\tcanvas: CanvasItem, rect: Rect2, radius: float, top: Color, bottom: Color, outline: Color = Color.TRANSPARENT,\n\toutline_width: float = 1.0\n) -> void:\n\tif rect.size.x <= 2.0 or rect.size.y <= 2.0:\n\t\treturn\n\tvar r: float = minf(radius, minf(rect.size.x, rect.size.y) * 0.5)\n\tvar points := PackedVector2Array()\n\tvar colors := PackedColorArray()\n\tvar centres: Array[Vector2] = [\n\t\trect.position + Vector2(r, r), Vector2(rect.end.x - r, rect.position.y + r),\n\t\trect.end - Vector2(r, r), Vector2(rect.position.x + r, rect.end.y - r)\n\t]\n\tfor corner in range(4):\n\t\tfor step in range(7):\n\t\t\tvar angle: float = PI + PI * 0.5 * (float(corner) + float(step) / 6.0)\n\t\t\tvar point: Vector2 = centres[corner] + Vector2.from_angle(angle) * r\n\t\t\t# Where two arcs meet (pill shape) or the radius is zero, points\n\t\t\t# coincide; duplicates make the triangulation fail.\n\t\t\tif not points.is_empty() and point.distance_squared_to(points[points.size() - 1]) < 0.0004:\n\t\t\t\tcontinue\n\t\t\tpoints.append(point)\n\t\t\tcolors.append(top.lerp(bottom, clampf((point.y - rect.position.y) / rect.size.y, 0.0, 1.0)))\n\tif points.size() > 3 and points[0].distance_squared_to(points[points.size() - 1]) < 0.0004:\n\t\tpoints.remove_at(points.size() - 1)\n\t\tcolors.remove_at(colors.size() - 1)\n\tif points.size() < 3:\n\t\treturn\n\tcanvas.draw_polygon(points, colors)\n\tif outline.a > 0.0:\n\t\tpoints.append(points[0])\n\t\tcanvas.draw_polyline(points, outline, outline_width, true)\n\n\nstatic func star_points(center: Vector2, outer: float, inner: float, turn: float = 0.0) -> PackedVector2Array:\n\tvar points := PackedVector2Array()\n\tfor index in range(10):\n\t\tvar angle: float = -PI * 0.5 + turn + PI * float(index) / 5.0\n\t\tpoints.append(center + Vector2.from_angle(angle) * (outer if index % 2 == 0 else inner))\n\treturn points\n\n\n## Facettierter Stern: jede Zacke hat eine helle und eine dunkle Hälfte.\nstatic func draw_star(canvas: CanvasItem, center: Vector2, radius: float, colors: Dictionary = TIERS.gold) -> void:\n\tif radius < 0.5:\n\t\treturn\n\tvar replacement: Texture2D = texture(\"star\")\n\tif replacement != null:\n\t\tcanvas.draw_texture_rect(replacement, Rect2(center - Vector2.ONE * radius, Vector2.ONE * radius * 2.0), false)\n\t\treturn\n\tvar shadow: PackedVector2Array = star_points(center + Vector2(0, radius * 0.14), radius * 1.08, radius * 0.52)\n\tcanvas.draw_colored_polygon(shadow, Color(0.0, 0.02, 0.08, 0.45))\n\tcanvas.draw_colored_polygon(star_points(center, radius * 1.1, radius * 0.54), colors.deep)\n\tvar points: PackedVector2Array = star_points(center, radius, radius * 0.46)\n\tfor index in range(10):\n\t\tvar lit: bool = index % 2 == 1\n\t\tvar shade: Color = (colors.light as Color).lerp(colors.mid, 0.45) if lit else (colors.mid as Color).lerp(colors.dark, 0.55)\n\t\tif index in [3, 4, 5, 6]:\n\t\t\tshade = shade.darkened(0.12)\n\t\tcanvas.draw_colored_polygon(PackedVector2Array([center, points[index], points[(index + 1) % 10]]), shade)\n\tcanvas.draw_circle(center + Vector2(-0.22, -0.3) * radius, radius * 0.1, Color(1, 1, 1, 0.85))\n\n\nstatic func _ring(canvas: CanvasItem, center: Vector2, radius: float, width: float, color: Color) -> void:\n\tcanvas.draw_arc(center, radius, 0.0, TAU, 40, color, width, true)\n\n\n## Kleine Icons mit Glanz und Schatten; `kind` wie in TEXTURE_IDS ohne „icon_“.\nstatic func draw_icon(canvas: CanvasItem, kind: String, center: Vector2, size: float) -> void:\n\tif size < 1.0:\n\t\treturn\n\tvar replacement: Texture2D = texture(\"icon_\" + kind)\n\tif replacement != null:\n\t\tcanvas.draw_texture_rect(replacement, Rect2(center - Vector2.ONE * size * 0.5, Vector2.ONE * size), false)\n\t\treturn\n\tvar s: float = size\n\tvar line: float = maxf(1.5, s * 0.085)\n\tvar dark := Color(0.0, 0.03, 0.1, 0.5)\n\tmatch kind:\n\t\t\"time\":\n\t\t\tvar c: Vector2 = center + Vector2(0, s * 0.05)\n\t\t\tcanvas.draw_circle(c + Vector2(0, s * 0.05), s * 0.42, dark)\n\t\t\tcanvas.draw_circle(c, s * 0.4, Color(\"0b2d5e\"))\n\t\t\t_ring(canvas, c, s * 0.36, line * 1.25, CYAN)\n\t\t\tcanvas.draw_arc(c, s * 0.36, -PI * 0.95, -PI * 0.35, 12, Color(1, 1, 1, 0.75), line * 0.7, true)\n\t\t\tcanvas.draw_rect(Rect2(c + Vector2(-0.09, -0.52) * s, Vector2(0.18, 0.1) * s), CYAN)\n\t\t\tcanvas.draw_line(c + Vector2(0.26, -0.34) * s, c + Vector2(0.34, -0.42) * s, CYAN, line, true)\n\t\t\tcanvas.draw_line(c, c + Vector2(0, -0.22) * s, Color.WHITE, line, true)\n\t\t\tcanvas.draw_line(c, c + Vector2(0.15, 0.06) * s, Color.WHITE, line, true)\n\t\t\tcanvas.draw_circle(c, s * 0.055, Color.WHITE)\n\t\t\"lap\":\n\t\t\tcanvas.draw_line(center + Vector2(-0.34, 0.46) * s, center + Vector2(-0.34, -0.42) * s, Color(\"d9ecff\"), line * 1.2, true)\n\t\t\tvar cell: float = s * 0.17\n\t\t\tfor row in range(3):\n\t\t\t\tfor col in range(4):\n\t\t\t\t\tvar wave: float = sin(float(col) * 1.25) * s * 0.035\n\t\t\t\t\tvar origin: Vector2 = center + Vector2(-0.3, -0.42) * s + Vector2(col * cell, row * cell + wave)\n\t\t\t\t\tcanvas.draw_rect(\n\t\t\t\t\t\tRect2(origin, Vector2(cell + 0.5, cell + 0.5)),\n\t\t\t\t\t\tColor.WHITE if (row + col) % 2 == 0 else Color(\"16407c\")\n\t\t\t\t\t)\n\t\t\tcanvas.draw_circle(center + Vector2(-0.34, -0.44) * s, s * 0.06, CYAN)\n\t\t\"token\":\n\t\t\t_ring(canvas, center, s * 0.4, line, Color(CYAN.r, CYAN.g, CYAN.b, 0.9))\n\t\t\tdraw_star(canvas, center, s * 0.26, TIERS.neutral)\n\t\t\"reward\":\n\t\t\tdraw_star(canvas, center, s * 0.44)\n\t\t\"crystal\":\n\t\t\tvar top: Vector2 = center + Vector2(0, -0.46) * s\n\t\t\tvar low: Vector2 = center + Vector2(0, 0.46) * s\n\t\t\tvar left: Vector2 = center + Vector2(-0.32, -0.08) * s\n\t\t\tvar right: Vector2 = center + Vector2(0.32, -0.08) * s\n\t\t\tvar mid: Vector2 = center + Vector2(0, -0.08) * s\n\t\t\tcanvas.draw_colored_polygon(PackedVector2Array([top, mid, left]), Color(\"b6f3ff\"))\n\t\t\tcanvas.draw_colored_polygon(PackedVector2Array([top, right, mid]), Color(\"5fd3fa\"))\n\t\t\tcanvas.draw_colored_polygon(PackedVector2Array([left, mid, low]), Color(\"39a9e6\"))\n\t\t\tcanvas.draw_colored_polygon(PackedVector2Array([mid, right, low]), Color(\"1f74bd\"))\n\t\t\"pass\":\n\t\t\tfor x in [-0.14, 0.14]:\n\t\t\t\tcanvas.draw_colored_polygon(PackedVector2Array([\n\t\t\t\t\tcenter + Vector2(x - 0.11, -0.48) * s, center + Vector2(x + 0.11, -0.48) * s,\n\t\t\t\t\tcenter + Vector2(x * 0.3 + 0.1, -0.02) * s, center + Vector2(x * 0.3 - 0.1, -0.02) * s\n\t\t\t\t]), Color(\"3b9be8\") if x < 0 else Color(\"2a6fc4\"))\n\t\t\tcanvas.draw_circle(center + Vector2(0, 0.2) * s, s * 0.3, TIERS.gold.deep)\n\t\t\tcanvas.draw_circle(center + Vector2(0, 0.17) * s, s * 0.27, TIERS.gold.mid)\n\t\t\tcanvas.draw_colored_polygon(star_points(center + Vector2(0, 0.17) * s, s * 0.16, s * 0.07), TIERS.gold.light)\n\t\t\"record\", \"cup\":\n\t\t\tvar gold: Dictionary = TIERS.gold\n\t\t\tvar cup := PackedVector2Array([\n\t\t\t\tcenter + Vector2(-0.28, -0.42) * s, center + Vector2(0.28, -0.42) * s,\n\t\t\t\tcenter + Vector2(0.2, 0.0) * s, center + Vector2(0.0, 0.12) * s, center + Vector2(-0.2, 0.0) * s\n\t\t\t])\n\t\t\tcanvas.draw_arc(center + Vector2(-0.28, -0.24) * s, s * 0.13, PI * 0.5, PI * 1.5, 10, gold.dark, line, true)\n\t\t\tcanvas.draw_arc(center + Vector2(0.28, -0.24) * s, s * 0.13, -PI * 0.5, PI * 0.5, 10, gold.dark, line, true)\n\t\t\tcanvas.draw_colored_polygon(cup, gold.mid)\n\t\t\tcanvas.draw_colored_polygon(PackedVector2Array([cup[0], center + Vector2(-0.1, -0.42) * s, center + Vector2(-0.08, 0.04) * s, cup[4]]), gold.light)\n\t\t\tcanvas.draw_rect(Rect2(center + Vector2(-0.05, 0.1) * s, Vector2(0.1, 0.2) * s), gold.dark)\n\t\t\tcanvas.draw_rect(Rect2(center + Vector2(-0.24, 0.3) * s, Vector2(0.48, 0.12) * s), gold.mid)\n\t\t\"notice\":\n\t\t\tcanvas.draw_colored_polygon(PackedVector2Array([\n\t\t\t\tcenter + Vector2(0, -0.44) * s, center + Vector2(0.46, 0.4) * s, center + Vector2(-0.46, 0.4) * s\n\t\t\t]), Color(\"ffb648\"))\n\t\t\tcanvas.draw_line(center + Vector2(0, -0.18) * s, center + Vector2(0, 0.12) * s, NAVY_TEXT, line * 1.3, true)\n\t\t\tcanvas.draw_circle(center + Vector2(0, 0.26) * s, line * 0.8, NAVY_TEXT)\n\t\t\"next\":\n\t\t\tfor x in [-0.2, 0.12]:\n\t\t\t\tcanvas.draw_polyline(PackedVector2Array([\n\t\t\t\t\tcenter + Vector2(x - 0.12, -0.3) * s, center + Vector2(x + 0.16, 0) * s,\n\t\t\t\t\tcenter + Vector2(x - 0.12, 0.3) * s\n\t\t\t\t]), Color(\"8a4a00\"), line * 1.9, true)\n\t\t\"replay\":\n\t\t\tcanvas.draw_arc(center, s * 0.3, -PI * 0.2, PI * 1.45, 22, CYAN, line * 1.7, true)\n\t\t\tvar tip: Vector2 = center + Vector2.from_angle(-PI * 0.2) * s * 0.3\n\t\t\tcanvas.draw_colored_polygon(PackedVector2Array([\n\t\t\t\ttip + Vector2(-0.2, -0.16) * s, tip + Vector2(0.14, -0.2) * s, tip + Vector2(0.04, 0.14) * s\n\t\t\t]), CYAN)\n",
+      "scripts/games/kart_result_widgets.gd": "extends RefCounted\n## Bausteine der Ergebnistafel: Wertzeile, Zeilenblock, Knopf, Cup-Wertung und\n## Schlusszeile. Jeder Baustein kennt seine Entwurfsmaße und setzt sie über\n## apply_result_scale(maßstab, dp) um; `dp` sichert Mindestgrößen (48 dp Tastfläche,\n## lesbare Schrift). Formen und Farben kommen aus kart_result_kit.gd.\nconst KIT = preload(\"res://scripts/games/kart_result_kit.gd\")\n\n\n## Eine dunkle Glaszeile: Icon, Beschriftung links, Wert rechtsbündig, dazu\n## optional verdiente Sterne. Ohne Wert wird der Text umbrochen (Hinweiszeile).\nclass Row:\n\textends PanelContainer\n\tvar icon_kind: String = \"\"\n\tvar accent: Color = KIT.CYAN\n\tvar star_count: int = 0\n\tvar label: Label\n\tvar value: Label\n\tvar _icon: Control\n\tvar _stars: Control\n\tvar _box: HBoxContainer\n\tvar _scale: float = 1.0\n\tvar _dp: float = 1.0\n\n\tfunc setup(kind: String, caption: String, shown_value: String = \"\", stars: int = 0, tint: Color = KIT.CYAN) -> Row:\n\t\ticon_kind = kind\n\t\taccent = tint\n\t\tstar_count = clampi(stars, 0, 5)\n\t\tmouse_filter = Control.MOUSE_FILTER_IGNORE\n\t\tsize_flags_horizontal = Control.SIZE_EXPAND_FILL\n\t\t_box = HBoxContainer.new()\n\t\t_box.mouse_filter = Control.MOUSE_FILTER_IGNORE\n\t\tadd_child(_box)\n\t\t_icon = Control.new()\n\t\t_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE\n\t\t_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER\n\t\t_icon.draw.connect(func(): KIT.draw_icon(_icon, icon_kind, _icon.size * 0.5, minf(_icon.size.x, _icon.size.y)))\n\t\t_box.add_child(_icon)\n\t\tlabel = Label.new()\n\t\tlabel.text = caption\n\t\tlabel.mouse_filter = Control.MOUSE_FILTER_IGNORE\n\t\tlabel.size_flags_horizontal = Control.SIZE_EXPAND_FILL\n\t\tlabel.vertical_alignment = VERTICAL_ALIGNMENT_CENTER\n\t\tlabel.add_theme_font_override(\"font\", KIT.UI.HEADING)\n\t\tlabel.add_theme_color_override(\"font_color\", KIT.ROW_TEXT)\n\t\tif shown_value == \"\" and star_count == 0:\n\t\t\tlabel.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART\n\t\telse:\n\t\t\tlabel.clip_text = true\n\t\t\tlabel.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS\n\t\t_box.add_child(label)\n\t\tvalue = Label.new()\n\t\tvalue.text = shown_value\n\t\tvalue.visible = shown_value != \"\"\n\t\tvalue.mouse_filter = Control.MOUSE_FILTER_IGNORE\n\t\tvalue.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT\n\t\tvalue.vertical_alignment = VERTICAL_ALIGNMENT_CENTER\n\t\tvalue.add_theme_font_override(\"font\", KIT.display_font())\n\t\tvalue.add_theme_color_override(\"font_color\", KIT.VALUE_TEXT)\n\t\tvalue.add_theme_color_override(\"font_shadow_color\", Color(0.0, 0.02, 0.1, 0.7))\n\t\t_box.add_child(value)\n\t\t_stars = Control.new()\n\t\t_stars.visible = star_count > 0\n\t\t_stars.mouse_filter = Control.MOUSE_FILTER_IGNORE\n\t\t_stars.size_flags_vertical = Control.SIZE_SHRINK_CENTER\n\t\t_stars.draw.connect(_draw_stars)\n\t\t_box.add_child(_stars)\n\t\tapply_result_scale(1.0, 1.0)\n\t\treturn self\n\n\tfunc is_note() -> bool:\n\t\treturn not value.visible and star_count == 0\n\n\tfunc apply_result_scale(factor: float, dp: float) -> void:\n\t\t_scale = factor\n\t\t_dp = dp\n\t\tadd_theme_stylebox_override(\"panel\", KIT.row_style(factor, accent))\n\t\tcustom_minimum_size.y = (40.0 if is_note() else 50.0) * factor\n\t\t_box.add_theme_constant_override(\"separation\", roundi(11.0 * factor))\n\t\tvar icon_size: float = (26.0 if is_note() else 32.0) * factor\n\t\t_icon.custom_minimum_size = Vector2.ONE * icon_size\n\t\tlabel.add_theme_font_size_override(\"font_size\", KIT.font_size(17.0 if is_note() else 21.0, factor, dp))\n\t\tvalue.add_theme_font_size_override(\"font_size\", KIT.font_size(26.0, factor, dp, 13.0))\n\t\tvalue.add_theme_constant_override(\"shadow_offset_y\", maxi(1, roundi(2.0 * factor)))\n\t\tvar star: float = 28.0 * factor\n\t\t_stars.custom_minimum_size = Vector2(star * float(star_count) + 2.0 * factor * float(maxi(0, star_count - 1)), star)\n\t\t_icon.queue_redraw()\n\t\t_stars.queue_redraw()\n\t\tqueue_redraw()\n\n\t## Höhe bei gegebener Breite; umbrochene Hinweise wachsen mit ihrem Text.\n\tfunc result_height(width: float) -> float:\n\t\tif not is_note():\n\t\t\treturn custom_minimum_size.y\n\t\tvar style: StyleBox = get_theme_stylebox(\"panel\")\n\t\tvar text_width: float = maxf(\n\t\t\t1.0, width - style.get_minimum_size().x - _icon.custom_minimum_size.x - 11.0 * _scale\n\t\t)\n\t\tvar font: Font = label.get_theme_font(\"font\")\n\t\tvar text_height: float = font.get_multiline_string_size(\n\t\t\tlabel.text, HORIZONTAL_ALIGNMENT_LEFT, text_width, label.get_theme_font_size(\"font_size\")\n\t\t).y\n\t\treturn maxf(custom_minimum_size.y, ceilf(text_height) + style.get_minimum_size().y + 4.0 * _scale)\n\n\tfunc _draw_stars() -> void:\n\t\tvar star: float = _stars.size.y\n\t\tfor index in range(star_count):\n\t\t\tKIT.draw_star(_stars, Vector2(star * 0.5 + float(index) * (star + 2.0 * _scale), star * 0.5), star * 0.44)\n\n\tfunc _draw() -> void:\n\t\tvar replacement: Texture2D = KIT.texture(\"row\")\n\t\tif replacement != null:\n\t\t\tdraw_texture_rect(replacement, Rect2(Vector2.ZERO, size), false)\n\t\t\treturn\n\t\tvar inset: float = maxf(1.0, 2.0 * _scale)\n\t\tvar gloss := Rect2(Vector2(inset, inset), Vector2(size.x - inset * 2.0, size.y * 0.48))\n\t\tKIT.draw_gradient_box(self, gloss, 11.0 * _scale, Color(0.55, 0.8, 1.0, 0.16), Color(0.55, 0.8, 1.0, 0.0))\n\t\tdraw_line(\n\t\t\tVector2(14.0 * _scale, size.y - inset), Vector2(size.x - 14.0 * _scale, size.y - inset),\n\t\t\tColor(accent.r, accent.g, accent.b, 0.35), maxf(1.0, 1.5 * _scale), true\n\t\t)\n\n\n## Die Wertzeilen des Rennens. `text` ist die eine Quelle: dieselben Zeilen wie\n## _result_stats_text() („Name   Wert“), jede wird zu einer sichtbaren Zeile.\nclass Stats:\n\textends VBoxContainer\n\tconst ICONS: Dictionary = {\n\t\t\"Gesamtzeit\": \"time\", \"Beste Runde\": \"lap\", \"Sterne gesammelt\": \"token\", \"Belohnung\": \"reward\"\n\t}\n\tvar text: String = \"\":\n\t\tset(value):\n\t\t\ttext = value\n\t\t\t_rebuild()\n\tvar _scale: float = 1.0\n\tvar _dp: float = 1.0\n\n\tfunc _init() -> void:\n\t\tname = \"ResultStats\"\n\t\tmouse_filter = Control.MOUSE_FILTER_IGNORE\n\t\tsize_flags_horizontal = Control.SIZE_EXPAND_FILL\n\n\tfunc _rebuild() -> void:\n\t\tfor child in get_children():\n\t\t\tremove_child(child)\n\t\t\tchild.queue_free()\n\t\tfor line in text.split(\"\\n\", false):\n\t\t\tvar cut: int = line.find(\"   \")\n\t\t\tvar caption: String = line.substr(0, cut).strip_edges() if cut >= 0 else line\n\t\t\tvar shown: String = line.substr(cut + 3).strip_edges() if cut >= 0 else \"\"\n\t\t\tvar stars: int = 0\n\t\t\tvar tint: Color = KIT.CYAN\n\t\t\tif caption == \"Belohnung\" and shown.ends_with(\" Sterne\") and shown.begins_with(\"+\"):\n\t\t\t\t# Die verdienten Sterne stehen als Zahl und als echte Sternsymbole da.\n\t\t\t\tstars = maxi(0, int(shown.trim_prefix(\"+\").trim_suffix(\" Sterne\")))\n\t\t\t\tshown = \"+%d\" % stars\n\t\t\t\ttint = KIT.TIERS.gold.mid\n\t\t\tadd_child(Row.new().setup(str(ICONS.get(caption, \"token\")), caption, shown, stars, tint))\n\t\tapply_result_scale(_scale, _dp)\n\n\tfunc apply_result_scale(factor: float, dp: float) -> void:\n\t\t_scale = factor\n\t\t_dp = dp\n\t\tadd_theme_constant_override(\"separation\", roundi(7.0 * factor))\n\t\tfor child in get_children():\n\t\t\tchild.apply_result_scale(factor, dp)\n\n\tfunc result_height(width: float) -> float:\n\t\tvar height: float = 0.0\n\t\tfor child in get_children():\n\t\t\theight += child.result_height(width)\n\t\treturn height + float(maxi(0, get_child_count() - 1)) * get_theme_constant(\"separation\")\n\n\n## Cup-Gesamtwertung als kompakte Tafel in drei Spalten; das Kind ist golden markiert.\nclass Standings:\n\textends PanelContainer\n\tvar _title: Label\n\tvar _grid: GridContainer\n\tvar _cells: Array[Label] = []\n\tvar _scale: float = 1.0\n\n\tfunc setup(entries: Array) -> Standings:\n\t\tname = \"ResultCupStandings\"\n\t\tmouse_filter = Control.MOUSE_FILTER_IGNORE\n\t\tvar column := VBoxContainer.new()\n\t\tadd_child(column)\n\t\t_title = Label.new()\n\t\t_title.text = \"GESAMTWERTUNG · PUNKTE\"\n\t\t_title.add_theme_font_override(\"font\", KIT.spaced_font())\n\t\t_title.add_theme_color_override(\"font_color\", Color(\"9fdcff\"))\n\t\tcolumn.add_child(_title)\n\t\t_grid = GridContainer.new()\n\t\t_grid.columns = 3\n\t\tcolumn.add_child(_grid)\n\t\tfor index in range(entries.size()):\n\t\t\tvar cell := Label.new()\n\t\t\tvar mine: bool = bool(entries[index].get(\"me\", false))\n\t\t\tcell.text = \"%d. %s  %d%s\" % [\n\t\t\t\tindex + 1, str(entries[index].name), int(entries[index].points), \"  ← DU\" if mine else \"\"\n\t\t\t]\n\t\t\tcell.size_flags_horizontal = Control.SIZE_EXPAND_FILL\n\t\t\tcell.clip_text = true\n\t\t\tcell.add_theme_font_override(\"font\", KIT.UI.HEADING)\n\t\t\tcell.add_theme_color_override(\"font_color\", KIT.TIERS.gold.mid if mine else KIT.ROW_TEXT)\n\t\t\t_grid.add_child(cell)\n\t\t\t_cells.append(cell)\n\t\tapply_result_scale(1.0, 1.0)\n\t\treturn self\n\n\tfunc apply_result_scale(factor: float, dp: float) -> void:\n\t\t_scale = factor\n\t\tadd_theme_stylebox_override(\"panel\", KIT.row_style(factor))\n\t\t_title.add_theme_font_size_override(\"font_size\", KIT.font_size(13.0, factor, dp, 10.0))\n\t\t_grid.add_theme_constant_override(\"h_separation\", roundi(14.0 * factor))\n\t\t_grid.add_theme_constant_override(\"v_separation\", roundi(1.0 * factor))\n\t\tfor cell in _cells:\n\t\t\tcell.add_theme_font_size_override(\"font_size\", KIT.font_size(16.0, factor, dp, 11.0))\n\n\tfunc result_height(_width: float) -> float:\n\t\treturn get_combined_minimum_size().y\n\n\n## Plastischer Knopf: gelb (primary), blau (secondary) oder flaches Glas (small).\nclass Action:\n\textends Button\n\tvar kind: String = \"small\"\n\tvar icon_kind: String = \"\"\n\tvar _plate: Control\n\tvar _scale: float = 1.0\n\tvar _dp: float = 1.0\n\tvar _wanted_font: int = 20\n\n\tfunc setup(caption: String, callback: Callable, style: String = \"small\", icon: String = \"\") -> Action:\n\t\ttext = caption\n\t\tkind = style\n\t\ticon_kind = icon\n\t\tsize_flags_horizontal = Control.SIZE_EXPAND_FILL\n\t\tfocus_mode = Control.FOCUS_ALL\n\t\tclip_text = true\n\t\tadd_theme_font_override(\"font\", KIT.display_font() if kind != \"small\" else KIT.UI.HEADING)\n\t\tvar face: Color = KIT.NAVY_TEXT if kind == \"primary\" else Color(\"f7fbff\")\n\t\tfor state in [\"font_color\", \"font_hover_color\", \"font_pressed_color\", \"font_focus_color\", \"font_hover_pressed_color\"]:\n\t\t\tadd_theme_color_override(state, face)\n\t\t_plate = Control.new()\n\t\t_plate.show_behind_parent = true\n\t\t_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE\n\t\t_plate.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)\n\t\t_plate.draw.connect(_draw_plate)\n\t\tadd_child(_plate)\n\t\tfor change in [button_down, button_up, mouse_entered, mouse_exited, focus_entered, focus_exited, resized]:\n\t\t\tchange.connect(_plate.queue_redraw)\n\t\tresized.connect(_fit_font)\n\t\tpressed.connect(callback)\n\t\tapply_result_scale(1.0, 1.0)\n\t\treturn self\n\n\tfunc _lip() -> float:\n\t\treturn (0.0 if kind == \"small\" else 5.0) * _scale\n\n\tfunc apply_result_scale(factor: float, dp: float) -> void:\n\t\t_scale = factor\n\t\t_dp = dp\n\t\t# Tastfläche nie unter 48 dp, auch wenn die Tafel stark verkleinert ist.\n\t\t# Die beiden Hauptknöpfe bleiben auch auf kleinen Telefonen höher als die Nebenreihe.\n\t\tvar floor_dp: float = 48.0 if kind == \"small\" else 54.0\n\t\tcustom_minimum_size = Vector2(48.0 * dp, maxf(floor_dp * dp, (48.0 if kind == \"small\" else 66.0) * factor))\n\t\t_wanted_font = KIT.font_size(17.0 if kind == \"small\" else 24.0, factor, dp, 13.0)\n\t\tvar pad: float = (10.0 if kind == \"small\" else 14.0) * factor\n\t\tvar icon_room: float = _icon_size() + 8.0 * factor if icon_kind != \"\" else 0.0\n\t\tfor state in [\"normal\", \"hover\", \"pressed\", \"focus\", \"disabled\", \"hover_pressed\"]:\n\t\t\tvar box := StyleBoxEmpty.new()\n\t\t\tbox.content_margin_left = pad + icon_room\n\t\t\tbox.content_margin_right = pad\n\t\t\tbox.content_margin_top = 2.0 * factor\n\t\t\tbox.content_margin_bottom = 2.0 * factor + _lip()\n\t\t\tadd_theme_stylebox_override(state, box)\n\t\t_fit_font()\n\t\t_plate.queue_redraw()\n\n\tfunc _icon_size() -> float:\n\t\treturn 30.0 * _scale\n\n\t## Der ganze Text bleibt lesbar: Die Schrift schrumpft, bis er in den Knopf passt.\n\tfunc _fit_font() -> void:\n\t\tvar font: Font = get_theme_font(\"font\")\n\t\tvar style: StyleBox = get_theme_stylebox(\"normal\")\n\t\tvar room: float = size.x - style.get_minimum_size().x\n\t\tvar fitted: int = _wanted_font\n\t\tif room > 8.0:\n\t\t\tvar floor_size: int = maxi(8, roundi(11.0 * _dp))\n\t\t\twhile fitted > floor_size and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fitted).x > room:\n\t\t\t\tfitted -= 1\n\t\tif get_theme_font_size(\"font_size\") != fitted:\n\t\t\tadd_theme_font_size_override(\"font_size\", fitted)\n\n\tfunc _draw_plate() -> void:\n\t\tvar held: bool = get_draw_mode() in [DRAW_PRESSED, DRAW_HOVER_PRESSED]\n\t\tvar lit: bool = get_draw_mode() == DRAW_HOVER or has_focus()\n\t\tvar lip: float = _lip()\n\t\tvar sink: float = lip * 0.7 if held else 0.0\n\t\tvar face := Rect2(Vector2(0, sink), Vector2(size.x, size.y - lip))\n\t\tvar radius: float = (12.0 if kind == \"small\" else 15.0) * _scale\n\t\tvar replacement: Texture2D = KIT.texture(\"button_\" + kind)\n\t\tif replacement != null:\n\t\t\t_plate.draw_texture_rect(replacement, Rect2(Vector2(0, sink), size - Vector2(0, sink)), false)\n\t\telse:\n\t\t\tvar top := Color(\"17386f\")\n\t\t\tvar bottom := Color(\"0b1f47\")\n\t\t\tvar rim := Color(0.45, 0.82, 1.0, 0.75)\n\t\t\tvar base := Color(\"06122c\")\n\t\t\tvar glow := Color(0.2, 0.6, 1.0, 0.0)\n\t\t\tif kind == \"primary\":\n\t\t\t\ttop = Color(\"ffe878\")\n\t\t\t\tbottom = Color(\"ffb21f\")\n\t\t\t\trim = Color(\"fff6c4\")\n\t\t\t\tbase = Color(\"a85a00\")\n\t\t\t\tglow = Color(1.0, 0.72, 0.1, 0.4)\n\t\t\telif kind == \"secondary\":\n\t\t\t\ttop = Color(\"3c8cff\")\n\t\t\t\tbottom = Color(\"143a9c\")\n\t\t\t\trim = Color(\"8fe0ff\")\n\t\t\t\tbase = Color(\"081c57\")\n\t\t\t\tglow = Color(0.25, 0.6, 1.0, 0.38)\n\t\t\tif lit:\n\t\t\t\ttop = top.lightened(0.12)\n\t\t\t\tbottom = bottom.lightened(0.1)\n\t\t\tif glow.a > 0.0:\n\t\t\t\tvar halo := StyleBoxFlat.new()\n\t\t\t\thalo.bg_color = Color(glow.r, glow.g, glow.b, 0.0)\n\t\t\t\thalo.set_corner_radius_all(roundi(radius))\n\t\t\t\thalo.shadow_color = glow\n\t\t\t\thalo.shadow_size = roundi(9.0 * _scale)\n\t\t\t\t_plate.draw_style_box(halo, Rect2(Vector2.ZERO, size))\n\t\t\tif lip > 0.0:\n\t\t\t\tKIT.draw_gradient_box(_plate, Rect2(Vector2(0, lip), face.size), radius, base, base.darkened(0.25))\n\t\t\tKIT.draw_gradient_box(_plate, face, radius, top, bottom, rim, maxf(1.0, 1.6 * _scale))\n\t\t\tvar inset: float = 3.0 * _scale\n\t\t\tKIT.draw_gradient_box(\n\t\t\t\t_plate, Rect2(face.position + Vector2(inset, inset), Vector2(face.size.x - inset * 2.0, face.size.y * 0.44)),\n\t\t\t\tradius - inset, Color(1, 1, 1, 0.34 if kind == \"primary\" else 0.2), Color(1, 1, 1, 0.02)\n\t\t\t)\n\t\tif icon_kind != \"\":\n\t\t\tvar font: Font = get_theme_font(\"font\")\n\t\t\tvar style: StyleBox = get_theme_stylebox(\"normal\")\n\t\t\tvar text_width: float = minf(\n\t\t\t\tfont.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, get_theme_font_size(\"font_size\")).x,\n\t\t\t\tsize.x - style.get_minimum_size().x\n\t\t\t)\n\t\t\tvar content_left: float = style.get_margin(SIDE_LEFT)\n\t\t\tvar content_width: float = size.x - style.get_minimum_size().x\n\t\t\tvar text_left: float = content_left + (content_width - text_width) * 0.5\n\t\t\tvar centre := Vector2(text_left - 8.0 * _scale - _icon_size() * 0.5, face.position.y + face.size.y * 0.5)\n\t\t\tKIT.draw_icon(_plate, icon_kind, centre, _icon_size())\n\n\n## Kleine Schlusszeile in Sperrschrift zwischen zwei feinen Linien.\nclass Tagline:\n\textends Control\n\tvar text: String = \"\"\n\tvar _scale: float = 1.0\n\tvar _dp: float = 1.0\n\n\tfunc setup(caption: String) -> Tagline:\n\t\tname = \"ResultCheer\"\n\t\ttext = caption\n\t\tmouse_filter = Control.MOUSE_FILTER_IGNORE\n\t\tsize_flags_horizontal = Control.SIZE_EXPAND_FILL\n\t\tresized.connect(queue_redraw)\n\t\tapply_result_scale(1.0, 1.0)\n\t\treturn self\n\n\tfunc apply_result_scale(factor: float, dp: float) -> void:\n\t\t_scale = factor\n\t\t_dp = dp\n\t\tcustom_minimum_size.y = maxf(14.0 * dp, 20.0 * factor)\n\t\tqueue_redraw()\n\n\tfunc result_height(_width: float) -> float:\n\t\treturn custom_minimum_size.y\n\n\tfunc _draw() -> void:\n\t\tvar font: Font = KIT.spaced_font()\n\t\tvar shown: String = text.to_upper()\n\t\tvar font_size: int = KIT.font_size(13.0, _scale, _dp, 10.0)\n\t\tvar room: float = size.x - 24.0 * _scale\n\t\tvar width: float = font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x\n\t\twhile width > room and font_size > 7:\n\t\t\tfont_size -= 1\n\t\t\twidth = font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x\n\t\tvar left: float = (size.x - width) * 0.5\n\t\tvar baseline: float = size.y * 0.5 + font_size * 0.36\n\t\tdraw_string_outline(font, Vector2(left, baseline), shown, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, maxi(1, roundi(3.0 * _scale)), Color(0.0, 0.03, 0.12, 0.75))\n\t\tdraw_string(font, Vector2(left, baseline), shown, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(\"d6eaff\"))\n\t\tvar gap: float = 10.0 * _scale\n\t\tvar rule := Color(0.72, 0.9, 1.0, 0.6)\n\t\tif left - gap > 6.0:\n\t\t\tdraw_line(Vector2(0, size.y * 0.5), Vector2(left - gap, size.y * 0.5), rule, maxf(1.0, 1.2 * _scale), true)\n\t\t\tdraw_line(Vector2(left + width + gap, size.y * 0.5), Vector2(size.x, size.y * 0.5), rule, maxf(1.0, 1.2 * _scale), true)\n"
+    },
+    "original_widget_source_commit": "dee508edc8798b39dd61e68742e6cdde2dffc910",
+    "engine_path": "/tmp/lumo-tools-20261129/Godot_v4.6.3-stable_linux.x86_64",
+    "commands": [
+      "--headless --editor --path /tmp/lumo-font-transition-diagnosis --import --quit",
+      "--headless --path /tmp/lumo-font-transition-diagnosis --script res://main.gd --",
+      "--headless --path /tmp/lumo-font-transition-diagnosis --script res://main.gd -- --native-size",
+      "--headless --path /tmp/lumo-font-transition-diagnosis --script res://main.gd -- --clear-result"
+    ],
+    "logs": {
+      "original": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\n\nINITIAL_WINDOW (64, 64)\nFONT_DIAG {\"labels\":[{\"base\":-1,\"font\":240,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@13\",\"text\":\"Gesamtzeit\"},{\"base\":-1,\"font\":260,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@14\",\"text\":\"01:20.000\"},{\"base\":-1,\"font\":240,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@19\",\"text\":\"Beste Runde\"},{\"base\":-1,\"font\":260,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@20\",\"text\":\"01:20.000\"},{\"base\":-1,\"font\":240,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@25\",\"text\":\"Sterne gesammelt\"},{\"base\":-1,\"font\":260,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@26\",\"text\":\"0\"},{\"base\":-1,\"font\":240,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@31\",\"text\":\"Belohnung\"},{\"base\":-1,\"font\":260,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@32\",\"text\":\"+3\"},{\"base\":-1,\"font\":240,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@37\",\"text\":\"Streckenpass · 0/3 Ziele\\nWähle deine Linie und erreiche das Ziel.\"},{\"base\":-1,\"font\":260,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@38\",\"text\":\"\"},{\"base\":-1,\"font\":200,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@Label@41\",\"text\":\"GESAMTWERTUNG · PUNKTE\"},{\"base\":-1,\"font\":220,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@43\",\"text\":\"1. Lumo  12  ← DU\"},{\"base\":-1,\"font\":220,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@44\",\"text\":\"2. Mika  10\"}],\"result_view\":true,\"stage\":\"before_transition\",\"ui_scale\":20.0,\"viewport\":\"(1280.0, 1280.0)\",\"window\":\"(64, 64)\"}\nFONT_DIAG {\"labels\":[{\"base\":240,\"font\":4800,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@13\",\"text\":\"Gesamtzeit\"},{\"base\":260,\"font\":5200,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@14\",\"text\":\"01:20.000\"},{\"base\":240,\"font\":4800,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@19\",\"text\":\"Beste Runde\"},{\"base\":260,\"font\":5200,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@20\",\"text\":\"01:20.000\"},{\"base\":240,\"font\":4800,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@25\",\"text\":\"Sterne gesammelt\"},{\"base\":260,\"font\":5200,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@26\",\"text\":\"0\"},{\"base\":240,\"font\":4800,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@31\",\"text\":\"Belohnung\"},{\"base\":260,\"font\":5200,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@32\",\"text\":\"+3\"},{\"base\":240,\"font\":4800,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@37\",\"text\":\"Streckenpass · 0/3 Ziele\\nWähle deine Linie und erreiche das Ziel.\"},{\"base\":260,\"font\":5200,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@38\",\"text\":\"\"},{\"base\":200,\"font\":4000,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@Label@41\",\"text\":\"GESAMTWERTUNG · PUNKTE\"},{\"base\":220,\"font\":4400,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@43\",\"text\":\"1. Lumo  12  ← DU\"},{\"base\":220,\"font\":4400,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@44\",\"text\":\"2. Mika  10\"}],\"result_view\":false,\"stage\":\"after_transition\",\"ui_scale\":20.0,\"viewport\":\"(1280.0, 1280.0)\",\"window\":\"(64, 64)\"}\nERROR: Condition \"mw > 4096\" is true. Returning: FontGlyph()\n   at: rasterize_bitmap (modules/text_server_adv/text_server_adv.cpp:1147)\n   GDScript backtrace (most recent call first):\n       [0] _apply_ui_scale (res://harness.gd:111)\n       [1] _apply_ui_scale (res://harness.gd:115)\n       [2] _apply_ui_scale (res://harness.gd:115)\n       [3] _apply_ui_scale (res://harness.gd:115)\n       [4] _apply_ui_scale (res://harness.gd:115)\n       [5] _apply_ui_scale (res://harness.gd:115)\n       [6] _apply_ui_scale (res://harness.gd:115)\n       [7] _apply_ui_scale (res://harness.gd:115)\n       [8] _apply_ui_scale (res://harness.gd:115)\n       [9] transition (res://harness.gd:88)\n       [10] _run (res://main.gd:17)\nERROR: Condition \"mw > 4096\" is true. Returning: FontGlyph()\n   at: rasterize_bitmap (modules/text_server_adv/text_server_adv.cpp:1147)\n   GDScript backtrace (most recent call first):\n       [0] _apply_ui_scale (res://harness.gd:111)\n       [1] _apply_ui_scale (res://harness.gd:115)\n       [2] _apply_ui_scale (res://harness.gd:115)\n       [3] _apply_ui_scale (res://harness.gd:115)\n       [4] _apply_ui_scale (res://harness.gd:115)\n       [5] _apply_ui_scale (res://harness.gd:115)\n       [6] _apply_ui_scale (res://harness.gd:115)\n       [7] _apply_ui_scale (res://harness.gd:115)\n       [8] _apply_ui_scale (res://harness.gd:115)\n       [9] transition (res://harness.gd:88)\n       [10] _run (res://main.gd:17)\n",
+      "native_window": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\n\nINITIAL_WINDOW (64, 64)\nFONT_DIAG {\"labels\":[{\"base\":-1,\"font\":22,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@13\",\"text\":\"Gesamtzeit\"},{\"base\":-1,\"font\":27,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@14\",\"text\":\"01:20.000\"},{\"base\":-1,\"font\":22,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@19\",\"text\":\"Beste Runde\"},{\"base\":-1,\"font\":27,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@20\",\"text\":\"01:20.000\"},{\"base\":-1,\"font\":22,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@25\",\"text\":\"Sterne gesammelt\"},{\"base\":-1,\"font\":27,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@26\",\"text\":\"0\"},{\"base\":-1,\"font\":22,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@31\",\"text\":\"Belohnung\"},{\"base\":-1,\"font\":27,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@32\",\"text\":\"+3\"},{\"base\":-1,\"font\":17,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@37\",\"text\":\"Streckenpass · 0/3 Ziele\\nWähle deine Linie und erreiche das Ziel.\"},{\"base\":-1,\"font\":27,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@38\",\"text\":\"\"},{\"base\":-1,\"font\":13,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@Label@41\",\"text\":\"GESAMTWERTUNG · PUNKTE\"},{\"base\":-1,\"font\":16,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@43\",\"text\":\"1. Lumo  12  ← DU\"},{\"base\":-1,\"font\":16,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@44\",\"text\":\"2. Mika  10\"}],\"result_view\":true,\"stage\":\"before_transition\",\"ui_scale\":1.0,\"viewport\":\"(1280.0, 720.0)\",\"window\":\"(1280, 720)\"}\nFONT_DIAG {\"labels\":[{\"base\":22,\"font\":22,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@13\",\"text\":\"Gesamtzeit\"},{\"base\":27,\"font\":27,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@14\",\"text\":\"01:20.000\"},{\"base\":22,\"font\":22,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@19\",\"text\":\"Beste Runde\"},{\"base\":27,\"font\":27,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@20\",\"text\":\"01:20.000\"},{\"base\":22,\"font\":22,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@25\",\"text\":\"Sterne gesammelt\"},{\"base\":27,\"font\":27,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@26\",\"text\":\"0\"},{\"base\":22,\"font\":22,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@31\",\"text\":\"Belohnung\"},{\"base\":27,\"font\":27,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@32\",\"text\":\"+3\"},{\"base\":17,\"font\":17,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@37\",\"text\":\"Streckenpass · 0/3 Ziele\\nWähle deine Linie und erreiche das Ziel.\"},{\"base\":27,\"font\":27,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@38\",\"text\":\"\"},{\"base\":13,\"font\":13,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@Label@41\",\"text\":\"GESAMTWERTUNG · PUNKTE\"},{\"base\":16,\"font\":16,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@43\",\"text\":\"1. Lumo  12  ← DU\"},{\"base\":16,\"font\":16,\"has_base\":true,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@44\",\"text\":\"2. Mika  10\"}],\"result_view\":false,\"stage\":\"after_transition\",\"ui_scale\":1.0,\"viewport\":\"(1280.0, 720.0)\",\"window\":\"(1280, 720)\"}\n",
+      "clear_owned_result": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\n\nINITIAL_WINDOW (64, 64)\nFONT_DIAG {\"labels\":[{\"base\":-1,\"font\":240,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@13\",\"text\":\"Gesamtzeit\"},{\"base\":-1,\"font\":260,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@16/@HBoxContainer@11/@Label@14\",\"text\":\"01:20.000\"},{\"base\":-1,\"font\":240,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@19\",\"text\":\"Beste Runde\"},{\"base\":-1,\"font\":260,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@22/@HBoxContainer@17/@Label@20\",\"text\":\"01:20.000\"},{\"base\":-1,\"font\":240,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@25\",\"text\":\"Sterne gesammelt\"},{\"base\":-1,\"font\":260,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@28/@HBoxContainer@23/@Label@26\",\"text\":\"0\"},{\"base\":-1,\"font\":240,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@31\",\"text\":\"Belohnung\"},{\"base\":-1,\"font\":260,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultStats/@PanelContainer@34/@HBoxContainer@29/@Label@32\",\"text\":\"+3\"},{\"base\":-1,\"font\":240,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@37\",\"text\":\"Streckenpass · 0/3 Ziele\\nWähle deine Linie und erreiche das Ziel.\"},{\"base\":-1,\"font\":260,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/TrackPassResult/@HBoxContainer@35/@Label@38\",\"text\":\"\"},{\"base\":-1,\"font\":200,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@Label@41\",\"text\":\"GESAMTWERTUNG · PUNKTE\"},{\"base\":-1,\"font\":220,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@43\",\"text\":\"1. Lumo  12  ← DU\"},{\"base\":-1,\"font\":220,\"has_base\":false,\"path\":\"/root/@Node@2/RaceSafeArea/@PanelContainer@4/@VBoxContainer@5/@ScrollContainer@8/@MarginContainer@9/@VBoxContainer@10/ResultCupStandings/@VBoxContainer@40/@GridContainer@42/@Label@44\",\"text\":\"2. Mika  10\"}],\"result_view\":true,\"stage\":\"before_transition\",\"ui_scale\":20.0,\"viewport\":\"(1280.0, 1280.0)\",\"window\":\"(64, 64)\"}\nFONT_DIAG {\"labels\":[],\"result_view\":false,\"stage\":\"after_transition\",\"ui_scale\":20.0,\"viewport\":\"(1280.0, 1280.0)\",\"window\":\"(64, 64)\"}\n"
+    }
+  },
+  "gates": {
+    "original_error_reproduced": true,
+    "cleared_result_no_engine_errors": true,
+    "native_window_no_engine_errors": true,
+    "full_modes_regression_reexecuted": false,
+    "production_code_modified": false
+  }
+}

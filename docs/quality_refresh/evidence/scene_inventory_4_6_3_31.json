@@ -1,0 +1,298 @@
+{
+  "scope": "isolated_actual_Godot_4_6_3_scene_inventory_contract",
+  "device_performance_measured": false,
+  "production_scene_measured": false,
+  "sources": {
+    "scripts/tests/kart_scene_render_inventory.gd": "0ade36e241be4900e32e2da7fce55c09df7161b0",
+    "scripts/tests/kart_scene_render_inventory_regression.gd": "3cc989b5433c55dc2c197fb1b170b202efb04ffe"
+  },
+  "engine_executable_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "log_sha256": "900bc5f30fa85bdfb185b4e1759fcabaf5c7665c2e2930a2de96a49c533c73a0",
+  "result": {
+    "checks": 31,
+    "failures": [],
+    "inventory": {
+      "active_environment": {
+        "camera_attributes_owner": "none",
+        "declared_reference_profile": {},
+        "owner": "none"
+      },
+      "builder_groups": [
+        {
+          "builder": "world/Decor_box",
+          "candidate_base_triangles_upper_bound": 36,
+          "candidate_instances": 3,
+          "candidate_nodes": 1,
+          "candidate_shadow_casting_nodes": 1,
+          "candidate_surface_slots": 1,
+          "mesh_nodes": 0,
+          "multimesh_nodes": 1,
+          "tree_visible_nodes": 1,
+          "unique_material_resources": 1,
+          "unique_mesh_resources": 1
+        },
+        {
+          "builder": "world/BoundsContainCamera",
+          "candidate_base_triangles_upper_bound": 12,
+          "candidate_instances": 1,
+          "candidate_nodes": 1,
+          "candidate_shadow_casting_nodes": 1,
+          "candidate_surface_slots": 1,
+          "mesh_nodes": 1,
+          "multimesh_nodes": 0,
+          "tree_visible_nodes": 1,
+          "unique_material_resources": 1,
+          "unique_mesh_resources": 1
+        },
+        {
+          "builder": "world/Front",
+          "candidate_base_triangles_upper_bound": 12,
+          "candidate_instances": 1,
+          "candidate_nodes": 1,
+          "candidate_shadow_casting_nodes": 1,
+          "candidate_surface_slots": 1,
+          "mesh_nodes": 1,
+          "multimesh_nodes": 0,
+          "tree_visible_nodes": 1,
+          "unique_material_resources": 1,
+          "unique_mesh_resources": 1
+        },
+        {
+          "builder": "world/IndexedTriangle",
+          "candidate_base_triangles_upper_bound": 1,
+          "candidate_instances": 1,
+          "candidate_nodes": 1,
+          "candidate_shadow_casting_nodes": 1,
+          "candidate_surface_slots": 1,
+          "mesh_nodes": 1,
+          "multimesh_nodes": 0,
+          "tree_visible_nodes": 1,
+          "unique_material_resources": 1,
+          "unique_mesh_resources": 1
+        },
+        {
+          "builder": "world/OnlyShadow",
+          "candidate_base_triangles_upper_bound": 0,
+          "candidate_instances": 0,
+          "candidate_nodes": 0,
+          "candidate_shadow_casting_nodes": 0,
+          "candidate_surface_slots": 0,
+          "mesh_nodes": 1,
+          "multimesh_nodes": 0,
+          "tree_visible_nodes": 1,
+          "unique_material_resources": 1,
+          "unique_mesh_resources": 1
+        },
+        {
+          "builder": "world/HiddenParent",
+          "candidate_base_triangles_upper_bound": 0,
+          "candidate_instances": 0,
+          "candidate_nodes": 0,
+          "candidate_shadow_casting_nodes": 0,
+          "candidate_surface_slots": 0,
+          "mesh_nodes": 1,
+          "multimesh_nodes": 0,
+          "tree_visible_nodes": 0,
+          "unique_material_resources": 1,
+          "unique_mesh_resources": 1
+        },
+        {
+          "builder": "world/OutsideRange",
+          "candidate_base_triangles_upper_bound": 0,
+          "candidate_instances": 0,
+          "candidate_nodes": 0,
+          "candidate_shadow_casting_nodes": 0,
+          "candidate_surface_slots": 0,
+          "mesh_nodes": 1,
+          "multimesh_nodes": 0,
+          "tree_visible_nodes": 1,
+          "unique_material_resources": 1,
+          "unique_mesh_resources": 1
+        },
+        {
+          "builder": "world/OtherLayer",
+          "candidate_base_triangles_upper_bound": 0,
+          "candidate_instances": 0,
+          "candidate_nodes": 0,
+          "candidate_shadow_casting_nodes": 0,
+          "candidate_surface_slots": 0,
+          "mesh_nodes": 1,
+          "multimesh_nodes": 0,
+          "tree_visible_nodes": 1,
+          "unique_material_resources": 1,
+          "unique_mesh_resources": 1
+        },
+        {
+          "builder": "world/Behind",
+          "candidate_base_triangles_upper_bound": 0,
+          "candidate_instances": 0,
+          "candidate_nodes": 0,
+          "candidate_shadow_casting_nodes": 0,
+          "candidate_surface_slots": 0,
+          "mesh_nodes": 1,
+          "multimesh_nodes": 0,
+          "tree_visible_nodes": 1,
+          "unique_material_resources": 1,
+          "unique_mesh_resources": 1
+        }
+      ],
+      "camera_cull_mask": 1,
+      "camera_path": "Camera",
+      "camera_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts": {
+        "candidate_base_triangles_upper_bound": 61,
+        "candidate_instances": 6,
+        "candidate_nodes": 4,
+        "candidate_surface_slots": 4,
+        "geometry_nodes": 10,
+        "mesh_nodes": 8,
+        "multimesh_nodes": 1,
+        "tree_visible_nodes": 9
+      },
+      "device_performance_measured": false,
+      "directional_lights": [],
+      "engine": {
+        "build": "official",
+        "hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+        "hex": 263683,
+        "major": 4,
+        "minor": 6,
+        "patch": 3,
+        "status": "stable",
+        "string": "4.6.3-stable (official)",
+        "timestamp": 0
+      },
+      "gpu_draw_attribution": false,
+      "gpu_timing_measured": false,
+      "largest_candidate_nodes": [
+        {
+          "base_triangles_upper_bound": 36,
+          "bounds_position": [
+            -2.0,
+            -0.5,
+            -10.5
+          ],
+          "bounds_size": [
+            4.0,
+            1.0,
+            1.0
+          ],
+          "builder": "world/Decor_box",
+          "distance_to_bounds_center_m": 10.0,
+          "instances": 3,
+          "kind": "multimesh",
+          "layer_mask": 1,
+          "mesh_resource": "",
+          "path": "World/Decor_box_(1, 0)",
+          "shadow_mode": 1,
+          "surfaces": 1,
+          "unique_active_materials": 1,
+          "unknown_primitive_surfaces": 0,
+          "visibility_range_begin_m": 0.0,
+          "visibility_range_end_m": 0.0
+        },
+        {
+          "base_triangles_upper_bound": 12,
+          "bounds_position": [
+            -200.0,
+            -200.0,
+            -200.0
+          ],
+          "bounds_size": [
+            400.0,
+            400.0,
+            400.0
+          ],
+          "builder": "world/BoundsContainCamera",
+          "distance_to_bounds_center_m": 0.0,
+          "instances": 1,
+          "kind": "mesh",
+          "layer_mask": 1,
+          "mesh_resource": "",
+          "path": "World/BoundsContainCamera",
+          "shadow_mode": 1,
+          "surfaces": 1,
+          "unique_active_materials": 1,
+          "unknown_primitive_surfaces": 0,
+          "visibility_range_begin_m": 0.0,
+          "visibility_range_end_m": 0.0
+        },
+        {
+          "base_triangles_upper_bound": 12,
+          "bounds_position": [
+            -0.5,
+            -0.5,
+            -10.5
+          ],
+          "bounds_size": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "builder": "world/Front",
+          "distance_to_bounds_center_m": 10.0,
+          "instances": 1,
+          "kind": "mesh",
+          "layer_mask": 1,
+          "mesh_resource": "",
+          "path": "World/Front",
+          "shadow_mode": 1,
+          "surfaces": 1,
+          "unique_active_materials": 1,
+          "unknown_primitive_surfaces": 0,
+          "visibility_range_begin_m": 0.0,
+          "visibility_range_end_m": 0.0
+        },
+        {
+          "base_triangles_upper_bound": 1,
+          "bounds_position": [
+            0.5,
+            0.0,
+            -5.0
+          ],
+          "bounds_size": [
+            1.0,
+            1.0,
+            1.00135803222656e-05
+          ],
+          "builder": "world/IndexedTriangle",
+          "distance_to_bounds_center_m": 5.12347078323364,
+          "instances": 1,
+          "kind": "mesh",
+          "layer_mask": 1,
+          "mesh_resource": "",
+          "path": "World/IndexedTriangle",
+          "shadow_mode": 1,
+          "surfaces": 1,
+          "unique_active_materials": 1,
+          "unknown_primitive_surfaces": 0,
+          "visibility_range_begin_m": 0.0,
+          "visibility_range_end_m": 0.0
+        }
+      ],
+      "limitations": [
+        "Conservative bounds candidates; renderer occlusion and visibility dependencies are not queried.",
+        "Base mesh triangles are upper bounds; the renderer may select automatic mesh LODs.",
+        "A MultiMesh bound includes every visible instance; this is not per-instance occlusion.",
+        "Material overlays, next passes and shadow passes are not estimated as draw calls.",
+        "Particles, labels and sprite geometry are counted separately without guessed triangle totals."
+      ],
+      "material_types": {
+        "StandardMaterial3D": 1
+      },
+      "other_geometry_node_types": {
+        "GPUParticles3D": 1
+      },
+      "reference_water_surfaces": [],
+      "renderer": "gl_compatibility",
+      "schema": 2,
+      "scope": "read_only_scene_at_captured_gameplay_pose",
+      "unique_material_resources": 1,
+      "unique_mesh_resources": 2
+    }
+  }
+}

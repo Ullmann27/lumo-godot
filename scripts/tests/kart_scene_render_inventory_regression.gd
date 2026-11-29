@@ -93,6 +93,52 @@ func _run() -> void:
 	_check(not INVENTORY._in_conservative_range(ranged, 8.0), "Outside the full distance margin is rejected")
 	ranged.visibility_range_end = 0.0
 	_check(INVENTORY._in_conservative_range(ranged, 1000.0), "Zero end range remains unlimited")
+	# Material/environment evidence comes from the live resources and retains
+	# override precedence. It does not evaluate a shader's fragment output.
+	var water_shader := Shader.new()
+	water_shader.code = "shader_type spatial; uniform vec4 deep_water : source_color = vec4(0.125, 0.25, 0.5, 1.0); uniform vec4 shallow_water : source_color = vec4(0.25, 0.5, 0.75, 1.0); uniform bool open_sea = false; void fragment() { ALBEDO = mix(deep_water.rgb, shallow_water.rgb, open_sea ? 0.25 : 0.5); }"
+	var water_material := ShaderMaterial.new()
+	water_material.shader = water_shader
+	water_material.set_shader_parameter("deep_water", Color(0.125, 0.25, 0.5, 1.0))
+	water_material.set_shader_parameter("shallow_water", Color(0.25, 0.5, 0.75, 1.0))
+	water_material.set_shader_parameter("open_sea", true)
+	_box(world, "ObservedWater", box, water_material, Vector3(-2.0, 0.0, -8.0))
+	var atmosphere := WorldEnvironment.new()
+	atmosphere.name = "WorldAtmosphere"
+	atmosphere.environment = Environment.new()
+	atmosphere.environment.tonemap_exposure = 0.73
+	world.add_child(atmosphere)
+	var sunlight := DirectionalLight3D.new()
+	sunlight.name = "ObservedSun"
+	sunlight.light_energy = 1.25
+	world.add_child(sunlight)
+	await process_frame
+	var material_state_before: Dictionary = _state(scene)
+	var observed: Dictionary = INVENTORY.capture(scene, world, camera)
+	_check(observed.reference_water_surfaces.size() == 1, "Only actual reference water uniforms select a water descriptor")
+	var water: Dictionary = observed.reference_water_surfaces[0]
+	_check(str(water.path).ends_with("ObservedWater") and water.material.shader_resource == water_shader.resource_path, "Material evidence retains its actual scene node and shader resource")
+	_check(water.material.water_uniforms.deep_water == [0.125, 0.25, 0.5, 1.0] and water.material.water_uniforms.open_sea == true, "Material overrides are serialized as actual numeric values")
+	_check(water.material.not_declared_as_uniforms.has("roughness") and water.material.not_declared_as_uniforms.has("specular"), "Shader constants are not invented as material uniforms")
+	_check(observed.active_environment.owner == "world" and is_equal_approx(float(observed.active_environment.properties.tonemap_exposure), 0.73), "World environment is recorded when the camera has no override")
+	_check(observed.directional_lights.size() == 1 and is_equal_approx(float(observed.directional_lights[0].properties.light_energy), 1.25), "Actual directional light energy is recorded")
+	_check(_state(scene) == material_state_before and water_material.get_shader_parameter("open_sea") == true and is_equal_approx(atmosphere.environment.tonemap_exposure, 0.73), "Material evidence leaves scene properties and live materials unchanged")
+	var camera_environment := Environment.new()
+	camera_environment.tonemap_exposure = 0.91
+	camera.environment = camera_environment
+	var camera_observed: Dictionary = INVENTORY._environment_profile(camera, world)
+	_check(camera_observed.owner == "camera" and is_equal_approx(float(camera_observed.properties.tonemap_exposure), 0.91), "Camera environment overrides WorldEnvironment evidence")
+	camera.environment = null
+	var fallback := Environment.new()
+	fallback.tonemap_exposure = 0.37
+	camera.get_world_3d().fallback_environment = fallback
+	atmosphere.environment = null
+	await process_frame
+	var fallback_observed: Dictionary = INVENTORY._environment_profile(camera, world)
+	_check(fallback_observed.owner == "fallback" and is_equal_approx(float(fallback_observed.properties.tonemap_exposure), 0.37), "Fallback environment is used only without camera or world environments")
+	var encoded: Variant = JSON.parse_string(JSON.stringify(observed))
+	_check(encoded is Dictionary and encoded.reference_water_surfaces[0].material.water_uniforms.deep_water is Array, "Evidence serializes to JSON without opaque Color strings")
+	camera.get_world_3d().fallback_environment = null
 	print("SCENE_INVENTORY_REGRESSION ", JSON.stringify({"checks": checks, "failures": failures, "inventory": report}))
 	scene.queue_free()
 	await process_frame
