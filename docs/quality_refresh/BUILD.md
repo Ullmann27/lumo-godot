@@ -62,7 +62,7 @@ Der Wrapper verlangt erfolgreichen Exit, den tatsächlichen PASS-Marker und ein 
 
 ### Bedeutung der Videos und Messwerte
 
-Die normalen Ganzrundenclips werden in unveränderter Rennkamera mit **15 Bildern pro simulierter Sekunde** erzeugt. Die Physik läuft dabei deterministisch mit 60 Simulationsschritten pro Sekunde. Software-Rendering kann dafür erheblich länger als Echtzeit brauchen. Die Videobildrate ist deshalb **kein Nachweis von 15 oder 60 FPS auf einem Gerät**.
+Die normalen Ganzrundenclips werden in unveränderter Rennkamera mit **15 Bildern pro simulierter Sekunde** erzeugt. Die Physik läuft dabei deterministisch mit 60 Simulationsschritten pro Sekunde. Software-Rendering kann dafür erheblich länger als Echtzeit brauchen. Die Videobildrate ist deshalb **kein Nachweis von 15 oder 60 FPS auf einem Gerät**. Beide ausgelieferten r2-MP4s sind **ohne Ton**; ffprobe bestätigt jeweils einen H.264-Videostream und keine Audiospur. Die Bildaufnahme und Dummy-Audioausgabe belegen keine hörbare Klangmischung.
 
 Jede PNG-Aufnahme erhält ein eigenes Frame-JSON mit tatsächlichen Pixelmaßen, Renderer, Grafikprofil, Kameratransform und Renderzählern. Gestellte Referenzvergleichsansichten werden von der durchgehenden Fahrt getrennt beschriftet. Original-PNGs werden zur Sichtprüfung nicht retuschiert. Renderzähler, manuell fortgeschrittene CPU-Skriptschritte und ein Headless-Durchlauf werden nicht als GPU-Bildzeiten ausgegeben.
 
@@ -113,3 +113,11 @@ Dieser Logger setzt `native_fps`, `gpu_frame_time` und `touch_latency` ausdrück
 Für die Geräteabnahme fehlen weiterhin die tatsächlich neue APK/PCK-Identität, der beobachtete Fold7-/Android-Stand, das gewählte Profil und die tatsächliche Renderauflösung sowie zugeordnete 3D-Framezeiten und Belastungsspitzen über längere Rennsitzungen. 60 FPS sind ein Ziel und wurden in diesem Auftrag nicht auf Fold7 gemessen. Auch native 4K-Aufnahmen sind noch nicht vorhanden.
 
 Die späteren Geräteeinträge müssen Quelle, APK-Version und SHA, PCK-SHA, Engine, Renderer, Profil, Auflösung, Strecke/Abschnitt und Messdauer zusammen nennen. Die vorhandenen `low`/`medium`/`high`/`ultra`-Profile und die Kartoption für leichte Grafik dürfen ihre Gefahrensignale und Spielregeln dabei nicht verändern. Ein Profilwechsel allein ist kein Leistungsnachweis.
+
+## Grenzen der vorhandenen Desktop-Frameprobe
+
+Der bestehende Prüfer `scripts/tests/kart_race_frame_sample.gd` (unveränderter Blob `8d86a91599dbc91144e5e754b9f8bb07645ddf43`) setzt `game.set_physics_process(false)`, platziert das Kart einmal und erfasst nach sieben Vorbereitungsframes 30 gezeichnete Frames. Seine Median-/p95-Zeiten und Draw-Calls gehören zur stationären Ansicht auf dem genannten Renderer. Sie belegen weder eine fahrende Rennsitzung noch native Android-/Fold7-Frameraten. Die manuell fortgeschriebenen CPU-Zeiten unserer Rennproben und die 15-fps-Videowiedergabe bleiben ebenso getrennt.
+
+## Vorbereiteter Vertrag für kohärente Fahrzeug-LODs
+
+Auf dem eigenen Flutter-Zweig ist unter Commit `f45ed26c74d4d450b7e81dac15625f6e94750af3` der neue `scripts/validate_driver_lod_families.py` mit 16 tatsächlichen lokalen Python-Vertragsproben gesichert. Er verlangt einen ausdrücklich geprüften SHA256 des separaten `lod_families.json`, die vollständige Menge von 14 Nahhüllen mit 28 Geometrie-LODs und konsistente tatsächliche GLB-/Bild-/Materialdaten. Ein einzelner Comet-Kandidat wird ausschließlich als Teilumfang protokolliert. Die reale 997-Comet-Dateigruppe bestand diesen Paketcheck; ihre Engine-Topologie-/LOD-Budget-/Bildabnahme ist davon unabhängig und noch offen. Der Exportpfad, Godot-Pin und die APK-Version wurden damit noch nicht geändert.

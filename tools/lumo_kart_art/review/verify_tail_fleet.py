@@ -56,14 +56,14 @@ def bounds_overlap(a, b, margin=EPSILON):
 def components(points, faces):
     """Recover shells through two-face edges, then check each shell's edges.
 
-    Render UV/normal seams are welded geometrically. Separate closed panels
+    Render UV/normal seams use identical delivered Float32 positions. Do not\n    round distinct vertices together: sub-micrometre inner-wall fans can otherwise\n    become a false four-face edge. Separate closed panels
     may touch at a four-face edge; that edge must not merge their interiors.
     An open or internally non-manifold connected shell remains rejected.
     """
     unique = {}
     welded = []
     for point in points:
-        key = tuple(round(value, 7) for value in point)
+        key = tuple(float(value) for value in point)
         welded.append(unique.setdefault(key, len(unique)))
     parent = list(range(len(faces)))
 
@@ -79,7 +79,7 @@ def components(points, faces):
         ids = [welded[v] for v in face]
         if len(set(ids)) != 3:
             continue
-        if (points[face[1]] - points[face[0]]).cross(points[face[2]] - points[face[0]]).length_squared < 1e-18:
+        if (points[face[1]] - points[face[0]]).cross(points[face[2]] - points[face[0]]).length_squared <= 0.0:
             continue
         valid.add(index)
         for a, b in zip(ids, ids[1:] + ids[:1]):
@@ -222,9 +222,11 @@ def verify_physical_support(sample, skin, geometry):
 
 
 def run(samples_path: Path, output_path: Path, require_body_clearance: bool = False,
-        require_physical_support: bool = False) -> bool:
+        require_physical_support: bool = False, require_closed_hulls: bool = False) -> bool:
     capture = json.loads((samples_path / "captures.json").read_text())
     failures = list(capture["failures"])
+    if require_closed_hulls and capture.get("vehicle_geometry_contract") != "unsnapped_gpu_triangles_v1":
+        raise ValueError("Closed visible hull validation requires actual unsnapped render vertices")
     if not capture["topology"]:
         raise ValueError("The capture contains no original Lumo skin")
     topology = capture["topology"][0]
@@ -278,8 +280,13 @@ def run(samples_path: Path, output_path: Path, require_body_clearance: bool = Fa
             points = transformed(local, piece["transform"])
             bounds = point_bounds(points)
             name = piece["node"].rsplit("/", 1)[-1]
-            if name.startswith("MeshyLOD0_") or (name in ("LOD0", "LOD1", "LOD2") and "/Shell_" in piece["node"]):
+            selected_hull = (name.startswith(("MeshyLOD0_", "MeshyLOD1_", "MeshyLOD2_"))
+                             or (name in ("LOD0", "LOD1", "LOD2") and "/Shell_" in piece["node"]))
+            if selected_hull:
                 selected_hulls += 1
+                if require_closed_hulls and (not shells or any(not shell["closed"] for shell in shells)):
+                    failures.append(sample["key"] + ": opened production hull is not a closed Float32 surface: "
+                                    + piece["node"])
             check_body = require_body_clearance and bounds_overlap(bounds, body_bounds, 0.02)
             if not bounds_overlap(bounds, tail_bounds, 0.12) and not check_body:
                 continue
@@ -362,10 +369,12 @@ def run(samples_path: Path, output_path: Path, require_body_clearance: bool = Fa
                           "body_intersections": sum(body_parts.values()), "contained_body_vertices": sum(body_contained.values()),
                           "body_parts": dict(body_parts)}), flush=True)
     report = {"status": "PASS" if not failures and results else "FAIL", "failures": failures,
-              "method": "Blender triangle BVH overlap on current visible Godot vehicle surfaces and evaluated original skinned tail, plus three-direction parity for tail vertices inside edge-connected closed vehicle components. Split render vertices are welded geometrically to 1e-7 metres. Self-check includes distal-tail triangles; the anatomical TailBase attachment is excluded from the free-tail/body test.",
+              "method": "Blender triangle BVH overlap on current visible Godot vehicle surfaces and evaluated original skinned tail, plus three-direction parity for tail vertices inside edge-connected closed vehicle components. Split render vertices are welded only when their delivered Float32 positions are identical; distinct inner-wall fans are never quantized together. Self-check includes distal-tail triangles; the anatomical TailBase attachment is excluded from the free-tail/body test.",
               "limits": "Open/non-manifold artistic meshes have no asserted solid interior; surface crossings are still checked. A vehicle component entirely enclosed by an open tail patch without any crossed surfaces is not a certified solid-volume test. Sampled vertex gap is not a conservative triangle-to-triangle clearance. Device performance and visible-animation review remain separate checks.",
               "full_body_clearance_checked": require_body_clearance,
               "physical_support_checked": require_physical_support,
+              "closed_production_hulls_required": require_closed_hulls,
+              "vehicle_geometry_contract": capture.get("vehicle_geometry_contract", "legacy_collision_triangles"),
               "physical_support_method": "When required, evaluated skin vertices are independently matched within 1e-5 m, then ray-tested along the actual sprung-body normal against captured visible cushion and pedal triangles. All intersections remain forbidden by the separate full-body test.",
               "body_contact_rule": "When enabled, all captured body and attachment surfaces are checked against every visible vehicle piece. Only hand/wrist/finger faces may grasp the mechanical SteeringWheel mesh. This does not exempt head, torso or limbs from that wheel.",
               "engine": capture["engine"], "designs": capture["designs"], "phases": capture["phases"],
@@ -384,6 +393,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=Path("/tmp/lumo-tail-fleet/report.json"))
     parser.add_argument("--require-body-clearance", action="store_true")
     parser.add_argument("--require-physical-support", action="store_true")
+    parser.add_argument("--require-closed-production-hulls", action="store_true")
     arguments = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     raise SystemExit(0 if run(arguments.samples, arguments.output, arguments.require_body_clearance,
-                             arguments.require_physical_support) else 1)
+                             arguments.require_physical_support, arguments.require_closed_production_hulls) else 1)

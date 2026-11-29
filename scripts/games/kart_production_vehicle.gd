@@ -38,6 +38,7 @@ const MESHY_CLOSE_MARGIN := Vector3(0.96, 0.96, 0.96)
 const MESHY_MATERIAL = preload("res://scripts/games/kart_meshy_material.gd")
 const DRIVER_FIT_BOUNDS = preload("res://scripts/games/kart_driver_fit_bounds.gd")
 const DRIVER_COCKPIT = preload("res://scripts/games/kart_driver_cockpit.gd")
+const VISIBLE_GEOMETRY = preload("res://scripts/games/kart_visible_geometry.gd")
 const DRIVER_LOD_FAMILY = preload("res://scripts/games/kart_driver_lod_family.gd")
 const LOD_HYSTERESIS := 2.0
 ## Lackart (matt/metallic/perlmutt), Startnummer und Fantasie-Aufkleber je Kart-Design.
@@ -59,6 +60,9 @@ var _pivot_bases: Array[Basis] = []
 var _rotor_bases: Array[Basis] = []
 var _steering_basis := Basis.IDENTITY
 var _materials: Dictionary = {}
+## Own dynamic finishes until all child mesh instances have released their RIDs.
+## Surface overrides alone are destroyed before the MeshInstance3D renderer base.
+var _owned_meshy_materials: Array[Material] = []
 var _brake_finish: StandardMaterial3D
 var _braking := -1.0
 var _near_distance := 16.0
@@ -459,7 +463,7 @@ func lod_family_evidence() -> Dictionary:
 			materials.append(material.get_instance_id() if material != null else 0)
 		members.append({"level": index, "path": str(visual.get_meta("source_path", "")),
 			"visible": visual.visible, "material_instance_ids": materials,
-			"triangles": visual.mesh.get_faces().size() / 3})
+			"triangles": VISIBLE_GEOMETRY.triangle_count(visual.mesh)})
 	var shown := 0
 	for member: Dictionary in members:
 		shown += int(bool(member.visible))
@@ -481,6 +485,7 @@ func _apply_meshy_paint(look: Dictionary, stock: Dictionary) -> void:
 		var original := meshy_close_mesh.mesh.surface_get_material(surface) as StandardMaterial3D
 		var paint: Material = MESHY_MATERIAL.create(original, factory, selected)
 		if paint != null:
+			_owned_meshy_materials.append(paint)
 			meshy_close_mesh.set_surface_override_material(surface, paint)
 
 

@@ -32,16 +32,16 @@ func _run() -> void:
     environment.environment.background_color = Color(0.14, 0.19, 0.25)
     environment.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     environment.environment.ambient_light_color = Color(0.82, 0.89, 1.0)
-    environment.environment.ambient_light_energy = 0.55
+    environment.environment.ambient_light_energy = 0.25
     stage.add_child(environment)
     var key_light := DirectionalLight3D.new()
     key_light.rotation_degrees = Vector3(-42.0, -32.0, 0.0)
-    key_light.light_energy = 0.9
+    key_light.light_energy = 0.65
     key_light.shadow_enabled = true
     stage.add_child(key_light)
     var fill := DirectionalLight3D.new()
     fill.rotation_degrees = Vector3(-25.0, 145.0, 0.0)
-    fill.light_energy = 0.32
+    fill.light_energy = 0.15
     stage.add_child(fill)
     var floor_mesh := MeshInstance3D.new()
     var plane := PlaneMesh.new()
@@ -106,6 +106,9 @@ func _run() -> void:
     report.store_string(JSON.stringify({"status": "CAPTURED_FOR_VISUAL_REVIEW" if failures.is_empty() else "FAIL",
         "scope": "Actual Godot production meshes and original evaluated driver; four fixed review cameras, including visible seat/pedal support. No gameplay or device-performance claim.",
         "engine": Engine.get_version_info().string, "display": DisplayServer.get_name(),
+        "review_lighting": {"revision": "driver_studio_balanced_r02",
+            "ambient_energy": 0.25, "key_energy": 0.65, "fill_energy": 0.15,
+            "reason": "Preserve visible white fur and inner-cockpit surface detail; original asset materials are unchanged."},
         "seat_sha256": FileAccess.get_sha256("res://scripts/games/kart_production_lumo_seat.gd"),
         "expected_images": expected_images, "samples": visual_rows, "failures": failures}, "\t"))
     report.close()
