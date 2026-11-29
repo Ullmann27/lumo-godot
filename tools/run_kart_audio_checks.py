@@ -102,6 +102,10 @@ def main() -> None:
             '[rendering]\nrenderer/rendering_method="gl_compatibility"\n', encoding='utf-8')
         run([engine, '--headless', '--audio-driver', 'Dummy', '--path', str(fixture),
              '--editor', '--import', '--quit'], fixture, out / 'import.log')
+        import_changes = [name for name, digest in bindings.items()
+                          if sha(fixture / name) != digest]
+        if import_changes:
+            raise RuntimeError(f'Clean import modified versioned audio inputs: {import_changes}')
         for script, marker in SCRIPTS.items():
             run([engine, '--headless', '--verbose', '--audio-driver', 'Dummy', '--path', str(fixture),
                  '--script', 'res://' + script], fixture,
@@ -126,6 +130,7 @@ def main() -> None:
         raise RuntimeError(f'Production sources changed during validation: {changed}')
     summary = {'engine': version, 'source_files': len(bindings),
                'production_sources_unchanged': True, 'native_mixer': 'PASS',
+               'imported_inputs_unchanged': True,
                'packed_mixer': 'PASS', 'sample_file_tests': 'PASS',
                'sample_file_test_count': int(sample_count.group(1)),
                'scope': 'Production audio scripts and samples; no full race, Android or subjective listening approval.'}

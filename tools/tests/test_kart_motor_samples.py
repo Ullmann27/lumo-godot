@@ -76,6 +76,30 @@ class KartMotorSamplesTest(unittest.TestCase):
         self.assertFalse(self.files["gear_up.wav"]["loop"])
         self.assertFalse(self.files["gear_down.wav"]["loop"])
 
+    def test_import_contract_preserves_pcm_and_stable_unique_uids(self) -> None:
+        uids = set()
+        alphabet = "abcdefghijklmnopqrstuvwxy012345678"
+        for name, metadata in self.files.items():
+            with self.subTest(file=name):
+                text = (MOTORS / (name + ".import")).read_text(encoding="utf-8")
+                values = dict(re.findall(r'^([^=\n]+)=(.*)$', text, flags=re.MULTILINE))
+                self.assertEqual(values['importer'], '"wav"')
+                self.assertEqual(values['type'], '"AudioStreamWAV"')
+                self.assertEqual(values['compress/mode'], '0')
+                for key in ('force/8_bit', 'force/max_rate', 'edit/trim', 'edit/normalize'):
+                    self.assertEqual(values[key], 'false', key)
+                self.assertEqual(values['edit/loop_mode'], '2' if metadata['loop'] else '1')
+                self.assertEqual(int(values['edit/loop_end']), len(self.decoded[name][3]))
+                uid = values['uid'].strip('"')
+                self.assertRegex(uid, r'^uid://[a-y0-8]{1,13}$')
+                self.assertNotIn(uid, uids)
+                uids.add(uid)
+                number = 0
+                for character in uid.removeprefix('uid://'):
+                    number = number * len(alphabet) + alphabet.index(character)
+                self.assertLessEqual(number, 0x7FFFFFFFFFFFFFFF)
+        self.assertEqual(len(uids), 50)
+
     def test_sources_have_concrete_free_licenses_and_byte_identity(self) -> None:
         self.assertGreaterEqual(len(self.sources), 5)
         for source_id, source in self.sources.items():

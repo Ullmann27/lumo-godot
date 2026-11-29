@@ -257,6 +257,24 @@ def write_audio(path: Path, audio: np.ndarray, loop: bool, source_ids: list[str]
     }
 
 
+def resource_uid(source_uri: str) -> str:
+    """Stable positive 63-bit UID in Godot 4.6's exact base-34 alphabet.
+
+    Godot intentionally excludes z and 9 for compatibility (resource_uid.cpp).
+    Namespacing the complete resource path keeps regeneration independent of
+    an editor cache and prevents the first import from modifying tracked files.
+    """
+    raw = hashlib.sha256(("lumo-kart-motor-v1:" + source_uri).encode("utf-8")).digest()
+    number = int.from_bytes(raw[:8], "big") & 0x7FFFFFFFFFFFFFFF
+    alphabet = "abcdefghijklmnopqrstuvwxy012345678"
+    encoded = ""
+    while True:
+        number, digit = divmod(number, len(alphabet))
+        encoded = alphabet[digit] + encoded
+        if number == 0:
+            return "uid://" + encoded
+
+
 def write_import_settings(path: Path, loop: bool, frames: int) -> None:
     """Keep Godot's imported data as PCM16 for the runtime tuning filters.
 
@@ -272,6 +290,7 @@ def write_import_settings(path: Path, loop: bool, frames: int) -> None:
         '[remap]\n\n'
         'importer="wav"\n'
         'type="AudioStreamWAV"\n'
+        f'uid="{resource_uid(source_uri)}"\n'
         f'path="{imported_uri}"\n\n'
         '[deps]\n\n'
         f'source_file="{source_uri}"\n'
