@@ -3,10 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
+uid="uid://cef0xe27f74kf"
+path="res://.godot/imported/blitz_lod1.glb-4a91127c9bec06c221d234d2f9513d4d.scn"
 
 [deps]
 
 source_file="res://assets/kart/production/meshy_lods/blitz_lod1.glb"
+dest_files=["res://.godot/imported/blitz_lod1.glb-4a91127c9bec06c221d234d2f9513d4d.scn"]
 
 [params]
 
@@ -26,6 +29,10 @@ meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
 import_script/path=""
 materials/extract=0
 materials/extract_format=0

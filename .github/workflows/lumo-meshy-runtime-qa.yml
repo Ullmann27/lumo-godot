@@ -1,11 +1,12 @@
 name: LUMO Meshy production runtime QA
 on:
   push:
-    branches: [asset/lumo-meshy-intake-20261123, fix/lumo-2077-driver-lod-qa-20261124]
+    branches: [asset/lumo-meshy-intake-20261123, fix/lumo-2077-driver-lod-qa-20261124, integration/lumo-fleet-audio-20261129]
     paths:
       - assets/kart/production/meshy/**
       - assets/kart/production/meshy_lods/**
       - tools/art/build_meshy_lods.py
+      - tools/art/validate_meshy_lods.py
       - assets/kart/production/garage/meshy_*.glb
       - scripts/games/kart_production_vehicle.gd
       - scripts/games/kart_garage_interior.gd
@@ -23,6 +24,7 @@ on:
       - assets/kart/production/meshy/**
       - assets/kart/production/meshy_lods/**
       - tools/art/build_meshy_lods.py
+      - tools/art/validate_meshy_lods.py
       - assets/kart/production/garage/meshy_*.glb
       - scripts/games/kart_catalog.gd
       - scripts/games/kart_island.gd
@@ -73,7 +75,9 @@ jobs:
         run: |
           set -euo pipefail
           godot --headless --single-threaded-scene --path . --editor --import --quit > meshy-proof/import.log 2>&1
-          ! grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' meshy-proof/import.log
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' meshy-proof/import.log; then
+            exit 1
+          fi
           python3 tools/validate_project.py | tee meshy-proof/validator.log
       - name: Verify complete driver roster and all 27 imported LOD source files
         shell: bash

@@ -3,10 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
+uid="uid://djvrra82aeyhq"
+path="res://.godot/imported/stella_lod1.glb-aa9f13618ea09e2510627205e5f2333d.scn"
 
 [deps]
 
 source_file="res://assets/kart/production/meshy_lods/stella_lod1.glb"
+dest_files=["res://.godot/imported/stella_lod1.glb-aa9f13618ea09e2510627205e5f2333d.scn"]
 
 [params]
 
@@ -26,6 +29,10 @@ meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
 import_script/path=""
 materials/extract=0
 materials/extract_format=0

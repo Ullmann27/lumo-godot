@@ -3,10 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
+uid="uid://cw381fet0gvrc"
+path="res://.godot/imported/gecko_velo_lod1.glb-00b5ed0c221ee2db3503fd35309e7fce.scn"
 
 [deps]
 
 source_file="res://assets/kart/production/meshy_lods/gecko_velo_lod1.glb"
+dest_files=["res://.godot/imported/gecko_velo_lod1.glb-00b5ed0c221ee2db3503fd35309e7fce.scn"]
 
 [params]
 
@@ -26,6 +29,10 @@ meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
 import_script/path=""
 materials/extract=0
 materials/extract_format=0

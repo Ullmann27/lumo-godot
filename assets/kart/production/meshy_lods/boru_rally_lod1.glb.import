@@ -3,10 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
+uid="uid://bqtx2h7o7x1ce"
+path="res://.godot/imported/boru_rally_lod1.glb-3e4c4cb21c6b322a0e0c9616bec646fa.scn"
 
 [deps]
 
 source_file="res://assets/kart/production/meshy_lods/boru_rally_lod1.glb"
+dest_files=["res://.godot/imported/boru_rally_lod1.glb-3e4c4cb21c6b322a0e0c9616bec646fa.scn"]
 
 [params]
 
@@ -26,6 +29,10 @@ meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
 import_script/path=""
 materials/extract=0
 materials/extract_format=0

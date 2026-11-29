@@ -77,18 +77,27 @@ jobs:
           test "$(godot --version)" = 4.6.3.stable.official.7d41c59c4
           python3 production/tools/art/validate_meshy_lods.py --repo "$GITHUB_WORKSPACE/production" --report "$RUNNER_TEMP/fleet-proof/binary-validation.json"
           timeout 600s godot --headless --single-threaded-scene --path "$GITHUB_WORKSPACE/production" --editor --import --quit > "$RUNNER_TEMP/fleet-proof/import.log" 2>&1
-          ! grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed' "$RUNNER_TEMP/fleet-proof/import.log"
+          if grep -nE 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/fleet-proof/import.log"; then
+            printf '%s\n' 'Godot import reported an error.' >&2
+            exit 1
+          fi
           cp harness/scripts/tests/kart_nextgen_fleet_capture.gd production/scripts/tests/kart_nextgen_fleet_capture.gd
           sha256sum production/scripts/tests/kart_nextgen_fleet_capture.gd > "$RUNNER_TEMP/fleet-proof/HARNESS-SHA256.txt"
           timeout 90s godot --headless --path "$GITHUB_WORKSPACE/production" --check-only --script res://scripts/tests/kart_nextgen_fleet_capture.gd > "$RUNNER_TEMP/fleet-proof/parse.log" 2>&1
-          ! grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|ERROR:' "$RUNNER_TEMP/fleet-proof/parse.log"
+          if grep -nE 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/fleet-proof/parse.log"; then
+            printf '%s\n' 'Godot capture parser reported an error.' >&2
+            exit 1
+          fi
       - name: Check actual LOD families, material ownership and production mechanics
         shell: bash
         run: |
           set -euo pipefail
           for probe in kart_meshy_assets_regression kart_production_vehicle_regression kart_fleet_regression; do
             timeout 600s godot --headless --single-threaded-scene --path "$GITHUB_WORKSPACE/production" --script "res://scripts/tests/$probe.gd" > "$RUNNER_TEMP/fleet-proof/$probe.log" 2>&1
-            ! grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/fleet-proof/$probe.log"
+            if grep -nE 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/fleet-proof/$probe.log"; then
+              printf '%s\n' "Godot regression $probe reported an error." >&2
+              exit 1
+            fi
             grep -E '\[(MeshyKart|ProductionKart|KartFleet)\] PASS' "$RUNNER_TEMP/fleet-proof/$probe.log"
           done
           cp production/evidence/lumo_kart_runtime/karts/runtime_contract.json "$RUNNER_TEMP/fleet-proof/runtime_contract.json"
@@ -98,7 +107,10 @@ jobs:
           set -euo pipefail
           HARNESS_REVISION=$(git -C harness rev-parse HEAD)
           timeout 600s xvfb-run -a -s '-screen 0 1280x1024x24' godot --path "$GITHUB_WORKSPACE/production" --audio-driver Dummy --rendering-method gl_compatibility --single-threaded-scene --script res://scripts/tests/kart_nextgen_fleet_capture.gd -- --output-dir="$RUNNER_TEMP/fleet-proof/captures" --source-sha="$PRODUCT_REVISION" --harness-sha="$HARNESS_REVISION" > "$RUNNER_TEMP/fleet-proof/render.log" 2>&1
-          ! grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/fleet-proof/render.log"
+          if grep -nE 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/fleet-proof/render.log"; then
+            printf '%s\n' 'Godot fleet renderer reported an error.' >&2
+            exit 1
+          fi
           grep -F '[NextGenFleet] PASS designs=24 captures=120 backgrounds=3' "$RUNNER_TEMP/fleet-proof/render.log"
       - name: Verify coverage, frozen poses, real rasters and exact source blobs
         shell: bash
