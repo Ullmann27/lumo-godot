@@ -498,6 +498,14 @@ static func _coast_section(world, data: Dictionary, d: float, side: float) -> Ar
 	var ridge: float = 0.0 if civic else (12.0 + 7.0 * sin(d * 0.009 + 0.6)) * smoothstep(8.0, 30.0, room)
 	if side > 0.0:
 		ridge *= 0.14
+	var before: Vector3 = world.forward(d - 18.0)
+	var after: Vector3 = world.forward(d + 18.0)
+	var turn: float = before.cross(after).dot(Vector3.UP)
+	var angle: float = acos(clampf(before.dot(after), -1.0, 1.0))
+	if turn * side < 0.0:
+		# A low inside island preserves sight across both hairpins; mountain
+		# mass belongs behind the outer barrier, not in the next braking view.
+		ridge *= 1.0 - smoothstep(0.12, 0.65, angle)
 	var road_y: float = world.position_at(d).y
 	var sea: float = float(data.sea_level)
 	var offsets: Array[float] = [inner, plateau, plateau + room * 0.36,
@@ -609,11 +617,14 @@ static func _apex(world, data: Dictionary) -> void:
 		if _inside_cut(d, _cuts(data)):
 			continue
 		var half: float = world.road_width_at(d) * 0.5
-		for side: float in [-1.0, 1.0]:
-			var base: Vector3 = world.position_at(d, side * (half - 0.3))
-			var height: float = maxf(base.y - sea, 1.0)
-			world._prop("box", Vector3(base.x, sea + height * 0.5, base.z), Vector3(2.1, height, 2.5), STONE)
-			world._prop("box", base - Vector3.UP * 0.65, Vector3(4.1, 1.1, 3.6), Color("d9cdb5"), world.frame(d))
+		if not _ground_at(data, d):
+			# Only the elevated sea crossing needs visible structural piers.
+			# The continuous land sections no longer draw buried support rows.
+			for side: float in [-1.0, 1.0]:
+				var base: Vector3 = world.position_at(d, side * (half - 0.3))
+				var height: float = maxf(base.y - sea, 1.0)
+				world._prop("box", Vector3(base.x, sea + height * 0.5, base.z), Vector3(2.1, height, 2.5), STONE)
+				world._prop("box", base - Vector3.UP * 0.65, Vector3(4.1, 1.1, 3.6), Color("d9cdb5"), world.frame(d))
 		if index % 2 == 0:
 			var side: float = -1.0 if index % 4 == 0 else 1.0
 			if _ground_at(data, d):
@@ -1252,6 +1263,16 @@ static func _finish_reference_materials(world) -> void:
 	cliff.set_shader_parameter("strata_strength", 0.095)
 	var turf := ShaderMaterial.new()
 	turf.shader = TURF
+	var leaves: StandardMaterial3D = _material(Color.WHITE, 0.90)
+	leaves.vertex_color_use_as_albedo = true
+	leaves.vertex_color_is_srgb = true
+	leaves.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var crystal: StandardMaterial3D = _material(Color.WHITE, 0.29, 0.08)
+	crystal.vertex_color_use_as_albedo = true
+	crystal.vertex_color_is_srgb = true
+	crystal.emission_enabled = true
+	crystal.emission = Color("39c4d2")
+	crystal.emission_energy_multiplier = 0.28
 	var tiny_instances: int = 0
 	for child: Node in world.get_children():
 		if not child is MultiMeshInstance3D:
@@ -1261,6 +1282,12 @@ static func _finish_reference_materials(world) -> void:
 			node.material_override = cliff
 		elif str(node.name).begins_with("Decor_reference_cliff_turf"):
 			node.material_override = turf
+		elif str(node.name).begins_with("Decor_reference_palm_frond"):
+			node.material_override = leaves
+		elif str(node.name).begins_with("Decor_crystal") and str(world.track_id) == "tiefenrausch":
+			# Opaque faceted gems retain real light and shadow; an unshaded glow
+			# material previously erased all visible three-dimensional facets.
+			node.material_override = crystal
 		elif str(node.name).begins_with("Decor_reference_small_globe"):
 			tiny_instances += node.multimesh.instance_count
 	world.set_meta("reference_small_globe_budget", {"instances": tiny_instances,
