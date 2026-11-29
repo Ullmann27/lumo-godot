@@ -8,6 +8,7 @@ const STONE_SHADER = preload("res://assets/shaders/kart_reference_stone.gdshader
 const BAY_VISUALS = preload("res://scripts/games/kart_reference_bay_visuals.gd")
 const MOUNTAIN = preload("res://scripts/games/kart_reference_mountain_world.gd")
 const CAVERN_CLOSURE = preload("res://scripts/games/kart_reference_cavern_closure.gd")
+const SETTLEMENTS = preload("res://scripts/games/kart_reference_settlements.gd")
 const ARCHITECTURE = preload("res://scripts/games/kart_reference_architecture.gd")
 const LIGHTING = preload("res://scripts/games/kart_reference_light_profile.gd")
 const WATER = preload("res://assets/shaders/kart_reference_water.gdshader")
@@ -341,6 +342,8 @@ static func _water(world, center: Vector3, size: Vector2, label: String) -> void
 	material.shader = WATER
 	material.set_shader_parameter("deep_water", Color("07577f"))
 	material.set_shader_parameter("shallow_water", Color("13a5bb"))
+	material.set_shader_parameter("open_sea", str(world.track_id) == "apex_lagune")
+	node.set_meta("reference_water_surface", "open_sea" if str(world.track_id) == "apex_lagune" else "quiet_mine_water")
 	node.material_override = material
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	world.add_child(node)
@@ -638,23 +641,11 @@ static func _apex(world, data: Dictionary) -> void:
 	for d: float in [18.0, 48.0, 78.0, float(data.segment_ends[16]) + 30.0,
 			float(data.segment_ends[18]) - 90.0]:
 		_grandstand(world, d, -1.0)
-	for index in range(14):
-		var d: float = float(data.length) * (float(index) + 0.35) / 14.0
-		if not _ground_at(data, d):
-			continue
-		var lateral: float = -38.0 - float(index % 2) * 9.0
-		var at: Vector3 = world.position_at(d, lateral)
-		if not world._near_road(at, 29.0):
-			var section: Array[Vector3] = _coast_section(world, data, d, -1.0)
-			at.y = world.position_at(d).y + 3.0
-			for point: Vector3 in section:
-				at.y = maxf(at.y, point.y + 1.1)
-			_island_cliff(world, at, 24.0)
-			var forward: Vector3 = world.forward(d)
-			forward.y = 0.0
-			var upright := Basis.looking_at(forward.normalized(), Vector3.UP)
-			_villa(world, at + Vector3.UP * 0.05, upright, index)
-			_palm(world, at + upright.x * 10.0 + upright.z * 3.0, 1.05)
+	var sample_coast: Callable = func(d: float, lateral: float) -> Vector3:
+		return _coast_placement(world, data, d, lateral)
+	var supported_coast: Callable = func(d: float) -> bool:
+		return _ground_at(data, d)
+	SETTLEMENTS.build(world, data, sample_coast, supported_coast)
 	_lighthouse(world, world.position_at(float(data.segment_ends[8]), -85.0))
 	_waterworks(world, data.water_window)
 	_fire_ring(world, data.shark_bay)
