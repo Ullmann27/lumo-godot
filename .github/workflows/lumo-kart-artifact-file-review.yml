@@ -19,17 +19,11 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - { fixture: comet_13b, file: cockpit }
-          - { fixture: comet_13b, file: rear }
-          - { fixture: comet_13b, file: lod1_side }
-          - { fixture: comet_13b, file: lod2_side }
-          - { fixture: water_03016, file: report }
-          - { fixture: water_03016, file: active }
-          - { fixture: water_03016, file: active_frame }
-          - { fixture: water_03016, file: clear }
-          - { fixture: water_03016, file: clear_frame }
-          - { fixture: water_03016, file: boost }
-          - { fixture: water_03016, file: boost_frame }
+          - { fixture: mine_81b, file: race }
+          - { fixture: mine_81b, file: world }
+          - { fixture: mine_81b, file: visibility }
+          - { fixture: mine_81b, file: rhythm }
+          - { fixture: mine_81b, file: source }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
