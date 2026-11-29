@@ -179,6 +179,62 @@ def prepare_cutters(spec, material_count):
     return result
 
 
+def separate_inner_wall_pinches(obj, liner_index, export_inverse=None):
+    """Separate coincident inner-wall fans without moving the painted exterior.
+
+    Blender's non-manifold Solidify can close a very sharp join with two
+    indexed, manifold inner fans at the same coordinates. Float32 export then
+    turns those into a geometric four-face edge. A 20-micrometre inward
+    separation preserves the outer skin and the four-millimetre wall while
+    giving each closed fan an unambiguous physical boundary.
+    """
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.verts.ensure_lookup_table()
+    bm.normal_update()
+    groups = {}
+    for vertex in bm.verts:
+        key = (np.asarray(tuple(export_inverse @ vertex.co), dtype="<f4").tobytes()
+               if export_inverse is not None else tuple(round(float(value), 7) for value in vertex.co))
+        groups.setdefault(key, []).append(vertex)
+    moved = 0
+    maximum = 0.0
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        directions = []
+        for vertex in group:
+            if any(face.material_index != liner_index for face in vertex.link_faces):
+                continue
+            direction = vertex.normal.copy()
+            if direction.length_squared < 1e-12:
+                face = max(vertex.link_faces, key=lambda face: face.calc_area(), default=None)
+                if face is None:
+                    raise ValueError("Isolated inner-wall vertex")
+                direction = face.normal.copy()
+            direction.normalize()
+            # Equal directions would keep an accidental duplicate coincident.
+            # Use the local fan's centre to distinguish that rare seam.
+            if any(direction.dot(previous) > 0.999 for previous in directions):
+                centre = sum((edge.other_vert(vertex).co for edge in vertex.link_edges), Vector()) / len(vertex.link_edges)
+                alternate = centre - vertex.co
+                alternate -= direction * alternate.dot(direction)
+                if alternate.length_squared > 1e-12:
+                    direction = (direction + alternate.normalized() * 0.25).normalized()
+            directions.append(direction)
+            displacement = direction * (0.00002 * (1 + len(directions) * 0.1))
+            if displacement.length > 0.0001:
+                raise ValueError("Inner-wall export separation exceeds 0.1 millimetres")
+            vertex.co += displacement
+            maximum = max(maximum, displacement.length)
+            moved += 1
+    bm.normal_update()
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.update()
+    return {"inner_pinch_vertices_separated": moved, "maximum_inner_separation_m": maximum}
+
+
 def finish_passage(obj, cutters, liner_index, thin_panel):
     bpy.context.view_layer.objects.active = obj
     if thin_panel:
@@ -197,7 +253,9 @@ def finish_passage(obj, cutters, liner_index, thin_panel):
         modifier.material_offset = liner_index + 1
         modifier.material_offset_rim = liner_index + 1
         bpy.ops.object.modifier_apply(modifier=modifier.name)
+        inner_separation = separate_inner_wall_pinches(obj, liner_index)
     else:
+        inner_separation = {"inner_pinch_vertices_separated": 0, "maximum_inner_separation_m": 0.0}
         for cutter in cutters:
             modifier = obj.modifiers.new("Physical driver passage", "BOOLEAN")
             modifier.operation = "DIFFERENCE"
@@ -239,6 +297,7 @@ def finish_passage(obj, cutters, liner_index, thin_panel):
     status = mesh_topology(obj)
     if status["boundary_edges"] or status["nonmanifold_edges"]:
         raise ValueError("Passage has unclosed or non-manifold edges: " + json.dumps(status))
+    status.update(inner_separation)
     return status
 
 
@@ -282,6 +341,7 @@ def tangents(positions, normals, uv, indices):
 
 
 def export_mesh(obj, original_triangles, original_normals, transform, uv_count, liner_index):
+    quantized_separation = separate_inner_wall_pinches(obj, liner_index, transform.inverted())
     mesh = obj.data
     mesh.calc_loop_triangles()
     source_points = [point for triangle in original_triangles for point in triangle]
@@ -345,7 +405,8 @@ def export_mesh(obj, original_triangles, original_normals, transform, uv_count, 
         if np.any(np.abs(tangent_lengths - 1.0) > 0.0001) or np.any(orthogonality > 0.0001):
             raise ValueError("Delivered tangents do not form a valid surface frame")
         output.append({"attributes": attributes, "indices": group["indices"], "material": material})
-    return output, {"repaired_source_or_generated_corner_normals": repaired_normals,
+    return output, {"quantized_inner_wall_separation": quantized_separation,
+                    "repaired_source_or_generated_corner_normals": repaired_normals,
                     "finite_attributes": True, "unit_normals": True,
                     "unit_orthogonal_tangents": True}
 

@@ -3,8 +3,8 @@ extends RefCounted
 ## Positions the existing adapter and solves only leg and tail joint angles.
 ## The authored actor, skeleton proportions, clips and chassis remain unchanged.
 
-## From the kart's DriverSeat marker (top of the seat cushion) to the adapter
-## origin: Lumo's hip joints end up 6.5 cm above the cushion, pelvis centred.
+## The authored DriverSeat marker supplies the nominal adapter placement.
+## The visible cushion is fitted separately to the evaluated buttock skin.
 const SEAT_TO_ADAPTER := Vector3(0.0, -0.637, 0.052)
 ## Pedal contact inside the footwell, in Coachwork space (see build_karts.py).
 const PEDAL_SUPPORT := Vector3(0.15, 0.2295, -0.40)
@@ -153,9 +153,26 @@ func _install_physical_supports(vehicle: Node3D) -> bool:
 		return false
 	_read_skin_poses()
 	var to_kart := kart.global_transform.affine_inverse() * skeleton.global_transform
+	var hips := (to_kart * skeleton.get_bone_global_pose(_legs[0][0]).origin
+		+ to_kart * skeleton.get_bone_global_pose(_legs[1][0]).origin) * 0.5
+	var knees := (to_kart * skeleton.get_bone_global_pose(_legs[0][1]).origin
+		+ to_kart * skeleton.get_bone_global_pose(_legs[1][1]).origin) * 0.5
+	var thigh_axis := knees - hips
+	if thigh_axis.length_squared() < 0.0001:
+		return false
+	# The original buttocks are largely weighted to Thigh.L/Thigh.R and
+	# blend a little with TailBase. Root/SpineLower alone samples the waist.
+	# Keep the proximal upper leg; a bent knee must not set the seat height.
+	var proximal: Array = []
 	var low := INF
 	for record: Dictionary in _pelvis_support_samples:
-		low = minf(low, (to_kart * _skin_point(record)).y)
+		var point := to_kart * _skin_point(record)
+		var along := (point - hips).dot(thigh_axis) / thigh_axis.length_squared()
+		if along > 0.70:
+			continue
+		proximal.append(record)
+		low = minf(low, point.y)
+	_pelvis_support_samples = proximal
 	var selected: Array = []
 	var center := Vector3.ZERO
 	for record: Dictionary in _pelvis_support_samples:
@@ -167,6 +184,9 @@ func _install_physical_supports(vehicle: Node3D) -> bool:
 		return false
 	_pelvis_support_samples = selected
 	center /= float(selected.size())
+	# Vertex density differs across the two halves of the original mesh.
+	# The real hip midpoint keeps the cushion centred beneath both buttocks.
+	center.x = hips.x
 	center.y = low - SEAT_CLEARANCE
 	var bounds_min := Vector3.INF
 	var bounds_max := -Vector3.INF
@@ -184,7 +204,7 @@ func _install_physical_supports(vehicle: Node3D) -> bool:
 	var distance: float = contact.seat.distance_m
 	seat_contact_error = absf(distance - SEAT_CLEARANCE)
 	seat_contact_verified = is_finite(distance) and distance >= 0.0 and seat_contact_error < 0.003
-	return true
+	return seat_contact_verified
 
 
 func _capture_pelvis_support_samples() -> void:
@@ -205,8 +225,9 @@ func _capture_pelvis_support_samples() -> void:
 			bones.append(bone)
 			binds.append(mesh.skin.get_bind_pose(bind))
 			var label := skeleton.get_bone_name(bone)
-			pelvis.append(label in ["Root", "SpineLower"])
-			tail.append(label.begins_with("Tail"))
+			pelvis.append(label in ["Root", "Pelvis", "SpineLower", "Thigh.L", "Thigh.R"])
+			# TailBase blending is part of the anatomical rump, not free fur.
+			tail.append(label.begins_with("Tail") and label != "TailBase")
 		for surface: int in range(mesh.mesh.get_surface_count()):
 			var arrays := mesh.mesh.surface_get_arrays(surface)
 			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
@@ -224,7 +245,7 @@ func _capture_pelvis_support_samples() -> void:
 						pelvis_weight += weights[offset]
 					if tail[joints[offset]]:
 						tail_weight += weights[offset]
-				if pelvis_weight < 0.49 or tail_weight > 0.05:
+				if pelvis_weight < 0.65 or tail_weight > 0.05:
 					continue
 				var record := {"bones": PackedInt32Array(),
 					"points": PackedVector3Array(), "weights": PackedFloat32Array()}

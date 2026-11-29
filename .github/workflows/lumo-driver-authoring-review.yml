@@ -1,9 +1,16 @@
-name: LUMO isolated Comet driver authoring review
+name: LUMO isolated driver and coherent LOD authoring review
 
 on:
   push:
-    branches: [review/lumo-driver-authoring-r02-20261129]
+    branches: [review/lumo-driver-authoring-r02-20261129, review/lumo-driver-fleet-r02-20261129]
   workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Comet review or all 24 designs after its visual gate'
+        required: true
+        default: comet
+        type: choice
+        options: [comet, fleet]
 
 permissions:
   contents: read
@@ -19,9 +26,13 @@ env:
   LUMO_INSTALL_BLENDER: '0'
 
 jobs:
-  comet-review:
+  driver-review:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON((github.ref == 'refs/heads/review/lumo-driver-fleet-r02-20261129' || (github.event_name == 'workflow_dispatch' && inputs.scope == 'fleet')) && '["comet-platform","glider-platform","turbo-platform"]' || '["comet-review"]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,29 +43,43 @@ jobs:
             tools/quality_refresh/run_driver_authoring.py \
             tools/lumo_kart_art/review/build_driver_clearance_spec.py \
             tools/lumo_kart_art/review/build_tail_passage.py \
+            tools/lumo_kart_art/review/build_driver_lod_family.py \
             tools/lumo_kart_art/review/gltf_mesh_geometry.py \
             tools/lumo_kart_art/review/verify_tail_passage_export.py \
             tools/lumo_kart_art/review/verify_tail_fleet.py \
-            tools/lumo_kart_art/review/test_tail_fleet_geometry.py
+            tools/lumo_kart_art/review/test_tail_fleet_geometry.py \
+            tools/lumo_kart_art/review/test_driver_support_geometry.py
       - name: Prepare pinned Godot and display dependencies
         run: bash tools/quality_refresh/setup_ci.sh
       - name: Install the exact measured Blender version
         run: |
           python3 tools/quality_refresh/run_driver_authoring.py --install-blender \
             --output "$GITHUB_WORKSPACE/quality-proof/driver-authoring"
-      - name: Author and inspect only Comet before expanding to the fleet
+      - name: Select the exact authorized design matrix
+        env:
+          REVIEW_GROUP: ${{ matrix.group }}
+        run: |
+          case "$REVIEW_GROUP" in
+            comet-review) designs=comet ;;
+            comet-platform) designs=comet,boru_rally,nala_comet,zuri_volt,terra,koloss,kupferpfeil,duenenspur,schneewacht,mooslaeufer,werkmeister ;;
+            glider-platform) designs=glider,gecko_velo,noa_tide,iva_aurora,kristallfalter,hafenflitzer,wolkenkurier ;;
+            turbo-platform) designs=turbo,blitz,phantom,stella,glutstrom,mondsprint ;;
+            *) exit 1 ;;
+          esac
+          echo "DRIVER_DESIGNS=$designs" >> "$GITHUB_ENV"
+      - name: Author and inspect the selected exact production family
         env:
           GH_TOKEN: ${{ github.token }}
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-driver-authoring-user
         run: |
           python3 tools/quality_refresh/run_driver_authoring.py \
-            --designs=comet --repository Ullmann27/lumo-godot \
+            --designs="$DRIVER_DESIGNS" --repository Ullmann27/lumo-godot \
             --output "$GITHUB_WORKSPACE/quality-proof/driver-authoring"
       - name: Preserve source provenance, candidates, failures and actual views
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: LUMO-DRIVER-AUTHORING-COMET-${{ github.run_id }}
+          name: LUMO-DRIVER-AUTHORING-${{ matrix.group }}-${{ github.run_id }}
           path: quality-proof/
           retention-days: 30
           if-no-files-found: error

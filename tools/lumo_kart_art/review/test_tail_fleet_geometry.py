@@ -59,3 +59,14 @@ for center in (Vector((0, 0, 0)), Vector((2, 2, 0))):
         containing += gate.strictly_inside(center, tree, shell_bounds)
     assert containing == 1, "Each touching closed panel must retain its containment check"
 print("[TailFleetGeometryGate] PASS 16 checks: surfaces, containment, open/nonmanifold art, split render vertices, touching closed panels, transforms")
+
+# Float32 positions are exact operands. Rounding distinct vertices together
+# can manufacture a four-face edge and silently disable the interior test.
+tetra_faces = [(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)]
+thin_tetra = [Vector(v) for v in [(0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 4e-8)]]
+thin_shells = gate.components(thin_tetra, tetra_faces)
+assert len(thin_shells) == 1 and thin_shells[0]["closed"] and len(thin_shells[0]["faces"]) == 4
+small_tetra = [Vector(v) for v in [(0, 0, 0), (1e-5, 0, 0), (0, 1e-5, 0), (0, 0, 1e-5)]]
+small_shells = gate.components(small_tetra, tetra_faces)
+assert len(small_shells) == 1 and small_shells[0]["closed"] and len(small_shells[0]["faces"]) == 4
+print("[DriverFloat32Topology] PASS 2: distinct GPU vertices and finite small triangles retain closed topology")

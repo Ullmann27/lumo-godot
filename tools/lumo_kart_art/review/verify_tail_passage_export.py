@@ -71,6 +71,42 @@ def mesh_y_fit(source, fleet):
     return points, faces, transform
 
 
+def coherent_meshy_level(root, design, near, fleet, level, family):
+    """Read the exact delivered child geometry under the one measured near fit."""
+    if family["near_sha256"] != near.sha256 or family["near_image_sha256"] != near.image_hashes():
+        raise ValueError("LOD family differs from the opened near source: " + design)
+    rows = [row for row in family["levels"] if row["level"] == level]
+    if len(rows) != 1:
+        raise ValueError("Incomplete coherent LOD level: " + design)
+    row = rows[0]
+    expected_path = "assets/kart/production/tail_passage/lods/%s_lod%d.glb" % (design, level)
+    if row["path"] != expected_path:
+        raise ValueError("Unexpected derived LOD path: " + row["path"])
+    child = StaticGLB(root / row["path"])
+    if child.sha256 != row["sha256"] or len(child.raw) != row["bytes"] or child.image_hashes():
+        raise ValueError("Derived LOD bytes do not match their manifest: " + design)
+    lineage = child.document.get("asset", {}).get("extras", {}).get("lumo_lod_family", {})
+    material_hash = hashlib.sha256(json.dumps(
+        near.document["materials"], sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    if lineage.get("source_near_sha256") != near.sha256 \
+            or lineage.get("source_image_sha256") != near.image_hashes() \
+            or lineage.get("source_materials_sha256") != material_hash \
+            or lineage.get("shared_near_materials_required") is not True:
+        raise ValueError("Derived LOD material/source lineage changed: " + design)
+    node, mesh = next((i, n["mesh"]) for i, n in enumerate(child.document["nodes"]) if "mesh" in n)
+    near_node, _ = next((i, n["mesh"]) for i, n in enumerate(near.document["nodes"]) if "mesh" in n)
+    source_transform = node_transforms(near.document)[near_node]
+    child_transform = node_transforms(child.document)[node]
+    if max(abs(source_transform[i][j] - child_transform[i][j]) for i in range(4) for j in range(4)) > 1e-7:
+        raise ValueError("Derived LOD introduced a different source transform: " + design)
+    slots = [p["material"] for p in child.document["meshes"][mesh]["primitives"]]
+    if slots != family["material_slots"]:
+        raise ValueError("Derived LOD material surfaces were reordered: " + design)
+    points, faces = mesh_surface(child, mesh)
+    _, _, transform = mesh_y_fit(near, fleet)
+    return points, faces, transform, row["path"], child.sha256
+
+
 def vectors(raw):
     count, = struct.unpack_from("<I", raw)
     if len(raw) != 4 + 12 * count:
@@ -93,6 +129,8 @@ def run(args):
         if not designs or len(set(designs)) != len(designs) or any(design not in capture["designs"] for design in designs):
             raise ValueError("Invalid or repeated design selection")
         failures, rows, assets = [], [], {}
+        registry_path = args.candidate_root / "assets/kart/production/tail_passage/lod_families.json"
+        families = json.loads(registry_path.read_text())["families"] if registry_path.exists() else {}
         checked_skins = set()
         source_hashes = capture["asset_sha256"]
         for design in designs:
@@ -124,8 +162,14 @@ def run(args):
                                     "authored_meshy_sha256": meshy.sha256}
                     if fit_record != expected_fit:
                         raise ValueError("Runtime fit registry differs from the authored candidate: " + design)
+            if args.require_coherent_lods and meshy is not None and design not in families:
+                raise ValueError("Missing required coherent Meshy LOD family: " + design)
             for level in range(3):
-                if level == 0 and meshy is not None:
+                if level > 0 and meshy is not None and design in families:
+                    points, faces, transform, child_path, child_hash = coherent_meshy_level(
+                        args.candidate_root, design, meshy, fleet, level, families[design])
+                    assets[child_path] = child_hash
+                elif level == 0 and meshy is not None:
                     points, faces, transform = mesh_y_fit(meshy, fleet)
                 else:
                     node_index, mesh_index = mesh_node(fleet, "LOD%d" % level)
@@ -185,7 +229,7 @@ def run(args):
         failures.append({"incomplete_matrix": {"expected": expected_samples, "actual": len(rows)}})
     result = {"status": "OFFLINE_CANDIDATE_PASS" if not failures and rows else "FAIL", "samples": rows,
               "sample_count": len(rows), "failures": failures, "candidate_asset_sha256": assets,
-              "expected_samples": expected_samples,
+              "expected_samples": expected_samples, "coherent_lod_families_required": args.require_coherent_lods,
               "source_skin_archive_sha256": hashlib.sha256(args.capture.read_bytes()).hexdigest(),
               "verifier_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               "geometry_gate_sha256": hashlib.sha256(Path(geometry.__file__).read_bytes()).hexdigest(),
@@ -204,6 +248,7 @@ if __name__ == "__main__":
     parser.add_argument("--candidate-root", type=Path, required=True)
     parser.add_argument("--original-root", type=Path, required=True)
     parser.add_argument("--designs")
+    parser.add_argument("--require-coherent-lods", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     raise SystemExit(0 if run(args) else 1)
