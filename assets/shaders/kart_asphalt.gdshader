@@ -18,6 +18,8 @@ uniform bool authored_ice_only = false;
 uniform vec4 detail_tint : source_color = vec4(0.5, 0.5, 0.5, 1.0);
 // 1 keeps the surface colour readable instead of mirroring the sky.
 uniform float surface_matte : hint_range(0.0, 1.0) = 0.0;
+// Decorative nebula / basalt emission only; actual hazards own their cues.
+uniform float decoration_energy : hint_range(0.0, 1.0) = 1.0;
 // Kulissen-Paket: plastische Feinstruktur (Normalen), Risse/Fugen, Gullys,
 // Reifenabrieb auf der Ideallinie und Pfuetzen mit Himmelsspiegelung.
 // 0 auf LOW (kostet dort nichts ausser einer Verzweigung).
@@ -144,16 +146,19 @@ void fragment() {
 			// Dark glass over a drifting nebula with twinkling stars.
 			float nebula = value_noise(UV * 0.22 + vec2(0.0, TIME * 0.02));
 			float clouds = value_noise(UV * 0.6 + vec2(4.1, -TIME * 0.03));
-			themed = mix(road_tint.rgb * 0.55, road_tint.rgb * 1.9 + vec3(0.16, 0.02, 0.26), nebula * clouds * 1.5);
+			// Keep the authored space palette. The old hard-coded linear purple
+			// and unbounded mix extrapolated beyond the intended material range.
+			float nebula_blend = smoothstep(0.12, 0.72, nebula * clouds);
+			themed = mix(road_tint.rgb * 0.75, road_tint.rgb * 1.40 + detail_tint.rgb * 0.08, nebula_blend);
 			vec2 star_grid = UV * 3.2;
 			vec2 star_cell = floor(star_grid);
 			float star_shape = 1.0 - smoothstep(0.03, 0.14, length(fract(star_grid) - 0.5));
 			float star = step(0.90, hash21(star_cell)) * star_shape * fine_detail;
 			float twinkle = 0.55 + 0.45 * sin(TIME * 3.0 + hash21(star_cell + 3.0) * 40.0);
 			float runway = 1.0 - smoothstep(0.03, 0.09, abs(fract(UV.y / 9.0 - TIME * 0.2) - 0.5));
-			themed_emission = detail_tint.rgb * (star * twinkle * 0.65 + runway * 0.12 * step(abs(UV.x), 4.9));
-			themed_roughness = 0.48;
-			themed_metallic = 0.08;
+			themed_emission = detail_tint.rgb * (star * twinkle * 0.65 + runway * 0.08 * step(3.8, abs(UV.x)) * step(abs(UV.x), 4.9));
+			themed_roughness = 0.57;
+			themed_metallic = 0.02;
 		} else {
 			// Clean laboratory tiles with one coloured guide lane per side.
 			vec2 grid = UV / 0.75;
@@ -174,7 +179,7 @@ void fragment() {
 		roughness = themed_roughness;
 		metallic = themed_metallic;
 		specular = 0.45;
-		emission += themed_emission;
+		emission += themed_emission * decoration_energy;
 	}
 	float final_roughness = mix(roughness, max(roughness, 0.82), surface_matte * float(surface_style == 0));
 	float final_metallic = metallic * (1.0 - surface_matte * float(surface_style == 0));

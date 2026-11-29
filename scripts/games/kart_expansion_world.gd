@@ -6,6 +6,7 @@ const SKY = preload("res://scripts/games/kart_sky_islands.gd")
 const GROUND_PROFILE = preload("res://scripts/games/track_themes/track_ground_profile.gd")
 const WINTER_ALPINE = preload("res://scripts/games/kart_winter_alpine_world.gd")
 const CRYSTAL_RESONANCE = preload("res://scripts/games/kart_crystal_resonance_world.gd")
+const LAND_FORMS = preload("res://scripts/games/kart_catalog_landforms.gd")
 
 
 static func prepare(world) -> void:
@@ -86,6 +87,7 @@ static func environment(world) -> void:
 
 
 static func build(world) -> void:
+	LAND_FORMS.prepare(world)
 	if not world.loop_layout.is_empty():
 		LOOP.build(world, world.loop_layout, Color("ffc56f"))
 	if not world.jump.is_empty():
@@ -109,12 +111,12 @@ static func build(world) -> void:
 				world._prop("rock", at - Vector3.UP * 7, Vector3(8, 14, 10), Color("4f496e"), angle)
 				for j in range(3):
 					world._prop(
-						"crystal",
+						LAND_FORMS.CRYSTAL_KEY,
 						at + basis.x * (j - 1) * 2.4,
 						Vector3(2.5, rng.randf_range(5, 10), 2.5),
 						Color("b8a0ff") if j % 2 else Color("65d8f5"),
 						angle,
-						true
+						false
 					)
 			"jungle_temple":
 				_palm(world, at, 6 + i % 4, basis)
@@ -197,7 +199,7 @@ static func build(world) -> void:
 					)
 			"desert_drift":
 				world._prop(
-					"mountain", at - Vector3.UP * 5, Vector3(18, 13, 14), Color("d6b27a"), angle
+					LAND_FORMS.DUNE_KEY, at - Vector3.UP * 5, Vector3(18, 13, 14), Color("d6b27a"), angle
 				)
 				if i % 4 == 0:
 					_palm(world, at, 7, basis)

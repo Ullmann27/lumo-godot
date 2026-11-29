@@ -75,6 +75,7 @@ func _run() -> void:
             _drive_pose(kart, phase)
             for level: int in selected_lods:
                 kart.production_vehicle.set_lod(level)
+                var family := _family_evidence(kart, "%s_%s_lod%d" % [design, phase, level])
                 for view: String in REVIEW_VIEWS:
                     camera.position = REVIEW_VIEWS[view]
                     camera.look_at(Vector3(0.0, 0.36, -0.20) if view == "cockpit" else Vector3(0.0, 0.65, 0.12), Vector3.UP)
@@ -86,7 +87,7 @@ func _run() -> void:
                         failures.append(key + " image could not be saved")
                         continue
                     visual_rows.append({"key": key, "file": key + ".png", "design": design,
-                        "phase": phase, "lod": level, "view": view, "resolution": [picture.get_width(), picture.get_height()],
+                        "phase": phase, "lod": level, "view": view, "lod_family": family, "resolution": [picture.get_width(), picture.get_height()],
                         "shell": kart.production_vehicle.shell_path, "meshy_shell": kart.production_vehicle.meshy_shell_path,
                         "shell_sha256": FileAccess.get_sha256(kart.production_vehicle.shell_path),
                         "meshy_sha256": FileAccess.get_sha256(kart.production_vehicle.meshy_shell_path) if not kart.production_vehicle.meshy_shell_path.is_empty() else "",

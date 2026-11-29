@@ -7,6 +7,7 @@ extends RefCounted
 ## Profile: low (sicher spielbar), medium (ausgewogen), high, ultra (manuell,
 ## PerformanceManager.set_ultra(true)).
 
+const MATERIAL_FINISH = preload("res://scripts/games/kart_catalog_material_finish.gd")
 const COURSE_LANDMARK = preload("res://scripts/games/visual/kart_course_landmark.gd")
 const LUMO_QUALITY = preload("res://scripts/systems/render/lumo_quality.gd")
 const GROUND_PROFILE = preload("res://scripts/games/track_themes/track_ground_profile.gd")
@@ -369,6 +370,8 @@ static func build(world) -> void:
 	stats.reflectors = _reflectors(world, root, budget)
 	stats.particles = _particles(world, root, look, budget)
 	_sky(world, look)
+	# Last theme/material state, after Expansion and Scenery sky overrides.
+	MATERIAL_FINISH.apply(world, material)
 	world.set_meta("scenery_stats", stats)
 
 

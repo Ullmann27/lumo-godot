@@ -11,6 +11,7 @@ var selected_phases: Array[String] = PHASE_NAMES.duplicate()
 var selected_lods: Array[int] = [0, 1, 2]
 var samples: Array[Dictionary] = []
 var failures: Array[String] = []
+var require_coherent_lods := false
 var capture_helper: RefCounted
 var topology: Array[Dictionary] = []
 var asset_hashes: Dictionary = {}
@@ -24,7 +25,9 @@ func _initialize() -> void:
 
 func _arguments() -> void:
 	for argument: String in OS.get_cmdline_user_args():
-		if argument.begins_with("--output="):
+		if argument == "--require-coherent-lods":
+			require_coherent_lods = true
+		elif argument.begins_with("--output="):
 			output_directory = argument.trim_prefix("--output=")
 		elif argument.begins_with("--designs="):
 			for design: String in argument.trim_prefix("--designs=").split(","):
@@ -219,9 +222,10 @@ func _capture(kart: Node3D, design: String, phase: String, level: int) -> void:
 		var maximum_seat_gap := 0.055 if phase == "celebrate" else 0.018
 		if not bool(seat.surface_found) or float(seat.distance_m) < 0.004 or float(seat.distance_m) > maximum_seat_gap:
 			failures.append(key + " missing visible seat contact: " + str(seat))
+	var family := _family_evidence(kart, key)
 	samples.append({"key": key, "design": design, "platform": PRODUCTION.body_of(design), "phase": phase,
 		"lod": level, "skin": key + "_skin.bin", "control_fit": controls,
-		"driver_frames": _driver_frames(kart, skeleton), "physical_support": supports,
+		"driver_frames": _driver_frames(kart, skeleton), "physical_support": supports, "lod_family": family,
 		"pieces": obstacle.pieces, "total_visible_triangles": obstacle.total_visible_triangles,
 		"shell": kart.production_vehicle.shell_path, "meshy_shell": kart.production_vehicle.meshy_shell_path,
 		"hand_error_m": hand_error, "foot_error_m": fit.maximum_foot_error, "sole_error_m": sole_error if is_finite(sole_error) else -1.0,
@@ -231,6 +235,26 @@ func _capture(kart: Node3D, design: String, phase: String, level: int) -> void:
 		"tail_angles_rad": [fit.tail_motion.angles.x, fit.tail_motion.angles.y],
 		"sprung_motion": [kart.production_vehicle.body_motion().x, kart.production_vehicle.body_motion().y, kart.production_vehicle.body_motion().z]})
 	print("[TailFleet] captured ", key, " actual visible triangles ", obstacle.total_visible_triangles)
+
+
+func _family_evidence(kart: Node3D, key: String) -> Dictionary:
+	var family: Dictionary = kart.production_vehicle.lod_family_evidence()
+	var meshy_path: String = kart.production_vehicle.meshy_shell_path
+	if require_coherent_lods and not meshy_path.is_empty() and not bool(family.expected):
+		failures.append(key + " Meshy hull has no coherent LOD contract")
+	if bool(family.expected):
+		if not bool(family.active) or not bool(family.same_fit) \
+			or not bool(family.same_material_instances) or not bool(family.only_selected_level_visible):
+			failures.append(key + " incoherent actual LOD family: " + str(family))
+		else:
+			var expected: Array = family.expected_asset_sha256
+			for index: int in range(family.members.size()):
+				var path: String = family.members[index].path
+				if not asset_hashes.has(path):
+					asset_hashes[path] = FileAccess.get_sha256(path)
+				if expected.size() != 3 or asset_hashes[path] != expected[index]:
+					failures.append(key + " LOD family asset hash differs: " + path)
+	return family
 
 
 func _run() -> void:
@@ -279,6 +303,7 @@ func _run() -> void:
 		"res://scripts/games/kart_vehicle.gd",
 		"res://scripts/games/kart_production_vehicle.gd",
 		"res://scripts/games/kart_driver_fit_bounds.gd",
+		"res://scripts/games/kart_driver_lod_family.gd",
 		"res://scripts/characters/lumo/lumo_kart_animation_adapter.gd",
 		"res://scripts/characters/lumo/lumo_rigged_actor.gd",
 		"res://scripts/tests/helpers/kart_driver_skin_probe.gd",

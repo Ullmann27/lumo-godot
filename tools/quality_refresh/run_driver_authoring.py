@@ -190,6 +190,48 @@ def execute(output, stages, name, command, timeout, marker=None):
     return ok
 
 
+
+def write_candidate_meshy_manifest(source_root, candidate, designs, output):
+    """Retain the established manifest schema; update only changed near bytes."""
+    relative = Path("assets/kart/production/meshy/manifest.json")
+    source = source_root / relative
+    original_bytes = source.read_bytes()
+    manifest = json.loads(original_bytes)
+    changed = []
+    for row in manifest["vehicles"]:
+        if row["id"] not in designs:
+            continue
+        near_path = Path(row["path"])
+        expected = Path("assets/kart/production/meshy") / (row["id"] + ".glb")
+        if near_path != expected:
+            raise ValueError("Unexpected near-hull manifest path")
+        original_near = source_root / near_path
+        authored_near = candidate / near_path
+        if original_near.stat().st_size != row["bytes"] or sha256(original_near) != row["sha256"]:
+            raise ValueError("Source near hull differs from its existing manifest")
+        before = {"sha256": row["sha256"], "bytes": row["bytes"]}
+        row["sha256"] = sha256(authored_near)
+        row["bytes"] = authored_near.stat().st_size
+        changed.append({"id": row["id"], "path": row["path"], "original": before,
+                        "authored": {"sha256": row["sha256"], "bytes": row["bytes"]}})
+    expected_changed = {design for design in designs
+        if (candidate / "assets/kart/production/meshy" / (design + ".glb")).is_file()}
+    if {row["id"] for row in changed} != expected_changed:
+        raise ValueError("The existing near manifest did not account for every changed hull")
+    target = candidate / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if changed:
+        target.write_text(json.dumps(manifest, indent=2) + "\n")
+    else:
+        target.write_bytes(original_bytes)
+    record = {"source_manifest_sha256": hashlib.sha256(original_bytes).hexdigest(),
+              "candidate_manifest_sha256": sha256(target), "changed_near_hulls": changed,
+              "unchanged_contract": "Same manifest schema and garage entries; only selected vehicle bytes/sha256 are changed.",
+              "derived_lod_contract": "assets/kart/production/tail_passage/lod_families.json"}
+    json_file(output / "candidate_manifest_provenance.json", record)
+    return relative
+
+
 def run_review(args):
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -207,6 +249,9 @@ def run_review(args):
         if len(set(designs)) != len(designs) or any(not value for value in designs):
             raise ValueError("Invalid design selection")
         report["designs"] = designs
+        author_timeout = max(1800, len(designs) * 360)
+        capture_timeout = max(900, len(designs) * 180)
+        geometry_timeout = max(1200, len(designs) * 240)
         report["source_commit"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         engine = subprocess.check_output([args.godot, "--version"], text=True).strip()
         blender = subprocess.check_output([args.blender, "--version"], text=True).splitlines()[0]
@@ -229,7 +274,7 @@ def run_review(args):
                      "--output-root", candidate, "--spec", derived, "--report", output / "asset_build.json"]
         for design in designs:
             build += ["--only", design]
-        if not execute(output, stages, "author_actual_hulls", build, 1800):
+        if not execute(output, stages, "author_actual_hulls", build, author_timeout):
             return False
         build_report = json.loads((output / "asset_build.json").read_text())
         if build_report["status"] != "ASSETS_AUTHORED_NOT_RUNTIME_ACCEPTED" or build_report["failures"]:
@@ -240,17 +285,41 @@ def run_review(args):
         built_assets = {Path(row["path"]) for row in build_report["results"]}
         if built_assets != expected_assets:
             raise ValueError("Wrong candidate asset set")
+        lod_ok = execute(output, stages, "author_coherent_opened_hull_lods",
+                         b + [tools / "build_driver_lod_family.py", "--", "--candidate-root", candidate,
+                              "--spec", derived, "--designs", args.designs, "--report", output / "lod_build.json"],
+                         author_timeout, "[DriverLODFamily] LOD_CANDIDATES_AUTHORED_NOT_ACCEPTED")
+        if not lod_ok:
+            return False
+        lod_build = json.loads((output / "lod_build.json").read_text())
+        expected_families = {design for design in designs
+            if "res://assets/kart/production/meshy/" + design + ".glb" in capture["asset_sha256"]}
+        if lod_build["failures"] or {f["design"] for f in lod_build["families"]} != expected_families:
+            raise ValueError("The coherent LOD family set is incomplete")
+        for family in lod_build["families"]:
+            if sorted(row["level"] for row in family["levels"]) != [1, 2]:
+                raise ValueError("The coherent LOD family has missing or duplicated levels")
+            for row in family["levels"]:
+                relative = Path(row["path"])
+                expected_path = Path("assets/kart/production/tail_passage/lods") / (
+                    "%s_lod%d.glb" % (family["design"], row["level"]))
+                if relative != expected_path or sha256(candidate / relative) != row["sha256"]:
+                    raise ValueError("Unexpected derived LOD member")
+                expected_assets.add(relative)
         offline_ok = execute(output, stages, "exported_body_and_tail_clearance",
                              b + [tools / "verify_tail_passage_export.py", "--", "--capture", compact,
                                   "--candidate-root", candidate, "--original-root", ROOT,
-                                  "--designs", args.designs, "--output", output / "exported_clearance.json"],
-                             1200, "[TailPassageExport] OFFLINE_CANDIDATE_PASS")
+                                  "--designs", args.designs, "--require-coherent-lods", "--output", output / "exported_clearance.json"],
+                             geometry_timeout, "[TailPassageExport] OFFLINE_CANDIDATE_PASS")
         # Even a collision failure deserves genuine review images. Only a
         # complete structurally exported candidate reaches this isolated step.
-        install_paths = list(sorted(expected_assets))
+        manifest_path = write_candidate_meshy_manifest(ROOT, candidate, designs, output)
+        install_paths = list(sorted(expected_assets)) + [manifest_path]
         install_paths += [Path("scripts/games/kart_driver_fit_bounds.gd"),
                           Path("assets/kart/production/tail_passage/runtime_fit.json"),
-                          Path("assets/kart/production/tail_passage/r02_driver_clearance.json")]
+                          Path("assets/kart/production/tail_passage/r02_driver_clearance.json"),
+                          Path("assets/kart/production/tail_passage/lod_families.json"),
+                          Path("scripts/games/kart_driver_lod_family.gd")]
         installed = {}
         for relative in install_paths:
             source = candidate / relative
@@ -274,16 +343,21 @@ def run_review(args):
         visual_output = output / "current_engine_views"
         probe = [sys.executable, ROOT / "tools/run_godot_probe.py"]
         common = [args.godot, "--path", ROOT, "--single-threaded-scene"]
+        sole_api_ok = execute(output, stages, "original_skin_buffer_regression",
+                              probe + ["--timeout", "90", "--required", "[KartSoleSkin] PASS 2",
+                               "--log", output / "sole-skin-probe.log", "--"] + common + ["--headless",
+                               "--script", "res://scripts/tests/kart_sole_skin_test.gd"],
+                              120, "[KartSoleSkin] PASS 2")
         # Images precede the final geometric gate so failed candidates remain
         # inspectable; captured images alone never turn clearance into PASS.
         images_ok = execute(output, stages, "render_current_driver_views",
-                            probe + ["--timeout", "900", "--required", "[TailFleetVisual] CAPTURE PASS",
+                            probe + ["--timeout", str(capture_timeout), "--required", "[TailFleetVisual] CAPTURE PASS",
                              "--log", output / "views-probe.log", "--", "xvfb-run", "-a", "-s",
                              "-screen 0 1280x720x24"] + common + ["--audio-driver", "Dummy",
                              "--rendering-method", "gl_compatibility", "--resolution", "1280x720",
                              "--script", "res://scripts/tests/kart_tail_fleet_visual_capture.gd", "--",
-                             "--designs=" + args.designs, "--lods=0,1,2", "--output=" + str(visual_output)],
-                            1000, "[TailFleetVisual] CAPTURE PASS")
+                             "--designs=" + args.designs, "--lods=0,1,2", "--require-coherent-lods", "--output=" + str(visual_output)],
+                            capture_timeout + 100, "[TailFleetVisual] CAPTURE PASS")
         if images_ok:
             visual = json.loads((visual_output / "visual_index.json").read_text())
             expected = len(designs) * 9 * 3 * 4
@@ -291,11 +365,11 @@ def run_review(args):
                 raise ValueError("The actual visual review matrix is incomplete")
             report["captured_images"] = expected
         capture_ok = execute(output, stages, "capture_current_driver_skin",
-                             probe + ["--timeout", "900", "--required", "[TailFleet] CAPTURE PASS",
+                             probe + ["--timeout", str(capture_timeout), "--required", "[TailFleet] CAPTURE PASS",
                               "--log", output / "skin-probe.log", "--"] + common + ["--headless",
                               "--script", "res://scripts/tests/kart_tail_fleet_capture.gd", "--",
-                              "--designs=" + args.designs, "--lods=0,1,2", "--output=" + str(pose_output)],
-                             1000, "[TailFleet] CAPTURE PASS")
+                              "--designs=" + args.designs, "--lods=0,1,2", "--require-coherent-lods", "--output=" + str(pose_output)],
+                             capture_timeout + 100, "[TailFleet] CAPTURE PASS")
         regression_ok = execute(output, stages, "clearance_gate_regression",
                                 b + [tools / "test_tail_fleet_geometry.py"], 120,
                                 "[TailFleetGeometryGate] PASS 16")
@@ -303,13 +377,13 @@ def run_review(args):
                                   b + [tools / "test_driver_support_geometry.py"], 120,
                                   "[DriverSupportGate] PASS 5")
         current_ok = False
-        if capture_ok and regression_ok and support_gate_ok:
+        if capture_ok and regression_ok and support_gate_ok and sole_api_ok:
             current_ok = execute(output, stages, "current_engine_body_and_tail_clearance",
                                  b + [tools / "verify_tail_fleet.py", "--", "--samples", pose_output,
                                       "--require-body-clearance", "--require-physical-support", "--output", output / "current_clearance.json"],
-                                 1200, "[TailFleetBVH] PASS")
+                                 geometry_timeout, "[TailFleetBVH] PASS")
         report["engine_checked"] = capture_ok and images_ok
-        result = all((offline_ok, import_ok, images_ok, capture_ok, regression_ok, support_gate_ok, current_ok))
+        result = all((lod_ok, offline_ok, import_ok, images_ok, capture_ok, regression_ok, support_gate_ok, sole_api_ok, current_ok))
         report["status"] = "NUMERICAL_CANDIDATE_PASS_VISUAL_REVIEW_PENDING" if result else "FAIL"
         return result
     except Exception as error:
@@ -322,6 +396,8 @@ def run_review(args):
             str(path.relative_to(ROOT)): sha256(path) for path in [
                 ROOT / "tools/lumo_kart_art/review/build_driver_clearance_spec.py",
                 ROOT / "tools/lumo_kart_art/review/build_tail_passage.py",
+                ROOT / "tools/lumo_kart_art/review/build_driver_lod_family.py",
+                ROOT / "scripts/games/kart_driver_lod_family.gd",
                 ROOT / "tools/lumo_kart_art/review/gltf_mesh_geometry.py",
                 ROOT / "tools/lumo_kart_art/review/verify_tail_passage_export.py",
                 ROOT / "tools/lumo_kart_art/review/verify_tail_fleet.py",
@@ -329,6 +405,7 @@ def run_review(args):
                 ROOT / "scripts/games/kart_production_lumo_seat.gd",
                 ROOT / "scripts/games/kart_lumo_control_fit.gd",
                 ROOT / "scripts/games/kart_lumo_sole_skin.gd",
+                ROOT / "scripts/tests/kart_sole_skin_test.gd",
                 ROOT / "scripts/games/kart_driver_cockpit.gd",
                 ROOT / "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
                 ROOT / "scripts/tests/kart_tail_fleet_capture.gd",

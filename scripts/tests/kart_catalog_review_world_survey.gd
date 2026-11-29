@@ -5,6 +5,7 @@ extends SceneTree
 const WORLD = preload("res://scripts/games/kart_world.gd")
 const TRACKS = preload("res://scripts/games/kart_tracks.gd")
 const PLAN = preload("res://scripts/tests/kart_catalog_review_plan.gd")
+const FINISH = preload("res://scripts/games/kart_catalog_material_finish.gd")
 var failures: Array[String] = []
 var report_path: String = "user://catalog_review_world_survey.json"
 
@@ -44,6 +45,18 @@ func _run() -> void:
 			entry.errors.append("Actual high production geometry was not built.")
 		if plan.views.size() != 2:
 			entry.errors.append("The built world did not resolve exactly two review views.")
+		if FINISH.applies(id):
+			var material_report: Dictionary = world.get_meta(FINISH.META, {})
+			entry["material_finish"] = material_report
+			if material_report.is_empty() or material_report.has("error"):
+				entry.errors.append("The final production material hook did not complete: " + str(material_report.get("error", "missing report")))
+			if int(material_report.get("environment_count", 0)) != 1:
+				entry.errors.append("Material correction did not use exactly one existing environment.")
+			if id in ["desert_drift", "crystal_canyon"]:
+				var forms: Dictionary = material_report.get("scenery_materials", {})
+				if int(forms.get("scenery_batches", 0)) < 1 or int(forms.get("warning_batches_changed", -1)) != 0:
+					entry.errors.append("Authored landform batches are absent or warning isolation was lost.")
+
 		for view: Dictionary in plan.views:
 			var sample: Vector3 = world.position_at(float(view.distance))
 			var basis: Basis = world.frame(float(view.distance))
