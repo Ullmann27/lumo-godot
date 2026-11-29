@@ -11,7 +11,7 @@ concurrency:
 jobs:
   original-file:
     if: github.repository == 'Ullmann27/lumo-godot' && github.ref == 'refs/heads/feature/kart-file-review-20261129'
-    name: Original ${{ matrix.fixture }} / ${{ matrix.file }} / part ${{ matrix.part }}
+    name: Original ${{ matrix.fixture }} / ${{ matrix.file }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
@@ -19,9 +19,17 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - { fixture: comet_13b, file: skin, part: 1 }
-          - { fixture: comet_13b, file: skin, part: 2 }
-          - { fixture: comet_13b, file: skin, part: 3 }
+          - { fixture: comet_13b, file: cockpit }
+          - { fixture: comet_13b, file: rear }
+          - { fixture: comet_13b, file: lod1_side }
+          - { fixture: comet_13b, file: lod2_side }
+          - { fixture: water_03016, file: report }
+          - { fixture: water_03016, file: active }
+          - { fixture: water_03016, file: active_frame }
+          - { fixture: water_03016, file: clear }
+          - { fixture: water_03016, file: clear_frame }
+          - { fixture: water_03016, file: boost }
+          - { fixture: water_03016, file: boost_frame }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -36,7 +44,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REVIEW_FIXTURE: ${{ matrix.fixture }}
           REVIEW_FILE: ${{ matrix.file }}
-          REVIEW_PART: ${{ matrix.part }}
         run: |
           python3 -m py_compile tools/quality_refresh/review_artifact_images.py tools/quality_refresh/review_artifact_files.py
-          python3 tools/quality_refresh/review_artifact_files.py --fixture "$REVIEW_FIXTURE" --file "$REVIEW_FILE" --part "$REVIEW_PART"
+          python3 tools/quality_refresh/review_artifact_files.py --fixture "$REVIEW_FIXTURE" --file "$REVIEW_FILE"
