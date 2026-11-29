@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tarfile
 import time
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -25,7 +26,12 @@ CAPTURE_SHA256 = "3163c9ecd83b6c4372fd8bd8774c2e2d91f5a013c192425bd7cc293f8cdf09
 BLENDER_VERSION = "4.3.2"
 BLENDER_ARCHIVE = "blender-4.3.2-linux-x64.tar.xz"
 BLENDER_BYTES = 368852356
-BLENDER_RELEASE = "https://download.blender.org/release/Blender4.3/"
+BLENDER_RELEASES = (
+    "https://mirror.clarkson.edu/blender/release/Blender4.3/",
+    "https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.3/",
+    "https://mirrors.ocf.berkeley.edu/blender/release/Blender4.3/",
+)
+BLENDER_MIRROR_REGISTRY = "https://projects.blender.org/infrastructure/mirror/wiki"
 GODOT_VERSION = "4.6.3.stable.official.7d41c59c4"
 PHASES = ["seated", "left", "right", "drift", "boost", "jump", "landing", "hit", "celebrate"]
 
@@ -56,15 +62,28 @@ def install_blender(output):
     folder.mkdir(parents=True, exist_ok=True)
     archive = folder / BLENDER_ARCHIVE
     checksum_file = folder / "blender-4.3.2.sha256"
-    download(BLENDER_RELEASE + checksum_file.name, checksum_file)
-    matches = [row.split()[0] for row in checksum_file.read_text().splitlines()
-               if len(row.split()) >= 2 and row.split()[-1].lstrip("*") == BLENDER_ARCHIVE]
-    if len(matches) != 1 or len(matches[0]) != 64:
-        raise ValueError("Official Blender release checksum entry is missing")
-    download(BLENDER_RELEASE + BLENDER_ARCHIVE, archive)
-    digest = sha256(archive)
-    if digest != matches[0].lower() or archive.stat().st_size != BLENDER_BYTES:
-        raise ValueError("Official Blender 4.3.2 archive failed checksum/size verification")
+    attempts = []
+    selected_release = None
+    for release in BLENDER_RELEASES:
+        try:
+            download(release + checksum_file.name, checksum_file)
+            matches = [row.split()[0] for row in checksum_file.read_text().splitlines()
+                       if len(row.split()) >= 2 and row.split()[-1].lstrip("*") == BLENDER_ARCHIVE]
+            if len(matches) != 1 or len(matches[0]) != 64:
+                raise ValueError("Official Blender release checksum entry is missing")
+            download(release + BLENDER_ARCHIVE, archive)
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError) as error:
+            attempts.append({"release_url": release, "error_type": type(error).__name__,
+                             "http_status": getattr(error, "code", None)})
+            json_file(output / "blender_download_attempts.json", attempts)
+            continue
+        digest = sha256(archive)
+        if digest != matches[0].lower() or archive.stat().st_size != BLENDER_BYTES:
+            raise ValueError("Official Blender 4.3.2 archive failed checksum/size verification")
+        selected_release = release
+        break
+    if selected_release is None:
+        raise RuntimeError("The registered public Blender mirrors were unavailable; see blender_download_attempts.json")
     with tarfile.open(archive) as source:
         source.extractall(folder, filter="data")
     binary_dir = folder / "blender-4.3.2-linux-x64"
@@ -74,7 +93,8 @@ def install_blender(output):
     with Path(os.environ["GITHUB_PATH"]).open("a") as env_path:
         env_path.write(str(binary_dir) + "\n")
     json_file(output / "blender_setup.json", {"version": version, "archive": BLENDER_ARCHIVE,
-              "release_url": BLENDER_RELEASE, "sha256": digest, "bytes": BLENDER_BYTES,
+              "release_url": selected_release, "official_mirror_registry": BLENDER_MIRROR_REGISTRY,
+              "download_attempts": attempts, "sha256": digest, "bytes": BLENDER_BYTES,
               "checksum_method": "Exact 4.3.2 filename and byte size, matched against its official release SHA256 manifest."})
     archive.unlink()
 
