@@ -5,6 +5,7 @@ const REVIEW_VIEWS: Dictionary = {
     "rear": Vector3(0.0, 1.45, 3.7),
     "side": Vector3(-3.5, 1.25, 0.15),
     "rear_quarter": Vector3(-2.7, 1.75, 3.1),
+    "cockpit": Vector3(-0.35, 2.8, -1.2),
 }
 var visual_rows: Array[Dictionary] = []
 
@@ -76,7 +77,7 @@ func _run() -> void:
                 kart.production_vehicle.set_lod(level)
                 for view: String in REVIEW_VIEWS:
                     camera.position = REVIEW_VIEWS[view]
-                    camera.look_at(Vector3(0.0, 0.65, 0.12), Vector3.UP)
+                    camera.look_at(Vector3(0.0, 0.36, -0.20) if view == "cockpit" else Vector3(0.0, 0.65, 0.12), Vector3.UP)
                     await process_frame
                     await RenderingServer.frame_post_draw
                     var key := "%s_%s_lod%d_%s" % [design, phase, level, view]
@@ -102,7 +103,7 @@ func _run() -> void:
         quit(1)
         return
     report.store_string(JSON.stringify({"status": "CAPTURED_FOR_VISUAL_REVIEW" if failures.is_empty() else "FAIL",
-        "scope": "Actual Godot production meshes and original evaluated driver; three fixed review cameras. No gameplay or device-performance claim.",
+        "scope": "Actual Godot production meshes and original evaluated driver; four fixed review cameras, including visible seat/pedal support. No gameplay or device-performance claim.",
         "engine": Engine.get_version_info().string, "display": DisplayServer.get_name(),
         "seat_sha256": FileAccess.get_sha256("res://scripts/games/kart_production_lumo_seat.gd"),
         "expected_images": expected_images, "samples": visual_rows, "failures": failures}, "\t"))

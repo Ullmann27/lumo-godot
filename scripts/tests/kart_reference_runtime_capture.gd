@@ -8,6 +8,7 @@ const COURSES = preload("res://scripts/games/kart_reference_courses.gd")
 const RULES = preload("res://scripts/games/kart_reference_rules.gd")
 const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
+const CATALOG_REVIEW = preload("res://scripts/tests/kart_catalog_review_plan.gd")
 const STEP: float = 1.0 / 60.0
 const VIDEO_FPS: int = 15
 const MAX_RACE_STEPS: int = 54000
@@ -223,6 +224,10 @@ func _pilot() -> void:
 
 func _race(id: String, recurrent_hitches: bool = false) -> void:
 	await _start(id)
+	var catalog_plan: Dictionary = CATALOG_REVIEW.plan(game.world)
+	var catalog_views: Dictionary = {}
+	for detail: String in catalog_plan.errors:
+		_require(false, id + ": catalog review plan: " + detail)
 	var frame: int = 0
 	var path_metres: float = 0.0
 	var previous: Vector3 = game.player.position
@@ -230,8 +235,25 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 	var sections_seen: Dictionary = {}
 	var maximum_progress: float = 0.0
 	while not game.finished and frame < MAX_RACE_STEPS:
+		var before_progress: float = float(game.distance)
+		var before_resets: int = int(game.reset_count)
 		_tick(recurrent_hitches and frame % 17 == 8)
 		frame += 1
+		for view: Dictionary in catalog_plan.views:
+			if not catalog_views.has(view.key) and CATALOG_REVIEW.crossed(view,
+					before_progress, float(game.distance), float(game.track_length),
+					before_resets == int(game.reset_count)):
+				var observed: Dictionary = view.duplicate(true)
+				observed["actual_road_distance"] = float(game.previous_road_distance)
+				observed["actual_unwrapped_distance"] = float(game.distance)
+				observed["simulated_elapsed"] = float(game.elapsed)
+				observed["resets"] = int(game.reset_count)
+				observed["camera_transform"] = game.camera.global_transform
+				observed["screenshot"] = str(view.screenshot_stem) + ".png"
+				observed["framebuffer_available"] = DisplayServer.get_name() != "headless"
+				observed["classification"] = "actual first forward passage; unchanged gameplay chase camera"
+				await _capture(str(view.screenshot_stem))
+				catalog_views[view.key] = observed
 		if int(game.reset_count) == previous_resets:
 			path_metres += game.player.position.distance_to(previous)
 		previous_resets = int(game.reset_count)
@@ -249,6 +271,8 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 					await _capture(id + "_" + str(section.id))
 		if frame % 1800 == 0:
 			print("[ReferenceRuntime] %s t=%.1f d=%.1f cp=%d speed=%.2f resets=%d" % [id, game.elapsed, game.distance, game.checkpoint_index, game.speed, game.reset_count])
+	if bool(catalog_plan.supported):
+		_require(catalog_views.size() == 2, id + ": both actual catalog review passages reached")
 	_require(game.finished, id + ": complete two-lap race")
 	_require(int(game.checkpoint_index) == 16, id + ": all sixteen ordered gates")
 	if COURSES.has(id):
@@ -263,6 +287,7 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		"resets": game.reset_count, "wall_contacts": game.wall_contacts, "real_movement_metres_excluding_rescues": path_metres,
 		"lap_coordinate_length": game.track_length, "maximum_progress": maximum_progress,
 		"loops_completed": game.loop_count, "sections": sections_seen, "rivals": [],
+		"catalog_review_plan": catalog_plan, "catalog_views": catalog_views,
 		"static_memory_bytes": Performance.get_monitor(Performance.MEMORY_STATIC),
 		"script_step_ms": _timing_summary(), "device_performance": "NOT_MEASURED"}
 	for index in range(game.opponents.size()):
@@ -276,11 +301,11 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		report.measured_reference_mps = runtime.measured_normal_mps
 		report.measured_peak_mps = runtime.measured_peak_mps
 		report.measured_peak_ratio = runtime.measured_peak_ratio
-		report.speed_measurement = {"normal_samples": runtime._reference_samples,
-			"formula": "maximum real position displacement / simulation delta; peak / measured normal maximum",
-			"reference_conditions": "same vehicle and factors; ordinary road; no boost, hit, flight or rescue; near normal top speed; straight, near-level surface",
-			"peak_zone": RULES.data(game.world).get("speed_zone", {}).duplicate(true),
-			"excluded": "rescue, restore and flight displacement"}
+		report.speed_measurement = runtime.speed_measurement_report()
+		report.speed_measurement["normal_samples"] = runtime._reference_samples
+		report.speed_measurement["reference_conditions"] = "same vehicle and factors; sustained ordinary unmodified straight, near-level surface"
+		report.speed_measurement["peak_zone"] = RULES.data(game.world).get("speed_zone", {}).duplicate(true)
+		report.speed_measurement["excluded"] = "rescue, restore and flight displacement"
 		_require(absf(float(runtime.measured_peak_ratio) - float(runtime.measured_peak_mps) / maxf(0.01, float(runtime.measured_normal_mps))) < 0.000001,
 			id + ": reported speed ratio equals the final measured numerator and denominator")
 		for index in range(game.opponents.size()):
@@ -331,6 +356,7 @@ func _pose(at: float, lane: float, speed: float, seconds: float = 0.0) -> void:
 	game.reference_runtime.previous_sample_valid = false
 	game.reference_runtime.last_seconds = seconds
 	game.reference_runtime.contact_cooldowns.clear()
+	game.reference_runtime.sync_visuals(game)
 	game._update_hud()
 	game._update_camera(STEP, true)
 
@@ -346,7 +372,7 @@ func _reference_views(id: String) -> void:
 	for motif: Dictionary in RULES.data(game.world).get("camera_motifs", []):
 		var d: float = float(motif.distance)
 		_pose(d, 0.0, 0.0, 0.6)
-		game.reference_runtime.advance_race(game, STEP)
+		# _pose synchronises the real visible state without contact or motion.
 		await _capture("reference_" + str(motif.ref) + "_race_camera")
 		var chase: Transform3D = game.camera.transform
 		var frame: Basis = game.world.frame(d)
@@ -553,6 +579,33 @@ func _water_fixtures() -> void:
 		await _fixture("water_active" if active else "water_clear", 120)
 		var hit: bool = _has_event("water_contact")
 		_require(hit == active, "Water visual state and actual contact agree")
+
+
+	await _start("apex_lagune")
+	var recovery_zone: Dictionary = RULES.data(game.world).water_window
+	var recovery_time: float = -1.0
+	for sample in range(720):
+		var seconds: float = sample * 0.01
+		if str(RULES.water_state(recovery_zone, seconds, 1).phase) == "recovery":
+			recovery_time = seconds + 0.02
+			break
+	_require(recovery_time >= 0.0, "A water recovery phase exists")
+	_pose(float(recovery_zone.start) + 8.0, 0.0, 24.0, recovery_time)
+	fixture_lane = 0.0
+	fixture_speed = 24.0
+	var initial_grip: float = RULES.water_grip(game.world, game.previous_road_distance, 0.0, game.elapsed)
+	_require(is_equal_approx(initial_grip, 0.74), "Recovery retains actual wet-road grip")
+	_require(game.reference_runtime.wet_lanes[1].visible, "Recovery visibly marks the actual wet lane")
+	_require(not game.reference_runtime.jets[1].visible, "Recovery has no misleading active water jet")
+	await _fixture("water_recovery_surface", 90)
+	_require(not _has_event("water_contact"), "Wet recovery changes grip without a water-blast collision")
+	_require(not game.reference_runtime.wet_lanes[1].visible, "Wet lane disappears with the real end of recovery")
+	var final_grip: float = RULES.water_grip(game.world, game.previous_road_distance, 0.0, game.elapsed)
+	_require(is_equal_approx(final_grip, 1.0), "Dry recovery restores ordinary grip")
+	var report: Dictionary = reports[-1]
+	report.water_recovery = {"initial_grip": initial_grip, "final_grip": final_grip,
+		"wet_warning": "visible surface and wave symbol", "active_jet_during_recovery": false}
+	_write(output.path_join("water_recovery_surface.json"), report)
 
 
 func _shark_fixtures() -> void:

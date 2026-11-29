@@ -64,6 +64,7 @@ func _skin(kart: Node3D) -> Dictionary:
 	var points := PackedVector3Array()
 	var tail_faces: Array = []
 	var body_faces: Array = []
+	var attachment_faces: Array = []
 	var weights: Array = []
 	for row: Dictionary in raw:
 		var start: int = points.size()
@@ -73,8 +74,11 @@ func _skin(kart: Node3D) -> Dictionary:
 			tail_faces.append([start + int(face[0]), start + int(face[1]), start + int(face[2])])
 		for face: Array in row.body_faces:
 			body_faces.append([start + int(face[0]), start + int(face[1]), start + int(face[2])])
+		for face: Array in row.attachment_faces:
+			attachment_faces.append([start + int(face[0]), start + int(face[1]), start + int(face[2])])
 		weights.append_array(row.vertex_weights)
-	return {"points": points, "tail_faces": tail_faces, "body_faces": body_faces, "weights": weights}
+	return {"points": points, "tail_faces": tail_faces, "body_faces": body_faces,
+		"attachment_faces": attachment_faces, "weights": weights}
 
 
 func _capture_vehicle(kart: Node3D) -> Dictionary:
@@ -128,12 +132,48 @@ func _drive_pose(kart: Node3D, phase: String) -> void:
 		kart._process(1.0 / 60.0)
 
 
+func _transform_values(value: Transform3D) -> Array:
+	return [value.basis.x.x, value.basis.x.y, value.basis.x.z,
+		value.basis.y.x, value.basis.y.y, value.basis.y.z,
+		value.basis.z.x, value.basis.z.y, value.basis.z.z,
+		value.origin.x, value.origin.y, value.origin.z]
+
+
+func _control_measurements(kart: Node3D, skeleton: Skeleton3D) -> Dictionary:
+	var to_kart := kart.global_transform.affine_inverse()
+	var frames: Dictionary = {}
+	for side: String in ["L", "R"]:
+		for part: String in ["Clavicle.", "UpperArm.", "Forearm.", "Wrist.", "Hand."]:
+			var bone_name := part + side
+			var bone := skeleton.find_bone(bone_name)
+			frames[bone_name] = _transform_values(to_kart * skeleton.global_transform * skeleton.get_bone_global_pose(bone))
+	var grips: Array = []
+	for point: Vector3 in kart.wheel_rest_grips:
+		var position: Vector3 = kart.to_local(kart.steering_wheel.to_global(point))
+		grips.append([position.x, position.y, position.z])
+	var controls: RefCounted = kart.lumo_animation.control_fit
+	var active: bool = controls != null and controls.is_usable()
+	return {"active": active, "bone_frames": frames, "grips": grips,
+		"wheel_frame": _transform_values(to_kart * kart.steering_wheel.global_transform),
+		"endpoint_errors_m": controls.endpoint_errors.duplicate() if active else [],
+		"reach_errors_m": controls.reach_errors.duplicate() if active else []}
+
+
+func _driver_frames(kart: Node3D, skeleton: Skeleton3D) -> Dictionary:
+	var frame := kart.global_transform.affine_inverse() * skeleton.global_transform
+	var result: Dictionary = {}
+	for bone: int in range(skeleton.get_bone_count()):
+		result[skeleton.get_bone_name(bone)] = _transform_values(frame * skeleton.get_bone_global_pose(bone))
+	return result
+
+
 func _capture(kart: Node3D, design: String, phase: String, level: int) -> void:
 	kart.production_vehicle.set_lod(level)
 	var skin: Dictionary = _skin(kart)
 	var points: PackedVector3Array = skin.points
 	if topology.is_empty():
-		topology.append({"vertex_count": points.size(), "tail_faces": skin.tail_faces, "body_faces": skin.body_faces, "weights": skin.weights})
+		topology.append({"vertex_count": points.size(), "tail_faces": skin.tail_faces, "body_faces": skin.body_faces,
+			"attachment_faces": skin.attachment_faces, "weights": skin.weights})
 	elif int(topology[0].vertex_count) != points.size() or topology[0].tail_faces != skin.tail_faces:
 		failures.append(design + " original skin topology changed between captures")
 	if points.is_empty() or skin.tail_faces.is_empty():
@@ -149,6 +189,9 @@ func _capture(kart: Node3D, design: String, phase: String, level: int) -> void:
 	_write_vectors(output_directory + "/" + key + "_skin.bin", points)
 	var fit: RefCounted = kart.production_lumo_seat
 	var skeleton: Skeleton3D = kart.lumo_animation.actor.skeleton
+	var controls := _control_measurements(kart, skeleton)
+	if not bool(controls.active):
+		failures.append(key + " production arm/grip owner was not active")
 	var hand_error := 0.0
 	for side: int in range(1 if phase == "celebrate" else 2):
 		var bone: int = skeleton.find_bone("Hand.L" if side == 0 else "Hand.R")
@@ -162,8 +205,23 @@ func _capture(kart: Node3D, design: String, phase: String, level: int) -> void:
 	var sole_error: float = fit.sole_support_error() if fit.has_method("sole_support_error") else INF
 	if fit.has_method("sole_support_error") and sole_error > 0.002:
 		failures.append(key + " sole/pedal contact error: " + str(sole_error))
+	var supports: Dictionary = fit.physical_support_evidence()
+	if not bool(supports.get("active", false)):
+		failures.append(key + " visible seat/pedal support owner was not active")
+	else:
+		var skin_fit: Dictionary = supports.sole_skin
+		if not bool(skin_fit.get("active", false)) or int(skin_fit.get("changed_vertices", 0)) <= 0:
+			failures.append(key + " original visible heel weights were not fitted")
+		for foot: Dictionary in supports.feet:
+			if not bool(foot.surface_found) or absf(float(foot.distance_m) - 0.003) > 0.003:
+				failures.append(key + " missing visible pedal support: " + str(foot))
+		var seat: Dictionary = supports.seat
+		var maximum_seat_gap := 0.055 if phase == "celebrate" else 0.018
+		if not bool(seat.surface_found) or float(seat.distance_m) < 0.004 or float(seat.distance_m) > maximum_seat_gap:
+			failures.append(key + " missing visible seat contact: " + str(seat))
 	samples.append({"key": key, "design": design, "platform": PRODUCTION.body_of(design), "phase": phase,
-		"lod": level, "skin": key + "_skin.bin",
+		"lod": level, "skin": key + "_skin.bin", "control_fit": controls,
+		"driver_frames": _driver_frames(kart, skeleton), "physical_support": supports,
 		"pieces": obstacle.pieces, "total_visible_triangles": obstacle.total_visible_triangles,
 		"shell": kart.production_vehicle.shell_path, "meshy_shell": kart.production_vehicle.meshy_shell_path,
 		"hand_error_m": hand_error, "foot_error_m": fit.maximum_foot_error, "sole_error_m": sole_error if is_finite(sole_error) else -1.0,
@@ -189,6 +247,10 @@ func _run() -> void:
 			failures.append(design + " missing production shell or original Lumo seat adapter")
 			kart.free()
 			continue
+		if kart.lumo_animation.actor.model_load_kind != "imported_packed_scene":
+			failures.append(design + " original driver was not loaded from the imported production asset")
+			kart.free()
+			continue
 		kart.position = Vector3(2.1, 0.7, -3.0)
 		kart.quaternion = Quaternion(Vector3.UP, 0.37)
 		for path: String in kart.production_vehicle.source_paths:
@@ -211,8 +273,12 @@ func _run() -> void:
 	for path: String in [
 		"res://scripts/games/kart_production_lumo_seat.gd",
 		"res://scripts/games/kart_lumo_tail_motion.gd",
+		"res://scripts/games/kart_lumo_control_fit.gd",
+		"res://scripts/games/kart_lumo_sole_skin.gd",
+		"res://scripts/games/kart_driver_cockpit.gd",
 		"res://scripts/games/kart_vehicle.gd",
 		"res://scripts/games/kart_production_vehicle.gd",
+		"res://scripts/games/kart_driver_fit_bounds.gd",
 		"res://scripts/characters/lumo/lumo_kart_animation_adapter.gd",
 		"res://scripts/characters/lumo/lumo_rigged_actor.gd",
 		"res://scripts/tests/helpers/kart_driver_skin_probe.gd",
