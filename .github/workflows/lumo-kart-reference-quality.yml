@@ -60,7 +60,20 @@ jobs:
             --case 'kart_sonnenhafen_obstruction_regression.gd:[RoadObstruction] PASS' \
             --case 'kart_surface_grip_regression.gd:KART_SURFACE_GRIP_OK' \
             --case 'kart_chase_follow_regression.gd:[KartChaseFollow]' \
-            --case 'kart_reference_lighting_regression.gd:REFERENCE_LIGHTING_REGRESSION'
+            --case 'kart_reference_lighting_regression.gd:REFERENCE_LIGHTING_REGRESSION' \
+            --case 'kart_record_revision_regression.gd:[KartRecordRevisions] PASS' \
+            --case 'kart_harbor_route_regression.gd:[KartHarborRoutes]'
+      - name: Verify full mine race with repeated adverse frame times
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-hitches-user
+        run: |
+          set -euo pipefail
+          mkdir -p quality-proof/mine-hitches
+          python3 tools/run_godot_probe.py --timeout 900 --required '[ReferenceRuntime] PASS' \
+            --log quality-proof/mine-hitches.log -- \
+            godot --headless --path . --audio-driver Dummy --single-threaded-scene \
+            --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+            --part=tiefenrausch_hitches "--capture=$GITHUB_WORKSPACE/quality-proof/mine-hitches"
       - name: Render success and intentional failure states
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-states-user

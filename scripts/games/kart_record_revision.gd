@@ -22,3 +22,22 @@ static func annotate(source: Dictionary) -> Dictionary:
 
 static func combined(course_revision: String) -> String:
 	return PHYSICS_REVISION if course_revision.is_empty() else "c%s_%s" % [course_revision, PHYSICS_REVISION]
+
+
+static func course_from_saved_revision(saved_revision: String) -> String:
+	if saved_revision.is_empty():
+		return ""
+	var physics_token: RegEx = RegEx.create_from_string("^p[0-9]{8}-r[0-9]+$")
+	if physics_token.search(saved_revision) != null:
+		return ""
+	var marker: int = saved_revision.rfind("_p")
+	if saved_revision.begins_with("c") and marker > 1:
+		if physics_token.search(saved_revision.substr(marker + 1)) != null:
+			return saved_revision.substr(1, marker - 1)
+	# Older reference saves stored the authored revision without a prefix.
+	# Unknown formats remain distinct, instead of silently becoming unversioned.
+	return saved_revision
+
+
+static func can_resume(saved_revision: String, definition: Dictionary, completed: bool = false) -> bool:
+	return completed or course_from_saved_revision(saved_revision) == str(definition.get("course_revision", ""))

@@ -1,0 +1,235 @@
+{
+  "status": "OFFLINE_CANDIDATE_PASS",
+  "samples": [
+    {
+      "key": "comet_seated_lod0",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.06825905293226242,
+      "closed_components": 14,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_left_lod0",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.062330275774002075,
+      "closed_components": 14,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_right_lod0",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.07163175195455551,
+      "closed_components": 14,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_drift_lod0",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.07081731408834457,
+      "closed_components": 14,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_boost_lod0",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.0718485414981842,
+      "closed_components": 14,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_jump_lod0",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.05804876983165741,
+      "closed_components": 14,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_landing_lod0",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.06268717348575592,
+      "closed_components": 14,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_hit_lod0",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.0686221718788147,
+      "closed_components": 14,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_celebrate_lod0",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.06142402067780495,
+      "closed_components": 14,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_seated_lod1",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.05510198697447777,
+      "closed_components": 0,
+      "open_or_nonmanifold_components": 5
+    },
+    {
+      "key": "comet_left_lod1",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.05500011891126633,
+      "closed_components": 0,
+      "open_or_nonmanifold_components": 5
+    },
+    {
+      "key": "comet_right_lod1",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.05510241165757179,
+      "closed_components": 0,
+      "open_or_nonmanifold_components": 5
+    },
+    {
+      "key": "comet_drift_lod1",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.055102694779634476,
+      "closed_components": 0,
+      "open_or_nonmanifold_components": 5
+    },
+    {
+      "key": "comet_boost_lod1",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.05510285869240761,
+      "closed_components": 0,
+      "open_or_nonmanifold_components": 5
+    },
+    {
+      "key": "comet_jump_lod1",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.05500021576881409,
+      "closed_components": 0,
+      "open_or_nonmanifold_components": 5
+    },
+    {
+      "key": "comet_landing_lod1",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.05500016361474991,
+      "closed_components": 0,
+      "open_or_nonmanifold_components": 5
+    },
+    {
+      "key": "comet_hit_lod1",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.05510282143950462,
+      "closed_components": 0,
+      "open_or_nonmanifold_components": 5
+    },
+    {
+      "key": "comet_celebrate_lod1",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.060454364866018295,
+      "closed_components": 0,
+      "open_or_nonmanifold_components": 5
+    },
+    {
+      "key": "comet_seated_lod2",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.05510195717215538,
+      "closed_components": 8,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_left_lod2",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.05500011891126633,
+      "closed_components": 8,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_right_lod2",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.0551023855805397,
+      "closed_components": 8,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_drift_lod2",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.05510265752673149,
+      "closed_components": 8,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_boost_lod2",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.05510283261537552,
+      "closed_components": 8,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_jump_lod2",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.055000241845846176,
+      "closed_components": 8,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_landing_lod2",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.055000197142362595,
+      "closed_components": 8,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_hit_lod2",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.055102795362472534,
+      "closed_components": 8,
+      "open_or_nonmanifold_components": 2
+    },
+    {
+      "key": "comet_celebrate_lod2",
+      "crossings": 0,
+      "inside_vertices": 0,
+      "minimum_sampled_vertex_gap_m": 0.06045439466834068,
+      "closed_components": 8,
+      "open_or_nonmanifold_components": 2
+    }
+  ],
+  "sample_count": 27,
+  "failures": [],
+  "candidate_asset_sha256": {
+    "assets/kart/production/fleet/comet.glb": "68a00945ed16e538e1583e33839552fe4b20bdbeabd8b0c885f8d7a6b3b74bcd",
+    "assets/kart/production/meshy/comet.glb": "bd9d7ec25436b37c640bf68cebcbf6c8cd5c261f93296f0ed84e03b1157f6d27"
+  },
+  "expected_samples": 27,
+  "source_skin_archive_sha256": "40e18b55b0ddfef8ee1d7aabeb5eb8fede1e365aaab86a3de0473fe66534654e",
+  "verifier_sha256": "b97ce215f5572ddf2ad766b203c85d16e6ff709476f7d3a86f2d9bf458c7a3e0",
+  "geometry_gate_sha256": "5a1ddb6c31d136b672d95da2bbe0827f45ebaba537e82051630225f3bd15c96d",
+  "source_capture_engine": "4.6.3-stable (official)",
+  "source_capture_seat_sha256": "0be5254fbaab1909bfd2f9a69367d883ccf10b61fed9fbce29c7e370c4712498",
+  "method": "Exported float32 GLB primitives evaluated with the existing production fit, compared against actually captured original Godot tail skin in the measured sprung-body frame. Triangle overlap and closed-component interior parity are independent Blender BVH checks.",
+  "limits": "Offline candidate hull check only. It does not re-import or render the candidate, re-evaluate the current driver, certify unmeasured animation times, test equipped parts or measure device performance. Open/nonmanifold components have no asserted solid interior. Sampled vertex gap is not a conservative triangle-to-triangle distance."
+}

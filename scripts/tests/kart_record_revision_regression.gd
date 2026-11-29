@@ -22,6 +22,10 @@ func _initialize() -> void:
 		_check(str(definition.track_revision) == REVISIONS.combined(str(definition.course_revision)), id + ": canonical combined key")
 		_check(definition == REVISIONS.annotate(definition), id + ": annotation is idempotent")
 		_check(definition.track_revision == TRACKS.definition(id).track_revision, id + ": stable repeated lookup")
+		var same_course_older_physics: String = "p20261001-r1" if str(definition.course_revision).is_empty() else "c%s_p20261001-r1" % definition.course_revision
+		_check(REVISIONS.can_resume(same_course_older_physics, definition), id + ": same course resumes after handling update")
+		_check(REVISIONS.can_resume("", definition) == str(definition.course_revision).is_empty(), id + ": legacy position resumes only on unchanged course")
+		_check(REVISIONS.can_resume("earlier-incompatible-course", definition, true), id + ": completed result remains available for reward acknowledgement")
 		if id in ["winter_sprint", "jungle_emerald_3600"]:
 			_check(definition.course_revision == "20261129-r2", id + ": authored mechanical change is versioned")
 		elif TRACKS.REFERENCES.has(id):
@@ -36,6 +40,14 @@ func _initialize() -> void:
 	_check(annotated.points == before.points, "revision does not change geometry")
 	_check(REVISIONS.combined("r1") != REVISIONS.combined("r2"), "course revisions separate record keys")
 	_check(REVISIONS.combined("") != "", "unchanged geometry still receives the changed physics revision")
+	_check(REVISIONS.course_from_saved_revision("") == "", "unversioned legacy save has no authored course revision")
+	_check(REVISIONS.course_from_saved_revision("p20261129-r2") == "", "physics-only save has no authored course revision")
+	_check(REVISIONS.course_from_saved_revision("c20261129-r2_p20261129-r2") == "20261129-r2", "combined save exposes its actual course revision")
+	_check(REVISIONS.course_from_saved_revision("20261129-r1") == "20261129-r1", "old reference save format is preserved")
+	_check(REVISIONS.can_resume("20261129-r1", {"course_revision": "20261129-r1"}), "old reference format can resume its unchanged course")
+	_check(not REVISIONS.can_resume("20261129-r1", {"course_revision": "20261129-r2"}), "changed reference geometry rejects old active position")
+	_check(not REVISIONS.can_resume("c_p20261129-r2", {"course_revision": ""}), "malformed course prefix does not become unversioned")
+	_check(not REVISIONS.can_resume("unknown-format", {"course_revision": ""}), "unknown revision does not silently pass")
 	for id: String in ["winter_sprint", "jungle_emerald_3600", "apex_lagune", "tiefenrausch", "sonnenhafen"]:
 		_check_records(id)
 		_check_shared_ghost(id)

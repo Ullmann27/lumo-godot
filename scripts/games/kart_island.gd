@@ -1251,6 +1251,10 @@ func _resume_saved_race() -> void:
 			message.text = "Deine Fahrt ist gespeichert. Fahre weiter, wenn du bereit bist."
 	else:
 		_begin_race()
+		var revisions = preload("res://scripts/games/kart_record_revision.gd")
+		var saved_complete: bool = bool(session_config.get_value("race", "finished", false)) or bool(session_config.get_value("race", "completed_race", false))
+		if not revisions.can_resume(str(session_config.get_value("race", "track_revision", "")), world.definition, saved_complete):
+			message.text = "Die Strecke wurde umgebaut. Dein neues Rennen beginnt an der Startlinie."
 
 
 func _forward(d: float) -> Vector3:
@@ -5674,12 +5678,13 @@ func _restore_session() -> bool:
 		return false
 	var saved_track: String = str(config.get_value("race", "track_id", ""))
 	var tracks = preload("res://scripts/games/kart_tracks.gd")
-	var expected_revision: String = str(tracks.definition(saved_track).get("track_revision", ""))
-	var revision_changed: bool = str(config.get_value("race", "track_revision", "")) != expected_revision
+	var revisions = preload("res://scripts/games/kart_record_revision.gd")
+	var saved_revision: String = str(config.get_value("race", "track_revision", ""))
 	var saved_complete: bool = bool(config.get_value("race", "finished", false)) or bool(config.get_value("race", "completed_race", false))
-	# A new road/physics revision cannot inherit a position or unfinished time
-	# from the old layout. Completed results retain their identity and reward.
-	if revision_changed and not saved_complete:
+	# A changed road cannot inherit its old position. A handling-only revision
+	# can resume the same road; ghost_valid below excludes mixed-version times.
+	# Completed results retain their original identity and outstanding reward.
+	if not revisions.can_resume(saved_revision, tracks.definition(saved_track), saved_complete):
 		return false
 	spatial_flight = {}
 	precision_kicker = {}

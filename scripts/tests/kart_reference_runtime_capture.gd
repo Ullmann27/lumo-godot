@@ -60,6 +60,9 @@ func _run() -> void:
 		"apex_lagune", "tiefenrausch":
 			await _race(part)
 			await _reference_views(part)
+		"tiefenrausch_hitches":
+			_require(video.is_empty(), "Variable-step stress runs do not claim a fixed-rate video")
+			await _race("tiefenrausch", true)
 		"legacy":
 			for id: String in TRACKS.IDS:
 				if id not in COURSES.IDS:
@@ -79,6 +82,7 @@ func _run() -> void:
 		"project_default_rendering_method": ProjectSettings.get_setting("rendering/renderer/rendering_method"),
 		"rendering_driver": RenderingServer.get_current_rendering_driver_name(),
 		"adapter": RenderingServer.get_video_adapter_name(), "resolution": [1280, 720],
+		"display_server": DisplayServer.get_name(), "image_capture_available": DisplayServer.get_name() != "headless",
 		"graphics_profile": "high", "capture_camera": "gameplay chase; separately labelled reference and rival review views",
 		"input_source": "deterministic test driver; no human playtest",
 		"simulation_step_seconds": STEP, "video_fps": VIDEO_FPS,
@@ -217,7 +221,7 @@ func _pilot() -> void:
 	game.drifting = false
 
 
-func _race(id: String) -> void:
+func _race(id: String, recurrent_hitches: bool = false) -> void:
 	await _start(id)
 	var frame: int = 0
 	var path_metres: float = 0.0
@@ -226,7 +230,7 @@ func _race(id: String) -> void:
 	var sections_seen: Dictionary = {}
 	var maximum_progress: float = 0.0
 	while not game.finished and frame < MAX_RACE_STEPS:
-		_tick()
+		_tick(recurrent_hitches and frame % 17 == 8)
 		frame += 1
 		if int(game.reset_count) == previous_resets:
 			path_metres += game.player.position.distance_to(previous)
@@ -247,10 +251,15 @@ func _race(id: String) -> void:
 			print("[ReferenceRuntime] %s t=%.1f d=%.1f cp=%d speed=%.2f resets=%d" % [id, game.elapsed, game.distance, game.checkpoint_index, game.speed, game.reset_count])
 	_require(game.finished, id + ": complete two-lap race")
 	_require(int(game.checkpoint_index) == 16, id + ": all sixteen ordered gates")
+	if COURSES.has(id):
+		_require(game.reset_count == 0, id + ": clean whole race without an unscheduled rescue")
 	var report: Dictionary = {"track": id, "kind": "whole_race_input_only", "finished": game.finished,
 		"kart": game.selected_kart, "driver": game.selected_driver, "difficulty": game.difficulty,
 		"vehicle_factors": game.kart_factors.duplicate(true),
 		"simulated_seconds": game.elapsed, "steps": frame, "checkpoints": game.checkpoint_index,
+		"recurrent_hitch_seconds": 0.1 if recurrent_hitches else 0.0,
+		"hitch_step_interval": 17 if recurrent_hitches else 0,
+		"physics_owner": "same production controller and bounded internal substeps",
 		"resets": game.reset_count, "wall_contacts": game.wall_contacts, "real_movement_metres_excluding_rescues": path_metres,
 		"lap_coordinate_length": game.track_length, "maximum_progress": maximum_progress,
 		"loops_completed": game.loop_count, "sections": sections_seen, "rivals": [],
@@ -276,12 +285,17 @@ func _race(id: String) -> void:
 			id + ": reported speed ratio equals the final measured numerator and denominator")
 		for index in range(game.opponents.size()):
 			var attempts: int = 0
+			var valid_landings: int = 0
 			for event: Dictionary in runtime.evidence:
 				if int(event.get("actor", -1)) == index and str(event.event) == "rival_spatial_takeoff":
 					attempts += 1
+				if int(event.get("actor", -1)) == index and str(event.event) == "rival_spatial_landing" and str(event.get("classification", "")) == PRECISION.LANDING_ZONE:
+					valid_landings += 1
 			var passed_jumps: int = maxi(0, floori((game.opponent_distances[index] - float(RULES.data(game.world).precision_jump.gap_end) - 10.0) / game.track_length) + 1)
 			report.rivals[index]["recorded_spatial_launches"] = attempts
+			report.rivals[index]["recorded_valid_landings"] = valid_landings
 			_require(attempts >= passed_jumps, id + ": rival %d physically launches on every completed jump passage" % index)
+			_require(valid_landings >= passed_jumps, id + ": rival %d reaches the landing deck on every completed jump passage" % index)
 		if id == "tiefenrausch":
 			_require(int(game.loop_count) >= 2, "Tiefenrausch: continuous loop on both laps")
 			_require(float(runtime.measured_normal_mps) > 1.0, "Tiefenrausch: measured ordinary reference speed")
