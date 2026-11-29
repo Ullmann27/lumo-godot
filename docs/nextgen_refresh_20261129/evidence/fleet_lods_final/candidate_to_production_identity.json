@@ -1,0 +1,1070 @@
+{
+  "scope": "All four arrays contain exactly the same ordered binary values; only GLB generator metadata differs. This transfers geometric/normals identity, without claiming a repeated spatial probe.",
+  "models": [
+    {
+      "id": "blitz",
+      "level": 1,
+      "probe_sha256": "c486675fdccde167d69be8bd82be8481d23dc14b503c8b6f54c25f712f460f0c",
+      "final_sha256": "5495bfde99043c20635794c057f89029693ff626b97b8519a528b67cf52d73e4",
+      "final_bytes": 519068,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14163,
+          "bytes": 169956,
+          "sha256": "79ea76bb3c188e1acbb2e56580cc61b3384c30612239fce1e57e3d2e68879a52"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14163,
+          "bytes": 169956,
+          "sha256": "2d2f82704aa9a6f4198d450f377e6a030d9a140108ff43518fb20565946d70c3"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 14163,
+          "bytes": 113304,
+          "sha256": "aa57e91c7b24509d66f6851ab1b5c400fc70dc96385b3938c02584e5c1bd849b"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 32367,
+          "bytes": 64734,
+          "sha256": "897871912bea0d8907fb364b00786e0a6e1089072a9577cbd9b776be3d134f06"
+        }
+      }
+    },
+    {
+      "id": "blitz",
+      "level": 2,
+      "probe_sha256": "6578c398335280517d0e5ffa5bb2adcb814acebc4ae68fa953ab6c563893af8d",
+      "final_sha256": "134a67786b4419b990b883ec0bc1a66009b67821e0f987679b7a60f1724149a3",
+      "final_bytes": 511160,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13959,
+          "bytes": 167508,
+          "sha256": "0f3a7b01d0e874949f99fea46841f329d6c996d4b6ae58158bfd01f89377339e"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13959,
+          "bytes": 167508,
+          "sha256": "d79a0b0c8e84d8176c8ab63a69f3a382561ce2178b46d836f7dbf126d22ba27b"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 13959,
+          "bytes": 111672,
+          "sha256": "ce46eae8c02e6ad128cdb4ce2be7d3b48c878a26aabaa6fa3ce3e7c0e5e53f96"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 31677,
+          "bytes": 63354,
+          "sha256": "858cb306c05c5cee52cbabb31ecc5f581de1b5ce6342c48a86a415025e5da4d0"
+        }
+      }
+    },
+    {
+      "id": "boru_rally",
+      "level": 1,
+      "probe_sha256": "67468f71a05a7130780be2b3d9f4928037e7a441315979e83fd891a61241d6dd",
+      "final_sha256": "30da9d4495907e7d864772be48bf29f1b70aaf51f7eef9939ab67294bb623b6b",
+      "final_bytes": 578956,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 15745,
+          "bytes": 188940,
+          "sha256": "e942e7baebcc47c81c81444491dbbb15cb698f37d44d30aa8cff140e90913d67"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 15745,
+          "bytes": 188940,
+          "sha256": "209cf65d9c25431679f1052b95424532645e07b96bf432ac34d8a948b395c840"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 15745,
+          "bytes": 125960,
+          "sha256": "6d09e177cc54b631ee46f352064f733b2a47c32962cafa3f28f41f31479634f4"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 37002,
+          "bytes": 74004,
+          "sha256": "4e0b668389e4ba8a36cea50edec2ca094bb4e4693f24165dfc3799a9a9fc85f2"
+        }
+      }
+    },
+    {
+      "id": "boru_rally",
+      "level": 2,
+      "probe_sha256": "b63afd1db214eb2756c95951e26410eb265c1c8860364679e6f68e074f6efed0",
+      "final_sha256": "d6e1908fdc59fb25221ed9636b6cdcb4e39c01ef9716a22f20dbcb1bb61192e7",
+      "final_bytes": 569948,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 15519,
+          "bytes": 186228,
+          "sha256": "c57bd02d57407692978cea20db9391bcd8099cb671f27f1cce96f13373dfb14e"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 15519,
+          "bytes": 186228,
+          "sha256": "4144cdec4932792f00db5543c7e5444ade46d6da88f2e3e9f14201fe7949a9b9"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 15519,
+          "bytes": 124152,
+          "sha256": "2d95dd8fc9498bdaa6393a8c85f26e766555de6c072258c0c859a5808de72671"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 36114,
+          "bytes": 72228,
+          "sha256": "df7b974e4bb0d88cb34c24cc2fc9740a3a2bd18b0ac057875cdb5811235d2eba"
+        }
+      }
+    },
+    {
+      "id": "comet",
+      "level": 1,
+      "probe_sha256": "edf7e2a74cb3498f75c98813921bac2f4fa63ae5a09a6c2cec66885416ef9d1a",
+      "final_sha256": "f175c380107b2475eba44c680eed4d178e8ce1571c73b99fe8a84091b42bed2d",
+      "final_bytes": 567744,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 15161,
+          "bytes": 181932,
+          "sha256": "7759b558dffc3222df13030fda4a7d74f22cf58d8e7a1083161ee73f53139ad8"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 15161,
+          "bytes": 181932,
+          "sha256": "0895d9693382b61bc639290903f294a11efe485691d0488070dfa565effcc732"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 15161,
+          "bytes": 121288,
+          "sha256": "f7c1db7bbe2e8391c8da4cad27f538c1629845e07a4688411d4549accaeb426f"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 40737,
+          "bytes": 81474,
+          "sha256": "36b758395182b88faeb5ab2b24ecf54bde51eecebd9774200fd5042954f7f960"
+        }
+      }
+    },
+    {
+      "id": "comet",
+      "level": 2,
+      "probe_sha256": "b21c941ac5eea95d4410a613d3d8636fd2edf686b7db3c9dd99aa1f623955fd8",
+      "final_sha256": "62521fdff48c01488ed47c6179f3b8845a9fe61bb19be76732ee00f90468f6c2",
+      "final_bytes": 492040,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13321,
+          "bytes": 159852,
+          "sha256": "379a05ce2939a56bbdc2eb6733c3de88022afc19e30bddd6903306a3d705cd7b"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13321,
+          "bytes": 159852,
+          "sha256": "0f87bda75f199b22240c5353d0a6084dac560c1392ad3b112aed2a14f98b12cc"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 13321,
+          "bytes": 106568,
+          "sha256": "6ec01e2697337b3cf34c86cfcbc7326935abb536d0e4cd5b897145f119e2270e"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 32325,
+          "bytes": 64650,
+          "sha256": "ba8e888b1ebab3ef90bb78ed9e09a822dcc83821d8363be621dc9cf72405bbb6"
+        }
+      }
+    },
+    {
+      "id": "gecko_velo",
+      "level": 1,
+      "probe_sha256": "4d3d65927b8801fe28c11d2d61e6be75def4562d0260ac67573b7f1af342fcc2",
+      "final_sha256": "e718e581075b5db218c35426ce4ffb5907839f582f4fd6dc10b7fdac9142c265",
+      "final_bytes": 512760,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13847,
+          "bytes": 166164,
+          "sha256": "cd5ab43019af369adc2b1cc89ed3351aafa4989a3401af61e42aace08d3d35d2"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13847,
+          "bytes": 166164,
+          "sha256": "24eaf77918e5ec62c4cee8eeea7943da83e6ffa687d1c8b6c69efa587f64e72f"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 13847,
+          "bytes": 110776,
+          "sha256": "476cff07432438eaeaa585ff52abdc931ef9806515f197271f1581f5de9fda76"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 34269,
+          "bytes": 68538,
+          "sha256": "6706af047ee2c95c9181038a25ae7929e7490a8eb0387300f2183d6064bccdc5"
+        }
+      }
+    },
+    {
+      "id": "gecko_velo",
+      "level": 2,
+      "probe_sha256": "dbcfc39d5b0013abe5389602b444c3e6d76ee126809db6eadb48b9d892c5510a",
+      "final_sha256": "b6a8b152a7907ce603d8e820d9897d544f2755303919df4cd4a77c80ea99ac10",
+      "final_bytes": 502684,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13594,
+          "bytes": 163128,
+          "sha256": "6d46e430a740dc0579959483f8c753b9208ef7cb75f605b6361cca37d0a79a8e"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13594,
+          "bytes": 163128,
+          "sha256": "6ee3a3fde44c3c94840dcbb0df3dbfb790654864666213fff8d0f4b403cfbd5d"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 13594,
+          "bytes": 108752,
+          "sha256": "a8699b0bd8668c4b01da97c3e80fc1172fccf30570e2df6e3d13131b16022c77"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 33279,
+          "bytes": 66558,
+          "sha256": "ae222cfff00372d7bd32cdfa9406b191ddb3d08e0516f2732c2cbec70f88cf70"
+        }
+      }
+    },
+    {
+      "id": "glider",
+      "level": 1,
+      "probe_sha256": "c72b451c3f9908b82a7206442d20b5f5c36fd33de960ad0d917cc63c374014ef",
+      "final_sha256": "052fb769c66d709c2c1ecc6aa8a429ac919fb54471dd7df35b6b332dbbef78d5",
+      "final_bytes": 474512,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 12583,
+          "bytes": 150996,
+          "sha256": "14bda78a845543ebc52f81beae9fc5ff9d621604fc2da50d319a79319c5f4cf2"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 12583,
+          "bytes": 150996,
+          "sha256": "0881988a37dd43924ce89eabe4a7e93cf6b2e465a71ee196cc2343542115c31f"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 12583,
+          "bytes": 100664,
+          "sha256": "bdd6e04490aee5ec20daf724379e91575d84526e9e8408d080ecb43628194ed6"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 35370,
+          "bytes": 70740,
+          "sha256": "53879860b2b97834d33aae7fba76a7b3407b50da3674a24d257d25dfc7107092"
+        }
+      }
+    },
+    {
+      "id": "glider",
+      "level": 2,
+      "probe_sha256": "2372a8194e521e31309b59e11cfb471957e636d701d579cb57ea65ff2c6777a7",
+      "final_sha256": "ef6bf0d5c79ad6f14b1248e7bb5ee6900002fddf41b519afbf8bca1b5f29d77f",
+      "final_bytes": 391340,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 10542,
+          "bytes": 126504,
+          "sha256": "abddf80f56d1552daed9a41918a8e1d61d5f93bcb22e62c229fbf1e190e6428d"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 10542,
+          "bytes": 126504,
+          "sha256": "541a295e63136dc5f8e86e5a9476989e6bc36b7f5133d4982c00dabfda97386c"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 10542,
+          "bytes": 84336,
+          "sha256": "98ebed0e534e30616d49a2e0b00ea7ff8ceb1eb7f1b08784c3fbbf18cb0137db"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 26442,
+          "bytes": 52884,
+          "sha256": "58a9cce4cc8ca4317f90f25872b1ecdd8dabc99116040a13cfa0bc574ec8bc83"
+        }
+      }
+    },
+    {
+      "id": "iva_aurora",
+      "level": 1,
+      "probe_sha256": "199beb9708e012ebd5f5df74594b744d9ef9385f3b43f4d1382a9b4e885c1422",
+      "final_sha256": "eb6c90b52f8c9543de6958925ed97faf4950894f31107973f75d6f803b05ca0f",
+      "final_bytes": 525324,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14276,
+          "bytes": 171312,
+          "sha256": "16117e6585d49aece7a8416a1a5e78d79496c4a7e50688eebe60de7750b1687e"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14276,
+          "bytes": 171312,
+          "sha256": "0154dfea7ec85897fade42c95544fd89d1d6fcb1a737356c362c2b16f83e2389"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 14276,
+          "bytes": 114208,
+          "sha256": "df8a3e92e3d806e9007291393608a04f306e17c54fa7cb84b48f1ea59c67f4bb"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 33687,
+          "bytes": 67374,
+          "sha256": "86e5e5c5623d1fdf2dc3f4e10aaed58441a787e48a1ec67bc7c4a32b49fc0b54"
+        }
+      }
+    },
+    {
+      "id": "iva_aurora",
+      "level": 2,
+      "probe_sha256": "f55edc0204c04a85ee9e029cf788e2ae8b89a090298c5e3966e4d4cb7b3de210",
+      "final_sha256": "d8a77c530d3812c548a02a4eab689a73ab77d5111621b4c19d2e493cbe1a274c",
+      "final_bytes": 518412,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14108,
+          "bytes": 169296,
+          "sha256": "238ec377ad2b156e495fdb9f31145991d17b8d5f01f66bc3444fcaa8a934a6c2"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14108,
+          "bytes": 169296,
+          "sha256": "e816a0e55a28d78f849420b57074a8262cfeff5673253284a5a428023138051b"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 14108,
+          "bytes": 112864,
+          "sha256": "52dcd4fe733ca086d37bcdcd8e78e8fbc38db4c58c68e7ba05bb58f2c1c966d8"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 32919,
+          "bytes": 65838,
+          "sha256": "81235704d07883309f06426d49438ff7c47640f4e17bd585c099500611d19181"
+        }
+      }
+    },
+    {
+      "id": "koloss",
+      "level": 1,
+      "probe_sha256": "6a9d59496b7e0a90fae5cb0b288c8d3e84f9fdb50d91623e5477ea2b0c003933",
+      "final_sha256": "152a9d5ffb00d535d96ff0fd34a86e1863775ccd7d7b0111b17e4ece25e15da9",
+      "final_bytes": 517780,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13812,
+          "bytes": 165744,
+          "sha256": "41eb8e324bc167d4035c18e0795e895d7838a321c095c2e685a8e1edc2a87b71"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13812,
+          "bytes": 165744,
+          "sha256": "c0d3746d2965f01eb8456c294915c7c8f02b9d50275d20af663f21c95cc702ee"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 13812,
+          "bytes": 110496,
+          "sha256": "c9fbc89ecfaec035eadb9aa906b4ca99573dd6401fe26d3eaa6cb44eb9973209"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 37341,
+          "bytes": 74682,
+          "sha256": "dd2c25d4306889e3a971f6a97ff166b7a352f20af5e728ad6b9842f0112d4a9f"
+        }
+      }
+    },
+    {
+      "id": "koloss",
+      "level": 2,
+      "probe_sha256": "fcdc5d960cb6c7e25eb1e4f0f81a65686d80e1f696b4dd585fe6703e8163a019",
+      "final_sha256": "54baf9ad16594947febe776be3814a68a057bc06adda62134cd7cb4d58df1fbd",
+      "final_bytes": 505400,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13514,
+          "bytes": 162168,
+          "sha256": "e84da9afa2cb2fb1242914e47024cc240f53b3664398c4165066d729ab26fd84"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13514,
+          "bytes": 162168,
+          "sha256": "fbd0a93a0341394820d9b21f3fad762527f1312c94d6df803e89f169d7dbd12e"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 13514,
+          "bytes": 108112,
+          "sha256": "51337dabacc1f3a60913a5986e1be24c4b43ab29ae177c455a2e7850f01cefc9"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 35919,
+          "bytes": 71838,
+          "sha256": "8d4e29c2fa950f807f135e1468f39aada02ff87bf28724c63e24de2d24230ea6"
+        }
+      }
+    },
+    {
+      "id": "nala_comet",
+      "level": 1,
+      "probe_sha256": "1cbb80f126cf981c2a1e97361c069f0163dab4a4c6e663cfa4716ca1ed165a57",
+      "final_sha256": "1cf6dd6b51bc41edaeb67cebb6842d01235211c6bcf9a778729fd0c6130dd735",
+      "final_bytes": 553900,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 15035,
+          "bytes": 180420,
+          "sha256": "d6385bae63aa03d9d11e3df47d7dfcdf4498707e215729be341ceb3dfaf86f46"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 15035,
+          "bytes": 180420,
+          "sha256": "29251271605d6002cbf2d2226fa05eecec4c7d85d720a7d146224e2915f3acd8"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 15035,
+          "bytes": 120280,
+          "sha256": "8bbf3965caffd7e6fcf786884c0597e214652f4f444796477f61ac7225420053"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 35832,
+          "bytes": 71664,
+          "sha256": "fb4a4ffe056b04127c09f85cfdcf6a931cde53218dc157f11e4af1be2a61ad86"
+        }
+      }
+    },
+    {
+      "id": "nala_comet",
+      "level": 2,
+      "probe_sha256": "d0332de667e7c9fe218197cb56fd39d2db8d8e35ea96b85fb7eb42076c7507fa",
+      "final_sha256": "49c9117880e8bbdb61aa452e1480484a857ef8af80e3b9896d75a7e2d560a6da",
+      "final_bytes": 542700,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14757,
+          "bytes": 177084,
+          "sha256": "a8bd1c18802aee48c935ea3e5064c636508c416586fd125d9c20098a92e10de2"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14757,
+          "bytes": 177084,
+          "sha256": "5d665697e77491eb1dac665faf026f172447a3865e859fada903cb4c1163ac4b"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 14757,
+          "bytes": 118056,
+          "sha256": "7a23ade96be8645c1907e4dbf231449778fbbaffc7f4fad39b8b6d8d48088ced"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 34680,
+          "bytes": 69360,
+          "sha256": "989d0e11ba89fa9cd45714d79fd43612fb0520f3d1cdf11230922359eea10320"
+        }
+      }
+    },
+    {
+      "id": "noa_tide",
+      "level": 1,
+      "probe_sha256": "0f190f1cc6db8ea19feccb7cbbfbcc919be35efb499ecbb038483cbf3a28226a",
+      "final_sha256": "c248e59db1e1536aa72b76dfadc369db196ec3c12ce121f70e87ca9ae3ea1fa5",
+      "final_bytes": 535984,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14596,
+          "bytes": 175152,
+          "sha256": "04e02e96423e7ea79de09e651073019262a9317521e0943829e4987f8e844392"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14596,
+          "bytes": 175152,
+          "sha256": "eca47f21b97c67bfc77b729cf001e763619a0d6cb733e8dbd03d77fec4bcf38e"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 14596,
+          "bytes": 116768,
+          "sha256": "3ae1db606efa3451c94263fb81aa8a29a7985d84e0ed9f56e77ec77f6a91347b"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 33897,
+          "bytes": 67794,
+          "sha256": "8d260ea67cb8721bf1d8f53f2bc095037dc3dc29a252c56905d8bfa46e69f3f3"
+        }
+      }
+    },
+    {
+      "id": "noa_tide",
+      "level": 2,
+      "probe_sha256": "e32995a6d41611c7a03278ab2251283ba7ee6d084901b28fd39bf9f669221ffd",
+      "final_sha256": "b1b7556e579ac1b2bb3819d8f7f3f1dd7b9e4efced1a1134ccc0488b35156f93",
+      "final_bytes": 526580,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14364,
+          "bytes": 172368,
+          "sha256": "898df0783193e906b744597ea1d0647c491304690772aebd10f1937be7e28305"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14364,
+          "bytes": 172368,
+          "sha256": "9bf91b32687b08832886ca614f21f484cb6b880aa29872302b6958b62241c697"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 14364,
+          "bytes": 114912,
+          "sha256": "0341d2f5401fb34cf57bfbe720589fcbdb2adaf088a0d96e26f484716c28427d"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 32907,
+          "bytes": 65814,
+          "sha256": "83b689fdbaa55da9f95d138b9949be3f1b4e55aeb70aeb5581adbfc4462ec46c"
+        }
+      }
+    },
+    {
+      "id": "phantom",
+      "level": 1,
+      "probe_sha256": "14448a7edf70b33b89a5ce1bb39f35f300ec68831fa038785a92cb2083ea52ec",
+      "final_sha256": "fa21c02df9751df1471770a8568d50b21b3a665c12461fe1c57c55fef7bf5e3d",
+      "final_bytes": 548504,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14652,
+          "bytes": 175824,
+          "sha256": "acbdb2acb7b8e605cd66b3aa72370f83a4f64376af5d6dbc4ba29358299223d6"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14652,
+          "bytes": 175824,
+          "sha256": "31b37f3aeb82f11cc37685c58292fc4ab9d62374aa3ef2dc9771a9c4ed222ff8"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 14652,
+          "bytes": 117216,
+          "sha256": "11457b8a27fcefb10036c649d1b008ecaa969a95b759c9dd175f0b7fc5cff64e"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 39261,
+          "bytes": 78522,
+          "sha256": "ae8a6f5fe3500a377fa0181a7d0570c884d6871337ba7f84340b801ef615c43b"
+        }
+      }
+    },
+    {
+      "id": "phantom",
+      "level": 2,
+      "probe_sha256": "8198184353f52cb354b272df502a43f35b21665293206a6a5a923799f4d2c06f",
+      "final_sha256": "e916be7a3d93e359b6452bebdcfd1413b4bcc65615035a8c1abffee3521591da",
+      "final_bytes": 475428,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 12863,
+          "bytes": 154356,
+          "sha256": "c123c8502f4f1964a5919a51b5709437007b813b6324c9eef53bfdd82ba3bf5c"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 12863,
+          "bytes": 154356,
+          "sha256": "1a28277b5ca8a56cc1c7375cb0e2721405934f57dfdabe9ce445c58f30eb3773"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 12863,
+          "bytes": 102904,
+          "sha256": "97512ece166d05ea6f479c1ce4f48d16139dba57c4352dddc66730fc5a256f4b"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 31347,
+          "bytes": 62694,
+          "sha256": "d792979dad753ecffaf7b2dc142e7a0eb5a69c456198bdf0418cf5d241f8a702"
+        }
+      }
+    },
+    {
+      "id": "stella",
+      "level": 1,
+      "probe_sha256": "771d6b36c692a8ca773f8f656415b798214bfed149a96a0eb39e59ef6f73a29f",
+      "final_sha256": "5e205a79dd64363cd0824ce80d1ae537d1cd54672fbda1e9b5be88cc7ddab5dc",
+      "final_bytes": 542644,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14501,
+          "bytes": 174012,
+          "sha256": "61440bd197298c2d0e763016d7ce79696ffaec700688151fbd57a23ce2e05165"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14501,
+          "bytes": 174012,
+          "sha256": "a930c60cbf50c42571de21446267ef57a3f21e6a5b7906ed608a7a54a8b59063"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 14501,
+          "bytes": 116008,
+          "sha256": "b928943358750cf826909e6b4e4ab9395a1deedf0430a83cea187109ffaa76e2"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 38748,
+          "bytes": 77496,
+          "sha256": "8c6cb49ba90a6cb3c1b18d689c09e8129b5b456e561ba14fe605ca7f13874340"
+        }
+      }
+    },
+    {
+      "id": "stella",
+      "level": 2,
+      "probe_sha256": "5e1cd03dc214ab99320d758258e593a53f80ac49765afdf94e4ed430187b390f",
+      "final_sha256": "da49c49ebd116cbfaf94a5617e7c9d5169892dc6eab5195bbb484fd806709334",
+      "final_bytes": 452264,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 12273,
+          "bytes": 147276,
+          "sha256": "9b672aa20a191518cc9df6feda92e2798f446c9c3c06918d9d6099892e71c54d"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 12273,
+          "bytes": 147276,
+          "sha256": "f3434e957cb1e5737bae3229c4303a7a3de679faa6e375c8eee25b5298a205dc"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 12273,
+          "bytes": 98184,
+          "sha256": "7bd235a962fdc5d44a1fe5bb2fb71e8f986054c78ddde75196770fc6f41e1f75"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 29208,
+          "bytes": 58416,
+          "sha256": "6b378ac379b062dc36132090e8a176973c7f6fc31aabb34ee1a18ab341cfaf4c"
+        }
+      }
+    },
+    {
+      "id": "terra",
+      "level": 1,
+      "probe_sha256": "c4f0563d8b8dfabd31abe5670b90b5de599f457b9f5f223eac2973d4c43f7686",
+      "final_sha256": "342784b8b886b024e97dfe06e414463bd7f2f74ac52b0916afc1cfb0222e6315",
+      "final_bytes": 511144,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13833,
+          "bytes": 165996,
+          "sha256": "25ee5fde12bae6b76219410a385f730a6ee15670de6e962d60e4c080828995d0"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13833,
+          "bytes": 165996,
+          "sha256": "011cf8546689ca11081c0c09333efbf3c0dddc8400e8a6f609116f8bf9910202"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 13833,
+          "bytes": 110664,
+          "sha256": "da0d796c225ad8b5610c2455ca693622bec483aa15c8e9ea21bda9bc5d6d015e"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 33687,
+          "bytes": 67374,
+          "sha256": "9d56fac1f76aa354470c4d2feb2be5e3db2c18d9e6a1442c6e18e6148047dae6"
+        }
+      }
+    },
+    {
+      "id": "terra",
+      "level": 2,
+      "probe_sha256": "1e67f242c2d275666eb58ef393468a49e09a25555477f2e1ed752d97295bedb7",
+      "final_sha256": "2013cee442d8f6e0477c71566b92c9e216cfe09faf598459571e7cc7779dabe2",
+      "final_bytes": 498656,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13514,
+          "bytes": 162168,
+          "sha256": "837cfecd696f3b91f23468ca494ecc94208a871df34c33b43d087b4d12967ae7"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 13514,
+          "bytes": 162168,
+          "sha256": "4d94790004adb63e273f788456800aabb3749153c7d064b3a1fac10b62b58555"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 13514,
+          "bytes": 108112,
+          "sha256": "863c07b1ec98513dea6ed963f3e519d2f6f4acfbd4ccb58b6b5cccbda59b1dba"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 32547,
+          "bytes": 65094,
+          "sha256": "54f3a40b87aaf21ed66f8f3e72f3cb3f42563bb39e38cf662b71df3902e960c2"
+        }
+      }
+    },
+    {
+      "id": "turbo",
+      "level": 1,
+      "probe_sha256": "d0f8738fdb3d7d22a6e826c7c17a4b547838cdbeb5af47ea4c9f73750f2c078c",
+      "final_sha256": "792e169fe6d4835f159ad1674b929064571b541ed04924ed03847f7d3a468c6e",
+      "final_bytes": 467688,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 12407,
+          "bytes": 148884,
+          "sha256": "21ba35f8ac94048c51a3c7ae647ffbaa650ca0255ed6744dde5cbe08b844fc75"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 12407,
+          "bytes": 148884,
+          "sha256": "7ef0c5e662e3b313a8c0f71a01dd936495fcd9c80905285865b819a49cd0709a"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 12407,
+          "bytes": 99256,
+          "sha256": "e4dc062a1b7b176948002102b9813777b48f9682830f0cc6df1cf9e89cc01ee6"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 34776,
+          "bytes": 69552,
+          "sha256": "125aa4885d2121b0c05854a651ec755a78720b557a1b99b419b0355edf05f647"
+        }
+      }
+    },
+    {
+      "id": "turbo",
+      "level": 2,
+      "probe_sha256": "d36b94153d85bb6c5cce70b79c4aad0da5916138bd5acf8a92b629ce60b1e273",
+      "final_sha256": "3b9d51ab2eb0e9213221a375019a0be14c0efb0e0a86eba574fe3f180b4af79b",
+      "final_bytes": 399676,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 10750,
+          "bytes": 129000,
+          "sha256": "277d0b6510ac3d832f2dcdf81f66d9c5b45976dcf14f1a853d954d2365f5dec2"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 10750,
+          "bytes": 129000,
+          "sha256": "6115668ffdae6a3acb05b8505a2863f435da1de12c0fe211e4df412d1c0baa6f"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 10750,
+          "bytes": 86000,
+          "sha256": "44582c07e06d642c153beb1d2e7da6a216e3b0091d3e0122141f97ba3e67fce3"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 27282,
+          "bytes": 54564,
+          "sha256": "155b92dda80267b2c578f82ed21e5ae7b2223c7693995cabc0e7bc312316e232"
+        }
+      }
+    },
+    {
+      "id": "zuri_volt",
+      "level": 1,
+      "probe_sha256": "be6c9f635b4c2a7a7664545675a1c5d7968c4a47a649b8db3258b9de6ef8c4a7",
+      "final_sha256": "11628d461229eec4ec6e98ac40b10c1b13d452c4b9958f3fdf2f9ffe2901ff6d",
+      "final_bytes": 541796,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14796,
+          "bytes": 177552,
+          "sha256": "8eb4dfd8055218d52a3d7bd33407b82b7309586f184c9480d48ee09a63166bd7"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14796,
+          "bytes": 177552,
+          "sha256": "76a2d1bbd408260ef58448887c1e38b40c2f324f73620e0267611bfe2d2459a4"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 14796,
+          "bytes": 118368,
+          "sha256": "14f0ac40ef922ef82cc7725d44381fe903b1299ead527d1ae4eb1fab45b50128"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 33606,
+          "bytes": 67212,
+          "sha256": "69d2a1d7838d6d611ace39915f3b370f5885ae8ac5191fb98e5fd0025bb40552"
+        }
+      }
+    },
+    {
+      "id": "zuri_volt",
+      "level": 2,
+      "probe_sha256": "9e12a41744fe91a593c66f2a1883e7ac29507199146bb32c4d699de11144c1a0",
+      "final_sha256": "e34003441e35e4353ecd7af24f4810d6e89d4925deb6fe6302ca6bca00154bab",
+      "final_bytes": 533032,
+      "positions_normals_uv_indices_byte_values_identical": true,
+      "identical_packed_accessor_bytes": {
+        "POSITION": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14575,
+          "bytes": 174900,
+          "sha256": "7961a0c54fe13683f79af12a2cd746beb36803e8679ab1e1a88aa71864171838"
+        },
+        "NORMAL": {
+          "component_type": 5126,
+          "type": "VEC3",
+          "count": 14575,
+          "bytes": 174900,
+          "sha256": "90712f84dd1753c61b39db9183cc17248a98d3288091111737e4c3dc562d82f5"
+        },
+        "TEXCOORD_0": {
+          "component_type": 5126,
+          "type": "VEC2",
+          "count": 14575,
+          "bytes": 116600,
+          "sha256": "266b97b433f170b1d40ec1482703cf48a8e8585fc96aa18ed591b6200408f025"
+        },
+        "INDEX": {
+          "component_type": 5123,
+          "type": "SCALAR",
+          "count": 32760,
+          "bytes": 65520,
+          "sha256": "949998c928fb1fe080dfabc006b4f9dda2a17d71cffa0f25901a9e04c0c00951"
+        }
+      }
+    }
+  ],
+  "comparison": "Compare exact accessor component type, shape, count and packed raw bytes, excluding accessor stride padding; preserves signed zero and allfloat32 bits"
+}

@@ -64,7 +64,7 @@ func _run() -> void:
 		if is_instance_valid(kart.production_vehicle):
 			var sources: Array[String] = kart.production_vehicle.source_paths
 			var platform := PRODUCTION.body_of(str(entry.id))
-			assert(sources.size() == (7 if has_meshy else 4), "Three mechanical LODs, authored fallback and every active same-body exterior")
+			assert(sources.size() == (10 if has_meshy else 4), "Three mechanical LODs, authored fallback, every active same-body exterior and prepared lights")
 			for level in range(3):
 				var suffix := "" if level == 0 else "_lod%d" % level
 				assert(sources[level] == PRODUCTION.MODEL_DIRECTORY + "aurora_" + platform + suffix + ".glb")
@@ -73,6 +73,9 @@ func _run() -> void:
 				assert(sources[4] == PRODUCTION.MESHY_SHELL_DIRECTORY + str(entry.id) + ".glb")
 				for level: int in [1, 2]:
 					assert(sources[4 + level] == PRODUCTION.MESHY_LOD_DIRECTORY + str(entry.id) + "_lod%d.glb" % level)
+				for level: int in range(3):
+					assert(sources[7 + level] == PRODUCTION.MESHY_FEEDBACK.DIRECTORY + "%s_lod%d.res" % [entry.id, level],
+						"Every Meshy LOD uses the prepared light surface bound to its own design")
 			assert(kart.production_vehicle.visible_surface_count() <= 39)
 			assert(kart.far_mesh.mesh == null, "The animated imported chassis needs no rigid proxy")
 		else:

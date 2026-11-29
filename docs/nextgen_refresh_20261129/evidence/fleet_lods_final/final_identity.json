@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "result": "passed_export_binary_import_contracts",
+  "source_manifest_sha256": "763df5822780b995ceff8b87d927341374141fb3aa8b3a3d6dda4add49c25f31",
+  "production_manifest_sha256": "2cd522fcab5a298e7524fc67a97ffab13ff7a9f42bd4c29a6b7236b6a221cdd3",
+  "generator_script_sha256": "0140574b092168c8c00005b3807928431d1ee94efafaa20ff6d9d56a6c229237",
+  "derived_glbs": 28,
+  "generated_bytes": 14317124,
+  "final_complete_build_exit_code": 0,
+  "final_standalone_validator_exit_code": 0,
+  "real_godot_import_exit_code": 0,
+  "real_godot_count_probe_exit_code": 0,
+  "engine": {
+    "build": "official",
+    "hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+    "hex": 263683,
+    "major": 4,
+    "minor": 6,
+    "patch": 3,
+    "status": "stable",
+    "string": "4.6.3-stable (official)",
+    "timestamp": 0
+  },
+  "all_triangle_and_actual_imported_vertex_orders_strict": true,
+  "whole_fleet_renderer_acceptance": "separate_required_check",
+  "android_performance_acceptance": "separate_required_check",
+  "normal_angle_guard": "normalized dot >= cos45-1e-6, including finite positive normal length",
+  "models": [
+    {
+      "id": "blitz",
+      "source_triangles": 18961,
+      "source_vertices": 15894,
+      "source_sha256": "90bb0b38c788c32b5ec7169df12a08d898eb09c09dd8a0cb5bfe7165a025860f",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 10789,
+          "exported_vertices": 14163,
+          "godot_shell_vertices": 14163,
+          "bytes": 519068,
+          "sha256": "5495bfde99043c20635794c057f89029693ff626b97b8519a528b67cf52d73e4",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.0018
+        },
+        {
+          "level": 2,
+          "triangles": 10559,
+          "exported_vertices": 13959,
+          "godot_shell_vertices": 13959,
+          "bytes": 511160,
+          "sha256": "134a67786b4419b990b883ec0bc1a66009b67821e0f987679b7a60f1724149a3",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    },
+    {
+      "id": "boru_rally",
+      "source_triangles": 18964,
+      "source_vertices": 17216,
+      "source_sha256": "f5bffd23d3a95dbe002fccca5c1f0a591f2efb28d0957e48201661273a0bb107",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 12334,
+          "exported_vertices": 15745,
+          "godot_shell_vertices": 15745,
+          "bytes": 578956,
+          "sha256": "30da9d4495907e7d864772be48bf29f1b70aaf51f7eef9939ab67294bb623b6b",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.0018
+        },
+        {
+          "level": 2,
+          "triangles": 12038,
+          "exported_vertices": 15519,
+          "godot_shell_vertices": 15519,
+          "bytes": 569948,
+          "sha256": "d6e1908fdc59fb25221ed9636b6cdcb4e39c01ef9716a22f20dbcb1bb61192e7",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    },
+    {
+      "id": "comet",
+      "source_triangles": 19053,
+      "source_vertices": 15858,
+      "source_sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 13579,
+          "exported_vertices": 15161,
+          "godot_shell_vertices": 15161,
+          "bytes": 567744,
+          "sha256": "f175c380107b2475eba44c680eed4d178e8ce1571c73b99fe8a84091b42bed2d",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.001
+        },
+        {
+          "level": 2,
+          "triangles": 10775,
+          "exported_vertices": 13321,
+          "godot_shell_vertices": 13321,
+          "bytes": 492040,
+          "sha256": "62521fdff48c01488ed47c6179f3b8845a9fe61bb19be76732ee00f90468f6c2",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    },
+    {
+      "id": "gecko_velo",
+      "source_triangles": 19129,
+      "source_vertices": 15408,
+      "source_sha256": "a939ce258d2a4774f1337c5050df291e616abce5eae4521b363e8bde028fbc13",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11423,
+          "exported_vertices": 13847,
+          "godot_shell_vertices": 13847,
+          "bytes": 512760,
+          "sha256": "e718e581075b5db218c35426ce4ffb5907839f582f4fd6dc10b7fdac9142c265",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.0018
+        },
+        {
+          "level": 2,
+          "triangles": 11093,
+          "exported_vertices": 13594,
+          "godot_shell_vertices": 13594,
+          "bytes": 502684,
+          "sha256": "b6a8b152a7907ce603d8e820d9897d544f2755303919df4cd4a77c80ea99ac10",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    },
+    {
+      "id": "glider",
+      "source_triangles": 18624,
+      "source_vertices": 13973,
+      "source_sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11790,
+          "exported_vertices": 12583,
+          "godot_shell_vertices": 12583,
+          "bytes": 474512,
+          "sha256": "052fb769c66d709c2c1ecc6aa8a429ac919fb54471dd7df35b6b332dbbef78d5",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.001
+        },
+        {
+          "level": 2,
+          "triangles": 8814,
+          "exported_vertices": 10542,
+          "godot_shell_vertices": 10542,
+          "bytes": 391340,
+          "sha256": "ef6bf0d5c79ad6f14b1248e7bb5ee6900002fddf41b519afbf8bca1b5f29d77f",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    },
+    {
+      "id": "iva_aurora",
+      "source_triangles": 19015,
+      "source_vertices": 16015,
+      "source_sha256": "adf80a9760556277ce334ebe7e210926fef0cc9576eba6a8ba3b54a21c57451c",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11229,
+          "exported_vertices": 14276,
+          "godot_shell_vertices": 14276,
+          "bytes": 525324,
+          "sha256": "eb6c90b52f8c9543de6958925ed97faf4950894f31107973f75d6f803b05ca0f",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.0018
+        },
+        {
+          "level": 2,
+          "triangles": 10973,
+          "exported_vertices": 14108,
+          "godot_shell_vertices": 14108,
+          "bytes": 518412,
+          "sha256": "d8a77c530d3812c548a02a4eab689a73ab77d5111621b4c19d2e493cbe1a274c",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    },
+    {
+      "id": "koloss",
+      "source_triangles": 18899,
+      "source_vertices": 15508,
+      "source_sha256": "9f2a475faed1f2dbac01254508ae5f6ed6c9c373828341caa72cc79cefbdae1a",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 12447,
+          "exported_vertices": 13812,
+          "godot_shell_vertices": 13812,
+          "bytes": 517780,
+          "sha256": "152a9d5ffb00d535d96ff0fd34a86e1863775ccd7d7b0111b17e4ece25e15da9",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.0018
+        },
+        {
+          "level": 2,
+          "triangles": 11973,
+          "exported_vertices": 13514,
+          "godot_shell_vertices": 13514,
+          "bytes": 505400,
+          "sha256": "54baf9ad16594947febe776be3814a68a057bc06adda62134cd7cb4d58df1fbd",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    },
+    {
+      "id": "nala_comet",
+      "source_triangles": 19070,
+      "source_vertices": 15507,
+      "source_sha256": "bf1891545681b6ae1ce368de2f4a2837fe0145f511fdf4bdcdd6c2192779f99f",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11944,
+          "exported_vertices": 15035,
+          "godot_shell_vertices": 15035,
+          "bytes": 553900,
+          "sha256": "1cf6dd6b51bc41edaeb67cebb6842d01235211c6bcf9a778729fd0c6130dd735",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.0018
+        },
+        {
+          "level": 2,
+          "triangles": 11560,
+          "exported_vertices": 14757,
+          "godot_shell_vertices": 14757,
+          "bytes": 542700,
+          "sha256": "49c9117880e8bbdb61aa452e1480484a857ef8af80e3b9896d75a7e2d560a6da",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    },
+    {
+      "id": "noa_tide",
+      "source_triangles": 19205,
+      "source_vertices": 15361,
+      "source_sha256": "06bb5b26551146fc82b4decb47cee26948765e4a43d2ca8004255209a1126d1d",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11299,
+          "exported_vertices": 14596,
+          "godot_shell_vertices": 14596,
+          "bytes": 535984,
+          "sha256": "c248e59db1e1536aa72b76dfadc369db196ec3c12ce121f70e87ca9ae3ea1fa5",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.0018
+        },
+        {
+          "level": 2,
+          "triangles": 10969,
+          "exported_vertices": 14364,
+          "godot_shell_vertices": 14364,
+          "bytes": 526580,
+          "sha256": "b1b7556e579ac1b2bb3819d8f7f3f1dd7b9e4efced1a1134ccc0488b35156f93",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    },
+    {
+      "id": "phantom",
+      "source_triangles": 19123,
+      "source_vertices": 15498,
+      "source_sha256": "6b1bdb9e2d9348719ebb30a866bb8f40daeba8f2f4a89ca9f3fb73cd1b8f6a8d",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 13087,
+          "exported_vertices": 14652,
+          "godot_shell_vertices": 14652,
+          "bytes": 548504,
+          "sha256": "fa21c02df9751df1471770a8568d50b21b3a665c12461fe1c57c55fef7bf5e3d",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.001
+        },
+        {
+          "level": 2,
+          "triangles": 10449,
+          "exported_vertices": 12863,
+          "godot_shell_vertices": 12863,
+          "bytes": 475428,
+          "sha256": "e916be7a3d93e359b6452bebdcfd1413b4bcc65615035a8c1abffee3521591da",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    },
+    {
+      "id": "stella",
+      "source_triangles": 19100,
+      "source_vertices": 15052,
+      "source_sha256": "ea9cd38d226a3d8394fb7156b9bf980d5d64585adf112e7dd067ed14c92d2ab0",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 12916,
+          "exported_vertices": 14501,
+          "godot_shell_vertices": 14501,
+          "bytes": 542644,
+          "sha256": "5e205a79dd64363cd0824ce80d1ae537d1cd54672fbda1e9b5be88cc7ddab5dc",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.001
+        },
+        {
+          "level": 2,
+          "triangles": 9736,
+          "exported_vertices": 12273,
+          "godot_shell_vertices": 12273,
+          "bytes": 452264,
+          "sha256": "da49c49ebd116cbfaf94a5617e7c9d5169892dc6eab5195bbb484fd806709334",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    },
+    {
+      "id": "terra",
+      "source_triangles": 19083,
+      "source_vertices": 14889,
+      "source_sha256": "4ba213e5cb6a57f4eb7ccfc19f35f9a5a17053c80bee6fe9aabb424064edef28",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11229,
+          "exported_vertices": 13833,
+          "godot_shell_vertices": 13833,
+          "bytes": 511144,
+          "sha256": "342784b8b886b024e97dfe06e414463bd7f2f74ac52b0916afc1cfb0222e6315",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.0018
+        },
+        {
+          "level": 2,
+          "triangles": 10849,
+          "exported_vertices": 13514,
+          "godot_shell_vertices": 13514,
+          "bytes": 498656,
+          "sha256": "2013cee442d8f6e0477c71566b92c9e216cfe09faf598459571e7cc7779dabe2",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    },
+    {
+      "id": "turbo",
+      "source_triangles": 18976,
+      "source_vertices": 14447,
+      "source_sha256": "67ab2519fab0fdc080af68efcb269d50332bb0398a233e06fab48e2f44ce0f13",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11592,
+          "exported_vertices": 12407,
+          "godot_shell_vertices": 12407,
+          "bytes": 467688,
+          "sha256": "792e169fe6d4835f159ad1674b929064571b541ed04924ed03847f7d3a468c6e",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.001
+        },
+        {
+          "level": 2,
+          "triangles": 9094,
+          "exported_vertices": 10750,
+          "godot_shell_vertices": 10750,
+          "bytes": 399676,
+          "sha256": "3b9d51ab2eb0e9213221a375019a0be14c0efb0e0a86eba574fe3f180b4af79b",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    },
+    {
+      "id": "zuri_volt",
+      "source_triangles": 17786,
+      "source_vertices": 15309,
+      "source_sha256": "5a26928fa92938b38a6081251331e31f8700fbd235995d2e197a69ed0b7fe2c6",
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11202,
+          "exported_vertices": 14796,
+          "godot_shell_vertices": 14796,
+          "bytes": 541796,
+          "sha256": "11628d461229eec4ec6e98ac40b10c1b13d452c4b9958f3fdf2f9ffe2901ff6d",
+          "triangle_cap": 14000,
+          "combined_qem_cap": 0.0018
+        },
+        {
+          "level": 2,
+          "triangles": 10920,
+          "exported_vertices": 14575,
+          "godot_shell_vertices": 14575,
+          "bytes": 533032,
+          "sha256": "e34003441e35e4353ecd7af24f4810d6e89d4925deb6fe6302ca6bca00154bab",
+          "triangle_cap": 12500,
+          "combined_qem_cap": 0.002
+        }
+      ]
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet_lods_final/build.log",
+      "bytes": 2552,
+      "sha256": "209c89e444f19ae4fd46d64622dd891d181d5165a7a295076014949761991e32"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet_lods_final/build_before_normalized_dot_guard.log",
+      "bytes": 2552,
+      "sha256": "209c89e444f19ae4fd46d64622dd891d181d5165a7a295076014949761991e32"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet_lods_final/binary_validation.json",
+      "bytes": 56419,
+      "sha256": "3d81c50dc3ad50f3e5885b377ecec716ba109c7979e0bcf56e06d98b7e50774c"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet_lods_final/binary_validation.log",
+      "bytes": 86,
+      "sha256": "703b14868e9515436d4997e40ba9a38ff95357e1f59b7b3be80deafe8df4f3b3"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet_lods_final/godot_import.log",
+      "bytes": 15905,
+      "sha256": "49180d613ec430e01ec83748ba03884a432ae625b10d70f90a9df1760045c419"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet_lods_final/godot_count_probe.gd.txt",
+      "bytes": 1829,
+      "sha256": "a3f063cd94889195011a1bcc7abce688a8301f6b2500ea82ccc3f937e59da1ad"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet_lods_final/godot_counts.json",
+      "bytes": 7317,
+      "sha256": "5184d31039ff8cadc2f0f62fa9e51d3a086e292fb26c7655db448d7ddc91e02e"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet_lods_final/godot_counts.log",
+      "bytes": 114,
+      "sha256": "6e5bc2cab328fe266309ebe2351155cc83073e03a4dbfa1e0e41be4791315b0a"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet_lods_final/original_godot_counts.log",
+      "bytes": 5940,
+      "sha256": "dbabf8a3cb3e694c3687ebe6e14036dd7105b33c4c365d774c0db433ccee66e6"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet_lods_final/candidate_to_production_identity.json",
+      "bytes": 37048,
+      "sha256": "7234599741335fa34dfc0b4927cabf42929c6fa83ca93c38ee85d4a2190d1875"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet_lods_final/corrected_validator_rebuild_identity.json",
+      "bytes": 5590,
+      "sha256": "6d2d8a2192f696b1bc1344eb84f019afb4c49c218dd523230c0754827af35180"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet_lods_final/import_profile_identity.json",
+      "bytes": 8379,
+      "sha256": "6db21cd66c86bf1137e678e4aceb9f9fc1cbfbc10257847c9eef294b8596ad30"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet_lods_final/observed_stop_table.json",
+      "bytes": 22929,
+      "sha256": "bf474375a3cd98a0550972da0133755d5f3e9da748f33ea237cfbd266efcbb83"
+    }
+  ]
+}

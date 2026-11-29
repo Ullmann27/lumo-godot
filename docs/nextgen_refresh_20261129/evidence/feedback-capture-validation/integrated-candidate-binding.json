@@ -1,0 +1,15 @@
+{
+  "scripts/games/kart_production_vehicle.gd": {
+    "before_sha256": "546611c4cf60f8d9669d410bf07db2cf78a4470e05d19a5a6ceaa880480b7f00",
+    "after_sha256": "e75711611e2baeb8efa8fd4d3cd3dd4181f81628d6758b94cb4de6cf720d966e"
+  },
+  "scripts/games/kart_meshy_feedback.gd": {
+    "before_sha256": null,
+    "after_sha256": "14d30e71b979fd8e8e1673b96e4896e40ae8ac3df335190cac5e6e914aa5922f"
+  },
+  "scripts/games/kart_meshy_feedback.gd.uid": {
+    "before_sha256": null,
+    "after_sha256": "2ad959168f6bf48038f273492033bf0678c0d94ef58e6bce136f041130d6d164"
+  },
+  "capture_sha256": "2f0fd55e6e7cf465ee97f40de38bf574f691eb80b1a84cb173151eed79b2e0d3"
+}

@@ -1,0 +1,173 @@
+{
+  "glbs": [
+    {
+      "path": "assets/kart/production/meshy_lods/blitz_lod1.glb",
+      "sha256": "5495bfde99043c20635794c057f89029693ff626b97b8519a528b67cf52d73e4",
+      "bytes": 519068,
+      "import_sha256": "438205f3d9c6a925fd582990c6722ffa88db9a51b0366f508d8d930db79abbe5"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/blitz_lod2.glb",
+      "sha256": "134a67786b4419b990b883ec0bc1a66009b67821e0f987679b7a60f1724149a3",
+      "bytes": 511160,
+      "import_sha256": "e17362e3054bb215386b2da1f362655cf5b8c20da2b0d15f4fdaca1961ded7bd"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/boru_rally_lod1.glb",
+      "sha256": "30da9d4495907e7d864772be48bf29f1b70aaf51f7eef9939ab67294bb623b6b",
+      "bytes": 578956,
+      "import_sha256": "f866f2e80c2419c9dae5e249b48126d162f4522804a210fbc933662cd5eec0e9"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/boru_rally_lod2.glb",
+      "sha256": "d6e1908fdc59fb25221ed9636b6cdcb4e39c01ef9716a22f20dbcb1bb61192e7",
+      "bytes": 569948,
+      "import_sha256": "b7a88bf5c4ddb4afc2c4016d1d629df19c6f5796608586c86239a4a7195a7a72"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/comet_lod1.glb",
+      "sha256": "f175c380107b2475eba44c680eed4d178e8ce1571c73b99fe8a84091b42bed2d",
+      "bytes": 567744,
+      "import_sha256": "dad41c53152da8be6bcb850b9532a4b8663bb58b1153f3452facbd78034ae88f"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/comet_lod2.glb",
+      "sha256": "62521fdff48c01488ed47c6179f3b8845a9fe61bb19be76732ee00f90468f6c2",
+      "bytes": 492040,
+      "import_sha256": "027bca3e5abc5242993e602ee8b3fbdd57bb5ff3c6f2154972d6f5c9581df3b1"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/gecko_velo_lod1.glb",
+      "sha256": "e718e581075b5db218c35426ce4ffb5907839f582f4fd6dc10b7fdac9142c265",
+      "bytes": 512760,
+      "import_sha256": "978dd57f182585f4d422a0c0ab351c6684f646fbd4f40a96758fe9979894ff0a"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/gecko_velo_lod2.glb",
+      "sha256": "b6a8b152a7907ce603d8e820d9897d544f2755303919df4cd4a77c80ea99ac10",
+      "bytes": 502684,
+      "import_sha256": "6e6867877c53d9947945d203efcd053243c7b462af73619a6008d91bf4026648"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/glider_lod1.glb",
+      "sha256": "052fb769c66d709c2c1ecc6aa8a429ac919fb54471dd7df35b6b332dbbef78d5",
+      "bytes": 474512,
+      "import_sha256": "17ff3c78d4e66110c459577187945a103fd9acde1c8ade9a167fc8e14cfc5865"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/glider_lod2.glb",
+      "sha256": "ef6bf0d5c79ad6f14b1248e7bb5ee6900002fddf41b519afbf8bca1b5f29d77f",
+      "bytes": 391340,
+      "import_sha256": "2c604bf3ff11f28bcd821dedff84698de4a4ea80103b770d859e8906952f4c92"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/iva_aurora_lod1.glb",
+      "sha256": "eb6c90b52f8c9543de6958925ed97faf4950894f31107973f75d6f803b05ca0f",
+      "bytes": 525324,
+      "import_sha256": "6fe0946348a03a28113c1bff136e2fa75fdaed25e42f1c7d9ba3185c19ba2d1b"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/iva_aurora_lod2.glb",
+      "sha256": "d8a77c530d3812c548a02a4eab689a73ab77d5111621b4c19d2e493cbe1a274c",
+      "bytes": 518412,
+      "import_sha256": "2272b4695069adbe7d23ee4e2bcf87ed198865c32f13cb977cc1b222ed98f0d4"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/koloss_lod1.glb",
+      "sha256": "152a9d5ffb00d535d96ff0fd34a86e1863775ccd7d7b0111b17e4ece25e15da9",
+      "bytes": 517780,
+      "import_sha256": "f7aed49364ef424bd371badde3f8c537f6683e7a2b146009ecf6f0f105f41931"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/koloss_lod2.glb",
+      "sha256": "54baf9ad16594947febe776be3814a68a057bc06adda62134cd7cb4d58df1fbd",
+      "bytes": 505400,
+      "import_sha256": "b3aae4ec49a5b180f562f5ba70c5aa891762098a18ca12e7e65b8b5636bd4dc6"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/nala_comet_lod1.glb",
+      "sha256": "1cf6dd6b51bc41edaeb67cebb6842d01235211c6bcf9a778729fd0c6130dd735",
+      "bytes": 553900,
+      "import_sha256": "8b1e5fa580f5d932f034a51d6bdbdee902b7fffdd137070bc1e659e755b4d554"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/nala_comet_lod2.glb",
+      "sha256": "49c9117880e8bbdb61aa452e1480484a857ef8af80e3b9896d75a7e2d560a6da",
+      "bytes": 542700,
+      "import_sha256": "22043774f72b2c23ff805b5104d0e2aa92206792e24882c96663d938fe2fa839"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/noa_tide_lod1.glb",
+      "sha256": "c248e59db1e1536aa72b76dfadc369db196ec3c12ce121f70e87ca9ae3ea1fa5",
+      "bytes": 535984,
+      "import_sha256": "b18bdc328c61db69d537964160504d262f283bb2b92c10dc5db814ba5455d42b"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/noa_tide_lod2.glb",
+      "sha256": "b1b7556e579ac1b2bb3819d8f7f3f1dd7b9e4efced1a1134ccc0488b35156f93",
+      "bytes": 526580,
+      "import_sha256": "1d1fd2a6513bff6795407cc707a2ff496129286051d6ead43a1f93ac67c1128a"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/phantom_lod1.glb",
+      "sha256": "fa21c02df9751df1471770a8568d50b21b3a665c12461fe1c57c55fef7bf5e3d",
+      "bytes": 548504,
+      "import_sha256": "ebd35da36ccce452838e29247b47a5f2fda308987c4efdd0da97e464398ba65c"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/phantom_lod2.glb",
+      "sha256": "e916be7a3d93e359b6452bebdcfd1413b4bcc65615035a8c1abffee3521591da",
+      "bytes": 475428,
+      "import_sha256": "94f665bfc09b685e1ab6be7db70185231cb354a73253a99d052cc4d77f5f5643"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/stella_lod1.glb",
+      "sha256": "5e205a79dd64363cd0824ce80d1ae537d1cd54672fbda1e9b5be88cc7ddab5dc",
+      "bytes": 542644,
+      "import_sha256": "893e572b56496d71fe4887e400b70df7c734c8941441830fda58091ae4615b05"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/stella_lod2.glb",
+      "sha256": "da49c49ebd116cbfaf94a5617e7c9d5169892dc6eab5195bbb484fd806709334",
+      "bytes": 452264,
+      "import_sha256": "40f3bf3a10516b357a102c02abb84d0d72b0c6f112d65fe9c1b854948310f9ec"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/terra_lod1.glb",
+      "sha256": "342784b8b886b024e97dfe06e414463bd7f2f74ac52b0916afc1cfb0222e6315",
+      "bytes": 511144,
+      "import_sha256": "0efd787d4db61376f3cb86c831c7677fa0cc3c127bd1e4e3594dc2b0e5ce82fd"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/terra_lod2.glb",
+      "sha256": "2013cee442d8f6e0477c71566b92c9e216cfe09faf598459571e7cc7779dabe2",
+      "bytes": 498656,
+      "import_sha256": "b3e660fa12321b848c7dbbc695660d9b466c0e3dc8a99470525ee880a03fa64b"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/turbo_lod1.glb",
+      "sha256": "792e169fe6d4835f159ad1674b929064571b541ed04924ed03847f7d3a468c6e",
+      "bytes": 467688,
+      "import_sha256": "dfa03fbc6ebb702cbe80ccb0d75c241056638204716897f3143b113d91ec33cb"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/turbo_lod2.glb",
+      "sha256": "3b9d51ab2eb0e9213221a375019a0be14c0efb0e0a86eba574fe3f180b4af79b",
+      "bytes": 399676,
+      "import_sha256": "f7b231ca2e65535bf0d52ad7e248cbc89a08bfd450ed9e6ba38818912e02f2b4"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/zuri_volt_lod1.glb",
+      "sha256": "11628d461229eec4ec6e98ac40b10c1b13d452c4b9958f3fdf2f9ffe2901ff6d",
+      "bytes": 541796,
+      "import_sha256": "fdcd41dcbcbf37295f1b596a46e70ee2965bccba36f858eef5d5d6ba16dacf50"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/zuri_volt_lod2.glb",
+      "sha256": "e34003441e35e4353ecd7af24f4810d6e89d4925deb6fe6302ca6bca00154bab",
+      "bytes": 533032,
+      "import_sha256": "f4cefe970afc0750e17ea5522b0958916ade47ce5ce13703e759984705759009"
+    }
+  ],
+  "manifest_sha256_at_bake": "5bb442d17ea6fe267d308a1e882d8bfb2065072bacee68608a1daa358d02f193"
+}

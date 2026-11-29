@@ -1,0 +1,132 @@
+{
+  "scope": "Independent geometry distances at 512 deterministic area-weighted surface samples per direction and 578 rays in two known failure neighborhoods; no raster generation.",
+  "source_sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+  "source_extent": 0.9521490037441254,
+  "units": "original GLB coordinates, not asserted world metres",
+  "distance_method": "Exact point-to-triangle distances at each sampled point, with a nearest-source-vertex upper bound, triangle-center sphere broad phase and AABB lower bounds; four analytic helper fixtures passed.",
+  "sampling_limit": "Reported maxima are lower bounds on the full surface Hausdorff error, not certified maxima. Unoriented nearest surface distances can match the wrong skin. Local ray comparison separately tests order and signed separation.",
+  "ray_eligibility": "Original first hit front-facing, second back-facing, positive gap between1e-7 and2%of original extent. Candidates evaluated only against those fixed source rays.",
+  "minimum_half_gap_policy": "The half-source-gap count is an explicitly proposed conservative repair diagnostic, not a pre-existing accepted product threshold.",
+  "distance_measurements": [
+    {
+      "model": "spatial_local_lock_0.001",
+      "sha256": "d9caca2a896be7e41ff719ab3a565f414d3ab044af0bd883c66e90b9b176af09",
+      "candidate_to_original": {
+        "count": 512,
+        "maximum": 0.001009228970480512,
+        "rms": 0.0002509655375548465,
+        "median": 8.166350511209236e-05,
+        "p95": 0.0005531827499361346,
+        "maximum_extent_fraction": 0.0010599485653106095,
+        "maximum_witness": {
+          "point": [
+            0.021831653935614606,
+            -0.01879024930693131,
+            -0.13980489969530097
+          ],
+          "sample_face": 4073,
+          "nearest_target_face": 17576,
+          "distance": 0.001009228970480512
+        }
+      },
+      "original_to_candidate": {
+        "count": 512,
+        "maximum": 0.0012978708595455934,
+        "rms": 0.0002525563621897083,
+        "median": 8.71424006726882e-05,
+        "p95": 0.0005878939798049859,
+        "maximum_extent_fraction": 0.0013630963792872644,
+        "maximum_witness": {
+          "point": [
+            -0.3013846470331605,
+            -0.10243218902956182,
+            -0.1588712850070315
+          ],
+          "sample_face": 8928,
+          "nearest_target_face": 5537,
+          "distance": 0.0012978708595455934
+        }
+      }
+    },
+    {
+      "model": "spatial_local_lock_0.002",
+      "sha256": "00525ab72f0e3e4c56e84b9f09d29655b16b3cf83b44e86b4eadf2e3cfabdf43",
+      "candidate_to_original": {
+        "count": 512,
+        "maximum": 0.0023277101015141857,
+        "rms": 0.0005484843106485453,
+        "median": 0.00027050502984453015,
+        "p95": 0.0011679046828203424,
+        "maximum_extent_fraction": 0.0024446910014724126,
+        "maximum_witness": {
+          "point": [
+            0.045354943568057596,
+            -0.0268865354637026,
+            -0.14356321129681618
+          ],
+          "sample_face": 510,
+          "nearest_target_face": 1897,
+          "distance": 0.0023277101015141857
+        }
+      },
+      "original_to_candidate": {
+        "count": 512,
+        "maximum": 0.002408485873095811,
+        "rms": 0.0005936997786618116,
+        "median": 0.00026981151824773656,
+        "p95": 0.0012988450272014283,
+        "maximum_extent_fraction": 0.002529526222917787,
+        "maximum_witness": {
+          "point": [
+            -0.16541918950036014,
+            -0.11336971469542886,
+            0.0050297195531030965
+          ],
+          "sample_face": 12056,
+          "nearest_target_face": 2167,
+          "distance": 0.002408485873095811
+        }
+      }
+    }
+  ],
+  "local_ray_comparison": {
+    "spatial_local_lock_0.001": {
+      "rays": 578,
+      "eligible_source_pairs": 569,
+      "new_back_face_first": 0,
+      "missing_candidate_pair": 0,
+      "positive_gap_below_half_source": 3,
+      "minimum_signed_gap_ratio": 0.03919246270317108,
+      "new_reversal_examples": []
+    },
+    "spatial_local_lock_0.002": {
+      "rays": 578,
+      "eligible_source_pairs": 569,
+      "new_back_face_first": 0,
+      "missing_candidate_pair": 0,
+      "positive_gap_below_half_source": 0,
+      "minimum_signed_gap_ratio": 0.5972475466202328,
+      "new_reversal_examples": []
+    }
+  },
+  "ray_records_sha256": "fb310272529458334327e9db1bab2fbce3df652afaa154b5e603c99874a001ef",
+  "script_sha256": "acfebc1a830192c08e306e5990ff2b4bfd46e29821b463953ceb3ba03d3645fb",
+  "input_override": {
+    "candidates": [
+      {
+        "label": "spatial_local_lock_0.001",
+        "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/glider-spatial-local-lock-prototype/glider_spatial_e0.001_9054.glb",
+        "sha256": "d9caca2a896be7e41ff719ab3a565f414d3ab044af0bd883c66e90b9b176af09"
+      },
+      {
+        "label": "spatial_local_lock_0.002",
+        "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/glider-spatial-local-lock-prototype/glider_spatial_e0.002_4864.glb",
+        "sha256": "00525ab72f0e3e4c56e84b9f09d29655b16b3cf83b44e86b4eadf2e3cfabdf43"
+      }
+    ],
+    "changes": "Only input candidate list and output basenames replaced; algorithms,512 sample settings,578 ray locations,eligibility and thresholds unchanged",
+    "original_script_sha256": "acfebc1a830192c08e306e5990ff2b4bfd46e29821b463953ceb3ba03d3645fb",
+    "executed_source_sha256": "28e6f2b7bef7d4d8504bfe4972020adc76b952b754f382797c073357a888e66d",
+    "wrapper_sha256": "fd520ee498b8e589168a634d013465b12af7f99c759a34b931ce507e9f843d58"
+  }
+}

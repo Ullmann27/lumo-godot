@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "scope": "Exact updated workflow Bash and YAML contract with controlled engine output; not a new Godot import, shader test or runtime acceptance.",
+  "baseline_workflow_git_blob": "93410ecd49468d4160068b67c8eedde764941a3d",
+  "workflow_git_blob": "af1fd409651388744bafa1314236ad8033be0aba",
+  "workflow_sha256": "24324b9160cebb8f15cd64560c977c5ffe2256fe8d51b38844d053c4824fce38",
+  "yaml_parser": "PyYAML 6.0.3",
+  "unchanged_runtime_shader_capture_and_artifact_steps": true,
+  "bash_syntax_steps": [
+    "Install Godot 4.6.3 (pinned)",
+    "Compile full project and new darkride shader",
+    "Regression with real high and low detail Sonnenhafen worlds",
+    "Install real software OpenGL framebuffer",
+    "Check original asset buffers and actual material integration",
+    "Check actual cavern meshes and mobile lane clearance",
+    "Photograph generated tunnel inside running Godot"
+  ],
+  "fixtures": [
+    {
+      "case": "clean",
+      "engine_exit": 0,
+      "workflow_exit": 0,
+      "expected_exit": 0,
+      "log_preserved": true,
+      "engine_arguments_verified": true
+    },
+    {
+      "case": "warning_only",
+      "engine_exit": 0,
+      "workflow_exit": 0,
+      "expected_exit": 0,
+      "log_preserved": true,
+      "engine_arguments_verified": true
+    },
+    {
+      "case": "script_error",
+      "engine_exit": 0,
+      "workflow_exit": 1,
+      "expected_exit": 1,
+      "log_preserved": true,
+      "engine_arguments_verified": true
+    },
+    {
+      "case": "parse_error",
+      "engine_exit": 0,
+      "workflow_exit": 1,
+      "expected_exit": 1,
+      "log_preserved": true,
+      "engine_arguments_verified": true
+    },
+    {
+      "case": "compile_error",
+      "engine_exit": 0,
+      "workflow_exit": 1,
+      "expected_exit": 1,
+      "log_preserved": true,
+      "engine_arguments_verified": true
+    },
+    {
+      "case": "shader_failure",
+      "engine_exit": 0,
+      "workflow_exit": 1,
+      "expected_exit": 1,
+      "log_preserved": true,
+      "engine_arguments_verified": true
+    },
+    {
+      "case": "load_failure",
+      "engine_exit": 0,
+      "workflow_exit": 1,
+      "expected_exit": 1,
+      "log_preserved": true,
+      "engine_arguments_verified": true
+    },
+    {
+      "case": "general_godot_error",
+      "engine_exit": 0,
+      "workflow_exit": 1,
+      "expected_exit": 1,
+      "log_preserved": true,
+      "engine_arguments_verified": true
+    },
+    {
+      "case": "stderr_script_error",
+      "engine_exit": 0,
+      "workflow_exit": 1,
+      "expected_exit": 1,
+      "log_preserved": true,
+      "engine_arguments_verified": true
+    },
+    {
+      "case": "engine_exit_7",
+      "engine_exit": 7,
+      "workflow_exit": 7,
+      "expected_exit": 7,
+      "log_preserved": true,
+      "engine_arguments_verified": true
+    },
+    {
+      "case": "engine_exit_124",
+      "engine_exit": 124,
+      "workflow_exit": 124,
+      "expected_exit": 124,
+      "log_preserved": true,
+      "engine_arguments_verified": true
+    },
+    {
+      "case": "engine_exit_137",
+      "engine_exit": 137,
+      "workflow_exit": 137,
+      "expected_exit": 137,
+      "log_preserved": true,
+      "engine_arguments_verified": true
+    }
+  ],
+  "fixture_count": 12,
+  "timeout_status_note": "Exit 124 is injected by the fake engine to exercise pipeline exit propagation; this test does not wait for a real 600-second deadline."
+}

@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "scope": "Bind the actual final Glider binary geometry to the two precisely measured original-atlas inputs. All four decoded attribute/index arrays and object transforms are identical; only non-geometric GLB metadata differs. The fixed578-ray/512-per-direction measurement retains its local sampling limits.",
+  "distance_report_blob": "41a16e3ccbe731eea2c66125bacda257c17319e6",
+  "distance_report_sha256": "33c21c603663f0c6343bbff0387c33e298fb4884bfb567963dc652b054f4126e",
+  "binary_reader_sha256": "ea0e2223547990bd3f71093f7caa37f0263faa783193429d427b54d37df77685",
+  "bindings": [
+    {
+      "level": 1,
+      "measured_input_sha256": "c72b451c3f9908b82a7206442d20b5f5c36fd33de960ad0d917cc63c374014ef",
+      "product_path": "assets/kart/production/meshy_lods/glider_lod1.glb",
+      "product_sha256": "052fb769c66d709c2c1ecc6aa8a429ac919fb54471dd7df35b6b332dbbef78d5",
+      "all_attribute_arrays_exactly_equal": {
+        "positions": true,
+        "normals": true,
+        "uvs": true,
+        "indices": true
+      },
+      "object_transform_exactly_equal": true,
+      "triangles": 11790,
+      "vertices": 12583
+    },
+    {
+      "level": 2,
+      "measured_input_sha256": "2372a8194e521e31309b59e11cfb471957e636d701d579cb57ea65ff2c6777a7",
+      "product_path": "assets/kart/production/meshy_lods/glider_lod2.glb",
+      "product_sha256": "ef6bf0d5c79ad6f14b1248e7bb5ee6900002fddf41b519afbf8bca1b5f29d77f",
+      "all_attribute_arrays_exactly_equal": {
+        "positions": true,
+        "normals": true,
+        "uvs": true,
+        "indices": true
+      },
+      "object_transform_exactly_equal": true,
+      "triangles": 8814,
+      "vertices": 10542
+    }
+  ]
+}

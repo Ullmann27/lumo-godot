@@ -1,0 +1,10 @@
+SYNTHETIC POSITIVE: 42 rear pixel-response pairs accepted; not product evidence
+SYNTHETIC NEGATIVE PASS: identical_pixels: No visible rear brake response: fixture_00 LOD0, changed=0, brighter_red=0
+SYNTHETIC NEGATIVE PASS: caption_only: No visible rear brake response: fixture_00 LOD0, changed=0, brighter_red=0
+SYNTHETIC NEGATIVE PASS: outside_brake_roi: No visible rear brake response: fixture_00 LOD0, changed=0, brighter_red=0
+SYNTHETIC NEGATIVE PASS: inside_box_between_lamps: No visible rear brake response: fixture_00 LOD0, changed=0, brighter_red=0
+SYNTHETIC NEGATIVE PASS: red_dimming_only: No visible rear brake response: fixture_00 LOD0, changed=882, brighter_red=0
+SYNTHETIC NEGATIVE PASS: wrong_hash: Image hash changed: fixture_00_0_rear_three_quarter_on.png
+SYNTHETIC NEGATIVE PASS: geometry_changed: Brake state changed the vehicle geometry
+SYNTHETIC NEGATIVE PASS: missing_capture: Incomplete feedback coverage
+SYNTHETIC GATE TEST PASS: one positive coverage fixture and eight distinct rejection cases

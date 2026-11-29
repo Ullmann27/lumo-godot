@@ -7,6 +7,19 @@ const MESHY_FLEET: Array[String] = [
 	"comet", "gecko_velo", "boru_rally", "glider", "nala_comet", "noa_tide", "iva_aurora",
 	"turbo", "zuri_volt", "blitz", "terra", "koloss", "phantom", "stella",
 ]
+const FEEDBACK = preload("res://scripts/games/kart_meshy_feedback.gd")
+const LIGHT_COMPONENTS: Dictionary = {
+	"comet": 4, "gecko_velo": 4, "boru_rally": 8, "glider": 2, "nala_comet": 6,
+	"noa_tide": 3, "iva_aurora": 2, "turbo": 4, "zuri_volt": 4, "blitz": 2,
+	"terra": 4, "koloss": 4, "phantom": 6, "stella": 4,
+}
+# Exact connected components in the unchanged authored LOD0 light materials.
+# Nala carries two separate pairs of rear lenses.
+const REAR_LIGHT_COMPONENTS: Dictionary = {
+	"comet": 2, "gecko_velo": 2, "boru_rally": 2, "glider": 2, "nala_comet": 4,
+	"noa_tide": 2, "iva_aurora": 2, "turbo": 2, "zuri_volt": 2, "blitz": 2,
+	"terra": 2, "koloss": 2, "phantom": 2, "stella": 2,
+}
 const TEARDOWN = preload("res://scripts/tests/helpers/kart_scene_teardown.gd")
 
 class MissingFarLod:
@@ -54,6 +67,95 @@ class MissingUvFarLod:
 		return source
 
 
+class MissingFeedbackLod:
+	extends "res://scripts/games/kart_production_vehicle.gd"
+
+	func _feedback_source_paths() -> Array[String]:
+		var paths: Array[String] = super._feedback_source_paths()
+		paths[2] = "res://scripts/tests/fixtures/intentionally_absent_feedback.res"
+		return paths
+
+
+class WrongFeedbackFamily:
+	extends "res://scripts/games/kart_production_vehicle.gd"
+
+	func _feedback_source_paths() -> Array[String]:
+		var paths: Array[String] = super._feedback_source_paths()
+		paths[1] = MESHY_FEEDBACK.DIRECTORY + "glider_lod1.res"
+		return paths
+
+
+class ShiftedFeedbackFrame:
+	extends "res://scripts/games/kart_production_vehicle.gd"
+
+	func _prepare_feedback_family(shell: Node3D, source: MeshInstance3D,
+			family: Array[Dictionary], common_fit: Transform3D) -> Array[ArrayMesh]:
+		common_fit.origin.x += 0.01
+		return super._prepare_feedback_family(shell, source, family, common_fit)
+
+
+class ChangedFeedbackBody:
+	extends "res://scripts/games/kart_production_vehicle.gd"
+
+	func _load_meshy_source(path: String) -> Dictionary:
+		var source: Dictionary = super._load_meshy_source(path)
+		if path.ends_with("_lod1.glb") and not source.is_empty():
+			var original: ArrayMesh = source.mesh as ArrayMesh
+			var arrays: Array = original.surface_get_arrays(0)
+			var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX].duplicate()
+			points[0].y += 0.005
+			arrays[Mesh.ARRAY_VERTEX] = points
+			var changed: ArrayMesh = ArrayMesh.new()
+			changed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			changed.surface_set_material(0, original.surface_get_material(0))
+			source.mesh = changed
+		return source
+
+
+class MalformedPreparedAsset:
+	extends "res://scripts/games/kart_production_vehicle.gd"
+	var fault: String
+
+	func _init(value: String) -> void:
+		fault = value
+
+	func _feedback_source_paths() -> Array[String]:
+		var paths: Array[String] = super._feedback_source_paths()
+		var original: ArrayMesh = ResourceLoader.load(paths[0], "ArrayMesh") as ArrayMesh
+		var altered: ArrayMesh = ArrayMesh.new()
+		for surface: int in range(original.get_surface_count()):
+			var arrays: Array = original.surface_get_arrays(surface)
+			if fault == "geometry" and surface == 0:
+				var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX].duplicate()
+				points[0].z += 0.02
+				arrays[Mesh.ARRAY_VERTEX] = points
+			altered.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		for meta_name: StringName in original.get_meta_list():
+			altered.set_meta(meta_name, original.get_meta(meta_name))
+		if fault == "metadata":
+			altered.set_meta("feedback_source_transform", "not a transform")
+		var path: String = "user://intentionally_invalid_feedback_" + fault + ".res"
+		assert(ResourceSaver.save(altered, path) == OK, "Invalid prepared regression resource must be writable")
+		paths[0] = path
+		return paths
+
+
+class AutomaticDetailLod:
+	extends "res://scripts/games/kart_production_vehicle.gd"
+
+	func _load_meshy_source(path: String) -> Dictionary:
+		var source: Dictionary = super._load_meshy_source(path)
+		if path.ends_with("/comet.glb") and not source.is_empty():
+			var original: ArrayMesh = source.mesh as ArrayMesh
+			var arrays: Array = original.surface_get_arrays(0)
+			var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+			var automatic: ArrayMesh = ArrayMesh.new()
+			automatic.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {0.01: indices.slice(0, 300)})
+			automatic.surface_set_material(0, original.surface_get_material(0))
+			source.mesh = automatic
+		return source
+
+
 var checks := 0
 var failures: Array[String] = []
 
@@ -98,6 +200,12 @@ func _source_manifest() -> void:
 	_check(int(manifest.get("schema_version", 0)) == 1, "known derived exterior manifest schema")
 	_check(str(manifest.get("source_revision", "")) == "a67345d72a5c055d56fa4447c964a02deddc564e",
 		"derivations name the exact unchanged original production revision")
+	var contract: Dictionary = manifest.get("contract", {})
+	var budgets: Dictionary = contract.get("lod_triangle_budget_proposals", {})
+	_check(budgets.size() == 2
+		and int(budgets.get("1", 0)) == PRODUCTION.MESHY_LOD_TRIANGLE_BUDGETS[1]
+		and int(budgets.get("2", 0)) == PRODUCTION.MESHY_LOD_TRIANGLE_BUDGETS[2],
+		"manifest states the same fixed LOD limits as the production loader")
 	var entries: Array = manifest.get("vehicles", [])
 	_check(entries.size() == MESHY_FLEET.size(), "one derivation record per existing Meshy design")
 	var seen: Dictionary = {}
@@ -121,6 +229,10 @@ func _source_manifest() -> void:
 				id + " manifest LOD%d has exact ordered path" % level)
 			_check(FileAccess.get_sha256(path) == str(lod.get("sha256", "")),
 				id + " imported LOD%d bytes match the validated derivation" % level)
+			_check(int(lod.get("triangle_budget_proposal", 0)) == PRODUCTION.MESHY_LOD_TRIANGLE_BUDGETS[level]
+				and int(lod.get("triangles", 0)) > 0
+				and int(lod.get("triangles", 0)) <= PRODUCTION.MESHY_LOD_TRIANGLE_BUDGETS[level],
+				id + " manifest LOD%d stays inside its explicit fixed triangle limit" % level)
 			_check(int(lod.get("mesh_count", 0)) == 1 and int(lod.get("primitive_count", 0)) == 1,
 				id + " manifest LOD%d has one exterior surface" % level)
 			_check(int(lod.get("material_count", -1)) == 0 and int(lod.get("image_count", -1)) == 0
@@ -138,7 +250,7 @@ func _family(kart: PRODUCTION, id: String) -> void:
 		id + " complete original-derived exterior family")
 	if kart.meshy_lod_meshes.size() != 3:
 		return
-	_check(kart.source_paths.size() == 7 and kart.source_paths.has(kart.shell_path),
+	_check(kart.source_paths.size() == 10 and kart.source_paths.has(kart.shell_path),
 		id + " mechanical, fallback and derived resource provenance")
 	var close: MeshInstance3D = kart.meshy_close_mesh
 	var original: StandardMaterial3D = close.mesh.surface_get_material(0) as StandardMaterial3D
@@ -205,6 +317,45 @@ func _family_visibility(kart: PRODUCTION, id: String, selected: int) -> void:
 				id + " exactly one original-derived exterior at selected LOD%d" % selected)
 
 
+func _feedback_manifest() -> void:
+	var path: String = FEEDBACK.DIRECTORY + "manifest.json"
+	_check(FileAccess.file_exists(path), "prepared feedback manifest exists")
+	if not FileAccess.file_exists(path):
+		return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	_check(parsed is Dictionary, "prepared feedback manifest is an object")
+	if not parsed is Dictionary:
+		return
+	var manifest: Dictionary = parsed
+	_check(int(manifest.get("schema_version", 0)) == FEEDBACK.SCHEMA_VERSION
+		and bool(manifest.get("complete", false)) and (manifest.get("failures", []) as Array).is_empty(),
+		"prepared feedback records a complete successful generation")
+	var sources: Dictionary = manifest.get("generator_sources", {})
+	_check(sources.size() == 3, "feedback binds generator, geometry helper and production fit code")
+	for relative: String in sources:
+		_check(FileAccess.get_sha256("res://" + relative) == str(sources[relative]),
+			"prepared feedback code binding: " + relative)
+	var vehicles: Array = manifest.get("vehicles", [])
+	_check(vehicles.size() == MESHY_FLEET.size(), "feedback manifest includes all fourteen designs")
+	var seen: Dictionary = {}
+	for vehicle: Dictionary in vehicles:
+		var id: String = str(vehicle.get("id", ""))
+		_check(MESHY_FLEET.has(id) and not seen.has(id), "unique known feedback design: " + id)
+		seen[id] = true
+		for relative: String in vehicle.get("sources", {}):
+			_check(FileAccess.get_sha256("res://" + relative) == str(vehicle.sources[relative]),
+				id + " feedback exact imported source: " + relative)
+		var outputs: Array = vehicle.get("outputs", [])
+		_check(outputs.size() == 3, id + " has a complete prepared three-LOD family")
+		for output: Dictionary in outputs:
+			var level: int = int(output.get("lod", -1))
+			var expected: String = FEEDBACK.DIRECTORY + "%s_lod%d.res" % [id, level]
+			_check(level >= 0 and level <= 2 and "res://" + str(output.get("path", "")) == expected,
+				id + " exact prepared output path")
+			_check(FileAccess.get_sha256(expected) == str(output.get("sha256", "")),
+				id + " prepared LOD%d raw resource hash" % level)
+
+
 func _feedback_material(kart: PRODUCTION, level: int, material_name: String) -> StandardMaterial3D:
 	for candidate: MeshInstance3D in kart._lod_meshes[level]:
 		if not bool(candidate.get_meta("fleet_feedback_only", false)):
@@ -216,8 +367,118 @@ func _feedback_material(kart: PRODUCTION, level: int, material_name: String) -> 
 	return null
 
 
+func _mounted_geometry(kart: PRODUCTION, feedback: MeshInstance3D, level: int, id: String,
+		plans: Array) -> Array:
+	var body: MeshInstance3D = kart.meshy_lod_meshes[level]
+	var raw_surface: Dictionary = RenderingServer.mesh_get_surface(body.mesh.get_rid(), 0)
+	_check((raw_surface.get("lods", []) as Array).is_empty(),
+		id + " selected body has no hidden automatic simplification at LOD%d" % level)
+	var parent: Node3D = feedback.get_parent() as Node3D
+	var hull: TriangleMesh = TriangleMesh.new()
+	_check(hull.create_from_faces(PRODUCTION._relative_transform(body, parent) * body.mesh.get_faces()),
+		id + " actual visible body supports independent surface queries at LOD%d" % level)
+	var mounts: Array = feedback.mesh.get_meta("feedback_mounts", [])
+	var missing: Array = feedback.mesh.get_meta("feedback_unmounted", [])
+	_check(mounts.size() == int(LIGHT_COMPONENTS[id]) and missing.is_empty(),
+		id + " mounts every original light component at LOD%d" % level)
+	var wheel_boxes: Array[AABB] = kart._feedback_wheel_boxes(parent)
+	var invalid: int = 0
+	var degenerate: int = 0
+	var winding: int = 0
+	var floating: int = 0
+	var hidden: int = 0
+	var wheels: int = 0
+	var brake_count: int = 0
+	var neon_count: int = 0
+	var plan_errors: int = 0
+	for mount_index: int in range(mounts.size()):
+		var mount: Dictionary = mounts[mount_index]
+		var outward: Vector3 = mount.outward
+		if not outward.is_finite() or absf(outward.length() - 1.0) > 0.001:
+			invalid += 1
+		if str(mount.material) == "RearBrakeLens":
+			brake_count += 1
+			if outward.dot(Vector3.BACK) < 0.9999:
+				invalid += 1
+		elif str(mount.material) == "InsetCyanLens":
+			neon_count += 1
+		else:
+			invalid += 1
+		if level > 0 and plans.size() == mounts.size():
+			var reference: Dictionary = plans[mount_index]
+			var displacement: Vector3 = (mount.anchor as Vector3) - (reference.anchor as Vector3)
+			if (str(mount.material) != str(reference.material)
+				or not outward.is_equal_approx(reference.outward)
+				or not (mount.source_center as Vector3).is_equal_approx(reference.source_center)
+				or not is_equal_approx(float(mount.scale), float(reference.scale))
+				or not (mount.length_scale as Vector2).is_equal_approx(reference.length_scale)
+				or displacement.cross(outward).length() > 0.0002
+				or absf(displacement.dot(outward)) > 0.0602):
+				plan_errors += 1
+		var surface: int = int(mount.surface)
+		if surface < 0 or surface >= feedback.mesh.get_surface_count():
+			invalid += 1
+			continue
+		var arrays: Array = feedback.mesh.surface_get_arrays(surface)
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		var first: int = int(mount.vertex_begin)
+		var last: int = first + int(mount.vertex_count)
+		if first < 0 or last > points.size() or last <= first or normals.size() != points.size() or indices.size() % 3 != 0:
+			invalid += 1
+			continue
+		for vertex: int in range(first, last):
+			if not points[vertex].is_finite() or not normals[vertex].is_finite() or absf(normals[vertex].length() - 1.0) > 0.001:
+				invalid += 1
+		for at: int in range(0, indices.size(), 3):
+			if indices[at] < first or indices[at] >= last:
+				continue
+			var a: int = indices[at]
+			var b: int = indices[at + 1]
+			var c: int = indices[at + 2]
+			if b < first or c < first or b >= last or c >= last:
+				invalid += 1
+				continue
+			var cross: Vector3 = (points[b] - points[a]).cross(points[c] - points[a])
+			if cross.length_squared() <= 1.0e-14:
+				degenerate += 1
+			if cross.dot(normals[a] + normals[b] + normals[c]) >= 0.0:
+				winding += 1
+			# Inspect actual triangle interiors and edges, not only mesh visibility
+			# or its vertices. A triangle bridging a hollow must fail this gate.
+			for weights: Vector3 in [Vector3.RIGHT, Vector3.UP, Vector3.BACK,
+				Vector3.ONE / 3.0, Vector3(0.5, 0.5, 0.0), Vector3(0.5, 0.0, 0.5),
+				Vector3(0.0, 0.5, 0.5), Vector3(0.25, 0.25, 0.5), Vector3(0.25, 0.5, 0.25), Vector3(0.5, 0.25, 0.25)]:
+				var point: Vector3 = points[a] * weights.x + points[b] * weights.y + points[c] * weights.z
+				var hit: Dictionary = hull.intersect_ray(point + outward * 10.0, -outward)
+				if hit.is_empty():
+					floating += 1
+					continue
+				var gap: float = (point - (hit.position as Vector3)).dot(outward)
+				if gap > 0.0025:
+					floating += 1
+				if gap < 0.0015:
+					hidden += 1
+				for box: AABB in wheel_boxes:
+					if box.has_point(point):
+						wheels += 1
+	var expected_brakes: int = int(REAR_LIGHT_COMPONENTS[id])
+	_check(brake_count == expected_brakes and neon_count == int(LIGHT_COMPONENTS[id]) - expected_brakes,
+		id + " preserves every authored rear lens and neon component at LOD%d" % level)
+	_check(invalid == 0 and degenerate == 0 and winding == 0,
+		id + " fitted light arrays are finite, nondegenerate and face outward at LOD%d" % level)
+	_check(floating == 0 and hidden == 0,
+		id + " every lens sample is on the outermost actual skin at LOD%d (floating=%d buried=%d)" % [level, floating, hidden])
+	_check(wheels == 0, id + " light surfaces stay clear of actual wheel envelopes at LOD%d" % level)
+	_check(level == 0 or (plans.size() == mounts.size() and plan_errors == 0),
+		id + " light position, direction and footprint stay continuous at LOD%d" % level)
+	return mounts
+
+
 func _feedback(kart: PRODUCTION, id: String) -> void:
 	var shared_brake: StandardMaterial3D
+	var shared_plan: Array = []
 	for level: int in range(3):
 		var source: MeshInstance3D = kart.asset_root.find_child("LOD%d" % level, true, false) as MeshInstance3D
 		var expected: Array[int] = []
@@ -236,17 +497,20 @@ func _feedback(kart: PRODUCTION, id: String) -> void:
 		var feedback: MeshInstance3D = feedback_nodes[0]
 		_check(feedback.mesh.get_surface_count() == expected.size(),
 			id + " light carrier cannot expose old paint, panels or seat at LOD%d" % level)
-		_check(feedback.global_transform.is_equal_approx(source.global_transform),
-			id + " functional lenses retain the exact authored transform at LOD%d" % level)
+		_check(feedback.transform.is_equal_approx(Transform3D.IDENTITY),
+			id + " fitted light coordinates use the same shell frame as the visible body at LOD%d" % level)
 		for surface: int in range(mini(feedback.mesh.get_surface_count(), expected.size())):
-			var actual: Array = feedback.mesh.surface_get_arrays(surface)
-			var original: Array = source.mesh.surface_get_arrays(expected[surface])
-			_check(actual[Mesh.ARRAY_VERTEX] == original[Mesh.ARRAY_VERTEX]
-				and actual[Mesh.ARRAY_NORMAL] == original[Mesh.ARRAY_NORMAL]
-				and actual[Mesh.ARRAY_INDEX] == original[Mesh.ARRAY_INDEX],
-				id + " preserved exact imported light geometry at LOD%d" % level)
-			_check(feedback.mesh.surface_get_material(surface) == source.mesh.surface_get_material(expected[surface]),
+			var material: Material = feedback.mesh.surface_get_material(surface)
+			var source_material: Material = null
+			for original_surface: int in range(kart.stock_close_mesh.mesh.get_surface_count()):
+				var candidate: Material = kart.stock_close_mesh.mesh.surface_get_material(original_surface)
+				if candidate != null and material != null and candidate.resource_name == material.resource_name:
+					source_material = candidate
+			_check(material != null and material == source_material,
 				id + " light source materials remain unchanged at LOD%d" % level)
+		var plan: Array = _mounted_geometry(kart, feedback, level, id, shared_plan)
+		if level == 0:
+			shared_plan = plan
 		kart.set_lod(level)
 		await _settle_frame()
 		_check(feedback.is_visible_in_tree() and not source.is_visible_in_tree(),
@@ -344,9 +608,15 @@ func _vehicle(id: String) -> void:
 
 
 func _incomplete_families() -> void:
-	var cases: Array[PRODUCTION] = [MissingFarLod.new(), UnreducedFarLod.new(), ShiftedFarLod.new(), MissingUvFarLod.new()]
-	var reasons: Array[String] = ["incomplete_family", "invalid_family", "invalid_family", "invalid_family"]
-	var labels: Array[String] = ["missing LOD2", "unreduced LOD2", "shifted LOD2", "missing UV0"]
+	var cases: Array[PRODUCTION] = [MissingFarLod.new(), UnreducedFarLod.new(), ShiftedFarLod.new(), MissingUvFarLod.new(),
+		MissingFeedbackLod.new(), WrongFeedbackFamily.new(), ShiftedFeedbackFrame.new(), ChangedFeedbackBody.new(),
+		MalformedPreparedAsset.new("metadata"), MalformedPreparedAsset.new("geometry"), AutomaticDetailLod.new()]
+	var reasons: Array[String] = ["incomplete_family", "invalid_family", "invalid_family", "invalid_family",
+		"missing_feedback_family", "invalid_feedback_family", "invalid_feedback_family", "invalid_feedback_family",
+		"invalid_feedback_family", "invalid_feedback_family", "invalid_family"]
+	var labels: Array[String] = ["missing LOD2", "unreduced LOD2", "shifted LOD2", "missing UV0",
+		"missing prepared LOD2", "wrong prepared family", "changed light fit", "changed body vertices",
+		"malformed prepared metadata", "changed prepared geometry", "hidden automatic LOD"]
 	for index: int in range(cases.size()):
 		var kart: PRODUCTION = cases[index]
 		var label: String = labels[index]
@@ -369,6 +639,10 @@ func _incomplete_families() -> void:
 				var authored: MeshInstance3D = kart.asset_root.find_child("LOD%d" % other, true, false) as MeshInstance3D
 				_check(authored != null and authored.is_visible_in_tree() == (other == level),
 					label + " keeps a coherent complete authored family at LOD%d" % level)
+			_check(kart.has_visible_brake_feedback(), label + " keeps actual visible fallback brake lenses")
+			kart.set_braking(1.0)
+			_check(kart._brake_finish != null and is_equal_approx(kart._brake_finish.emission_energy_multiplier, 2.6),
+				label + " still drives the authored fallback brake light")
 			for wheel: int in range(4):
 				_check(kart.wheel_pivots[wheel].get_instance_id() == anchor_ids[wheel],
 					label + " preserves mechanical wheel ownership")
@@ -484,6 +758,7 @@ func _garage(profile: String) -> void:
 func _run() -> void:
 	_check(FLEET.ids().size() == 24, "24 selectable Karts")
 	_source_manifest()
+	_feedback_manifest()
 	for id in MESHY_FLEET:
 		_check(FLEET.has(id), id + " remains in the selectable fleet")
 		await _vehicle(id)

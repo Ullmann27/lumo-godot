@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "upstream_repository": "https://github.com/zeux/meshoptimizer",
+  "tag": "v0.25",
+  "immutable_commit": "6daea4695c48338363b08022d2fb15deaef6ac09",
+  "verified_complete_tree_not_truncated": true,
+  "source_files": [
+    {
+      "path": "meshoptimizer.h",
+      "git_blob": "e7fb2fecfe02371b80dd8b3dc7cf18c39cd15fc5",
+      "sha256": "c896a6d31dae787202172098e560eeef7780519e5ca085cf1a03e3f07ef0bb8a"
+    },
+    {
+      "path": "simplifier.cpp",
+      "git_blob": "f1effc38eae80a1d289a06ce72e26528c0b4016e",
+      "sha256": "a92aca2fa4a0e8e1aca91dbdd23b1c92a1ec2ff748a0827ce47cc8fb940477e8"
+    },
+    {
+      "path": "allocator.cpp",
+      "git_blob": "6b6083da280b85ef2d1071a72ae58108b23de5ea",
+      "sha256": "0bff407ee165d338026badacce8bd37320372cc687631a2a8054afa7147f1e26"
+    }
+  ],
+  "license": {
+    "path": "LICENSE.md",
+    "git_blob": "a5c3b1ccca7bbe958d17644bde2ec1fc6f14c19d",
+    "type": "MIT",
+    "copyright": "2016-2025 Arseny Kapoulkine"
+  },
+  "primary_documentation": "https://github.com/zeux/meshoptimizer/blob/6daea4695c48338363b08022d2fb15deaef6ac09/README.md",
+  "review": {
+    "index_only_api": "meshopt_simplifyWithAttributes produces an index buffer and preserves the supplied positions/attributes; it does not itself guarantee final triangle UV coverage or correct normals for newly coarsened faces.",
+    "attribute_weights": "UV weights 1/1 and target error 0.1 are simplification-cost settings, not a separate maximum per-face UV or normal error contract.",
+    "used_flags": "meshopt_SimplifyLockBorder only; no Permissive, Prune or vertex-update mode in the reviewed original prototype.",
+    "offline_build": "The three hash-verified source files close the source dependency for the tested shared-library build; retain the pinned MIT license and document any subsequent explicit source patch."
+  },
+  "observed_before_executor_reset": true
+}

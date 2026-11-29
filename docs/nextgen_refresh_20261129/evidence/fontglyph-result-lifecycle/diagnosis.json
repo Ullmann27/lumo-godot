@@ -1,0 +1,18 @@
+{
+  "observed_original": {
+    "commit": "b69baef6e11c05cf33900039786d4e2a92d9248d",
+    "run_id": 46289068255,
+    "job_id": 141428264828,
+    "job_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46289068255/job/141428264828",
+    "artifact_id": 15322157320,
+    "artifact_sha256": "bcfe5e7fb25eff9392062c2dd07fdeb65947bda96a6606bef5f733c1e803a5bb",
+    "excerpt": "ci-original-excerpt.log",
+    "excerpt_sha256": "35228a90316c01bed7c64b091141a068d29ec71868f0c2b7c35b70a5a169231c"
+  },
+  "repro_source_commit": "1049f441efac2052da6255b62e3cc64262279a6e",
+  "repro_kind": "real Godot 4.6.3 executing exact extracted production methods with unmodified production result widgets and original fonts",
+  "root_cause": "Result widgets retain fonts already scaled for the result panel; hiding the modal reset result_view before removing them. The next ordinary layout cached these sizes as base fonts and multiplied them again. At headless window 64x64 this changed a 260-pixel font to 5200 and triggered the exact FontGlyph error.",
+  "fix": "Retire result widgets via the existing _clear_column before resetting result_view; ordinary modal layout stays unchanged.",
+  "regression": "Existing actual KartModes Cup scenario now finishes the real result cinematic, checks retired result widgets leave the tree before three repeated layouts and are freed after the frame, for every next Cup race. Its strict error gate now also rejects generic ERROR.",
+  "remaining_validation": "Full actual KartModes run and Stage2 source-integrity diagnosis on CI; no full game pass is claimed by this isolated reproduction."
+}

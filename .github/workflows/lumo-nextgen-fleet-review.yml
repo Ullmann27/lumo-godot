@@ -6,21 +6,39 @@ on:
     paths:
       - .github/workflows/lumo-nextgen-fleet-review.yml
       - assets/kart/production/meshy_lods/**
+      - assets/kart/production/meshy/**
+      - assets/kart/production/meshy_feedback/**
       - scripts/games/kart_production_vehicle.gd
+      - scripts/games/kart_meshy_feedback.gd
       - scripts/tests/kart_meshy_assets_regression.gd
       - scripts/tests/kart_production_vehicle_regression.gd
       - scripts/tests/kart_fleet_regression.gd
       - scripts/tests/kart_nextgen_fleet_capture.gd
       - tools/art/build_meshy_lods.py
+      - tools/art/meshy_lod_*.py
+      - tools/art/meshy_glider_position_locks.json
+      - tools/art/requirements-meshy-lods.txt
+      - tools/art/vendor/meshoptimizer-0.25/**
       - tools/art/validate_meshy_lods.py
+      - tools/art/build_meshy_feedback.gd
+      - tools/art/verify_meshy_feedback_rasters.py
   pull_request:
     paths:
       - .github/workflows/lumo-nextgen-fleet-review.yml
       - assets/kart/production/meshy_lods/**
+      - assets/kart/production/meshy/**
+      - assets/kart/production/meshy_feedback/**
       - scripts/games/kart_production_vehicle.gd
+      - scripts/games/kart_meshy_feedback.gd
       - scripts/tests/kart_nextgen_fleet_capture.gd
       - tools/art/build_meshy_lods.py
+      - tools/art/meshy_lod_*.py
+      - tools/art/meshy_glider_position_locks.json
+      - tools/art/requirements-meshy-lods.txt
+      - tools/art/vendor/meshoptimizer-0.25/**
       - tools/art/validate_meshy_lods.py
+      - tools/art/build_meshy_feedback.gd
+      - tools/art/verify_meshy_feedback_rasters.py
 
 permissions:
   contents: read
@@ -112,6 +130,7 @@ jobs:
             exit 1
           fi
           grep -F '[NextGenFleet] PASS designs=24 captures=120 backgrounds=3' "$RUNNER_TEMP/fleet-proof/render.log"
+          grep -F '[NextGenFleet] FEEDBACK PASS captures=168' "$RUNNER_TEMP/fleet-proof/render.log"
       - name: Verify coverage, frozen poses, real rasters and exact source blobs
         shell: bash
         run: |
@@ -132,7 +151,7 @@ jobs:
           report = json.loads((captures / 'fleet-capture.json').read_text())
           pin = os.environ['PRODUCT_REVISION']
           harness = (proof / 'HARNESS-COMMIT.txt').read_text().strip()
-          assert report['schema_version'] == 2
+          assert report['schema_version'] == 3
           assert report['result'] == 'PASS'
           assert report['product_source_commit'] == pin
           assert report['harness_source_commit'] == harness
@@ -215,7 +234,10 @@ jobs:
               measured.append({'file': filename, 'pixels_changed_from_empty_stage': changed, 'difference_bounds_below_caption': list(bounds)})
               expected_files.add(filename)
           assert set(seen) == expected_ids and all(views == expected_views for views in seen.values())
-          assert {path.name for path in captures.glob('*.png')} == expected_files
+          feedback_files = [entry['file'] for entry in report['feedback_captures']]
+          assert len(feedback_files) == len(set(feedback_files)) == report['feedback_capture_count'] == 168
+          assert all(Path(name).name == name and name not in expected_files for name in feedback_files)
+          assert {path.name for path in captures.glob('*.png')} == expected_files | set(feedback_files)
           lod_manifest = json.loads((product / 'assets/kart/production/meshy_lods/manifest.json').read_text())
           assert lod_manifest['source_revision'] == 'a67345d72a5c055d56fa4447c964a02deddc564e'
           derived_designs = {entry['id']: entry for entry in lod_manifest['vehicles']}
@@ -236,7 +258,7 @@ jobs:
                   assert source['level'] == level and exterior['source'] == 'res://' + source['path']
                   assert exterior['base_surface_triangles'] == source['triangles']
                   assert 0 < exterior['base_surface_triangles'] < previous_triangles
-                  assert exterior['base_surface_triangles'] <= {1: 8000, 2: 3000}[level]
+                  assert exterior['base_surface_triangles'] <= {1: 14000, 2: 12500}[level]
                   assert exterior['material_instance_ids'] == close['material_instance_ids']
                   assert exterior['transform'] == close['transform']
                   assert hashlib.sha256((product / source['path']).read_bytes()).hexdigest() == source['sha256']
@@ -271,6 +293,11 @@ jobs:
               sheet.save(overview / f'fleet_lod{level}_{view}.jpg', quality=92)
           print('[NextGenFleetVerify] PASS designs=24 lod0=72 lod_diagnostics=48 sources=' + str(len(report['source_files'])))
           PY
+      - name: Verify visible rear brake response in actual paired rasters
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 production/tools/art/verify_meshy_feedback_rasters.py --proof-dir "$RUNNER_TEMP/fleet-proof" --source-sha "$PRODUCT_REVISION"
       - name: Preserve exact renderer evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4

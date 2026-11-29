@@ -1,0 +1,422 @@
+{
+  "scope": "Independent geometry distances at 512 deterministic area-weighted surface samples per direction and 578 rays in two known failure neighborhoods; no raster generation.",
+  "source_sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+  "source_extent": 0.9521490037441254,
+  "units": "original GLB coordinates, not asserted world metres",
+  "distance_method": "Exact point-to-triangle distances at each sampled point, with a nearest-source-vertex upper bound, triangle-center sphere broad phase and AABB lower bounds; four analytic helper fixtures passed.",
+  "sampling_limit": "Reported maxima are lower bounds on the full surface Hausdorff error, not certified maxima. Unoriented nearest surface distances can match the wrong skin. Local ray comparison separately tests order and signed separation.",
+  "ray_eligibility": "Original first hit front-facing, second back-facing, positive gap between1e-7 and2%of original extent. Candidates evaluated only against those fixed source rays.",
+  "minimum_half_gap_policy": "The half-source-gap count is an explicitly proposed conservative repair diagnostic, not a pre-existing accepted product threshold.",
+  "distance_measurements": [
+    {
+      "model": "rejected_3k",
+      "sha256": "bfe0abe74401fef8c3c40158a21271906b26a650227175702046f5b5c3bbf26f",
+      "candidate_to_original": {
+        "count": 512,
+        "maximum": 0.007718255933599898,
+        "rms": 0.0015452038194682612,
+        "median": 0.0005958191705126443,
+        "p95": 0.0035173786460486276,
+        "maximum_extent_fraction": 0.008106142949527315,
+        "maximum_witness": {
+          "point": [
+            -0.16334677605392742,
+            0.017703842444605555,
+            0.14249989277089561
+          ],
+          "sample_face": 850,
+          "nearest_target_face": 1854,
+          "distance": 0.007718255933599898
+        }
+      },
+      "original_to_candidate": {
+        "count": 512,
+        "maximum": 0.0070483621039471025,
+        "rms": 0.001776747706066299,
+        "median": 0.0006963884593910765,
+        "p95": 0.0037937014788867866,
+        "maximum_extent_fraction": 0.007402583079151376,
+        "maximum_witness": {
+          "point": [
+            0.3171179985641085,
+            0.0781361644964623,
+            0.01754233623189709
+          ],
+          "sample_face": 4171,
+          "nearest_target_face": 1741,
+          "distance": 0.0070483621039471025
+        }
+      }
+    },
+    {
+      "model": "spatial_error_0.001",
+      "sha256": "5e3846d3a56923d85102c3e66cee2d70f2f8e436d4721ac3ce93e4a8c178a48c",
+      "candidate_to_original": {
+        "count": 512,
+        "maximum": 0.001015480201984957,
+        "rms": 0.00025954024705642425,
+        "median": 7.222490665378352e-05,
+        "p95": 0.0006035935870445852,
+        "maximum_extent_fraction": 0.0010665139573657013,
+        "maximum_witness": {
+          "point": [
+            0.21805366812098526,
+            -0.08964555765495759,
+            -0.17478072922611237
+          ],
+          "sample_face": 2457,
+          "nearest_target_face": 5058,
+          "distance": 0.001015480201984957
+        }
+      },
+      "original_to_candidate": {
+        "count": 512,
+        "maximum": 0.0012978708595455934,
+        "rms": 0.00025261737220908556,
+        "median": 8.862390514887127e-05,
+        "p95": 0.0005791767437974992,
+        "maximum_extent_fraction": 0.0013630963792872644,
+        "maximum_witness": {
+          "point": [
+            -0.3013846470331605,
+            -0.10243218902956182,
+            -0.1588712850070315
+          ],
+          "sample_face": 8928,
+          "nearest_target_face": 5500,
+          "distance": 0.0012978708595455934
+        }
+      }
+    },
+    {
+      "model": "spatial_error_0.002",
+      "sha256": "18a13e125c85fd25e3f127b2e80ebbdffd083100dca5b6000aec85f027c921ba",
+      "candidate_to_original": {
+        "count": 512,
+        "maximum": 0.003449325453383787,
+        "rms": 0.0005989121195264236,
+        "median": 0.00030858181466120546,
+        "p95": 0.001211098623323407,
+        "maximum_extent_fraction": 0.0036226740140671695,
+        "maximum_witness": {
+          "point": [
+            0.3723526016899611,
+            0.033008579108954716,
+            -0.09590706565439144
+          ],
+          "sample_face": 3572,
+          "nearest_target_face": 14040,
+          "distance": 0.003449325453383787
+        }
+      },
+      "original_to_candidate": {
+        "count": 512,
+        "maximum": 0.002408485873095811,
+        "rms": 0.0005917709269654048,
+        "median": 0.00027273559684778465,
+        "p95": 0.0012847870781605996,
+        "maximum_extent_fraction": 0.002529526222917787,
+        "maximum_witness": {
+          "point": [
+            -0.16541918950036014,
+            -0.11336971469542886,
+            0.0050297195531030965
+          ],
+          "sample_face": 12056,
+          "nearest_target_face": 2123,
+          "distance": 0.002408485873095811
+        }
+      }
+    }
+  ],
+  "local_ray_comparison": {
+    "rejected_3k": {
+      "rays": 578,
+      "eligible_source_pairs": 569,
+      "new_back_face_first": 164,
+      "missing_candidate_pair": 0,
+      "positive_gap_below_half_source": 56,
+      "minimum_signed_gap_ratio": -36.349403271931216,
+      "new_reversal_examples": [
+        {
+          "pixel": [
+            502,
+            406
+          ],
+          "original_faces": [
+            12324,
+            2886
+          ],
+          "candidate_faces": [
+            2333,
+            1885
+          ],
+          "source_gap": 0.0031925249915116805,
+          "candidate_signed_gap": -0.001333388719691353
+        },
+        {
+          "pixel": [
+            498,
+            408
+          ],
+          "original_faces": [
+            12325,
+            2886
+          ],
+          "candidate_faces": [
+            2333,
+            1865
+          ],
+          "source_gap": 0.002726573112514563,
+          "candidate_signed_gap": -0.0021463992235641882
+        },
+        {
+          "pixel": [
+            500,
+            408
+          ],
+          "original_faces": [
+            12325,
+            2886
+          ],
+          "candidate_faces": [
+            2655,
+            1885
+          ],
+          "source_gap": 0.0026210676639131236,
+          "candidate_signed_gap": -0.004770659103350505
+        },
+        {
+          "pixel": [
+            484,
+            410
+          ],
+          "original_faces": [
+            12206,
+            2887
+          ],
+          "candidate_faces": [
+            2906,
+            1864
+          ],
+          "source_gap": 0.0022807945586191813,
+          "candidate_signed_gap": -0.0002632103912605377
+        },
+        {
+          "pixel": [
+            486,
+            410
+          ],
+          "original_faces": [
+            12207,
+            2887
+          ],
+          "candidate_faces": [
+            2906,
+            1865
+          ],
+          "source_gap": 0.0017800088177239992,
+          "candidate_signed_gap": -0.0021925873799775175
+        },
+        {
+          "pixel": [
+            488,
+            410
+          ],
+          "original_faces": [
+            12207,
+            2885
+          ],
+          "candidate_faces": [
+            444,
+            1865
+          ],
+          "source_gap": 0.0019835503578014,
+          "candidate_signed_gap": -0.0027641560284639155
+        }
+      ]
+    },
+    "spatial_error_0.001": {
+      "rays": 578,
+      "eligible_source_pairs": 569,
+      "new_back_face_first": 4,
+      "missing_candidate_pair": 0,
+      "positive_gap_below_half_source": 4,
+      "minimum_signed_gap_ratio": -8.518295379897273,
+      "new_reversal_examples": [
+        {
+          "pixel": [
+            347,
+            418
+          ],
+          "original_faces": [
+            4070,
+            14740
+          ],
+          "candidate_faces": [
+            7054,
+            1983
+          ],
+          "source_gap": 0.0017417308048808255,
+          "candidate_signed_gap": -0.004032397206682692
+        },
+        {
+          "pixel": [
+            345,
+            420
+          ],
+          "original_faces": [
+            14101,
+            9663
+          ],
+          "candidate_faces": [
+            4633,
+            1983
+          ],
+          "source_gap": 0.0007980652348194006,
+          "candidate_signed_gap": -0.005559540295559051
+        },
+        {
+          "pixel": [
+            343,
+            422
+          ],
+          "original_faces": [
+            14101,
+            9663
+          ],
+          "candidate_faces": [
+            4633,
+            1983
+          ],
+          "source_gap": 0.000568416168008179,
+          "candidate_signed_gap": -0.004841936817802983
+        },
+        {
+          "pixel": [
+            341,
+            424
+          ],
+          "original_faces": [
+            14099,
+            16493
+          ],
+          "candidate_faces": [
+            7903,
+            7904
+          ],
+          "source_gap": 0.0014163345920108483,
+          "candidate_signed_gap": -0.00024223730678918365
+        }
+      ]
+    },
+    "spatial_error_0.002": {
+      "rays": 578,
+      "eligible_source_pairs": 569,
+      "new_back_face_first": 6,
+      "missing_candidate_pair": 0,
+      "positive_gap_below_half_source": 8,
+      "minimum_signed_gap_ratio": -6.337373518235512,
+      "new_reversal_examples": [
+        {
+          "pixel": [
+            490,
+            422
+          ],
+          "original_faces": [
+            7339,
+            1765
+          ],
+          "candidate_faces": [
+            467,
+            1902
+          ],
+          "source_gap": 0.0014426489956227417,
+          "candidate_signed_gap": -1.702044226070676e-05
+        },
+        {
+          "pixel": [
+            490,
+            424
+          ],
+          "original_faces": [
+            7155,
+            1765
+          ],
+          "candidate_faces": [
+            466,
+            1852
+          ],
+          "source_gap": 0.0008178400658691576,
+          "candidate_signed_gap": -0.0001750312078996341
+        },
+        {
+          "pixel": [
+            347,
+            418
+          ],
+          "original_faces": [
+            4070,
+            14740
+          ],
+          "candidate_faces": [
+            3716,
+            2563
+          ],
+          "source_gap": 0.0017417308048808255,
+          "candidate_signed_gap": -0.0009355249333320437
+        },
+        {
+          "pixel": [
+            345,
+            420
+          ],
+          "original_faces": [
+            14101,
+            9663
+          ],
+          "candidate_faces": [
+            2426,
+            2563
+          ],
+          "source_gap": 0.0007980652348194006,
+          "candidate_signed_gap": -0.0026531494136750045
+        },
+        {
+          "pixel": [
+            343,
+            422
+          ],
+          "original_faces": [
+            14101,
+            9663
+          ],
+          "candidate_faces": [
+            2426,
+            2563
+          ],
+          "source_gap": 0.000568416168008179,
+          "candidate_signed_gap": -0.003602265570471941
+        },
+        {
+          "pixel": [
+            341,
+            424
+          ],
+          "original_faces": [
+            14099,
+            16493
+          ],
+          "candidate_faces": [
+            4166,
+            4167
+          ],
+          "source_gap": 0.0014163345920108483,
+          "candidate_signed_gap": -0.00024223730678918365
+        }
+      ]
+    }
+  },
+  "ray_records_sha256": "c0a4e1e315f888a4d86883c1ce0025a435ccbf91ac0c687e83fa99f8a7868b72",
+  "script_sha256": "acfebc1a830192c08e306e5990ff2b4bfd46e29821b463953ceb3ba03d3645fb"
+}

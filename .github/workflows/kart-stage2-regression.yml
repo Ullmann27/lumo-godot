@@ -345,7 +345,7 @@ jobs:
             --headless --path . --script res://scripts/tests/kart_modes_regression.gd \
             > "$RUNNER_TEMP/kart-modes.log" 2>&1
           cat "$RUNNER_TEMP/kart-modes.log"
-          if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-modes.log"; then
+          if grep -E 'ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-modes.log"; then
             echo "Rejected Godot error output in $RUNNER_TEMP/kart-modes.log"
             exit 1
           fi

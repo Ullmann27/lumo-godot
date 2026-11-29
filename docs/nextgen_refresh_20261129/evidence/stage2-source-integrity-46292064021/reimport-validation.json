@@ -1,0 +1,49 @@
+{
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "source_revision": "1049f441efac2052da6255b62e3cc64262279a6e",
+  "source_glb_git_blob": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+  "source_glb_bytes": 6012864,
+  "corrected_import_git_blob": "9bee187219a8a131e97fca4588ce1f7349a31987",
+  "results": [
+    {
+      "case": "red",
+      "attempt": 1,
+      "godot_exit": 0,
+      "git_diff_quiet_exit": 1,
+      "changed_paths": [
+        "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import"
+      ],
+      "source_glb_sha256": "48801da4e10e297902d493c7d9dab6e2fac2800dd3ee6779d3f98ba6d17ffada",
+      "import_git_blob": "c6e8e750c743a57d5005a26534c64ac3c876bc89",
+      "log_sha256": "6974b1fa3fd29e2be81744cd11ab9fe555b7e4f979664b611108fbbaba11cc0b",
+      "log_bytes": 2258,
+      "diff_sha256": "43b833a399c1856d39877d428e7bf4e48bfe9b31d956a564ed2b2c98992746fe"
+    },
+    {
+      "case": "green",
+      "attempt": 1,
+      "godot_exit": 0,
+      "git_diff_quiet_exit": 0,
+      "changed_paths": [],
+      "source_glb_sha256": "48801da4e10e297902d493c7d9dab6e2fac2800dd3ee6779d3f98ba6d17ffada",
+      "import_git_blob": "9bee187219a8a131e97fca4588ce1f7349a31987",
+      "log_sha256": "6974b1fa3fd29e2be81744cd11ab9fe555b7e4f979664b611108fbbaba11cc0b",
+      "log_bytes": 2258,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "green",
+      "attempt": 2,
+      "godot_exit": 0,
+      "git_diff_quiet_exit": 0,
+      "changed_paths": [],
+      "source_glb_sha256": "48801da4e10e297902d493c7d9dab6e2fac2800dd3ee6779d3f98ba6d17ffada",
+      "import_git_blob": "9bee187219a8a131e97fca4588ce1f7349a31987",
+      "log_sha256": "9572934ad4d57fbab2c09b2c82f3821584fba7ba71d7e1dec5055bc7fa531f3f",
+      "log_bytes": 1017,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "PASS",
+  "scope": "Actual Godot imports of the exact source GLB in isolated fresh projects; original metadata reproduces one UID-only tracked change; corrected observed CI metadata remains unchanged across first import and reimport. No cleanup or source-gate exception."
+}

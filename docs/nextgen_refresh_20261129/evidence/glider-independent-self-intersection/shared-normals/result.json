@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Independent source review, eight synthetic behavior fixtures, exact binary geometry/UV invariance and independent final normal/vertex checks for one Glider8814 candidate. Not a full fleet, renderer, Godot import, APK or performance acceptance.",
+  "inputs": {
+    "helper": {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/shared_final_normals.py",
+      "bytes": 6511,
+      "sha256": "b3f8d6e4b44dfbd296ad839205be4fc2386e7b6d5b635608ec5e35f95e05f3af",
+      "git_blob": "48599dff8ca9868f7bd7183f2f0b391c693b5fc1"
+    },
+    "reader": {
+      "path": "/workspace/scratch/9cef84347a83/lumo-fleet-integration/lumo-godot/tools/art/validate_meshy_lods.py",
+      "bytes": 11319,
+      "sha256": "3fe86a4a04bb3625e1a265b050b120b6216bcb07350c7c6da21042e128d94a54",
+      "git_blob": "9e70a2fc55a6459e7116574f0409193702edebb7"
+    },
+    "before": {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/glider-original-atlas-spatial-prototype/glider_original_atlas_e0.002_w0.01_8814.glb",
+      "bytes": 517036,
+      "sha256": "b050b38fbee5f30ac790a14d136fc780012ddeaefeb309202e2024c6fb412f64",
+      "git_blob": "b73f9a4f95daadf468c62851e58561f8d8a019d9"
+    },
+    "after": {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/glider-original-atlas-spatial-prototype/glider_original_atlas_e0.002_w0.01_8814_shared_normals.glb",
+      "bytes": 454732,
+      "sha256": "fb5674f7c90cce023d19458f42a193a9f1d140a9419ff427abd19c727a74683c",
+      "git_blob": "e63a583911822287dffb4ccdc5cb8f15f9f06cef"
+    },
+    "source": {
+      "path": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/glider.glb",
+      "bytes": 3220640,
+      "sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+      "git_blob": "047fc3bee255496d61ced5824b3d798d384b267e"
+    }
+  },
+  "synthetic_behavior_checks": [
+    {
+      "name": "remove redundant old-normal vertex splits on planar connected quad",
+      "result": "PASS",
+      "metrics": {
+        "triangles": 2,
+        "vertices": 4,
+        "maximum_normal_length_error": 0.0,
+        "minimum_face_corner_normal_dot": 1.0,
+        "maximum_face_corner_angle_degrees": 0.0
+      }
+    },
+    {
+      "name": "preserve distinct UV coordinates across a geometric seam",
+      "result": "PASS",
+      "metrics": {
+        "triangles": 2,
+        "vertices": 6,
+        "maximum_normal_length_error": 0.0,
+        "minimum_face_corner_normal_dot": 1.0,
+        "maximum_face_corner_angle_degrees": 0.0
+      }
+    },
+    {
+      "name": "preserve ninety-degree hard edge",
+      "result": "PASS",
+      "metrics": {
+        "triangles": 2,
+        "vertices": 6,
+        "maximum_normal_length_error": 0.0,
+        "minimum_face_corner_normal_dot": 1.0,
+        "maximum_face_corner_angle_degrees": 0.0
+      }
+    },
+    {
+      "name": "do not average across an edge shared by three faces",
+      "result": "PASS",
+      "metrics": {
+        "triangles": 3,
+        "vertices": 9,
+        "maximum_normal_length_error": 4.1187320221069967e-10,
+        "minimum_face_corner_normal_dot": 0.9999999995881268,
+        "maximum_face_corner_angle_degrees": 0.0
+      }
+    },
+    {
+      "name": "do not average disconnected fans touching only at a vertex",
+      "result": "PASS",
+      "metrics": {
+        "triangles": 2,
+        "vertices": 6,
+        "maximum_normal_length_error": 1.34611736202217e-08,
+        "minimum_face_corner_normal_dot": 0.9999999865388263,
+        "maximum_face_corner_angle_degrees": 8.537736462515939e-07
+      }
+    },
+    {
+      "name": "subdivide connected cone when a single normal exceeds the face bound",
+      "result": "PASS",
+      "metrics": {
+        "triangles": 12,
+        "vertices": 15,
+        "maximum_normal_length_error": 2.8886894209989578e-08,
+        "minimum_face_corner_normal_dot": 0.8013466534395186,
+        "maximum_face_corner_angle_degrees": 36.74111007674104
+      }
+    },
+    {
+      "name": "reject zero-area triangle",
+      "result": "PASS"
+    },
+    {
+      "name": "reject nonfinite triangle",
+      "result": "PASS"
+    }
+  ],
+  "raw_vertex_counts": {
+    "original": 13973,
+    "previous_candidate": 14470,
+    "shared_normal_candidate": 12523
+  },
+  "actual_candidate_metrics": {
+    "triangles": 8814,
+    "vertices": 12523,
+    "maximum_normal_length_error": 4.2438968783642395e-08,
+    "minimum_face_corner_normal_dot": 0.7078499575789758,
+    "maximum_face_corner_angle_degrees": 44.93974935601762
+  },
+  "ordered_triangle_position_corners_byte_identical": true,
+  "ordered_triangle_uv_corners_byte_identical": true,
+  "helper_reproduction_arrays_byte_identical": true,
+  "geometric_evidence_transfer": {
+    "prior_8814_probe_manifest_blob": "992d6e79c6867ddd8bbda36dcbd331318136601b",
+    "prior_8814_probe_result_blob": "5de610acfbd31fb92b137029f4d5b7bdcea9a757",
+    "reason": "Both ordered position and UV triangle corners are byte-identical. The previous 578 rays, 569 eligible references, and 512 area samples per direction therefore bind unchanged geometry; this review does not falsely claim those probes were rerun.",
+    "shading_acceptance": "The shading normals changed. A new actual rendered observation remains a separate acceptance item."
+  },
+  "review_findings": [
+    "Normal values are derived from final geometry rather than retained old corner normals.",
+    "Fans are disjoint and connected through exactly-two-face edges whose dihedral passes the unchanged45-degree gate.",
+    "Connected fan subdivision rechecks every included face against the common angle-weighted normal.",
+    "Output keys retain exact POSITION and UV values, deduplicating only an identical final normal as well.",
+    "All actual candidate face-corner angles are inside45degrees with finite unit normals.",
+    "Raw shell vertex count now decreases relative to the original. Actual imported ArrayMesh counts and the strict LOD0-to-LOD1-to-LOD2 tests remain required."
+  ],
+  "script": {
+    "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/independent-geometry-review/review_shared_normals.py",
+    "bytes": 9334,
+    "sha256": "13b9dc2b9f711bfab07bcc5280b48b0b815c0916da78307a32a56aea93c6db0a",
+    "git_blob": "0d22e8cc585b763cf0862b9d13f5a2afc5a9e789"
+  }
+}

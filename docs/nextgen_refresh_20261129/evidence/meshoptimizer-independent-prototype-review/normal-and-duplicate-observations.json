@@ -1,0 +1,170 @@
+{
+  "format_version": 1,
+  "observed_before_executor_reset": true,
+  "acceptance": "Independent analysis of the original meshoptimizer 0.25 prototype only; not acceptance of the subsequent UV-guard or final-normal candidate.",
+  "provenance": {
+    "normal_metrics": "Recovered from the complete observed exec stdout, chunk 8bddb8; original /tmp/lumo-meshopt-independent-review/normal-topology-review.json was lost during the subsequent executor change.",
+    "duplicate_metrics": "Recovered from the complete observed exec stdout, chunk 907036; original /tmp/lumo-meshopt-independent-review/duplicate-topology-review.json was lost during the subsequent executor change.",
+    "candidate_ids": "SHA-256 and triangle counts from the full prototype-report.json read and stored before the reset; no post-reset measurement claimed."
+  },
+  "candidate_ids": [
+    {
+      "id": "nala_comet",
+      "level": 1,
+      "sha256": "9fba09373fd627912fa9250ea1ed4445558dd3f7b28286b94f61c38e6b1e9c2f",
+      "triangles": 7998,
+      "bytes": 326708
+    },
+    {
+      "id": "nala_comet",
+      "level": 2,
+      "sha256": "747c9261395653f8f77f368a6a881ea6ef4979ef17b5bf17141c45b71eab8fc5",
+      "triangles": 3000,
+      "bytes": 156172
+    },
+    {
+      "id": "glider",
+      "level": 1,
+      "sha256": "faffef8069105527252baeb42b184d8deb5e5b08e7b66a584129410cdf6fdb27",
+      "triangles": 8000,
+      "bytes": 298332
+    },
+    {
+      "id": "glider",
+      "level": 2,
+      "sha256": "434c453cb31a171b2fe7346f9ac275583e80d007c8a968834112fc61304419b5",
+      "triangles": 3000,
+      "bytes": 139528
+    }
+  ],
+  "normal_metrics": [
+    {
+      "id": "nala_comet",
+      "stage": "source",
+      "triangles": 19070,
+      "normal_conflicts_at_equal_position_uv": 0,
+      "faces_with_any_corner_normal_opposing_face": 2351,
+      "faces_with_all_corner_normals_opposing_face": 167,
+      "corner_angle_p90_degrees": 79.99824310688696
+    },
+    {
+      "id": "nala_comet",
+      "stage": "lod1",
+      "triangles": 7998,
+      "normal_conflicts_at_equal_position_uv": 0,
+      "faces_with_any_corner_normal_opposing_face": 1741,
+      "faces_with_all_corner_normals_opposing_face": 82,
+      "corner_angle_p90_degrees": 89.5595255848696
+    },
+    {
+      "id": "nala_comet",
+      "stage": "lod2",
+      "triangles": 3000,
+      "normal_conflicts_at_equal_position_uv": 0,
+      "faces_with_any_corner_normal_opposing_face": 1195,
+      "faces_with_all_corner_normals_opposing_face": 56,
+      "corner_angle_p90_degrees": 118.80173830506499
+    },
+    {
+      "id": "glider",
+      "stage": "source",
+      "triangles": 18624,
+      "normal_conflicts_at_equal_position_uv": 0,
+      "faces_with_any_corner_normal_opposing_face": 1501,
+      "faces_with_all_corner_normals_opposing_face": 203,
+      "corner_angle_p90_degrees": 65.03330221977642
+    },
+    {
+      "id": "glider",
+      "stage": "lod1",
+      "triangles": 8000,
+      "normal_conflicts_at_equal_position_uv": 0,
+      "faces_with_any_corner_normal_opposing_face": 1222,
+      "faces_with_all_corner_normals_opposing_face": 74,
+      "corner_angle_p90_degrees": 81.11424402723554
+    },
+    {
+      "id": "glider",
+      "stage": "lod2",
+      "triangles": 3000,
+      "normal_conflicts_at_equal_position_uv": 0,
+      "faces_with_any_corner_normal_opposing_face": 919,
+      "faces_with_all_corner_normals_opposing_face": 61,
+      "corner_angle_p90_degrees": 104.0372984600177
+    }
+  ],
+  "duplicate_metrics": [
+    {
+      "id": "nala_comet",
+      "stage": "source",
+      "same_winding_extras": 0,
+      "opposite_winding_extras": 4,
+      "same_position_uv_extras": 0,
+      "extra_area_fraction": 0.00024541790161585234,
+      "geometric_nonmanifold_edges": 10,
+      "indexed_nonmanifold_edges": 0,
+      "nonmanifold_after_hypothetical_pos_only_dedup": 7
+    },
+    {
+      "id": "nala_comet",
+      "stage": "lod1",
+      "same_winding_extras": 2,
+      "opposite_winding_extras": 23,
+      "same_position_uv_extras": 7,
+      "extra_area_fraction": 0.0017183964245965132,
+      "geometric_nonmanifold_edges": 54,
+      "indexed_nonmanifold_edges": 7,
+      "nonmanifold_after_hypothetical_pos_only_dedup": 43
+    },
+    {
+      "id": "nala_comet",
+      "stage": "lod2",
+      "same_winding_extras": 2,
+      "opposite_winding_extras": 29,
+      "same_position_uv_extras": 7,
+      "extra_area_fraction": 0.005513188565892114,
+      "geometric_nonmanifold_edges": 67,
+      "indexed_nonmanifold_edges": 7,
+      "nonmanifold_after_hypothetical_pos_only_dedup": 54
+    },
+    {
+      "id": "glider",
+      "stage": "source",
+      "same_winding_extras": 0,
+      "opposite_winding_extras": 0,
+      "same_position_uv_extras": 0,
+      "extra_area_fraction": 0,
+      "geometric_nonmanifold_edges": 0,
+      "indexed_nonmanifold_edges": 0,
+      "nonmanifold_after_hypothetical_pos_only_dedup": 0
+    },
+    {
+      "id": "glider",
+      "stage": "lod1",
+      "same_winding_extras": 1,
+      "opposite_winding_extras": 11,
+      "same_position_uv_extras": 6,
+      "extra_area_fraction": 0.00044309825012116185,
+      "geometric_nonmanifold_edges": 23,
+      "indexed_nonmanifold_edges": 6,
+      "nonmanifold_after_hypothetical_pos_only_dedup": 18
+    },
+    {
+      "id": "glider",
+      "stage": "lod2",
+      "same_winding_extras": 2,
+      "opposite_winding_extras": 22,
+      "same_position_uv_extras": 5,
+      "extra_area_fraction": 0.004116382652766479,
+      "geometric_nonmanifold_edges": 46,
+      "indexed_nonmanifold_edges": 5,
+      "nonmanifold_after_hypothetical_pos_only_dedup": 33
+    }
+  ],
+  "interpretation": {
+    "geometry_keys": "Exact float position tuples; no spatial rounding or tolerance-based welding in the measurements.",
+    "normal_findings": "Original normal conflicts at equal position/UV were not observed; mismatch between old corner normals and new final faces increases with simplification.",
+    "duplicate_findings": "New opposite- and same-winding geometric duplicates and nonmanifold edges are real. A position-only dedup would neither eliminate all nonmanifold edges nor preserve distinct UV-side information.",
+    "limits": "No proof of complete UV triangle coverage or absence of all self-intersections. The modified UV-collapse guard and final normals still require separate validation; no product files changed by this review."
+  }
+}

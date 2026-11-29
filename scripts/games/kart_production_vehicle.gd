@@ -35,10 +35,11 @@ const MODEL_DIRECTORY := "res://assets/kart/production/karts/"
 const SHELL_DIRECTORY := "res://assets/kart/production/fleet/"
 const MESHY_SHELL_DIRECTORY := "res://assets/kart/production/meshy/"
 const MESHY_LOD_DIRECTORY: String = "res://assets/kart/production/meshy_lods/"
-const MESHY_LOD_TRIANGLE_BUDGETS: Array[int] = [0, 8000, 3000]
+const MESHY_LOD_TRIANGLE_BUDGETS: Array[int] = [0, 14000, 12500]
 const FEEDBACK_SURFACE_MATERIALS: Array[String] = ["RearBrakeLens", "InsetCyanLens"]
 const MESHY_CLOSE_MARGIN := Vector3(0.96, 0.96, 0.96)
 const MESHY_MATERIAL = preload("res://scripts/games/kart_meshy_material.gd")
+const MESHY_FEEDBACK = preload("res://scripts/games/kart_meshy_feedback.gd")
 const LOD_HYSTERESIS := 2.0
 ## Lackart (matt/metallic/perlmutt), Startnummer und Fantasie-Aufkleber je Kart-Design.
 const FINISH = preload("res://scripts/games/kart_vehicle_finish.gd")
@@ -81,6 +82,7 @@ var meshy_close_mesh: MeshInstance3D
 var meshy_lod_meshes: Array[MeshInstance3D] = []
 var meshy_lod_paths: Array[String] = []
 var meshy_fallback_reason: String = ""
+var _prepared_feedback: Array[ArrayMesh] = []
 var stock_close_mesh: MeshInstance3D
 ## Austauschbare Anbauteile (Radaufsätze, Auspuffblenden), siehe kart_tuning.gd und
 ## tools/lumo_kart_art/karts/build_parts.py. Wurzel jedes Teils = sein Montagepunkt.
@@ -282,37 +284,71 @@ func _install_shell(look: Dictionary, stock: Dictionary) -> bool:
 
 
 func _install_feedback_surfaces(
-	shell: Node3D, source: MeshInstance3D, level: int, look: Dictionary, stock: Dictionary
+	shell: Node3D, _source: MeshInstance3D, level: int, look: Dictionary, stock: Dictionary
 ) -> bool:
-	# These independently driven light surfaces used to ride inside the authored
-	# exterior. Preserve only their actual imported geometry; never draw the old
-	# paint, panels or seat underneath a matching Meshy family.
-	var source_mesh: ArrayMesh = source.mesh as ArrayMesh
-	if source_mesh == null:
+	if _prepared_feedback.size() != 3:
 		return false
-	var feedback_mesh: ArrayMesh = source_mesh.duplicate() as ArrayMesh
-	if feedback_mesh == null:
-		return false
-	for surface: int in range(feedback_mesh.get_surface_count() - 1, -1, -1):
-		var original: Material = feedback_mesh.surface_get_material(surface)
-		if original == null or not FEEDBACK_SURFACE_MATERIALS.has(original.resource_name):
-			feedback_mesh.surface_remove(surface)
-	if feedback_mesh.get_surface_count() == 0:
-		return true
 	var feedback: MeshInstance3D = MeshInstance3D.new()
 	feedback.name = "MeshyFeedbackLOD%d_%s" % [level, design]
-	feedback.mesh = feedback_mesh
-	feedback.transform = _relative_transform(source, shell)
+	feedback.mesh = _prepared_feedback[level]
+	feedback.transform = Transform3D.IDENTITY
 	feedback.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	feedback.set_meta("fleet_feedback_only", true)
 	feedback.set_meta("source_path", shell_path)
 	feedback.set_meta("source_lod", level)
+	feedback.set_meta("feedback_asset_path", _feedback_source_paths()[level])
 	shell.add_child(feedback)
 	_lod_meshes[level].append(feedback)
-	# Use the existing per-vehicle material owners. All distance levels share
-	# the same brake state and selected neon; another kart remains independent.
+	# Geometry and original source materials may be shared. The existing
+	# appearance owner keeps brake and selected neon state private to this kart.
 	_apply_appearance(feedback, look, stock)
 	return true
+
+
+func _feedback_source_paths() -> Array[String]:
+	var paths: Array[String] = []
+	for level: int in range(3):
+		paths.append(MESHY_FEEDBACK.DIRECTORY + "%s_lod%d.res" % [design, level])
+	return paths
+
+
+func _prepare_feedback_family(shell: Node3D, source: MeshInstance3D,
+		family: Array[Dictionary], common_fit: Transform3D) -> Array[ArrayMesh]:
+	var bodies: Array[ArrayMesh] = []
+	var transforms: Array[Transform3D] = []
+	for item: Dictionary in family:
+		bodies.append(item.mesh as ArrayMesh)
+		transforms.append(common_fit * (item.transform as Transform3D))
+	var loaded: Dictionary = MESHY_FEEDBACK.load_family(design, _feedback_source_paths(),
+		source.mesh as ArrayMesh, _relative_transform(source, shell), bodies, transforms)
+	if not loaded.has("meshes"):
+		meshy_fallback_reason = str(loaded.get("reason", "invalid_feedback_family"))
+		return []
+	return loaded.meshes as Array[ArrayMesh]
+
+
+func _feedback_wheel_boxes(shell: Node3D) -> Array[AABB]:
+	var boxes: Array[AABB] = []
+	var into_shell: Transform3D = _relative_transform(shell, asset_root).affine_inverse()
+	for code: String in WHEELS:
+		var rotor: Node3D = asset_root.find_child("Wheel_" + code, true, false) as Node3D
+		if rotor == null:
+			continue
+		var items: Array[Node] = rotor.find_children("*", "MeshInstance3D", true, false)
+		if rotor is MeshInstance3D:
+			items.push_front(rotor)
+		var bounds: AABB = AABB()
+		var found: bool = false
+		for item: Node in items:
+			var mesh: MeshInstance3D = item as MeshInstance3D
+			if not _lod_meshes[0].has(mesh):
+				continue
+			var box: AABB = (into_shell * _relative_transform(mesh, asset_root)) * mesh.get_aabb()
+			bounds = bounds.merge(box) if found else box
+			found = true
+		if found:
+			boxes.append(bounds.grow(0.01))
+	return boxes
 
 
 func _meshy_source_paths() -> Array[String]:
@@ -369,6 +405,11 @@ func _valid_meshy_family(family: Array[Dictionary]) -> bool:
 		if mesh.get_surface_count() != 1 or mesh.surface_get_primitive_type(0) != Mesh.PRIMITIVE_TRIANGLES:
 			return false
 		if (mesh.surface_get_format(0) & required_format) != required_format:
+			return false
+		# The selected manual body must be the exact skin carrying its lights.
+		# A second automatic simplifier would silently change that surface.
+		var surface_data: Dictionary = RenderingServer.mesh_get_surface(mesh.get_rid(), 0)
+		if not (surface_data.get("lods", []) as Array).is_empty():
 			return false
 		var elements: int = mesh.surface_get_array_index_len(0)
 		if elements == 0:
@@ -438,6 +479,13 @@ func _install_meshy_close_shell(shell: Node3D, target_mesh: MeshInstance3D) -> b
 	# Fit exactly once from the original shell. Decimation must not re-centre or
 	# independently stretch a far LOD, even if its extrema changed slightly.
 	var common_fit: Transform3D = _relative_transform(target_mesh, shell) * fitted
+	# Validate prepared lights before installing any exterior of the family.
+	# Missing or stale assets keep the complete authored fallback and its lights.
+	_prepared_feedback = _prepare_feedback_family(shell, target_mesh, family, common_fit)
+	if _prepared_feedback.size() != 3:
+		if meshy_fallback_reason.is_empty():
+			meshy_fallback_reason = "invalid_feedback_family"
+		return false
 	for level: int in range(3):
 		var visual: MeshInstance3D = MeshInstance3D.new()
 		visual.name = "MeshyLOD%d_%s" % [level, design]
@@ -459,6 +507,7 @@ func _install_meshy_close_shell(shell: Node3D, target_mesh: MeshInstance3D) -> b
 		meshy_lod_paths.append(paths[level])
 		_lod_meshes[level].append(visual)
 		source_paths.append(paths[level])
+	source_paths.append_array(_feedback_source_paths())
 	meshy_shell_path = paths[0]
 	meshy_close_mesh = meshy_lod_meshes[0]
 	return true

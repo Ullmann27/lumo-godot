@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Same actual float32 counterexample accepted before and rejected after; valid normal remains accepted. No full-fleet or renderer claim.",
+  "before_source": {
+    "path": "/tmp/lumo-validator-review-evidence-20261129/meshy_lod_quality_before.py",
+    "bytes": 8330,
+    "sha256": "fcf21de2f3ad80f3040e2c8665c5c429510c8dbf2724b8300765b28e70cf2760",
+    "git_blob": "f932e21d5d8f1276c4e7abb4944b807d90802501"
+  },
+  "after_source": {
+    "path": "/workspace/scratch/9cef84347a83/lumo-fleet-integration/lumo-godot/tools/art/meshy_lod_quality.py",
+    "bytes": 8700,
+    "sha256": "829d53d1d4513bb2387f8155a1640819f9ab2b3404befd7f97080d7099b4d796",
+    "git_blob": "9622fe16bc44418d1e2a03de3487112c3172c7c9"
+  },
+  "script": {
+    "path": "/tmp/lumo-validator-review-evidence-20261129/review_normal_length_regression.py",
+    "bytes": 2522,
+    "sha256": "9cb75672094baae7f99b7c4fa0779e59d2ab1c3975f80484c247001aa882ebfd",
+    "git_blob": "255224dd0c27fdea5518cfa992146367b6f58e4c"
+  },
+  "fixture": {
+    "normal": [
+      0.7082371115684509,
+      0.0,
+      0.7072489261627197
+    ],
+    "length": 1.0009000198626947,
+    "outer_unit_error": 0.0009000198626947231,
+    "outer_unit_error_limit": 0.001,
+    "actual_normalized_angle_degrees": 45.0399995778251
+  },
+  "red_before": {
+    "result": "INCORRECTLY_ACCEPTED",
+    "metrics": {
+      "minimum_face_corner_dot": 0.7072489261627197,
+      "maximum_normalized_face_corner_angle_degrees": 45.0399995778251,
+      "required_dot_minimum": 0.7071057811865475,
+      "float32_dot_tolerance": 1e-06,
+      "opposed_corners": 0
+    }
+  },
+  "green_after": {
+    "result": "REJECTED",
+    "error": "Final corner normal exceeds the bounded face cone"
+  },
+  "positive_control": {
+    "minimum_face_corner_dot": 1.0,
+    "minimum_normalized_face_corner_dot": 1.0,
+    "maximum_normalized_face_corner_angle_degrees": 0.0,
+    "required_dot_minimum": 0.7071057811865475,
+    "float32_dot_tolerance": 1e-06,
+    "opposed_corners": 0
+  },
+  "threshold_policy": "The same cos45 minus1e-6 threshold is retained; the guard now uses normalized rather than raw dot."
+}

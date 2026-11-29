@@ -1,0 +1,3 @@
+{"distance_model": "original_atlas_lod1", "forward_sampled_max": 0.0010754430189967986, "reverse_sampled_max": 0.0007224637872480893}
+{"distance_model": "original_atlas_lod2", "forward_sampled_max": 0.0019094988791195178, "reverse_sampled_max": 0.002928130911430286}
+{"local_ray_comparison": {"original_atlas_lod1": {"rays": 578, "eligible_source_pairs": 569, "new_back_face_first": 0, "missing_candidate_pair": 0, "positive_gap_below_half_source": 0, "minimum_signed_gap_ratio": 0.6589606177179803, "new_reversal_examples": []}, "original_atlas_lod2": {"rays": 578, "eligible_source_pairs": 569, "new_back_face_first": 0, "missing_candidate_pair": 0, "positive_gap_below_half_source": 0, "minimum_signed_gap_ratio": 0.6076288311613083, "new_reversal_examples": []}}}

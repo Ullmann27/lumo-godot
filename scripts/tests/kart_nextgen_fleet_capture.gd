@@ -20,6 +20,7 @@ const VIEWS: Array[Dictionary] = [
 const SOURCE_CODE: Array[String] = [
 	"res://scripts/games/kart_vehicle.gd",
 	"res://scripts/games/kart_production_vehicle.gd",
+	"res://scripts/games/kart_meshy_feedback.gd",
 	"res://scripts/games/kart_meshy_material.gd",
 	"res://scripts/games/kart_vehicle_finish.gd",
 	"res://scripts/games/kart_fleet.gd",
@@ -31,6 +32,9 @@ const SOURCE_CODE: Array[String] = [
 	"res://assets/kart/production/details/kart_sticker_atlas.png",
 	"res://assets/kart/production/details/kart_flake_normal.png",
 	"res://assets/kart/production/meshy_lods/manifest.json",
+	"res://assets/kart/production/meshy_feedback/manifest.json",
+	"res://tools/art/verify_meshy_feedback_rasters.py",
+	"res://tools/art/build_meshy_feedback.gd",
 ]
 
 var output_dir: String = ""
@@ -42,6 +46,7 @@ var camera: Camera3D
 var caption: Label
 var source_files: Dictionary = {}
 var captures: Array[Dictionary] = []
+var feedback_captures: Array[Dictionary] = []
 var backgrounds: Array[Dictionary] = []
 var designs: Array[Dictionary] = []
 
@@ -234,6 +239,120 @@ func _capture_view(kart: LumoRaceKart, design: String, view: Dictionary, level: 
 	return true
 
 
+func _feedback_record(kart: LumoRaceKart) -> Dictionary:
+	var finish: StandardMaterial3D = kart.production_vehicle._brake_finish
+	if not _require(finish != null and kart.production_vehicle.has_visible_brake_feedback(),
+		"No active production brake material in feedback view"):
+		return {}
+	var regions: Array = []
+	var projected_triangles: Array = []
+	var mounts: Array = []
+	var unmounted: Array = []
+	for candidate: Node in kart.production_vehicle.find_children("*", "MeshInstance3D", true, false):
+		var carrier: MeshInstance3D = candidate as MeshInstance3D
+		if not carrier.is_visible_in_tree() or carrier.mesh == null \
+			or not carrier.has_meta("fleet_feedback_only"):
+			continue
+		for entry: Dictionary in carrier.mesh.get_meta("feedback_mounts", []):
+			var length_scale: Vector2 = entry.length_scale
+			mounts.append({"material": str(entry.material),
+				"source_center": _vector(entry.source_center), "anchor": _vector(entry.anchor),
+				"outward": _vector(entry.outward), "scale": float(entry.scale),
+				"length_scale": [length_scale.x, length_scale.y],
+				"coverage": float(entry.coverage), "surface": int(entry.surface),
+				"vertex_begin": int(entry.vertex_begin), "vertex_count": int(entry.vertex_count),
+				"skin_offset_m": float(carrier.mesh.get_meta("feedback_skin_offset", -1.0))})
+		for entry: Dictionary in carrier.mesh.get_meta("feedback_unmounted", []):
+			unmounted.append({"material": str(entry.material), "source_center": _vector(entry.source_center)})
+		for surface: int in range(carrier.mesh.get_surface_count()):
+			if carrier.get_active_material(surface) != finish:
+				continue
+			var arrays: Array = carrier.mesh.surface_get_arrays(surface)
+			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var indices: PackedInt32Array = PackedInt32Array()
+			if arrays[Mesh.ARRAY_INDEX] is PackedInt32Array:
+				indices = arrays[Mesh.ARRAY_INDEX]
+			var projected: Array[Vector2] = []
+			var low: Vector2 = Vector2(INF, INF)
+			var high: Vector2 = Vector2(-INF, -INF)
+			for vertex: Vector3 in vertices:
+				var world: Vector3 = carrier.global_transform * vertex
+				if not _require(not camera.is_position_behind(world), "Brake vertex is behind inspection camera"):
+					return {}
+				var pixel: Vector2 = camera.unproject_position(world)
+				projected.append(pixel)
+				low = low.min(pixel)
+				high = high.max(pixel)
+			if not _require(not vertices.is_empty() and low.is_finite() and high.is_finite(),
+				"Missing projected brake surface"):
+				return {}
+			regions.append([low.x, low.y, high.x, high.y])
+			var element_count: int = vertices.size() if indices.is_empty() else indices.size()
+			if not _require(element_count % 3 == 0, "Brake surface has incomplete triangles"):
+				return {}
+			for offset: int in range(0, element_count, 3):
+				var triangle: Array[float] = []
+				for corner: int in range(3):
+					var vertex_index: int = offset + corner if indices.is_empty() else indices[offset + corner]
+					if not _require(vertex_index >= 0 and vertex_index < projected.size(), "Invalid brake vertex index"):
+						return {}
+					triangle.append(projected[vertex_index].x)
+					triangle.append(projected[vertex_index].y)
+				projected_triangles.append(triangle)
+	if not _require(not regions.is_empty() and not mounts.is_empty() and unmounted.is_empty(),
+		"Feedback capture requires mounted production brake and neon surfaces"):
+		return {}
+	return {"braking": kart.motion_brake, "emission_energy": finish.emission_energy_multiplier,
+		"emission_enabled": finish.emission_enabled, "brake_regions_px": regions,
+		"brake_triangles_px": projected_triangles,
+		"mounts": mounts, "unmounted": unmounted,
+		"scope": "Actual projected production surfaces and mount metadata; final visibility is checked in paired rasters."}
+
+
+func _capture_feedback_views(kart: LumoRaceKart, design: String,
+		pose_signature: String, mechanics_signature: String) -> bool:
+	for level: int in [0, 1, 2]:
+		kart.set_preview_detail(level == 0)
+		var selection_distance: float = [0.0, 17.0, 37.0][level]
+		if level > 0:
+			camera.position = Vector3(0.0, 0.0, selection_distance)
+			kart._update_detail(camera)
+		if not _require(int(kart.production_vehicle.lod_level) == level,
+			"Wrong LOD in brake pair: " + design):
+			return false
+		for view: Dictionary in [VIEWS[1], VIEWS[2]]:
+			_set_camera(view)
+			# Keep caption, camera, pose and mechanical transforms identical within each pair.
+			caption.text = "%s | LOD%d | %s\nProduction brake feedback, fixed pose 0.60 s" % [
+				str(FLEET.entry(design).name), level, str(view.id)]
+			for amount: float in [0.0, 1.0]:
+				kart.set_braking(amount)
+				# The normal production material API is called while animation remains frozen.
+				kart.production_vehicle.set_braking(kart.motion_brake)
+				await _settle()
+				if not _require(_pose_signature(kart) == pose_signature
+					and _mechanics_signature(kart) == mechanics_signature,
+					"Brake pair changed driver pose or mechanical anchors: " + design):
+					return false
+				var feedback: Dictionary = _feedback_record(kart)
+				if feedback.is_empty():
+					return false
+				var state: String = "on" if amount > 0.5 else "off"
+				var filename: String = "%s_lod%d_%s_brake_%s.png" % [design, level, str(view.id), state]
+				var record: Dictionary = _write_raster(filename)
+				if record.is_empty():
+					return false
+				record.merge({"design_id": design, "lod": level, "state": state,
+					"camera": _camera_record(view), "lod_selection_distance_m": selection_distance,
+					"pose_sha256": pose_signature, "mechanics_sha256": mechanics_signature,
+					"feedback": feedback, "exterior": _exterior_record(kart)})
+				feedback_captures.append(record)
+				print("[NextGenFleet] FEEDBACK ", filename)
+	kart.set_braking(0.0)
+	kart.production_vehicle.set_braking(0.0)
+	return true
+
+
 func _capture_design(design: String) -> bool:
 	var kart: LumoRaceKart = VEHICLE.new() as LumoRaceKart
 	kart.set_preview_detail(true)
@@ -322,6 +441,10 @@ func _capture_design(design: String) -> bool:
 			pose_signature, mechanics_signature):
 			kart.queue_free()
 			return false
+	if not meshy_path.is_empty() and not await _capture_feedback_views(kart, design,
+		pose_signature, mechanics_signature):
+		kart.queue_free()
+		return false
 	designs.append(design_record)
 	kart.queue_free()
 	await _settle()
@@ -420,7 +543,7 @@ func _run() -> void:
 			quit(1)
 			return
 	var report: Dictionary = {
-		"schema_version": 2, "result": "PASS", "product_source_commit": product_sha,
+		"schema_version": 3, "result": "PASS", "product_source_commit": product_sha,
 		"harness_source_commit": harness_sha, "harness_script_sha256": FileAccess.get_sha256(get_script().resource_path),
 		"engine": version, "renderer": RenderingServer.get_current_rendering_method(),
 		"adapter": RenderingServer.get_video_adapter_name(), "display_server": DisplayServer.get_name(),
@@ -432,6 +555,8 @@ func _run() -> void:
 			"speed_mps": 0.0, "steering": 0.0, "boost": false, "drift": false},
 		"stage": "kart_stage.gd lights; plain diagnostic floor and opaque background; no vehicle material overrides",
 		"source_files": source_files, "designs": designs, "captures": captures,
+		"feedback_captures": feedback_captures, "feedback_capture_count": feedback_captures.size(),
+		"feedback_scope": "14 Meshy designs at three actual LODs; identical rear and side views with production brake amount 0 and 1. Frozen animation; no input-routing or device-performance claim.",
 		"background_frames": backgrounds, "capture_count": captures.size(),
 	}
 	var output: FileAccess = FileAccess.open(output_dir.path_join("fleet-capture.json"), FileAccess.WRITE)
@@ -441,6 +566,7 @@ func _run() -> void:
 	output.store_string(JSON.stringify(report, "\t") + "\n")
 	output.close()
 	print("[NextGenFleet] PASS designs=%d captures=%d backgrounds=%d" % [designs.size(), captures.size(), backgrounds.size()])
+	print("[NextGenFleet] FEEDBACK PASS captures=%d" % feedback_captures.size())
 	stage.queue_free()
 	await _settle()
 	quit(0)

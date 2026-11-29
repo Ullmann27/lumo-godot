@@ -1,490 +1,246 @@
 #!/usr/bin/env python3
-"""Build material-free LOD1/2 from the fourteen unchanged, pinned Meshy hulls.
+"""Build the complete 28-file fleet offline from unchanged pinned originals.
 
-Run with the installed Blender 4.3.2, for example:
-  blender --background --factory-startup --threads 1 --python \
-    tools/art/build_meshy_lods.py -- --source-root /path/to/source-checkout \
-    --output-dir /path/to/staging/meshy_lods
+Example:
+  python3 tools/art/build_meshy_lods.py --source-root /path/to/lumo-godot \
+    --output-dir /path/to/empty/staging/meshy_lods
 
-The original manifest and source hashes are required. There is no network access,
-source rewrite, UV unwrap, material generation or production-loader modification.
-Each level is derived independently from its original hull. A source-unit
-bounding-box check supplements, but does not replace, a real renderer comparison.
+Requires a local C++ compiler and NumPy 2.3.5. No network access, Blender, new
+texture, UV unwrap or material generation is used. The independent standard-
+library validator and real Godot/render checks remain separate acceptance gates.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-import math
 from pathlib import Path
-import struct
-import sys
+import platform
+import subprocess
+import tempfile
 
-import bmesh
-import bpy
-from mathutils import Matrix
 import numpy as np
 
+from meshy_lod_build_core import read_source, simplify, uv_measure, write_glb
+from meshy_lod_normals import geometry_normals
+from validate_meshy_lods import Geometry, OriginalCharts, topology, validate_derivative
 
 SOURCE_REVISION = "a67345d72a5c055d56fa4447c964a02deddc564e"
 SOURCE_MANIFEST = "assets/kart/production/meshy/manifest.json"
 SOURCE_MANIFEST_SHA256 = "763df5822780b995ceff8b87d927341374141fb3aa8b3a3d6dda4add49c25f31"
 OUTPUT_DIRECTORY = "assets/kart/production/meshy_lods"
-BLENDER_VERSION = (4, 3, 2)
-LOD_BUDGETS = {1: 8000, 2: 3000}
-NORMAL_TOLERANCE = 0.001
-BBOX_MAX_FRACTION = 0.02
-BBOX_TARGET_FRACTION = 0.005
-UV_EXTRAPOLATION_LIMIT_TEXELS = 0.25
-DTYPES = {5120: "i1", 5121: "u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
-WIDTHS = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+LOD_BUDGETS = {1: 14000, 2: 12500}
+LOD1_FINE_DESIGNS = {"comet", "glider", "phantom", "stella", "turbo"}
+UV_WEIGHT = 0.01
+UPSTREAM_COMMIT = "6daea4695c48338363b08022d2fb15deaef6ac09"
+ART = Path(__file__).resolve().parent
+CODE_ROOT = ART.parents[1]
+VENDOR = ART / "vendor/meshoptimizer-0.25"
+INPUT_PATHS = (
+    "tools/art/build_meshy_lods.py", "tools/art/meshy_lod_build_core.py",
+    "tools/art/meshy_lod_normals.py", "tools/art/meshy_lod_quality.py",
+    "tools/art/meshy_glider_position_locks.json", "tools/art/validate_meshy_lods.py",
+    "tools/art/vendor/meshoptimizer-0.25/meshoptimizer.h",
+    "tools/art/vendor/meshoptimizer-0.25/allocator.cpp",
+    "tools/art/vendor/meshoptimizer-0.25/simplifier.cpp",
+    "tools/art/vendor/meshoptimizer-0.25/simplifier.upstream.cpp",
+    "tools/art/vendor/meshoptimizer-0.25/LICENSE.md",
+    "tools/art/vendor/meshoptimizer-0.25/PROVENANCE.json",
+)
 
-
-def sha256(raw: bytes) -> str:
-    return hashlib.sha256(raw).hexdigest()
-
-
-def require(condition: bool, message: str) -> None:
+def require(condition, message):
     if not condition:
         raise ValueError(message)
 
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
 
-class GlbGeometry:
-    """Independently decode the exported GLB; do not trust Blender counters."""
+def git_blob(raw):
+    return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
 
-    def __init__(self, path: Path):
-        self.path = path
-        self.raw = path.read_bytes()
-        require(len(self.raw) >= 20, f"Truncated GLB: {path}")
-        magic, version, length = struct.unpack_from("<4sII", self.raw)
-        require(magic == b"glTF" and version == 2 and length == len(self.raw),
-                f"Wrong GLB header/length: {path}")
-        self.document = None
-        self.binary = None
-        offset = 12
-        while offset < length:
-            require(offset + 8 <= length, "Truncated GLB chunk header")
-            size, kind = struct.unpack_from("<II", self.raw, offset)
-            offset += 8
-            require(size % 4 == 0 and offset + size <= length, "Invalid GLB chunk bounds")
-            chunk = self.raw[offset:offset + size]
-            if kind == 0x4E4F534A:
-                require(self.document is None and offset == 20, "Invalid JSON chunk order")
-                self.document = json.loads(chunk.rstrip(b" \0"))
-            elif kind == 0x004E4942:
-                require(self.binary is None, "Duplicate binary chunk")
-                self.binary = chunk
-            else:
-                raise ValueError("Unexpected GLB chunk")
-            offset += size
-        require(offset == length and self.document is not None and self.binary is not None,
-                "Incomplete GLB")
-        doc = self.document
-        require(doc.get("asset", {}).get("version") == "2.0", "Expected glTF 2.0")
-        require(len(doc.get("buffers", [])) == 1 and "uri" not in doc["buffers"][0],
-                "Only one embedded buffer is supported")
-        byte_length = doc["buffers"][0]["byteLength"]
-        require(byte_length <= len(self.binary) <= byte_length + 3, "Invalid buffer padding")
-        require(not doc.get("extensionsRequired"), "Unexpected required extension")
-        require(len(doc.get("meshes", [])) == 1, "One mesh resource is required")
-        require(len(doc["meshes"][0].get("primitives", [])) == 1,
-                "One source-compatible surface is required")
-        require(len(doc.get("nodes", [])) == 1 and doc["nodes"][0].get("mesh") == 0,
-                "Exactly one mesh node is required")
-        require(len(doc.get("scenes", [])) == 1 and doc["scenes"][0].get("nodes") == [0],
-                "Exactly one root scene node is required")
-        node = doc["nodes"][0]
-        identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
-        require(np.allclose(node.get("matrix", identity), identity, atol=1e-7, rtol=0),
-                "Node matrix changes source coordinates")
-        for key, default in (("translation", [0, 0, 0]), ("rotation", [0, 0, 0, 1]),
-                             ("scale", [1, 1, 1])):
-            require(np.allclose(node.get(key, default), default, atol=1e-7, rtol=0),
-                    f"Node {key} changes source coordinates")
-        self.primitive = doc["meshes"][0]["primitives"][0]
-        require(self.primitive.get("mode", 4) == 4, "Expected indexed triangles")
-        require(not self.primitive.get("extensions") and not self.primitive.get("targets"),
-                "Unexpected primitive extension or morph target")
-        attributes = self.primitive.get("attributes", {})
-        require(set(attributes) == {"POSITION", "NORMAL", "TEXCOORD_0"},
-                "Expected POSITION/NORMAL/UV0 only")
-        self.positions = self.array(attributes["POSITION"], "VEC3", (5126,)).astype(float)
-        self.normals = self.array(attributes["NORMAL"], "VEC3", (5126,)).astype(float)
-        self.uvs = self.array(attributes["TEXCOORD_0"], "VEC2", (5126,)).astype(float)
-        require(len(self.positions) == len(self.normals) == len(self.uvs) and len(self.positions) > 0,
-                "Attribute cardinality mismatch")
-        self.indices = self.array(self.primitive["indices"], "SCALAR", (5121, 5123, 5125)).reshape(-1)
-        require(len(self.indices) > 0 and len(self.indices) % 3 == 0, "Invalid triangle cardinality")
-        require(int(self.indices.min()) >= 0 and int(self.indices.max()) < len(self.positions),
-                "Index outside vertex buffer")
-        self.used_vertices = np.unique(self.indices)
-        self.bounds_min = self.positions.min(axis=0)
-        self.bounds_max = self.positions.max(axis=0)
-        self.max_extent = float(np.max(self.bounds_max - self.bounds_min))
-        self.normal_lengths = np.linalg.norm(self.normals, axis=1)
-
-    def array(self, index: int, expected_type: str, expected_components: tuple) -> np.ndarray:
-        access = self.document["accessors"][index]
-        require("sparse" not in access and not access.get("normalized", False),
-                "Sparse/normalized accessors need explicit separate handling")
-        require(access["type"] == expected_type and access["componentType"] in expected_components,
-                "Unexpected accessor component layout")
-        view = self.document["bufferViews"][access["bufferView"]]
-        require(view.get("buffer", 0) == 0, "Unexpected buffer reference")
-        dtype = np.dtype(DTYPES[access["componentType"]])
-        width = WIDTHS[expected_type]
-        count = access["count"]
-        start = view.get("byteOffset", 0) + access.get("byteOffset", 0)
-        stride = view.get("byteStride", width * dtype.itemsize)
-        require(stride >= width * dtype.itemsize, "Invalid byte stride")
-        end = start + max(0, count - 1) * stride + (width * dtype.itemsize if count else 0)
-        require(end <= view.get("byteOffset", 0) + view["byteLength"] and end <= len(self.binary),
-                "Accessor exceeds binary buffer")
-        values = np.ndarray((count, width), dtype=dtype, buffer=self.binary,
-                            offset=start, strides=(stride, dtype.itemsize))
-        require(bool(np.isfinite(values).all()), "Nonfinite attribute or index data")
-        return values
-
-    def facts(self, area_epsilon: float) -> dict:
-        faces = self.positions[self.indices.reshape((-1, 3))]
-        areas = np.linalg.norm(np.cross(faces[:, 1] - faces[:, 0],
-                                       faces[:, 2] - faces[:, 0]), axis=1) / 2
-        referenced_normals = self.normal_lengths[self.used_vertices]
-        zero = int(np.count_nonzero(referenced_normals <= 1e-12))
-        nonunit = int(np.count_nonzero(np.abs(referenced_normals - 1) > NORMAL_TOLERANCE))
-        return {
-            "sha256": sha256(self.raw), "bytes": len(self.raw),
-            "gltf_asset": self.document.get("asset", {}),
-            "triangles": len(self.indices) // 3, "vertices": len(self.positions),
-            "mesh_count": 1, "primitive_count": 1, "node_count": 1,
-            "node_transform_identity": True,
-            "bbox_min": self.bounds_min.tolist(), "bbox_max": self.bounds_max.tolist(),
-            "bbox_size": (self.bounds_max - self.bounds_min).tolist(),
-            "uv0_present": True, "uv0_min": self.uvs.min(axis=0).tolist(),
-            "uv0_max": self.uvs.max(axis=0).tolist(), "attributes_finite": True,
-            "normal_length_min": float(referenced_normals.min()),
-            "normal_length_max": float(referenced_normals.max()),
-            "referenced_zero_normal_vertices": zero,
-            "referenced_nonunit_normal_vertices": nonunit, "normals_valid": nonunit == 0,
-            "normal_tolerance": NORMAL_TOLERANCE,
-            "degenerate_triangles": int(np.count_nonzero(areas <= area_epsilon)),
-            "degenerate_area_epsilon": area_epsilon,
-            "minimum_triangle_area": float(areas.min()),
-            "unreferenced_vertices": len(self.positions) - len(self.used_vertices),
-            "material_count": len(self.document.get("materials", [])),
-            "texture_count": len(self.document.get("textures", [])),
-            "image_count": len(self.document.get("images", [])),
-        }
-
-
-def clear_scene() -> None:
-    for obj in list(bpy.data.objects):
-        bpy.data.objects.remove(obj, do_unlink=True)
-    for bank in (bpy.data.meshes, bpy.data.materials, bpy.data.images):
-        for block in list(bank):
-            if block.users == 0:
-                bank.remove(block)
-
-
-def activate(obj) -> None:
-    bpy.ops.object.select_all(action="DESELECT")
-    obj.hide_set(False)
-    obj.select_set(True)
-    bpy.context.view_layer.objects.active = obj
-
-
-def clean_derived_mesh(obj, area_epsilon: float) -> dict:
-    """Repair derived geometry only; do not weld UV seams or unwrap the mesh."""
-    activate(obj)
-    mesh = obj.data
-    before_vertices, before_faces = len(mesh.vertices), len(mesh.polygons)
-    custom_normals = mesh.has_custom_normals
-    if custom_normals:
-        bpy.ops.mesh.customdata_custom_splitnormals_clear()
-    bm = bmesh.new()
-    bm.from_mesh(mesh)
-    zero_faces = [face for face in bm.faces if face.calc_area() <= area_epsilon]
-    degenerate_count = len(zero_faces)
-    if zero_faces:
-        bmesh.ops.delete(bm, geom=zero_faces, context="FACES_ONLY")
-    isolated = [vertex for vertex in bm.verts if not vertex.link_faces]
-    isolated_count = len(isolated)
-    if isolated:
-        bmesh.ops.delete(bm, geom=isolated, context="VERTS")
-    bm.normal_update()
-    bm.to_mesh(mesh)
-    bm.free()
-    mesh.update()
-    # A pathological averaged normal must not reach the export. Keep this local:
-    # only affected faces become flat, and the count is exposed in the manifest.
-    bad_loops = {index for index, normal in enumerate(mesh.corner_normals)
-                 if normal.vector.length <= 1e-12 or not math.isfinite(normal.vector.length)}
-    flat_faces = 0
-    if bad_loops:
-        for face in mesh.polygons:
-            if face.use_smooth and any(loop in bad_loops for loop in face.loop_indices):
-                face.use_smooth = False
-                flat_faces += 1
-        mesh.update()
-    require(len(mesh.uv_layers) == 1, "Original single UV layer was lost or duplicated")
-    mesh.calc_loop_triangles()
-    return {
-        "vertices_before": before_vertices, "vertices_after": len(mesh.vertices),
-        "faces_before": before_faces, "faces_after": len(mesh.polygons),
-        "triangles_after": len(mesh.loop_triangles),
-        "degenerate_faces_removed": degenerate_count,
-        "isolated_vertices_removed": isolated_count,
-        "source_custom_normals_cleared_in_derivative": bool(custom_normals),
-        "flat_faces_for_invalid_corner_normals": flat_faces,
-        "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
-        "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture",
+def compile_offline(compiler, directory):
+    provenance = json.loads((VENDOR / "PROVENANCE.json").read_text())
+    require(provenance["upstream_commit"] == UPSTREAM_COMMIT, "Unexpected meshoptimizer source pin")
+    for name, expected in provenance["upstream_files"].items():
+        raw = (VENDOR / name).read_bytes()
+        require(len(raw) == expected["bytes"] and digest(raw) == expected["sha256"]
+                and git_blob(raw) == expected["git_blob"], "Changed upstream source/license: " + name)
+    patched = provenance["local_simplifier"]
+    raw = (VENDOR / "simplifier.cpp").read_bytes()
+    require(len(raw) == patched["bytes"] and digest(raw) == patched["sha256"]
+            and git_blob(raw) == patched["git_blob"], "Changed local guarded simplifier")
+    version = subprocess.run([compiler, "--version"], check=True, capture_output=True, text=True, timeout=20).stdout
+    library = directory / "libmeshopt.so"
+    flags = ["-std=c++11", "-O2", "-fPIC", "-shared"]
+    command = [compiler, *flags, str(VENDOR / "simplifier.cpp"), str(VENDOR / "allocator.cpp"), "-o", str(library)]
+    build = subprocess.run(command, check=True, capture_output=True, text=True, timeout=120)
+    require(library.is_file() and library.stat().st_size > 0, "Offline compiler did not create a library")
+    return library, {
+        "compiler_version": version.strip(), "compiler_flags": flags,
+        "library_sha256": digest(library.read_bytes()), "library_bytes": library.stat().st_size,
+        "compiler_stdout": build.stdout, "compiler_stderr": build.stderr,
+        "upstream_commit": UPSTREAM_COMMIT, "numpy_version": np.__version__,
+        "python_version": platform.python_version(), "runtime_dependency": False,
     }
 
+def level_error(model, level):
+    return 0.002 if level == 2 else (0.001 if model in LOD1_FINE_DESIGNS else 0.0018)
 
-def export_glb(obj, destination: Path) -> None:
-    activate(obj)
-    obj.data.materials.clear()
-    bpy.ops.export_scene.gltf(
-        filepath=str(destination), export_format="GLB", use_selection=True,
-        export_materials="NONE", export_texcoords=True, export_normals=True,
-        export_tangents=False, export_animations=False, export_skins=False,
-        export_morph=False, export_cameras=False, export_lights=False,
-        export_extras=False, export_attributes=False, export_yup=True,
-        export_apply=True, export_unused_images=False, export_unused_textures=False,
-        export_draco_mesh_compression_enable=False, export_use_gltfpack=False,
-        export_vertex_color="NONE", export_all_vertex_colors=False,
-        export_active_vertex_color_when_no_material=False,
-    )
+def copy_import_profile(source_root, model, level, destination):
+    source = source_root / OUTPUT_DIRECTORY / f"{model}_lod{level}.glb.import"
+    text = source.read_text()
+    for key in ("meshes/generate_lods", "animation/import"):
+        values = [line.split("=", 1)[1].strip() for line in text.splitlines()
+                  if line.strip().startswith(key + "=")]
+        require(values == ["false"], f"Existing pinned import profile is not manual: {source}: {key}")
+    destination.with_suffix(".glb.import").write_bytes(source.read_bytes())
 
-
-def limit_subpixel_uv_extrapolation(obj, original, source: GlbGeometry) -> dict:
-    """Bound only subpixel collapse extrapolation; large UV changes still fail."""
-    images = source.document.get("images", [])
-    require(len(images) == 1 and "bufferView" in images[0], "Expected the pinned embedded source image")
-    view = source.document["bufferViews"][images[0]["bufferView"]]
-    start = view.get("byteOffset", 0)
-    data = source.binary[start:start + view["byteLength"]]
-    require(data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR", "Expected the verified source PNG")
-    dimensions = np.array(struct.unpack_from(">II", data, 16), dtype=float)
-    require(bool(np.all(dimensions > 0)), "Invalid source image dimensions")
-    reference = np.array([tuple(item.uv) for item in original.data.uv_layers.active.data], dtype=float)
-    layer = obj.data.uv_layers.active
-    coordinates = np.array([tuple(item.uv) for item in layer.data], dtype=float)
-    low, high = reference.min(axis=0), reference.max(axis=0)
-    bounded = np.clip(coordinates, low, high)
-    delta = np.abs(bounded - coordinates)
-    maximum_texels = float(np.max(delta * dimensions))
-    require(maximum_texels <= UV_EXTRAPOLATION_LIMIT_TEXELS,
-            f"Collapse UV extrapolation exceeds subpixel limit: {maximum_texels:.6f} texels")
-    changed = np.flatnonzero(np.any(delta > 0, axis=1))
-    for index in changed:
-        layer.data[int(index)].uv = bounded[index]
-    obj.data.update()
-    return {"changed_corners": int(len(changed)),
-            "maximum_component_delta": float(delta.max()),
-            "maximum_source_texel_delta": maximum_texels,
-            "maximum_allowed_texel_delta": UV_EXTRAPOLATION_LIMIT_TEXELS,
-            "source_image_dimensions": dimensions.astype(int).tolist(),
-            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"}
-
-
-def validate_output(path: Path, source: GlbGeometry, budget: int, area_epsilon: float) -> dict:
-    exported = GlbGeometry(path)
-    facts = exported.facts(area_epsilon)
-    require(facts["triangles"] <= min(budget, len(source.indices) // 3),
-            f"Triangle budget exceeded: {path.name}")
-    require(facts["triangles"] > 0 and facts["normals_valid"],
-            f"Invalid derived normal data: {path.name}")
-    require(facts["degenerate_triangles"] == 0 and facts["unreferenced_vertices"] == 0,
-            f"Degenerate or isolated export geometry: {path.name}")
-    require(facts["material_count"] == facts["texture_count"] == facts["image_count"] == 0
-            and "material" not in exported.primitive,
-            f"Material/image duplication is forbidden: {path.name}")
-    require(not exported.document.get("animations") and not exported.document.get("skins"),
-            "Derived hull must not introduce a driver or animation")
-    require(not exported.document.get("extensionsUsed"), "Unexpected export extension")
-    uv_min, uv_max = source.uvs.min(axis=0), source.uvs.max(axis=0)
-    require(bool(np.all(exported.uvs >= uv_min - 1e-5)
-                 and np.all(exported.uvs <= uv_max + 1e-5)), "Derived UVs leave source UV range")
-    delta = float(max(np.max(np.abs(exported.bounds_min - source.bounds_min)),
-                      np.max(np.abs(exported.bounds_max - source.bounds_max))))
-    fraction = delta / source.max_extent
-    require(fraction <= BBOX_MAX_FRACTION,
-            f"Source bounding-box identity exceeded ({fraction:.3%}): {path.name}")
-    facts.update({"bbox_max_absolute_delta": delta,
-                  "bbox_delta_over_source_max_extent": fraction,
-                  "bbox_within_2_percent": True,
-                  "bbox_within_0_5_percent_target": fraction <= BBOX_TARGET_FRACTION,
-                  "uv_range_within_source": True,
-                  "geometry_validation": "passed",
-                  "visual_acceptance": "pending_actual_godot_comparison"})
-    return facts
-
-
-def build_vehicle(entry: dict, source_root: Path, output_dir: Path) -> dict:
+def build_vehicle(entry, source_root, output_dir, library, glider_locks):
     source_path = source_root / entry["path"]
-    source = GlbGeometry(source_path)
-    require(len(source.raw) == entry["bytes"] and sha256(source.raw) == entry["sha256"],
-            f"Original manifest mismatch: {entry['id']}")
-    require(source.max_extent > 0, "Invalid source bounding box")
-    area_epsilon = max(1e-18, source.max_extent ** 2 * 1e-12)
+    source, positions, uvs, indices, locks = read_source(source_path)
+    require(len(source.raw) == entry["bytes"] and digest(source.raw) == entry["sha256"],
+            "Pinned original differs: " + entry["id"])
+    source_uv = uv_measure(uvs, indices)
+    require(source_uv["positive"] == source_uv["zero"] == 0, "Unexpected pinned source UV orientation")
+    protected_positions = protected_wedges = 0
+    if entry["id"] == "glider":
+        require(entry["sha256"] == glider_locks["source_sha256"], "Glider local lock source differs")
+        canonical = list(dict.fromkeys(tuple(float(v) for v in point) for point in source.positions))
+        protected = {canonical[index] for index in glider_locks["source_position_indices"]}
+        require(len(protected) == glider_locks["count"] == 92, "Expected exactly 92 measured Glider positions")
+        protected_positions = len(protected)
+        for index, point in enumerate(positions):
+            if tuple(float(v) for v in point) in protected:
+                locks[index] = 1
+                protected_wedges += 1
+    independent_source = Geometry(source_path)
+    source_topology = topology(independent_source)
+    source_charts = OriginalCharts(independent_source)
+    area_epsilon = max(1e-18, source.extent**2*1e-12)
     source_facts = source.facts(area_epsilon)
-    source_facts["path"] = entry["path"]
-    clear_scene()
-    bpy.ops.import_scene.gltf(filepath=str(source_path), merge_vertices=False,
-                              import_shading="NORMALS")
-    mesh_objects = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
-    require(len(mesh_objects) == 1 and len(bpy.context.scene.objects) == 1,
-            "Original import is not a single isolated hull")
-    original = mesh_objects[0]
-    require(all(abs(original.matrix_world[row][column] - Matrix.Identity(4)[row][column]) < 1e-7
-                for row in range(4) for column in range(4)), "Unexpected imported source transform")
-    original.name = "SourceReference"
-    original.hide_set(True)
-    original.hide_render = True
+    source_facts.update(path=entry["path"], source_revision=SOURCE_REVISION)
     lods = []
+    validations = []
     for level, maximum in LOD_BUDGETS.items():
-        ratio = min(1.0, maximum / source_facts["triangles"])
-        for attempt in range(1, 4):
-            data = original.data.copy()
-            data.name = f"{entry['id']}_lod{level}"
-            obj = bpy.data.objects.new("geometry_0", data)
-            bpy.context.collection.objects.link(obj)
-            before = clean_derived_mesh(obj, area_epsilon)
-            cleaned_triangles = before["triangles_after"]
-            require(cleaned_triangles > 0, "Cleanup removed all hull geometry")
-            if attempt == 1:
-                ratio = min(1.0, maximum / cleaned_triangles)
-            modifier = obj.modifiers.new("DeterministicCollapse", "DECIMATE")
-            modifier.decimate_type = "COLLAPSE"
-            modifier.ratio = ratio
-            modifier.use_collapse_triangulate = True
-            modifier.use_symmetry = False
-            bpy.ops.object.modifier_apply(modifier=modifier.name)
-            after = clean_derived_mesh(obj, area_epsilon)
-            actual_triangles = after["triangles_after"]
-            if actual_triangles > maximum:
-                bpy.data.objects.remove(obj, do_unlink=True)
-                if data.users == 0:
-                    bpy.data.meshes.remove(data)
-                ratio *= (maximum - 1) / actual_triangles
-                continue
-            destination = output_dir / f"{entry['id']}_lod{level}.glb"
-            uv_guard = limit_subpixel_uv_extrapolation(obj, original, source)
-            export_glb(obj, destination)
-            facts = validate_output(destination, source, maximum, area_epsilon)
-            facts.update({"level": level,
-                          "path": f"{OUTPUT_DIRECTORY}/{destination.name}",
-                          "triangle_budget_proposal": maximum,
-                          "decimate_ratio": ratio, "decimate_attempts": attempt,
-                          "cleanup_before_decimate": before,
-                          "cleanup_after_decimate": after,
-                          "subpixel_uv_boundary_guard": uv_guard})
-            lods.append(facts)
-            bpy.data.objects.remove(obj, do_unlink=True)
-            if data.users == 0:
-                bpy.data.meshes.remove(data)
-            print(f"[MeshyLOD] PASS {entry['id']} LOD{level}: {facts['triangles']} triangles, "
-                  f"{facts['bytes']} bytes, bbox delta {facts['bbox_delta_over_source_max_extent']:.3%}",
-                  flush=True)
-            break
-        else:
-            raise ValueError(f"Cannot satisfy triangle budget: {entry['id']} LOD{level}")
-    require(lods[1]["triangles"] <= lods[0]["triangles"] <= source_facts["triangles"],
-            "LOD triangle counts must not grow")
-    require(sha256(source_path.read_bytes()) == entry["sha256"], "Original source changed")
-    clear_scene()
+        max_error = level_error(entry["id"], level)
+        # Target zero measures the deterministic stop under the strict recipe.
+        # The approved product cap remains a hard independent postcondition.
+        result, error = simplify(positions, uvs, indices, locks, 0, UV_WEIGHT, library, max_error=max_error)
+        require(0 < len(result)//3 <= maximum, f"Fixed triangle cap unreachable: {entry['id']} LOD{level}")
+        final_uv = uv_measure(uvs, result)
+        require(final_uv["positive"] == final_uv["zero"] == 0, "Invalid final UV orientation")
+        op, on, ou, oi, normals = geometry_normals(positions, uvs, result)
+        require(len(op) < len(source.positions), f"No source vertex reduction: {entry['id']} LOD{level}")
+        destination = output_dir / f"{entry['id']}_lod{level}.glb"
+        facts = write_glb(destination, op, on, ou, oi)
+        copy_import_profile(source_root, entry["id"], level, destination)
+        facts.update({
+            "level": level, "path": f"{OUTPUT_DIRECTORY}/{destination.name}",
+            "triangle_budget_proposal": maximum,
+            "recipe": {
+                "combined_qem_cap": max_error, "combined_qem_measured_error": error,
+                "uv_weight": UV_WEIGHT, "target_indices": 0,
+                "observed_stop_not_global_optimum": True, "lock_border": True,
+                "geometric_flip_guard": True, "geometric_link_guard": True,
+                "uv_orientation_guard": True, "uv_chart_boundary_guard": True,
+                "protected_glider_positions": protected_positions,
+                "protected_glider_uv_wedges": protected_wedges,
+            },
+            "normal_generation": normals, "normals_valid": True,
+            "uv0_present": True, "material_count": 0, "texture_count": 0, "image_count": 0,
+            "mesh_count": 1, "primitive_count": 1, "node_count": 1,
+            "node_transform_identity": True, "new_textures": 0,
+        })
+        check = validate_derivative(independent_source, destination, facts, maximum, source_topology, source_charts)
+        facts["independent_geometry_checks"] = check
+        lods.append(facts)
+        validations.append(check)
+        print(f"[MeshyLOD] PASS {entry['id']} LOD{level}: {facts['triangles']} triangles, "
+              f"{facts['vertices']} vertices, {facts['bytes']} bytes", flush=True)
+    require(source.triangles > lods[0]["triangles"] > lods[1]["triangles"], "Nondecreasing triangle family")
+    require(len(source.positions) > lods[0]["vertices"] > lods[1]["vertices"], "Nondecreasing vertex family")
+    require(digest(source_path.read_bytes()) == entry["sha256"], "Original changed during build")
     return {"id": entry["id"], "source": source_facts, "lods": lods,
-            "original_source_unchanged": True,
-            "status": "geometry_validated_renderer_comparison_pending"}
+            "original_source_unchanged": True, "status": "geometry_validated_renderer_comparison_pending"}, validations
 
-
-def main() -> None:
-    require(bpy.app.version == BLENDER_VERSION, "This production recipe requires Blender 4.3.2")
-    require("--threads" in sys.argv and sys.argv[sys.argv.index("--threads") + 1] == "1",
-            "Use --threads 1 for the recorded deterministic build contract")
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source-root", required=True, type=Path)
-    parser.add_argument("--output-dir", required=True, type=Path)
-    parser.add_argument("--design", action="append", help="Optional manifest design filter for an isolated probe")
-    parser.add_argument("--determinism-design", default="comet")
-    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    source_root = args.source_root.resolve()
-    output_dir = args.output_dir.resolve()
-    require(output_dir != source_root / Path(SOURCE_MANIFEST).parent,
-            "Output must not be the original source directory")
+    parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--compiler", default="g++")
+    arguments = parser.parse_args()
+    require(np.__version__ == "2.3.5", "The recorded offline build requires NumPy 2.3.5")
+    source_root, output_dir = arguments.source_root.resolve(), arguments.output_dir.resolve()
+    require(output_dir != (source_root / SOURCE_MANIFEST).parent, "Output must not overwrite original hulls")
     output_dir.mkdir(parents=True, exist_ok=True)
-    require(not any(output_dir.iterdir()), "Output directory must be empty")
-    manifest_raw = (source_root / SOURCE_MANIFEST).read_bytes()
-    require(sha256(manifest_raw) == SOURCE_MANIFEST_SHA256, "Wrong pinned source manifest")
-    source_manifest = json.loads(manifest_raw)
-    entries = source_manifest["vehicles"]
-    require(len(entries) == 14 and len({entry["id"] for entry in entries}) == 14,
-            "Expected exactly the fourteen pinned source hulls")
-    if args.design:
-        requested = set(args.design)
-        require(requested <= {entry["id"] for entry in entries}, "Unknown design filter")
-        entries = [entry for entry in entries if entry["id"] in requested]
-    script_path = Path(__file__).resolve()
+    require(not any(output_dir.iterdir()), "Use an empty output staging directory")
+    source_raw = (source_root / SOURCE_MANIFEST).read_bytes()
+    require(digest(source_raw) == SOURCE_MANIFEST_SHA256, "Pinned source manifest differs")
+    entries = json.loads(source_raw)["vehicles"]
+    require(len(entries) == len({entry["id"] for entry in entries}) == 14, "Expected the complete fourteen-source fleet")
+    glider_locks = json.loads((ART / "meshy_glider_position_locks.json").read_text())
+    input_files = [{"path": path, "bytes": len((CODE_ROOT / path).read_bytes()),
+                    "sha256": digest((CODE_ROOT / path).read_bytes())} for path in INPUT_PATHS]
     manifest = {
         "schema_version": 1, "source_revision": SOURCE_REVISION,
-        "source_manifest": {"path": SOURCE_MANIFEST, "sha256": SOURCE_MANIFEST_SHA256,
-                            "bytes": len(manifest_raw)},
-        "generator": {"script_path": "tools/art/build_meshy_lods.py",
-                      "script_sha256": sha256(script_path.read_bytes()),
-                      "blender_version": bpy.app.version_string,
-                      "blender_build_hash": bpy.app.build_hash.decode(),
-                      "thread_count_requested": 1,
-                      "algorithm": "Independent original -> cleanup -> Blender collapse decimate -> cleanup -> material-free GLB",
-                      "draco_or_gltfpack_compression": False,
-                      "optional_exporter_notice": "This installed Blender reports its absent optional Draco library; compression is disabled and every output is independently checked for absent compression extensions."},
-        "contract": {"single_surface": True, "node_transform_identity": True,
-                     "coordinates": "Original GLB scene coordinates; no recentering or scaling per LOD",
-                     "materials": "No material/image/texture export; runtime shares original Surface0 material within each vehicle",
-                     "uv0": "Original loop UV layer carried through collapse; no unwrap",
-                     "uv_boundary_guard_maximum_texels": UV_EXTRAPOLATION_LIMIT_TEXELS,
-                     "normals": "Recomputed only in derivatives and checked after binary export",
-                     "lod_triangle_budget_proposals": LOD_BUDGETS,
-                     "bbox_max_fraction_of_source_max_extent": BBOX_MAX_FRACTION,
-                     "bbox_target_fraction_of_source_max_extent": BBOX_TARGET_FRACTION,
-                     "family_policy": "Runtime accepts the complete source+LOD1+LOD2 family atomically or preserves the existing authored fallback"},
+        "source_manifest": {"path": SOURCE_MANIFEST, "sha256": SOURCE_MANIFEST_SHA256, "bytes": len(source_raw)},
+        "generator": {"script_path": "tools/art/build_meshy_lods.py", "script_sha256": digest(Path(__file__).read_bytes()),
+                      "input_files": input_files,
+                      "algorithm": "Pinned offline meshoptimizer0.25 with strict UV/chart/link guards and bounded final-geometry normal fans",
+                      "draco_or_gltfpack_compression": False, "network_access": False},
+        "contract": {
+            "single_surface": True, "node_transform_identity": True,
+            "coordinates": "Exact original GLB POSITION values; unchanged bounds and no per-level transform",
+            "materials": "Material/image/texture-free derivatives; runtime shares the original Surface0 material within each family",
+            "uv0": "Exact original POSITION+UV corner pairs; no unwrap, bake or UV extrapolation",
+            "normals": "Derived from final geometry in disjoint connected fans; face-corner dot at least cos45 minus1e-6 for float32 output",
+            "lod_triangle_budget_proposals": LOD_BUDGETS,
+            "lod1_combined_qem_caps": {entry["id"]: level_error(entry["id"], 1) for entry in entries},
+            "lod2_combined_qem_cap": 0.002, "uv_attribute_weight": UV_WEIGHT,
+            "strict_triangle_and_vertex_order": "source > LOD1 > LOD2",
+            "bbox_max_fraction_of_source_max_extent": 0.0,
+            "family_policy": "Accept the complete source+LOD1+LOD2 family atomically or preserve the authored fallback",
+        },
         "status": "building", "vehicles": [],
-        "limitations": ["Binary geometry validation is not a visual silhouette/texture-seam acceptance.",
-                        "No Android/FPS or renderer approval is implied.",
-                        "The original fourteen GLBs, including their documented source-normal defects, remain unchanged.",
-                        "Bounding-box agreement alone cannot prove local silhouette preservation."],
+        "limitations": [
+            "The historical8000/3000 family was visually rejected; these are explicitly revised fixed14000/12500 caps.",
+            "QEM is not a Hausdorff distance, global skin-clearance or self-intersection guarantee.",
+            "The original fourteen GLBs, materials, textures and known source defects remain unchanged.",
+            "Pinned Phantom has one certified1.5537027920685385e-10 original UV overlap; chart intersection sums retain this bounded limitation.",
+            "Binary checks and local Glider spatial samples do not imply full fleet visual or Android performance acceptance.",
+        ],
     }
-    for entry in entries:
-        manifest["vehicles"].append(build_vehicle(entry, source_root, output_dir))
-        (output_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-    if args.determinism_design in {entry["id"] for entry in entries}:
-        verification_dir = output_dir / "determinism_check"
-        verification_dir.mkdir()
-        entry = next(entry for entry in entries if entry["id"] == args.determinism_design)
-        repeated = build_vehicle(entry, source_root, verification_dir)
-        original = next(item for item in manifest["vehicles"] if item["id"] == entry["id"])
-        require([item["sha256"] for item in repeated["lods"]]
-                == [item["sha256"] for item in original["lods"]],
-                "Repeated build was not byte-identical")
-        manifest["determinism_check"] = {"design_id": entry["id"], "levels": [1, 2],
-                                          "byte_identical": True,
-                                          "scope": "Repeated independent import/build/export in this exact Blender runtime"}
-    else:
-        manifest["determinism_check"] = {"performed": False, "reason": "Selected probe excludes determinism design"}
-    files = [lod for vehicle in manifest["vehicles"] for lod in vehicle["lods"]]
-    manifest["summary"] = {"vehicles": len(entries), "generated_glbs": len(files),
-                           "generated_bytes": sum(item["bytes"] for item in files),
-                           "triangles_lod1": sum(v["lods"][0]["triangles"] for v in manifest["vehicles"]),
-                           "triangles_lod2": sum(v["lods"][1]["triangles"] for v in manifest["vehicles"]),
-                           "all_exported_normals_valid": all(item["normals_valid"] for item in files),
-                           "source_referenced_zero_normals_unchanged": sum(v["source"]["referenced_zero_normal_vertices"] for v in manifest["vehicles"]),
-                           "bbox_target_met_count": sum(item["bbox_within_0_5_percent_target"] for item in files),
-                           "bbox_required_limit_met_count": len(files)}
+    validations = []
+    with tempfile.TemporaryDirectory(prefix="lumo-meshopt-offline-") as build_directory:
+        library, toolchain = compile_offline(arguments.compiler, Path(build_directory))
+        manifest["generator"]["toolchain"] = toolchain
+        for entry in entries:
+            family, checks = build_vehicle(entry, source_root, output_dir, library, glider_locks)
+            manifest["vehicles"].append(family)
+            validations.extend(checks)
+            (output_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        repeated_directory = Path(build_directory) / "repeat-glider"
+        repeated_directory.mkdir()
+        glider = next(entry for entry in entries if entry["id"] == "glider")
+        repeated, _ = build_vehicle(glider, source_root, repeated_directory, library, glider_locks)
+        first = next(entry for entry in manifest["vehicles"] if entry["id"] == "glider")
+        require([row["sha256"] for row in first["lods"]] == [row["sha256"] for row in repeated["lods"]],
+                "Independent repeated Glider build is not byte-identical")
+    require(len(manifest["vehicles"]) == 14 and len(validations) == 28, "Incomplete production family")
+    actual_files = {path.name for path in output_dir.glob("*.glb")}
+    expected_files = {f"{entry['id']}_lod{level}.glb" for entry in entries for level in (1, 2)}
+    require(actual_files == expected_files, "Production output does not contain exactly28 declared GLBs")
+    manifest["determinism_check"] = {"design_id": "glider", "levels": [1, 2], "byte_identical": True,
+                                     "scope": "Repeated independent build from the original in the recorded offline toolchain"}
+    manifest["summary"] = {"vehicles": 14, "generated_glbs": 28,
+        "generated_bytes": sum(row["bytes"] for row in validations),
+        "triangles_lod1": sum(family["lods"][0]["triangles"] for family in manifest["vehicles"]),
+        "triangles_lod2": sum(family["lods"][1]["triangles"] for family in manifest["vehicles"]),
+        "all_exported_normals_valid": True, "strict_triangle_and_vertex_ordering": True,
+        "source_referenced_zero_normals_unchanged": sum(family["source"]["referenced_zero_normal_vertices"] for family in manifest["vehicles"])}
     manifest["status"] = "geometry_validated_renderer_comparison_pending"
-    (output_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    (output_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print("[MeshyLOD] COMPLETE " + json.dumps(manifest["summary"]), flush=True)
-
 
 if __name__ == "__main__":
     main()

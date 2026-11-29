@@ -1,0 +1,178 @@
+{
+  "scope": "Actual complete rebuild after normalized normal-angle validator correction; no file from the previous run relabeled as a new run",
+  "complete_rebuild_exit_code": 0,
+  "unchanged_glbs": 28,
+  "unchanged_import_profiles": 28,
+  "outputs": [
+    {
+      "name": "blitz_lod1.glb",
+      "bytes": 519068,
+      "sha256": "5495bfde99043c20635794c057f89029693ff626b97b8519a528b67cf52d73e4",
+      "byte_identical": true
+    },
+    {
+      "name": "blitz_lod2.glb",
+      "bytes": 511160,
+      "sha256": "134a67786b4419b990b883ec0bc1a66009b67821e0f987679b7a60f1724149a3",
+      "byte_identical": true
+    },
+    {
+      "name": "boru_rally_lod1.glb",
+      "bytes": 578956,
+      "sha256": "30da9d4495907e7d864772be48bf29f1b70aaf51f7eef9939ab67294bb623b6b",
+      "byte_identical": true
+    },
+    {
+      "name": "boru_rally_lod2.glb",
+      "bytes": 569948,
+      "sha256": "d6e1908fdc59fb25221ed9636b6cdcb4e39c01ef9716a22f20dbcb1bb61192e7",
+      "byte_identical": true
+    },
+    {
+      "name": "comet_lod1.glb",
+      "bytes": 567744,
+      "sha256": "f175c380107b2475eba44c680eed4d178e8ce1571c73b99fe8a84091b42bed2d",
+      "byte_identical": true
+    },
+    {
+      "name": "comet_lod2.glb",
+      "bytes": 492040,
+      "sha256": "62521fdff48c01488ed47c6179f3b8845a9fe61bb19be76732ee00f90468f6c2",
+      "byte_identical": true
+    },
+    {
+      "name": "gecko_velo_lod1.glb",
+      "bytes": 512760,
+      "sha256": "e718e581075b5db218c35426ce4ffb5907839f582f4fd6dc10b7fdac9142c265",
+      "byte_identical": true
+    },
+    {
+      "name": "gecko_velo_lod2.glb",
+      "bytes": 502684,
+      "sha256": "b6a8b152a7907ce603d8e820d9897d544f2755303919df4cd4a77c80ea99ac10",
+      "byte_identical": true
+    },
+    {
+      "name": "glider_lod1.glb",
+      "bytes": 474512,
+      "sha256": "052fb769c66d709c2c1ecc6aa8a429ac919fb54471dd7df35b6b332dbbef78d5",
+      "byte_identical": true
+    },
+    {
+      "name": "glider_lod2.glb",
+      "bytes": 391340,
+      "sha256": "ef6bf0d5c79ad6f14b1248e7bb5ee6900002fddf41b519afbf8bca1b5f29d77f",
+      "byte_identical": true
+    },
+    {
+      "name": "iva_aurora_lod1.glb",
+      "bytes": 525324,
+      "sha256": "eb6c90b52f8c9543de6958925ed97faf4950894f31107973f75d6f803b05ca0f",
+      "byte_identical": true
+    },
+    {
+      "name": "iva_aurora_lod2.glb",
+      "bytes": 518412,
+      "sha256": "d8a77c530d3812c548a02a4eab689a73ab77d5111621b4c19d2e493cbe1a274c",
+      "byte_identical": true
+    },
+    {
+      "name": "koloss_lod1.glb",
+      "bytes": 517780,
+      "sha256": "152a9d5ffb00d535d96ff0fd34a86e1863775ccd7d7b0111b17e4ece25e15da9",
+      "byte_identical": true
+    },
+    {
+      "name": "koloss_lod2.glb",
+      "bytes": 505400,
+      "sha256": "54baf9ad16594947febe776be3814a68a057bc06adda62134cd7cb4d58df1fbd",
+      "byte_identical": true
+    },
+    {
+      "name": "nala_comet_lod1.glb",
+      "bytes": 553900,
+      "sha256": "1cf6dd6b51bc41edaeb67cebb6842d01235211c6bcf9a778729fd0c6130dd735",
+      "byte_identical": true
+    },
+    {
+      "name": "nala_comet_lod2.glb",
+      "bytes": 542700,
+      "sha256": "49c9117880e8bbdb61aa452e1480484a857ef8af80e3b9896d75a7e2d560a6da",
+      "byte_identical": true
+    },
+    {
+      "name": "noa_tide_lod1.glb",
+      "bytes": 535984,
+      "sha256": "c248e59db1e1536aa72b76dfadc369db196ec3c12ce121f70e87ca9ae3ea1fa5",
+      "byte_identical": true
+    },
+    {
+      "name": "noa_tide_lod2.glb",
+      "bytes": 526580,
+      "sha256": "b1b7556e579ac1b2bb3819d8f7f3f1dd7b9e4efced1a1134ccc0488b35156f93",
+      "byte_identical": true
+    },
+    {
+      "name": "phantom_lod1.glb",
+      "bytes": 548504,
+      "sha256": "fa21c02df9751df1471770a8568d50b21b3a665c12461fe1c57c55fef7bf5e3d",
+      "byte_identical": true
+    },
+    {
+      "name": "phantom_lod2.glb",
+      "bytes": 475428,
+      "sha256": "e916be7a3d93e359b6452bebdcfd1413b4bcc65615035a8c1abffee3521591da",
+      "byte_identical": true
+    },
+    {
+      "name": "stella_lod1.glb",
+      "bytes": 542644,
+      "sha256": "5e205a79dd64363cd0824ce80d1ae537d1cd54672fbda1e9b5be88cc7ddab5dc",
+      "byte_identical": true
+    },
+    {
+      "name": "stella_lod2.glb",
+      "bytes": 452264,
+      "sha256": "da49c49ebd116cbfaf94a5617e7c9d5169892dc6eab5195bbb484fd806709334",
+      "byte_identical": true
+    },
+    {
+      "name": "terra_lod1.glb",
+      "bytes": 511144,
+      "sha256": "342784b8b886b024e97dfe06e414463bd7f2f74ac52b0916afc1cfb0222e6315",
+      "byte_identical": true
+    },
+    {
+      "name": "terra_lod2.glb",
+      "bytes": 498656,
+      "sha256": "2013cee442d8f6e0477c71566b92c9e216cfe09faf598459571e7cc7779dabe2",
+      "byte_identical": true
+    },
+    {
+      "name": "turbo_lod1.glb",
+      "bytes": 467688,
+      "sha256": "792e169fe6d4835f159ad1674b929064571b541ed04924ed03847f7d3a468c6e",
+      "byte_identical": true
+    },
+    {
+      "name": "turbo_lod2.glb",
+      "bytes": 399676,
+      "sha256": "3b9d51ab2eb0e9213221a375019a0be14c0efb0e0a86eba574fe3f180b4af79b",
+      "byte_identical": true
+    },
+    {
+      "name": "zuri_volt_lod1.glb",
+      "bytes": 541796,
+      "sha256": "11628d461229eec4ec6e98ac40b10c1b13d452c4b9958f3fdf2f9ffe2901ff6d",
+      "byte_identical": true
+    },
+    {
+      "name": "zuri_volt_lod2.glb",
+      "bytes": 533032,
+      "sha256": "e34003441e35e4353ecd7af24f4810d6e89d4925deb6fe6302ca6bca00154bab",
+      "byte_identical": true
+    }
+  ],
+  "previous_build_log_sha256": "209c89e444f19ae4fd46d64622dd891d181d5165a7a295076014949761991e32",
+  "corrected_build_log_sha256": "209c89e444f19ae4fd46d64622dd891d181d5165a7a295076014949761991e32"
+}

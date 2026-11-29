@@ -1,0 +1,42 @@
+{
+  "artifacts": [
+    {
+      "id": 15323145703,
+      "name": "lumo-native-precision-46292064023",
+      "size_in_bytes": 8505376,
+      "url": "https://api.github.com/repos/Ullmann27/lumo-godot/actions/artifacts/15323145703",
+      "archive_download_url": "https://api.github.com/repos/Ullmann27/lumo-godot/actions/artifacts/15323145703/zip",
+      "expired": false,
+      "created_at": "2026-11-29T18:00:03Z",
+      "expires_at": "2027-01-28T18:00:02Z",
+      "updated_at": "2026-11-29T18:00:03Z",
+      "digest": "sha256:bd68ccd4dca705f269b303f3b49612b56904203ef2db988878e05cf594223ccc",
+      "workflow_run": {
+        "id": 46292064023,
+        "repository_id": 1251414584,
+        "head_repository_id": 1251414584,
+        "head_branch": "integration/lumo-fleet-audio-20261129",
+        "head_sha": "1049f441efac2052da6255b62e3cc64262279a6e"
+      }
+    },
+    {
+      "id": 15322264562,
+      "name": "lumo-native-bauwelt-46292064023",
+      "size_in_bytes": 3968978,
+      "url": "https://api.github.com/repos/Ullmann27/lumo-godot/actions/artifacts/15322264562",
+      "archive_download_url": "https://api.github.com/repos/Ullmann27/lumo-godot/actions/artifacts/15322264562/zip",
+      "expired": false,
+      "created_at": "2026-11-29T18:01:49Z",
+      "expires_at": "2027-01-28T18:01:48Z",
+      "updated_at": "2026-11-29T18:01:49Z",
+      "digest": "sha256:a91a1d75c69308d7d4b08d093df0cf198ba0d3cfa783a697e437bb226652dfa1",
+      "workflow_run": {
+        "id": 46292064023,
+        "repository_id": 1251414584,
+        "head_repository_id": 1251414584,
+        "head_branch": "integration/lumo-fleet-audio-20261129",
+        "head_sha": "1049f441efac2052da6255b62e3cc64262279a6e"
+      }
+    }
+  ]
+}

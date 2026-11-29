@@ -73,7 +73,7 @@ func _check_variant(variant: String) -> void:
 	_require(is_instance_valid(kart.lumo_animation), "Original Lumo retains his existing player adapter")
 	_require(not is_instance_valid(kart.production_driver), "Original Lumo cannot be replaced by a rival")
 	var production = kart.production_vehicle
-	_require(production.source_paths.size() == 7, "Three mechanical LODs, authored fallback and three matching Meshy exteriors")
+	_require(production.source_paths.size() == 10, "Three mechanical LODs, authored fallback, matching Meshy exteriors and prepared lights")
 	for level in range(3):
 		var suffix := "" if level == 0 else "_lod%d" % level
 		_require(production.source_paths[level] == PRODUCTION.MODEL_DIRECTORY + "aurora_" + variant + suffix + ".glb", "Exact mechanical source for LOD %d" % level)
@@ -85,6 +85,9 @@ func _check_variant(variant: String) -> void:
 	_require(production.meshy_lod_meshes.size() == 3, "Complete same-body Meshy family is installed")
 	_require(production.meshy_close_mesh.visible and not production.stock_close_mesh.visible, "Factory close shell is visible without the fallback underneath")
 	_require(production.find_children("*", "AnimationPlayer", true, false).is_empty(), "Demonstration animation cannot run over physics")
+	for level: int in range(3):
+		_require(production.source_paths[7 + level] == PRODUCTION.MESHY_FEEDBACK.DIRECTORY + "%s_lod%d.res" % [variant, level],
+			"Exact prepared light resource for LOD %d" % level)
 	_require(kart.wheel_pivots.size() == 4 and kart.wheel_rotors.size() == 4, "Four real mechanical assemblies")
 	var anchors: Array[int] = []
 	var rest_bases: Array[Basis] = []

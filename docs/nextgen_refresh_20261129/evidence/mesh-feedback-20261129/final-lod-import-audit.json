@@ -1,0 +1,16 @@
+{
+  "before_file_count": 245,
+  "after_file_count": 247,
+  "changed": [],
+  "added": [
+    "probe_light_materials.gd.uid",
+    "probe_no_auto_lod.gd.uid"
+  ],
+  "godot_errors": [],
+  "expected_added_probe_uids": [
+    "probe_light_materials.gd.uid",
+    "probe_no_auto_lod.gd.uid"
+  ],
+  "unexpected_added": [],
+  "product_source_mutations": []
+}

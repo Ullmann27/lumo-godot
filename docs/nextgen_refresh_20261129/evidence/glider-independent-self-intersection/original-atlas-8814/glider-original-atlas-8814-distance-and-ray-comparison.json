@@ -1,0 +1,73 @@
+{
+  "scope": "Independent geometry distances at 512 deterministic area-weighted surface samples per direction and 578 rays in two known failure neighborhoods; no raster generation.",
+  "source_sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+  "source_extent": 0.9521490037441254,
+  "units": "original GLB coordinates, not asserted world metres",
+  "distance_method": "Exact point-to-triangle distances at each sampled point, with a nearest-source-vertex upper bound, triangle-center sphere broad phase and AABB lower bounds; four analytic helper fixtures passed.",
+  "sampling_limit": "Reported maxima are lower bounds on the full surface Hausdorff error, not certified maxima. Unoriented nearest surface distances can match the wrong skin. Local ray comparison separately tests order and signed separation.",
+  "ray_eligibility": "Original first hit front-facing, second back-facing, positive gap between1e-7 and2%of original extent. Candidates evaluated only against those fixed source rays.",
+  "minimum_half_gap_policy": "The half-source-gap count is an explicitly proposed conservative repair diagnostic, not a pre-existing accepted product threshold.",
+  "distance_measurements": [
+    {
+      "model": "original_atlas_spatial_8814",
+      "sha256": "b050b38fbee5f30ac790a14d136fc780012ddeaefeb309202e2024c6fb412f64",
+      "candidate_to_original": {
+        "count": 512,
+        "maximum": 0.0019094988791195178,
+        "rms": 0.00037918714452680455,
+        "median": 7.293353091957541e-05,
+        "p95": 0.0008701373144066018,
+        "maximum_extent_fraction": 0.002005462245521253,
+        "maximum_witness": {
+          "point": [
+            0.18659447046991404,
+            -0.10486556702736849,
+            0.16396902448301034
+          ],
+          "sample_face": 61,
+          "nearest_target_face": 124,
+          "distance": 0.0019094988791195178
+        }
+      },
+      "original_to_candidate": {
+        "count": 512,
+        "maximum": 0.002928130911430286,
+        "rms": 0.0004297844705131414,
+        "median": 7.355677450059274e-05,
+        "p95": 0.0008847774009523272,
+        "maximum_extent_fraction": 0.0030752864309220806,
+        "maximum_witness": {
+          "point": [
+            -0.3013846470331605,
+            -0.10243218902956182,
+            -0.1588712850070315
+          ],
+          "sample_face": 8928,
+          "nearest_target_face": 4213,
+          "distance": 0.002928130911430286
+        }
+      }
+    }
+  ],
+  "local_ray_comparison": {
+    "original_atlas_spatial_8814": {
+      "rays": 578,
+      "eligible_source_pairs": 569,
+      "new_back_face_first": 0,
+      "missing_candidate_pair": 0,
+      "positive_gap_below_half_source": 0,
+      "minimum_signed_gap_ratio": 0.6076288311613083,
+      "new_reversal_examples": []
+    }
+  },
+  "ray_records_sha256": "0050293092a7ab7675f504c1ccfff28a217c58fb5e058c8f80599721ec8d761a",
+  "script_sha256": "acfebc1a830192c08e306e5990ff2b4bfd46e29821b463953ceb3ba03d3645fb",
+  "input_override": {
+    "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/glider-original-atlas-spatial-prototype/glider_original_atlas_e0.002_w0.01_8814.glb",
+    "sha256": "b050b38fbee5f30ac790a14d136fc780012ddeaefeb309202e2024c6fb412f64",
+    "changes": "Only candidate list and output basenames replaced; all algorithms,512-sample settings,578 ray locations,eligibility and thresholds unchanged",
+    "original_script_sha256": "acfebc1a830192c08e306e5990ff2b4bfd46e29821b463953ceb3ba03d3645fb",
+    "executed_source_sha256": "60f62ec79343810aa2577f608e2d70d1afe5b0fe23d5921f2ec7758c1143541c",
+    "wrapper_sha256": "197080ffa6db50e9feabe7550ff42de32675fa6d2fccd939742ed369d3861f03"
+  }
+}

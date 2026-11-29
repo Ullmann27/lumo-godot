@@ -1,0 +1,812 @@
+{
+  "scope": "Workflow Bash syntax and exact regression-step gate fixtures; stub engine only, no game import or engine execution.",
+  "parent_workflow_blob": "321ba2244c503541a01a4a380e3ee9546f47ee3b",
+  "workflow_blob": "a43e41d00d47ec58dc9cfe9befc1ee1b833911ed",
+  "workflow_sha256": "43d46f0b96d823f6cd64253dedea738c6ff27829cf8368ac3518acb04f93e1b6",
+  "runner_sha256": "d37d8f359ddf8ec24415fb2a3e262a0b8bd40b1347168119abaa06ae3570bf7b",
+  "only_change": {
+    "old": "if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|\\] FAIL' \"$log\"; then",
+    "new": "if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:|\\] FAIL' \"$log\"; then"
+  },
+  "bash_syntax": [
+    {
+      "name": "Install pinned Godot 4.6.3",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "Import production GLBs and parse project",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "Verify complete driver roster and all 27 imported LOD source files",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "Run Meshy and preserved-Kart regressions",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "Verify immutable production asset manifest",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "clean",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_fleet_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_fleet_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_dyno_parts_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_dyno_parts_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_extra_drivers_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_extra_drivers_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_evolution_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_evolution_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[ProductionKart] PASS: fixture\n[KartFleet] PASS: fixture\n[Fixture] PASS: kart_vehicle_regression\n[Fixture] PASS: kart_dyno_parts_regression\nEXTRA_DRIVERS_PASS checks=1 failures=0\n[Fixture] PASS: kart_evolution_regression\nEXTRA_DRIVERS_PASS checks=1 failures=0\n[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[ProductionKart] PASS: fixture\n[KartFleet] PASS: fixture\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "warning-only",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_fleet_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_fleet_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_dyno_parts_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_dyno_parts_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_extra_drivers_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_extra_drivers_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_evolution_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_evolution_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[ProductionKart] PASS: fixture\nWARNING: fixture warning\n[KartFleet] PASS: fixture\n[Fixture] PASS: kart_vehicle_regression\n[Fixture] PASS: kart_dyno_parts_regression\nEXTRA_DRIVERS_PASS checks=1 failures=0\n[Fixture] PASS: kart_evolution_regression\nEXTRA_DRIVERS_PASS checks=1 failures=0\n[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[ProductionKart] PASS: fixture\n[KartFleet] PASS: fixture\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "runtime-script-error",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[ProductionKart] PASS: fixture\nSCRIPT ERROR: fixture\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "runtime-parse-error",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[ProductionKart] PASS: fixture\nParse Error: fixture\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "runtime-compile-error",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[ProductionKart] PASS: fixture\nCompile Error: fixture\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "runtime-shader-error",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[ProductionKart] PASS: fixture\nShader compilation failed: fixture\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "runtime-engine-error",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[ProductionKart] PASS: fixture\nERROR: fixture rendering failure\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "runtime-suite-failure",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[ProductionKart] PASS: fixture\n[Fixture] FAIL: assertion\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "parser-engine-error",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\nERROR: fixture parser failure\n[ProductionKart] PASS: fixture\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "parser-shader-error",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\nShader compilation failed: fixture\n[ProductionKart] PASS: fixture\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "engine-nonzero",
+      "expected_exit_code": 7,
+      "actual_exit_code": 7,
+      "all_engine_processes_exited_zero": false,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 7
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "missing-meshy-marker",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_fleet_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_fleet_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_dyno_parts_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_dyno_parts_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_extra_drivers_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_extra_drivers_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_evolution_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_evolution_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[ProductionKart] PASS: fixture\n[KartFleet] PASS: fixture\n[Fixture] PASS: kart_vehicle_regression\n[Fixture] PASS: kart_dyno_parts_regression\nEXTRA_DRIVERS_PASS checks=1 failures=0\n[Fixture] PASS: kart_evolution_regression\nEXTRA_DRIVERS_PASS checks=1 failures=0\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "missing-production-marker",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_fleet_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_fleet_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_dyno_parts_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_dyno_parts_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_extra_drivers_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_extra_drivers_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_evolution_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_evolution_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[KartFleet] PASS: fixture\n[Fixture] PASS: kart_vehicle_regression\n[Fixture] PASS: kart_dyno_parts_regression\nEXTRA_DRIVERS_PASS checks=1 failures=0\n[Fixture] PASS: kart_evolution_regression\nEXTRA_DRIVERS_PASS checks=1 failures=0\n[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "missing-fleet-marker",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_fleet_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_fleet_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_dyno_parts_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_dyno_parts_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_extra_drivers_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_extra_drivers_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_evolution_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_evolution_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[ProductionKart] PASS: fixture\n[Fixture] PASS: kart_vehicle_regression\n[Fixture] PASS: kart_dyno_parts_regression\nEXTRA_DRIVERS_PASS checks=1 failures=0\n[Fixture] PASS: kart_evolution_regression\nEXTRA_DRIVERS_PASS checks=1 failures=0\n[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[ProductionKart] PASS: fixture\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "missing-driver-marker",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "all_engine_processes_exited_zero": true,
+      "engine_calls": [
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_meshy_assets_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_production_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_fleet_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_fleet_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_vehicle_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_vehicle_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_dyno_parts_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_dyno_parts_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_extra_drivers_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_extra_drivers_regression",
+          "stage": "run",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_evolution_regression",
+          "stage": "parse",
+          "exit_code": 0
+        },
+        {
+          "probe": "kart_evolution_regression",
+          "stage": "run",
+          "exit_code": 0
+        }
+      ],
+      "stdout": "[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props\n[ProductionKart] PASS: fixture\n[KartFleet] PASS: fixture\n[Fixture] PASS: kart_vehicle_regression\n[Fixture] PASS: kart_dyno_parts_regression\n[Fixture] PASS: kart_evolution_regression\n",
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "failures": 0,
+  "status": "PASS"
+}

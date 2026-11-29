@@ -1,0 +1,788 @@
+﻿2026-11-29T17:54:15.3765020Z Current runner version: '2.338.2'
+2026-11-29T17:54:15.3799164Z ##[group]Runner Image Provisioner
+2026-11-29T17:54:15.3800622Z Hosted Compute Agent
+2026-11-29T17:54:15.3801711Z Version: 20261111.635
+2026-11-29T17:54:15.3802841Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T17:54:15.3804381Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T17:54:15.3805610Z Worker ID: {2554a5e4-5a37-44b1-98a0-f1089d68cb75}
+2026-11-29T17:54:15.3807198Z Region: centralus
+2026-11-29T17:54:15.3808162Z Cloud: Azure
+2026-11-29T17:54:15.3809038Z ##[endgroup]
+2026-11-29T17:54:15.3811513Z ##[group]Operating System
+2026-11-29T17:54:15.3812688Z Ubuntu
+2026-11-29T17:54:15.3813602Z 26.04.1
+2026-11-29T17:54:15.3814662Z LTS
+2026-11-29T17:54:15.3815554Z ##[endgroup]
+2026-11-29T17:54:15.3816630Z ##[group]Runner Image
+2026-11-29T17:54:15.3817866Z Image: ubuntu-26.04
+2026-11-29T17:54:15.3818830Z Version: 20261122.9.1
+2026-11-29T17:54:15.3821182Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-29T17:54:15.3823933Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-29T17:54:15.3825553Z ##[endgroup]
+2026-11-29T17:54:15.3827573Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T17:54:15.3830628Z Contents: read
+2026-11-29T17:54:15.3831575Z Metadata: read
+2026-11-29T17:54:15.3832610Z ##[endgroup]
+2026-11-29T17:54:15.3835612Z Secret source: Actions
+2026-11-29T17:54:15.3837536Z Cache mode: write
+2026-11-29T17:54:15.3839162Z Prepare workflow directory
+2026-11-29T17:54:15.4306339Z Prepare all required actions
+2026-11-29T17:54:15.4379844Z Getting action download info
+2026-11-29T17:54:15.6615678Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-29T17:54:15.7582058Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-29T17:54:15.9599841Z Complete job name: real-native-proof (precision)
+2026-11-29T17:54:16.0524127Z ##[group]Run actions/checkout@v4
+2026-11-29T17:54:16.0525131Z with:
+2026-11-29T17:54:16.0525616Z   ref: 1049f441efac2052da6255b62e3cc64262279a6e
+2026-11-29T17:54:16.0526224Z   persist-credentials: false
+2026-11-29T17:54:16.0526750Z   repository: Ullmann27/lumo-godot
+2026-11-29T17:54:16.0530734Z   token: ***
+2026-11-29T17:54:16.0531180Z   ssh-strict: true
+2026-11-29T17:54:16.0531750Z   ssh-user: git
+2026-11-29T17:54:16.0532182Z   clean: true
+2026-11-29T17:54:16.0532765Z   sparse-checkout-cone-mode: true
+2026-11-29T17:54:16.0533297Z   fetch-depth: 1
+2026-11-29T17:54:16.0533726Z   fetch-tags: false
+2026-11-29T17:54:16.0534174Z   show-progress: true
+2026-11-29T17:54:16.0534635Z   lfs: false
+2026-11-29T17:54:16.0535053Z   submodules: false
+2026-11-29T17:54:16.0535504Z   set-safe-directory: true
+2026-11-29T17:54:16.0536006Z   allow-unsafe-pr-checkout: false
+2026-11-29T17:54:16.0536839Z env:
+2026-11-29T17:54:16.0537416Z   LIBGL_ALWAYS_SOFTWARE: 1
+2026-11-29T17:54:16.0537949Z ##[endgroup]
+2026-11-29T17:54:16.3687375Z Syncing repository: Ullmann27/lumo-godot
+2026-11-29T17:54:16.3689637Z ##[group]Getting Git version info
+2026-11-29T17:54:16.3690487Z Working directory is '/home/runner/work/lumo-godot/lumo-godot'
+2026-11-29T17:54:16.3691639Z [command]/usr/bin/git version
+2026-11-29T17:54:16.3704734Z git version 2.56.1
+2026-11-29T17:54:16.3726466Z ##[endgroup]
+2026-11-29T17:54:16.3743843Z Temporarily overriding HOME='/home/runner/work/_temp/83dcf7c1-ee23-451f-a387-575ad980091d' before making global git config changes
+2026-11-29T17:54:16.3746714Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T17:54:16.3750164Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lumo-godot/lumo-godot
+2026-11-29T17:54:16.3817788Z Deleting the contents of '/home/runner/work/lumo-godot/lumo-godot'
+2026-11-29T17:54:16.3821750Z ##[group]Initializing the repository
+2026-11-29T17:54:16.3826758Z [command]/usr/bin/git init /home/runner/work/lumo-godot/lumo-godot
+2026-11-29T17:54:16.3950566Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T17:54:16.3952042Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T17:54:16.3953193Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T17:54:16.3954122Z hint: call:
+2026-11-29T17:54:16.3954720Z hint:
+2026-11-29T17:54:16.3955334Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T17:54:16.3956049Z hint:
+2026-11-29T17:54:16.3956823Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T17:54:16.3958367Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T17:54:16.3959385Z hint:
+2026-11-29T17:54:16.3960147Z hint: 	git branch -m <name>
+2026-11-29T17:54:16.3961259Z hint:
+2026-11-29T17:54:16.3962541Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T17:54:16.3964827Z Initialized empty Git repository in /home/runner/work/lumo-godot/lumo-godot/.git/
+2026-11-29T17:54:16.3975864Z [command]/usr/bin/git remote add origin https://github.com/Ullmann27/lumo-godot
+2026-11-29T17:54:16.4029195Z ##[endgroup]
+2026-11-29T17:54:16.4030883Z ##[group]Disabling automatic garbage collection
+2026-11-29T17:54:16.4032708Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T17:54:16.4068260Z ##[endgroup]
+2026-11-29T17:54:16.4070069Z ##[group]Setting up auth
+2026-11-29T17:54:16.4075427Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T17:54:16.4113557Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T17:54:16.4609864Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T17:54:16.4650240Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T17:54:16.4922397Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T17:54:16.4958946Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T17:54:16.5225473Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T17:54:16.5267683Z ##[endgroup]
+2026-11-29T17:54:16.5269396Z ##[group]Fetching the repository
+2026-11-29T17:54:16.5280180Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 1049f441efac2052da6255b62e3cc64262279a6e
+2026-11-29T17:54:43.4423197Z From https://github.com/Ullmann27/lumo-godot
+2026-11-29T17:54:43.4424110Z  * branch            1049f441efac2052da6255b62e3cc64262279a6e -> FETCH_HEAD
+2026-11-29T17:54:43.4437923Z ##[endgroup]
+2026-11-29T17:54:43.4447838Z ##[group]Determining the checkout info
+2026-11-29T17:54:43.4448809Z ##[endgroup]
+2026-11-29T17:54:43.4449259Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T17:54:43.4497478Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T17:54:43.4549981Z ##[group]Checking out the ref
+2026-11-29T17:54:43.4554146Z [command]/usr/bin/git checkout --progress --force 1049f441efac2052da6255b62e3cc64262279a6e
+2026-11-29T17:54:44.4928743Z Updating files:  19% (1845/9308)
+2026-11-29T17:54:44.6787538Z Updating files:  20% (1862/9308)
+2026-11-29T17:54:44.7167416Z Updating files:  21% (1955/9308)
+2026-11-29T17:54:44.7689458Z Updating files:  22% (2048/9308)
+2026-11-29T17:54:44.8298121Z Updating files:  23% (2141/9308)
+2026-11-29T17:54:44.8767500Z Updating files:  24% (2234/9308)
+2026-11-29T17:54:44.9127720Z Updating files:  25% (2327/9308)
+2026-11-29T17:54:44.9361660Z Updating files:  26% (2421/9308)
+2026-11-29T17:54:44.9539475Z Updating files:  27% (2514/9308)
+2026-11-29T17:54:44.9839083Z Updating files:  28% (2607/9308)
+2026-11-29T17:54:45.0115444Z Updating files:  29% (2700/9308)
+2026-11-29T17:54:45.0466450Z Updating files:  30% (2793/9308)
+2026-11-29T17:54:45.0859221Z Updating files:  31% (2886/9308)
+2026-11-29T17:54:45.1196904Z Updating files:  32% (2979/9308)
+2026-11-29T17:54:45.1533063Z Updating files:  33% (3072/9308)
+2026-11-29T17:54:45.2072437Z Updating files:  34% (3165/9308)
+2026-11-29T17:54:45.2180687Z Updating files:  35% (3258/9308)
+2026-11-29T17:54:45.2216425Z Updating files:  36% (3351/9308)
+2026-11-29T17:54:45.2388366Z Updating files:  37% (3444/9308)
+2026-11-29T17:54:45.3259191Z Updating files:  38% (3538/9308)
+2026-11-29T17:54:45.3984256Z Updating files:  39% (3631/9308)
+2026-11-29T17:54:45.4676163Z Updating files:  40% (3724/9308)
+2026-11-29T17:54:45.5966342Z Updating files:  40% (3793/9308)
+2026-11-29T17:54:45.6251861Z Updating files:  41% (3817/9308)
+2026-11-29T17:54:45.6346610Z Updating files:  42% (3910/9308)
+2026-11-29T17:54:45.6404924Z Updating files:  43% (4003/9308)
+2026-11-29T17:54:45.6446065Z Updating files:  44% (4096/9308)
+2026-11-29T17:54:45.6508279Z Updating files:  45% (4189/9308)
+2026-11-29T17:54:45.6548012Z Updating files:  46% (4282/9308)
+2026-11-29T17:54:45.6596002Z Updating files:  47% (4375/9308)
+2026-11-29T17:54:45.6641948Z Updating files:  48% (4468/9308)
+2026-11-29T17:54:45.6736804Z Updating files:  49% (4561/9308)
+2026-11-29T17:54:45.6825598Z Updating files:  50% (4654/9308)
+2026-11-29T17:54:45.6891624Z Updating files:  51% (4748/9308)
+2026-11-29T17:54:45.6981003Z Updating files:  52% (4841/9308)
+2026-11-29T17:54:45.7040266Z Updating files:  53% (4934/9308)
+2026-11-29T17:54:45.7084650Z Updating files:  54% (5027/9308)
+2026-11-29T17:54:45.7139990Z Updating files:  55% (5120/9308)
+2026-11-29T17:54:45.7300106Z Updating files:  56% (5213/9308)
+2026-11-29T17:54:45.7364720Z Updating files:  57% (5306/9308)
+2026-11-29T17:54:45.7440892Z Updating files:  58% (5399/9308)
+2026-11-29T17:54:45.7688569Z Updating files:  59% (5492/9308)
+2026-11-29T17:54:45.8029220Z Updating files:  60% (5585/9308)
+2026-11-29T17:54:45.8259601Z Updating files:  61% (5678/9308)
+2026-11-29T17:54:45.8386189Z Updating files:  62% (5771/9308)
+2026-11-29T17:54:45.8601688Z Updating files:  63% (5865/9308)
+2026-11-29T17:54:45.8888018Z Updating files:  64% (5958/9308)
+2026-11-29T17:54:45.9528709Z Updating files:  65% (6051/9308)
+2026-11-29T17:54:45.9917394Z Updating files:  66% (6144/9308)
+2026-11-29T17:54:46.0045530Z Updating files:  67% (6237/9308)
+2026-11-29T17:54:46.0433326Z Updating files:  68% (6330/9308)
+2026-11-29T17:54:46.2146143Z Updating files:  69% (6423/9308)
+2026-11-29T17:54:46.2927414Z Updating files:  70% (6516/9308)
+2026-11-29T17:54:46.3527870Z Updating files:  71% (6609/9308)
+2026-11-29T17:54:46.4074309Z Updating files:  72% (6702/9308)
+2026-11-29T17:54:46.4115640Z Updating files:  73% (6795/9308)
+2026-11-29T17:54:46.4174180Z Updating files:  74% (6888/9308)
+2026-11-29T17:54:46.4238355Z Updating files:  75% (6981/9308)
+2026-11-29T17:54:46.4292529Z Updating files:  76% (7075/9308)
+2026-11-29T17:54:46.4361502Z Updating files:  77% (7168/9308)
+2026-11-29T17:54:46.4416940Z Updating files:  78% (7261/9308)
+2026-11-29T17:54:46.4480883Z Updating files:  79% (7354/9308)
+2026-11-29T17:54:46.4545867Z Updating files:  80% (7447/9308)
+2026-11-29T17:54:46.4602604Z Updating files:  81% (7540/9308)
+2026-11-29T17:54:46.4662646Z Updating files:  82% (7633/9308)
+2026-11-29T17:54:46.4669652Z Updating files:  83% (7726/9308)
+2026-11-29T17:54:46.4719855Z Updating files:  83% (7736/9308)
+2026-11-29T17:54:46.4773008Z Updating files:  84% (7819/9308)
+2026-11-29T17:54:46.4817509Z Updating files:  85% (7912/9308)
+2026-11-29T17:54:46.4863495Z Updating files:  86% (8005/9308)
+2026-11-29T17:54:46.4911538Z Updating files:  87% (8098/9308)
+2026-11-29T17:54:46.4959187Z Updating files:  88% (8192/9308)
+2026-11-29T17:54:46.5006637Z Updating files:  89% (8285/9308)
+2026-11-29T17:54:46.5065800Z Updating files:  90% (8378/9308)
+2026-11-29T17:54:46.5110682Z Updating files:  91% (8471/9308)
+2026-11-29T17:54:46.5161196Z Updating files:  92% (8564/9308)
+2026-11-29T17:54:46.5211773Z Updating files:  93% (8657/9308)
+2026-11-29T17:54:46.5261308Z Updating files:  94% (8750/9308)
+2026-11-29T17:54:46.5311746Z Updating files:  95% (8843/9308)
+2026-11-29T17:54:46.5364427Z Updating files:  96% (8936/9308)
+2026-11-29T17:54:46.5464020Z Updating files:  97% (9029/9308)
+2026-11-29T17:54:46.5555632Z Updating files:  98% (9122/9308)
+2026-11-29T17:54:46.5625461Z Updating files:  99% (9215/9308)
+2026-11-29T17:54:46.5701844Z Updating files: 100% (9308/9308)
+2026-11-29T17:54:46.5702312Z Updating files: 100% (9308/9308), done.
+2026-11-29T17:54:46.5727258Z Note: switching to '1049f441efac2052da6255b62e3cc64262279a6e'.
+2026-11-29T17:54:46.5727694Z 
+2026-11-29T17:54:46.5728014Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T17:54:46.5728747Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T17:54:46.5729544Z state without impacting any branches by switching back to a branch.
+2026-11-29T17:54:46.5729855Z 
+2026-11-29T17:54:46.5730059Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T17:54:46.5730528Z do so (now or later) by using -c with the switch command. Example:
+2026-11-29T17:54:46.5730782Z 
+2026-11-29T17:54:46.5730890Z   git switch -c <new-branch-name>
+2026-11-29T17:54:46.5731061Z 
+2026-11-29T17:54:46.5731155Z Or undo this operation with:
+2026-11-29T17:54:46.5731314Z 
+2026-11-29T17:54:46.5731394Z   git switch -
+2026-11-29T17:54:46.5731519Z 
+2026-11-29T17:54:46.5731729Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T17:54:46.5732040Z 
+2026-11-29T17:54:46.5732277Z HEAD is now at 1049f44 fix(kart): preserve real brake and neon surfaces across Meshy LODs
+2026-11-29T17:54:46.5953480Z ##[endgroup]
+2026-11-29T17:54:46.6008524Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T17:54:46.6034957Z 1049f441efac2052da6255b62e3cc64262279a6e
+2026-11-29T17:54:46.6044625Z ##[group]Removing auth
+2026-11-29T17:54:46.6048226Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T17:54:46.6076775Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T17:54:46.6356968Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T17:54:46.6382193Z http.https://github.com/.extraheader
+2026-11-29T17:54:46.6391114Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T17:54:46.6422866Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T17:54:46.6698592Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T17:54:46.6729601Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T17:54:46.6999112Z ##[endgroup]
+2026-11-29T17:54:46.7225846Z ##[group]Run set -euo pipefail
+2026-11-29T17:54:46.7226232Z [36;1mset -euo pipefail[0m
+2026-11-29T17:54:46.7226496Z [36;1msudo apt-get update -qq[0m
+2026-11-29T17:54:46.7226813Z [36;1msudo apt-get install -y xvfb libgl1-mesa-dri[0m
+2026-11-29T17:54:46.7227811Z [36;1mcurl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip[0m
+2026-11-29T17:54:46.7228589Z [36;1munzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"[0m
+2026-11-29T17:54:46.7228999Z [36;1mchmod +x "$RUNNER_TEMP/Godot_v4.6.3-stable_linux.x86_64"[0m
+2026-11-29T17:54:46.7229377Z [36;1mecho "$RUNNER_TEMP" >> "$GITHUB_PATH"[0m
+2026-11-29T17:54:46.7264203Z shell: /usr/bin/bash -e {0}
+2026-11-29T17:54:46.7264468Z env:
+2026-11-29T17:54:46.7264662Z   LIBGL_ALWAYS_SOFTWARE: 1
+2026-11-29T17:54:46.7265090Z ##[endgroup]
+2026-11-29T17:54:50.9163272Z Reading package lists...
+2026-11-29T17:54:51.0558790Z Building dependency tree...
+2026-11-29T17:54:51.0566008Z Reading state information...
+2026-11-29T17:54:51.0869244Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-11-29T17:54:51.0869928Z libgl1-mesa-dri is already the newest version (26.0.8-1ubuntu0.3).
+2026-11-29T17:54:51.0870460Z libgl1-mesa-dri set to manually installed.
+2026-11-29T17:54:51.1413528Z Solving dependencies...
+2026-11-29T17:54:51.2571784Z 0 upgraded, 0 newly installed, 0 to remove and 38 not upgraded.
+2026-11-29T17:54:51.2693294Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-11-29T17:54:51.2694169Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-11-29T17:54:51.2694683Z 
+2026-11-29T17:54:51.3621891Z   0      0   0      0   0      0      0      0                              0
+2026-11-29T17:54:51.3622687Z   0      0   0      0   0      0      0      0                              0
+2026-11-29T17:54:51.3623370Z   0      0   0      0   0      0      0      0                              0
+2026-11-29T17:54:51.3623909Z 
+2026-11-29T17:54:51.6811070Z   0      0   0      0   0      0      0      0                              0
+2026-11-29T17:54:51.6811758Z 100 68.47M 100 68.47M   0      0 165.9M      0                              0
+2026-11-29T17:54:51.6812425Z 100 68.47M 100 68.47M   0      0 165.9M      0                              0
+2026-11-29T17:54:51.6813036Z 100 68.47M 100 68.47M   0      0 165.9M      0                              0
+2026-11-29T17:54:52.6468993Z ##[group]Run set -euo pipefail
+2026-11-29T17:54:52.6469334Z [36;1mset -euo pipefail[0m
+2026-11-29T17:54:52.6469676Z [36;1mmkdir -p exports/native-proof exports/creative-build[0m
+2026-11-29T17:54:52.6470120Z [36;1mgit rev-parse HEAD | tee exports/native-proof/source-sha.txt[0m
+2026-11-29T17:54:52.6470630Z [36;1mcp exports/native-proof/source-sha.txt exports/creative-build/source-sha.txt[0m
+2026-11-29T17:54:52.6471483Z [36;1mtimeout 600s Godot_v4.6.3-stable_linux.x86_64 --headless --single-threaded-scene --path . --editor --import --quit > exports/native-proof/import.log 2>&1[0m
+2026-11-29T17:54:52.6472417Z [36;1mif grep -E 'SCRIPT ERROR:|Parse Error:|ERROR:' exports/native-proof/import.log; then exit 1; fi[0m
+2026-11-29T17:54:52.6507628Z shell: /usr/bin/bash -e {0}
+2026-11-29T17:54:52.6507894Z env:
+2026-11-29T17:54:52.6508104Z   LIBGL_ALWAYS_SOFTWARE: 1
+2026-11-29T17:54:52.6508347Z ##[endgroup]
+2026-11-29T17:54:52.6612154Z 1049f441efac2052da6255b62e3cc64262279a6e
+2026-11-29T17:58:37.5405329Z ##[group]Run set -euo pipefail
+2026-11-29T17:58:37.5405649Z [36;1mset -euo pipefail[0m
+2026-11-29T17:58:37.5406124Z [36;1mLUMO_CAPTURE_DIR="$PWD/exports/native-proof/precision" xvfb-run -a -s '-screen 0 1280x720x24' \[0m
+2026-11-29T17:58:37.5406685Z [36;1m  python3 tools/run_godot_probe.py --timeout 240 \[0m
+2026-11-29T17:58:37.5407443Z [36;1m    --log exports/native-proof/precision-capture.log \[0m
+2026-11-29T17:58:37.5407885Z [36;1m    --required '[PrecisionCapture] PASS: 10 frames' -- \[0m
+2026-11-29T17:58:37.5408331Z [36;1m    Godot_v4.6.3-stable_linux.x86_64 --verbose --audio-driver Dummy \[0m
+2026-11-29T17:58:37.5408773Z [36;1m    --rendering-method gl_compatibility --path . \[0m
+2026-11-29T17:58:37.5409227Z [36;1m    --script res://scripts/tests/kart_sonnenhafen_precision_capture.gd[0m
+2026-11-29T17:58:37.5440841Z shell: /usr/bin/bash -e {0}
+2026-11-29T17:58:37.5441096Z env:
+2026-11-29T17:58:37.5441295Z   LIBGL_ALWAYS_SOFTWARE: 1
+2026-11-29T17:58:37.5441570Z ##[endgroup]
+2026-11-29T17:58:37.9883644Z WorkerThreadPool: 4 threads, 1 max low-priority.
+2026-11-29T17:58:37.9930820Z Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+2026-11-29T17:58:37.9946171Z TextServer: Added interface "Dummy"
+2026-11-29T17:58:38.0024938Z TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+2026-11-29T17:58:38.0041119Z Unrecognized output string "misc2" in mapping:
+2026-11-29T17:58:38.0043744Z 030000008a2e0000dd10000011010000,Hand Held Legend GC Ultimate,a:b0,b:b2,back:b17,dpdown:b5,dpleft:b6,dpright:b7,dpup:b4,guide:b18,leftshoulder:b10,leftstick:b8,lefttrigger:a3,leftx:a0,lefty:a1,misc1:b19,misc2:b24,paddle1:b13,paddle2:b12,rightshoulder:b11,rightstick:b9,righttrigger:a4,rightx:a2,righty:a5,start:b16,x:b1,y:b3,platform:Linux,
+2026-11-29T17:58:38.0045959Z Unrecognized output string "misc2" in mapping:
+2026-11-29T17:58:38.0048362Z 030000000d0f0000ab01000011010000,Horipad Steam,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,misc2:b2,paddle1:b19,paddle2:b18,paddle3:b15,paddle4:b5,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,platform:Linux,
+2026-11-29T17:58:38.0050551Z Unrecognized output string "misc2" in mapping:
+2026-11-29T17:58:38.0052722Z 050000000d0f00009601000091000000,Horipad Steam,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,misc2:b2,paddle1:b19,paddle2:b18,paddle3:b15,paddle4:b5,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,platform:Linux,
+2026-11-29T17:58:38.0061169Z Unrecognized output string "misc2" in mapping:
+2026-11-29T17:58:38.0063425Z 030000007e0500006920000011010000,Nintendo Switch 2 Pro Controller,a:b0,b:b1,back:b14,dpdown:b8,dpleft:b10,dpright:b9,dpup:b11,guide:b16,leftshoulder:b12,leftstick:b15,lefttrigger:b13,leftx:a0,lefty:a1~,misc1:b17,misc2:b20,paddle1:b18,paddle2:b19,rightshoulder:b4,rightstick:b7,righttrigger:b5,rightx:a2,righty:a3~,start:b6,x:b2,y:b3,platform:Linux,
+2026-11-29T17:58:38.0227504Z SDL: Init OK!
+2026-11-29T17:58:38.0879425Z Xshape 1.1 detected.
+2026-11-29T17:58:38.0880142Z Xinerama 1.1 detected.
+2026-11-29T17:58:38.0881038Z Xrandr 1.6 detected.
+2026-11-29T17:58:38.0882531Z Xrender 0.11 detected.
+2026-11-29T17:58:38.0884440Z Xinput 2.2 detected.
+2026-11-29T17:58:38.0990258Z XInput: Refreshing devices.
+2026-11-29T17:58:38.0991772Z XInput: No touch devices found.
+2026-11-29T17:58:38.1163734Z Detecting GPUs, set DRI_PRIME in the environment to override GPU detection logic.
+2026-11-29T17:58:39.6349167Z Only one GPU found, using default.
+2026-11-29T17:58:39.6663462Z Accessibility: window 0 adapter created.
+2026-11-29T17:58:39.6690362Z WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+2026-11-29T17:58:39.6691327Z      at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+2026-11-29T17:58:39.6693357Z XcursorGetTheme could not get cursor theme
+2026-11-29T17:58:39.8083358Z Failed loading custom cursor: crossed_circle
+2026-11-29T17:58:39.8519253Z DBus 1.16.2 detected.
+2026-11-29T17:58:39.8628504Z Using "default" pen tablet driver...
+2026-11-29T17:58:39.8842597Z Shader 'CanvasSdfShaderGLES3' SHA256: c0da5c3626a799cc1c47f8b193beeb6a6ac3add331d6f2f422482ab76470cac4
+2026-11-29T17:58:39.8855817Z Shader 'SkeletonShaderGLES3' SHA256: d8b00cec8474173bbde44190bdf20935f3771c5033d1d9aa73f61ac4bc857c72
+2026-11-29T17:58:39.8861706Z Shader 'ParticlesShaderGLES3' SHA256: ec4d2801c069bd692f8e7643b5e45dcee45bfcb1e5793f85f47e14ec956c8d9e
+2026-11-29T17:58:39.8866761Z Shader 'ParticlesCopyShaderGLES3' SHA256: 8da60651bc1d00dd6b9d4ec66638b2921feade65f45c9796a2878facde259352
+2026-11-29T17:58:39.8871082Z Shader 'CopyShaderGLES3' SHA256: 9e43c80d5a04be55b43ab2338e8da8f5b0f20618a3e869928272b954afcff6fe
+2026-11-29T17:58:40.0006524Z Shader 'CubemapFilterShaderGLES3' SHA256: a143c126b575479e0e0a642842b83a9b97ca031672d83525cacb79f00b041cf4
+2026-11-29T17:58:40.0009192Z Shader 'GlowShaderGLES3' SHA256: de6382d17e8414e63ca5f3fbec612c6dc7b05cfa3639a891da4345508a59aa06
+2026-11-29T17:58:40.0015418Z Shader 'PostShaderGLES3' SHA256: 17c2a2059ee00bcf9508d129b98f5b3fa8b50e190d34ad717d8d5edca138920e
+2026-11-29T17:58:40.0149257Z Shader 'FeedShaderGLES3' SHA256: 37a956d1fa2424db9cc4da95128f7750da7138107b45bfd8dc4c00b472c38603
+2026-11-29T17:58:40.0243370Z Shader 'CanvasShaderGLES3' SHA256: d6f43d7e0fbc440290f0c3a77cf0f40066898da0fbdcc46f8b51b2aedaf2b191
+2026-11-29T17:58:40.0245964Z Shader 'CanvasOcclusionShaderGLES3' SHA256: cedddbf44383eab6a6227385506d05b8c808deb5aaf654961d66f13bdf375270
+2026-11-29T17:58:40.0273041Z Shader 'SceneShaderGLES3' SHA256: f7a6afe00a4f01c8dd9dceebe190e242e672cc861df2f6d02a8443e8a8f81dd9
+2026-11-29T17:58:40.1656910Z Shader 'SkyShaderGLES3' SHA256: dda675f8c375b783066f51fd21cfd7e67548c3d2228f005acdb3897bcd84565f
+2026-11-29T17:58:40.1658371Z OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+2026-11-29T17:58:40.1659155Z 
+2026-11-29T17:58:40.4419965Z TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+2026-11-29T17:58:40.5066506Z CORE API HASH: 2475187701
+2026-11-29T17:58:40.5072166Z EDITOR API HASH: 3867286884
+2026-11-29T17:58:40.5072835Z Loading resource: res://scripts/tests/kart_sonnenhafen_precision_capture.gd
+2026-11-29T17:58:40.5264303Z Loading resource: res://assets/shaders/kart_stunt_loop.gdshader
+2026-11-29T17:58:40.5265498Z Loading resource: res://assets/shaders/kart_balloon.gdshader
+2026-11-29T17:58:40.5268996Z Loading resource: res://assets/kart/stunt/lumo_balloon_emblem.png
+2026-11-29T17:58:40.5270010Z Loading resource: res://.godot/imported/lumo_balloon_emblem.png-6e2da3d9255fcc6433c61b7a2be44438.ctex
+2026-11-29T17:58:40.6525904Z SceneTreeFTI: traversal method DEFAULT
+2026-11-29T17:58:40.6528311Z WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer.
+2026-11-29T17:58:40.6529352Z      at: viewport_set_screen_space_aa (servers/rendering/renderer_viewport.cpp:1400)
+2026-11-29T17:58:40.6530125Z Loading resource: res://scenes/default_env.tres
+2026-11-29T17:58:40.6543705Z Loading resource: res://scripts/systems/event_bus.gd
+2026-11-29T17:58:40.6553716Z Loading resource: res://scripts/systems/settings_store.gd
+2026-11-29T17:58:40.6592008Z Loading resource: res://scripts/systems/performance_manager.gd
+2026-11-29T17:58:40.6653879Z Loading resource: res://scripts/app/mobile_runtime.gd
+2026-11-29T17:58:40.6785136Z Loading resource: res://scripts/app/scene_router.gd
+2026-11-29T17:58:40.6834963Z Loading resource: res://scripts/systems/asset_loader.gd
+2026-11-29T17:58:40.6880934Z Loading resource: res://scripts/systems/audio_manager.gd
+2026-11-29T17:58:40.6959683Z Loading resource: res://scripts/systems/game_soundscape.gd
+2026-11-29T17:58:40.7189226Z Loading resource: res://scripts/systems/progress_store.gd
+2026-11-29T17:58:40.7284085Z Loaded system CA certificates
+2026-11-29T17:58:40.7377284Z [EventBus] online - signals registered
+2026-11-29T17:58:40.7377974Z [Settings] no settings.cfg yet, defaults used
+2026-11-29T17:58:40.7378717Z [Perf] platform_detected:Linux
+2026-11-29T17:58:40.7379371Z [Perf] quality_profile:medium
+2026-11-29T17:58:40.7384152Z [Mobile] runtime ready screen:(720, 1280) safe-area:[P: (0.0, 32.0), S: (0.0, 48.0)]
+2026-11-29T17:58:40.7389201Z [AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+2026-11-29T17:58:40.7389908Z [Audio] manager ready (muted:false)
+2026-11-29T17:58:40.7391468Z [Soundscape] ready
+2026-11-29T17:58:40.7392168Z [Progress] no save file (first run) - starting fresh
+2026-11-29T17:58:40.7439739Z Loading resource: res://scenes/games/kart_island.tscn
+2026-11-29T17:58:40.7441025Z Loading resource: res://scripts/games/kart_island.gd
+2026-11-29T17:58:40.9768674Z Loading resource: res://scenes/games/props/kart_item_box.tscn
+2026-11-29T17:58:40.9769484Z Loading resource: res://scripts/games/kart_items/kart_item_box.gd
+2026-11-29T17:58:41.0028658Z Loading resource: res://scenes/games/props/kart_boost_ring.tscn
+2026-11-29T17:58:41.0029440Z Loading resource: res://scripts/games/kart_items/kart_boost_ring.gd
+2026-11-29T17:58:41.0312108Z Loading resource: res://assets/fonts/Nunito-Black.ttf
+2026-11-29T17:58:41.0313026Z Loading resource: res://.godot/imported/Nunito-Black.ttf-880f0c283166815ed56080446388b042.fontdata
+2026-11-29T17:58:41.0513068Z Loading resource: res://assets/fonts/Nunito-Bold.ttf
+2026-11-29T17:58:41.0514273Z Loading resource: res://.godot/imported/Nunito-Bold.ttf-e301dd6fbe168d4b494ffe849f591c35.fontdata
+2026-11-29T17:58:41.1619689Z Loading resource: res://assets/shaders/kart_menu_platform.gdshader
+2026-11-29T17:58:41.1632638Z Loading resource: res://assets/kart/controls/steering.svg
+2026-11-29T17:58:41.1633460Z Loading resource: res://.godot/imported/steering.svg-e3b23eb8bc44ee503818025dd24d9a41.ctex
+2026-11-29T17:58:41.2024353Z Loading resource: res://assets/fonts/BarlowSemiCondensed-ExtraBoldItalic.ttf
+2026-11-29T17:58:41.2025311Z Loading resource: res://.godot/imported/BarlowSemiCondensed-ExtraBoldItalic.ttf-6dc577cc7925e32b4901b4b69bbfc75d.fontdata
+2026-11-29T17:58:41.2040428Z Loading resource: res://assets/kart/menu/lumo-world.webp
+2026-11-29T17:58:41.2041372Z Loading resource: res://.godot/imported/lumo-world.webp-e25d3f16b9195f237ed8ceb0c556337e.ctex
+2026-11-29T17:58:41.3688855Z Loading resource: res://assets/shaders/kart_water.gdshader
+2026-11-29T17:58:41.3690503Z Loading resource: res://assets/shaders/kart_cinema_stylized.gdshader
+2026-11-29T17:58:41.3692611Z Loading resource: res://assets/shaders/kart_basalt.gdshader
+2026-11-29T17:58:41.3693867Z Loading resource: res://assets/shaders/kart_coastal_headland.gdshader
+2026-11-29T17:58:41.3696262Z Loading resource: res://assets/shaders/kart_city_glass.gdshader
+2026-11-29T17:58:41.3710684Z Loading resource: res://assets/shaders/kart_stylized_vertex_tint.gdshader
+2026-11-29T17:58:41.3713253Z Loading resource: res://assets/materials/kart_terrain_grain.tres
+2026-11-29T17:58:41.3722140Z Loading resource: res://assets/shaders/kart_asphalt.gdshader
+2026-11-29T17:58:41.3728942Z Loading resource: res://assets/shaders/kart_candy_road.gdshader
+2026-11-29T17:58:41.3736925Z Loading resource: res://assets/shaders/kart_road_marking.gdshader
+2026-11-29T17:58:41.3757484Z Loading resource: res://assets/shaders/kart_waterfall.gdshader
+2026-11-29T17:58:41.3902746Z Loading resource: res://assets/shaders/kart_spectacle_flow.gdshader
+2026-11-29T17:58:41.4020062Z Loading resource: res://assets/shaders/kart_ramp_surface.gdshader
+2026-11-29T17:58:41.4705983Z Loading resource: res://assets/shaders/kart_lava.gdshader
+2026-11-29T17:58:41.4706908Z Loading resource: res://assets/shaders/kart_cloud_sea.gdshader
+2026-11-29T17:58:41.4709541Z Loading resource: res://assets/shaders/kart_candy_sky.gdshader
+2026-11-29T17:58:41.4711216Z Loading resource: res://assets/shaders/kart_night_sky.gdshader
+2026-11-29T17:58:41.6108652Z Loading resource: res://assets/shaders/kart_track_art.gdshader
+2026-11-29T17:58:41.6190622Z Loading resource: res://scenes/games/props/harbor_wave_pavilion.tscn
+2026-11-29T17:58:41.6192507Z Loading resource: res://assets/kart/harbor_pavilion/wave_pavilion_lod0.glb
+2026-11-29T17:58:41.6193489Z Loading resource: res://.godot/imported/wave_pavilion_lod0.glb-e33d2aa3d076781898e76dd4450bfc96.scn
+2026-11-29T17:58:41.6210666Z Loading resource: res://assets/kart/harbor_pavilion/wave_pavilion_lod1.glb
+2026-11-29T17:58:41.6212210Z Loading resource: res://.godot/imported/wave_pavilion_lod1.glb-d10deda67b7727a99611e30bafd236e9.scn
+2026-11-29T17:58:41.6217310Z Loading resource: res://assets/kart/harbor_pavilion/wave_pavilion_lod2.glb
+2026-11-29T17:58:41.6218283Z Loading resource: res://.godot/imported/wave_pavilion_lod2.glb-7d15bffa5592d0683aa3d3860eec0f26.scn
+2026-11-29T17:58:41.6362724Z Loading resource: res://assets/shaders/kart_sonnenhafen_darkride.gdshader
+2026-11-29T17:58:41.6426065Z Loading resource: res://assets/kart/cavern/mineral_kit/strata_shelf_mobile.glb
+2026-11-29T17:58:41.6427175Z Loading resource: res://.godot/imported/strata_shelf_mobile.glb-1e3532fce27663228609923e11ff0753.scn
+2026-11-29T17:58:41.6436034Z Loading resource: res://assets/kart/cavern/mineral_kit/strata_shelf_high.glb
+2026-11-29T17:58:41.6437615Z Loading resource: res://.godot/imported/strata_shelf_high.glb-2fec30ea9ab851f5a481abf38a995fe6.scn
+2026-11-29T17:58:41.6442423Z Loading resource: res://assets/kart/cavern/mineral_kit/split_ledge_mobile.glb
+2026-11-29T17:58:41.6444493Z Loading resource: res://.godot/imported/split_ledge_mobile.glb-2ea14ac918a9f2c950451a01b68696af.scn
+2026-11-29T17:58:41.6447352Z Loading resource: res://assets/kart/cavern/mineral_kit/split_ledge_high.glb
+2026-11-29T17:58:41.6448433Z Loading resource: res://.godot/imported/split_ledge_high.glb-ec098fdb3b6ef0551b8cf632a3811329.scn
+2026-11-29T17:58:41.6452180Z Loading resource: res://assets/kart/cavern/mineral_kit/hanging_canopy_mobile.glb
+2026-11-29T17:58:41.6453057Z Loading resource: res://.godot/imported/hanging_canopy_mobile.glb-c0e0b916cdcecf1a4200c02265837e9c.scn
+2026-11-29T17:58:41.6457984Z Loading resource: res://assets/kart/cavern/mineral_kit/hanging_canopy_high.glb
+2026-11-29T17:58:41.6459045Z Loading resource: res://.godot/imported/hanging_canopy_high.glb-05fc3f5760619a4e7b08a2c90d1815bf.scn
+2026-11-29T17:58:41.6463812Z Loading resource: res://assets/kart/cavern/mineral_kit/crystal_fan_mobile.glb
+2026-11-29T17:58:41.6464826Z Loading resource: res://.godot/imported/crystal_fan_mobile.glb-86a30bf1a601cda70bcb96d9bde8e298.scn
+2026-11-29T17:58:41.6468506Z Loading resource: res://assets/kart/cavern/mineral_kit/crystal_fan_high.glb
+2026-11-29T17:58:41.6469640Z Loading resource: res://.godot/imported/crystal_fan_high.glb-4bb94fd8925960ddbe51364980b35c36.scn
+2026-11-29T17:58:41.6473895Z Loading resource: res://assets/kart/cavern/mineral_kit/crystal_spire_mobile.glb
+2026-11-29T17:58:41.6474674Z Loading resource: res://.godot/imported/crystal_spire_mobile.glb-6eab6506691d14d60e8fbccc8494dfef.scn
+2026-11-29T17:58:41.6479456Z Loading resource: res://assets/kart/cavern/mineral_kit/crystal_spire_high.glb
+2026-11-29T17:58:41.6480424Z Loading resource: res://.godot/imported/crystal_spire_high.glb-55f08b8c7ea8f429a564bcc1c5cc20c9.scn
+2026-11-29T17:58:41.6483532Z Loading resource: res://assets/kart/cavern/mineral_kit/crystal_rosette_mobile.glb
+2026-11-29T17:58:41.6484579Z Loading resource: res://.godot/imported/crystal_rosette_mobile.glb-8720c760b56b9ea7b3ecff8a084cc72e.scn
+2026-11-29T17:58:41.6488194Z Loading resource: res://assets/kart/cavern/mineral_kit/crystal_rosette_high.glb
+2026-11-29T17:58:41.6489208Z Loading resource: res://.godot/imported/crystal_rosette_high.glb-4b70e0046fd8639475e751a258848afa.scn
+2026-11-29T17:58:41.6510622Z Loading resource: res://assets/shaders/kart_lumo_cinema_high.gdshader
+2026-11-29T17:58:41.6513102Z Loading resource: res://assets/shaders/kart_lumo_cinema_mobile.gdshader
+2026-11-29T17:58:41.6809494Z Loading resource: res://assets/shaders/kart_aquarium.gdshader
+2026-11-29T17:58:41.7764656Z Loading resource: res://assets/shaders/kart_scenery_foliage.gdshader
+2026-11-29T17:58:41.7767693Z Loading resource: res://assets/shaders/kart_scenery_lamp_glow.gdshader
+2026-11-29T17:58:41.7769596Z Loading resource: res://assets/shaders/kart_scenery_reflector.gdshader
+2026-11-29T17:58:41.7771178Z Loading resource: res://assets/shaders/kart_scenery_particles_mix.gdshader
+2026-11-29T17:58:41.7772345Z Loading resource: res://assets/shaders/kart_scenery_particles.gdshaderinc
+2026-11-29T17:58:41.7775673Z Loading resource: res://assets/shaders/kart_scenery_particles_add.gdshader
+2026-11-29T17:58:41.7778465Z Loading resource: res://assets/shaders/kart_scenery_sky.gdshader
+2026-11-29T17:58:41.9983224Z Loading resource: res://assets/shaders/kart_meshy_paint.gdshader
+2026-11-29T17:58:42.4252790Z Loading resource: res://assets/shaders/kart_rocket_flame.gdshader
+2026-11-29T17:58:42.4845891Z Loading resource: res://assets/kart/controls/gas.svg
+2026-11-29T17:58:42.4847396Z Loading resource: res://.godot/imported/gas.svg-914dfa80dabe318dd57e56052e1053de.ctex
+2026-11-29T17:58:42.4851985Z Loading resource: res://assets/kart/controls/boost.svg
+2026-11-29T17:58:42.4852902Z Loading resource: res://.godot/imported/boost.svg-dcf3fc14a70f817a73df0cacee513580.ctex
+2026-11-29T17:58:42.4857546Z Loading resource: res://assets/kart/controls/drift.svg
+2026-11-29T17:58:42.4858480Z Loading resource: res://.godot/imported/drift.svg-f59a3355d3d2135e53b0b1cf3f9eed55.ctex
+2026-11-29T17:58:42.4864076Z Loading resource: res://assets/kart/controls/brake.svg
+2026-11-29T17:58:42.4865397Z Loading resource: res://.godot/imported/brake.svg-b56fcf26ab1ae99ba005eb2f6b9ef722.ctex
+2026-11-29T17:58:42.4869234Z Loading resource: res://assets/kart/controls/item.svg
+2026-11-29T17:58:42.4870398Z Loading resource: res://.godot/imported/item.svg-39c87303f983f95f10f0f5180f09d306.ctex
+2026-11-29T17:58:42.4875601Z Loading resource: res://assets/kart/controls/reference/drift_normal.png
+2026-11-29T17:58:42.4876593Z Loading resource: res://.godot/imported/drift_normal.png-4b2f3b5ae5829667e0f75e1796929924.ctex
+2026-11-29T17:58:42.4915880Z Loading resource: res://assets/kart/controls/reference/drift_pressed.png
+2026-11-29T17:58:42.4916745Z Loading resource: res://.godot/imported/drift_pressed.png-bfaf92cafbdda6fd78c9ae0a1f6e7d6b.ctex
+2026-11-29T17:58:42.4955014Z Loading resource: res://assets/kart/controls/reference/drift_disabled.png
+2026-11-29T17:58:42.4956272Z Loading resource: res://.godot/imported/drift_disabled.png-d9660acf73eec7f356c001f24f129ab9.ctex
+2026-11-29T17:58:42.4994503Z Loading resource: res://assets/kart/controls/reference/gas_normal.png
+2026-11-29T17:58:42.4995516Z Loading resource: res://.godot/imported/gas_normal.png-b9eeff57c9ff87d6cf577311a39c684b.ctex
+2026-11-29T17:58:42.5038012Z Loading resource: res://assets/kart/controls/reference/gas_pressed.png
+2026-11-29T17:58:42.5039193Z Loading resource: res://.godot/imported/gas_pressed.png-effa69e7749875a11c66e4826b7e6b34.ctex
+2026-11-29T17:58:42.5079982Z Loading resource: res://assets/kart/controls/reference/gas_disabled.png
+2026-11-29T17:58:42.5080951Z Loading resource: res://.godot/imported/gas_disabled.png-c74904825386ef540dabe6b4b4bec66a.ctex
+2026-11-29T17:58:42.5123545Z Loading resource: res://assets/kart/controls/reference/bremse_normal.png
+2026-11-29T17:58:42.5124592Z Loading resource: res://.godot/imported/bremse_normal.png-17d79e585cbb64aa102f07ab36f89c30.ctex
+2026-11-29T17:58:42.5165442Z Loading resource: res://assets/kart/controls/reference/bremse_pressed.png
+2026-11-29T17:58:42.5166615Z Loading resource: res://.godot/imported/bremse_pressed.png-42d61aa24cad4bd30e998c3fa5b34d84.ctex
+2026-11-29T17:58:42.5209338Z Loading resource: res://assets/kart/controls/reference/bremse_disabled.png
+2026-11-29T17:58:42.5210369Z Loading resource: res://.godot/imported/bremse_disabled.png-16d3e95ba3b98c5f6be4b8bd3bf27c53.ctex
+2026-11-29T17:58:42.5250137Z Loading resource: res://assets/kart/controls/reference/speed_normal.png
+2026-11-29T17:58:42.5251455Z Loading resource: res://.godot/imported/speed_normal.png-06762b3753a232b6eafc5b70652830ad.ctex
+2026-11-29T17:58:42.5297998Z Loading resource: res://assets/kart/controls/reference/speed_pressed.png
+2026-11-29T17:58:42.5299107Z Loading resource: res://.godot/imported/speed_pressed.png-2815c6cbc7065304baa945df4ae0f6c7.ctex
+2026-11-29T17:58:42.5342677Z Loading resource: res://assets/kart/controls/reference/speed_disabled.png
+2026-11-29T17:58:42.5343706Z Loading resource: res://.godot/imported/speed_disabled.png-1f3947290f7d8b31552dd6bf8c5d0af9.ctex
+2026-11-29T17:58:42.5386668Z Loading resource: res://assets/kart/controls/reference/item_normal.png
+2026-11-29T17:58:42.5387896Z Loading resource: res://.godot/imported/item_normal.png-362eca5066a4737f521cd9d1c81ee115.ctex
+2026-11-29T17:58:42.5428294Z Loading resource: res://assets/kart/controls/reference/item_pressed.png
+2026-11-29T17:58:42.5429277Z Loading resource: res://.godot/imported/item_pressed.png-db16c4ab6f04234c802b2c5141b15fd1.ctex
+2026-11-29T17:58:42.5470010Z Loading resource: res://assets/kart/controls/reference/item_disabled.png
+2026-11-29T17:58:42.5471036Z Loading resource: res://.godot/imported/item_disabled.png-f2205c97afc933e0d4f8f452a61163b7.ctex
+2026-11-29T17:58:42.5512831Z Loading resource: res://assets/kart/hud/icon_shield.png
+2026-11-29T17:58:42.5513672Z Loading resource: res://.godot/imported/icon_shield.png-502f3c6bc05f0df8c2d13d38faa2c957.ctex
+2026-11-29T17:58:42.5523817Z Loading resource: res://assets/kart/hud/icon_pulse.png
+2026-11-29T17:58:42.5524698Z Loading resource: res://.godot/imported/icon_pulse.png-aeb91fa9be73310a019e02f562fadefa.ctex
+2026-11-29T17:58:42.5537156Z Loading resource: res://assets/kart/hud/icon_wind.png
+2026-11-29T17:58:42.5537992Z Loading resource: res://.godot/imported/icon_wind.png-7e73538f9c5aefaf64cf34ea279506d8.ctex
+2026-11-29T17:58:42.5659713Z Loading resource: res://assets/kart/controls/reference/stick_basis.png
+2026-11-29T17:58:42.5660635Z Loading resource: res://.godot/imported/stick_basis.png-deb9a6762bca020b82922e26b6edc3d2.ctex
+2026-11-29T17:58:42.5823934Z Loading resource: res://assets/kart/controls/reference/stick_knopf_normal.png
+2026-11-29T17:58:42.5824984Z Loading resource: res://.godot/imported/stick_knopf_normal.png-da4db6c3b525b78c03edd2d338c5cf84.ctex
+2026-11-29T17:58:42.5848972Z Loading resource: res://assets/kart/controls/reference/stick_knopf_pressed.png
+2026-11-29T17:58:42.5850052Z Loading resource: res://.godot/imported/stick_knopf_pressed.png-b3fc6786154c89e2052a1e3d30f95b09.ctex
+2026-11-29T17:58:42.5931235Z Loading resource: res://assets/shaders/kart_shield_dome.gdshader
+2026-11-29T17:58:42.6399343Z Loading resource: res://assets/shaders/kart_fx_spark.gdshader
+2026-11-29T17:58:42.6401922Z Loading resource: res://assets/shaders/kart_fx_puff.gdshader
+2026-11-29T17:58:42.6404446Z Loading resource: res://assets/shaders/kart_fx_decal.gdshader
+2026-11-29T17:58:42.6406669Z Loading resource: res://assets/shaders/kart_fx_speedlines.gdshader
+2026-11-29T17:58:42.6408933Z Loading resource: res://assets/shaders/kart_fx_flame.gdshader
+2026-11-29T17:58:43.0019169Z [Perf] quality_profile:medium
+2026-11-29T17:58:43.0361255Z Loading resource: res://scripts/games/guides/kart_guide.gd
+2026-11-29T17:58:43.0628632Z Loading resource: res://assets/audio/kart/music_refresh/menu.ogg
+2026-11-29T17:58:43.0629697Z Loading resource: res://.godot/imported/menu.ogg-66635a29b54848d2ba778638a1696192.oggvorbisstr
+2026-11-29T17:58:43.0814218Z Loading resource: res://assets/kart/production/garage/meshy_tool_workbench.glb
+2026-11-29T17:58:43.0815352Z Loading resource: res://.godot/imported/meshy_tool_workbench.glb-249557c415dfd8d2499cb7a8b91cfa42.scn
+2026-11-29T17:58:43.0816117Z Loading resource: res://assets/kart/production/garage/meshy_tool_workbench_0.png
+2026-11-29T17:58:43.0816769Z Loading resource: res://.godot/imported/meshy_tool_workbench_0.png-61ef0fd21100f1b5d893b9c20378a056.ctex
+2026-11-29T17:58:43.2046790Z Loading resource: res://assets/kart/production/garage/meshy_turntable.glb
+2026-11-29T17:58:43.2048006Z Loading resource: res://.godot/imported/meshy_turntable.glb-8f41a0fbe373202fe787615c3daf6b46.scn
+2026-11-29T17:58:43.2049579Z Loading resource: res://assets/kart/production/garage/meshy_turntable_0.png
+2026-11-29T17:58:43.2050992Z Loading resource: res://.godot/imported/meshy_turntable_0.png-6673b9a10b3ae8050506511bd98f562f.ctex
+2026-11-29T17:58:43.3000726Z Loading resource: res://assets/kart/production/details/kart_sticker_atlas.png
+2026-11-29T17:58:43.3001763Z Loading resource: res://.godot/imported/kart_sticker_atlas.png-bc77e3829984b3e8693fad95c4de9877.ctex
+2026-11-29T17:58:43.3299417Z Loading resource: res://assets/kart/menu/race.svg
+2026-11-29T17:58:43.3308542Z Loading resource: res://.godot/imported/race.svg-aee843503549d595ff1412168c0afa41.ctex
+2026-11-29T17:58:43.3334324Z Loading resource: res://assets/kart/menu/clock.svg
+2026-11-29T17:58:43.3335896Z Loading resource: res://.godot/imported/clock.svg-21627f753afcb3a2da11eb08a79e3005.ctex
+2026-11-29T17:58:43.3364620Z Loading resource: res://assets/kart/menu/arena.svg
+2026-11-29T17:58:43.3365723Z Loading resource: res://.godot/imported/arena.svg-dc0ccb0baedddcefa8f49e6d5875723c.ctex
+2026-11-29T17:58:43.3394134Z Loading resource: res://assets/kart/menu/cup.svg
+2026-11-29T17:58:43.3395217Z Loading resource: res://.godot/imported/cup.svg-ca6000eef9703987fa085ff67392fb2c.ctex
+2026-11-29T17:58:43.3424850Z Loading resource: res://assets/kart/menu/practice.svg
+2026-11-29T17:58:43.3425778Z Loading resource: res://.godot/imported/practice.svg-76ebe0161637b7e4d8f02bba9b85bc02.ctex
+2026-11-29T17:58:43.3461733Z Loading resource: res://assets/kart/production/karts/aurora_comet.glb
+2026-11-29T17:58:43.3463232Z Loading resource: res://.godot/imported/aurora_comet.glb-d7b1ede4c2e8ec11a01eed39ab18735f.scn
+2026-11-29T17:58:43.3534330Z Loading resource: res://assets/kart/production/karts/aurora_comet_lod1.glb
+2026-11-29T17:58:43.3535440Z Loading resource: res://.godot/imported/aurora_comet_lod1.glb-76e2ae3542ce237acb7a4f0e90dedbab.scn
+2026-11-29T17:58:43.3574561Z Loading resource: res://assets/kart/production/karts/aurora_comet_lod2.glb
+2026-11-29T17:58:43.3575497Z Loading resource: res://.godot/imported/aurora_comet_lod2.glb-39870a0afaed63b590d8e048aefa13b9.scn
+2026-11-29T17:58:43.3608353Z Loading resource: res://assets/kart/production/fleet/comet.glb
+2026-11-29T17:58:43.3609391Z Loading resource: res://.godot/imported/comet.glb-ffe705041ca01f885279733c27ea11f4.scn
+2026-11-29T17:58:43.3640891Z Loading resource: res://assets/kart/production/meshy/comet.glb
+2026-11-29T17:58:43.3641752Z Loading resource: res://.godot/imported/comet.glb-2ea9a5723a85dffa1e9a4c8f0244c117.scn
+2026-11-29T17:58:43.3642685Z Loading resource: res://assets/kart/production/meshy/comet_0.png
+2026-11-29T17:58:43.3643705Z Loading resource: res://.godot/imported/comet_0.png-e5712d4d6c5b3315928b2fe9673e90df.ctex
+2026-11-29T17:58:43.4762344Z Loading resource: res://assets/kart/production/meshy_lods/comet_lod1.glb
+2026-11-29T17:58:43.4763468Z Loading resource: res://.godot/imported/comet_lod1.glb-ba4e873780133d3700b986fac36f081a.scn
+2026-11-29T17:58:43.4773709Z Loading resource: res://assets/kart/production/meshy_lods/comet_lod2.glb
+2026-11-29T17:58:43.4778263Z Loading resource: res://.godot/imported/comet_lod2.glb-2f34d6679b1558b3fd7694a223fa6ab2.scn
+2026-11-29T17:58:43.4812713Z Loading resource: res://assets/kart/production/details/kart_flake_normal.png
+2026-11-29T17:58:43.4813947Z Loading resource: res://.godot/imported/kart_flake_normal.png-1c48fc459ee9018039e84a4c8519f447.ctex
+2026-11-29T17:58:43.6343482Z Loading resource: res://assets/characters/lumo_facial/Lumo-Facial-Mobile.glb
+2026-11-29T17:58:43.6344596Z Loading resource: res://.godot/imported/Lumo-Facial-Mobile.glb-990aa22f389583ec1c7266cfb13484d8.scn
+2026-11-29T17:58:43.7568171Z Loading resource: res://assets/kart/ui3d/icon_flag.webp
+2026-11-29T17:58:43.7581667Z Loading resource: res://.godot/imported/icon_flag.webp-3262cd34550428c78872696396d3c943.ctex
+2026-11-29T17:58:43.7582565Z Loading resource: res://assets/kart/ui3d/icon_stopwatch.webp
+2026-11-29T17:58:43.7583487Z Loading resource: res://.godot/imported/icon_stopwatch.webp-9f0d665a52c6129ee00dcdb335778126.ctex
+2026-11-29T17:58:43.7596018Z Loading resource: res://assets/kart/ui3d/icon_star_crystal.webp
+2026-11-29T17:58:43.7596987Z Loading resource: res://.godot/imported/icon_star_crystal.webp-d45e10f5d08cbd6f618d1587c816bd7d.ctex
+2026-11-29T17:58:43.7609812Z Loading resource: res://assets/kart/ui3d/icon_trophy.webp
+2026-11-29T17:58:43.7610911Z Loading resource: res://.godot/imported/icon_trophy.webp-50f086ee1d885d4f2b51a42efc2f4d22.ctex
+2026-11-29T17:58:43.7623893Z Loading resource: res://assets/kart/ui3d/icon_route.webp
+2026-11-29T17:58:43.7625090Z Loading resource: res://.godot/imported/icon_route.webp-44105f22296dd1caec3f9d3bd03083c7.ctex
+2026-11-29T17:58:43.7636749Z Loading resource: res://assets/kart/ui3d/icon_chevrons.webp
+2026-11-29T17:58:43.7638155Z Loading resource: res://.godot/imported/icon_chevrons.webp-5be3728ab83098b34908cab7ed3c80e4.ctex
+2026-11-29T17:58:43.7649751Z [Kart] Holographic garage ready: 6 modes, 18 worlds, free steering
+2026-11-29T17:58:46.5277633Z Loading resource: res://assets/kart/gates/lumo_kart_start_finish_gate_mobile.glb
+2026-11-29T17:58:46.5278959Z Loading resource: res://.godot/imported/lumo_kart_start_finish_gate_mobile.glb-84a49864a9a151eceeb5cb82b917f010.scn
+2026-11-29T17:58:46.5280134Z Loading resource: res://assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg
+2026-11-29T17:58:46.5281401Z Loading resource: res://.godot/imported/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg-57426a748210127b9386992ef016d3d3.ctex
+2026-11-29T17:58:46.5335986Z Loading resource: res://assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+2026-11-29T17:58:46.5337664Z Loading resource: res://.godot/imported/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg-5f3c8cd6f2dec1b19a4920d996fe1bbe.ctex
+2026-11-29T17:58:46.5398320Z Loading resource: res://assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+2026-11-29T17:58:46.5399602Z Loading resource: res://.godot/imported/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg-7818598fbcc0e653558aeaed89bf198c.ctex
+2026-11-29T17:58:47.2464312Z Loading resource: res://assets/kart/scenery/landmarks/sonnenhafen.glb
+2026-11-29T17:58:47.2465339Z Loading resource: res://.godot/imported/sonnenhafen.glb-f21d3b2adbb79c8c40d072bcffe11dd9.scn
+2026-11-29T17:58:47.2472554Z BasisU: Transcoding a 256x128 image with 8 mipmaps into BPTC_RGBA took 0 ms.
+2026-11-29T17:58:47.2484460Z BasisU: Transcoding a 256x128 image with 8 mipmaps into BPTC_RGBA took 0 ms.
+2026-11-29T17:58:47.2492895Z BasisU: Transcoding a 256x128 image with 8 mipmaps into RGTC RedGreen8 took 0 ms.
+2026-11-29T17:58:47.2500060Z BasisU: Transcoding a 256x128 image with 8 mipmaps into BPTC_RGBA took 1 ms.
+2026-11-29T17:58:47.2506961Z BasisU: Transcoding a 256x128 image with 8 mipmaps into BPTC_RGBA took 1 ms.
+2026-11-29T17:58:47.2514135Z BasisU: Transcoding a 256x128 image with 8 mipmaps into BPTC_RGBA took 0 ms.
+2026-11-29T17:58:47.2522503Z BasisU: Transcoding a 256x128 image with 8 mipmaps into RGTC RedGreen8 took 0 ms.
+2026-11-29T17:58:47.2529494Z BasisU: Transcoding a 256x128 image with 8 mipmaps into BPTC_RGBA took 1 ms.
+2026-11-29T17:58:47.2536471Z BasisU: Transcoding a 256x128 image with 8 mipmaps into BPTC_RGBA took 1 ms.
+2026-11-29T17:58:47.2543470Z BasisU: Transcoding a 256x128 image with 8 mipmaps into BPTC_RGBA took 0 ms.
+2026-11-29T17:58:47.2551787Z BasisU: Transcoding a 256x128 image with 8 mipmaps into RGTC RedGreen8 took 1 ms.
+2026-11-29T17:58:47.2558798Z BasisU: Transcoding a 256x128 image with 8 mipmaps into BPTC_RGBA took 1 ms.
+2026-11-29T17:58:47.2565675Z BasisU: Transcoding a 256x128 image with 8 mipmaps into BPTC_RGBA took 1 ms.
+2026-11-29T17:58:47.2572759Z BasisU: Transcoding a 256x128 image with 8 mipmaps into BPTC_RGBA took 0 ms.
+2026-11-29T17:58:47.2581037Z BasisU: Transcoding a 256x128 image with 8 mipmaps into RGTC RedGreen8 took 1 ms.
+2026-11-29T17:58:47.2587829Z BasisU: Transcoding a 256x128 image with 8 mipmaps into BPTC_RGBA took 1 ms.
+2026-11-29T17:58:47.2742892Z Loading resource: res://assets/kart/scenery/textures/foliage_albedo.png
+2026-11-29T17:58:47.2744501Z Loading resource: res://.godot/imported/foliage_albedo.png-c25a89f9d9ad2ff0cdfb26a4089408bb.ctex
+2026-11-29T17:58:47.2946016Z Loading resource: res://assets/kart/scenery/textures/foliage_normal.png
+2026-11-29T17:58:47.2947580Z Loading resource: res://.godot/imported/foliage_normal.png-b2c944c0ef3074949a9d09b6ba3cff55.ctex
+2026-11-29T17:58:47.3069169Z Loading resource: res://assets/kart/scenery/textures/bark_albedo.png
+2026-11-29T17:58:47.3070289Z Loading resource: res://.godot/imported/bark_albedo.png-15726b5cd8ede85147bff892d6fdb86d.ctex
+2026-11-29T17:58:47.3255923Z Loading resource: res://assets/kart/scenery/textures/bark_normal.png
+2026-11-29T17:58:47.3257548Z Loading resource: res://.godot/imported/bark_normal.png-de8d3df0bf4f10fbd05f269d0a368740.ctex
+2026-11-29T17:58:47.3460612Z Loading resource: res://assets/kart/scenery/textures/rock_albedo.png
+2026-11-29T17:58:47.3461857Z Loading resource: res://.godot/imported/rock_albedo.png-074b3041c1f103dc3c2db5da99dc904e.ctex
+2026-11-29T17:58:47.3513898Z Loading resource: res://assets/kart/scenery/textures/rock_normal.png
+2026-11-29T17:58:47.3514736Z Loading resource: res://.godot/imported/rock_normal.png-0f1767f75df296ee6f343dcc7f66e188.ctex
+2026-11-29T17:58:47.3573066Z Loading resource: res://assets/kart/scenery/models/laubbaum.glb
+2026-11-29T17:58:47.3573966Z Loading resource: res://.godot/imported/laubbaum.glb-7c3bcdd0f04eae77cdb180ee9a704efb.scn
+2026-11-29T17:58:47.3606427Z Loading resource: res://assets/kart/scenery/models/laubbaum.glb
+2026-11-29T17:58:47.3607672Z Loading resource: res://.godot/imported/laubbaum.glb-7c3bcdd0f04eae77cdb180ee9a704efb.scn
+2026-11-29T17:58:47.3613371Z Loading resource: res://assets/kart/scenery/models/laubbaum.glb
+2026-11-29T17:58:47.3614403Z Loading resource: res://.godot/imported/laubbaum.glb-7c3bcdd0f04eae77cdb180ee9a704efb.scn
+2026-11-29T17:58:47.3623712Z Loading resource: res://assets/kart/scenery/models/nadelbaum.glb
+2026-11-29T17:58:47.3624903Z Loading resource: res://.godot/imported/nadelbaum.glb-e17485ae8496c998bb0ec2195da57a3f.scn
+2026-11-29T17:58:47.3635288Z Loading resource: res://assets/kart/scenery/models/nadelbaum.glb
+2026-11-29T17:58:47.3636407Z Loading resource: res://.godot/imported/nadelbaum.glb-e17485ae8496c998bb0ec2195da57a3f.scn
+2026-11-29T17:58:47.3641757Z Loading resource: res://assets/kart/scenery/models/nadelbaum.glb
+2026-11-29T17:58:47.3642713Z Loading resource: res://.godot/imported/nadelbaum.glb-e17485ae8496c998bb0ec2195da57a3f.scn
+2026-11-29T17:58:47.3650325Z Loading resource: res://assets/kart/scenery/models/palme.glb
+2026-11-29T17:58:47.3651480Z Loading resource: res://.godot/imported/palme.glb-19ebc1560f1a4c7c95fad24746b113bb.scn
+2026-11-29T17:58:47.3659251Z Loading resource: res://assets/kart/scenery/models/palme.glb
+2026-11-29T17:58:47.3660121Z Loading resource: res://.godot/imported/palme.glb-19ebc1560f1a4c7c95fad24746b113bb.scn
+2026-11-29T17:58:47.3664957Z Loading resource: res://assets/kart/scenery/models/palme.glb
+2026-11-29T17:58:47.3668462Z Loading resource: res://.godot/imported/palme.glb-19ebc1560f1a4c7c95fad24746b113bb.scn
+2026-11-29T17:58:47.3675036Z Loading resource: res://assets/kart/scenery/models/laubbaum_b.glb
+2026-11-29T17:58:47.3676608Z Loading resource: res://.godot/imported/laubbaum_b.glb-4597808c8c7a135bee1ac46bed9f218f.scn
+2026-11-29T17:58:47.3686960Z Loading resource: res://assets/kart/scenery/models/laubbaum_b.glb
+2026-11-29T17:58:47.3688056Z Loading resource: res://.godot/imported/laubbaum_b.glb-4597808c8c7a135bee1ac46bed9f218f.scn
+2026-11-29T17:58:47.3693254Z Loading resource: res://assets/kart/scenery/models/laubbaum_b.glb
+2026-11-29T17:58:47.3694188Z Loading resource: res://.godot/imported/laubbaum_b.glb-4597808c8c7a135bee1ac46bed9f218f.scn
+2026-11-29T17:58:47.3702844Z Loading resource: res://assets/kart/scenery/models/wiese.glb
+2026-11-29T17:58:47.3703708Z Loading resource: res://.godot/imported/wiese.glb-1113b2a024a010c2ef0b02c08883a017.scn
+2026-11-29T17:58:47.3713047Z Loading resource: res://assets/kart/scenery/models/busch.glb
+2026-11-29T17:58:47.3714155Z Loading resource: res://.godot/imported/busch.glb-3bfe2ea3493d9af3630ca410e80f873b.scn
+2026-11-29T17:58:47.3719850Z Loading resource: res://assets/kart/scenery/models/busch.glb
+2026-11-29T17:58:47.3720704Z Loading resource: res://.godot/imported/busch.glb-3bfe2ea3493d9af3630ca410e80f873b.scn
+2026-11-29T17:58:47.3725051Z Loading resource: res://assets/kart/scenery/models/busch.glb
+2026-11-29T17:58:47.3725909Z Loading resource: res://.godot/imported/busch.glb-3bfe2ea3493d9af3630ca410e80f873b.scn
+2026-11-29T17:58:47.3733422Z Loading resource: res://assets/kart/scenery/models/fels_flach.glb
+2026-11-29T17:58:47.3734514Z Loading resource: res://.godot/imported/fels_flach.glb-2ed6b7179100be9faa79b7585db8027f.scn
+2026-11-29T17:58:47.3740496Z Loading resource: res://assets/kart/scenery/models/fels_flach.glb
+2026-11-29T17:58:47.3741627Z Loading resource: res://.godot/imported/fels_flach.glb-2ed6b7179100be9faa79b7585db8027f.scn
+2026-11-29T17:58:47.3746309Z Loading resource: res://assets/kart/scenery/models/fels_flach.glb
+2026-11-29T17:58:47.3747586Z Loading resource: res://.godot/imported/fels_flach.glb-2ed6b7179100be9faa79b7585db8027f.scn
+2026-11-29T17:58:47.3753490Z Loading resource: res://assets/kart/scenery/models/busch_bluehend.glb
+2026-11-29T17:58:47.3754753Z Loading resource: res://.godot/imported/busch_bluehend.glb-733a404980ad9f51aa031444d495547b.scn
+2026-11-29T17:58:47.3760237Z Loading resource: res://assets/kart/scenery/models/busch_bluehend.glb
+2026-11-29T17:58:47.3761641Z Loading resource: res://.godot/imported/busch_bluehend.glb-733a404980ad9f51aa031444d495547b.scn
+2026-11-29T17:58:47.3764842Z Loading resource: res://assets/kart/scenery/models/busch_bluehend.glb
+2026-11-29T17:58:47.3770741Z Loading resource: res://.godot/imported/busch_bluehend.glb-733a404980ad9f51aa031444d495547b.scn
+2026-11-29T17:58:47.3814093Z Loading resource: res://assets/kart/scenery/textures/lamp_albedo.png
+2026-11-29T17:58:47.3815106Z Loading resource: res://.godot/imported/lamp_albedo.png-1c85dbe3324bcd4ef33dbe363dac93dc.ctex
+2026-11-29T17:58:47.3847367Z Loading resource: res://assets/kart/scenery/models/leuchte_hafen.glb
+2026-11-29T17:58:47.3848361Z Loading resource: res://.godot/imported/leuchte_hafen.glb-39855f2980d5cfcb71564cdd1fcd1f47.scn
+2026-11-29T17:58:47.3858127Z Loading resource: res://assets/kart/scenery/models/leuchte_hafen.glb
+2026-11-29T17:58:47.3859409Z Loading resource: res://.godot/imported/leuchte_hafen.glb-39855f2980d5cfcb71564cdd1fcd1f47.scn
+2026-11-29T17:58:47.3865806Z Loading resource: res://assets/kart/scenery/models/leuchte_hafen.glb
+2026-11-29T17:58:47.3867323Z Loading resource: res://.godot/imported/leuchte_hafen.glb-39855f2980d5cfcb71564cdd1fcd1f47.scn
+2026-11-29T17:58:47.7264043Z Loading resource: res://assets/kart/production/drivers/lion/driver.glb
+2026-11-29T17:58:47.7264763Z Loading resource: res://.godot/imported/driver.glb-5bcf99718af49a8703f5649aa78dc257.scn
+2026-11-29T17:58:47.7592283Z Loading resource: res://assets/kart/production/drivers/owl/driver.glb
+2026-11-29T17:58:47.7593119Z Loading resource: res://.godot/imported/driver.glb-b00e2e3eaf351643721724e38611b669.scn
+2026-11-29T17:58:47.7930977Z Loading resource: res://assets/kart/production/drivers/rabbit/driver.glb
+2026-11-29T17:58:47.7931923Z Loading resource: res://.godot/imported/driver.glb-1b2201130c2af872080c8286561dd2df.scn
+2026-11-29T17:58:47.8251924Z Loading resource: res://assets/kart/production/drivers/squirrel/driver.glb
+2026-11-29T17:58:47.8252779Z Loading resource: res://.godot/imported/driver.glb-20fdbd3cadb3b969b07059b9f59ce3e8.scn
+2026-11-29T17:58:47.8575830Z Loading resource: res://assets/kart/production/drivers/turtle/driver.glb
+2026-11-29T17:58:47.8576634Z Loading resource: res://.godot/imported/driver.glb-f3c04bbf7aab7e028bc76f7b2c760288.scn
+2026-11-29T17:58:47.8884171Z Loading resource: res://assets/kart/production/drivers/frog/driver.glb
+2026-11-29T17:58:47.8885047Z Loading resource: res://.godot/imported/driver.glb-8a911db1dd6575a4f908b9883ecc811e.scn
+2026-11-29T17:58:47.9189007Z Loading resource: res://assets/kart/production/drivers/otter/driver.glb
+2026-11-29T17:58:47.9190504Z Loading resource: res://.godot/imported/driver.glb-10bb0b10e504c28c875e72da4093ca37.scn
+2026-11-29T17:58:47.9511493Z Loading resource: res://assets/kart/production/drivers/badger/driver.glb
+2026-11-29T17:58:47.9512475Z Loading resource: res://.godot/imported/driver.glb-2565aaebc06e1b741026e949f5d0cd5d.scn
+2026-11-29T17:58:47.9828399Z Loading resource: res://assets/kart/production/drivers/cat/driver.glb
+2026-11-29T17:58:47.9829390Z Loading resource: res://.godot/imported/driver.glb-b654042e9001f1c2209ef7adf9c2ebc5.scn
+2026-11-29T17:58:48.0154761Z Loading resource: res://assets/audio/kart/motors/comet_body.wav
+2026-11-29T17:58:48.0155942Z Loading resource: res://.godot/imported/comet_body.wav-6ff3c4314e241bcfea7b267f1922d335.sample
+2026-11-29T17:58:48.0159302Z Loading resource: res://assets/audio/kart/motors/comet_load.wav
+2026-11-29T17:58:48.0160217Z Loading resource: res://.godot/imported/comet_load.wav-1a6540934c124f0cedbc0c668d038a73.sample
+2026-11-29T17:58:48.0164453Z Loading resource: res://assets/audio/kart/motors/gear_up.wav
+2026-11-29T17:58:48.0165681Z Loading resource: res://.godot/imported/gear_up.wav-2f9f909f87d2802fa95e20b6efc5a9ee.sample
+2026-11-29T17:58:48.0167654Z Loading resource: res://assets/audio/kart/motors/gear_down.wav
+2026-11-29T17:58:48.0168799Z Loading resource: res://.godot/imported/gear_down.wav-edf18a16303b03a5403037dac97556ac.sample
+2026-11-29T17:58:48.0182768Z Loading resource: res://scripts/games/kart_items/ext/effects/thunder_star.gd
+2026-11-29T17:58:48.0349796Z Loading resource: res://scripts/games/kart_items/ext/effects/frost_crystal.gd
+2026-11-29T17:58:48.0477934Z Loading resource: res://scripts/games/kart_items/ext/effects/fire_meteor.gd
+2026-11-29T17:58:48.0630596Z Loading resource: res://scripts/games/kart_items/ext/effects/star_fortress.gd
+2026-11-29T17:58:48.0748251Z Loading resource: res://scripts/games/kart_items/ext/effects/whirlwind.gd
+2026-11-29T17:58:48.0883380Z Loading resource: res://scripts/games/kart_items/ext/effects/gravity_wave.gd
+2026-11-29T17:58:48.0986090Z Loading resource: res://scripts/games/kart_items/ext/effects/star_decoy.gd
+2026-11-29T17:58:48.1040052Z Loading resource: res://assets/shaders/kart_holo_decoy.gdshader
+2026-11-29T17:58:48.1085308Z Loading resource: res://scripts/games/kart_items/ext/effects/turbo_xl.gd
+2026-11-29T17:58:48.1198000Z Loading resource: res://scripts/games/kart_items/ext/effects/arc_trap.gd
+2026-11-29T17:58:48.1342836Z Loading resource: res://scripts/games/kart_items/ext/effects/time_bloom.gd
+2026-11-29T17:58:48.1545856Z Loading resource: res://assets/kart/items/models/lumo_rocket_pod.glb
+2026-11-29T17:58:48.1546795Z Loading resource: res://.godot/imported/lumo_rocket_pod.glb-d238556cb40949cfb4a1240973a0f4a5.scn
+2026-11-29T17:58:48.1552673Z Loading resource: res://assets/kart/items/models/lumo_star_rocket.glb
+2026-11-29T17:58:48.1553707Z Loading resource: res://.godot/imported/lumo_star_rocket.glb-ded9a8cfc84240439f32c2176a2e54d0.scn
+2026-11-29T17:58:48.1579749Z Loading resource: res://assets/audio/kart/music_refresh/coast.ogg
+2026-11-29T17:58:48.1580927Z Loading resource: res://.godot/imported/coast.ogg-d7adf0ab291cd9b85db26db87e31a7d1.oggvorbisstr
+2026-11-29T17:58:48.1749202Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T17:58:48.1761448Z Loading resource: res://assets/kart/controls/rendered/stick_base.webp
+2026-11-29T17:58:48.1768683Z Loading resource: res://.godot/imported/stick_base.webp-712cf0b514a0828c389ebd48b2814636.ctex
+2026-11-29T17:58:48.1784391Z Loading resource: res://assets/kart/controls/rendered/stick_base_disabled.webp
+2026-11-29T17:58:48.1785469Z Loading resource: res://.godot/imported/stick_base_disabled.webp-8b761afc1a2af0cbb1e1e38437941709.ctex
+2026-11-29T17:58:48.1803552Z Loading resource: res://assets/kart/controls/rendered/stick_knob_normal.webp
+2026-11-29T17:58:48.1804841Z Loading resource: res://.godot/imported/stick_knob_normal.webp-b072235ca0cb88f9831653464efa3d9e.ctex
+2026-11-29T17:58:48.1824476Z Loading resource: res://assets/kart/controls/rendered/stick_knob_pressed.webp
+2026-11-29T17:58:48.1825816Z Loading resource: res://.godot/imported/stick_knob_pressed.webp-41fe457824d0373b078a095a221e429b.ctex
+2026-11-29T17:58:48.1845317Z Loading resource: res://assets/kart/controls/rendered/gas_normal.webp
+2026-11-29T17:58:48.1846460Z Loading resource: res://.godot/imported/gas_normal.webp-7d4743283f853fd7dabf42f954863325.ctex
+2026-11-29T17:58:48.1880809Z Loading resource: res://assets/kart/controls/rendered/brake_normal.webp
+2026-11-29T17:58:48.1881837Z Loading resource: res://.godot/imported/brake_normal.webp-48454dddbd3de51942115ec6a7d9a069.ctex
+2026-11-29T17:58:48.1916283Z Loading resource: res://assets/kart/controls/rendered/drift_normal.webp
+2026-11-29T17:58:48.1917485Z Loading resource: res://.godot/imported/drift_normal.webp-6963841ff300aeebc7ef9bbb41efcab5.ctex
+2026-11-29T17:58:48.1952646Z Loading resource: res://assets/kart/controls/rendered/boost_normal.webp
+2026-11-29T17:58:48.1953675Z Loading resource: res://.godot/imported/boost_normal.webp-0c4d9f07fb73f39c47675e67c06ec801.ctex
+2026-11-29T17:58:48.1986589Z Loading resource: res://assets/kart/controls/rendered/item_normal.webp
+2026-11-29T17:58:48.1987787Z Loading resource: res://.godot/imported/item_normal.webp-60d35c610387c8d21b055e20c43c4551.ctex
+2026-11-29T17:58:48.2038425Z Loading resource: res://assets/kart/details/models/kart_detail_props.glb
+2026-11-29T17:58:48.2039445Z Loading resource: res://.godot/imported/kart_detail_props.glb-44afebb9999b1ab1cefed6d5ce2fd917.scn
+2026-11-29T17:58:48.2834578Z Loading resource: res://assets/shaders/kart_detail_props.gdshader
+2026-11-29T17:58:48.2907811Z Loading resource: res://assets/kart/details/textures/kart_detail_banner_atlas.png
+2026-11-29T17:58:48.2909156Z Loading resource: res://.godot/imported/kart_detail_banner_atlas.png-82bb889317f15e8cb24a460e55451a6f.ctex
+2026-11-29T17:58:48.2975116Z Loading resource: res://assets/shaders/kart_detail_decal.gdshader
+2026-11-29T17:58:48.2981139Z Loading resource: res://assets/kart/details/textures/kart_detail_wear_atlas.png
+2026-11-29T17:58:48.2982537Z Loading resource: res://.godot/imported/kart_detail_wear_atlas.png-ceec18f7e6c5e3eb585709e8a2db67a1.ctex
+2026-11-29T17:58:48.3151806Z Loading resource: res://assets/shaders/kart_detail_glow.gdshader
+2026-11-29T17:58:48.3213522Z [KartDetail] sonnenhafen medium {"facade":0,"facade_skips":{"boxes":10245,"dark":0,"distance":130,"size":10113,"tilt":2},"life":70,"light":44,"props":66,"scenery_skips":25,"stage":20,"triangles":{"banner":20,"decal":356,"glow":1516,"props":82812},"wear":178} 119 ms
+2026-11-29T17:59:32.2960187Z [PrecisionCapture] saved /home/runner/work/lumo-godot/lumo-godot/exports/native-proof/precision/01_loop_runup_overview.png
+2026-11-29T17:59:35.9058419Z [PrecisionCapture] saved /home/runner/work/lumo-godot/lumo-godot/exports/native-proof/precision/02_loop_exit_to_ramp.png
+2026-11-29T17:59:37.6306508Z [PrecisionCapture] saved /home/runner/work/lumo-godot/lumo-godot/exports/native-proof/precision/03_ramp_gap_landing_side.png
+2026-11-29T17:59:37.6331039Z Loading resource: res://assets/audio/kart/fx/wind.ogg
+2026-11-29T17:59:37.6332375Z Loading resource: res://.godot/imported/wind.ogg-4f711c6a75f089905ffbcbb671107c34.oggvorbisstr
+2026-11-29T17:59:37.6768932Z [PrecisionCapture] 04_hint_red_gib_gas: 12.0 m/s -> Gib Gas! (predicted 10.1 m)
+2026-11-29T17:59:37.6833209Z Loading resource: res://assets/kart/ui3d/icon_star_gold.webp
+2026-11-29T17:59:37.6834185Z Loading resource: res://.godot/imported/icon_star_gold.webp-bac501b899804aebdc8638cd1d2c638c.ctex
+2026-11-29T17:59:37.6853171Z Loading resource: res://assets/kart/controls/rendered/boost_ready.webp
+2026-11-29T17:59:37.6854208Z Loading resource: res://.godot/imported/boost_ready.webp-5a402b2dbdea494df3aac10da13fafc3.ctex
+2026-11-29T17:59:37.6874534Z Loading resource: res://assets/kart/controls/rendered/item_disabled.webp
+2026-11-29T17:59:37.6875787Z Loading resource: res://.godot/imported/item_disabled.webp-076c3e76d1f7c6cf1bb3c50f4bd1058e.ctex
+2026-11-29T17:59:40.8867913Z [PrecisionCapture] saved /home/runner/work/lumo-godot/lumo-godot/exports/native-proof/precision/04_hint_red_gib_gas.png
+2026-11-29T17:59:40.9336292Z [PrecisionCapture] 05_hint_green_tempo_passt: 22.0 m/s -> Tempo passt! (predicted 22.7 m)
+2026-11-29T17:59:43.9968128Z [PrecisionCapture] saved /home/runner/work/lumo-godot/lumo-godot/exports/native-proof/precision/05_hint_green_tempo_passt.png
+2026-11-29T17:59:44.0412429Z [PrecisionCapture] 06_hint_orange_etwas_bremsen: 30.0 m/s -> Etwas bremsen! (predicted 36.1 m)
+2026-11-29T17:59:46.9546707Z [PrecisionCapture] saved /home/runner/work/lumo-godot/lumo-godot/exports/native-proof/precision/06_hint_orange_etwas_bremsen.png
+2026-11-29T17:59:50.1666973Z [PrecisionCapture] saved /home/runner/work/lumo-godot/lumo-godot/exports/native-proof/precision/07_midair_over_gap_chase.png
+2026-11-29T17:59:53.7470834Z [PrecisionCapture] saved /home/runner/work/lumo-godot/lumo-godot/exports/native-proof/precision/08_midair_over_gap_side.png
+2026-11-29T17:59:53.7718094Z Loading resource: res://assets/audio/kart/drift.ogg
+2026-11-29T17:59:53.7719324Z Loading resource: res://.godot/imported/drift.ogg-b90a535d4ac4aeeed2cb35df5da7f43d.oggvorbisstr
+2026-11-29T17:59:53.7730687Z Loading resource: res://assets/audio/kart/fx/land_thump.ogg
+2026-11-29T17:59:53.7731788Z Loading resource: res://.godot/imported/land_thump.ogg-f41fd9b7bb821cc21fcd87cada7a74be.oggvorbisstr
+2026-11-29T17:59:53.7745166Z Loading resource: res://assets/audio/kart/fx/whoosh.ogg
+2026-11-29T17:59:53.7746460Z Loading resource: res://.godot/imported/whoosh.ogg-6ee9ca7758513338a2d9a890bce60f91.oggvorbisstr
+2026-11-29T17:59:53.7755504Z Loading resource: res://assets/audio/kart/fx/turbo.ogg
+2026-11-29T17:59:53.7756602Z Loading resource: res://.godot/imported/turbo.ogg-1cf3ecf32c69f4d508484c159da0f950.oggvorbisstr
+2026-11-29T17:59:53.7806786Z [PrecisionCapture] landing: ziel after 19.77 m
+2026-11-29T17:59:58.3955572Z [PrecisionCapture] saved /home/runner/work/lumo-godot/lumo-godot/exports/native-proof/precision/09_landing_in_zone.png
+2026-11-29T18:00:01.8269637Z [PrecisionCapture] saved /home/runner/work/lumo-godot/lumo-godot/exports/native-proof/precision/10_too_slow_falls_into_gap.png
+2026-11-29T18:00:01.8813162Z [PrecisionCapture] released 9 audio streams
+2026-11-29T18:00:01.8813637Z [PrecisionCapture] PASS: 10 frames
+2026-11-29T18:00:02.1455680Z XR: Clearing primary interface
+2026-11-29T18:00:02.1456190Z XR: Removed interface "Native mobile"
+2026-11-29T18:00:02.1456669Z XR: Removed interface "OpenXR"
+2026-11-29T18:00:02.1457362Z Accessibility: window 0 adapter destroyed.
+2026-11-29T18:00:02.3212680Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T18:00:02.3212998Z with:
+2026-11-29T18:00:02.3213225Z   name: lumo-native-precision-46292064023
+2026-11-29T18:00:02.3213586Z   path: exports/native-proof/
+exports/creative-build/
+
+2026-11-29T18:00:02.3213901Z   retention-days: 60
+2026-11-29T18:00:02.3214120Z   if-no-files-found: error
+2026-11-29T18:00:02.3214348Z   compression-level: 6
+2026-11-29T18:00:02.3214559Z   overwrite: false
+2026-11-29T18:00:02.3214768Z   include-hidden-files: false
+2026-11-29T18:00:02.3214993Z env:
+2026-11-29T18:00:02.3215176Z   LIBGL_ALWAYS_SOFTWARE: 1
+2026-11-29T18:00:02.3215388Z ##[endgroup]
+2026-11-29T18:00:02.4877893Z (node:3758) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T18:00:02.4879133Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T18:00:02.4957507Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-29T18:00:02.4960264Z The least common ancestor is /home/runner/work/lumo-godot/lumo-godot/exports. This will be the root directory of the artifact
+2026-11-29T18:00:02.4961071Z With the provided path, there will be 14 files uploaded
+2026-11-29T18:00:02.4965634Z Artifact name is valid!
+2026-11-29T18:00:02.4966313Z Root directory input is valid!
+2026-11-29T18:00:02.8008716Z Beginning upload of artifact content to blob storage
+2026-11-29T18:00:03.0954479Z (node:3758) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T18:00:03.5967778Z Uploaded bytes 8388608
+2026-11-29T18:00:03.6375182Z Uploaded bytes 8505376
+2026-11-29T18:00:03.6791593Z Finished uploading artifact content to blob storage!
+2026-11-29T18:00:03.6793116Z SHA256 digest of uploaded artifact zip is bd68ccd4dca705f269b303f3b49612b56904203ef2db988878e05cf594223ccc
+2026-11-29T18:00:03.6795870Z Finalizing artifact upload
+2026-11-29T18:00:04.0235515Z Artifact lumo-native-precision-46292064023.zip successfully finalized. Artifact ID 15323145703
+2026-11-29T18:00:04.0236703Z Artifact lumo-native-precision-46292064023 has been successfully uploaded! Final size is 8505376 bytes. Artifact ID is 15323145703
+2026-11-29T18:00:04.0243288Z Artifact download URL: https://github.com/Ullmann27/lumo-godot/actions/runs/46292064023/artifacts/15323145703
+2026-11-29T18:00:04.0541942Z Post job cleanup.
+2026-11-29T18:00:04.1402079Z [command]/usr/bin/git version
+2026-11-29T18:00:04.1440407Z git version 2.56.1
+2026-11-29T18:00:04.1479762Z Temporarily overriding HOME='/home/runner/work/_temp/97d0d00a-bc4d-4e77-abc7-287bf79b7044' before making global git config changes
+2026-11-29T18:00:04.1481469Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T18:00:04.1485533Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lumo-godot/lumo-godot
+2026-11-29T18:00:04.1523662Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T18:00:04.1556648Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T18:00:04.1836504Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T18:00:04.1870040Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T18:00:04.2144560Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T18:00:04.2177375Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T18:00:04.2603338Z Cleaning up orphan processes
+2026-11-29T18:00:04.3069973Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

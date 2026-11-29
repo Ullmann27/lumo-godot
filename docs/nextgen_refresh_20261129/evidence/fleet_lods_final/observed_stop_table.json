@@ -1,0 +1,595 @@
+{
+  "schema_version": 1,
+  "scope": "Measured stopping table and real Godot4.6.3 shell counts; product caps and full fleet rendering remain separate decisions",
+  "result": "passed_measured_triangle_and_vertex_ordering",
+  "normal_bound": "Each final face/corner uses unchanged cos(45degrees)-1e-6 float32 validation; exact rounded angle is not claimed",
+  "source_manifest_sha256": "763df5822780b995ceff8b87d927341374141fb3aa8b3a3d6dda4add49c25f31",
+  "engine": {
+    "build": "official",
+    "hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+    "hex": 263683,
+    "major": 4,
+    "minor": 6,
+    "patch": 3,
+    "status": "stable",
+    "string": "4.6.3-stable (official)",
+    "timestamp": 0
+  },
+  "lod1_error_policy": {
+    "blitz": 0.0018,
+    "boru_rally": 0.0018,
+    "comet": 0.001,
+    "gecko_velo": 0.0018,
+    "glider": 0.001,
+    "iva_aurora": 0.0018,
+    "koloss": 0.0018,
+    "nala_comet": 0.0018,
+    "noa_tide": 0.0018,
+    "phantom": 0.001,
+    "stella": 0.001,
+    "terra": 0.0018,
+    "turbo": 0.001,
+    "zuri_volt": 0.0018
+  },
+  "lod2_combined_qem_cap": 0.002,
+  "guards": [
+    "exact source POSITION+UV corners",
+    "source chart orientation and bounded coverage",
+    "geometric link condition",
+    "exact source boundary/known duplicate/nonmanifold sets and component count",
+    "Glider92 geometric position locks across all UV wedges",
+    "disjoint connected bounded final-geometry normal fans",
+    "strict source>LOD1>LOD2 triangles and real imported vertices",
+    "no new textures or materials"
+  ],
+  "limitations": [
+    "QEM is not a Hausdorff or clearance guarantee",
+    "Local Glider rays and512 samples are not global thin-skin acceptance",
+    "Phantom source has one independently certified1.5537027920685385e-10 UV overlap; chart intersection sums carry this bounded original limitation",
+    "Whole-fleet Godot multiple views and Android acceptance are still required"
+  ],
+  "models": [
+    {
+      "model": "blitz",
+      "source_sha256": "90bb0b38c788c32b5ec7169df12a08d898eb09c09dd8a0cb5bfe7165a025860f",
+      "source_triangles": 18961,
+      "source_exported_vertices": 15894,
+      "source_godot_shell_vertices": 15894,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 10789,
+          "exported_vertices": 14163,
+          "godot_shell_vertices": 14163,
+          "bytes": 519064,
+          "sha256": "c486675fdccde167d69be8bd82be8481d23dc14b503c8b6f54c25f712f460f0c",
+          "combined_qem_cap": 0.0018,
+          "combined_qem_measured_error": 0.0017925126012414694,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-8e9z_x66/blitz_10789.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 10559,
+          "exported_vertices": 13959,
+          "godot_shell_vertices": 13959,
+          "bytes": 511156,
+          "sha256": "6578c398335280517d0e5ffa5bb2adcb814acebc4ae68fa953ab6c563893af8d",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.0019693400245159864,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/blitz_10559_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    },
+    {
+      "model": "boru_rally",
+      "source_sha256": "f5bffd23d3a95dbe002fccca5c1f0a591f2efb28d0957e48201661273a0bb107",
+      "source_triangles": 18964,
+      "source_exported_vertices": 17216,
+      "source_godot_shell_vertices": 17216,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 12334,
+          "exported_vertices": 15745,
+          "godot_shell_vertices": 15745,
+          "bytes": 578952,
+          "sha256": "67468f71a05a7130780be2b3d9f4928037e7a441315979e83fd891a61241d6dd",
+          "combined_qem_cap": 0.0018,
+          "combined_qem_measured_error": 0.0017943124985322356,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-8e9z_x66/boru_rally_12334.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 12038,
+          "exported_vertices": 15519,
+          "godot_shell_vertices": 15519,
+          "bytes": 569944,
+          "sha256": "b63afd1db214eb2756c95951e26410eb265c1c8860364679e6f68e074f6efed0",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.001999717438593507,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/boru_rally_12038_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    },
+    {
+      "model": "comet",
+      "source_sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+      "source_triangles": 19053,
+      "source_exported_vertices": 15858,
+      "source_godot_shell_vertices": 15858,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 13579,
+          "exported_vertices": 15161,
+          "godot_shell_vertices": 15161,
+          "bytes": 567740,
+          "sha256": "edf7e2a74cb3498f75c98813921bac2f4fa63ae5a09a6c2cec66885416ef9d1a",
+          "combined_qem_cap": 0.001,
+          "combined_qem_measured_error": 0.0009915725095197558,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-3v0pagnb/comet_13579.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 10775,
+          "exported_vertices": 13321,
+          "godot_shell_vertices": 13321,
+          "bytes": 492036,
+          "sha256": "b21c941ac5eea95d4410a613d3d8636fd2edf686b7db3c9dd99aa1f623955fd8",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.0019871722906827927,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/comet_10775_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    },
+    {
+      "model": "gecko_velo",
+      "source_sha256": "a939ce258d2a4774f1337c5050df291e616abce5eae4521b363e8bde028fbc13",
+      "source_triangles": 19129,
+      "source_exported_vertices": 15408,
+      "source_godot_shell_vertices": 15408,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11423,
+          "exported_vertices": 13847,
+          "godot_shell_vertices": 13847,
+          "bytes": 512756,
+          "sha256": "4d3d65927b8801fe28c11d2d61e6be75def4562d0260ac67573b7f1af342fcc2",
+          "combined_qem_cap": 0.0018,
+          "combined_qem_measured_error": 0.0017940138932317495,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-8e9z_x66/gecko_velo_11423.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 11093,
+          "exported_vertices": 13594,
+          "godot_shell_vertices": 13594,
+          "bytes": 502680,
+          "sha256": "dbcfc39d5b0013abe5389602b444c3e6d76ee126809db6eadb48b9d892c5510a",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.0019530835561454296,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/gecko_velo_11093_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    },
+    {
+      "model": "glider",
+      "source_sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+      "source_triangles": 18624,
+      "source_exported_vertices": 13973,
+      "source_godot_shell_vertices": 13973,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11790,
+          "exported_vertices": 12583,
+          "godot_shell_vertices": 12583,
+          "bytes": 474508,
+          "sha256": "c72b451c3f9908b82a7206442d20b5f5c36fd33de960ad0d917cc63c374014ef",
+          "combined_qem_cap": 0.001,
+          "combined_qem_measured_error": 0.0009983518393710256,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-3v0pagnb/glider_11790.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 8814,
+          "exported_vertices": 10542,
+          "godot_shell_vertices": 10542,
+          "bytes": 391340,
+          "sha256": "2372a8194e521e31309b59e11cfb471957e636d701d579cb57ea65ff2c6777a7",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.001998334424570203,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/glider_8814_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    },
+    {
+      "model": "iva_aurora",
+      "source_sha256": "adf80a9760556277ce334ebe7e210926fef0cc9576eba6a8ba3b54a21c57451c",
+      "source_triangles": 19015,
+      "source_exported_vertices": 16015,
+      "source_godot_shell_vertices": 16015,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11229,
+          "exported_vertices": 14276,
+          "godot_shell_vertices": 14276,
+          "bytes": 525320,
+          "sha256": "199beb9708e012ebd5f5df74594b744d9ef9385f3b43f4d1382a9b4e885c1422",
+          "combined_qem_cap": 0.0018,
+          "combined_qem_measured_error": 0.001793925417587161,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-8e9z_x66/iva_aurora_11229.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 10973,
+          "exported_vertices": 14108,
+          "godot_shell_vertices": 14108,
+          "bytes": 518408,
+          "sha256": "f55edc0204c04a85ee9e029cf788e2ae8b89a090298c5e3966e4d4cb7b3de210",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.0019989919383078814,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/iva_aurora_10973_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    },
+    {
+      "model": "koloss",
+      "source_sha256": "9f2a475faed1f2dbac01254508ae5f6ed6c9c373828341caa72cc79cefbdae1a",
+      "source_triangles": 18899,
+      "source_exported_vertices": 15508,
+      "source_godot_shell_vertices": 15508,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 12447,
+          "exported_vertices": 13812,
+          "godot_shell_vertices": 13812,
+          "bytes": 517776,
+          "sha256": "6a9d59496b7e0a90fae5cb0b288c8d3e84f9fdb50d91623e5477ea2b0c003933",
+          "combined_qem_cap": 0.0018,
+          "combined_qem_measured_error": 0.0017972569912672043,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-8e9z_x66/koloss_12447.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 11973,
+          "exported_vertices": 13514,
+          "godot_shell_vertices": 13514,
+          "bytes": 505396,
+          "sha256": "fcdc5d960cb6c7e25eb1e4f0f81a65686d80e1f696b4dd585fe6703e8163a019",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.001996090169996023,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/koloss_11973_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    },
+    {
+      "model": "nala_comet",
+      "source_sha256": "bf1891545681b6ae1ce368de2f4a2837fe0145f511fdf4bdcdd6c2192779f99f",
+      "source_triangles": 19070,
+      "source_exported_vertices": 15507,
+      "source_godot_shell_vertices": 15507,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11944,
+          "exported_vertices": 15035,
+          "godot_shell_vertices": 15035,
+          "bytes": 553896,
+          "sha256": "1cbb80f126cf981c2a1e97361c069f0163dab4a4c6e663cfa4716ca1ed165a57",
+          "combined_qem_cap": 0.0018,
+          "combined_qem_measured_error": 0.0017938066739588976,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-8e9z_x66/nala_comet_11944.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 11560,
+          "exported_vertices": 14757,
+          "godot_shell_vertices": 14757,
+          "bytes": 542696,
+          "sha256": "d0332de667e7c9fe218197cb56fd39d2db8d8e35ea96b85fb7eb42076c7507fa",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.001993789803236723,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/nala_comet_11560_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    },
+    {
+      "model": "noa_tide",
+      "source_sha256": "06bb5b26551146fc82b4decb47cee26948765e4a43d2ca8004255209a1126d1d",
+      "source_triangles": 19205,
+      "source_exported_vertices": 15361,
+      "source_godot_shell_vertices": 15361,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11299,
+          "exported_vertices": 14596,
+          "godot_shell_vertices": 14596,
+          "bytes": 535980,
+          "sha256": "0f190f1cc6db8ea19feccb7cbbfbcc919be35efb499ecbb038483cbf3a28226a",
+          "combined_qem_cap": 0.0018,
+          "combined_qem_measured_error": 0.0017940583638846874,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-8e9z_x66/noa_tide_11299.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 10969,
+          "exported_vertices": 14364,
+          "godot_shell_vertices": 14364,
+          "bytes": 526576,
+          "sha256": "e32995a6d41611c7a03278ab2251283ba7ee6d084901b28fd39bf9f669221ffd",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.0019973511807620525,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/noa_tide_10969_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    },
+    {
+      "model": "phantom",
+      "source_sha256": "6b1bdb9e2d9348719ebb30a866bb8f40daeba8f2f4a89ca9f3fb73cd1b8f6a8d",
+      "source_triangles": 19123,
+      "source_exported_vertices": 15498,
+      "source_godot_shell_vertices": 15498,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 13087,
+          "exported_vertices": 14652,
+          "godot_shell_vertices": 14652,
+          "bytes": 548500,
+          "sha256": "14448a7edf70b33b89a5ce1bb39f35f300ec68831fa038785a92cb2083ea52ec",
+          "combined_qem_cap": 0.001,
+          "combined_qem_measured_error": 0.0009988333331421018,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-3v0pagnb/phantom_13087.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 10449,
+          "exported_vertices": 12863,
+          "godot_shell_vertices": 12863,
+          "bytes": 475424,
+          "sha256": "8198184353f52cb354b272df502a43f35b21665293206a6a5a923799f4d2c06f",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.0019509965786710382,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/phantom_10449_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    },
+    {
+      "model": "stella",
+      "source_sha256": "ea9cd38d226a3d8394fb7156b9bf980d5d64585adf112e7dd067ed14c92d2ab0",
+      "source_triangles": 19100,
+      "source_exported_vertices": 15052,
+      "source_godot_shell_vertices": 15052,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 12916,
+          "exported_vertices": 14501,
+          "godot_shell_vertices": 14501,
+          "bytes": 542640,
+          "sha256": "771d6b36c692a8ca773f8f656415b798214bfed149a96a0eb39e59ef6f73a29f",
+          "combined_qem_cap": 0.001,
+          "combined_qem_measured_error": 0.0009981876937672496,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-3v0pagnb/stella_12916.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 9736,
+          "exported_vertices": 12273,
+          "godot_shell_vertices": 12273,
+          "bytes": 452264,
+          "sha256": "5e1cd03dc214ab99320d758258e593a53f80ac49765afdf94e4ed430187b390f",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.001985518727451563,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/stella_9736_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    },
+    {
+      "model": "terra",
+      "source_sha256": "4ba213e5cb6a57f4eb7ccfc19f35f9a5a17053c80bee6fe9aabb424064edef28",
+      "source_triangles": 19083,
+      "source_exported_vertices": 14889,
+      "source_godot_shell_vertices": 14889,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11229,
+          "exported_vertices": 13833,
+          "godot_shell_vertices": 13833,
+          "bytes": 511140,
+          "sha256": "c4f0563d8b8dfabd31abe5670b90b5de599f457b9f5f223eac2973d4c43f7686",
+          "combined_qem_cap": 0.0018,
+          "combined_qem_measured_error": 0.0017940212273970246,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-8e9z_x66/terra_11229.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 10849,
+          "exported_vertices": 13514,
+          "godot_shell_vertices": 13514,
+          "bytes": 498652,
+          "sha256": "1e67f242c2d275666eb58ef393468a49e09a25555477f2e1ed752d97295bedb7",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.0019745510071516037,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/terra_10849_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    },
+    {
+      "model": "turbo",
+      "source_sha256": "67ab2519fab0fdc080af68efcb269d50332bb0398a233e06fab48e2f44ce0f13",
+      "source_triangles": 18976,
+      "source_exported_vertices": 14447,
+      "source_godot_shell_vertices": 14447,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11592,
+          "exported_vertices": 12407,
+          "godot_shell_vertices": 12407,
+          "bytes": 467688,
+          "sha256": "d0f8738fdb3d7d22a6e826c7c17a4b547838cdbeb5af47ea4c9f73750f2c078c",
+          "combined_qem_cap": 0.001,
+          "combined_qem_measured_error": 0.0009764566784724593,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-3v0pagnb/turbo_11592.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 9094,
+          "exported_vertices": 10750,
+          "godot_shell_vertices": 10750,
+          "bytes": 399676,
+          "sha256": "d36b94153d85bb6c5cce70b79c4aad0da5916138bd5acf8a92b629ce60b1e273",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.0019902894273400307,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/turbo_9094_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    },
+    {
+      "model": "zuri_volt",
+      "source_sha256": "5a26928fa92938b38a6081251331e31f8700fbd235995d2e197a69ed0b7fe2c6",
+      "source_triangles": 17786,
+      "source_exported_vertices": 15309,
+      "source_godot_shell_vertices": 15309,
+      "source_auto_lods": 0,
+      "levels": [
+        {
+          "level": 1,
+          "triangles": 11202,
+          "exported_vertices": 14796,
+          "godot_shell_vertices": 14796,
+          "bytes": 541796,
+          "sha256": "be6c9f635b4c2a7a7664545675a1c5d7968c4a47a649b8db3258b9de6ef8c4a7",
+          "combined_qem_cap": 0.0018,
+          "combined_qem_measured_error": 0.0017939966637641191,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-8e9z_x66/zuri_volt_11202.glb"
+        },
+        {
+          "level": 2,
+          "triangles": 10920,
+          "exported_vertices": 14575,
+          "godot_shell_vertices": 14575,
+          "bytes": 533032,
+          "sha256": "9e12a41744fe91a593c66f2a1883e7ac29507199146bb32c4d699de11144c1a0",
+          "combined_qem_cap": 0.002,
+          "combined_qem_measured_error": 0.001953289145603776,
+          "uv_weight": 0.01,
+          "candidate_path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/zuri_volt_10920_shared_normals.glb"
+        }
+      ],
+      "strict_triangle_and_vertex_ordering": true
+    }
+  ],
+  "input_files": [
+    {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/shared_final_normals.py",
+      "bytes": 10082,
+      "sha256": "bfa9c7c67116f43288e685a36673b346529699c32652144878c66ca46264aac2"
+    },
+    {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/probe_all_original_atlas_lod1_final.py",
+      "bytes": 6802,
+      "sha256": "17033c4e0003503b19547327b28611d75ec580ac03568da6601049a56eac2bc9"
+    },
+    {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/all-original-atlas-lod1-final-report.json",
+      "bytes": 47218,
+      "sha256": "3f1e00f2f646363f2516774ff1e3a0c5107e311d3b8a7a367498dbd52d80b26a"
+    },
+    {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/all-original-atlas-e0.002-w0.01-vertices-report.json",
+      "bytes": 48699,
+      "sha256": "bc7c8a74ce2120153871782f365d34ec03ef1830edfda2794af0aeaa9caa36cb"
+    },
+    {
+      "path": "/tmp/lumo-lod-stops-godot-urdql_0i/inputs.json",
+      "bytes": 7604,
+      "sha256": "d97a62f2ea2e30533f93b442f68069be1acd90baefcfaf3f19be0d58a61dcdf0"
+    },
+    {
+      "path": "/tmp/lumo-lod-stops-godot-urdql_0i/measure.gd",
+      "bytes": 1829,
+      "sha256": "a3f063cd94889195011a1bcc7abce688a8301f6b2500ea82ccc3f937e59da1ad"
+    },
+    {
+      "path": "/tmp/lumo-lod-stops-godot-urdql_0i/import-final-policy.log",
+      "bytes": 6818,
+      "sha256": "71965324704dda62de62741d1aaf986130d2e8d55f978c842ed4e188732f31eb"
+    },
+    {
+      "path": "/tmp/lumo-lod-stops-godot-urdql_0i/measure-final-policy.log",
+      "bytes": 114,
+      "sha256": "6e5bc2cab328fe266309ebe2351155cc83073e03a4dbfa1e0e41be4791315b0a"
+    },
+    {
+      "path": "/tmp/lumo-lod-stops-godot-urdql_0i/godot-counts.json",
+      "bytes": 7317,
+      "sha256": "626ed835425f114bd3b3baaa1f3eb50bc195b6dd5e9e85f4b8e850db391d0b14"
+    },
+    {
+      "path": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/original-godot-vertex-counts.log",
+      "bytes": 5940,
+      "sha256": "dbabf8a3cb3e694c3687ebe6e14036dd7105b33c4c365d774c0db433ccee66e6"
+    }
+  ]
+}

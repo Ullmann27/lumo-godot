@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "upstream_repository": "https://github.com/zeux/meshoptimizer",
+  "upstream_tag": "v0.25",
+  "upstream_commit": "6daea4695c48338363b08022d2fb15deaef6ac09",
+  "license": "MIT; verbatim LICENSE.md",
+  "upstream_files": {
+    "meshoptimizer.h": {
+      "git_blob": "e7fb2fecfe02371b80dd8b3dc7cf18c39cd15fc5",
+      "bytes": 87147,
+      "sha256": "c896a6d31dae787202172098e560eeef7780519e5ca085cf1a03e3f07ef0bb8a"
+    },
+    "allocator.cpp": {
+      "git_blob": "6b6083da280b85ef2d1071a72ae58108b23de5ea",
+      "bytes": 552,
+      "sha256": "0bff407ee165d338026badacce8bd37320372cc687631a2a8054afa7147f1e26"
+    },
+    "simplifier.upstream.cpp": {
+      "git_blob": "f1effc38eae80a1d289a06ce72e26528c0b4016e",
+      "bytes": 101383,
+      "sha256": "a92aca2fa4a0e8e1aca91dbdd23b1c92a1ec2ff748a0827ce47cc8fb940477e8"
+    },
+    "LICENSE.md": {
+      "git_blob": "a5c3b1ccca7bbe958d17644bde2ec1fc6f14c19d",
+      "bytes": 1079,
+      "sha256": "e4a26033e3551fb2722888949fbb41e77aee628e8e8f04dcffeee301aa7e5634"
+    }
+  },
+  "local_simplifier": {
+    "path": "simplifier.cpp",
+    "bytes": 107580,
+    "sha256": "cfc9bd33488b37d3e16d8b29d7a8b14e3476fce9ddcad43ccd44aadda3d4a714",
+    "git_blob": "a998181212f12711f1ef6100ea6bbfe2ab02b6ab",
+    "changes": [
+      "Maintain separate UV wedge adjacency and reject inversions or new zero UV faces",
+      "Check paired seam wedges in both ranking directions and at the actual remapped collapse",
+      "Reject concave UV boundary expansion using remapped predecessor/successor",
+      "Enforce geometric edge link condition and reject new duplicate surviving faces",
+      "Keep upstream LockBorder and geometry-flip checks; no Permissive or Prune"
+    ]
+  },
+  "build": [
+    "g++",
+    "-std=c++11",
+    "-O2",
+    "-fPIC",
+    "-shared",
+    "simplifier.cpp",
+    "allocator.cpp",
+    "-o",
+    "libmeshopt.so"
+  ],
+  "dependency_scope": "Offline asset build only. No library, compiler, Python or network service is needed by the game runtime."
+}

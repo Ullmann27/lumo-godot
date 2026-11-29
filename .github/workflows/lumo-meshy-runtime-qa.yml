@@ -5,6 +5,9 @@ on:
     paths:
       - assets/kart/production/meshy/**
       - assets/kart/production/meshy_lods/**
+      - assets/kart/production/meshy_feedback/**
+      - scripts/games/kart_meshy_feedback.gd
+      - tools/art/build_meshy_feedback.gd
       - tools/art/build_meshy_lods.py
       - tools/art/validate_meshy_lods.py
       - assets/kart/production/garage/meshy_*.glb
@@ -23,6 +26,9 @@ on:
       - assets/characters/rivals/roster.json
       - assets/kart/production/meshy/**
       - assets/kart/production/meshy_lods/**
+      - assets/kart/production/meshy_feedback/**
+      - scripts/games/kart_meshy_feedback.gd
+      - tools/art/build_meshy_feedback.gd
       - tools/art/build_meshy_lods.py
       - tools/art/validate_meshy_lods.py
       - assets/kart/production/garage/meshy_*.glb
@@ -157,7 +163,7 @@ jobs:
             godot --headless --path . --script "res://scripts/tests/${probe}.gd" --check-only >> "$log" 2>&1
             timeout 420s godot --headless --path . --script "res://scripts/tests/${probe}.gd" >> "$log" 2>&1
             cat "$log"
-            if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|\] FAIL' "$log"; then
+            if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:|\] FAIL' "$log"; then
               exit 1
             fi
           done
