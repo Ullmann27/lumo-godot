@@ -72,12 +72,19 @@ static func apply(actor: Node3D, skeleton: Skeleton3D) -> Dictionary:
 static func _copy_boot_weights(
 	source: ArrayMesh, skin: Skin, skeleton: Skeleton3D, bindings: PackedInt32Array
 ) -> Dictionary:
-	var output := ArrayMesh.new()
+	# Duplicate the original serialized surface buffers. Rebuilding every array
+	# would requantize normals/morph targets and lose renderer-owned LOD buffers.
+	var output := source.duplicate(false) as ArrayMesh
+	if output == null or output.get_rid() == source.get_rid():
+		return {"valid": false, "reason": "source_mesh_not_independently_copied"}
+	output.shadow_mesh = null
 	output.resource_name = source.resource_name + "_KartSoleR02"
-	output.blend_shape_mode = source.blend_shape_mode
-	output.custom_aabb = source.custom_aabb
-	for index: int in range(source.get_blend_shape_count()):
-		output.add_blend_shape(source.get_blend_shape_name(index))
+	# _surfaces is ArrayMesh's bound serialized surface property in Godot
+	# 4.6.3 (scene/resources/mesh.cpp). Populate its buffers once, rather than
+	# a GPU-only region update which the headless inspection cannot read back.
+	var prepared_surfaces: Array = source.get("_surfaces").duplicate(true)
+	if prepared_surfaces.size() != source.get_surface_count():
+		return {"valid": false, "reason": "missing_serialized_source_surfaces"}
 	var changes := 0
 	var maximum_sum_error := 0.0
 	var source_to_rig: Array[Transform3D] = []
@@ -92,12 +99,21 @@ static func _copy_boot_weights(
 		var positions: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		var joints: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
 		var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+		var raw: Dictionary = RenderingServer.mesh_get_surface(source.get_rid(), surface)
+		var skin_data: PackedByteArray = raw.get("skin_data", PackedByteArray())
+		var format: int = source.surface_get_format(surface)
+		var skin_stride := RenderingServer.mesh_surface_get_format_skin_stride(format, positions.size())
+		var weight_offset := RenderingServer.mesh_surface_get_format_offset(
+			format, positions.size(), Mesh.ARRAY_WEIGHTS)
 		if not joints.is_empty():
 			if positions.is_empty() or joints.size() != weights.size():
 				return {"valid": false, "reason": "invalid_source_skin_arrays"}
 			var stride: int = joints.size() / positions.size()
 			if stride not in [4, 8] or stride * positions.size() != joints.size():
 				return {"valid": false, "reason": "unsupported_source_skin_stride"}
+			if skin_data.size() != skin_stride * positions.size() or weight_offset < 0 \
+				or weight_offset + stride * 2 > skin_stride:
+				return {"valid": false, "reason": "invalid_source_skin_buffer_layout"}
 			for vertex: int in range(positions.size()):
 				for side: int in range(2):
 					var shin_slot := -1
@@ -122,25 +138,42 @@ static func _copy_boot_weights(
 					# its own Foot influence. Never discard another joint to add one.
 					if foot_slot < 0:
 						return {"valid": false, "reason": "heel_missing_existing_foot_influence"}
-					var transfer := weights[shin_slot] * amount
-					weights[shin_slot] -= transfer
-					weights[foot_slot] += transfer
+					# Godot 4.6 stores skin weights as unsigned 16-bit values.
+					# Transfer integer units between the two existing slots, keeping
+					# the exact source sum and every unrelated skin byte unchanged.
+					var shin_byte := vertex * skin_stride + weight_offset + (shin_slot % stride) * 2
+					var foot_byte := vertex * skin_stride + weight_offset + (foot_slot % stride) * 2
+					var shin_units := skin_data.decode_u16(shin_byte)
+					var foot_units := skin_data.decode_u16(foot_byte)
+					var transfer := clampi(roundi(float(shin_units) * amount), 0, shin_units)
+					if transfer == 0:
+						continue
+					if foot_units + transfer > 65535:
+						return {"valid": false, "reason": "invalid_source_weight_sum"}
+					skin_data.encode_u16(shin_byte, shin_units - transfer)
+					skin_data.encode_u16(foot_byte, foot_units + transfer)
+					weights[shin_slot] = float(shin_units - transfer) / 65535.0
+					weights[foot_slot] = float(foot_units + transfer) / 65535.0
 					var final_sum := 0.0
 					for slot: int in range(stride):
 						final_sum += weights[vertex * stride + slot]
 					maximum_sum_error = maxf(maximum_sum_error, absf(original_sum - final_sum))
 					changes += 1
-			arrays[Mesh.ARRAY_WEIGHTS] = weights
-		var flags: int = source.surface_get_format(surface) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS
-		output.add_surface_from_arrays(source.surface_get_primitive_type(surface),
-			arrays, source.surface_get_blend_shape_arrays(surface), source.surface_get_lods(surface), flags)
-		output.surface_set_material(surface, source.surface_get_material(surface))
-		output.surface_set_name(surface, source.surface_get_name(surface))
+			prepared_surfaces[surface]["skin_data"] = skin_data
+	output.set("_surfaces", prepared_surfaces)
+	for surface: int in range(source.get_surface_count()):
+		var raw: Dictionary = RenderingServer.mesh_get_surface(source.get_rid(), surface)
+		var arrays := source.surface_get_arrays(surface)
+		var copied_raw: Dictionary = RenderingServer.mesh_get_surface(output.get_rid(), surface)
+		for field: String in ["vertex_data", "attribute_data", "index_data", "lods",
+			"blend_shape_data", "format", "vertex_count", "index_count", "aabb", "uv_scale"]:
+			if raw.get(field) != copied_raw.get(field):
+				return {"valid": false, "reason": "source_surface_buffer_changed:" + field}
 		var copied := output.surface_get_arrays(surface)
 		for field: int in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_TANGENT,
 			Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2, Mesh.ARRAY_INDEX]:
 			if arrays[field] != copied[field]:
-				return {"valid": false, "reason": "source_surface_attribute_changed"}
+				return {"valid": false, "reason": "source_surface_attribute_changed:%s" % field}
 	if maximum_sum_error > 0.000001:
 		return {"valid": false, "reason": "heel_weight_sum_changed"}
 	# Use the repaired visible mesh for shadows too; an old auxiliary shadow

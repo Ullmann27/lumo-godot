@@ -274,6 +274,11 @@ def run_review(args):
         visual_output = output / "current_engine_views"
         probe = [sys.executable, ROOT / "tools/run_godot_probe.py"]
         common = [args.godot, "--path", ROOT, "--single-threaded-scene"]
+        sole_api_ok = execute(output, stages, "original_skin_buffer_regression",
+                              probe + ["--timeout", "90", "--required", "[KartSoleSkin] PASS 2",
+                               "--log", output / "sole-skin-probe.log", "--"] + common + ["--headless",
+                               "--script", "res://scripts/tests/kart_sole_skin_test.gd"],
+                              120, "[KartSoleSkin] PASS 2")
         # Images precede the final geometric gate so failed candidates remain
         # inspectable; captured images alone never turn clearance into PASS.
         images_ok = execute(output, stages, "render_current_driver_views",
@@ -303,13 +308,13 @@ def run_review(args):
                                   b + [tools / "test_driver_support_geometry.py"], 120,
                                   "[DriverSupportGate] PASS 5")
         current_ok = False
-        if capture_ok and regression_ok and support_gate_ok:
+        if capture_ok and regression_ok and support_gate_ok and sole_api_ok:
             current_ok = execute(output, stages, "current_engine_body_and_tail_clearance",
                                  b + [tools / "verify_tail_fleet.py", "--", "--samples", pose_output,
                                       "--require-body-clearance", "--require-physical-support", "--output", output / "current_clearance.json"],
                                  1200, "[TailFleetBVH] PASS")
         report["engine_checked"] = capture_ok and images_ok
-        result = all((offline_ok, import_ok, images_ok, capture_ok, regression_ok, support_gate_ok, current_ok))
+        result = all((offline_ok, import_ok, images_ok, capture_ok, regression_ok, support_gate_ok, sole_api_ok, current_ok))
         report["status"] = "NUMERICAL_CANDIDATE_PASS_VISUAL_REVIEW_PENDING" if result else "FAIL"
         return result
     except Exception as error:
@@ -329,6 +334,7 @@ def run_review(args):
                 ROOT / "scripts/games/kart_production_lumo_seat.gd",
                 ROOT / "scripts/games/kart_lumo_control_fit.gd",
                 ROOT / "scripts/games/kart_lumo_sole_skin.gd",
+                ROOT / "scripts/tests/kart_sole_skin_test.gd",
                 ROOT / "scripts/games/kart_driver_cockpit.gd",
                 ROOT / "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
                 ROOT / "scripts/tests/kart_tail_fleet_capture.gd",
