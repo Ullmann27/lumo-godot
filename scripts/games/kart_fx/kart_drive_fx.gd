@@ -124,6 +124,10 @@ var _zoom_offset: float = 0.0
 var _racing_speed: float = 0.0
 var _rival_afterglow: Dictionary = {}
 var _rival_ground: Dictionary = {}
+## Only the exhaust anchors actually drawn by this batch relinquish their
+## fallback mesh. Distant unbatched rivals and standalone vehicles keep it.
+var _owned_boost_anchors: Array[Node3D] = []
+const BOOST_OWNER_META: StringName = &"kart_boost_visual_owner"
 
 
 func _ready() -> void:
@@ -227,6 +231,7 @@ func _apply_profile(next: String) -> void:
 
 
 func reset() -> void:
+	_release_boost_anchors()
 	if not is_instance_valid(sparks):
 		return
 	sparks.clear()
@@ -300,6 +305,7 @@ func _restore_zoom() -> void:
 
 
 func _exit_tree() -> void:
+	_release_boost_anchors()
 	photo_finish.stop()
 	_restore_zoom()
 	_restore_camera()
@@ -386,6 +392,7 @@ func landed(impact: float, surface_frame: Basis) -> void:
 
 func advance(delta: float) -> void:
 	if not is_instance_valid(race) or not is_instance_valid(race.player):
+		_release_boost_anchors()
 		return
 	var kart: Node3D = race.player
 	_restore_tilt()
@@ -396,6 +403,7 @@ func advance(delta: float) -> void:
 		_contacts.clear()
 		_apply_tilt(kart)
 		return
+	_release_boost_anchors()
 	var step := clampf(delta, 0.0, 0.1)
 	_clock += step
 	var focus := kart.global_position
@@ -886,6 +894,7 @@ func _kart_flames(kart: Node3D, forward: Vector3, up: Vector3, boosting: bool, a
 		middle += anchor.global_position
 	middle /= float(exhausts.size())
 	if boosting:
+		_claim_boost_anchors(exhausts)
 		var mach := clampf(1.0 - age / 0.55, 0.0, 1.0)
 		var length := (1.5 + 0.2 * sin(_clock * 4.0 + seed)) * scale
 		for index in range(exhausts.size()):
@@ -894,7 +903,7 @@ func _kart_flames(kart: Node3D, forward: Vector3, up: Vector3, boosting: bool, a
 				Color("ff7a1c"), seed + float(index))
 		var drop := maxf(0.0, (middle - kart.global_position).dot(up) - 0.03)
 		flames.ground_glow(middle - forward * 0.9 * scale - up * drop, -forward, up, 1.1 * scale, 1.0, Color(1.0, 0.55, 0.22))
-		flames.light_at(middle - forward * 0.6, 1.6 * scale, Color(1.0, 0.62, 0.3))
+		flames.light_at(middle - forward * 0.6, 0.7 * scale, Color(1.0, 0.62, 0.3))
 		_count("flame", 1)
 	elif glow > 0.01:
 		for anchor in exhausts:
@@ -1221,3 +1230,17 @@ func visual_state() -> Dictionary:
 		"camera_fov": camera_rig.fov,
 		"camera_landings": camera_rig.landings,
 	}
+
+
+func _claim_boost_anchors(anchors: Array[Node3D]) -> void:
+	for anchor: Node3D in anchors:
+		anchor.set_meta(BOOST_OWNER_META, get_instance_id())
+		anchor.visible = false
+		_owned_boost_anchors.append(anchor)
+
+
+func _release_boost_anchors() -> void:
+	for anchor: Node3D in _owned_boost_anchors:
+		if is_instance_valid(anchor) and int(anchor.get_meta(BOOST_OWNER_META, 0)) == get_instance_id():
+			anchor.remove_meta(BOOST_OWNER_META)
+	_owned_boost_anchors.clear()

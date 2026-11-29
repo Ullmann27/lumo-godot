@@ -210,9 +210,17 @@ func _boost_and_reduced_motion() -> void:
 	_check(int(state.counts.get("heat", 0)) > 0, "heat wisps above the jets")
 	_check(int(state.counts.get("swirl", 0)) > 0, "air swirls around the kart")
 	_check(state.speed_lines and state.line_intensity > 0.5, "speed lines at the screen edge during turbo")
+	game.player._process(STEP)
+	_check(fx.flames.visible, "The actual shared boost flame batch is visible")
+	for anchor: Node3D in game.player.flames:
+		_check(not anchor.visible and int(anchor.get_meta(&"kart_boost_visual_owner", 0)) == fx.get_instance_id(),
+			"One boost visual owner prevents a white fallback mesh inside the actual flame")
 	game.boost_time = 0.0
 	_tick(40)
 	_check(not fx.visual_state().speed_lines, "speed lines leave after the turbo")
+	game.player._process(STEP)
+	for anchor: Node3D in game.player.flames:
+		_check(not anchor.has_meta(&"kart_boost_visual_owner"), "Ending boost restores the vehicle-owned exhaust presentation")
 	# Reduced motion: same events, but no jolt, no FOV punch, no speed lines.
 	_clean(22.0)
 	game.reduced_motion = true

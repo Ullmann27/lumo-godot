@@ -4,6 +4,7 @@ uniform float effect_time = 0.0;
 uniform vec4 stream_colour : source_color = vec4(0.25, 0.66, 0.83, 1.0);
 uniform vec4 foam_colour : source_color = vec4(0.86, 0.96, 0.98, 1.0);
 varying float drop_life;
+varying vec2 drop_corner;
 
 vec3 stream_point(float phase, float u) {
 	float angle = 6.283185307 * phase;
@@ -16,11 +17,19 @@ vec3 stream_point(float phase, float u) {
 
 void vertex() {
 	drop_life = 0.0;
+	drop_corner = vec2(0.0);
 	if (COLOR.b > 0.5) {
 		// Clock-driven spray is deterministic through pause and replay.
 		float age = fract(UV.y + effect_time * 1.65 + COLOR.r * 7.13);
 		drop_life = age * age;
-		VERTEX = stream_point(COLOR.r, drop_life) + VERTEX * UV.x;
+		drop_corner = VERTEX.xy;
+		// Road emitter transforms are orthonormal. Rows of MODELVIEW map
+		// camera right/up into this emitter's local coordinates.
+		vec3 camera_right = normalize(vec3(MODELVIEW_MATRIX[0].x, MODELVIEW_MATRIX[1].x, MODELVIEW_MATRIX[2].x));
+		vec3 camera_up = normalize(vec3(MODELVIEW_MATRIX[0].y, MODELVIEW_MATRIX[1].y, MODELVIEW_MATRIX[2].y));
+		VERTEX = stream_point(COLOR.r, drop_life) +
+			(camera_right * drop_corner.x + camera_up * drop_corner.y * 1.25) * UV.x;
+		NORMAL = normalize(vec3(MODELVIEW_MATRIX[0].z, MODELVIEW_MATRIX[1].z, MODELVIEW_MATRIX[2].z));
 	}
 }
 
@@ -30,9 +39,10 @@ void fragment() {
 	if (COLOR.b > 0.5) {
 		ALBEDO = foam_colour.rgb;
 		ROUGHNESS = 0.28;
-		SPECULAR = 0.55;
+		SPECULAR = 0.15;
 		METALLIC = 0.0;
-		ALPHA = 0.82 * smoothstep(0.01, 0.08, drop_life)
+		float soft_disc = 1.0 - smoothstep(0.12, 1.0, dot(drop_corner, drop_corner));
+		ALPHA = 0.64 * soft_disc * smoothstep(0.01, 0.08, drop_life)
 			* (1.0 - smoothstep(0.90, 1.0, drop_life));
 	} else {
 		// Break up long parallel lines: clear gaps, independently phased
@@ -46,6 +56,6 @@ void fragment() {
 		SPECULAR = 0.65;
 		METALLIC = 0.0;
 		float fade = (1.0 - splash) + splash * (1.0 - smoothstep(0.35, 1.0, UV.y));
-		ALPHA = (0.025 + packet * 0.42 + bead * 0.22) * fade;
+		ALPHA = (0.010 + packet * 0.28 + bead * 0.12) * fade;
 	}
 }

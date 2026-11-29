@@ -33,9 +33,9 @@ void fragment() {
 	float line = smoothstep(width, 0.0, abs(lane - 0.5));
 	float dash = fract(r * (0.55 + h * 0.5) - fx_time * (1.1 + h * 1.3) + h * 7.0);
 	float streak = smoothstep(0.0, 0.08, dash) * smoothstep(0.85, 0.3, dash);
-	float edge = smoothstep(0.62, 1.25, r);
+	float edge = smoothstep(0.90, 1.40, r);
 	float on = step(0.38, h);
 	float a = line * streak * edge * on * intensity;
-	ALBEDO = tint.rgb * 1.3;
-	ALPHA = clamp(a * 0.85, 0.0, 1.0);
+	ALBEDO = tint.rgb * 0.90;
+	ALPHA = clamp(a * 0.38, 0.0, 0.38);
 }

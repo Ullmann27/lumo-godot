@@ -50,7 +50,7 @@ static func _mesh() -> ArrayMesh:
 				var tangent: Vector3 = (_point(stream, minf(1.0, u + 0.001)) - _point(stream, maxf(0.0, u - 0.001))).normalized()
 				var right: Vector3 = tangent.cross(Vector3.FORWARD).normalized()
 				var around: Vector3 = tangent.cross(right).normalized()
-				var radius: float = lerpf(0.024, 0.043, u) * (0.88 + 0.12 * sin(phase * TAU))
+				var radius: float = lerpf(0.018, 0.032, u) * (0.88 + 0.12 * sin(phase * TAU))
 				for side in range(SIDES):
 					var angle: float = TAU * float(side) / SIDES
 					var normal: Vector3 = right * cos(angle) + around * sin(angle)
@@ -88,12 +88,12 @@ static func _mesh() -> ArrayMesh:
 
 
 static func _add_drop(surface: SurfaceTool, phase: float, offset: float) -> void:
-	var vertices: Array[Vector3] = [Vector3.UP, Vector3.RIGHT, Vector3.FORWARD,
-		Vector3.LEFT, Vector3.BACK, Vector3.DOWN]
-	var triangles: Array[int] = [0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 1,
-		5, 2, 1, 5, 3, 2, 5, 4, 3, 5, 1, 4]
-	for index in triangles:
-		surface.set_normal(vertices[index])
+	# The shader orients each small quad to the real camera and masks it to a
+	# soft droplet. Its centre still follows the identical race-clock stream.
+	var vertices: Array[Vector3] = [Vector3(-1.0, -1.0, 0.0), Vector3(1.0, -1.0, 0.0),
+		Vector3(1.0, 1.0, 0.0), Vector3(-1.0, 1.0, 0.0)]
+	for index: int in [0, 1, 2, 0, 2, 3]:
+		surface.set_normal(Vector3.BACK)
 		surface.set_uv(Vector2(0.027 + 0.027 * fposmod(phase * 17.31 + offset * 3.0, 1.0), offset))
 		surface.set_color(Color(phase, 0.0, 1.0, 1.0))
 		surface.add_vertex(vertices[index])

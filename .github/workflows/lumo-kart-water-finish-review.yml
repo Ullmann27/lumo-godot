@@ -20,11 +20,13 @@ jobs:
           persist-credentials: false
       - name: Prepare exact Godot 4.6.3 and software display
         run: bash tools/quality_refresh/setup_ci.sh
-      - name: Import once and preserve the complete existing vehicle LOD contract
+      - name: Import once and verify vehicle LOD, actual effect ownership and read-only inventory
         run: |
           python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
             --output quality-proof/source --import-project --timeout 900 \
-            --case 'kart_vehicle_regression.gd:[KartVehicle] Geometry/colours, shadows, animations, effects, LOD and hysteresis passed'
+            --case 'kart_vehicle_regression.gd:[KartVehicle] Geometry/colours, shadows, animations, effects, LOD and hysteresis passed' \
+            --case 'kart_drive_fx_regression.gd:[KartDriveFx] PASS' \
+            --case 'kart_scene_render_inventory_regression.gd:[KartSceneInventory] PASS'
       - name: Render actual clear active recovery and coastal drift states
         id: states
         env:
@@ -36,7 +38,7 @@ jobs:
             xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
             --rendering-method gl_compatibility --single-threaded-scene --resolution 1280x720 \
             --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
-            --part=water_and_drift "--capture=$GITHUB_WORKSPACE/quality-proof/states"
+            --part=water_and_drift --scene-inventory "--capture=$GITHUB_WORKSPACE/quality-proof/states"
       - name: Encode available original clips while retaining the real source result
         if: always()
         env:

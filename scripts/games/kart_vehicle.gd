@@ -2619,7 +2619,8 @@ func _process(delta: float) -> void:
 	# Full plasma remains boost-only; reduced-motion keeps the original policy.
 	var cruising_exhaust: bool = motion_speed > 7.0 and motion_brake < 0.15 and not reduced_motion and not far_detail
 	for flame in flames:
-		flame.visible = (motion_boost and motion_speed > 0.5) or cruising_exhaust
+		flame.visible = ((motion_boost and motion_speed > 0.5) or cruising_exhaust) \
+			and not flame.has_meta(&"kart_boost_visual_owner")
 		if not flame.has_meta("boost_finish"):
 			flame.set_meta("boost_finish", flame.material_override)
 			flame.set_meta("cruise_finish", _mat(Color("287eaa"), 0.0, 0.56, 0.20))
