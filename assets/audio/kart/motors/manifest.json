@@ -1,0 +1,3082 @@
+{
+  "format_version": 1,
+  "sample_rate": 24000,
+  "channels": 1,
+  "bit_depth": 16,
+  "description": "24 authored sample-based kart voices: CC0 recording blends, warm EQ and separate load layers. Freesound assets are publicly provided full-duration HQ MP3 versions, not lossless source originals. No paid generation.",
+  "source_policy": "Use only locally verified CC0 sources; no engine samples from commercial games. Each source is checksum pinned.",
+  "sources": {
+    "honda": {
+      "author": "AndrewAlexander",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/AndrewAlexander/sounds/369053/",
+      "download_url": "https://cdn.freesound.org/previews/369/369053_1535801-hq.mp3",
+      "description": "Honda CRV interior idle",
+      "download_kind": "public HQ MP3 preview, full duration; not the lossless original",
+      "source_sha256": "0f6efe6683afc87a16555d01a5034104b4d817a2a06e9cbb8caa7e00818b7ede",
+      "cache_filename": "honda.mp3"
+    },
+    "diesel": {
+      "author": "soundjoao",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/soundjoao/sounds/325808/",
+      "download_url": "https://cdn.freesound.org/previews/325/325808_5606411-hq.mp3",
+      "description": "Diesel van loop",
+      "download_kind": "public HQ MP3 preview, full duration; not the lossless original",
+      "source_sha256": "e8c25e478b390db9c2ed73515508c4b14a5c9265c17fd08c73ab6b9b3dc1d540",
+      "cache_filename": "diesel.mp3"
+    },
+    "v8": {
+      "author": "overmedium",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/overmedium/sounds/651534/",
+      "download_url": "https://cdn.freesound.org/previews/651/651534_2396512-hq.mp3",
+      "description": "V8 idle and throttle blips; exact model unknown",
+      "download_kind": "public HQ MP3 preview, full duration; not the lossless original",
+      "source_sha256": "65d7f1d60ecc276a48ea974a265bbee0715d6b2e0bd0081a45c57362a61a470c",
+      "cache_filename": "v8.mp3"
+    },
+    "motorbike": {
+      "author": "lmbubec",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/lmbubec/sounds/119455/",
+      "download_url": "https://cdn.freesound.org/previews/119/119455_1990688-hq.mp3",
+      "description": "Motorcycle idle; exact model unknown",
+      "download_kind": "public HQ MP3 preview, full duration; not the lossless original",
+      "source_sha256": "e331fcb3bd3d70596ba29cb9067d1977f2121430501d074055971be9399c9706",
+      "cache_filename": "motorbike.mp3"
+    },
+    "kawasaki": {
+      "author": "Sclolex",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/Sclolex/sounds/211668/",
+      "download_url": "https://cdn.freesound.org/previews/211/211668_985466-hq.mp3",
+      "description": "Kawasaki ZX6R startup and idle",
+      "download_kind": "public HQ MP3 preview, full duration; not the lossless original",
+      "source_sha256": "79ea74a80ec5788e316b5ad005e81a17e2c313ce26961b8064670a4e8f4a7540",
+      "cache_filename": "kawasaki.mp3"
+    },
+    "suzuki": {
+      "author": "Sclolex",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/Sclolex/sounds/211667/",
+      "download_url": "https://cdn.freesound.org/previews/211/211667_985466-hq.mp3",
+      "description": "Suzuki 1250 Bandit startup and idle",
+      "download_kind": "public HQ MP3 preview, full duration; not the lossless original",
+      "source_sha256": "1de1d50caea1686c2d5c83d9cc70c10d0a65c286b849560ff42dd54fb358b379",
+      "cache_filename": "suzuki.mp3"
+    },
+    "turbine": {
+      "author": "Tim_Verberne",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/Tim_Verberne/sounds/576100/",
+      "download_url": "https://cdn.freesound.org/previews/576/576100_4838691-hq.mp3",
+      "description": "Synthesized sci-fi turbine room ambience loop",
+      "download_kind": "public HQ MP3 preview, full duration; not the lossless original",
+      "source_sha256": "6db270df65134db5fc8676d3170a8c1755f9e70712102a1b057e19da3be77ad3",
+      "cache_filename": "turbine.mp3"
+    },
+    "bmw_low": {
+      "author": "GiocoSound",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/GiocoSound/sounds/401548/",
+      "download_url": "https://cdn.freesound.org/previews/401/401548_5820033-hq.mp3",
+      "description": "BMW 120d interior low RPM",
+      "download_kind": "public HQ MP3 preview, full duration; not the lossless original",
+      "source_sha256": "4643bf26a5170f7943b5992fd87d7d4d2a34ed3262efacc85776b127481a1496",
+      "cache_filename": "bmw_low.mp3"
+    },
+    "bmw_medium": {
+      "author": "GiocoSound",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/GiocoSound/sounds/401547/",
+      "download_url": "https://cdn.freesound.org/previews/401/401547_5820033-hq.mp3",
+      "description": "BMW 120d interior medium RPM",
+      "download_kind": "public HQ MP3 preview, full duration; not the lossless original",
+      "source_sha256": "9f2595faabe5ebcb5a97f900c79b86dc3728c224eff97f3f8223d087faf403f6",
+      "cache_filename": "bmw_medium.mp3"
+    },
+    "bmw_high": {
+      "author": "GiocoSound",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/GiocoSound/sounds/401549/",
+      "download_url": "https://cdn.freesound.org/previews/401/401549_5820033-hq.mp3",
+      "description": "BMW 120d interior high RPM",
+      "download_kind": "public HQ MP3 preview, full duration; not the lossless original",
+      "source_sha256": "36fb4db368aa4330877707bb4b4970a6f7c7d51a2dc8f9bd3c75d931239822ff",
+      "cache_filename": "bmw_high.mp3"
+    },
+    "elantra": {
+      "author": "microman502",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/microman502/sounds/865228/",
+      "download_url": "https://cdn.freesound.org/previews/865/865228_13610145-hq.mp3",
+      "description": "2004 Hyundai Elantra idle and held higher RPM",
+      "download_kind": "public HQ MP3 preview, full duration; not the lossless original",
+      "source_sha256": "453c8f91c675a5b3b626ff569f835709fb729e05bd802b09bdac707b049cca1a",
+      "cache_filename": "elantra.mp3"
+    },
+    "shifter": {
+      "author": "greatsoundstube",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/greatsoundstube/sounds/629324/",
+      "download_url": "https://cdn.freesound.org/previews/629/629324_13885154-hq.mp3",
+      "description": "Mechanical gear select inside diesel car",
+      "download_kind": "public HQ MP3 preview, full duration; not the lossless original",
+      "source_sha256": "0105e080c9f1195ce6b0bdff2d2b9f0ff3447e2f1751f21d8eb127cc08aea804",
+      "cache_filename": "shifter.mp3"
+    },
+    "ziph_low": {
+      "author": "Ziph",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://opengameart.org/content/some-sounds-0",
+      "download_url": "https://opengameart.org/sites/default/files/all-in-one_0.zip",
+      "description": "Synthesized RPM-loop layer or recorded gear lever foley; not separate motor models",
+      "download_kind": "original WAV extracted from archive",
+      "source_sha256": "5488af60f17ac099036e5e0a8faf1738fb9022738186c9a1a208b6ab367dca64",
+      "cache_filename": "ziph_motorseamless01.wav",
+      "archive_member": "motorseamless01.wav"
+    },
+    "ziph_mid": {
+      "author": "Ziph",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://opengameart.org/content/some-sounds-0",
+      "download_url": "https://opengameart.org/sites/default/files/all-in-one_0.zip",
+      "description": "Synthesized RPM-loop layer or recorded gear lever foley; not separate motor models",
+      "download_kind": "original WAV extracted from archive",
+      "source_sha256": "8b97fb903dbe16e8f491cec7dddc6b4d7a832c8eb51dbebf47d77e6ee2e14b84",
+      "cache_filename": "ziph_motorseamless04.wav",
+      "archive_member": "motorseamless04.wav"
+    },
+    "ziph_high": {
+      "author": "Ziph",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://opengameart.org/content/some-sounds-0",
+      "download_url": "https://opengameart.org/sites/default/files/all-in-one_0.zip",
+      "description": "Synthesized RPM-loop layer or recorded gear lever foley; not separate motor models",
+      "download_kind": "original WAV extracted from archive",
+      "source_sha256": "ed1220c0b802770277e9295a090a33a05942d91f06d98d73ee6eeb37bdd6d816",
+      "cache_filename": "ziph_motorseamless08.wav",
+      "archive_member": "motorseamless08.wav"
+    },
+    "ziph_top": {
+      "author": "Ziph",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://opengameart.org/content/some-sounds-0",
+      "download_url": "https://opengameart.org/sites/default/files/all-in-one_0.zip",
+      "description": "Synthesized RPM-loop layer or recorded gear lever foley; not separate motor models",
+      "download_kind": "original WAV extracted from archive",
+      "source_sha256": "d4cb04f621a468ea5e3afb152efde948920ab9a35b8665516f5ae392cc6706ab",
+      "cache_filename": "ziph_motorseamless13.wav",
+      "archive_member": "motorseamless13.wav"
+    },
+    "electric": {
+      "author": "Ziph",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://opengameart.org/content/some-sounds-0",
+      "download_url": "https://opengameart.org/sites/default/files/all-in-one_0.zip",
+      "description": "Synthesized RPM-loop layer or recorded gear lever foley; not separate motor models",
+      "download_kind": "original WAV extracted from archive",
+      "source_sha256": "1caba9365f3aba10683fad03b94010cbffa5abba2c0ddbad105c57fdd96b2b5b",
+      "cache_filename": "ziph_oddelectricityseamless.wav",
+      "archive_member": "oddelectricityseamless.wav"
+    },
+    "ziph_shift": {
+      "author": "Ziph",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://opengameart.org/content/some-sounds-0",
+      "download_url": "https://opengameart.org/sites/default/files/all-in-one_0.zip",
+      "description": "Synthesized RPM-loop layer or recorded gear lever foley; not separate motor models",
+      "download_kind": "original WAV extracted from archive",
+      "source_sha256": "7c5a8786b69d819a49026b3290b80037d2dcc362363cb2bb8663b02cd8be132e",
+      "cache_filename": "ziph_gear06.wav",
+      "archive_member": "gear06.wav"
+    }
+  },
+  "profiles": {
+    "comet": {
+      "character": "Warmer, sportlicher Vierzylinder",
+      "body_file": "comet_body.wav",
+      "load_file": "comet_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "elantra",
+            "start_seconds": 3.4,
+            "duration_seconds": 4.2,
+            "playback_rate": 1.0,
+            "gain": 0.66
+          },
+          {
+            "source_id": "bmw_low",
+            "start_seconds": 0.15,
+            "duration_seconds": 1.72,
+            "playback_rate": 1.015,
+            "gain": 0.24
+          },
+          {
+            "source_id": "motorbike",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.03,
+            "gain": 0.1
+          }
+        ],
+        "load": [
+          {
+            "source_id": "elantra",
+            "start_seconds": 21.0,
+            "duration_seconds": 6.0,
+            "playback_rate": 1.0,
+            "gain": 0.66
+          },
+          {
+            "source_id": "bmw_medium",
+            "start_seconds": 0.15,
+            "duration_seconds": 2.4,
+            "playback_rate": 1.015,
+            "gain": 0.24
+          },
+          {
+            "source_id": "motorbike",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.03,
+            "gain": 0.1
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.15,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1800,
+        "load_lowpass_hz": 2050,
+        "body_eq_db": [
+          2,
+          1,
+          0,
+          -2,
+          -5
+        ],
+        "load_eq_db": [
+          0,
+          0,
+          2,
+          -1,
+          -5
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 0.95,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27600
+      }
+    },
+    "gecko_velo": {
+      "character": "Leichter, agiler Motorrad-Antrieb",
+      "body_file": "gecko_velo_body.wav",
+      "load_file": "gecko_velo_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "motorbike",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.08,
+            "gain": 0.63
+          },
+          {
+            "source_id": "kawasaki",
+            "start_seconds": 8.15,
+            "duration_seconds": 2.5,
+            "playback_rate": 1.0962,
+            "gain": 0.29
+          },
+          {
+            "source_id": "ziph_mid",
+            "start_seconds": 0,
+            "duration_seconds": 4,
+            "playback_rate": 1.1124,
+            "gain": 0.08
+          }
+        ],
+        "load": [
+          {
+            "source_id": "motorbike",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.08,
+            "gain": 0.63
+          },
+          {
+            "source_id": "kawasaki",
+            "start_seconds": 8.15,
+            "duration_seconds": 2.5,
+            "playback_rate": 1.0962,
+            "gain": 0.29
+          },
+          {
+            "source_id": "ziph_mid",
+            "start_seconds": 0,
+            "duration_seconds": 4,
+            "playback_rate": 1.1124,
+            "gain": 0.08
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.25,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 2050,
+        "load_lowpass_hz": 2300,
+        "body_eq_db": [
+          -1,
+          1,
+          2,
+          -1,
+          -5
+        ],
+        "load_eq_db": [
+          -3,
+          0,
+          4,
+          0,
+          -5
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 1.0,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27601
+      }
+    },
+    "boru_rally": {
+      "character": "Rauer Rally-Motor mit tiefem Auspuff",
+      "body_file": "boru_rally_body.wav",
+      "load_file": "boru_rally_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.92,
+            "gain": 0.57
+          },
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 0.9338,
+            "gain": 0.33
+          },
+          {
+            "source_id": "elantra",
+            "start_seconds": 3.4,
+            "duration_seconds": 4.2,
+            "playback_rate": 0.9476,
+            "gain": 0.1
+          }
+        ],
+        "load": [
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.92,
+            "gain": 0.57
+          },
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 0.9338,
+            "gain": 0.33
+          },
+          {
+            "source_id": "elantra",
+            "start_seconds": 21.0,
+            "duration_seconds": 6.0,
+            "playback_rate": 0.9476,
+            "gain": 0.1
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.35,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1650,
+        "load_lowpass_hz": 1900,
+        "body_eq_db": [
+          3,
+          2,
+          1,
+          -3,
+          -7
+        ],
+        "load_eq_db": [
+          1,
+          1,
+          3,
+          -2,
+          -7
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 1.2,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27602
+      }
+    },
+    "glider": {
+      "character": "Luftiger Hybrid mit sanftem Propellercharakter",
+      "body_file": "glider_body.wav",
+      "load_file": "glider_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "turbine",
+            "start_seconds": 4.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.04,
+            "gain": 0.48
+          },
+          {
+            "source_id": "elantra",
+            "start_seconds": 3.4,
+            "duration_seconds": 4.2,
+            "playback_rate": 1.0556,
+            "gain": 0.34
+          },
+          {
+            "source_id": "electric",
+            "start_seconds": 3.05,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0712,
+            "gain": 0.18
+          }
+        ],
+        "load": [
+          {
+            "source_id": "turbine",
+            "start_seconds": 4.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.04,
+            "gain": 0.48
+          },
+          {
+            "source_id": "elantra",
+            "start_seconds": 21.0,
+            "duration_seconds": 6.0,
+            "playback_rate": 1.0556,
+            "gain": 0.34
+          },
+          {
+            "source_id": "electric",
+            "start_seconds": 3.05,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0712,
+            "gain": 0.18
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.45,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1900,
+        "load_lowpass_hz": 2150,
+        "body_eq_db": [
+          -2,
+          0,
+          1,
+          0,
+          -6
+        ],
+        "load_eq_db": [
+          -4,
+          -1,
+          3,
+          1,
+          -6
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 0.72,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27603
+      }
+    },
+    "nala_comet": {
+      "character": "Satter, weicher Sportmotor",
+      "body_file": "nala_comet_body.wav",
+      "load_file": "nala_comet_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 1.02,
+            "gain": 0.54
+          },
+          {
+            "source_id": "elantra",
+            "start_seconds": 3.4,
+            "duration_seconds": 4.2,
+            "playback_rate": 1.0353,
+            "gain": 0.31
+          },
+          {
+            "source_id": "suzuki",
+            "start_seconds": 16.0,
+            "duration_seconds": 3.0,
+            "playback_rate": 1.0506,
+            "gain": 0.15
+          }
+        ],
+        "load": [
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 1.02,
+            "gain": 0.54
+          },
+          {
+            "source_id": "elantra",
+            "start_seconds": 21.0,
+            "duration_seconds": 6.0,
+            "playback_rate": 1.0353,
+            "gain": 0.31
+          },
+          {
+            "source_id": "suzuki",
+            "start_seconds": 16.0,
+            "duration_seconds": 3.0,
+            "playback_rate": 1.0506,
+            "gain": 0.15
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.55,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1700,
+        "load_lowpass_hz": 1950,
+        "body_eq_db": [
+          2,
+          2,
+          0,
+          -3,
+          -6
+        ],
+        "load_eq_db": [
+          0,
+          1,
+          2,
+          -2,
+          -6
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 1.1,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27604
+      }
+    },
+    "noa_tide": {
+      "character": "Runder, tiefer Wasserflitzer-Motor",
+      "body_file": "noa_tide_body.wav",
+      "load_file": "noa_tide_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "honda",
+            "start_seconds": 3.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.91,
+            "gain": 0.58
+          },
+          {
+            "source_id": "suzuki",
+            "start_seconds": 16.0,
+            "duration_seconds": 3.0,
+            "playback_rate": 0.9236,
+            "gain": 0.28
+          },
+          {
+            "source_id": "turbine",
+            "start_seconds": 5.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.9373,
+            "gain": 0.14
+          }
+        ],
+        "load": [
+          {
+            "source_id": "honda",
+            "start_seconds": 3.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.91,
+            "gain": 0.58
+          },
+          {
+            "source_id": "suzuki",
+            "start_seconds": 16.0,
+            "duration_seconds": 3.0,
+            "playback_rate": 0.9236,
+            "gain": 0.28
+          },
+          {
+            "source_id": "turbine",
+            "start_seconds": 5.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.9373,
+            "gain": 0.14
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.65,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1500,
+        "load_lowpass_hz": 1750,
+        "body_eq_db": [
+          3,
+          0,
+          -1,
+          -4,
+          -7
+        ],
+        "load_eq_db": [
+          1,
+          -1,
+          1,
+          -3,
+          -7
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 0.78,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27605
+      }
+    },
+    "iva_aurora": {
+      "character": "Weicher elektrischer Hybrid mit feinem Luftanteil",
+      "body_file": "iva_aurora_body.wav",
+      "load_file": "iva_aurora_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "electric",
+            "start_seconds": 2.7,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.01,
+            "gain": 0.44
+          },
+          {
+            "source_id": "turbine",
+            "start_seconds": 4.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0252,
+            "gain": 0.37
+          },
+          {
+            "source_id": "bmw_low",
+            "start_seconds": 0.15,
+            "duration_seconds": 1.72,
+            "playback_rate": 1.0403,
+            "gain": 0.19
+          }
+        ],
+        "load": [
+          {
+            "source_id": "electric",
+            "start_seconds": 2.7,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.01,
+            "gain": 0.44
+          },
+          {
+            "source_id": "turbine",
+            "start_seconds": 4.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0252,
+            "gain": 0.37
+          },
+          {
+            "source_id": "bmw_medium",
+            "start_seconds": 0.15,
+            "duration_seconds": 2.4,
+            "playback_rate": 1.0403,
+            "gain": 0.19
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.15,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1900,
+        "load_lowpass_hz": 2150,
+        "body_eq_db": [
+          -1,
+          1,
+          -2,
+          0,
+          -6
+        ],
+        "load_eq_db": [
+          -3,
+          0,
+          0,
+          1,
+          -6
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 0.66,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27606
+      }
+    },
+    "turbo": {
+      "character": "Dichter Turbo-Vierzylinder mit zurückhaltendem Ansaugen",
+      "body_file": "turbo_body.wav",
+      "load_file": "turbo_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "bmw_medium",
+            "start_seconds": 0.15,
+            "duration_seconds": 2.4,
+            "playback_rate": 0.98,
+            "gain": 0.57
+          },
+          {
+            "source_id": "kawasaki",
+            "start_seconds": 8.15,
+            "duration_seconds": 2.5,
+            "playback_rate": 0.9947,
+            "gain": 0.31
+          },
+          {
+            "source_id": "ziph_top",
+            "start_seconds": 0,
+            "duration_seconds": 4,
+            "playback_rate": 1.0094,
+            "gain": 0.12
+          }
+        ],
+        "load": [
+          {
+            "source_id": "bmw_high",
+            "start_seconds": 0.15,
+            "duration_seconds": 1.63,
+            "playback_rate": 0.98,
+            "gain": 0.57
+          },
+          {
+            "source_id": "kawasaki",
+            "start_seconds": 8.15,
+            "duration_seconds": 2.5,
+            "playback_rate": 0.9947,
+            "gain": 0.31
+          },
+          {
+            "source_id": "ziph_top",
+            "start_seconds": 0,
+            "duration_seconds": 4,
+            "playback_rate": 1.0094,
+            "gain": 0.12
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.25,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 2100,
+        "load_lowpass_hz": 2350,
+        "body_eq_db": [
+          1,
+          0,
+          2,
+          0,
+          -5
+        ],
+        "load_eq_db": [
+          -1,
+          -1,
+          4,
+          1,
+          -5
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 1.08,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27607
+      }
+    },
+    "zuri_volt": {
+      "character": "Leiser elektrischer Rotor mit warmer Wicklung",
+      "body_file": "zuri_volt_body.wav",
+      "load_file": "zuri_volt_load.wav",
+      "electric": true,
+      "layers": {
+        "body": [
+          {
+            "source_id": "electric",
+            "start_seconds": 2.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0,
+            "gain": 0.78
+          },
+          {
+            "source_id": "turbine",
+            "start_seconds": 5.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.015,
+            "gain": 0.22
+          }
+        ],
+        "load": [
+          {
+            "source_id": "electric",
+            "start_seconds": 2.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0,
+            "gain": 0.78
+          },
+          {
+            "source_id": "turbine",
+            "start_seconds": 5.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.015,
+            "gain": 0.22
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.35,
+        "sample_rate": 24000,
+        "highpass_hz": 38,
+        "body_lowpass_hz": 1700,
+        "load_lowpass_hz": 1950,
+        "body_eq_db": [
+          -2,
+          1,
+          -2,
+          -1,
+          -8
+        ],
+        "load_eq_db": [
+          -4,
+          0,
+          0,
+          0,
+          -8
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 0.58,
+        "body_rms_dbfs": -22,
+        "load_rms_dbfs": -24,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.018,
+        "seed": 27608
+      }
+    },
+    "blitz": {
+      "character": "Kurzer, kerniger Sportmotor",
+      "body_file": "blitz_body.wav",
+      "load_file": "blitz_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "suzuki",
+            "start_seconds": 16.0,
+            "duration_seconds": 3.0,
+            "playback_rate": 1.04,
+            "gain": 0.52
+          },
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 1.0556,
+            "gain": 0.28
+          },
+          {
+            "source_id": "motorbike",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0712,
+            "gain": 0.2
+          }
+        ],
+        "load": [
+          {
+            "source_id": "suzuki",
+            "start_seconds": 16.0,
+            "duration_seconds": 3.0,
+            "playback_rate": 1.04,
+            "gain": 0.52
+          },
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 1.0556,
+            "gain": 0.28
+          },
+          {
+            "source_id": "motorbike",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0712,
+            "gain": 0.2
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.45,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 2000,
+        "load_lowpass_hz": 2250,
+        "body_eq_db": [
+          1,
+          3,
+          1,
+          -2,
+          -6
+        ],
+        "load_eq_db": [
+          -1,
+          2,
+          3,
+          -1,
+          -6
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 1.24,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27609
+      }
+    },
+    "terra": {
+      "character": "Gedämpfter Geländemotor mit schwerem Takt",
+      "body_file": "terra_body.wav",
+      "load_file": "terra_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.88,
+            "gain": 0.64
+          },
+          {
+            "source_id": "elantra",
+            "start_seconds": 3.4,
+            "duration_seconds": 4.2,
+            "playback_rate": 0.8932,
+            "gain": 0.23
+          },
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 0.9064,
+            "gain": 0.13
+          }
+        ],
+        "load": [
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.88,
+            "gain": 0.64
+          },
+          {
+            "source_id": "elantra",
+            "start_seconds": 21.0,
+            "duration_seconds": 6.0,
+            "playback_rate": 0.8932,
+            "gain": 0.23
+          },
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 0.9064,
+            "gain": 0.13
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.55,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1450,
+        "load_lowpass_hz": 1700,
+        "body_eq_db": [
+          3,
+          1,
+          -1,
+          -4,
+          -8
+        ],
+        "load_eq_db": [
+          1,
+          0,
+          1,
+          -3,
+          -8
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 1.06,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27610
+      }
+    },
+    "koloss": {
+      "character": "Schwerer, tiefer und ruhiger Großmotor",
+      "body_file": "koloss_body.wav",
+      "load_file": "koloss_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 0.82,
+            "gain": 0.64
+          },
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.8323,
+            "gain": 0.28
+          },
+          {
+            "source_id": "ziph_low",
+            "start_seconds": 0,
+            "duration_seconds": 4,
+            "playback_rate": 0.8446,
+            "gain": 0.08
+          }
+        ],
+        "load": [
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 0.82,
+            "gain": 0.64
+          },
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.8323,
+            "gain": 0.28
+          },
+          {
+            "source_id": "ziph_low",
+            "start_seconds": 0,
+            "duration_seconds": 4,
+            "playback_rate": 0.8446,
+            "gain": 0.08
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.65,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1250,
+        "load_lowpass_hz": 1500,
+        "body_eq_db": [
+          4,
+          2,
+          -1,
+          -4,
+          -9
+        ],
+        "load_eq_db": [
+          2,
+          1,
+          1,
+          -3,
+          -9
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 1.16,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27611
+      }
+    },
+    "phantom": {
+      "character": "Tiefer schwebender Elektroantrieb",
+      "body_file": "phantom_body.wav",
+      "load_file": "phantom_load.wav",
+      "electric": true,
+      "layers": {
+        "body": [
+          {
+            "source_id": "turbine",
+            "start_seconds": 4.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.91,
+            "gain": 0.74
+          },
+          {
+            "source_id": "electric",
+            "start_seconds": 2.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.9236,
+            "gain": 0.26
+          }
+        ],
+        "load": [
+          {
+            "source_id": "turbine",
+            "start_seconds": 4.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.91,
+            "gain": 0.74
+          },
+          {
+            "source_id": "electric",
+            "start_seconds": 2.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.9236,
+            "gain": 0.26
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.15,
+        "sample_rate": 24000,
+        "highpass_hz": 38,
+        "body_lowpass_hz": 1450,
+        "load_lowpass_hz": 1700,
+        "body_eq_db": [
+          2,
+          0,
+          -2,
+          -3,
+          -9
+        ],
+        "load_eq_db": [
+          0,
+          -1,
+          0,
+          -2,
+          -9
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 0.54,
+        "body_rms_dbfs": -22,
+        "load_rms_dbfs": -24,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.018,
+        "seed": 27612
+      }
+    },
+    "stella": {
+      "character": "Sauberer, weicher Reisemotor",
+      "body_file": "stella_body.wav",
+      "load_file": "stella_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "honda",
+            "start_seconds": 3.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.03,
+            "gain": 0.58
+          },
+          {
+            "source_id": "bmw_medium",
+            "start_seconds": 0.15,
+            "duration_seconds": 2.4,
+            "playback_rate": 1.0454,
+            "gain": 0.33
+          },
+          {
+            "source_id": "ziph_mid",
+            "start_seconds": 0,
+            "duration_seconds": 4,
+            "playback_rate": 1.0609,
+            "gain": 0.09
+          }
+        ],
+        "load": [
+          {
+            "source_id": "honda",
+            "start_seconds": 3.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.03,
+            "gain": 0.58
+          },
+          {
+            "source_id": "bmw_high",
+            "start_seconds": 0.15,
+            "duration_seconds": 1.63,
+            "playback_rate": 1.0454,
+            "gain": 0.33
+          },
+          {
+            "source_id": "ziph_mid",
+            "start_seconds": 0,
+            "duration_seconds": 4,
+            "playback_rate": 1.0609,
+            "gain": 0.09
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.25,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1900,
+        "load_lowpass_hz": 2150,
+        "body_eq_db": [
+          1,
+          -1,
+          1,
+          -2,
+          -6
+        ],
+        "load_eq_db": [
+          -1,
+          -2,
+          3,
+          -1,
+          -6
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 0.82,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27613
+      }
+    },
+    "kupferpfeil": {
+      "character": "Warmer Kupferklang mit mechanischer Resonanz",
+      "body_file": "kupferpfeil_body.wav",
+      "load_file": "kupferpfeil_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 0.93,
+            "gain": 0.45
+          },
+          {
+            "source_id": "elantra",
+            "start_seconds": 3.4,
+            "duration_seconds": 4.2,
+            "playback_rate": 0.9439,
+            "gain": 0.4
+          },
+          {
+            "source_id": "ziph_mid",
+            "start_seconds": 0,
+            "duration_seconds": 4,
+            "playback_rate": 0.9579,
+            "gain": 0.15
+          }
+        ],
+        "load": [
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 0.93,
+            "gain": 0.45
+          },
+          {
+            "source_id": "elantra",
+            "start_seconds": 21.0,
+            "duration_seconds": 6.0,
+            "playback_rate": 0.9439,
+            "gain": 0.4
+          },
+          {
+            "source_id": "ziph_mid",
+            "start_seconds": 0,
+            "duration_seconds": 4,
+            "playback_rate": 0.9579,
+            "gain": 0.15
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.35,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1600,
+        "load_lowpass_hz": 1850,
+        "body_eq_db": [
+          3,
+          3,
+          -1,
+          -3,
+          -7
+        ],
+        "load_eq_db": [
+          1,
+          2,
+          1,
+          -2,
+          -7
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 1.11,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27614
+      }
+    },
+    "duenenspur": {
+      "character": "Trockener, rauer Dünen-Antrieb",
+      "body_file": "duenenspur_body.wav",
+      "load_file": "duenenspur_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "motorbike",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.95,
+            "gain": 0.49
+          },
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.9642,
+            "gain": 0.36
+          },
+          {
+            "source_id": "elantra",
+            "start_seconds": 3.4,
+            "duration_seconds": 4.2,
+            "playback_rate": 0.9785,
+            "gain": 0.15
+          }
+        ],
+        "load": [
+          {
+            "source_id": "motorbike",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.95,
+            "gain": 0.49
+          },
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.9642,
+            "gain": 0.36
+          },
+          {
+            "source_id": "elantra",
+            "start_seconds": 21.0,
+            "duration_seconds": 6.0,
+            "playback_rate": 0.9785,
+            "gain": 0.15
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.45,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1750,
+        "load_lowpass_hz": 2000,
+        "body_eq_db": [
+          1,
+          2,
+          2,
+          -3,
+          -7
+        ],
+        "load_eq_db": [
+          -1,
+          1,
+          4,
+          -2,
+          -7
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 1.14,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27615
+      }
+    },
+    "schneewacht": {
+      "character": "Gedämpfter, kräftiger Winter-Hybrid",
+      "body_file": "schneewacht_body.wav",
+      "load_file": "schneewacht_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "honda",
+            "start_seconds": 3.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.87,
+            "gain": 0.44
+          },
+          {
+            "source_id": "turbine",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.883,
+            "gain": 0.31
+          },
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.8961,
+            "gain": 0.25
+          }
+        ],
+        "load": [
+          {
+            "source_id": "honda",
+            "start_seconds": 3.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.87,
+            "gain": 0.44
+          },
+          {
+            "source_id": "turbine",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.883,
+            "gain": 0.31
+          },
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.8961,
+            "gain": 0.25
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.55,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1350,
+        "load_lowpass_hz": 1600,
+        "body_eq_db": [
+          3,
+          0,
+          -2,
+          -5,
+          -9
+        ],
+        "load_eq_db": [
+          1,
+          -1,
+          0,
+          -4,
+          -9
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 0.76,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27616
+      }
+    },
+    "kristallfalter": {
+      "character": "Heller, luftiger Hybrid ohne scharfes Pfeifen",
+      "body_file": "kristallfalter_body.wav",
+      "load_file": "kristallfalter_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "electric",
+            "start_seconds": 2.35,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.08,
+            "gain": 0.5
+          },
+          {
+            "source_id": "turbine",
+            "start_seconds": 5.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0962,
+            "gain": 0.33
+          },
+          {
+            "source_id": "kawasaki",
+            "start_seconds": 8.15,
+            "duration_seconds": 2.5,
+            "playback_rate": 1.1124,
+            "gain": 0.17
+          }
+        ],
+        "load": [
+          {
+            "source_id": "electric",
+            "start_seconds": 2.35,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.08,
+            "gain": 0.5
+          },
+          {
+            "source_id": "turbine",
+            "start_seconds": 5.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0962,
+            "gain": 0.33
+          },
+          {
+            "source_id": "kawasaki",
+            "start_seconds": 8.15,
+            "duration_seconds": 2.5,
+            "playback_rate": 1.1124,
+            "gain": 0.17
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.65,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 2050,
+        "load_lowpass_hz": 2300,
+        "body_eq_db": [
+          -3,
+          0,
+          2,
+          -1,
+          -7
+        ],
+        "load_eq_db": [
+          -5,
+          -1,
+          4,
+          0,
+          -7
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 0.6,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27617
+      }
+    },
+    "hafenflitzer": {
+      "character": "Flotter, leicht knurrender Hafenmotor",
+      "body_file": "hafenflitzer_body.wav",
+      "load_file": "hafenflitzer_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "suzuki",
+            "start_seconds": 16.0,
+            "duration_seconds": 3.0,
+            "playback_rate": 0.97,
+            "gain": 0.49
+          },
+          {
+            "source_id": "honda",
+            "start_seconds": 3.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.9845,
+            "gain": 0.33
+          },
+          {
+            "source_id": "bmw_medium",
+            "start_seconds": 0.15,
+            "duration_seconds": 2.4,
+            "playback_rate": 0.9991,
+            "gain": 0.18
+          }
+        ],
+        "load": [
+          {
+            "source_id": "suzuki",
+            "start_seconds": 16.0,
+            "duration_seconds": 3.0,
+            "playback_rate": 0.97,
+            "gain": 0.49
+          },
+          {
+            "source_id": "honda",
+            "start_seconds": 3.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.9845,
+            "gain": 0.33
+          },
+          {
+            "source_id": "bmw_high",
+            "start_seconds": 0.15,
+            "duration_seconds": 1.63,
+            "playback_rate": 0.9991,
+            "gain": 0.18
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.15,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1750,
+        "load_lowpass_hz": 2000,
+        "body_eq_db": [
+          2,
+          1,
+          1,
+          -3,
+          -6
+        ],
+        "load_eq_db": [
+          0,
+          0,
+          3,
+          -2,
+          -6
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 0.93,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27618
+      }
+    },
+    "glutstrom": {
+      "character": "Dunkler Sportmotor mit dichter Lasttextur",
+      "body_file": "glutstrom_body.wav",
+      "load_file": "glutstrom_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 1.01,
+            "gain": 0.5
+          },
+          {
+            "source_id": "motorbike",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0252,
+            "gain": 0.31
+          },
+          {
+            "source_id": "bmw_high",
+            "start_seconds": 0.15,
+            "duration_seconds": 1.63,
+            "playback_rate": 1.0403,
+            "gain": 0.19
+          }
+        ],
+        "load": [
+          {
+            "source_id": "v8",
+            "start_seconds": 5.25,
+            "duration_seconds": 2.2,
+            "playback_rate": 1.01,
+            "gain": 0.5
+          },
+          {
+            "source_id": "motorbike",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0252,
+            "gain": 0.31
+          },
+          {
+            "source_id": "bmw_high",
+            "start_seconds": 0.15,
+            "duration_seconds": 1.63,
+            "playback_rate": 1.0403,
+            "gain": 0.19
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.25,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1800,
+        "load_lowpass_hz": 2050,
+        "body_eq_db": [
+          3,
+          2,
+          1,
+          -2,
+          -7
+        ],
+        "load_eq_db": [
+          1,
+          1,
+          3,
+          -1,
+          -7
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 1.28,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27619
+      }
+    },
+    "wolkenkurier": {
+      "character": "Sanfter Luft-Hybrid mit leisem Motorfundament",
+      "body_file": "wolkenkurier_body.wav",
+      "load_file": "wolkenkurier_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "turbine",
+            "start_seconds": 5.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.02,
+            "gain": 0.57
+          },
+          {
+            "source_id": "electric",
+            "start_seconds": 2.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0353,
+            "gain": 0.3
+          },
+          {
+            "source_id": "honda",
+            "start_seconds": 3.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0506,
+            "gain": 0.13
+          }
+        ],
+        "load": [
+          {
+            "source_id": "turbine",
+            "start_seconds": 5.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.02,
+            "gain": 0.57
+          },
+          {
+            "source_id": "electric",
+            "start_seconds": 2.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0353,
+            "gain": 0.3
+          },
+          {
+            "source_id": "honda",
+            "start_seconds": 3.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.0506,
+            "gain": 0.13
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.35,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1650,
+        "load_lowpass_hz": 1900,
+        "body_eq_db": [
+          -2,
+          -1,
+          0,
+          -1,
+          -8
+        ],
+        "load_eq_db": [
+          -4,
+          -2,
+          2,
+          0,
+          -8
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 0.55,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27620
+      }
+    },
+    "mooslaeufer": {
+      "character": "Weicher, erdiger Geländemotor",
+      "body_file": "mooslaeufer_body.wav",
+      "load_file": "mooslaeufer_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.9,
+            "gain": 0.46
+          },
+          {
+            "source_id": "honda",
+            "start_seconds": 3.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.9135,
+            "gain": 0.38
+          },
+          {
+            "source_id": "motorbike",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.927,
+            "gain": 0.16
+          }
+        ],
+        "load": [
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.9,
+            "gain": 0.46
+          },
+          {
+            "source_id": "honda",
+            "start_seconds": 3.5,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.9135,
+            "gain": 0.38
+          },
+          {
+            "source_id": "motorbike",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 0.927,
+            "gain": 0.16
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.45,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1500,
+        "load_lowpass_hz": 1750,
+        "body_eq_db": [
+          2,
+          3,
+          -2,
+          -4,
+          -8
+        ],
+        "load_eq_db": [
+          0,
+          2,
+          0,
+          -3,
+          -8
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 0.94,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27621
+      }
+    },
+    "mondsprint": {
+      "character": "Feiner elektrischer Antrieb mit sanftem Schub",
+      "body_file": "mondsprint_body.wav",
+      "load_file": "mondsprint_load.wav",
+      "electric": true,
+      "layers": {
+        "body": [
+          {
+            "source_id": "electric",
+            "start_seconds": 2.7,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.12,
+            "gain": 0.53
+          },
+          {
+            "source_id": "turbine",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.1368,
+            "gain": 0.47
+          }
+        ],
+        "load": [
+          {
+            "source_id": "electric",
+            "start_seconds": 2.7,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.12,
+            "gain": 0.53
+          },
+          {
+            "source_id": "turbine",
+            "start_seconds": 5.0,
+            "duration_seconds": 4.0,
+            "playback_rate": 1.1368,
+            "gain": 0.47
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.55,
+        "sample_rate": 24000,
+        "highpass_hz": 38,
+        "body_lowpass_hz": 1850,
+        "load_lowpass_hz": 2100,
+        "body_eq_db": [
+          -3,
+          -1,
+          2,
+          -2,
+          -8
+        ],
+        "load_eq_db": [
+          -5,
+          -2,
+          4,
+          -1,
+          -8
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 0.52,
+        "body_rms_dbfs": -22,
+        "load_rms_dbfs": -24,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.018,
+        "seed": 27622
+      }
+    },
+    "werkmeister": {
+      "character": "Tiefer Werkstattmotor mit ruhigem mechanischen Puls",
+      "body_file": "werkmeister_body.wav",
+      "load_file": "werkmeister_load.wav",
+      "electric": false,
+      "layers": {
+        "body": [
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.84,
+            "gain": 0.6
+          },
+          {
+            "source_id": "ziph_low",
+            "start_seconds": 0,
+            "duration_seconds": 4,
+            "playback_rate": 0.8526,
+            "gain": 0.23
+          },
+          {
+            "source_id": "suzuki",
+            "start_seconds": 16.0,
+            "duration_seconds": 3.0,
+            "playback_rate": 0.8652,
+            "gain": 0.17
+          }
+        ],
+        "load": [
+          {
+            "source_id": "diesel",
+            "start_seconds": 0.08,
+            "duration_seconds": 2.32,
+            "playback_rate": 0.84,
+            "gain": 0.6
+          },
+          {
+            "source_id": "ziph_low",
+            "start_seconds": 0,
+            "duration_seconds": 4,
+            "playback_rate": 0.8526,
+            "gain": 0.23
+          },
+          {
+            "source_id": "suzuki",
+            "start_seconds": 16.0,
+            "duration_seconds": 3.0,
+            "playback_rate": 0.8652,
+            "gain": 0.17
+          }
+        ]
+      },
+      "processing": {
+        "output_duration_seconds": 2.65,
+        "sample_rate": 24000,
+        "highpass_hz": 28,
+        "body_lowpass_hz": 1350,
+        "load_lowpass_hz": 1600,
+        "body_eq_db": [
+          4,
+          1,
+          0,
+          -4,
+          -9
+        ],
+        "load_eq_db": [
+          2,
+          0,
+          2,
+          -3,
+          -9
+        ],
+        "eq_centers_hz": [
+          90,
+          220,
+          520,
+          1100,
+          2400
+        ],
+        "saturation_drive": 1.19,
+        "body_rms_dbfs": -19,
+        "load_rms_dbfs": -21,
+        "peak_limit": 0.65,
+        "loop_overlap_seconds": 0.1,
+        "procedural_air_mix": 0.006,
+        "seed": 27623
+      }
+    }
+  },
+  "one_shots": {
+    "gear_up.wav": {
+      "source_id": "ziph_shift",
+      "start_seconds": 0.32,
+      "duration_seconds": 0.22,
+      "playback_rate": 1.0,
+      "highpass_hz": 180,
+      "lowpass_hz": 2200,
+      "rms_dbfs": -26,
+      "peak_limit": 0.45
+    },
+    "gear_down.wav": {
+      "source_id": "shifter",
+      "start_seconds": 0.92,
+      "duration_seconds": 0.21,
+      "playback_rate": 0.95,
+      "highpass_hz": 140,
+      "lowpass_hz": 1800,
+      "rms_dbfs": -27,
+      "peak_limit": 0.42
+    }
+  },
+  "files": {
+    "comet_body.wav": {
+      "sha256": "eedf0aeb237e353d039fa429112c54cebdc398ddc32a563f80e5076ec31d6f80",
+      "frames": 51600,
+      "duration_seconds": 2.15,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -11.6656,
+      "dc_offset": 0.0,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "bmw_low",
+        "elantra",
+        "motorbike"
+      ]
+    },
+    "comet_load.wav": {
+      "sha256": "421e75d747ebd610ad43bcf34619834d52a4f87592b202a790bd099bdde2aeb8",
+      "frames": 51600,
+      "duration_seconds": 2.15,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -14.3803,
+      "dc_offset": 1e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "bmw_medium",
+        "elantra",
+        "motorbike"
+      ]
+    },
+    "gecko_velo_body.wav": {
+      "sha256": "0bcd9a87a555b203429d532785638967329219decf9434af3d9ba262e850e688",
+      "frames": 54000,
+      "duration_seconds": 2.25,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -10.3238,
+      "dc_offset": 4e-08,
+      "loop_seam_jump": 3.052e-05,
+      "loop": true,
+      "source_ids": [
+        "kawasaki",
+        "motorbike",
+        "ziph_mid"
+      ]
+    },
+    "gecko_velo_load.wav": {
+      "sha256": "96217d6af5791c68570d7e6bf9f10c3f9aa6238ba2ed6317038087e6e393faec",
+      "frames": 54000,
+      "duration_seconds": 2.25,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -11.7186,
+      "dc_offset": 2e-08,
+      "loop_seam_jump": 3.052e-05,
+      "loop": true,
+      "source_ids": [
+        "kawasaki",
+        "motorbike",
+        "ziph_mid"
+      ]
+    },
+    "boru_rally_body.wav": {
+      "sha256": "d4abd68e2ca10f2c767e10ce1a4bb706fb08da953a285158bf0cd2efed44d70d",
+      "frames": 56400,
+      "duration_seconds": 2.35,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -10.154,
+      "dc_offset": -2e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "elantra",
+        "v8"
+      ]
+    },
+    "boru_rally_load.wav": {
+      "sha256": "8d8f48bbb9553f47b80da8f4db1e414e46b6f5f1e0bd5c8f1ced60b5c0ab2e8c",
+      "frames": 56400,
+      "duration_seconds": 2.35,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -11.7565,
+      "dc_offset": 3e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "elantra",
+        "v8"
+      ]
+    },
+    "glider_body.wav": {
+      "sha256": "7c363d691f8fd98b9ecb301cc91cecbf1a2432a274ffd3553027d9e629e7de67",
+      "frames": 58800,
+      "duration_seconds": 2.45,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -9.2482,
+      "dc_offset": -0.0,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "elantra",
+        "electric",
+        "turbine"
+      ]
+    },
+    "glider_load.wav": {
+      "sha256": "620e3ff775bd384e6f463930d96077321639bd9041a89a55d40c7b7ef7758b16",
+      "frames": 58800,
+      "duration_seconds": 2.45,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -10.4818,
+      "dc_offset": -3e-08,
+      "loop_seam_jump": 3.052e-05,
+      "loop": true,
+      "source_ids": [
+        "elantra",
+        "electric",
+        "turbine"
+      ]
+    },
+    "nala_comet_body.wav": {
+      "sha256": "300c873dee22e10fbed59a1c5420b7f49cd883c4c76dbda7b0eadfbc9ded7c79",
+      "frames": 61200,
+      "duration_seconds": 2.55,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -11.2648,
+      "dc_offset": 2e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "elantra",
+        "suzuki",
+        "v8"
+      ]
+    },
+    "nala_comet_load.wav": {
+      "sha256": "89675516abdc7a3fdab104fbe23a3b22ca56f4af7d795eecef8f1bd4614de281",
+      "frames": 61200,
+      "duration_seconds": 2.55,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -12.1522,
+      "dc_offset": -3e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "elantra",
+        "suzuki",
+        "v8"
+      ]
+    },
+    "noa_tide_body.wav": {
+      "sha256": "c0844aec737fe142d5e4f9f0333ebe65ed525af8f49b947e8d1bf64a57a10018",
+      "frames": 63600,
+      "duration_seconds": 2.65,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -10.3255,
+      "dc_offset": 7e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "honda",
+        "suzuki",
+        "turbine"
+      ]
+    },
+    "noa_tide_load.wav": {
+      "sha256": "c4ea6e04ef267236f04e5e8f750bd75cf696be3b3a68d08e28d05705be4cfdcc",
+      "frames": 63600,
+      "duration_seconds": 2.65,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -12.3279,
+      "dc_offset": -2e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "honda",
+        "suzuki",
+        "turbine"
+      ]
+    },
+    "iva_aurora_body.wav": {
+      "sha256": "e4248300afff6aa73e35a3d63f6e676805aa1dfb1f0cd9c6c139cc54974e8dbb",
+      "frames": 51600,
+      "duration_seconds": 2.15,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -7.7507,
+      "dc_offset": -2e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "bmw_low",
+        "electric",
+        "turbine"
+      ]
+    },
+    "iva_aurora_load.wav": {
+      "sha256": "2febfeca86e19412b6298210c8e66ea8c0c4b0d479f2c6d0153ff81f0916e981",
+      "frames": 51600,
+      "duration_seconds": 2.15,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -10.1038,
+      "dc_offset": 3e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "bmw_medium",
+        "electric",
+        "turbine"
+      ]
+    },
+    "turbo_body.wav": {
+      "sha256": "a7df01bc9ebbccbc518ec0fc98f135f6fc972a045e3b48354df1464fb2e148a3",
+      "frames": 54000,
+      "duration_seconds": 2.25,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -11.9568,
+      "dc_offset": -5e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "bmw_medium",
+        "kawasaki",
+        "ziph_top"
+      ]
+    },
+    "turbo_load.wav": {
+      "sha256": "25903ba5039a4bea4be5300923fd1b120eb870313edb761034bb974b09566ea8",
+      "frames": 54000,
+      "duration_seconds": 2.25,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -12.4872,
+      "dc_offset": -3e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "bmw_high",
+        "kawasaki",
+        "ziph_top"
+      ]
+    },
+    "zuri_volt_body.wav": {
+      "sha256": "e99d2ea7e1330d71f5d1a05245836390c8cd14d7e462236b354e10d08eeaee24",
+      "frames": 56400,
+      "duration_seconds": 2.35,
+      "rms_dbfs": -22.0003,
+      "peak_dbfs": -10.8677,
+      "dc_offset": -2e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "electric",
+        "turbine"
+      ]
+    },
+    "zuri_volt_load.wav": {
+      "sha256": "c2a3bccd88c2fb3bebe766ea5baff1b9ea7ef83081c6f2bae77fce95e79136b8",
+      "frames": 56400,
+      "duration_seconds": 2.35,
+      "rms_dbfs": -24.0003,
+      "peak_dbfs": -12.817,
+      "dc_offset": -8e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "electric",
+        "turbine"
+      ]
+    },
+    "blitz_body.wav": {
+      "sha256": "8e9eb3a45ff260b16564478a8a4eeb5fbc0e5bc3f6f3a52ea192a6dcb2b48a64",
+      "frames": 58800,
+      "duration_seconds": 2.45,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -11.5386,
+      "dc_offset": -2e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "motorbike",
+        "suzuki",
+        "v8"
+      ]
+    },
+    "blitz_load.wav": {
+      "sha256": "c976ab533d86566a8b78812fd5ecc107d969d6afa3d3bdf5a7e2d8b59b1daac6",
+      "frames": 58800,
+      "duration_seconds": 2.45,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -13.3047,
+      "dc_offset": -5e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "motorbike",
+        "suzuki",
+        "v8"
+      ]
+    },
+    "terra_body.wav": {
+      "sha256": "f784db403dc6225203f85edead309bd20ecaad0026425db692de298e9b9fcbad",
+      "frames": 61200,
+      "duration_seconds": 2.55,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -9.2829,
+      "dc_offset": 4e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "elantra",
+        "v8"
+      ]
+    },
+    "terra_load.wav": {
+      "sha256": "43d3c16ac8401f6404665bafe9f6676246d812af9c497340ddf6975b3eef8774",
+      "frames": 61200,
+      "duration_seconds": 2.55,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -10.6446,
+      "dc_offset": -0.0,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "elantra",
+        "v8"
+      ]
+    },
+    "koloss_body.wav": {
+      "sha256": "f6fee7c3e2caaf78197408ff405159da17b36e4be7dbfdc7fc4151bbfadbbdde",
+      "frames": 63600,
+      "duration_seconds": 2.65,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -11.0257,
+      "dc_offset": 2e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "v8",
+        "ziph_low"
+      ]
+    },
+    "koloss_load.wav": {
+      "sha256": "a9279aaeca9032579233853ba448e4c949b134eca7d8247a05e2be9c69db3723",
+      "frames": 63600,
+      "duration_seconds": 2.65,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -12.6836,
+      "dc_offset": -0.0,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "v8",
+        "ziph_low"
+      ]
+    },
+    "phantom_body.wav": {
+      "sha256": "39befa7517cd66ca4a49b131c71ecc1bbcaf92be38927ef54ee9f17a70fb33de",
+      "frames": 51600,
+      "duration_seconds": 2.15,
+      "rms_dbfs": -22.0003,
+      "peak_dbfs": -11.0332,
+      "dc_offset": -1e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "electric",
+        "turbine"
+      ]
+    },
+    "phantom_load.wav": {
+      "sha256": "e4dbf679ec97c7d96754a73882bc7cab80f17a56e975fe429960aa02d60909d7",
+      "frames": 51600,
+      "duration_seconds": 2.15,
+      "rms_dbfs": -24.0002,
+      "peak_dbfs": -12.7812,
+      "dc_offset": 3e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "electric",
+        "turbine"
+      ]
+    },
+    "stella_body.wav": {
+      "sha256": "1a253a75bc836cee270372655509b67d8bf69f75326c6d0dd0e2ae142acaf099",
+      "frames": 54000,
+      "duration_seconds": 2.25,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -10.8492,
+      "dc_offset": 8e-08,
+      "loop_seam_jump": 3.052e-05,
+      "loop": true,
+      "source_ids": [
+        "bmw_medium",
+        "honda",
+        "ziph_mid"
+      ]
+    },
+    "stella_load.wav": {
+      "sha256": "b2191fc8237a8beb01a6a4c87398399ad51123a8c35508ffa5cc500622311b04",
+      "frames": 54000,
+      "duration_seconds": 2.25,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -12.2158,
+      "dc_offset": -0.0,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "bmw_high",
+        "honda",
+        "ziph_mid"
+      ]
+    },
+    "kupferpfeil_body.wav": {
+      "sha256": "bc0a64fa5b91ca6b67c94349bb06391f89f4433391413cd0b98d926be0d829c9",
+      "frames": 56400,
+      "duration_seconds": 2.35,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -11.4569,
+      "dc_offset": 0.0,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "elantra",
+        "v8",
+        "ziph_mid"
+      ]
+    },
+    "kupferpfeil_load.wav": {
+      "sha256": "95b206529c7c3ea3067ab6fd9803b387ccef2ee0580f6c64bf84929fc702c3dc",
+      "frames": 56400,
+      "duration_seconds": 2.35,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -13.1744,
+      "dc_offset": -3e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "elantra",
+        "v8",
+        "ziph_mid"
+      ]
+    },
+    "duenenspur_body.wav": {
+      "sha256": "0f7e87723c8fe5be743fe819a020f96ebc98075576be9f3635b3f162fbd8185a",
+      "frames": 58800,
+      "duration_seconds": 2.45,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -10.5646,
+      "dc_offset": 3e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "elantra",
+        "motorbike"
+      ]
+    },
+    "duenenspur_load.wav": {
+      "sha256": "94b64b734ad77d5e0b6871f8ead23818fcb53473371dde1dc88037ce25782cb5",
+      "frames": 58800,
+      "duration_seconds": 2.45,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -12.2798,
+      "dc_offset": 6e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "elantra",
+        "motorbike"
+      ]
+    },
+    "schneewacht_body.wav": {
+      "sha256": "83e5c95eb304f11dca1ba1a61b1c6181635ac1e05e25cf50396597b8a31e09bc",
+      "frames": 61200,
+      "duration_seconds": 2.55,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -9.5223,
+      "dc_offset": -2e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "honda",
+        "turbine"
+      ]
+    },
+    "schneewacht_load.wav": {
+      "sha256": "2730fd255d4105a18b4c95197adeae44c985d3e42dd890265fb1584f3c14bcfd",
+      "frames": 61200,
+      "duration_seconds": 2.55,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -11.5076,
+      "dc_offset": -2e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "honda",
+        "turbine"
+      ]
+    },
+    "kristallfalter_body.wav": {
+      "sha256": "56d7c72cf5c8a72ae194189dc480941cd0e71a20c76d0018ee02c92718d2fdd3",
+      "frames": 63600,
+      "duration_seconds": 2.65,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -7.2187,
+      "dc_offset": -4e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "electric",
+        "kawasaki",
+        "turbine"
+      ]
+    },
+    "kristallfalter_load.wav": {
+      "sha256": "6b1be81a5e51fc71bc7c34e07f413b46594da49441a2325f0f91d744593225f8",
+      "frames": 63600,
+      "duration_seconds": 2.65,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -9.4127,
+      "dc_offset": 3e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "electric",
+        "kawasaki",
+        "turbine"
+      ]
+    },
+    "hafenflitzer_body.wav": {
+      "sha256": "03533fd3afac41f2c7d5f4ba7262d8c25fccd93ca37ca0c26550fc5bb1a24c27",
+      "frames": 51600,
+      "duration_seconds": 2.15,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -10.8511,
+      "dc_offset": -1e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "bmw_medium",
+        "honda",
+        "suzuki"
+      ]
+    },
+    "hafenflitzer_load.wav": {
+      "sha256": "9d3b1032b1b3cea3f5b93a4c7ba578dfb957f27f8f8f452d15dc2f872f9e2ec2",
+      "frames": 51600,
+      "duration_seconds": 2.15,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -12.4928,
+      "dc_offset": 6e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "bmw_high",
+        "honda",
+        "suzuki"
+      ]
+    },
+    "glutstrom_body.wav": {
+      "sha256": "69d772c0f33f621b860372e7124cb75899d3fd01e3b38fc7371ff47558f76746",
+      "frames": 54000,
+      "duration_seconds": 2.25,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -11.9915,
+      "dc_offset": -1e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "bmw_high",
+        "motorbike",
+        "v8"
+      ]
+    },
+    "glutstrom_load.wav": {
+      "sha256": "196ac6c2055ce0eeac84e54a7e49010e1727ad13d59f083c332ac062183d32f8",
+      "frames": 54000,
+      "duration_seconds": 2.25,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -13.613,
+      "dc_offset": -6e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "bmw_high",
+        "motorbike",
+        "v8"
+      ]
+    },
+    "wolkenkurier_body.wav": {
+      "sha256": "bd291647857f40db461da2e2feed7316f7336232cb7b392dfb7d70f9a23ecae7",
+      "frames": 56400,
+      "duration_seconds": 2.35,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -7.3413,
+      "dc_offset": -4e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "electric",
+        "honda",
+        "turbine"
+      ]
+    },
+    "wolkenkurier_load.wav": {
+      "sha256": "7b19b3e8823bba2ac47a49cfd48e89b3303b35afefd643030cde2e1d0df17b8e",
+      "frames": 56400,
+      "duration_seconds": 2.35,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -9.1984,
+      "dc_offset": 0.0,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "electric",
+        "honda",
+        "turbine"
+      ]
+    },
+    "mooslaeufer_body.wav": {
+      "sha256": "539f9c4154c2eb07f3b5aff329961abd1b2d6f519405a85730181b30374deb63",
+      "frames": 58800,
+      "duration_seconds": 2.45,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -9.3627,
+      "dc_offset": 4e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "honda",
+        "motorbike"
+      ]
+    },
+    "mooslaeufer_load.wav": {
+      "sha256": "d6e0214499540bcbcc0956ab8a5d007464898b373e7229a4c081adb0e4d91f46",
+      "frames": 58800,
+      "duration_seconds": 2.45,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -11.3918,
+      "dc_offset": -1e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "honda",
+        "motorbike"
+      ]
+    },
+    "mondsprint_body.wav": {
+      "sha256": "6aec4d9e5f354e26525a56565bbec330c6e4bf2da26949dd6f6738f71b199200",
+      "frames": 61200,
+      "duration_seconds": 2.55,
+      "rms_dbfs": -22.0003,
+      "peak_dbfs": -10.2062,
+      "dc_offset": -5e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "electric",
+        "turbine"
+      ]
+    },
+    "mondsprint_load.wav": {
+      "sha256": "b92e38612d7826416e46fc0764e26da8aaa38b83bae73c9311858b5720da04d4",
+      "frames": 61200,
+      "duration_seconds": 2.55,
+      "rms_dbfs": -24.0003,
+      "peak_dbfs": -11.8701,
+      "dc_offset": -4e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "electric",
+        "turbine"
+      ]
+    },
+    "werkmeister_body.wav": {
+      "sha256": "52377493f400ac02408c2b043b23237fa6e8cc2eb7437e53fed39f609d82a7ba",
+      "frames": 63600,
+      "duration_seconds": 2.65,
+      "rms_dbfs": -19.0003,
+      "peak_dbfs": -9.3713,
+      "dc_offset": -2e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "suzuki",
+        "ziph_low"
+      ]
+    },
+    "werkmeister_load.wav": {
+      "sha256": "7a3c20f26e42b91dc2c82f5cfbda974e2124297d52e9c538bd7d92ae89096e1f",
+      "frames": 63600,
+      "duration_seconds": 2.65,
+      "rms_dbfs": -21.0003,
+      "peak_dbfs": -10.917,
+      "dc_offset": -1e-08,
+      "loop_seam_jump": 0.0,
+      "loop": true,
+      "source_ids": [
+        "diesel",
+        "suzuki",
+        "ziph_low"
+      ]
+    },
+    "gear_up.wav": {
+      "sha256": "0a30deb3eac08469e5d8573d5582e453d425f362d9cf24ddfe11d852b27adeb0",
+      "frames": 5280,
+      "duration_seconds": 0.22,
+      "rms_dbfs": -26.0002,
+      "peak_dbfs": -11.5156,
+      "dc_offset": -6.6e-06,
+      "loop_seam_jump": 0.0,
+      "loop": false,
+      "source_ids": [
+        "ziph_shift"
+      ]
+    },
+    "gear_down.wav": {
+      "sha256": "26d34c110371ef96e80f0a096bc7d35df8149b9c8664229db75c4038a36b8aaf",
+      "frames": 5040,
+      "duration_seconds": 0.21,
+      "rms_dbfs": -27.0003,
+      "peak_dbfs": -13.9762,
+      "dc_offset": -4.77e-06,
+      "loop_seam_jump": 0.0,
+      "loop": false,
+      "source_ids": [
+        "shifter"
+      ]
+    }
+  },
+  "build": {
+    "pipeline_version": 1,
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "recipe_note": "Each blend is normalized before filtering; all DSP is deterministic. Source MP3s remain lossy after conversion to PCM16."
+  }
+}

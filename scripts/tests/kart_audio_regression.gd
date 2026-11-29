@@ -1,5 +1,5 @@
 extends SceneTree
-## Musik und Ton: neue Original-Stücke laden als Schleife, getrennte Lautstärken
+## Musik und Ton: lizenzierte Rennstücke laden als Schleife, getrennte Lautstärken
 ## für Musik und Effekte (Pausenmenü), Speicherung und sofortige Wirkung.
 
 const AUDIO = preload("res://scripts/games/kart_audio.gd")
@@ -10,8 +10,8 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	for track in ["garage", "sonnenhafen", "zauberwald", "bergwelt", "holo_city"]:
-		var stream = load("res://assets/audio/kart/%s.ogg" % track)
+	for track in ["menu", "coast", "forest", "mountain", "neon"]:
+		var stream = load("res://assets/audio/kart/music_refresh/%s.ogg" % track)
 		assert(stream is AudioStreamOggVorbis, track + " lädt als Ogg Vorbis")
 		assert(stream.get_length() > 55.0, track + " ist ein ausgearbeitetes Stück (> 55 s)")
 	var audio = AUDIO.new()
@@ -30,8 +30,10 @@ func _run() -> void:
 		audio.play_track(entry.id)
 		var playing: AudioStreamOggVorbis = audio._music[audio._active].stream
 		assert(playing != null and playing.loop and playing.get_length() > 10.0, str(entry.id))
-		assert(not sources.has(playing.resource_path), "%s needs its own score" % entry.id)
+		assert(audio.MUSIC_THEMES.has(str(entry.id)), "%s has an explicit music theme" % entry.id)
+		assert(playing.resource_path.ends_with("/music_refresh/%s.ogg" % audio.MUSIC_THEMES[str(entry.id)]), "%s uses its assigned licensed composition" % entry.id)
 		sources[playing.resource_path] = true
+	assert(sources.size() == 4, "All four different racing compositions are connected")
 	for world in audio.PARCOURS_MUSIC:
 		audio.play_track(world)
 		assert(audio._current == world and audio._music[audio._active].stream.get_length() > 55.0, world)
