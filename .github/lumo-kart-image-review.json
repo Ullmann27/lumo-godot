@@ -6,40 +6,40 @@
   "source_head_sha": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
   "selections": [
     {
-      "motif": "legacy_winter_sprint_mechanic",
+      "motif": "legacy_bergwelt_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/winter_sprint_catalog_mechanic.png"
+      "png": "legacy/bergwelt_catalog_landmark.png"
     },
     {
-      "motif": "legacy_desert_drift_mechanic",
+      "motif": "legacy_candy_cloud_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/desert_drift_catalog_mechanic.png"
+      "png": "legacy/candy_cloud_catalog_landmark.png"
     },
     {
-      "motif": "legacy_zauberwald_landmark",
+      "motif": "legacy_holo_city_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/zauberwald_catalog_landmark.png"
+      "png": "legacy/holo_city_catalog_landmark.png"
     },
     {
-      "motif": "legacy_learning_lab_landmark",
+      "motif": "legacy_jungle_emerald_3600_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/learning_lab_catalog_landmark.png"
+      "png": "legacy/jungle_emerald_3600_catalog_landmark.png"
     },
     {
-      "motif": "legacy_galaxy_ringway_landmark",
+      "motif": "legacy_jungle_temple_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/galaxy_ringway_catalog_landmark.png"
+      "png": "legacy/jungle_temple_catalog_landmark.png"
     },
     {
-      "motif": "legacy_crystal_canyon_landmark",
+      "motif": "legacy_kristallflut_2800_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/crystal_canyon_catalog_landmark.png"
+      "png": "legacy/kristallflut_2800_catalog_landmark.png"
     }
   ]
 }
