@@ -18,6 +18,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gltf_mesh_geometry import StaticGLB
+import verify_meshy_surface_clearance as surface_geometry
 
 SPEC_SHA256 = "d002c89c8a4cc542d09c8e704e04bbdf9e8f9074a7cb38f314cee6c5ed1c6613"
 R03_SPEC_SHA256 = "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00"
@@ -340,6 +341,14 @@ def source_triangle_count(asset, mesh_index):
                for part in asset.document["meshes"][mesh_index]["primitives"])
 
 
+def uses_measured_surface_contract(family, level, expected_spec_sha, has_provenance):
+    if not has_provenance:
+        return False
+    if family != "meshy" or level != 0 or expected_spec_sha != R03_SPEC_SHA256:
+        raise ValueError("Measured open-surface acceptance is restricted to R03 Meshy near geometry")
+    return True
+
+
 def run(args):
     # Keep provenance/format contracts importable without starting Blender.
     levels = parse_levels(args.levels)
@@ -417,8 +426,11 @@ def run(args):
                 # Unselected levels never create a claimed BVH matrix row.
                 for level in range(max(levels) + 1):
                     points, faces = [], []
+                    surface_facts, surface_volumes = None, None
                     if family == "authored":
                         node_index, mesh_index = mesh_node(fleet, "LOD%d" % level)
+                        uses_measured_surface_contract(family, level, expected_spec_sha,
+                            surface_geometry.has_surface_provenance(fleet, mesh_index))
                         facts = hull_contract(fleet, mesh_index, family, level)
                         original_triangles = source_triangle_count(original, mesh_index)
                         append_mesh(fleet, mesh_index, fleet_transforms[node_index], points, faces)
@@ -438,6 +450,13 @@ def run(args):
                         original_triangles = source_triangle_count(original_meshy, mesh_index)
                         transform = captured_transform(spec["meshy_transforms"][design])
                         transform = transform @ node_transforms(source.document)[node_index]
+                        if uses_measured_surface_contract(family, level, expected_spec_sha,
+                                surface_geometry.has_surface_provenance(source, mesh_index)):
+                            surface_volumes = surface_geometry.planes_for(spec, design)
+                            surface_facts, _ = surface_geometry.source_surface_contract(
+                                original_meshy, source, mesh_index,
+                                np.asarray([list(row) for row in transform]), surface_volumes)
+                            facts["source_surface"] = surface_facts
                         append_mesh(source, mesh_index, transform, points, faces)
                     previous_triangles = facts["triangles"]
                     facts["source_triangles"] = original_triangles
@@ -450,6 +469,16 @@ def run(args):
                     if level == 0:
                         detail_node, detail_mesh = mesh_node(fleet, "ShowroomDetail")
                         geometry_contract(fleet, detail_mesh)
+                        if surface_facts is not None:
+                            # The near Meshy proof covers only its original-bound
+                            # paint/rim surface. Showroom detail keeps the strict
+                            # solid contract and the same complete-skin BVH test.
+                            detail_points, detail_faces = [], []
+                            append_mesh(fleet, detail_mesh, fleet_transforms[detail_node],
+                                        detail_points, detail_faces)
+                            detail_components = geometry.components(detail_points, detail_faces)
+                            if not detail_components or any(not part["closed"] for part in detail_components):
+                                raise ValueError("Showroom detail must remain a closed physical solid")
                         append_mesh(fleet, detail_mesh, fleet_transforms[detail_node], points, faces)
                     hull = BVHTree.FromPolygons(points, faces, all_triangles=True)
                     components = geometry.components(points, faces)
@@ -467,8 +496,14 @@ def run(args):
                         row = {"key": "%s_%s_%s_lod%d" % (design, family, phase, level),
                                "crossings": crossings, "inside_vertices": inside,
                                "closed_components": len(solids), "open_components": open_components}
+                        if surface_facts is not None:
+                            row["complete_skin_surface_proof"] = surface_geometry.complete_skin_margin(
+                                np.asarray([list(point) for point in skin]), driver_faces,
+                                surface_volumes, surface_facts["maximum_halfspace_deficit_m"])
+                            row["historical_open_art_components"] = open_components
+                            row["closed_solid_claimed"] = False
                         rows.append(row)
-                        if crossings or inside or open_components:
+                        if crossings or inside or (open_components and surface_facts is None):
                             failures.append(row)
                     print(json.dumps({"design": design, "family": family, "lod": level,
                                       "crossings": sum(row["crossings"] for row in rows[-len(poses):]),
@@ -477,6 +512,8 @@ def run(args):
     result = {**matrix_result(rows, selected_keys, complete_keys, failures),
               "samples": rows, "failures": failures, "candidate_asset_sha256": assets,
               "exported_mesh_contracts": mesh_facts,
+              "surface_acceptance_scope": "Only original-bound R03 Meshy near paint/rim geometry with independently complete cut edges and all nine complete recorded-skin poses. No authored, Showroom-detail, far-LOD or intermediate-animation closure exemption.",
+              "surface_verifier_sha256": digest(surface_geometry.__file__),
               "triangle_budget_scope": "Only Meshy LOD1/2 use the existing 8000/3000 and strictly-decreasing production limits. Authored source/output counts are reported without inventing an absolute threshold.",
               "spec_sha256": expected_spec_sha, "spec_revision": spec["revision"],
               "selected_levels": list(levels), "inspected_geometry_levels": list(range(max(levels) + 1)),
@@ -485,7 +522,7 @@ def run(args):
               "source_archive_sha256": spec["source_archive_sha256"],
               "full_skin_topology": "full_faces" in topology, "runtime_accepted": False,
               "verifier_sha256": digest(__file__),
-              "limits": "Independent exported-float32 hull test against the pinned original skin. Historical R02 captures omit attachment transition faces; R03 requires the complete current topology and measured sprung frame. New full-skin Godot capture, contact tests, source-surface/render comparison and device performance remain separate gates."}
+              "limits": "Independent exported-float32 hull test against the pinned original skin. Historical R02 captures omit attachment transition faces; R03 requires the complete current topology and measured sprung frame. The R03 near-surface alternative is recorded per mesh and pose; it does not certify a closed solid. New full-skin Godot capture, contact tests, actual render comparison and device performance remain separate gates."}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print("[DriverClearanceExport]", result["status"], len(rows), flush=True)

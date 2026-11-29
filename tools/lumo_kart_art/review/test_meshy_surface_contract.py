@@ -121,6 +121,24 @@ class MeshySurfaceContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no physical return"):
             self.check(parts)
 
+    def test_removing_the_entire_rim_primitive_is_rejected(self):
+        parts = [part for part in deepcopy(self.parts)
+                 if part["extras"]["lumo_surface_clearance"]["role"] != "cut_rim"]
+        with self.assertRaisesRegex(ValueError, "no declared physical rim"):
+            self.check(parts)
+
+    def test_removing_a_whole_rim_and_its_metadata_is_rejected(self):
+        parts = deepcopy(self.parts)
+        part = parts[-1]
+        metadata = part["extras"]["lumo_surface_clearance"]
+        references = np.asarray(metadata["triangle_edges"])
+        keep = references != 0
+        part["indices"] = np.asarray(part["indices"]).reshape(-1, 3)[keep].reshape(-1).tolist()
+        metadata["triangle_edges"] = (references[keep] - 1).tolist()
+        metadata["edges"].pop(0)
+        with self.assertRaisesRegex(ValueError, "physical return|physical rim"):
+            self.check(parts)
+
     def test_detached_return_inside_the_width_limit_is_rejected(self):
         parts = deepcopy(self.parts)
         values = parts[-1]["attributes"]["POSITION"]

@@ -20,6 +20,35 @@ env:
   OMP_NUM_THREADS: '1'
 
 jobs:
+  python-fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the exact numerical fixture dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/r03-python"
+          "$RUNNER_TEMP/r03-python/bin/python" -m pip install numpy==2.2.6
+          mkdir -p quality-proof
+          git rev-parse HEAD > quality-proof/SOURCE-COMMIT.txt
+          "$RUNNER_TEMP/r03-python/bin/python" -m pip freeze > quality-proof/PYTHON-DEPENDENCIES.txt
+      - name: Run actual GLB fixtures and full-domain reduction regressions
+        run: |
+          set -euo pipefail
+          PYTHONPATH=tools/lumo_kart_art/review "$RUNNER_TEMP/r03-python/bin/python" -m unittest \
+            test_gltf_geometry_writer test_meshy_surface_clearance test_meshy_surface_contract \
+            test_driver_clearance_export test_meshy_far_clearance -v \
+            2>&1 | tee quality-proof/python-fixtures.log
+      - name: Preserve precise fixture results including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: R03-PYTHON-FIXTURES-${{ github.run_id }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error
   isolated-comet:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -32,12 +61,13 @@ jobs:
           set -euo pipefail
           mkdir -p quality-proof/setup "$RUNNER_TEMP/r03-blender"
           git rev-parse HEAD > quality-proof/setup/SOURCE-COMMIT.txt
+          release_base=https://mirror.blender.org/release/Blender4.3
           curl --fail --location --retry 3 \
-            https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256 \
+            "$release_base/blender-4.3.2.sha256" \
             -o quality-proof/setup/blender-4.3.2.sha256
           cat quality-proof/setup/blender-4.3.2.sha256
           curl --fail --location --retry 3 \
-            https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz \
+            "$release_base/blender-4.3.2-linux-x64.tar.xz" \
             -o "$RUNNER_TEMP/r03-blender/blender-4.3.2-linux-x64.tar.xz"
           test "$(stat -c %s "$RUNNER_TEMP/r03-blender/blender-4.3.2-linux-x64.tar.xz")" = 368852356
           awk '$2 == "blender-4.3.2-linux-x64.tar.xz" {print $0}' \
@@ -91,8 +121,17 @@ jobs:
             --python tools/lumo_kart_art/review/test_tail_fleet_geometry.py \
             > quality-proof/tail-geometry.log 2>&1
           blender -b -t 1 --python-exit-code 1 --python-expr \
-            "import pathlib,sys,unittest; p=pathlib.Path('tools/lumo_kart_art/review'); sys.path.insert(0,str(p)); names=['test_gltf_geometry_writer','test_meshy_surface_clearance','test_meshy_surface_contract','test_driver_clearance_export']; result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(names)); sys.exit(0 if result.wasSuccessful() else 1)" \
+            "import pathlib,sys,unittest; p=pathlib.Path('tools/lumo_kart_art/review'); sys.path.insert(0,str(p)); names=['test_gltf_geometry_writer','test_meshy_surface_clearance','test_meshy_surface_contract','test_driver_clearance_export','test_meshy_far_clearance']; result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(names)); sys.exit(0 if result.wasSuccessful() else 1)" \
             > quality-proof/export-contracts.log 2>&1
+      - name: Generate the isolated Comet family with strict original distance budgets
+        run: |
+          set -euo pipefail
+          blender -b -t 1 --python-exit-code 1 \
+            --python tools/lumo_kart_art/review/build_driver_clearance_fleet.py -- \
+            --source-root "$GITHUB_WORKSPACE" \
+            --output-root "$GITHUB_WORKSPACE/quality-proof/candidates" \
+            --spec "$GITHUB_WORKSPACE/assets/kart/production/tail_passage/r03_driver_clearance.json" \
+            --only comet 2>&1 | tee quality-proof/comet-generation.log
       - name: Preserve exact diagnostics including every failure
         if: always()
         uses: actions/upload-artifact@v4

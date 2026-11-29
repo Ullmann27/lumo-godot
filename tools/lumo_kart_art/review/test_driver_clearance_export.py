@@ -191,6 +191,19 @@ class DriverClearanceExportContracts(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 gate.capture_contract(damaged, spec)
 
+    def test_open_art_alternative_cannot_escape_r03_meshy_near_scope(self):
+        self.assertTrue(gate.uses_measured_surface_contract("meshy", 0, gate.R03_SPEC_SHA256, True))
+        for family, level, spec in (("authored", 0, gate.R03_SPEC_SHA256),
+                                   ("authored", 1, gate.R03_SPEC_SHA256),
+                                   ("meshy", 1, gate.R03_SPEC_SHA256),
+                                   ("meshy", 2, gate.R03_SPEC_SHA256),
+                                   ("meshy", 0, gate.SPEC_SHA256),
+                                   ("meshy", 0, "candidate-self-approved")):
+            with self.subTest(family=family, level=level, spec=spec):
+                with self.assertRaisesRegex(ValueError, "restricted to R03 Meshy near"):
+                    gate.uses_measured_surface_contract(family, level, spec, True)
+                self.assertFalse(gate.uses_measured_surface_contract(family, level, spec, False))
+
     def test_level_diagnostics_never_reduce_the_independent_full_matrix(self):
         spec, sources = gate.reference_inputs(SPEC, ROOT)
         full = gate.matrix_keys(spec["designs"], sources)

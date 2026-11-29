@@ -126,6 +126,75 @@ def expected_area(triangle, volumes):
     return max(0.0, 1.0 - removed * 2.0) * total
 
 
+
+def expected_cut_edges(triangle, volumes):
+    """Derive new union-boundary segments from the original face, not metadata."""
+    corners = np.asarray([[0., 0.], [1., 0.], [0., 1.]])
+    first, second = triangle[1] - triangle[0], triangle[2] - triangle[0]
+    normal = np.cross(first, second)
+    if np.linalg.norm(normal) == 0:
+        return []
+    normal /= np.linalg.norm(normal)
+    result = []
+    for volume_index, planes in enumerate(volumes):
+        signed = triangle @ planes[:, :3].T - planes[:, 3]
+        if np.any(np.all(signed >= 0, axis=0)):
+            continue
+        constraints = np.column_stack((first @ planes[:, :3].T,
+            second @ planes[:, :3].T, planes[:, 3] - triangle[0] @ planes[:, :3].T))
+        polygon = intersect(corners, constraints)
+        for start, end in zip(polygon, np.roll(polygon, -1, axis=0)):
+            barycentric = np.column_stack((1 - np.asarray([start, end]).sum(axis=1), [start, end]))
+            if np.any(np.all(np.abs(barycentric) <= 1e-12, axis=0)):
+                continue
+            edge = barycentric @ triangle
+            direction = edge[1] - edge[0]
+            length = float(np.linalg.norm(direction))
+            if length <= 1e-13:
+                continue
+            # The clipped polygon is CCW in original-face coordinates.
+            # Only another volume covering its OUTSIDE side removes this
+            # cut boundary. A coincident plane with the same inward side
+            # does not erase a boundary shared by overlapping cut volumes.
+            outward = np.cross(direction / length, normal)
+            hidden = []
+            for other_index, other in enumerate(volumes):
+                if other_index == volume_index:
+                    continue
+                distance = edge @ other[:, :3].T - other[:, 3]
+                coincident = np.max(np.abs(distance), axis=0) <= 2e-10
+                if np.any(coincident & ((other[:, :3] @ outward) > 1e-12)):
+                    continue
+                lower, upper = 0.0, 1.0
+                for a, b in distance.T:
+                    change = b - a
+                    if abs(change) <= 1e-15:
+                        if a > 2e-10:
+                            upper = -1.0
+                            break
+                    elif change > 0:
+                        upper = min(upper, -a / change)
+                    else:
+                        lower = max(lower, -a / change)
+                if upper > lower:
+                    hidden.append((max(0.0, lower), min(1.0, upper)))
+            remaining = [(0.0, 1.0)]
+            for low, high in hidden:
+                next_remaining = []
+                for a, b in remaining:
+                    if high <= a or low >= b:
+                        next_remaining.append((a, b))
+                    else:
+                        if low > a:
+                            next_remaining.append((a, low))
+                        if high < b:
+                            next_remaining.append((high, b))
+                remaining = next_remaining
+            for low, high in remaining:
+                if (high - low) * length > 1e-13:
+                    result.append(edge[0] + np.asarray([low, high])[:, None] * direction)
+    return result
+
 def overlap_area(first, second):
     constraints = []
     for start, finish in zip(second, np.roll(second, -1, axis=0)):
@@ -320,6 +389,7 @@ def source_surface_contract(original, candidate, mesh_index, transform, volumes)
             max_area_error = max(max_area_error, abs(measured - desired))
     edges_checked, max_gap, max_width = 0, 0.0, 0.0
     rim_edges_seen = set()
+    actual_returns = {}
     for part, metadata, positions, indices, world, radii in rim_parts:
         maximum = metadata.get("maximum_width_m")
         require(type(maximum) in (float, int) and math.isfinite(maximum) and 0 < maximum <= MAX_RETURN_M,
@@ -366,6 +436,8 @@ def source_surface_contract(original, candidate, mesh_index, transform, volumes)
             gap, width = _coverage(delivered, edge_points, connection_tolerance)
             require(gap <= connection_tolerance and width <= maximum + 2 * rounding,
                     "physical rim is detached, incomplete or extends beyond its source cut")
+            actual_returns.setdefault((primitive, reference), []).append(
+                (delivered, connection_tolerance))
             paint = np.asarray([row[1] for row in groups[(primitive, reference)]])
             paint_gap, _ = _coverage(paint, edge_points, connection_tolerance)
             require(paint_gap <= connection_tolerance,
@@ -373,8 +445,27 @@ def source_surface_contract(original, candidate, mesh_index, transform, volumes)
                     % (edge_index, paint_gap, connection_tolerance))
             edges_checked += 1
             max_gap, max_width = max(max_gap, gap), max(max_width, width)
+    expected_segments, maximum_missing_return = 0, 0.0
+    for primitive, (_, _, triangles) in enumerate(sources):
+        for reference, triangle in enumerate(triangles):
+            desired = expected_area(triangle, volumes)
+            if desired <= 0 or desired >= area3(triangle):
+                continue
+            edges = expected_cut_edges(triangle, volumes)
+            require(edges, "a clipped original face has no independently resolved cut boundary")
+            returns = actual_returns.get((primitive, reference), [])
+            require(returns, "an actual source cut has no declared physical rim")
+            delivered = np.concatenate([row[0] for row in returns])
+            tolerance = max(row[1] for row in returns)
+            for edge in edges:
+                gap, _ = _coverage(delivered, edge, tolerance)
+                require(gap <= tolerance, "an independently measured cut edge has no complete physical return")
+                maximum_missing_return = max(maximum_missing_return, gap)
+                expected_segments += 1
     return {"contract": SCHEMA, "exterior_triangles": exterior_count, "rim_triangles": rim_count,
-        "cut_edges": edges_checked, "expected_original_area_m2": expected_total,
+        "cut_edges": edges_checked, "independently_resolved_cut_segments": expected_segments,
+        "maximum_independent_return_gap_m": maximum_missing_return,
+        "expected_original_area_m2": expected_total,
         "delivered_original_area_m2": actual_total, "maximum_source_area_error_m2": max_area_error,
         "maximum_pair_overlap_m2": max_overlap, "maximum_rim_connection_gap_m": max_gap,
         "maximum_rim_width_m": max_width, "maximum_halfspace_deficit_m": max_plane_deficit,

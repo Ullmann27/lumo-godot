@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_tail_passage import build_mesh, captured_transform, node_transforms, tangents, INNER_MATERIAL
 from gltf_mesh_geometry import StaticGLB
 from meshy_surface_clearance import build_surface, SCHEMA as SURFACE_RECIPE
+from meshy_far_clearance import reduce_far_surface, SCHEMA as FAR_RECIPE
 
 ROOT = Path(__file__).resolve().parents[3]
 DERIVED = Path("assets/kart/production/driver_clearance")
@@ -231,6 +232,16 @@ def meshy_family(root, output_root, design, spec, spec_sha, lod_entry, levels=(0
                 if preserve_source_surface:
                     replacement, facts = build_surface(source, mesh_index, fit["transform"],
                                                        scoped_spec(spec, design))
+                    if level > 0:
+                        replacement, far_facts = reduce_far_surface(replacement, fit["transform"],
+                                                                   scoped_spec(spec, design), level)
+                        facts["far_reduction"] = far_facts
+                        facts["output_triangles"] = sum(len(part["indices"]) // 3 for part in replacement)
+                        delivered = np.concatenate([part["attributes"]["POSITION"] for part in replacement])
+                        change = np.maximum(np.abs(positions.min(axis=0) - delivered.min(axis=0)),
+                                            np.abs(positions.max(axis=0) - delivered.max(axis=0)))
+                        basis = np.asarray(fit["transform"][:9], dtype=float).reshape(3, 3).T
+                        facts["vehicle_bounds_axis_change_m"] = (np.abs(basis) @ change).tolist()
                     if max(facts["vehicle_bounds_axis_change_m"]) > 0.025:
                         raise ValueError("The source-preserving cut changes the frozen outer envelope by more than 25 mm")
                 else:
@@ -260,9 +271,11 @@ def meshy_family(root, output_root, design, spec, spec_sha, lod_entry, levels=(0
                 additional = INNER_MATERIAL if level == 0 else [EXTERIOR, INNER_MATERIAL]
                 facts["attempt"] = attempt + 1
                 metadata = revision(spec, spec_sha, source, level,
-                    SURFACE_RECIPE if preserve_source_surface else "source UV surface collapse, measured clipping, closed 4 mm inner wall")
+                    (FAR_RECIPE if level > 0 else SURFACE_RECIPE) if preserve_source_surface else "source UV surface collapse, measured clipping, closed 4 mm inner wall")
                 if preserve_source_surface:
                     metadata["surface_builder_sha256"] = digest(Path(__file__).with_name("meshy_surface_clearance.py"))
+                    if level > 0:
+                        metadata["far_reducer_sha256"] = digest(Path(__file__).with_name("meshy_far_clearance.py"))
                 row = emit(source, output, {mesh_index: replacement}, additional, metadata, [facts])
                 row["level"] = level
                 row["triangle_budget"] = BUDGETS.get(level)
@@ -297,7 +310,10 @@ def main():
     spec_path = args.spec or root / SPEC
     spec = json.loads(spec_path.read_text())
     spec_sha = digest(spec_path)
-    lod_manifest = json.loads((root / SOURCE / "meshy_lods/manifest.json").read_text())
+    lod_manifest_path = root / SOURCE / "meshy_lods/manifest.json"
+    if spec.get("revision") == "driver_passage_r03" and digest(lod_manifest_path) != "183f3de94d9fbf805cf677b40074169e604081c363e02a885813d989398aca12":
+        raise ValueError("Pinned original distance-family manifest changed")
+    lod_manifest = json.loads(lod_manifest_path.read_text())
     lods = {entry["id"]: entry for entry in lod_manifest["vehicles"]}
     designs = args.only or spec["designs"]
     if not designs or len(set(designs)) != len(designs) or any(design not in spec["designs"] for design in designs):
