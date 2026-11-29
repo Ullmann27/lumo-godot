@@ -22,6 +22,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_tail_passage import build_mesh, captured_transform, node_transforms, tangents, INNER_MATERIAL
 from gltf_mesh_geometry import StaticGLB
+from meshy_surface_clearance import build_surface, SCHEMA as SURFACE_RECIPE
 
 ROOT = Path(__file__).resolve().parents[3]
 DERIVED = Path("assets/kart/production/driver_clearance")
@@ -190,18 +191,27 @@ def fleet_family(root, output_root, design, spec, spec_sha):
                 revision(spec, spec_sha, asset, -1, "indexed solid difference; close lip only"), report)
 
 
-def meshy_family(root, output_root, design, spec, spec_sha, lod_entry):
+def meshy_family(root, output_root, design, spec, spec_sha, lod_entry, levels=(0, 1, 2)):
     original = StaticGLB(root / SOURCE / "meshy" / (design + ".glb"))
     if original.sha256 != spec["asset_sha256"]["res://" + (SOURCE / "meshy" / (design + ".glb")).as_posix()]:
         raise ValueError("Original Meshy asset differs from the measured source: " + design)
     fleet = StaticGLB(root / SOURCE / "fleet" / (design + ".glb"))
     fit = original_fit(original, fleet)
     measured = np.asarray(spec["meshy_transforms"][design])
-    if np.max(np.abs(np.asarray(fit["transform"]) - measured)) > 3e-6:
+    transform_difference = float(np.max(np.abs(np.asarray(fit["transform"]) - measured)))
+    if transform_difference > 3e-6:
         raise ValueError("Original production fit differs from the measured source: " + design)
+    preserve_source_surface = spec.get("revision") == "driver_passage_r03"
+    if preserve_source_surface:
+        # Reconstruct the fit independently first, then keep the precise
+        # captured float32 transform shared by the skin and original renderer.
+        # No bounds of the cut candidate participate in this choice.
+        fit["independently_recomputed_transform"] = fit["transform"]
+        fit["maximum_measured_transform_difference"] = transform_difference
+        fit["transform"] = measured.tolist()
     transform = captured_transform(fit["transform"])
     outputs = []
-    for level in range(3):
+    for level in levels:
         source = original if level == 0 else StaticGLB(root / lod_entry["lods"][level - 1]["path"])
         if level > 0 and source.sha256 != lod_entry["lods"][level - 1]["sha256"]:
             raise ValueError("Existing material-free LOD provenance changed")
@@ -212,18 +222,24 @@ def meshy_family(root, output_root, design, spec, spec_sha, lod_entry):
         positions = geometry_positions(source, mesh_index)
         extent = float(np.max(positions.max(axis=0) - positions.min(axis=0)))
         triangles = sum(source.array(part["indices"]).size // 3 for part in source.document["meshes"][mesh_index]["primitives"])
-        ratio = 1.0 if level == 0 else min(0.95, BUDGETS[level] * 0.40 / triangles)
+        ratio = 1.0 if level == 0 or preserve_source_surface else min(0.95, BUDGETS[level] * 0.40 / triangles)
         last_error = None
         attempts = []
-        for attempt in range(8):
+        for attempt in range(1 if preserve_source_surface else 8):
             bpy.ops.wm.read_factory_settings(use_empty=True)
             try:
-                replacement, facts = build_mesh(source, mesh_index, transform, scoped_spec(spec, design), True,
-                    precollapse_ratio=ratio, bounds_tolerance=extent * 0.02,
-                    # The frozen original fit must never stretch a cut hull.
-                    # Limit its envelope change in actual vehicle metres;
-                    # exported bounds and native silhouette remain review gates.
-                    bounds_tolerance_m=0.025 if level == 0 else None)
+                if preserve_source_surface:
+                    replacement, facts = build_surface(source, mesh_index, fit["transform"],
+                                                       scoped_spec(spec, design))
+                    if max(facts["vehicle_bounds_axis_change_m"]) > 0.025:
+                        raise ValueError("The source-preserving cut changes the frozen outer envelope by more than 25 mm")
+                else:
+                    replacement, facts = build_mesh(source, mesh_index, transform, scoped_spec(spec, design), True,
+                        precollapse_ratio=ratio, bounds_tolerance=extent * 0.02,
+                        # The frozen original fit must never stretch a cut hull.
+                        # Limit its envelope change in actual vehicle metres;
+                        # exported bounds and native silhouette remain review gates.
+                        bounds_tolerance_m=0.025 if level == 0 else None)
                 actual = sum(len(part["indices"]) // 3 for part in replacement)
                 measured_attempt = {"attempt": attempt + 1, "surface_ratio": ratio,
                                     "exported_triangles": actual, "triangle_budget": BUDGETS.get(level),
@@ -231,6 +247,9 @@ def meshy_family(root, output_root, design, spec, spec_sha, lod_entry):
                 attempts.append(measured_attempt)
                 print(json.dumps({"design": design, "lod": level, **measured_attempt}), flush=True)
                 if level > 0 and actual > BUDGETS[level]:
+                    if preserve_source_surface:
+                        raise ValueError("Source-preserving distance hull exceeds its strict triangle budget: %d > %d" %
+                                         (actual, BUDGETS[level]))
                     ratio *= BUDGETS[level] * 0.92 / actual
                     last_error = ValueError("Distance triangle budget exceeded")
                     continue
@@ -240,8 +259,11 @@ def meshy_family(root, output_root, design, spec, spec_sha, lod_entry):
                 output = output_root / DERIVED / category / name
                 additional = INNER_MATERIAL if level == 0 else [EXTERIOR, INNER_MATERIAL]
                 facts["attempt"] = attempt + 1
-                row = emit(source, output, {mesh_index: replacement}, additional,
-                    revision(spec, spec_sha, source, level, "source UV surface collapse, measured clipping, closed 4 mm inner wall"), [facts])
+                metadata = revision(spec, spec_sha, source, level,
+                    SURFACE_RECIPE if preserve_source_surface else "source UV surface collapse, measured clipping, closed 4 mm inner wall")
+                if preserve_source_surface:
+                    metadata["surface_builder_sha256"] = digest(Path(__file__).with_name("meshy_surface_clearance.py"))
+                row = emit(source, output, {mesh_index: replacement}, additional, metadata, [facts])
                 row["level"] = level
                 row["triangle_budget"] = BUDGETS.get(level)
                 row["reduction_attempts"] = attempts
@@ -252,7 +274,7 @@ def meshy_family(root, output_root, design, spec, spec_sha, lod_entry):
                 failed_attempt = {"attempt": attempt + 1, "surface_ratio": ratio, "error": str(error)}
                 attempts.append(failed_attempt)
                 print(json.dumps({"design": design, "lod": level, **failed_attempt}), flush=True)
-                if level == 0:
+                if level == 0 or preserve_source_surface:
                     raise
                 ratio = min(0.95, ratio * 1.15)
         else:
@@ -266,6 +288,8 @@ def main():
     parser.add_argument("--output-root", type=Path, required=True)
     parser.add_argument("--spec", type=Path)
     parser.add_argument("--only", action="append")
+    parser.add_argument("--close-only", action="store_true",
+                        help="Emit only Meshy LOD0 for explicit partial visual diagnostics")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     if bpy.app.version != (4, 3, 2):
         raise ValueError("This candidate recipe requires Blender 4.3.2")
@@ -280,6 +304,8 @@ def main():
         raise ValueError("Invalid design selection")
     report = {"status": "BUILDING_CANDIDATES", "revision": spec["revision"], "spec_sha256": spec_sha,
               "blender": bpy.app.version_string, "vehicles": [], "failures": [],
+              "partial_selection": args.close_only or set(designs) != set(spec["designs"]),
+              "meshy_levels": [0] if args.close_only else [0, 1, 2],
               "scope": "Separate exported candidates; production loader, actual skin/BVH and visual acceptance are separate gates."}
     manifest_path = output_root / DERIVED / "manifest.json"
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -289,7 +315,8 @@ def main():
             row["fleet"]["path"] = Path(row["fleet"]["path"]).relative_to(output_root).as_posix()
             row["fleet"]["source_path"] = (SOURCE / "fleet" / (design + ".glb")).as_posix()
             if design in lods:
-                row["meshy"] = meshy_family(root, output_root, design, spec, spec_sha, lods[design])
+                row["meshy"] = meshy_family(root, output_root, design, spec, spec_sha, lods[design],
+                                             levels=(0,) if args.close_only else (0, 1, 2))
                 for level, asset in enumerate(row["meshy"]["lods"]):
                     asset["path"] = Path(asset["path"]).relative_to(output_root).as_posix()
                     asset["source_path"] = ((SOURCE / "meshy" / (design + ".glb")).as_posix()

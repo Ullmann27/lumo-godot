@@ -1756,10 +1756,44 @@ func _apply_responsive_layout() -> void:
 		modal.offset_top = -modal_height * 0.5
 		modal.offset_bottom = modal_height * 0.5
 	RACE_HUD.relayout(self, ui_scale, short_landscape)
+	_layout_jump_hint(ui_scale, available_width * ui_scale)
 	# A Container can grow its offsets while an old minimum size is being
 	# rescaled. Restore the anchored rectangle after all new minimums are set.
 	hud_content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_queue_minimap_layout()
+
+
+## Give jump guidance a real header slot instead of covering the landing view.
+## A very narrow surface uses the first short row below the header; captions
+## never wait behind the taller general-message row or steal a touch target.
+func _layout_jump_hint(ui_scale: float, available_width: float) -> void:
+	if not is_instance_valid(jump_hint):
+		return
+	var top: HBoxContainer = top_pause_button.get_parent()
+	var column: VBoxContainer = top.get_parent()
+	var fixed_width: float = 0.0
+	var button_count: int = 0
+	for button in [top_menu_button, top_reset_button, top_pause_button]:
+		if button.visible:
+			fixed_width += button.get_combined_minimum_size().x
+			button_count += 1
+	# The hint, the race panel and all visible buttons are separate HBox slots.
+	var gaps: float = float(top.get_theme_constant("separation") * (button_count + 1))
+	var inline_width: float = available_width - fixed_width - gaps - JUMP_HINT.RACE_BAR_MIN_WIDTH_DP * ui_scale
+	var wide: Vector2 = jump_hint.required_size(ui_scale, false)
+	var narrow: Vector2 = jump_hint.required_size(ui_scale, true)
+	var inline_hint: bool = inline_width >= narrow.x
+	var use_stacked: bool = not inline_hint or inline_width < wide.x
+	jump_hint.apply_layout(ui_scale, use_stacked, available_width)
+	if inline_hint:
+		if jump_hint.get_parent() != top:
+			jump_hint.reparent(top, false)
+			top.move_child(jump_hint, hud.get_parent().get_index())
+	else:
+		if jump_hint.get_parent() != column:
+			jump_hint.reparent(column, false)
+		column.move_child(jump_hint, top.get_index() + 1)
+	jump_hint.set_meta("kart_header_inline", inline_hint)
 
 
 ## Liegt die Meldung des Rennens unter Lumos Sprechblase (flaches Querformat am Handy), zeigt
@@ -2027,7 +2061,7 @@ func _apply_ui_scale(control: Node, ui_scale: float) -> void:
 	# These controls own their device-dp layout. In particular, the minimap
 	# fits its child minimum to the actual gap between the HUD and pedals.
 	# Recursing here would restore a larger cached minimum after a resize.
-	if control == garage or control == reference_landing or control == map_panel:
+	if control == garage or control == reference_landing or control == map_panel or control == jump_hint:
 		return
 	# Die Ergebnistafel skaliert ihre Bausteine selbst (_apply_result_scale).
 	if result_view and control == modal_column:

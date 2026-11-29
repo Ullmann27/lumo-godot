@@ -81,7 +81,10 @@ def components(points, faces):
         ids = [welded[v] for v in face]
         if len(set(ids)) != 3:
             continue
-        if (points[face[1]] - points[face[0]]).cross(points[face[2]] - points[face[0]]).length_squared < 1e-18:
+        # Tiny positive float32 lip triangles still close real exported edges.
+        # Dropping them by an area cutoff fabricated openings in the proven
+        # authored hull. Only a truly collapsed triangle has no surface.
+        if (points[face[1]] - points[face[0]]).cross(points[face[2]] - points[face[0]]).length_squared <= 0.0:
             continue
         valid.add(index)
         for a, b in zip(ids, ids[1:] + ids[:1]):

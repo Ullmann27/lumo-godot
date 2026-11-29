@@ -1,0 +1,29 @@
+{
+  "base_commit": "f14909019da416f495b25a69154a4d844675ed0c",
+  "command": [
+    "python3",
+    "tools/run_godot_probe.py",
+    "--timeout",
+    "600",
+    "--required",
+    "Godot Engine v4.6.3",
+    "--log",
+    "/workspace/scratch/017f2851f019/native-work/docs/zero_state_20261129/evidence/local_asset_binding/reimport.log",
+    "--",
+    "/tmp/lumo-tools-20261129/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--single-threaded-scene",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/017f2851f019/native-work",
+    "--editor",
+    "--import",
+    "--quit"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 4.779984882001372,
+  "status": "PASS",
+  "mutable_generated_files_detached": [],
+  "scope": "Fresh Godot4.6.3 import after exact source-asset restoration; no runtime renderer claim"
+}

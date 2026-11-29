@@ -2,9 +2,16 @@
 
 import importlib.util
 from pathlib import Path
+import sys
+import tempfile
+
+import numpy as np
 
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_gltf_geometry_writer import source_glb
 
 source = Path(__file__).with_name("verify_tail_fleet.py")
 specification = importlib.util.spec_from_file_location("tail_fleet_gate", source)
@@ -58,4 +65,23 @@ for center in (Vector((0, 0, 0)), Vector((2, 2, 0))):
         shell_bounds = gate.point_bounds([touching_points[i] for i in shell["vertices"]])
         containing += gate.strictly_inside(center, tree, shell_bounds)
     assert containing == 1, "Each touching closed panel must retain its containment check"
-print("[TailFleetGeometryGate] PASS 16 checks: surfaces, containment, open/nonmanifold art, split render vertices, touching closed panels, transforms")
+# A measured boolean lip can have valid triangles below the historical
+# 5e-10-square-metre cutoff. Its topology must use every positive-area face.
+small_positions = np.asarray(((0, 0, 0), (0.0001, 0, 0),
+                              (0, 0.0001, 0), (0, 0, 0.000001)), dtype="<f4")
+small_faces = [(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)]
+with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory)
+    original = source_glb(root / "source.glb", False)
+    exported = original.write(root / "small-lip.glb", {0: [{
+        "attributes": {"POSITION": small_positions},
+        "indices": [index for face in small_faces for index in face], "material": 0}]},
+        {"name": "SmallLipFixture"}, {"revision": "small-positive-area-regression"})
+    primitive = exported.document["meshes"][0]["primitives"][0]
+    small_points = [Vector(value) for value in exported.array(primitive["attributes"]["POSITION"])]
+    small_faces = exported.array(primitive["indices"]).reshape(-1, 3).astype(int).tolist()
+small_shells = gate.components(small_points, small_faces)
+assert len(small_shells) == 1 and small_shells[0]["closed"], "Valid small lip faces cannot be discarded"
+assert not gate.components(small_points, small_faces[:-1])[0]["closed"], "A real missing lip face still fails"
+assert not gate.components(small_points, [[0, 0, 1]]), "A truly collapsed export has no physical surface"
+print("[TailFleetGeometryGate] PASS: surfaces, containment, open/nonmanifold art, split render vertices, touching closed panels, transforms, positive-area exported lips")

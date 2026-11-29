@@ -64,17 +64,46 @@ jobs:
             --case 'kart_chase_follow_regression.gd:[KartChaseFollow]' \
             --case 'kart_reference_lighting_regression.gd:REFERENCE_LIGHTING_REGRESSION' \
             --case 'kart_reference_visibility_regression.gd:REFERENCE_VISIBILITY_REGRESSION' \
+            --case 'kart_reference_loop_support_clearance_regression.gd:REFERENCE_LOOP_SUPPORT_CLEARANCE_OK' \
             --case 'kart_catalog_warning_regression.gd:CATALOG_WARNING_REGRESSION' \
+            --case 'kart_catalog_review_plan_regression.gd:CATALOG_REVIEW_PLAN_OK' \
+            --case 'kart_jump_hint_layout_regression.gd:[JumpHintLayout] PASS' \
+            --case 'kart_touch_regression.gd:[KartTouchTests] PASS' \
+            --case 'mobile_safe_area_regression.gd:MOBILE_SAFE_AREA_PASS' \
             --case 'kart_record_revision_regression.gd:[KartRecordRevisions] PASS' \
             --case 'kart_harbor_route_regression.gd:[KartHarborRoutes]'
-      - name: Drive both harbor routes and all rival jump approaches
+      - name: Render unobstructed jump assistance across real display layouts
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-hud-user
+        run: |
+          python3 tools/run_godot_probe.py --timeout 360 --required '[JumpHintLayout] PASS' \
+            --log quality-proof/jump-hint-layout.log -- \
+            xvfb-run -a -s '-screen 0 2500x2500x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene \
+            --script res://scripts/tests/kart_jump_hint_layout_regression.gd -- \
+            "--capture=$GITHUB_WORKSPACE/quality-proof/jump-hint-layout"
+      - name: Verify actual countdown pause and resume touches
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-countdown-user
+          LUMO_QA_DIR: ${{ github.workspace }}/quality-proof/countdown-pause
+        run: |
+          python3 tools/run_godot_probe.py --timeout 240 --required '[KartCountdownPause] PASS' \
+            --log quality-proof/countdown-pause.log -- \
+            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene \
+            --script res://scripts/tests/kart_countdown_pause_regression.gd
+      - name: Verify camera-driven LOD and all harbor and rival jump approaches
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-route-user
         run: |
           set -euo pipefail
-          for part in harbor rivals; do
+          for part in rival_lod_probe harbor rivals; do
             mkdir -p "quality-proof/$part"
-            python3 tools/run_godot_probe.py --timeout 900 --required '[ReferenceRuntime] PASS' \
+            marker='[ReferenceRuntime] PASS'
+            if [ "$part" = 'rival_lod_probe' ]; then
+              marker='REFERENCE_RIVAL_LOD_CAMERA_OK'
+            fi
+            python3 tools/run_godot_probe.py --timeout 900 --required "$marker" \
               --log "quality-proof/$part.log" -- \
               godot --headless --path . --audio-driver Dummy --single-threaded-scene \
               --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
@@ -219,7 +248,8 @@ jobs:
       - name: Import exact candidate
         run: |
           python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
-            --output quality-proof/import --import-project --timeout 900
+            --output quality-proof/import --import-project --timeout 900 \
+            --case 'kart_catalog_review_world_survey.gd:CATALOG_REVIEW_WORLD_SURVEY_OK'
       - name: Verify each existing track through actual runtime
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-legacy-user

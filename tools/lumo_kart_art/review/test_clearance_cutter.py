@@ -137,6 +137,27 @@ class ClearanceCutterTests(unittest.TestCase):
         self.assertEqual(topology["boundary_edges"], 0)
         self.assertEqual(topology["nonmanifold_edges"], 0)
 
+    def test_inner_panel_stays_behind_the_authored_exterior_normal(self):
+        source = [builder.Vector((-0.1, -0.1, 0)), builder.Vector((0.1, -0.1, 0)),
+                  builder.Vector((0.0, 0.1, 0))]
+        normals = [[builder.Vector((0, 0, 1)) for _ in source]]
+        # A double-sided imported face can have the opposite geometric winding.
+        # Its painted exterior is still defined by the original render normals.
+        polygon = [np.asarray(tuple(source[index]) + (float(index == 1), float(index == 2)))
+                   for index in (0, 2, 1)]
+        obj = builder.create_mesh("ReversedArtistPanel", [(polygon, 0)], 2, 1)
+        proof = builder.orient_surface_from_source(obj, [source], normals, True)
+        self.assertEqual(proof["faces_reoriented"], 1)
+        builder.finish_passage(obj, [], 1, True)
+        heights = [vertex.co.z for vertex in obj.data.vertices]
+        # Blender 4.3.2's non-manifold shell adds its measured 10-micrometre
+        # merge reserve to the exterior; it must never expose the 4-mm liner.
+        self.assertLessEqual(max(heights), 0.00002)
+        self.assertLess(min(heights), -0.003)
+        topology = builder.mesh_topology(obj)
+        self.assertEqual(topology["boundary_edges"], 0)
+        self.assertEqual(topology["nonmanifold_edges"], 0)
+
 
 if __name__ == "__main__":
     unittest.main(argv=[__file__], verbosity=2)

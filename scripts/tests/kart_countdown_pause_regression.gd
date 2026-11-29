@@ -87,7 +87,7 @@ func _pause_resume(label: String, expect_lights: bool) -> void:
 	await _tap(_resume_button())
 	assert(not game.paused and not game.modal.visible)
 	assert(_snapshot() == frozen, "Real resume touch must retain the exact paused race state")
-	game._physics_process(0.0)
+	game._physics_process(STEP)
 	assert(game.start_lights.visible == expect_lights, "Resume restores only applicable lights")
 	await _capture(label + "-resumed")
 	checks += 1

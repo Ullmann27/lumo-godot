@@ -113,6 +113,100 @@ class DriverClearanceExportContracts(unittest.TestCase):
         self.assertIn("comet_meshy_celebrate_lod2", keys)
         self.assertIn("werkmeister_authored_hit_lod1", keys)
 
+    def test_both_exact_reviewed_specs_keep_separate_source_pins(self):
+        current = ROOT / "assets/kart/production/tail_passage/r03_driver_clearance.json"
+        legacy, old_sources = gate.reference_inputs(SPEC, ROOT)
+        modern, new_sources = gate.reference_inputs(current, ROOT)
+        self.assertEqual(gate.spec_sha256(legacy), gate.SPEC_SHA256)
+        self.assertEqual(gate.spec_sha256(modern), gate.R03_SPEC_SHA256)
+        self.assertNotEqual(legacy["source_archive_sha256"], modern["source_archive_sha256"])
+        self.assertEqual(old_sources, new_sources)
+        self.assertEqual(modern["frame_contract"], gate.R03_FRAME_CONTRACT)
+        changed = self.root / "changed-r03.json"
+        changed.write_bytes(current.read_bytes() + b" ")
+        with self.assertRaisesRegex(ValueError, "specification differs"):
+            gate.reference_inputs(changed, ROOT)
+        with self.assertRaisesRegex(ValueError, "Unknown reviewed"):
+            gate.spec_sha256({"revision": "candidate-self-approved"})
+
+    def test_r03_export_metadata_cannot_be_accepted_as_r02(self):
+        original = self.original()
+        candidate = original.write(self.path(), {0: [triangle()]},
+            [gate.EXTERIOR_MATERIAL, gate.INNER_MATERIAL],
+            {"source_sha256": original.sha256, "spec_sha256": gate.R03_SPEC_SHA256, "level": 1})
+        gate.source_contract(candidate, original, original.sha256, 1, gate.R03_SPEC_SHA256)
+        with self.assertRaisesRegex(ValueError, "source/spec/level"):
+            gate.source_contract(candidate, original, original.sha256, 1)
+        with self.assertRaisesRegex(ValueError, "Unknown candidate"):
+            gate.source_contract(candidate, original, original.sha256, 1, "0" * 64)
+
+    def test_measured_frame_uses_column_basis_and_inverse_translation(self):
+        # A +90 degree Z turn with translation. These known point pairs catch
+        # the opposite transform direction and a row/column transposition.
+        sample = {"sprung_transform": [0, 1, 0, -1, 0, 0, 0, 0, 1, .25, 1, -.5]}
+        kart_points = np.array([[-1.75, 2, 2.5], [-.15, .8, -.4]])
+        expected = np.array([[1, 2, 3], [-.2, .4, .1]])
+        np.testing.assert_allclose(gate.resting_skin_points(kart_points, sample), expected, atol=1e-12)
+        self.assertNotIn("pieces", sample, "The new actual Meshy capture needs no visible /LOD1")
+
+    def test_measured_frame_rejects_missing_nonfinite_scaled_reflected_or_singular_basis(self):
+        identity = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+        cases = [{}, {"sprung_transform": identity[:-1]}]
+        for index, value in ((0, 2), (0, -1), (0, 0), (10, float("nan")), (1, True)):
+            changed = list(identity)
+            changed[index] = value
+            cases.append({"sprung_transform": changed})
+        for sample in cases:
+            with self.subTest(sample=sample), self.assertRaises(ValueError):
+                gate.sprung_frame(sample)
+
+    def test_r03_capture_requires_full_skin_explicit_frames_and_unchanged_lod_poses(self):
+        spec = gate.reviewed_spec(ROOT / "assets/kart/production/tail_passage/r03_driver_clearance.json")
+        identity = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+        # Synthetic format fixture; the real original ZIP is independently
+        # SHA-pinned and checked before capture_contract is called at runtime.
+        capture = {"status": "PASS", "failures": [], "designs": spec["designs"],
+            "phases": list(gate.PHASES), "code_sha256": spec["source_code_sha256"],
+            "asset_sha256": spec["asset_sha256"],
+            "topology": [{"vertex_count": 24027, "full_faces": [[0, 1, 2]] * 34320, "weights": [{}] * 24027}],
+            "samples": []}
+        for design in spec["designs"]:
+            for phase in gate.PHASES:
+                for level in range(3):
+                    key = "%s_%s_lod%d" % (design, phase, level)
+                    capture["samples"].append({"key": key, "design": design, "phase": phase, "lod": level,
+                        "skin": key + "_skin.bin", "sprung_transform": list(identity)})
+        self.assertEqual(len(gate.capture_contract(capture, spec)), 648)
+        changes = [lambda data: data["topology"][0]["full_faces"].pop(),
+                   lambda data: data["topology"][0].update(vertex_count=23561),
+                   lambda data: data["topology"][0]["weights"].pop(),
+                   lambda data: data["samples"][0].pop("sprung_transform"),
+                   lambda data: data["samples"][0].update(design="another"),
+                   lambda data: data["samples"][1]["sprung_transform"].__setitem__(9, .01),
+                   lambda data: data["code_sha256"].update({next(iter(data["code_sha256"])): "0" * 64}),
+                   lambda data: data["asset_sha256"].update({next(iter(data["asset_sha256"])): "0" * 64})]
+        for change in changes:
+            damaged = copy.deepcopy(capture)
+            change(damaged)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                gate.capture_contract(damaged, spec)
+
+    def test_level_diagnostics_never_reduce_the_independent_full_matrix(self):
+        spec, sources = gate.reference_inputs(SPEC, ROOT)
+        full = gate.matrix_keys(spec["designs"], sources)
+        selected = gate.matrix_keys(["comet"], sources, levels=gate.parse_levels("0"))
+        self.assertEqual(len(full), 1026)
+        self.assertEqual(len(selected), 18)
+        result = gate.matrix_result([{"key": key} for key in selected], selected, full, [])
+        self.assertEqual(result["status"], "PARTIAL")
+        self.assertEqual(result["expected_complete_samples"], 1026)
+        self.assertEqual(gate.exit_code(result), 2)
+        self.assertEqual(gate.parse_levels("2, 0"), (0, 2))
+        self.assertEqual(gate.parse_levels("0,1,2"), (0, 1, 2))
+        for invalid in ("", " ", "0,", ",0", "0,0", "0,1,1", "3", "-1", "00", "true"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                gate.parse_levels(invalid)
+
     def test_changed_spec_or_lod_manifest_cannot_redefine_provenance(self):
         changed_spec = self.root / "spec.json"
         changed_spec.write_bytes(SPEC.read_bytes() + b" ")

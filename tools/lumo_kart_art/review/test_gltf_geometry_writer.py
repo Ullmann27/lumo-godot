@@ -95,6 +95,16 @@ class GeometryWriterTests(unittest.TestCase):
             with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, "material definitions"):
                 source.write(self.root / "invalid.glb", {}, extra, {"revision": "fixture"})
 
+    def test_replacement_face_provenance_survives_real_export(self):
+        source = source_glb(self.root / "source.glb", True)
+        metadata = {"lumo_surface_clearance": {"role": "source_exterior", "source_triangles": [0]}}
+        replacement = {"attributes": {"POSITION": source.array(0)}, "indices": [0, 1, 2],
+                       "material": 0, "extras": metadata}
+        result = source.write(self.root / "derived.glb", {0: [replacement]},
+                              {"name": "TailPassageInterior"}, {"revision": "fixture"})
+        self.assertEqual(result.document["meshes"][0]["primitives"][0]["extras"], metadata)
+        self.assertNotIn("extras", source.document["meshes"][0]["primitives"][0])
+
 
 if __name__ == "__main__":
     unittest.main()

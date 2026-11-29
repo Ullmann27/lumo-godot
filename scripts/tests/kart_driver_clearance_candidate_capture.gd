@@ -7,6 +7,7 @@ const FLEET = preload("res://scripts/games/kart_fleet.gd")
 var output := "/tmp/lumo-driver-clearance/render"
 var candidate_root := "/tmp/lumo-driver-clearance/family/assets/kart/production/driver_clearance"
 var design := "comet"
+var close_only := false
 var evidence: Array[Dictionary] = []
 var source_hashes: Dictionary = {}
 
@@ -19,6 +20,8 @@ func _initialize() -> void:
 			candidate_root = argument.trim_prefix("--candidate-root=")
 		elif argument.begins_with("--design="):
 			design = argument.trim_prefix("--design=")
+		elif argument == "--close-only":
+			close_only = true
 	call_deferred("_run")
 
 
@@ -66,6 +69,8 @@ func _install_candidate(kart: Node3D, look: Dictionary) -> void:
 					retained.surface_remove(surface)
 			feedback.mesh = retained
 			production._apply_appearance(feedback, look, look)
+		if close_only and level > 0:
+			continue
 		var category: String = "meshy" if level == 0 else "meshy_lods"
 		var suffix: String = "" if level == 0 else "_lod%d" % level
 		var scene: Node3D = _candidate(candidate_root.path_join(category + "/" + design + suffix + ".glb"))
@@ -100,11 +105,7 @@ func _drawn_triangles(kart: Node3D) -> int:
 	var count: int = 0
 	for mesh: MeshInstance3D in _all_meshes(kart.production_vehicle.asset_root):
 		if mesh.mesh != null and mesh.is_visible_in_tree():
-			for surface: int in range(mesh.mesh.get_surface_count()):
-				var elements: int = mesh.mesh.surface_get_array_index_len(surface)
-				if elements == 0:
-					elements = mesh.mesh.surface_get_array_len(surface)
-				count += elements / 3
+			count += mesh.mesh.get_faces().size() / 3
 	return count
 
 
@@ -195,7 +196,8 @@ func _run() -> void:
 	await _shots(kart, camera, "candidate")
 	var report := FileAccess.open(output.path_join("capture.json"), FileAccess.WRITE)
 	assert(report != null)
-	report.store_string(JSON.stringify({"status": "CAPTURED_FOR_VISUAL_REVIEW", "engine": Engine.get_version_info().string,
+	report.store_string(JSON.stringify({"status": "PARTIAL_CAPTURED_FOR_VISUAL_REVIEW", "engine": Engine.get_version_info().string,
+		"capture_levels": [0], "load_close_candidate_only": close_only,
 		"design": design, "images": evidence, "asset_sha256": source_hashes,
 		"fixture_sha256": FileAccess.get_sha256("res://scripts/tests/kart_driver_clearance_candidate_capture.gd"),
 		"limits": "Actual original driver and mechanics, fixed original fit and pose; candidate geometry replaces only hull meshes in this isolated scene. Production registration and complete current-skin BVH are separate gates."}, "\t"))

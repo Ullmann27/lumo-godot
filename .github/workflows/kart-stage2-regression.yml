@@ -516,10 +516,17 @@ jobs:
           for mode in ('headless', 'rendered'):
               log = (output / ('aquarium-' + mode + '.log')).read_text()
               rows = re.findall(r'^\[KartAquarium\] (LOW|HIGH): (\d+) batched props, (\d+) fish$', log, re.MULTILINE)
-              assert rows == [('LOW', '292', '12'), ('HIGH', '324', '40')], mode
+              # Preserve the original 292/324 aquarium instances separately
+              # from the three catalogue landmarks installed by World.flush.
+              components = re.findall(r'^\[KartAquarium\] (LOW|HIGH): (\d+) aquarium props \+ (\d+) catalog props$',
+                  log, re.MULTILINE)
+              assert components == [('LOW', '292', '27'), ('HIGH', '324', '27')], (mode, components)
+              assert rows == [('LOW', '319', '12'), ('HIGH', '351', '40')], (mode, rows)
               assert log.splitlines().count(aquarium_pass) == 1, mode
               aquarium_runs[mode] = {quality: {'batched_props': int(props), 'fish': int(fish)}
                                       for quality, props, fish in rows}
+              for quality, aquarium_props, catalog_props in components:
+                  aquarium_runs[mode][quality].update(aquarium_props=int(aquarium_props), catalog_props=int(catalog_props))
           gpu_marker = '[KartAquarium] GPU instance clearance verified for the complete school motion envelope'
           assert (output / 'aquarium-rendered.log').read_text().splitlines().count(gpu_marker) == 1
           driven_rows = re.findall(r'^\[KartAquariumCapture\] ([0-9]{2}-(?:low|high)-(?:entry|middle|exit)): '
@@ -561,6 +568,7 @@ jobs:
               'scripts/games/kart_vehicle.gd', 'scripts/games/kart_character_finish.gd',
               'scripts/games/kart_garage_menu.gd', 'scripts/games/kart_stage.gd',
               'scripts/games/kart_harbor_aquarium.gd',
+              'scripts/games/kart_catalog_quality.gd',
               'assets/shaders/kart_aquarium.gdshader',
               'scripts/tests/kart_aquarium_clearance_regression.gd',
               'scripts/tests/kart_aquarium_capture.gd',

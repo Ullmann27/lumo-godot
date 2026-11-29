@@ -6,7 +6,7 @@ const RAMP = preload("res://scripts/games/track_pieces/kart_ramp_piece.gd")
 const ASPHALT = preload("res://assets/shaders/kart_reference_asphalt.gdshader")
 const STONE_SHADER = preload("res://assets/shaders/kart_reference_stone.gdshader")
 const FIRE_SHADER = preload("res://assets/shaders/kart_reference_fire.gdshader")
-const LIGHTING = preload("res://scripts/games/kart_reference_lighting.gd")
+const LIGHT_PROFILE = preload("res://scripts/games/kart_reference_light_profile.gd")
 const WATER = preload("res://assets/shaders/kart_water.gdshader")
 const NAVY: Color = Color("142b43")
 const CYAN: Color = Color("32dce9")
@@ -288,65 +288,7 @@ static func _navigation(world, data: Dictionary) -> void:
 
 
 static func _lighting(world) -> void:
-	var mine: bool = str(world.track_id) == "tiefenrausch"
-	# Own explicit grade; the classic world's sky/metallic road settings were
-	# washing the new coast into white and tinting the asphalt green.
-	var atmosphere := ProceduralSkyMaterial.new()
-	atmosphere.sky_top_color = Color("176fbb") if mine else Color("187ed5")
-	atmosphere.sky_horizon_color = Color("7eb0ce") if mine else Color("69b7e7")
-	atmosphere.ground_horizon_color = Color("718b94") if mine else Color("7eacb8")
-	atmosphere.ground_bottom_color = Color("263d4c")
-	atmosphere.sky_curve = 0.23
-	atmosphere.sky_energy_multiplier = 0.80
-	atmosphere.sun_angle_max = 1.5
-	var sky := Sky.new()
-	sky.sky_material = atmosphere
-	var env := Environment.new()
-	env.background_mode = Environment.BG_SKY
-	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("9cbaca") if mine else Color("b5cadd")
-	env.ambient_light_energy = 0.30 if mine else 0.20
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.tonemap_exposure = 0.92
-	env.tonemap_white = 4.0
-	env.adjustment_enabled = false
-	env.glow_enabled = false
-	env.fog_enabled = true
-	env.fog_density = 0.00044 if mine else 0.00020
-	env.fog_light_color = Color("36576c") if mine else Color("68b4d6")
-	env.fog_aerial_perspective = 0.14
-	# Default1 replaces the whole sky with a flat fog colour, even when the
-	# physical scene uses only a thin distance haze. Keep the blue gradient.
-	env.fog_sky_affect = 0.08
-	var environment := WorldEnvironment.new()
-	environment.name = "ReferenceEnvironment"
-	environment.environment = env
-	world.add_child(environment)
-	var sun := DirectionalLight3D.new()
-	sun.name = "ReferenceSun"
-	sun.rotation_degrees = Vector3(-48, -34, 0)
-	sun.light_color = Color("fff0d9")
-	sun.light_energy = 0.64 if mine else 0.88
-	# Keep the established low profile within its shadow budget. Route edges,
-	# warning symbols and landing frames are geometry/emission in both profiles.
-	sun.shadow_enabled = LIGHTING.shadow_enabled(world.low_detail)
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	sun.directional_shadow_max_distance = 65.0 if world.low_detail else 115.0
-	sun.shadow_bias = 0.12
-	sun.shadow_normal_bias = 0.70
-	world.add_child(sun)
-	var fill := DirectionalLight3D.new()
-	fill.name = "ReferenceSkyFill"
-	fill.rotation_degrees = Vector3(-28, 140, 0)
-	fill.light_color = Color("83b9dd")
-	fill.light_energy = 0.08
-	fill.shadow_enabled = false
-	world.add_child(fill)
-	world.set_meta("reference_lighting_profile", {"grade": "20261129-readable-summer",
-		"shadow_distance_m": sun.directional_shadow_max_distance,
-		"dynamic_shadow_lights": 1 if sun.shadow_enabled else 0,
-		"measured_device_performance": false})
+	LIGHT_PROFILE.create(world, str(world.track_id) == "tiefenrausch", world.low_detail)
 
 
 static func _clouds(world, data: Dictionary) -> void:
@@ -1152,6 +1094,59 @@ static func _loop_supports(world, data: Dictionary) -> void:
 	if data.is_empty():
 		return
 	var loop: Script = load("res://scripts/games/kart_physical_loop.gd")
+	# A vertical pier from a high loop edge can cross the separate return lane.
+	# Reserve the actual deck, kart and chase-camera corridor before placing
+	# any pier. The 1.2m margin encloses a 1.4m square beam's diagonal radius.
+	var rows: Array = loop.deck_rows(world, data)
+	var cells: Array[Dictionary] = []
+	var face_indices: Array[int] = [0, 1, 2, 0, 2, 3, 4, 6, 5, 4, 7, 6,
+		0, 3, 7, 0, 7, 4, 1, 5, 6, 1, 6, 2, 0, 4, 5, 0, 5, 1, 3, 2, 6, 3, 6, 7]
+	for row_index in range(rows.size() - 1):
+		var a: Dictionary = rows[row_index]
+		var b: Dictionary = rows[row_index + 1]
+		var right_a: Vector3 = (a.right - a.left).normalized()
+		var right_b: Vector3 = (b.right - b.left).normalized()
+		var forward_a: Vector3 = a.up.cross(right_a).normalized()
+		var forward_b: Vector3 = b.up.cross(right_b).normalized()
+		var left_a: Vector3 = a.left - right_a * 1.2 - forward_a * 1.2
+		var outer_a: Vector3 = a.right + right_a * 1.2 - forward_a * 1.2
+		var left_b: Vector3 = b.left - right_b * 1.2 + forward_b * 1.2
+		var outer_b: Vector3 = b.right + right_b * 1.2 + forward_b * 1.2
+		var corners: Array[Vector3] = [left_a - a.up * 1.82, outer_a - a.up * 1.82,
+			outer_b - b.up * 1.82, left_b - b.up * 1.82,
+			left_a + a.up * 4.8, outer_a + a.up * 4.8,
+			outer_b + b.up * 4.8, left_b + b.up * 4.8]
+		var bounds: AABB = AABB(corners[0], Vector3.ZERO)
+		var center: Vector3 = Vector3.ZERO
+		for corner: Vector3 in corners:
+			bounds = bounds.expand(corner)
+			center += corner / 8.0
+		var faces := PackedVector3Array()
+		for corner_index: int in face_indices:
+			faces.append(corners[corner_index])
+		cells.append({"bounds": bounds, "faces": faces, "center": center})
+	var clears_decks: Callable = func(from: Vector3, to: Vector3) -> bool:
+		var bounds: AABB = AABB(from, Vector3.ZERO).expand(to).grow(0.0001)
+		for cell: Dictionary in cells:
+			if not bounds.intersects(cell.bounds):
+				continue
+			var faces: PackedVector3Array = cell.faces
+			var from_inside: bool = true
+			var to_inside: bool = true
+			for face_index in range(0, faces.size(), 3):
+				var p: Vector3 = faces[face_index]
+				var q: Vector3 = faces[face_index + 1]
+				var r: Vector3 = faces[face_index + 2]
+				if Geometry3D.segment_intersects_triangle(from, to, p, q, r) != null:
+					return false
+				var normal: Vector3 = (q - p).cross(r - p).normalized()
+				var inward: float = signf(normal.dot(cell.center - p))
+				from_inside = from_inside and normal.dot(from - p) * inward >= -0.0001
+				to_inside = to_inside and normal.dot(to - p) * inward >= -0.0001
+			if from_inside or to_inside:
+				return false
+		return true
+	var support_report: Array[Dictionary] = []
 	for index in range(0, 41):
 		var u: float = float(index) / 40.0
 		var at: Vector3 = loop.point(world, data, u)
@@ -1161,12 +1156,31 @@ static func _loop_supports(world, data: Dictionary) -> void:
 			world._prop("box", edge, Vector3(0.85, 0.8, 3.0), WOOD, basis)
 			_lantern(world, edge + basis.y * 1.7, basis, 0.8)
 			if index % 5 == 0:
-				var floor_point: Vector3 = Vector3(edge.x, -125.0, edge.z)
-				_beam(world, floor_point, edge - basis.y, 1.4, WOOD)
-				world._prop("rock", floor_point + Vector3.UP * 2.5, Vector3(5, 7, 6), Color("6b6970"))
+				var anchor: Vector3 = edge - basis.y
+				var outward: Vector3 = Vector3(basis.x.x, 0.0, basis.x.z).normalized() * side
+				var placed: bool = false
+				for offset: float in [0.0, 4.0, 8.0, 12.0, 18.0, 26.0, 38.0, 54.0, 76.0]:
+					var top: Vector3 = anchor + outward * offset
+					var floor_point := Vector3(edge.x + outward.x * offset, -125.0, edge.z + outward.z * offset)
+					if not clears_decks.call(floor_point, top):
+						continue
+					if offset > 0.0 and not clears_decks.call(top, anchor):
+						continue
+					_beam(world, floor_point, top, 1.4, WOOD)
+					if offset > 0.0:
+						_beam(world, top, anchor, 1.4, WOOD)
+					world._prop("rock", floor_point + Vector3.UP * 2.5, Vector3(5, 7, 6), Color("6b6970"))
+					support_report.append({"u": u, "side": side, "outward_m": offset,
+						"floor": floor_point, "top": top, "anchor": anchor})
+					placed = true
+					break
+				if not placed:
+					push_error("[ReferenceLoopSupports] No clear pier and bracket at u=%.3f side=%.0f" % [u, side])
 		if u > 0.37 and u < 0.62:
 			var a: Vector3 = at - basis.x * 11.0
 			var b: Vector3 = at + basis.x * 11.0
 			_beam(world, a, a + basis.y * 6.0, 0.85, WOOD)
 			_beam(world, b, b + basis.y * 6.0, 0.85, WOOD)
 			_beam(world, a + basis.y * 6.0, b + basis.y * 6.0, 0.85, WOOD)
+	world.set_meta("reference_loop_supports", {"piers": support_report,
+		"deck_rows": rows.size(), "reserved_height_m": 3.6, "beam_envelope_margin_m": 1.2})

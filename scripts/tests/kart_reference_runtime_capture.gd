@@ -11,6 +11,7 @@ const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
 const CATALOG = preload("res://scripts/games/kart_catalog.gd")
 const FLEET = preload("res://scripts/games/kart_fleet.gd")
 const INPUT_DRIVER = preload("res://scripts/tests/kart_reference_input_driver.gd")
+const CATALOG_REVIEW = preload("res://scripts/tests/kart_catalog_review_plan.gd")
 const STEP: float = 1.0 / 60.0
 const VIDEO_FPS: int = 15
 const MAX_RACE_STEPS: int = 54000
@@ -35,6 +36,7 @@ var rendered_frames: Array[Dictionary] = []
 var applied_setup: Dictionary = {}
 var input_driver: Variant
 var _seen_events: int = 0
+var _last_animation_step: Array[Dictionary] = []
 
 
 func _initialize() -> void:
@@ -105,8 +107,17 @@ func _run() -> void:
 			await _harbor_fixtures()
 		"rivals":
 			await _rival_approaches()
+		"rival_lod_probe":
+			# One real tick per world diagnoses camera/LOD order only. The
+			# existing rivals/states cases retain all 1200-step jump assertions.
+			await _rival_approaches(true)
 		_:
-			_require(false, "Unknown requested part " + part)
+			# A named legacy course permits an isolated diagnostic replay. The
+			# existing --part=legacy acceptance still drives all eighteen worlds.
+			if CATALOG_REVIEW.has(part):
+				await _race(part)
+			else:
+				_require(false, "Unknown requested part " + part)
 	var report: Dictionary = {
 		"part": part, "passed": failures.is_empty(), "failures": failures,
 		"requested_setup": _requested_setup(),
@@ -132,6 +143,8 @@ func _run() -> void:
 	game.abandoned = true
 	game.queue_free()
 	await process_frame
+	if part == "rival_lod_probe" and failures.is_empty():
+		print("REFERENCE_RIVAL_LOD_CAMERA_OK")
 	print("[ReferenceRuntime] PASS" if failures.is_empty() else "[ReferenceRuntime] FAIL")
 	await create_timer(0.12).timeout
 	quit(0 if failures.is_empty() else 1)
@@ -203,16 +216,29 @@ func _verify_applied_setup(id: String) -> void:
 		"scope": "Actual player node, drivetrain, item RNG and production rival-policy inputs; complete movement is recorded separately"}
 
 
-func _tick(hitch: bool = false) -> void:
+func _tick(hitch: bool = false, follow_rival: int = -1) -> void:
 	_pilot()
 	var dt: float = 0.1 if hitch else STEP
 	var began: int = Time.get_ticks_usec()
 	game._physics_process(dt)
+	# Physics restores the normal player camera. Choose the explicit review
+	# view before the sole actor animation/LOD tick that uses that camera.
+	if follow_rival >= 0:
+		_rival_review_camera(follow_rival)
 	# Vehicle animation normally lives in _process. Advance that same owner
 	# by simulated time while the accelerated test drives physics manually.
+	var actors: Array = [game.player]
+	actors.append_array(game.opponents)
+	var animation_before: Array[float] = []
+	for actor in actors:
+		animation_before.append(float(actor.animation_time))
 	game.player._process(dt)
 	for rival in game.opponents:
 		rival._process(dt)
+	_last_animation_step.clear()
+	for index in range(actors.size()):
+		_last_animation_step.append({"actor": index - 1, "requested_delta": dt,
+			"observed_delta": float(actors[index].animation_time) - animation_before[index]})
 	frame_times.append(float(Time.get_ticks_usec() - began) / 1000.0)
 
 
@@ -224,15 +250,52 @@ func _pilot() -> void:
 
 func _race(id: String, recurrent_hitches: bool = false) -> void:
 	await _start(id)
+	var catalog_plan: Dictionary = CATALOG_REVIEW.plan(game.world)
+	var catalog_views: Dictionary = {}
+	for detail: String in catalog_plan.errors:
+		_require(false, id + ": catalog review plan: " + detail)
 	var frame: int = 0
 	var path_metres: float = 0.0
 	var previous: Vector3 = game.player.position
 	var previous_resets: int = 0
 	var sections_seen: Dictionary = {}
+	var loop_views: Dictionary = {}
 	var maximum_progress: float = 0.0
 	while not game.finished and frame < MAX_RACE_STEPS:
+		var before_progress: float = float(game.distance)
+		var before_resets: int = int(game.reset_count)
 		_tick(recurrent_hitches and frame % 17 == 8)
 		frame += 1
+		# The section-entry view cannot establish whether the inverted crown
+		# remains readable. Capture the first real traversal with the unchanged
+		# chase camera; this never places or rotates a vehicle for the picture.
+		if id == "tiefenrausch" and game.loop_state.active and float(game.distance) < float(game.track_length):
+			var stage: int = clampi(floori(float(game.loop_state.progress) * 8.0), 0, 7)
+			if not loop_views.has(stage):
+				var name: String = id + "_driven_loop_%02d" % stage
+				var saved: bool = await _capture(name)
+				loop_views[stage] = {"progress": game.loop_state.progress,
+					"elapsed": game.elapsed, "position": game.player.position,
+					"vehicle_up": game.player.basis.y, "speed_mps": game.speed,
+					"resets": game.reset_count, "image_captured": saved,
+					"screenshot": name + ".png" if saved else "",
+					"classification": "first actual loop traversal; unchanged gameplay chase camera"}
+		for view: Dictionary in catalog_plan.views:
+			if not catalog_views.has(view.key) and CATALOG_REVIEW.crossed(view,
+					before_progress, float(game.distance), float(game.track_length),
+					before_resets == int(game.reset_count)):
+				var observed: Dictionary = view.duplicate(true)
+				observed["actual_road_distance"] = float(game.previous_road_distance)
+				observed["actual_unwrapped_distance"] = float(game.distance)
+				observed["simulated_elapsed"] = float(game.elapsed)
+				observed["resets"] = int(game.reset_count)
+				observed["camera_transform"] = game.camera.global_transform
+				observed["classification"] = "actual first forward passage; unchanged gameplay chase camera"
+				var captured: bool = await _capture(str(view.screenshot_stem))
+				observed["image_captured"] = captured
+				observed["screenshot"] = str(view.screenshot_stem) + ".png" if captured else ""
+				observed["image_capture_available"] = DisplayServer.get_name() != "headless"
+				catalog_views[view.key] = observed
 		if int(game.reset_count) == previous_resets:
 			path_metres += game.player.position.distance_to(previous)
 		previous_resets = int(game.reset_count)
@@ -252,6 +315,11 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 						"screenshot": capture_name + ".png" if captured else ""}
 		if frame % 1800 == 0:
 			print("[ReferenceRuntime] %s t=%.1f d=%.1f cp=%d speed=%.2f resets=%d" % [id, game.elapsed, game.distance, game.checkpoint_index, game.speed, game.reset_count])
+	if bool(catalog_plan.supported):
+		_require(catalog_views.size() == 2, id + ": both actual catalog review passages reached")
+		if DisplayServer.get_name() != "headless":
+			for key: String in catalog_views:
+				_require(bool(catalog_views[key].image_captured), id + ": actual catalog " + key + " view saved")
 	_require(game.finished, id + ": complete two-lap race")
 	_require(int(game.checkpoint_index) == 16, id + ": all sixteen ordered gates")
 	if COURSES.has(id):
@@ -267,7 +335,8 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		"physics_owner": "same production controller and bounded internal substeps",
 		"resets": game.reset_count, "wall_contacts": game.wall_contacts, "real_movement_metres_excluding_rescues": path_metres,
 		"lap_coordinate_length": game.track_length, "maximum_progress": maximum_progress,
-		"loops_completed": game.loop_count, "sections": sections_seen, "rivals": [],
+		"loops_completed": game.loop_count, "sections": sections_seen, "loop_views": loop_views, "rivals": [],
+		"catalog_review_plan": catalog_plan, "catalog_views": catalog_views,
 		"static_memory_bytes": Performance.get_monitor(Performance.MEMORY_STATIC),
 		"script_step_ms": _timing_summary(), "device_performance": "NOT_MEASURED"}
 	for index in range(game.opponents.size()):
@@ -307,6 +376,10 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 			_require(valid_landings >= passed_jumps, id + ": rival %d reaches the landing deck on every completed jump passage" % index)
 		if id == "tiefenrausch":
 			_require(int(game.loop_count) >= 2, "Tiefenrausch: continuous loop on both laps")
+			_require(loop_views.size() == 8, "Tiefenrausch: all eight real loop orientations observed")
+			if DisplayServer.get_name() != "headless":
+				for stage: int in loop_views:
+					_require(bool(loop_views[stage].image_captured), "Tiefenrausch: actual loop orientation %d saved" % stage)
 			_require(float(runtime.measured_normal_mps) > 1.0, "Tiefenrausch: measured ordinary reference speed")
 			_require(float(runtime.measured_peak_ratio) >= 4.97 and float(runtime.measured_peak_ratio) <= 5.03,
 				"Tiefenrausch: actual movement reaches five times measured reference")
@@ -406,7 +479,7 @@ func _states() -> void:
 	await _harbor_fixtures()
 
 
-func _rival_approaches() -> void:
+func _rival_approaches(lod_probe_only: bool = false) -> void:
 	for id: String in ["apex_lagune", "tiefenrausch"]:
 		await _start(id)
 		_pose(5.0, 0.0, 0.0)
@@ -423,6 +496,9 @@ func _rival_approaches() -> void:
 			game.opponent_headings[index] = game._heading(at)
 		# The human remains before the start while all five computer karts
 		# drive their real approach, traffic decisions and flight controller.
+		if lod_probe_only:
+			await _fixture(id + "_rival_lod_probe", 1, false, 0)
+			continue
 		await _fixture(id + "_five_rival_approaches", 1200, false, 0)
 		for index in range(game.opponents.size()):
 			var launches: int = 0
@@ -471,8 +547,13 @@ func _harbor_fixtures() -> void:
 
 func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int = -1, stop_distance: float = INF) -> void:
 	if follow_rival >= 0:
-		_rival_review_camera(follow_rival)
-	await _capture(name + "_before")
+		# An explicit fixture changes the camera owner. Request its initial
+		# LOD selection in the next normal actor tick, without an extra tick.
+		game.player.detail_check_time = 0.0
+		for rival in game.opponents:
+			rival.detail_check_time = 0.0
+	else:
+		await _capture(name + "_before")
 	var midpoint: int = steps / 2
 	var clip_dir: String = output.path_join("clips").path_join(name)
 	DirAccess.make_dir_recursive_absolute(clip_dir)
@@ -485,15 +566,20 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 	var path_metres: float = 0.0
 	var previous: Vector3 = game.player.position
 	var previous_resets: int = game.reset_count
+	var review_lod_samples: Array[Dictionary] = []
 	for tick in range(steps):
-		_tick(hitch and tick == 12)
+		_tick(hitch and tick == 12, follow_rival)
 		actual_steps += 1
+		if follow_rival >= 0 and tick == 0:
+			# This approach image is labelled by its true elapsed time: one
+			# production tick, with camera and all actor LODs now consistent.
+			await _capture(name + "_before")
+		if follow_rival >= 0 and tick in [0, midpoint, steps - 1]:
+			review_lod_samples.append(_review_lod_state(follow_rival, tick))
 		if game.reset_count == previous_resets:
 			path_metres += game.player.position.distance_to(previous)
 		previous = game.player.position
 		previous_resets = game.reset_count
-		if follow_rival >= 0:
-			_rival_review_camera(follow_rival)
 		if tick % 4 == 0:
 			var captured: bool = await _video_frame_to(clip_dir, clip_frames + 1)
 			if captured:
@@ -528,6 +614,7 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 		"real_movement_metres_excluding_rescues": path_metres,
 		"landing": game.last_precision_landing, "events": game.reference_runtime.evidence.duplicate(true),
 		"loop_samples": loop_samples, "clip_frames": clip_frames,
+		"review_lod_samples": review_lod_samples,
 		"image_capture_available": DisplayServer.get_name() != "headless",
 		"camera": "rival review chase camera" if follow_rival >= 0 else "normal player race camera",
 		"hitch_seconds": 0.1 if hitch else 0.0}
@@ -548,6 +635,65 @@ func _rival_review_camera(index: int) -> void:
 	var kart: Node3D = game.opponents[index]
 	game.camera.position = kart.position + kart.basis.z * 8.5 + Vector3.UP * 4.0
 	game.camera.look_at(game.race_root.to_global(kart.position - kart.basis.z * 9.0 + Vector3.UP * 1.0), Vector3.UP)
+
+
+func _review_lod_state(index: int, tick: int) -> Dictionary:
+	var actors: Array[Dictionary] = _vehicle_lod_facts()
+	var observed: Dictionary = actors[index + 1]
+	_require(game.camera == game.opponents[index].get_viewport().get_camera_3d(),
+		"Rival review: renderer and vehicle LOD use the same current camera")
+	_require(float(observed.camera_distance_m) < float(observed.near_distance_m) - 2.0,
+		"Rival review: followed vehicle is inside its real near-LOD threshold")
+	_require(int(observed.production_lod) == 0 and not bool(observed.far_detail),
+		"Rival review: the near camera actually selected production LOD0")
+	_require(not observed.visible_lod_meshes.is_empty(),
+		"Rival review: selected vehicle has visible production geometry")
+	for step: Dictionary in _last_animation_step:
+		_require(absf(float(step.observed_delta) - float(step.requested_delta)) < 0.000001,
+			"Rival review: each actor advanced exactly the requested single animation step")
+	for actor: Dictionary in actors:
+		for mesh: Dictionary in actor.visible_lod_meshes:
+			_require(int(mesh.level) == int(actor.production_lod),
+				"Rival review: only the selected production LOD is visible")
+	return {"tick": tick, "simulated_elapsed": game.elapsed,
+		"followed_rival": index, "camera_transform": game.camera.global_transform,
+		"actors": actors, "animation_step_deltas": _last_animation_step.duplicate(true),
+		"scope": "Actual production LOD after physics and review-camera selection; not a far-model quality verdict"}
+
+
+func _vehicle_lod_facts() -> Array[Dictionary]:
+	var actors: Array = [game.player]
+	actors.append_array(game.opponents)
+	var result: Array[Dictionary] = []
+	for index in range(actors.size()):
+		var actor: Variant = actors[index]
+		var production: Variant = actor.production_vehicle
+		var observed: Dictionary = {"actor": index - 1, "kart": actor.kart_style,
+			"camera_distance_m": game.camera.global_position.distance_to(actor.global_position),
+			"actor_transform": actor.global_transform, "far_detail": actor.far_detail,
+			"animation_time": actor.animation_time, "production_lod": -1,
+			"near_distance_m": 0.0, "far_distance_m": 0.0, "visible_lod_meshes": []}
+		if is_instance_valid(production):
+			observed.production_lod = production.lod_level
+			observed.near_distance_m = production._near_distance
+			observed.far_distance_m = production._far_distance
+			observed["meshy_lod_paths"] = production.meshy_lod_paths.duplicate()
+			for level in range(production._lod_meshes.size()):
+				for visual: MeshInstance3D in production._lod_meshes[level]:
+					if not is_instance_valid(visual) or not visual.is_visible_in_tree() or visual.mesh == null:
+						continue
+					var triangles: int = 0
+					for surface in range(visual.mesh.get_surface_count()):
+						var count: int = visual.mesh.surface_get_array_index_len(surface)
+						if count == 0:
+							count = visual.mesh.surface_get_array_len(surface)
+						triangles += count / 3
+					observed.visible_lod_meshes.append({"level": level,
+						"node": str(production.get_path_to(visual)),
+						"mesh_resource": visual.mesh.resource_path,
+						"surfaces": visual.mesh.get_surface_count(), "triangles": triangles})
+		result.append(observed)
+	return result
 
 
 func _water_fixtures() -> void:
@@ -651,6 +797,7 @@ func _capture(name: String) -> bool:
 			"camera_fov": game.camera.fov,
 			"camera_player_distance_m": game.camera.global_position.distance_to(game.player.global_position),
 			"player_transform": game.player.global_transform,
+			"vehicle_lods": _vehicle_lod_facts(),
 			"render_cost_counters_only": true, "device_frame_time_measurement": false,
 		}
 		rendered_frames.append(facts)

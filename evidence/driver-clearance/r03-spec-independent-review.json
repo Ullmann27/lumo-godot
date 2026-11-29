@@ -1,0 +1,274 @@
+{
+  "status": "MEASURED_SPEC_CONTRACTS_PASS",
+  "spec_sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00",
+  "base_r02_sha256": "d002c89c8a4cc542d09c8e704e04bbdf9e8f9074a7cb38f314cee6c5ed1c6613",
+  "capture_sha256": "92a67f1df7eecf1699ad7fff0f20cd61e3f5b3275ffa996df3ef7f6ef9cc0975",
+  "archive_sha256": "0ed3239548d4d3673fc67c12ab2e8266c2694311947ad48957a0e81f0c3b19ec",
+  "all_648_skin_hashes_match": true,
+  "original_asset_and_meshy_fit_pins_unchanged": true,
+  "generator_bytes_match": true,
+  "frame_contract": {
+    "skin_points": "kart_local",
+    "comparison_hulls": "sprung_body_local",
+    "sample_transform_field": "sprung_transform",
+    "transform_from": "sprung_body_local",
+    "transform_to": "kart_local",
+    "encoding": "basis_columns_xyz_then_origin_xyz",
+    "comparison_operation": "inverse(sprung_transform) * skin_point",
+    "rigid_tolerance": 1e-05
+  },
+  "source_topology": {
+    "vertices": 24027,
+    "complete_triangles": 34320,
+    "full_skin_required": true,
+    "unique_resting_pose_clouds": 27
+  },
+  "covered_skin_vertices": 24027,
+  "groups_vertex_counts": {
+    "tail_clearance": 1787,
+    "seat_and_controls": 5840,
+    "head_clearance": 11826,
+    "left_footwell": 2655,
+    "right_footwell": 2327
+  },
+  "polyhedra": [
+    {
+      "operand": "tail_clearance",
+      "vertices": 48,
+      "triangles": 92,
+      "closed_oriented_edges": 138,
+      "volume_m3": 0.22451033004463652,
+      "maximum_plane_support_error_m": 2.220446049250313e-16,
+      "maximum_vertex_outside_plane_m": 6.452894030228862e-08,
+      "measured_y_range_m": [
+        0.2935017943382263,
+        1.0102419270717975
+      ],
+      "operand_y_range_m": [
+        0.23850180208683014,
+        1.0652419328689575
+      ],
+      "open_vertical_access": false
+    },
+    {
+      "operand": "comet/seat_and_controls",
+      "vertices": 48,
+      "triangles": 92,
+      "closed_oriented_edges": 138,
+      "volume_m3": 0.7932925007137693,
+      "maximum_plane_support_error_m": 8.326672684688674e-17,
+      "maximum_vertex_outside_plane_m": 6.15196343867197e-08,
+      "measured_y_range_m": [
+        0.3084225058555603,
+        1.3291718090765772
+      ],
+      "operand_y_range_m": [
+        0.3004224896430969,
+        2.2249999046325684
+      ],
+      "open_vertical_access": true
+    },
+    {
+      "operand": "comet/head_clearance",
+      "vertices": 48,
+      "triangles": 92,
+      "closed_oriented_edges": 138,
+      "volume_m3": 0.6950556185109137,
+      "maximum_plane_support_error_m": 2.220446049250313e-16,
+      "maximum_vertex_outside_plane_m": 8.391104583393982e-08,
+      "measured_y_range_m": [
+        0.7958238677105034,
+        1.6099559311381977
+      ],
+      "operand_y_range_m": [
+        0.7708238959312439,
+        2.2249999046325684
+      ],
+      "open_vertical_access": true
+    },
+    {
+      "operand": "comet/left_footwell",
+      "vertices": 48,
+      "triangles": 92,
+      "closed_oriented_edges": 138,
+      "volume_m3": 0.10850503264251138,
+      "maximum_plane_support_error_m": 1.1102230246251565e-16,
+      "maximum_vertex_outside_plane_m": 7.828674511434208e-08,
+      "measured_y_range_m": [
+        0.19207781553268433,
+        0.5902058180910653
+      ],
+      "operand_y_range_m": [
+        0.1860778033733368,
+        0.6102058291435242
+      ],
+      "open_vertical_access": false
+    },
+    {
+      "operand": "comet/right_footwell",
+      "vertices": 48,
+      "triangles": 92,
+      "closed_oriented_edges": 138,
+      "volume_m3": 0.1273330493831176,
+      "maximum_plane_support_error_m": 1.6653345369377348e-16,
+      "maximum_vertex_outside_plane_m": 4.493765104474079e-08,
+      "measured_y_range_m": [
+        0.17901742458343506,
+        0.5964255878618452
+      ],
+      "operand_y_range_m": [
+        0.17301739752292633,
+        0.6164255738258362
+      ],
+      "open_vertical_access": false
+    },
+    {
+      "operand": "glider/seat_and_controls",
+      "vertices": 48,
+      "triangles": 92,
+      "closed_oriented_edges": 138,
+      "volume_m3": 0.7933779287527765,
+      "maximum_plane_support_error_m": 8.326672684688674e-17,
+      "maximum_vertex_outside_plane_m": 8.987743306543283e-08,
+      "measured_y_range_m": [
+        0.30822592973709106,
+        1.3291718090765772
+      ],
+      "operand_y_range_m": [
+        0.3002259135246277,
+        2.2249999046325684
+      ],
+      "open_vertical_access": true
+    },
+    {
+      "operand": "glider/head_clearance",
+      "vertices": 48,
+      "triangles": 92,
+      "closed_oriented_edges": 138,
+      "volume_m3": 0.6950556185109137,
+      "maximum_plane_support_error_m": 2.220446049250313e-16,
+      "maximum_vertex_outside_plane_m": 8.391104583393982e-08,
+      "measured_y_range_m": [
+        0.7958238677105034,
+        1.6099559311381977
+      ],
+      "operand_y_range_m": [
+        0.7708238959312439,
+        2.2249999046325684
+      ],
+      "open_vertical_access": true
+    },
+    {
+      "operand": "glider/left_footwell",
+      "vertices": 48,
+      "triangles": 92,
+      "closed_oriented_edges": 138,
+      "volume_m3": 0.10743369274854546,
+      "maximum_plane_support_error_m": 1.1102230246251565e-16,
+      "maximum_vertex_outside_plane_m": 4.535466763266882e-08,
+      "measured_y_range_m": [
+        0.19205711296908104,
+        0.5888055742845044
+      ],
+      "operand_y_range_m": [
+        0.18605710566043854,
+        0.6088055968284607
+      ],
+      "open_vertical_access": false
+    },
+    {
+      "operand": "glider/right_footwell",
+      "vertices": 48,
+      "triangles": 92,
+      "closed_oriented_edges": 138,
+      "volume_m3": 0.124519401814136,
+      "maximum_plane_support_error_m": 1.1102230246251565e-16,
+      "maximum_vertex_outside_plane_m": 6.61273146795871e-08,
+      "measured_y_range_m": [
+        0.1798388541417785,
+        0.5968624839144189
+      ],
+      "operand_y_range_m": [
+        0.17383889853954315,
+        0.6168624758720398
+      ],
+      "open_vertical_access": false
+    },
+    {
+      "operand": "turbo/seat_and_controls",
+      "vertices": 48,
+      "triangles": 92,
+      "closed_oriented_edges": 138,
+      "volume_m3": 0.7932233435933639,
+      "maximum_plane_support_error_m": 8.326672684688674e-17,
+      "maximum_vertex_outside_plane_m": 6.179611158896314e-08,
+      "measured_y_range_m": [
+        0.3086116909980774,
+        1.3291718090765772
+      ],
+      "operand_y_range_m": [
+        0.3006117045879364,
+        2.2249999046325684
+      ],
+      "open_vertical_access": true
+    },
+    {
+      "operand": "turbo/head_clearance",
+      "vertices": 48,
+      "triangles": 92,
+      "closed_oriented_edges": 138,
+      "volume_m3": 0.6950556185109137,
+      "maximum_plane_support_error_m": 2.220446049250313e-16,
+      "maximum_vertex_outside_plane_m": 8.391104583393982e-08,
+      "measured_y_range_m": [
+        0.7958238677105034,
+        1.6099559311381977
+      ],
+      "operand_y_range_m": [
+        0.7708238959312439,
+        2.2249999046325684
+      ],
+      "open_vertical_access": true
+    },
+    {
+      "operand": "turbo/left_footwell",
+      "vertices": 48,
+      "triangles": 92,
+      "closed_oriented_edges": 138,
+      "volume_m3": 0.10926712115127946,
+      "maximum_plane_support_error_m": 1.1102230246251565e-16,
+      "maximum_vertex_outside_plane_m": 6.882532099794503e-08,
+      "measured_y_range_m": [
+        0.1920143260017802,
+        0.5916122619080644
+      ],
+      "operand_y_range_m": [
+        0.1860142946243286,
+        0.6116123199462891
+      ],
+      "open_vertical_access": false
+    },
+    {
+      "operand": "turbo/right_footwell",
+      "vertices": 48,
+      "triangles": 92,
+      "closed_oriented_edges": 138,
+      "volume_m3": 0.13087642684748843,
+      "maximum_plane_support_error_m": 1.1102230246251565e-16,
+      "maximum_vertex_outside_plane_m": 7.072306440480958e-08,
+      "measured_y_range_m": [
+        0.1778901219367981,
+        0.5956608657274303
+      ],
+      "operand_y_range_m": [
+        0.17189009487628937,
+        0.6156609058380127
+      ],
+      "open_vertical_access": false
+    }
+  ],
+  "actual_exported_fleet_accepted": false,
+  "full_bvh_accepted": false,
+  "render_or_device_accepted": false,
+  "scope": "Independent NumPy checks against the immutable original archive: actual skin support planes, float32 polytope vertices, closed oriented topology and bounded footwell upper planes. No Blender invocation or candidate fleet acceptance."
+}

@@ -282,6 +282,58 @@ def barycentric(point, triangle):
     return (1.0 - v - w, v, w)
 
 
+def orient_surface_from_source(obj, original_triangles, original_normals, require_source_surface):
+    """Orient a thin exterior towards its authored render-normal field.
+
+    The original Meshy surface is double-sided and contains open panel joins.
+    Generic face-normal propagation can turn a patch inward; solidifying that
+    patch would put the dark inner wall in front of the unchanged paint.
+    Source normals determine the exterior side before any thickness is added.
+    """
+    points = [point for triangle in original_triangles for point in triangle]
+    reference = BVHTree.FromPolygons(points,
+        [(i, i + 1, i + 2) for i in range(0, len(points), 3)], all_triangles=True)
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.normal_update()
+    flipped, normal_fallbacks, maximum_distance, maximum_vertex_distance = 0, 0, 0.0, 0.0
+    if require_source_surface:
+        for vertex in bm.verts:
+            location, _, _, distance = reference.find_nearest(vertex.co)
+            if location is None or distance > 0.00002:
+                bm.free()
+                raise ValueError("The close exterior vertex moved off its original surface")
+            maximum_vertex_distance = max(maximum_vertex_distance, float(distance))
+    for face in bm.faces:
+        location, _, source_face, distance = reference.find_nearest(face.calc_center_median())
+        if location is None:
+            bm.free()
+            raise ValueError("A thin panel has no original exterior reference")
+        maximum_distance = max(maximum_distance, float(distance))
+        weights = barycentric(location, original_triangles[source_face])
+        normal = sum((value * weight for value, weight in
+                      zip(original_normals[source_face], weights)), Vector()).normalized()
+        if normal.length_squared < 0.5:
+            a, b, c = original_triangles[source_face]
+            normal = (b - a).cross(c - a).normalized()
+            normal_fallbacks += 1
+            if normal.length_squared < 0.5:
+                bm.free()
+                raise ValueError("The original exterior has neither a normal nor a geometric orientation")
+        if face.normal.dot(normal) < -1e-6:
+            face.normal_flip()
+            flipped += 1
+    bm.normal_update()
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.update()
+    return {"reference": "unchanged original render normals", "faces_reoriented": flipped,
+            "original_geometric_normal_fallbacks": normal_fallbacks,
+            "maximum_reference_distance_m": maximum_distance,
+            "maximum_original_vertex_distance_m": maximum_vertex_distance,
+            "close_source_surface_required": require_source_surface}
+
+
 def tangents(positions, normals, uv, indices):
     faces = np.asarray(indices, dtype=int).reshape(-1, 3)
     points = positions[faces]
@@ -413,16 +465,36 @@ def build_mesh(asset, mesh_index, transform, spec, thin_panel,
                 for planes in plane_sets:
                     selected = [part for polygon in selected for part in subtract_surface(polygon, planes)]
             polygons.extend((polygon, primitive.get("material", 0)) for polygon in selected)
+    protected_reduction = None
     if precollapse_ratio < 1.0:
         if not thin_panel or not 0.0 < precollapse_ratio < 1.0:
             raise ValueError("Surface precollapse requires a bounded thin-panel ratio")
         reduced = create_mesh("UnchangedSourceReduction", polygons, liner_index + 1, uv_count)
         bpy.context.view_layer.objects.active = reduced
+        source_vertices = np.asarray([tuple(vertex.co) for vertex in reduced.data.vertices])
+        directions = np.asarray([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1)
+                                 for z in (-1, 0, 1) if (x, y, z) != (0, 0, 0)], dtype=float)
+        directions /= np.linalg.norm(directions, axis=1)[:, None]
+        support = source_vertices @ directions.T
+        protected = sorted(set(int(index) for index in support.argmax(axis=0)))
+        group = reduced.vertex_groups.new(name="RetainedHullSilhouette")
+        group.add(list(range(len(source_vertices))), 1.0, "REPLACE")
+        group.add(protected, 0.0, "REPLACE")
         decimate = reduced.modifiers.new("Bounded exterior distance reduction", "DECIMATE")
         decimate.decimate_type = "COLLAPSE"
         decimate.ratio = precollapse_ratio
         decimate.use_collapse_triangulate = True
+        decimate.vertex_group = group.name
+        decimate.vertex_group_factor = 1.0
         bpy.ops.object.modifier_apply(modifier=decimate.name)
+        reduced_vertices = np.asarray([tuple(vertex.co) for vertex in reduced.data.vertices])
+        support_change = float(np.max(np.abs(support.max(axis=0)
+                                            - (reduced_vertices @ directions.T).max(axis=0))))
+        if support_change > 2e-6:
+            raise ValueError("Distance reduction moved a protected silhouette support by %.9f m" % support_change)
+        protected_reduction = {"directions": len(directions), "protected_source_vertices": len(protected),
+                               "maximum_support_change_m": support_change, "maximum_allowed_m": 2e-6}
+        reduced.vertex_groups.remove(group)
         reduced.data.calc_loop_triangles()
         polygons = []
         for triangle in reduced.data.loop_triangles:
@@ -438,6 +510,8 @@ def build_mesh(asset, mesh_index, transform, spec, thin_panel,
             polygons.extend((polygon, triangle.material_index) for polygon in selected)
         bpy.data.objects.remove(reduced, do_unlink=True)
     obj = create_mesh("TailPassage_" + str(mesh_index), polygons, liner_index + 1, uv_count)
+    orientation = (orient_surface_from_source(obj, triangles, normals, precollapse_ratio >= 1.0)
+                   if thin_panel else None)
     before = mesh_topology(obj)
     cutters = prepare_cutters(spec, liner_index + 1)
     after = finish_passage(obj, cutters, liner_index, thin_panel, solid_rim_bevel_m)
@@ -461,6 +535,8 @@ def build_mesh(asset, mesh_index, transform, spec, thin_panel,
               "output_triangles": sum(len(part["indices"]) // 3 for part in result),
               "before": before, "after": after, "source_bounds_max_change": bound_difference,
               "export_topology": mesh_topology(obj),
+              "protected_reduction": protected_reduction,
+              "surface_orientation": orientation,
               "vehicle_bounds_axis_change_m": vehicle_bound_changes.tolist(),
               "original_source_min": original.min(axis=0).tolist(),
               "original_source_max": original.max(axis=0).tolist(),

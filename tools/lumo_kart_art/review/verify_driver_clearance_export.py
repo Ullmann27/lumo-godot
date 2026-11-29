@@ -20,6 +20,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gltf_mesh_geometry import StaticGLB
 
 SPEC_SHA256 = "d002c89c8a4cc542d09c8e704e04bbdf9e8f9074a7cb38f314cee6c5ed1c6613"
+R03_SPEC_SHA256 = "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00"
+SPEC_PROFILES = {
+    SPEC_SHA256: {"revision": "driver_passage_r02",
+        "capture_sha256": "3163c9ecd83b6c4372fd8bd8774c2e2d91f5a013c192425bd7cc293f8cdf090c",
+        "source_archive_sha256": "1ee9c875bc1da7956567b838b04cb55367b3a460fd082958a47f5917c1a4d464"},
+    R03_SPEC_SHA256: {"revision": "driver_passage_r03",
+        "capture_sha256": "92a67f1df7eecf1699ad7fff0f20cd61e3f5b3275ffa996df3ef7f6ef9cc0975",
+        "source_archive_sha256": "0ed3239548d4d3673fc67c12ab2e8266c2694311947ad48957a0e81f0c3b19ec"},
+}
+R03_FRAME_CONTRACT = {"skin_points": "kart_local", "comparison_hulls": "sprung_body_local",
+    "sample_transform_field": "sprung_transform", "transform_from": "sprung_body_local",
+    "transform_to": "kart_local", "encoding": "basis_columns_xyz_then_origin_xyz",
+    "comparison_operation": "inverse(sprung_transform) * skin_point", "rigid_tolerance": 1e-5}
 LOD_MANIFEST_SHA256 = "183f3de94d9fbf805cf677b40074169e604081c363e02a885813d989398aca12"
 PHASES = ("seated", "left", "right", "drift", "boost", "jump", "landing", "hit", "celebrate")
 # Mirrors kart_production_vehicle.gd MESHY_LOD_TRIANGLE_BUDGETS. Original
@@ -53,10 +66,31 @@ def unique_strings(values, label):
     return set(values)
 
 
+def reviewed_spec(path):
+    raw = Path(path).read_bytes()
+    sha = hashlib.sha256(raw).hexdigest()
+    profile = SPEC_PROFILES.get(sha)
+    if profile is None:
+        raise ValueError("Clearance specification differs from the reviewed R02/R03 references")
+    spec = json.loads(raw)
+    if any(spec.get(key) != value for key, value in profile.items()):
+        raise ValueError("Reviewed specification has inconsistent source identity")
+    if sha == R03_SPEC_SHA256 and spec.get("frame_contract") != R03_FRAME_CONTRACT:
+        raise ValueError("R03 source frame semantics differ from the reviewed contract")
+    return spec
+
+
+def spec_sha256(spec):
+    matches = [sha for sha, profile in SPEC_PROFILES.items() if profile["revision"] == spec.get("revision")]
+    if len(matches) != 1:
+        raise ValueError("Unknown reviewed clearance revision")
+    return matches[0]
+
+
 def reference_inputs(spec_path, original_root):
     # Explicit pins bind the declared archive/skin hashes and the distance-LOD
     # provenance to reviewed inputs, rather than trusting candidate metadata.
-    spec = pinned_json(spec_path, SPEC_SHA256, "R02 clearance specification")
+    spec = reviewed_spec(spec_path)
     designs = unique_strings(spec["designs"], "Specification designs")
     if len(designs) != 24 or len(spec["meshy_transforms"]) != 14:
         raise ValueError("The complete production design contract changed")
@@ -86,7 +120,7 @@ def reference_inputs(spec_path, original_root):
 
 def verify_capture_archive(path, spec):
     # A compact repack with a self-declared skin_index is not an immutable
-    # original capture. Only the exact archive measured for R02 is admissible.
+    # original capture. Only the exact archive of the reviewed revision is admissible.
     if digest(path) != spec["source_archive_sha256"]:
         raise ValueError("Skin archive differs from the pinned original capture; compact replacements are not accepted")
 
@@ -106,14 +140,69 @@ def capture_contract(capture, spec):
         raise ValueError("Original capture does not contain the complete 648-sample matrix")
     if not capture.get("topology"):
         raise ValueError("The original capture has no driver topology")
+    if spec.get("revision") == "driver_passage_r03":
+        topology = capture["topology"][0]
+        if (len(capture["topology"]) != 1 or topology.get("vertex_count") != 24027
+                or len(topology.get("full_faces", [])) != 34320
+                or len(topology.get("weights", [])) != 24027):
+            raise ValueError("R03 requires the complete 24027-vertex / 34320-triangle original skin")
+        if capture.get("code_sha256") != spec["source_code_sha256"]:
+            raise ValueError("R03 capture code differs from the reviewed acquisition")
+        if any(capture["asset_sha256"].get(path) != sha for path, sha in spec["asset_sha256"].items()):
+            raise ValueError("R03 capture changed an original source asset")
+        if set(spec["source_skin_sha256"]) != keys or set(spec["source_samples"]) != keys:
+            raise ValueError("R03 must bind every complete-skin sample")
+        by_key = {row["key"]: row for row in samples}
+        for row in samples:
+            design, phase, suffix = row["key"].rsplit("_", 2)
+            if (row.get("design") != design or row.get("phase") != phase or
+                    row.get("lod") != int(suffix[-1]) or row.get("skin") != row["key"] + "_skin.bin"):
+                raise ValueError("R03 sample metadata differs from its exact matrix key")
+            sprung_frame(row)
+            first = "%s_%s_lod0" % (design, phase)
+            if (spec["source_skin_sha256"][row["key"]] != spec["source_skin_sha256"][first]
+                    or row["sprung_transform"] != by_key[first]["sprung_transform"]):
+                raise ValueError("R03 distance levels no longer share the reviewed original skin/frame")
     return {row["key"]: row for row in samples}
 
 
-def matrix_keys(designs, meshy_designs, fleet_only=False):
+def sprung_frame(sample):
+    values = sample.get("sprung_transform")
+    if (not isinstance(values, list) or len(values) != 12 or any(
+            isinstance(value, bool) or not isinstance(value, (int, float)) for value in values)):
+        raise ValueError("R03 requires twelve measured finite sprung-frame values")
+    values = np.asarray(values, dtype=float)
+    if not np.isfinite(values).all():
+        raise ValueError("R03 requires twelve measured finite sprung-frame values")
+    result = np.eye(4)
+    result[:3, :3] = values[:9].reshape(3, 3).T
+    result[:3, 3] = values[9:12]
+    basis = result[:3, :3]
+    if (np.max(np.abs(basis.T @ basis - np.eye(3))) > 1e-5 or abs(np.linalg.det(basis) - 1) > 1e-5):
+        raise ValueError("R03 measured sprung frame must be rigid and right-handed")
+    return result
+
+
+def resting_skin_points(points, sample):
+    inverse = np.linalg.inv(sprung_frame(sample))
+    return points @ inverse[:3, :3].T + inverse[:3, 3]
+
+
+def parse_levels(value):
+    parts = value.split(",")
+    if not parts or any(part.strip() not in ("0", "1", "2") for part in parts):
+        raise ValueError("Levels must be a nonempty distinct selection from 0,1,2")
+    levels = tuple(sorted(int(part.strip()) for part in parts))
+    if len(set(levels)) != len(levels):
+        raise ValueError("Levels must be a nonempty distinct selection from 0,1,2")
+    return levels
+
+
+def matrix_keys(designs, meshy_designs, fleet_only=False, levels=(0, 1, 2)):
     return {"%s_%s_%s_lod%d" % (design, family, phase, level)
             for design in designs
             for family in (("authored", "meshy") if design in meshy_designs and not fleet_only else ("authored",))
-            for phase in PHASES for level in range(3)}
+            for phase in PHASES for level in levels}
 
 
 def matrix_result(rows, selected_keys, complete_keys, failures):
@@ -158,12 +247,14 @@ def skin_points(raw, expected_vertices):
     return points
 
 
-def source_contract(candidate, original, expected_source_sha, level):
+def source_contract(candidate, original, expected_source_sha, level, expected_spec_sha=SPEC_SHA256):
+    if expected_spec_sha not in SPEC_PROFILES:
+        raise ValueError("Unknown candidate clearance-spec pin")
     if original.sha256 != expected_source_sha:
         raise ValueError("Original source differs from its independently pinned provenance")
     revision = candidate.document.get("asset", {}).get("extras", {}).get("lumo_tail_passage", {})
     if (revision.get("source_sha256") != expected_source_sha
-            or revision.get("spec_sha256") != SPEC_SHA256 or revision.get("level") != level):
+            or revision.get("spec_sha256") != expected_spec_sha or revision.get("level") != level):
         raise ValueError("Candidate source/spec/level identity does not match the pinned inputs")
     for key in ("nodes", "scene", "scenes", "textures", "samplers", "extensionsUsed", "extensionsRequired"):
         if candidate.document.get(key) != original.document.get(key):
@@ -251,12 +342,14 @@ def source_triangle_count(asset, mesh_index):
 
 def run(args):
     # Keep provenance/format contracts importable without starting Blender.
+    levels = parse_levels(args.levels)
     from mathutils import Vector
     from mathutils.bvhtree import BVHTree
     from build_tail_passage import captured_transform, node_transforms
     import verify_tail_fleet as geometry
 
     spec, meshy_sources = reference_inputs(args.spec, args.original_root)
+    expected_spec_sha = spec_sha256(spec)
     verify_capture_archive(args.capture, spec)
     complete_keys = matrix_keys(spec["designs"], meshy_sources)
     if len(complete_keys) != 1026:
@@ -264,7 +357,7 @@ def run(args):
     designs = args.designs.split(",") if args.designs else spec["designs"]
     if not unique_strings(designs, "Selected designs") <= set(spec["designs"]):
         raise ValueError("Invalid design selection")
-    selected_keys = matrix_keys(designs, meshy_sources, args.fleet_only)
+    selected_keys = matrix_keys(designs, meshy_sources, args.fleet_only, levels)
     failures, rows, assets, mesh_facts = [], [], {}, {}
     with zipfile.ZipFile(args.capture) as archive:
         raw = archive.read("tail/captures.json")
@@ -286,31 +379,43 @@ def run(args):
             expected_fleet_sha = spec["asset_sha256"]["res://" + original_path.as_posix()]
             if capture["asset_sha256"]["res://" + original_path.as_posix()] != expected_fleet_sha:
                 raise ValueError("Fleet capture provenance differs from its specification")
-            original_node, _ = mesh_node(original, "LOD1")
-            original_transform = node_transforms(original.document)[original_node]
+            original_transform = None
+            if expected_spec_sha == SPEC_SHA256:
+                original_node, _ = mesh_node(original, "LOD1")
+                original_transform = node_transforms(original.document)[original_node]
             candidate_path = args.family_root / "fleet" / (design + ".glb")
             fleet = StaticGLB(args.candidate_root / candidate_path)
-            source_contract(fleet, original, expected_fleet_sha, -1)
+            source_contract(fleet, original, expected_fleet_sha, -1, expected_spec_sha)
             assets[candidate_path.as_posix()] = fleet.sha256
             fleet_transforms = node_transforms(fleet.document)
             poses = []
             for phase in PHASES:
                 key = "%s_%s_lod0" % (design, phase)
-                source_pose = samples["%s_%s_lod1" % (design, phase)]
-                body_piece = next(piece for piece in source_pose["pieces"] if piece["node"].endswith("/LOD1"))
-                body_inverse = (captured_transform(body_piece["transform"]) @ original_transform.inverted()).inverted()
                 skin_raw = archive.read("tail/" + samples[key]["skin"])
                 known_skin_sha = spec["source_skin_sha256"].get(key)
                 if known_skin_sha is not None and hashlib.sha256(skin_raw).hexdigest() != known_skin_sha:
                     raise ValueError("Captured platform skin differs from its measured digest")
-                skin = [body_inverse @ Vector(point) for point in skin_points(skin_raw, vertex_count)]
+                points = skin_points(skin_raw, vertex_count)
+                if expected_spec_sha == R03_SPEC_SHA256:
+                    # The full current Meshy shell hides the original /LOD1.
+                    # Bind the explicit frame from the SAME actual skin sample;
+                    # no missing-node fallback or guessed transform is allowed.
+                    skin = [Vector(point) for point in resting_skin_points(points, samples[key])]
+                else:
+                    source_pose = samples["%s_%s_lod1" % (design, phase)]
+                    body_piece = next(piece for piece in source_pose["pieces"] if piece["node"].endswith("/LOD1"))
+                    body_inverse = (captured_transform(body_piece["transform"]) @ original_transform.inverted()).inverted()
+                    skin = [body_inverse @ Vector(point) for point in points]
                 poses.append((phase, skin, BVHTree.FromPolygons(skin, driver_faces, all_triangles=True)))
             families = ["authored"]
             if not args.fleet_only and design in meshy_sources:
                 families.append("meshy")
             for family in families:
                 previous_triangles = None
-                for level in range(3):
+                # Higher selected Meshy LODs still need the preceding actual
+                # geometry counts for the established decreasing-size contract.
+                # Unselected levels never create a claimed BVH matrix row.
+                for level in range(max(levels) + 1):
                     points, faces = [], []
                     if family == "authored":
                         node_index, mesh_index = mesh_node(fleet, "LOD%d" % level)
@@ -323,7 +428,7 @@ def run(args):
                         source = StaticGLB(args.candidate_root / relative)
                         original_relative, source_sha = meshy_sources[design][level]
                         original_meshy = StaticGLB(args.original_root / original_relative)
-                        source_contract(source, original_meshy, source_sha, level)
+                        source_contract(source, original_meshy, source_sha, level, expected_spec_sha)
                         assets[relative.as_posix()] = source.sha256
                         nodes = [(index, node["mesh"]) for index, node in enumerate(source.document["nodes"]) if "mesh" in node]
                         if len(nodes) != 1:
@@ -338,6 +443,8 @@ def run(args):
                     facts["source_triangles"] = original_triangles
                     facts["triangle_delta"] = facts["triangles"] - original_triangles
                     mesh_facts["%s_%s_lod%d" % (design, family, level)] = facts
+                    if level not in levels:
+                        continue
                     # Showroom detail is part of the close hull even when a
                     # racing scene hides it. Validate its delivered bytes too.
                     if level == 0:
@@ -371,12 +478,14 @@ def run(args):
               "samples": rows, "failures": failures, "candidate_asset_sha256": assets,
               "exported_mesh_contracts": mesh_facts,
               "triangle_budget_scope": "Only Meshy LOD1/2 use the existing 8000/3000 and strictly-decreasing production limits. Authored source/output counts are reported without inventing an absolute threshold.",
-              "spec_sha256": SPEC_SHA256, "lod_manifest_sha256": LOD_MANIFEST_SHA256,
+              "spec_sha256": expected_spec_sha, "spec_revision": spec["revision"],
+              "selected_levels": list(levels), "inspected_geometry_levels": list(range(max(levels) + 1)),
+              "lod_manifest_sha256": LOD_MANIFEST_SHA256,
               "capture_sha256": spec["capture_sha256"],
               "source_archive_sha256": spec["source_archive_sha256"],
               "full_skin_topology": "full_faces" in topology, "runtime_accepted": False,
               "verifier_sha256": digest(__file__),
-              "limits": "Independent exported-float32 hull test against the pinned original skin. Old captures omit attachment transition faces. Full-skin Godot capture, contact tests, source-surface/render comparison and device performance remain separate gates."}
+              "limits": "Independent exported-float32 hull test against the pinned original skin. Historical R02 captures omit attachment transition faces; R03 requires the complete current topology and measured sprung frame. New full-skin Godot capture, contact tests, source-surface/render comparison and device performance remain separate gates."}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print("[DriverClearanceExport]", result["status"], len(rows), flush=True)
@@ -396,6 +505,8 @@ def main():
     parser.add_argument("--family-root", type=Path, default=Path("assets/kart/production/driver_clearance"))
     parser.add_argument("--fleet-only", action="store_true")
     parser.add_argument("--designs")
+    parser.add_argument("--levels", default="0,1,2",
+                        help="Diagnostic subset of 0,1,2; incomplete matrices remain PARTIAL with exit 2")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
     try:

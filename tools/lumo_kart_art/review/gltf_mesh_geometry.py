@@ -135,8 +135,14 @@ class StaticGLB:
                 for key, values in primitive["attributes"].items():
                     width = np.asarray(values).shape[1]
                     attributes[key] = new_accessor(values, "VEC" + str(width), key == "POSITION")
-                primitives.append({"attributes": attributes, "indices": new_accessor(primitive["indices"], "SCALAR"),
-                                   "mode": 4, "material": primitive["material"]})
+                exported = {"attributes": attributes, "indices": new_accessor(primitive["indices"], "SCALAR"),
+                            "mode": 4, "material": primitive["material"]}
+                if "extras" in primitive:
+                    # Source-face/edge provenance is part of the delivered
+                    # candidate, so an independent reader can verify the
+                    # actual export rather than a separate author's report.
+                    exported["extras"] = copy.deepcopy(primitive["extras"])
+                primitives.append(exported)
             if not primitives:
                 raise ValueError("A whole selected vehicle mesh disappeared during authoring")
             mesh["primitives"] = primitives

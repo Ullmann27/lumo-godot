@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "PURE_CONTRACTS_PASS",
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m unittest discover -s tools/lumo_kart_art/review -p test_driver_clearance_export.py -v",
+  "exit_code": 0,
+  "tests_passed": 19,
+  "tests_seconds": 0.099,
+  "wall_seconds": 0.20979919899946253,
+  "files": {
+    "tools/lumo_kart_art/review/verify_driver_clearance_export.py": {
+      "git_blob": "28d27226125ee32894864f16565cabbb10b545ab",
+      "sha256": "877ba5d77e85762296fca6834ddef9789d2d404452e272a711fcd0954ad6bae6",
+      "bytes": 31339
+    },
+    "tools/lumo_kart_art/review/test_driver_clearance_export.py": {
+      "git_blob": "ac9856597e0c49503fece536d7a199db31d4b07c",
+      "sha256": "aefbdb8fb863840dbecaf3506020c0fa7d0e8a61eae52a5e77cd159f11361e9d",
+      "bytes": 20535
+    }
+  },
+  "approved_spec_sha256": [
+    "d002c89c8a4cc542d09c8e704e04bbdf9e8f9074a7cb38f314cee6c5ed1c6613",
+    "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00"
+  ],
+  "original_r02_bytes_unchanged": true,
+  "source_capture_300846_contracts": "r03-real-capture-input-contracts.json",
+  "independent_numeric_spec_review": "r03-spec-independent-review.json",
+  "independent_frame_comparison": "r03-transform-independent-comparison.json",
+  "all_648_skin_binary_inspection": "r03-skin-frame-contract.json",
+  "diagnostic_levels_contract": "Default0,1,2. A Comet authored+Meshy --levels=0 selection contains18 actual expected rows; complete_keys remain1026, so a successful subset is PARTIAL/Exit2. Higher selected Meshy stages still check prior geometry counts without claiming prior BVH rows.",
+  "runtime_changes": false,
+  "actual_bvh_executed": false,
+  "exported_fleet_accepted": false,
+  "godot_reimport_accepted": false,
+  "visual_or_device_accepted": false,
+  "scope": "Small pure Python serialized-GLB/provenance/frame/selection mutation contracts. Independent archive/spec inspection is separately recorded; it does not accept a candidate fleet."
+}

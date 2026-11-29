@@ -1,0 +1,251 @@
+{
+  "status": "COMPLETE_COMET_POSE_TRIANGLES_INSIDE_MEASURED_CONVEX_UNION",
+  "scope": "Nine pinned Comet poses only; each complete original driver triangle lies within at least one measured convex volume. Export and rendering checks remain separate.",
+  "spec_sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00",
+  "source_archive_sha256": "0ed3239548d4d3673fc67c12ab2e8266c2694311947ad48957a0e81f0c3b19ec",
+  "rows": [
+    {
+      "key": "comet_seated_lod0",
+      "skin_triangles": 34320,
+      "uncovered_whole_triangles": 0,
+      "by_volume": [
+        {
+          "volume": "tail",
+          "complete_triangles_inside": 3998
+        },
+        {
+          "volume": "seat_and_controls",
+          "complete_triangles_inside": 25183
+        },
+        {
+          "volume": "head_clearance",
+          "complete_triangles_inside": 18314
+        },
+        {
+          "volume": "left_footwell",
+          "complete_triangles_inside": 3902
+        },
+        {
+          "volume": "right_footwell",
+          "complete_triangles_inside": 3936
+        }
+      ]
+    },
+    {
+      "key": "comet_left_lod0",
+      "skin_triangles": 34320,
+      "uncovered_whole_triangles": 0,
+      "by_volume": [
+        {
+          "volume": "tail",
+          "complete_triangles_inside": 4043
+        },
+        {
+          "volume": "seat_and_controls",
+          "complete_triangles_inside": 25226
+        },
+        {
+          "volume": "head_clearance",
+          "complete_triangles_inside": 18296
+        },
+        {
+          "volume": "left_footwell",
+          "complete_triangles_inside": 4094
+        },
+        {
+          "volume": "right_footwell",
+          "complete_triangles_inside": 3936
+        }
+      ]
+    },
+    {
+      "key": "comet_right_lod0",
+      "skin_triangles": 34320,
+      "uncovered_whole_triangles": 0,
+      "by_volume": [
+        {
+          "volume": "tail",
+          "complete_triangles_inside": 3842
+        },
+        {
+          "volume": "seat_and_controls",
+          "complete_triangles_inside": 25304
+        },
+        {
+          "volume": "head_clearance",
+          "complete_triangles_inside": 18314
+        },
+        {
+          "volume": "left_footwell",
+          "complete_triangles_inside": 3902
+        },
+        {
+          "volume": "right_footwell",
+          "complete_triangles_inside": 4498
+        }
+      ]
+    },
+    {
+      "key": "comet_drift_lod0",
+      "skin_triangles": 34320,
+      "uncovered_whole_triangles": 0,
+      "by_volume": [
+        {
+          "volume": "tail",
+          "complete_triangles_inside": 3834
+        },
+        {
+          "volume": "seat_and_controls",
+          "complete_triangles_inside": 25340
+        },
+        {
+          "volume": "head_clearance",
+          "complete_triangles_inside": 18301
+        },
+        {
+          "volume": "left_footwell",
+          "complete_triangles_inside": 3902
+        },
+        {
+          "volume": "right_footwell",
+          "complete_triangles_inside": 4151
+        }
+      ]
+    },
+    {
+      "key": "comet_boost_lod0",
+      "skin_triangles": 34320,
+      "uncovered_whole_triangles": 0,
+      "by_volume": [
+        {
+          "volume": "tail",
+          "complete_triangles_inside": 3930
+        },
+        {
+          "volume": "seat_and_controls",
+          "complete_triangles_inside": 24222
+        },
+        {
+          "volume": "head_clearance",
+          "complete_triangles_inside": 18330
+        },
+        {
+          "volume": "left_footwell",
+          "complete_triangles_inside": 3902
+        },
+        {
+          "volume": "right_footwell",
+          "complete_triangles_inside": 3936
+        }
+      ]
+    },
+    {
+      "key": "comet_jump_lod0",
+      "skin_triangles": 34320,
+      "uncovered_whole_triangles": 0,
+      "by_volume": [
+        {
+          "volume": "tail",
+          "complete_triangles_inside": 3892
+        },
+        {
+          "volume": "seat_and_controls",
+          "complete_triangles_inside": 25112
+        },
+        {
+          "volume": "head_clearance",
+          "complete_triangles_inside": 18347
+        },
+        {
+          "volume": "left_footwell",
+          "complete_triangles_inside": 3944
+        },
+        {
+          "volume": "right_footwell",
+          "complete_triangles_inside": 3985
+        }
+      ]
+    },
+    {
+      "key": "comet_landing_lod0",
+      "skin_triangles": 34320,
+      "uncovered_whole_triangles": 0,
+      "by_volume": [
+        {
+          "volume": "tail",
+          "complete_triangles_inside": 3838
+        },
+        {
+          "volume": "seat_and_controls",
+          "complete_triangles_inside": 25750
+        },
+        {
+          "volume": "head_clearance",
+          "complete_triangles_inside": 18375
+        },
+        {
+          "volume": "left_footwell",
+          "complete_triangles_inside": 3949
+        },
+        {
+          "volume": "right_footwell",
+          "complete_triangles_inside": 3950
+        }
+      ]
+    },
+    {
+      "key": "comet_hit_lod0",
+      "skin_triangles": 34320,
+      "uncovered_whole_triangles": 0,
+      "by_volume": [
+        {
+          "volume": "tail",
+          "complete_triangles_inside": 3852
+        },
+        {
+          "volume": "seat_and_controls",
+          "complete_triangles_inside": 25305
+        },
+        {
+          "volume": "head_clearance",
+          "complete_triangles_inside": 18331
+        },
+        {
+          "volume": "left_footwell",
+          "complete_triangles_inside": 3975
+        },
+        {
+          "volume": "right_footwell",
+          "complete_triangles_inside": 3936
+        }
+      ]
+    },
+    {
+      "key": "comet_celebrate_lod0",
+      "skin_triangles": 34320,
+      "uncovered_whole_triangles": 0,
+      "by_volume": [
+        {
+          "volume": "tail",
+          "complete_triangles_inside": 3676
+        },
+        {
+          "volume": "seat_and_controls",
+          "complete_triangles_inside": 25013
+        },
+        {
+          "volume": "head_clearance",
+          "complete_triangles_inside": 20469
+        },
+        {
+          "volume": "left_footwell",
+          "complete_triangles_inside": 3788
+        },
+        {
+          "volume": "right_footwell",
+          "complete_triangles_inside": 3878
+        }
+      ]
+    }
+  ]
+}

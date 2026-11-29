@@ -1,0 +1,52 @@
+{
+  "source_archive_sha256": "0ed3239548d4d3673fc67c12ab2e8266c2694311947ad48957a0e81f0c3b19ec",
+  "compared_actual_visible_LOD1_samples": 90,
+  "designs": [
+    "duenenspur",
+    "glutstrom",
+    "hafenflitzer",
+    "kristallfalter",
+    "kupferpfeil",
+    "mondsprint",
+    "mooslaeufer",
+    "schneewacht",
+    "werkmeister",
+    "wolkenkurier"
+  ],
+  "maximum_old_to_explicit_frame_delta": 4.1261314431828566e-07,
+  "largest_examples": [
+    {
+      "key": "kupferpfeil_left_lod1",
+      "max_abs_transform_delta": 4.1261314431828566e-07
+    },
+    {
+      "key": "duenenspur_boost_lod1",
+      "max_abs_transform_delta": 3.616408804918188e-07
+    },
+    {
+      "key": "schneewacht_boost_lod1",
+      "max_abs_transform_delta": 3.616408804918188e-07
+    },
+    {
+      "key": "kristallfalter_boost_lod1",
+      "max_abs_transform_delta": 3.616408804918188e-07
+    },
+    {
+      "key": "hafenflitzer_boost_lod1",
+      "max_abs_transform_delta": 3.616408804918188e-07
+    },
+    {
+      "key": "wolkenkurier_boost_lod1",
+      "max_abs_transform_delta": 3.616408804918188e-07
+    },
+    {
+      "key": "mooslaeufer_boost_lod1",
+      "max_abs_transform_delta": 3.616408804918188e-07
+    },
+    {
+      "key": "werkmeister_boost_lod1",
+      "max_abs_transform_delta": 3.616408804918188e-07
+    }
+  ],
+  "scope": "Pure NumPy comparison of independently parsed original GLB node transforms and actual captured visible LOD1 transforms against explicit captured SprungBody; no Blender export or BVH acceptance."
+}

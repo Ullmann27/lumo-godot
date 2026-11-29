@@ -1,0 +1,4 @@
+{"design": "comet", "family": "authored", "lod": 0, "crossings": 0, "inside": 0, "open_components": 0}
+{"design": "comet", "family": "meshy", "lod": 0, "crossings": 0, "inside": 0, "open_components": 7}
+[DriverClearanceExport] FAIL 18
+Blender 4.3.2

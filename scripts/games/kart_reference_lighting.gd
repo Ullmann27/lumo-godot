@@ -2,6 +2,7 @@ extends RefCounted
 ## Blends the existing reference environment along the real course coordinate.
 ## This owns no road, vehicle, timer or hazard; one player camera chooses the
 ## shared grade, while all mechanical cues keep the same meshes and emission.
+const PROFILE = preload("res://scripts/games/kart_reference_light_profile.gd")
 const STATE_META: StringName = &"reference_lighting_state"
 const RESPONSE_RATE: float = 5.0
 
@@ -60,12 +61,9 @@ static func prepare(world) -> bool:
 		var previous: Dictionary = world.get_meta(STATE_META)
 		if previous.get("environment") == env and previous.get("sun") == sun:
 			return true
-	world.set_meta(STATE_META, {"ranges": ranges, "weight": 0.0,
-		"environment": env, "sun": sun, "fill": fill,
-		"ambient_color": env.ambient_light_color, "ambient_energy": env.ambient_light_energy,
-		"sun_energy": sun.light_energy, "fill_energy": fill.light_energy,
-		"fog_color": env.fog_light_color, "fog_density": env.fog_density,
-		"exposure": env.tonemap_exposure, "phase": "daylight"})
+	var state: Dictionary = PROFILE.capture(env, sun, fill)
+	state.merge({"ranges": ranges, "weight": 0.0, "phase": "daylight"})
+	world.set_meta(STATE_META, state)
 	return true
 
 
@@ -77,7 +75,6 @@ static func update(world, distance: float, delta: float) -> void:
 	var fill: DirectionalLight3D = state.fill
 	if not is_instance_valid(sun) or not is_instance_valid(fill):
 		return
-	var env: Environment = state.environment
 	var length: float = float(state.ranges.length)
 	var d: float = fposmod(distance, length)
 	var target: float = target_weight(state.ranges, d)
@@ -91,12 +88,4 @@ static func update(world, distance: float, delta: float) -> void:
 	state.last_distance = d
 	state.weight = weight
 	state.phase = "daylight" if weight < 0.01 else ("cavern" if weight > 0.99 else "transition")
-	# Keep enough cool ambient light to read the asphalt even in LOW; lantern
-	# meshes and the three shadowless local landmark lamps remain independent.
-	env.ambient_light_color = (state.ambient_color as Color).lerp(Color("52789a"), weight)
-	env.ambient_light_energy = lerpf(float(state.ambient_energy), 0.34, weight)
-	sun.light_energy = lerpf(float(state.sun_energy), 0.12, weight)
-	fill.light_energy = lerpf(float(state.fill_energy), 0.10, weight)
-	env.fog_light_color = (state.fog_color as Color).lerp(Color("254860"), weight)
-	env.fog_density = lerpf(float(state.fog_density), 0.00090, weight)
-	env.tonemap_exposure = lerpf(float(state.exposure), 1.0, weight)
+	PROFILE.apply(state, weight)

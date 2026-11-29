@@ -446,8 +446,15 @@ func _kart_minimap_hint_transition(game, density: float, insets: Rect2) -> void:
 	kart_minimap_transitions.append(_observe_kart_minimap(game,
 		"expanded-hint-visible", unchanged_surface, density, insets, true))
 	var moved_map: Rect2 = _pixels(game.map_panel)
-	_check(moved_map.position.distance_to(original_map.position) > 1.0,
-		"showing the real hint repositions the existing map without a resize")
+	if bool(game.jump_hint.get_meta("kart_header_inline", false)):
+		_check(_pixels(game.top_pause_button.get_parent()).grow(0.51).encloses(_pixels(game.jump_hint)),
+			"the inline jump hint stays in the already reserved header")
+		_check(moved_map.position.distance_to(original_map.position) < 0.6
+				and moved_map.size.distance_to(original_map.size) < 0.6,
+			"the inline hint preserves the already clear minimap without a resize")
+	else:
+		_check(moved_map.position.distance_to(original_map.position) > 1.0,
+			"a separate hint row repositions the existing map without a resize")
 	await _capture_kart_minimap("expanded-hint-visible")
 	game.jump_hint.hide_hint()
 	await _frames(12)
