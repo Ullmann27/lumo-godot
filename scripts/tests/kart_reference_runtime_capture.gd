@@ -98,6 +98,12 @@ func _run() -> void:
 		"water_and_drift":
 			await _water_fixtures()
 			await _coast_drift_fixture()
+		"water_active", "water_clear":
+			await _water_lane_fixture(part == "water_active")
+		"water_recovery":
+			await _water_recovery_fixture()
+		"coast_drift":
+			await _coast_drift_fixture()
 		"bay":
 			await _shark_fixtures()
 		"precision_heading":
@@ -632,27 +638,35 @@ func _rival_review_camera(index: int) -> void:
 
 
 func _water_fixtures() -> void:
+	# The aggregate gate still executes every original state in one process.
 	for active: bool in [false, true]:
-		await _start("apex_lagune")
-		var zone: Dictionary = RULES.data(game.world).water_window
-		var index: int = 1
-		var time: float = 0.0
-		for sample in range(720):
-			if bool(RULES.water_state(zone, sample * 0.01, index).active) == active:
-				time = sample * 0.01
-				break
-		_pose(float(zone.plane) - 1.0, 0.0, 32.0, time)
-		fixture_lane = 0.0
-		fixture_speed = 32.0
-		await _fixture("water_active" if active else "water_clear", 120)
-		var hit: bool = _has_event("water_contact")
-		_require(hit == active, "Water visual state and actual contact agree")
-		# Separate staged comparison view after the unchanged physical test.
-		# Its normal chase camera sees all lane signals before the contact plane.
-		_pose(float(zone.plane) - 32.0, 0.0, 32.0, time)
-		await _capture("review_water_" + ("active" if active else "clear") + "_approach", "staged_reference_approach")
+		await _water_lane_fixture(active)
+	await _water_recovery_fixture()
 
 
+func _water_lane_fixture(active: bool) -> void:
+	await _start("apex_lagune")
+	var zone: Dictionary = RULES.data(game.world).water_window
+	var index: int = 1
+	var time: float = 0.0
+	for sample in range(720):
+		if bool(RULES.water_state(zone, sample * 0.01, index).active) == active:
+			time = sample * 0.01
+			break
+	# This explicitly staged view precedes the contact test, so its HUD cannot
+	# carry the later impact message. The physical approach is then reset to
+	# exactly the original position, velocity and obstacle clock below.
+	_pose(float(zone.plane) - 32.0, 0.0, 32.0, time)
+	await _capture("review_water_" + ("active" if active else "clear") + "_approach", "staged_reference_approach")
+	_pose(float(zone.plane) - 1.0, 0.0, 32.0, time)
+	fixture_lane = 0.0
+	fixture_speed = 32.0
+	await _fixture("water_active" if active else "water_clear", 120)
+	var hit: bool = _has_event("water_contact")
+	_require(hit == active, "Water visual state and actual contact agree")
+
+
+func _water_recovery_fixture() -> void:
 	await _start("apex_lagune")
 	var recovery_zone: Dictionary = RULES.data(game.world).water_window
 	var recovery_time: float = -1.0
