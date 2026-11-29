@@ -33,12 +33,12 @@ func _run() -> void:
 		_finish()
 		return
 	for spec: Dictionary in [
-		{"name": "baseline_cave_upright", "candidate": false, "cave": true, "overhead": false},
-		{"name": "baseline_cave_overhead", "candidate": false, "cave": true, "overhead": true},
-		{"name": "candidate_cave_upright", "candidate": true, "cave": true, "overhead": false},
-		{"name": "candidate_cave_overhead", "candidate": true, "cave": true, "overhead": true},
-		{"name": "baseline_daylight", "candidate": false, "cave": false, "overhead": false},
-		{"name": "candidate_daylight", "candidate": true, "cave": false, "overhead": false}]:
+		{"name": "baseline_daylight_shadows", "candidate": false, "cave": false, "overhead": false},
+		{"name": "baseline_daylight_no_shadows", "candidate": false, "cave": false, "overhead": false, "shadows": false},
+		{"name": "candidate_daylight_shadows", "candidate": true, "cave": false, "overhead": false},
+		{"name": "candidate_daylight_no_shadows", "candidate": true, "cave": false, "overhead": false, "shadows": false},
+		{"name": "candidate_daylight_shadow_margin", "candidate": true, "cave": false, "overhead": false, "bias": 0.35, "normal_bias": 1.4},
+		{"name": "candidate_daylight_balanced", "candidate": true, "cave": false, "overhead": false, "balanced": true}]:
 		_build(spec)
 		for frame in range(12):
 			await process_frame
@@ -57,6 +57,7 @@ func _build(spec: Dictionary) -> void:
 	current_profile = PROFILE.create(world, bool(spec.cave), false) if spec.candidate else _historical(world, bool(spec.cave))
 	if spec.cave and spec.candidate:
 		PROFILE.apply(current_profile, 1.0)
+	_apply_overrides(spec)
 	oriented = Node3D.new()
 	oriented.name = "MaterialWitnesses_NotProductionKart"
 	world.add_child(oriented)
@@ -106,6 +107,29 @@ func _build(spec: Dictionary) -> void:
 	camera.position = Vector3(0, 3.8, 7)
 	camera.look_at(oriented.to_global(Vector3(0, 1.0, -12)), oriented.global_basis.y)
 	camera.current = true
+
+
+func _apply_overrides(spec: Dictionary) -> void:
+	var sun: DirectionalLight3D = current_profile.sun
+	var fill: DirectionalLight3D = current_profile.fill
+	var env: Environment = current_profile.environment
+	if spec.has("shadows"):
+		sun.shadow_enabled = bool(spec.shadows)
+	if spec.has("bias"):
+		sun.shadow_bias = float(spec.bias)
+	if spec.has("normal_bias"):
+		sun.shadow_normal_bias = float(spec.normal_bias)
+	if bool(spec.get("balanced", false)):
+		env.tonemap_exposure = 0.90
+		env.ambient_light_energy = 0.34
+		sun.light_energy = 0.90
+		fill.light_energy = 0.18
+		sun.shadow_bias = 0.16
+		sun.shadow_normal_bias = 0.85
+		var sky: ProceduralSkyMaterial = env.sky.sky_material
+		sky.sky_top_color = Color("096fdf")
+		sky.sky_horizon_color = Color("83c7fc")
+		sky.sky_energy_multiplier = 0.95
 
 
 func _historical(parent: Node3D, mine: bool) -> Dictionary:
@@ -225,6 +249,8 @@ func _capture(spec: Dictionary) -> void:
 		"engine": Engine.get_version_info().string, "driver": RenderingServer.get_current_rendering_driver_name(),
 		"ambient_color": env.ambient_light_color.to_html(false), "ambient_energy": env.ambient_light_energy,
 		"sun_energy": sun.light_energy, "fill_energy": fill.light_energy,
+		"sun_shadow_enabled": sun.shadow_enabled, "sun_shadow_bias": sun.shadow_bias,
+		"sun_shadow_normal_bias": sun.shadow_normal_bias,
 		"fill_rotation": [fill.rotation_degrees.x, fill.rotation_degrees.y, fill.rotation_degrees.z],
 		"tonemapper": env.tonemap_mode, "exposure": env.tonemap_exposure,
 		"road_luma": _sample(image, oriented.to_global(Vector3(-3.0, 0.03, -9.0))),
