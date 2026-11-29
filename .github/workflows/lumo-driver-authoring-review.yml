@@ -47,6 +47,7 @@ jobs:
             tools/lumo_kart_art/review/gltf_mesh_geometry.py \
             tools/lumo_kart_art/review/verify_tail_passage_export.py \
             tools/lumo_kart_art/review/verify_tail_fleet.py \
+            tools/lumo_kart_art/review/verify_imported_driver_surfaces.py \
             tools/lumo_kart_art/review/test_tail_fleet_geometry.py \
             tools/lumo_kart_art/review/test_driver_support_geometry.py
       - name: Prepare pinned Godot and display dependencies

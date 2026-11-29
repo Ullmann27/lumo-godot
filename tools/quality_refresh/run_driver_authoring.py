@@ -232,6 +232,152 @@ def write_candidate_meshy_manifest(source_root, candidate, designs, output):
     return relative
 
 
+
+def acquire_original_13b_surfaces(output, repository):
+    """Extract only the already-recorded source GLBs and unmodified render arrays."""
+    if repository != "Ullmann27/lumo-godot":
+        raise ValueError("Unexpected original surface repository")
+    artifact = output / "original-13b-driver.zip"
+    expected_archive = "dc4e4c9013f7b8ee5645f0eda2cab287324bcff637ba69a62216dcc3268f720f"
+    expected_capture = "4b56c8f6eb571399cf79d81a9c8237f078c31ff16e60447f921fd54e8f7df8ee"
+    folder = output / "original_13b_surface_reference"
+    folder.mkdir(parents=True, exist_ok=True)
+    with artifact.open("wb") as target, (folder / "download.log").open("wb") as log:
+        subprocess.run(["gh", "api", "--method", "GET",
+                        "repos/%s/actions/artifacts/15329659668/zip" % repository],
+                       stdout=target, stderr=log, check=True, timeout=300)
+    if artifact.stat().st_size != 61034531 or sha256(artifact) != expected_archive:
+        raise ValueError("Original 13b driver artifact bytes differ")
+    paths = {0: "assets/kart/production/meshy/comet.glb",
+             1: "assets/kart/production/tail_passage/lods/comet_lod1.glb",
+             2: "assets/kart/production/tail_passage/lods/comet_lod2.glb"}
+    records = []
+    with zipfile.ZipFile(artifact) as archive:
+        raw_capture = archive.read("driver-authoring/current_engine_skin/captures.json")
+        if hashlib.sha256(raw_capture).hexdigest() != expected_capture:
+            raise ValueError("Original 13b capture index differs")
+        capture = json.loads(raw_capture)
+        if capture["status"] != "PASS" or capture["failures"] \
+                or capture["vehicle_geometry_contract"] != "unsnapped_gpu_triangles_v1" \
+                or len(capture["samples"]) != 27:
+            raise ValueError("Original 13b render acquisition is not the exact recorded matrix")
+        for level, relative in paths.items():
+            pose = next(row for row in capture["samples"] if row["key"] == "comet_seated_lod%d" % level)
+            pieces = [row for row in pose["pieces"] if row["node"].endswith("/MeshyLOD%d_comet" % level)]
+            if len(pieces) != 1:
+                raise ValueError("Original selected 13b render hull is ambiguous")
+            geometry = capture["vehicle_geometries"][pieces[0]["geometry"]]
+            name = geometry["file"]
+            if Path(name).name != name or not name.startswith("vehicle_mesh_") or not name.endswith(".bin"):
+                raise ValueError("Original recorded render geometry path is invalid")
+            raw = archive.read("driver-authoring/current_engine_skin/" + name)
+            if len(raw) > 16 * 1024 * 1024:
+                raise ValueError("Original selected render geometry exceeded the declared bound")
+            mesh_path = folder / name
+            mesh_path.write_bytes(raw)
+            source_path = folder / relative
+            source_path.parent.mkdir(parents=True, exist_ok=True)
+            source_path.write_bytes(archive.read("driver-authoring/candidate/" + relative))
+            expected_source = capture["asset_sha256"]["res://" + relative]
+            if sha256(source_path) != expected_source:
+                raise ValueError("Original 13b candidate GLB differs from its recorded current render capture")
+            records.append({"level": level, "path": "res://" + relative, "source_file": relative,
+                            "source_sha256": expected_source, "geometry_file": name,
+                            "geometry_sha256": sha256(mesh_path), "triangles": geometry["triangle_count"]})
+    artifact.unlink()
+    manifest = {"source_run_id": 46310958944, "source_commit": "13b590208a1e588b2ee6808625ea4d914d45761a",
+                "artifact_id": 15329659668, "archive_sha256": expected_archive,
+                "capture_sha256": expected_capture, "assets": records,
+                "scope": "Unmodified original 13b Float32 GLBs and recorded rendered triangles; no replay."}
+    json_file(folder / "reference.json", manifest)
+    return folder / "reference.json"
+
+
+def inspect_surface_import_contract(args, output, stages, candidate, families, blender_command):
+    """A source-bound, compression-only import control; never a hidden fallback."""
+    assets = sorted({"res://" + family["near_path"] for family in families}
+                    | {"res://" + level["path"] for family in families for level in family["levels"]})
+    if not assets:
+        return True, {}
+    script = "res://scripts/tests/kart_import_surface_probe.gd"
+    probe = [sys.executable, ROOT / "tools/run_godot_probe.py"]
+    common = [args.godot, "--path", ROOT, "--single-threaded-scene", "--headless",
+              "--script", script, "--"]
+    tool = ROOT / "tools/lumo_kart_art/review/verify_imported_driver_surfaces.py"
+    reference_arguments = []
+    if args.designs == "comet":
+        reference_arguments = ["--reference-manifest", acquire_original_13b_surfaces(output, args.repository)]
+    before_dir = output / "import_surface_before"
+    before_report = output / "import_surface_before.json"
+    after_dir = output / "import_surface_after"
+    after_report = output / "import_surface_after.json"
+    if not execute(output, stages, "capture_original_import_surfaces",
+                   probe + ["--timeout", "180", "--required", "[DriverImportSurface] PASS",
+                            "--log", output / "import-surface-before-probe.log", "--"] + common
+                   + ["--assets=" + ",".join(assets), "--output=" + str(before_dir)],
+                   210, "[DriverImportSurface] PASS"):
+        return False, {}
+    if not execute(output, stages, "compare_source_and_original_import_surfaces",
+                   blender_command + [tool, "--", "--capture", before_dir, "--source-root", ROOT,
+                                      "--output", before_report] + reference_arguments,
+                   300, "[DriverImportTopology] CAPTURED"):
+        return False, {}
+    before = json.loads(before_report.read_text())
+    repairs = before["repair_assets"]
+    actual_report = before_report
+    if repairs:
+        if not set(repairs).issubset(assets):
+            raise ValueError("Import control selected an unrelated asset")
+        if not execute(output, stages, "apply_explicit_compression_control",
+                       probe + ["--timeout", "90", "--required", "[DriverImportSurface] PASS",
+                                "--log", output / "import-control-probe.log", "--"] + common
+                       + ["--assets=" + ",".join(repairs), "--disable-compression",
+                          "--output=" + str(output / "import_compression_control")],
+                       120, "[DriverImportSurface] PASS"):
+            return False, {}
+        if not execute(output, stages, "reimport_only_changed_compression_settings",
+                       [sys.executable, ROOT / "tools/quality_refresh/run_acceptance.py",
+                        "--godot", args.godot, "--output", output / "controlled-import",
+                        "--import-project", "--timeout", "900"], 1000):
+            return False, {}
+        if not execute(output, stages, "capture_controlled_import_surfaces",
+                       probe + ["--timeout", "180", "--required", "[DriverImportSurface] PASS",
+                                "--log", output / "import-surface-after-probe.log", "--"] + common
+                       + ["--assets=" + ",".join(assets), "--output=" + str(after_dir)],
+                       210, "[DriverImportSurface] PASS"):
+            return False, {}
+        if not execute(output, stages, "verify_exact_compression_control_causality",
+                       blender_command + [tool, "--", "--capture", after_dir, "--source-root", ROOT,
+                                          "--before", before_report, "--output", after_report],
+                       300, "[DriverImportTopology] CAPTURED"):
+            return False, {}
+        actual_report = after_report
+    actual = json.loads(actual_report.read_text())
+    manifest = {"schema_version": 1, "revision": "closed_driver_surface_import_v1",
+                "before_report_sha256": sha256(before_report),
+                "actual_report_sha256": sha256(actual_report),
+                "cause_status": actual["status"], "files": [],
+                "limits": "Exact base render-surface import only. Existing automatic LOD and texture options were held constant for the controlled cause comparison. Current skin/contact and actual visual acceptance remain separate."}
+    for asset in actual["assets"]:
+        if not asset["imported"]["closed"]:
+            raise ValueError("Unclosed imported hull cannot enter the candidate")
+        relative = Path(asset["path"].removeprefix("res://") + ".import")
+        target = candidate / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / relative, target)
+        manifest["files"].append({"source_path": asset["path"].removeprefix("res://"),
+                                  "source_sha256": asset["source_sha256"], "path": relative.as_posix(),
+                                  "sha256": sha256(target), "bytes": target.stat().st_size,
+                                  "force_disable_compression": bool(asset["import_options"].get("meshes/force_disable_compression", False)),
+                                  "generate_lods": bool(asset["import_options"].get("meshes/generate_lods", True)),
+                                  "render_buffer_bytes": asset["render_buffer_bytes"]})
+    relative = Path("assets/kart/production/tail_passage/surface_imports.json")
+    json_file(candidate / relative, manifest)
+    json_file(ROOT / relative, manifest)
+    json_file(output / "surface_import_contract.json", manifest)
+    return True, manifest
+
+
 def run_review(args):
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -339,6 +485,20 @@ def run_review(args):
                              "--import-project", "--timeout", "900"], 1000)
         if not import_ok:
             return False
+        surface_import_ok, surface_contract = inspect_surface_import_contract(
+            args, output, stages, candidate, lod_build["families"], b)
+        if not surface_import_ok:
+            return False
+        report["surface_import_contract"] = surface_contract
+        for row in surface_contract.get("files", []):
+            installed[row["path"]] = row["sha256"]
+        if surface_contract:
+            installed["assets/kart/production/tail_passage/surface_imports.json"] = sha256(
+                candidate / "assets/kart/production/tail_passage/surface_imports.json")
+        report["installed_candidate_sha256"] = installed
+        json_file(output / "installed_candidate.json", {"source_commit": report["source_commit"],
+                  "scope": "Generated candidates and measured import controls in the disposable runner; no push",
+                  "files_sha256": installed})
         pose_output = output / "current_engine_skin"
         visual_output = output / "current_engine_views"
         probe = [sys.executable, ROOT / "tools/run_godot_probe.py"]
@@ -389,7 +549,7 @@ def run_review(args):
                                       "--output", output / "current_clearance.json"],
                                  geometry_timeout, "[TailFleetBVH] PASS")
         report["engine_checked"] = capture_ok and images_ok
-        result = all((lod_ok, offline_ok, import_ok, images_ok, capture_ok, regression_ok, support_gate_ok, sole_api_ok, render_geometry_ok, current_ok))
+        result = all((lod_ok, offline_ok, import_ok, images_ok, capture_ok, regression_ok, support_gate_ok, sole_api_ok, render_geometry_ok, surface_import_ok, current_ok))
         report["status"] = "NUMERICAL_CANDIDATE_PASS_VISUAL_REVIEW_PENDING" if result else "FAIL"
         return result
     except Exception as error:
@@ -407,6 +567,8 @@ def run_review(args):
                 ROOT / "tools/lumo_kart_art/review/gltf_mesh_geometry.py",
                 ROOT / "tools/lumo_kart_art/review/verify_tail_passage_export.py",
                 ROOT / "tools/lumo_kart_art/review/verify_tail_fleet.py",
+                ROOT / "tools/lumo_kart_art/review/verify_imported_driver_surfaces.py",
+                ROOT / "scripts/tests/kart_import_surface_probe.gd",
                 ROOT / "scripts/games/kart_production_vehicle.gd",
                 ROOT / "scripts/games/kart_production_lumo_seat.gd",
                 ROOT / "scripts/games/kart_lumo_control_fit.gd",
