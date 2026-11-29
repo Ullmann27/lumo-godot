@@ -1,0 +1,140 @@
+{
+  "artifact_id": 15331881328,
+  "archive_bytes": 73578321,
+  "archive_sha256": "3e70dc6a3e168d7267a2695d5ba9cbec1c11f712b24e50058218158fa010fecd",
+  "files": [
+    {
+      "member": "driver-authoring/import_surface_before.json",
+      "bytes": 12420,
+      "sha256": "49508905fffaa80b70e8d7239c5abb8c117f4fffcdab88ee7585954ecf6d8507",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_before.json",
+      "top_keys": [
+        "status",
+        "engine",
+        "source_capture_sha256",
+        "assets",
+        "repair_assets",
+        "gameplay_acceptance",
+        "device_measurement",
+        "method",
+        "original_recorded_reference",
+        "failures"
+      ]
+    },
+    {
+      "member": "driver-authoring/import_surface_after.json",
+      "bytes": 8000,
+      "sha256": "ce7e02eed1808d593a5fe1a0a381f966a29823dc23eeb083d11ab4754a7f6f7b",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after.json",
+      "top_keys": [
+        "status",
+        "engine",
+        "source_capture_sha256",
+        "assets",
+        "repair_assets",
+        "gameplay_acceptance",
+        "device_measurement",
+        "method",
+        "before_report_sha256",
+        "failures"
+      ]
+    },
+    {
+      "member": "driver-authoring/surface_import_contract.json",
+      "bytes": 1975,
+      "sha256": "3f606d0af96a8904bf79c4c3a40a68061d8994f98a6a8f20f0cac29c4afdcc4f",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/surface_import_contract.json",
+      "top_keys": [
+        "schema_version",
+        "revision",
+        "before_report_sha256",
+        "actual_report_sha256",
+        "cause_status",
+        "files",
+        "limits"
+      ]
+    },
+    {
+      "member": "driver-authoring/authoring_review.json",
+      "bytes": 24366,
+      "sha256": "62d379b866a543ee90b1ea82b0d7714efa98081d153782887ae69a37845fe8d4",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/authoring_review.json",
+      "top_keys": [
+        "status",
+        "accepted",
+        "engine_checked",
+        "device_checked",
+        "stages",
+        "remaining",
+        "designs",
+        "source_commit",
+        "godot",
+        "blender",
+        "render_resolution",
+        "renderer",
+        "performance_scope",
+        "installed_candidate_sha256",
+        "surface_import_contract",
+        "captured_images",
+        "source_code_sha256"
+      ]
+    },
+    {
+      "member": "driver-authoring/current_clearance.json",
+      "bytes": 1299039,
+      "sha256": "e3016b25c9326ff13b0288c3077113d0ee09ec3cd692c4c061c827f055c31236",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/current_clearance.json",
+      "top_keys": [
+        "status",
+        "failures",
+        "method",
+        "limits",
+        "full_body_clearance_checked",
+        "physical_support_checked",
+        "closed_production_hulls_required",
+        "vehicle_geometry_contract",
+        "physical_support_method",
+        "body_contact_rule",
+        "engine",
+        "designs",
+        "phases",
+        "lods",
+        "sample_count",
+        "samples",
+        "seat_sha256",
+        "vehicle_sha256",
+        "asset_sha256"
+      ]
+    },
+    {
+      "member": "driver-authoring/lod_build.json",
+      "bytes": 20161,
+      "sha256": "4509db70f2667f11244fe806cade0892b63a917ac31e9a19a3196539b77705c4",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/lod_build.json",
+      "top_keys": [
+        "status",
+        "families",
+        "failures",
+        "method",
+        "limits"
+      ]
+    },
+    {
+      "member": "driver-authoring/current_engine_views/visual_index.json",
+      "bytes": 214655,
+      "sha256": "a12c381c570923afd9437930e5e6715ae09054219a792c4c4a3c3d5bad9b57b5",
+      "path": "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/current_engine_views/visual_index.json",
+      "top_keys": [
+        "display",
+        "engine",
+        "expected_images",
+        "failures",
+        "review_lighting",
+        "samples",
+        "scope",
+        "seat_sha256",
+        "status"
+      ]
+    }
+  ]
+}
