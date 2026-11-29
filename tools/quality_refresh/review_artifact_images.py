@@ -39,7 +39,20 @@ TRACKS = {
     "apex_start": "apex_lagune",
     "mine_entry": "tiefenrausch",
     "winter_decision": "winter_sprint",
+    "apex_water": "apex_lagune",
 }
+LEGACY_IDS = (
+    "bergwelt", "candy_cloud", "crystal_canyon", "desert_drift",
+    "galaxy_ringway", "holo_city", "jungle_emerald_3600", "jungle_temple",
+    "kristallflut_2800", "learning_lab", "riesengarten_2400", "sonnenhafen",
+    "volcano_night", "vulkanexpress_3100", "windwerk_3000", "winter_sprint",
+    "wolkensturm_3300", "zauberwald",
+)
+LEGACY_MOTIFS = {
+    "legacy_" + track + "_" + role: (track, role)
+    for track in LEGACY_IDS for role in ("mechanic", "landmark")
+}
+TRACKS.update({motif: track for motif, (track, role) in LEGACY_MOTIFS.items()})
 
 
 class ReviewError(Exception):
@@ -103,6 +116,13 @@ def load_manifest(path: str) -> dict:
                 "artifact_name must explicitly name this QA run")
         png = member_path(entry.get("png"))
         require(png.endswith(".png"), "selection must name an original PNG")
+        if motif in LEGACY_MOTIFS:
+            track, role = LEGACY_MOTIFS[motif]
+            require(png == "legacy/" + track + "_catalog_" + role + ".png",
+                    "legacy motif requires its exact first-passage original PNG path")
+        if motif == "apex_water":
+            require(png == "captures/apex_lagune_water.png",
+                    "apex_water requires the exact full-race water section PNG")
         if motif == "loop_crown":
             require(PurePosixPath(png).name == "loop_complete_with_100ms_hitch_loop_04.png",
                     "loop_crown requires the captured overhead loop state")
