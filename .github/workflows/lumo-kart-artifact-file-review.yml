@@ -1,0 +1,43 @@
+name: LUMO exact artifact file review
+on:
+  push:
+    branches: [feature/kart-file-review-20261129]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lumo-file-review-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  original-file:
+    if: github.repository == 'Ullmann27/lumo-godot' && github.ref == 'refs/heads/feature/kart-file-review-20261129'
+    name: Original ${{ matrix.fixture }} / ${{ matrix.file }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - { fixture: mine_4ce, file: race }
+          - { fixture: comet_13b, file: clearance }
+          - { fixture: comet_13b, file: authoring }
+          - { fixture: comet_13b, file: lod }
+          - { fixture: comet_13b, file: skin }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/quality_refresh/review_artifact_images.py
+            /tools/quality_refresh/review_artifact_files.py
+      - name: Check parser syntax and relay exact pinned original bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_FIXTURE: ${{ matrix.fixture }}
+          REVIEW_FILE: ${{ matrix.file }}
+        run: |
+          python3 -m py_compile tools/quality_refresh/review_artifact_images.py tools/quality_refresh/review_artifact_files.py
+          python3 tools/quality_refresh/review_artifact_files.py --fixture "$REVIEW_FIXTURE" --file "$REVIEW_FILE"
