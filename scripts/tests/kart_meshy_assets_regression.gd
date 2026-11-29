@@ -3,6 +3,7 @@ extends SceneTree
 const PRODUCTION = preload("res://scripts/games/kart_production_vehicle.gd")
 const FLEET = preload("res://scripts/games/kart_fleet.gd")
 const GARAGE = preload("res://scripts/games/kart_garage_interior.gd")
+const TUNING = preload("res://scripts/games/kart_tuning.gd")
 const MESHY_FLEET: Array[String] = [
 	"comet", "gecko_velo", "boru_rally", "glider", "nala_comet", "noa_tide", "iva_aurora",
 	"turbo", "zuri_volt", "blitz", "terra", "koloss", "phantom", "stella",
@@ -239,8 +240,8 @@ func _feedback(kart: PRODUCTION, id: String, selected: int) -> void:
 			var original: Material = source.mesh.surface_get_material(surface)
 			if original != null and names.has(original.resource_name):
 				expected[original.resource_name] = source.mesh.surface_get_arrays(surface)
-		_check(expected.size() == names.size() and feedback.mesh.get_surface_count() == expected.size(),
-			id + " exactly the two driven lens surfaces remain at LOD%d" % level)
+		_check(expected.has("RearBrakeLens") and feedback.mesh.get_surface_count() == expected.size(),
+			id + " every authored driven lens surface remains at LOD%d" % level)
 		for surface: int in range(feedback.mesh.get_surface_count()):
 			var original: Material = feedback.mesh.surface_get_material(surface)
 			_check(original != null and expected.has(original.resource_name),
@@ -398,8 +399,16 @@ func _material_ownership() -> void:
 				_check(kart.meshy_lod_meshes[level].get_active_material(0) == finish,
 					id + " own paint material is shared across its three exteriors")
 				var neon: StandardMaterial3D = _feedback_material(kart, level, "InsetCyanLens")
-				_check(neon != null and neon.emission.is_equal_approx(selected),
-					id + " selected workshop neon reaches every real lens LOD")
+				var authored: MeshInstance3D = kart.asset_root.find_child("LOD%d" % level, true, false) as MeshInstance3D
+				var has_neon: bool = false
+				for surface: int in range(authored.mesh.get_surface_count()):
+					var source: Material = authored.mesh.surface_get_material(surface)
+					if source != null and source.resource_name == "InsetCyanLens":
+						has_neon = true
+				# Glider's original family contains rear brake lenses but no inset
+				# cyan lens. Preserve that source contract; do not invent a surface.
+				_check((neon != null and neon.emission.is_equal_approx(selected)) if has_neon else neon == null,
+					id + " selected workshop neon follows its actual imported lens geometry")
 		var original_material: StandardMaterial3D = vehicles[0].meshy_close_mesh.mesh.surface_get_material(0) as StandardMaterial3D
 		var original_factor: Color = original_material.albedo_color
 		var edited_finish: ShaderMaterial = finishes[1] as ShaderMaterial
@@ -411,6 +420,62 @@ func _material_ownership() -> void:
 		for kart: PRODUCTION in vehicles:
 			_check(await TEARDOWN.release_scene(self, kart, "[MeshyKart] paint " + id),
 				id + " paint test scene released")
+			await _settle_frame()
+
+
+func _workshop_neon() -> void:
+	# These three original shells have no InsetCyanLens. The actual workshop
+	# contract instead lights chassis rails, a floor pool and optional rims.
+	var tuning = TUNING.new("mesh_feedback_probe_%d" % Time.get_ticks_usec(), 0)
+	tuning.save_enabled = false
+	for id: String in ["glider", "iva_aurora", "blitz"]:
+		for choice: String in ["pink", "gruen"]:
+			tuning.looks[id] = {"neon": choice, "rims": "neon"}
+			var look: Dictionary = tuning.look(id)
+			var selected: Color = TUNING.option("neon", choice).color
+			_check(bool(look.underglow) and bool(look.neon_custom) and bool(look.rim_neon),
+				id + " real workshop selection enables its visible neon channels")
+			var stock: Dictionary = FLEET.entry(id).look.duplicate(true)
+			var kart: PRODUCTION = PRODUCTION.new()
+			root.add_child(kart)
+			_check(kart.build(id, look, stock), id + " workshop-neon production build")
+			kart.set_preview_detail(true)
+			kart.update_distance(10000.0)
+			await _settle_frame()
+			var rails: MeshInstance3D = kart.asset_root.find_child("WorkshopUnderglow", true, false) as MeshInstance3D
+			var pool: MeshInstance3D = kart.asset_root.find_child("UnderglowPool", true, false) as MeshInstance3D
+			_check(kart.lod_level == 0 and rails != null and pool != null,
+				id + " garage keeps real neon rail and floor geometry")
+			if rails != null and pool != null:
+				_check(rails.is_visible_in_tree() and pool.is_visible_in_tree(),
+					id + " workshop neon is visible in the presentation LOD")
+				var rail_material: StandardMaterial3D = rails.get_active_material(0) as StandardMaterial3D
+				var pool_material: StandardMaterial3D = pool.get_active_material(0) as StandardMaterial3D
+				_check(rail_material != null and rail_material.emission_enabled
+					and rail_material.emission.is_equal_approx(selected)
+					and rail_material.emission_energy_multiplier > 1.0,
+					id + " selected neon reaches the actual emissive rails")
+				_check(pool_material != null and pool_material.albedo_color.is_equal_approx(
+					Color(selected.r, selected.g, selected.b, 0.72)),
+					id + " selected neon reaches its visible floor falloff")
+			var visible_rims: int = 0
+			for rotor: Node3D in kart.wheel_rotors:
+				for node: Node in rotor.find_children("*", "MeshInstance3D", true, false):
+					var mesh: MeshInstance3D = node as MeshInstance3D
+					if not mesh.is_visible_in_tree():
+						continue
+					for surface: int in range(mesh.mesh.get_surface_count()):
+						var original: Material = mesh.mesh.surface_get_material(surface)
+						if original == null or original.resource_name != "BrushedAluminium":
+							continue
+						visible_rims += 1
+						var material: StandardMaterial3D = mesh.get_active_material(surface) as StandardMaterial3D
+						_check(material != null and material.emission_enabled
+							and material.emission.is_equal_approx(selected),
+							id + " real wheel material follows the selected neon")
+			_check(visible_rims >= 4, id + " all four visible wheels expose their neon rim surfaces")
+			_check(await TEARDOWN.release_scene(self, kart, "[MeshyKart] neon " + id),
+				id + " workshop-neon scene released")
 			await _settle_frame()
 
 
@@ -473,6 +538,7 @@ func _run() -> void:
 		await _vehicle(id)
 	await _incomplete_families()
 	await _material_ownership()
+	await _workshop_neon()
 	_wrong_scene_root()
 	await _garage("high")
 	await _garage("low")

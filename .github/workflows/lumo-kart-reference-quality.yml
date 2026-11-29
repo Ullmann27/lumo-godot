@@ -53,6 +53,8 @@ jobs:
           python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
             --output quality-proof/mechanics --import-project --timeout 900 \
             --case 'kart_reference_quality_regression.gd:[ReferenceQuality] PASS' \
+            --case 'kart_reference_speed_measurement_regression.gd:[ReferenceSpeedMeasurement] PASS' \
+            --case 'kart_cinema_rock_material_regression.gd:[KartCinemaRock] PASS' \
             --case 'kart_reference_course_contract.gd:REFERENCE_COURSE_CONTRACT' \
             --case 'kart_reference_rival_regression.gd:[ReferenceRivals] PASS' \
             --case 'kart_lumo_tail_motion_regression.gd:[LumoTailMotion] PASS' \
@@ -232,6 +234,12 @@ jobs:
         run: |
           python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
             --output quality-proof/import --import-project --timeout 900
+      - name: Verify indexed clearance cutters and retained UV seams
+        run: |
+          mkdir -p quality-proof
+          blender -b -t 1 --python-exit-code 1 \
+            --python tools/lumo_kart_art/review/test_clearance_cutter.py \
+            > quality-proof/clearance-cutter-selftest.log 2>&1
       - name: Capture evaluated Lumo skin across actual fleet and poses
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-driver-user

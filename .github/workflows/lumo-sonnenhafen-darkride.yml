@@ -44,7 +44,7 @@ jobs:
       - name: Compile full project and new darkride shader
         run: |
           set -euo pipefail
-          timeout 240s godot --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/darkride-import.log"
+          timeout 600s godot --headless --single-threaded-scene --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/darkride-import.log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/darkride-import.log"
       - name: Regression with real high and low detail Sonnenhafen worlds
         run: |

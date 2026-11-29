@@ -4,6 +4,7 @@ extends Node3D
 const RULES = preload("res://scripts/games/kart_reference_rules.gd")
 const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const LIGHTING = preload("res://scripts/games/kart_reference_lighting.gd")
+const REFERENCE_SETTLE_SECONDS: float = 0.5
 var world: Variant
 var course: Dictionary = {}
 var shark: Node3D
@@ -33,6 +34,8 @@ var measured_normal_mps: float = 0.0
 var previous_sample_position: Vector3 = Vector3.ZERO
 var previous_sample_valid: bool = false
 var _reference_samples: int = 0
+var _reference_settle_seconds: float = 0.0
+var normal_speed_sample: Dictionary = {}
 
 
 func setup(race_world: Variant) -> void:
@@ -454,28 +457,56 @@ func harbor_contact(game: Variant, impact: float) -> void:
 
 func _measure(game: Variant, delta: float) -> void:
 	var current: Vector3 = game.player.position
+	var ordinary_sample: bool = false
 	if previous_sample_valid and delta > 0.0 and not game.airborne and not holding_player(float(game.elapsed)):
 		var measured: float = current.distance_to(previous_sample_position) / delta
 		# Rescue/restore movement never qualifies as a speed measurement.
 		if measured <= maxf(10.0, absf(float(game.speed)) * 1.12):
 			var reference: float = RULES.reference_speed(game.kart_factors)
-			var factor: float = RULES.speed_factor(world, float(game.previous_road_distance))
-			if factor < 1.001 and absf(float(game.speed) - reference) < reference * 0.015 and game.boost_time <= 0.0 and game.hit_timer <= 0.0 and absf(float(game.steering)) < 0.04 and absf(world.frame(float(game.previous_road_distance)).z.y) < 0.02:
-				measured_normal_mps = maxf(measured_normal_mps, measured)
-				_reference_samples += 1
+			var road_distance: float = float(game.previous_road_distance)
+			var factor: float = RULES.speed_factor(world, road_distance)
+			var ramp_height: float = world.ramp_height(road_distance)
+			ordinary_sample = factor < 1.001 and absf(float(game.speed) - reference) < reference * 0.015 \
+				and game.boost_time <= 0.0 and game.hit_timer <= 0.0 \
+				and absf(float(game.steering)) < 0.04 \
+				and absf(world.frame(road_distance).z.y) < 0.02 and absf(ramp_height) < 0.001
+			# A scalar target can already be back at ordinary speed while tyre
+			# velocity still carries the turbo/braking transient. Require a real
+			# uninterrupted settling interval; never clamp measured speed to x5.
+			# Authored ramps are separate from the base road frame and cannot
+			# supply a level-road baseline through their extra vertical travel.
+			if ordinary_sample:
+				_reference_settle_seconds += delta
+				if _reference_settle_seconds >= REFERENCE_SETTLE_SECONDS:
+					if measured > measured_normal_mps:
+						normal_speed_sample = {"time": game.elapsed,
+							"road_distance": road_distance, "delta_seconds": delta,
+							"settled_seconds": _reference_settle_seconds,
+							"measured_mps": measured, "drive_mps": game.speed,
+							"contact_velocity_mps": game.physical_velocity.length(),
+							"vertical_mps": (current.y - previous_sample_position.y) / delta,
+							"ramp_height_m": ramp_height, "ramp_pitch_rad": world.ramp_pitch(road_distance),
+							"boost_seconds": game.boost_time, "hit_seconds": game.hit_timer,
+							"steering": game.steering, "position": current,
+							"previous_position": previous_sample_position}
+					measured_normal_mps = maxf(measured_normal_mps, measured)
+					_reference_samples += 1
 			var speed_zone: Dictionary = course.get("speed_zone", {})
-			var in_measuring_interval: bool = not speed_zone.is_empty() and game.previous_road_distance >= float(speed_zone.full_start) and game.previous_road_distance <= float(speed_zone.full_end)
+			var in_measuring_interval: bool = not speed_zone.is_empty() and road_distance >= float(speed_zone.full_start) and road_distance <= float(speed_zone.full_end)
 			if factor > 4.999 and _reference_samples >= 10 and in_measuring_interval:
 				measured_peak_mps = maxf(measured_peak_mps, measured)
 			# Later ordinary-road samples may improve the measured baseline.
 			# Always report the quotient of the actual stored numerator and
 			# denominator, never a ratio frozen against an earlier maximum.
 			measured_peak_ratio = measured_peak_mps / measured_normal_mps if measured_normal_mps > 0.0 else 0.0
+	if not ordinary_sample:
+		_reference_settle_seconds = 0.0
 	previous_sample_position = current
 	previous_sample_valid = true
 
 
 func telemetry() -> Dictionary:
 	return {"reference_mps": measured_normal_mps, "reference_samples": _reference_samples,
+		"normal_speed_sample": normal_speed_sample.duplicate(true),
 		"peak_measured_mps": measured_peak_mps, "peak_measured_ratio": measured_peak_ratio,
 		"events": evidence.duplicate(true)}

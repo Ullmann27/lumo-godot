@@ -96,16 +96,26 @@ def subtract_surface(triangle, planes):
 
 def create_mesh(name, polygons, material_count, uv_count):
     vertices, faces, materials, uv_rows = [], [], [], []
+    # Preserve exact position connectivity before passing it to Blender. At
+    # coordinates above 2 m, a 1e-7 remove_doubles search can fail to merge
+    # even exactly coincident float32 positions. UVs remain per loop, so a
+    # shared position never welds the separately authored UV seam.
+    position_indices = {}
     for polygon, material in polygons:
         for index in range(1, len(polygon) - 1):
             tri = [polygon[0], polygon[index], polygon[index + 1]]
             a, b, c = (Vector(row[:3]) for row in tri)
             if (b - a).cross(c - a).length_squared < 1e-18:
                 continue
-            start = len(vertices)
-            vertices.extend(tuple(row[:3]) for row in tri)
+            face = []
+            for row in tri:
+                position = tuple(float(value) for value in np.asarray(row[:3], dtype='<f4'))
+                if position not in position_indices:
+                    position_indices[position] = len(vertices)
+                    vertices.append(position)
+                face.append(position_indices[position])
             uv_rows.extend(row[3:] for row in tri)
-            faces.append((start, start + 1, start + 2))
+            faces.append(tuple(face))
             materials.append(material)
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(vertices, [], faces)
@@ -121,7 +131,7 @@ def create_mesh(name, polygons, material_count, uv_count):
     for channel in range(uv_count):
         layer = mesh.uv_layers.new(name="TEXCOORD_%d" % channel)
         for loop in mesh.loops:
-            layer.data[loop.index].uv = uv_rows[loop.vertex_index][channel * 2:channel * 2 + 2]
+            layer.data[loop.index].uv = uv_rows[loop.index][channel * 2:channel * 2 + 2]
     bm = bmesh.new()
     bm.from_mesh(mesh)
     bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-7)
@@ -149,15 +159,60 @@ def mesh_topology(obj):
     return result
 
 
-def prepare_cutter(spec, material_count):
-    polygons = [(list(np.asarray(spec["vertices"])[face]), material_count - 1)
-                for face in spec["faces"]]
-    cutter = create_mesh("TailPassageOperand", polygons, material_count, 0)
-    cutter.hide_render = True
-    return cutter
+def prepare_cutters(spec, material_count):
+    """Build the measured convex solids with their proven shared indices."""
+    result = []
+    for index, volume in enumerate(spec.get("volumes", [spec])):
+        vertices = np.asarray(volume["vertices"], dtype=float)
+        faces = volume["faces"]
+        if (vertices.ndim != 2 or vertices.shape[1] != 3
+                or not np.isfinite(vertices).all() or len(vertices) < 4):
+            raise ValueError("Invalid measured clearance vertices")
+        if not faces or any(len(face) != 3 or len(set(face)) != 3
+                            or any(not isinstance(i, int) or i < 0 or i >= len(vertices) for i in face)
+                            for face in faces):
+            raise ValueError("Invalid measured clearance face indices")
+        mesh = bpy.data.meshes.new("DriverPassageOperand_%d" % index)
+        mesh.from_pydata(vertices.tolist(), [], faces)
+        mesh.update()
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        if (any(not edge.is_manifold for edge in bm.edges)
+                or any(face.calc_area() <= 1e-12 for face in bm.faces)
+                or bm.calc_volume(signed=True) <= 1e-9):
+            bm.free()
+            bpy.data.meshes.remove(mesh)
+            raise ValueError("Measured clearance operand is not a closed positive-volume solid")
+        planes = np.asarray(volume["planes"], dtype=float)
+        if (planes.ndim != 2 or planes.shape[1] != 4 or not np.isfinite(planes).all()
+                or np.any(vertices @ planes[:, :3].T - planes[:, 3] > 2e-6)):
+            bm.free()
+            bpy.data.meshes.remove(mesh)
+            raise ValueError("Measured clearance vertices leave their supporting planes")
+        # Use the measured double-precision supporting normals for the convex
+        # boundary check. A normal recalculated from a thin float32 triangle
+        # amplifies sub-micrometre rounding at its distant opposite vertex.
+        if any(not any(np.max(np.abs(vertices[list(face)] @ plane[:3] - plane[3])) <= 2e-6
+                       for plane in planes) for face in faces):
+            bm.free()
+            bpy.data.meshes.remove(mesh)
+            raise ValueError("Measured clearance face is not on its convex boundary")
+        bm.to_mesh(mesh)
+        bm.free()
+        for material in range(material_count):
+            mesh.materials.append(bpy.data.materials.get("Material_%d" % material)
+                                  or bpy.data.materials.new("Material_%d" % material))
+        for face in mesh.polygons:
+            face.material_index = material_count - 1
+        cutter = bpy.data.objects.new(mesh.name, mesh)
+        bpy.context.collection.objects.link(cutter)
+        cutter.hide_render = True
+        result.append(cutter)
+    return result
 
 
-def finish_passage(obj, cutter, liner_index, thin_panel):
+def finish_passage(obj, cutters, liner_index, thin_panel):
     bpy.context.view_layer.objects.active = obj
     if thin_panel:
         # Clipping removes only source surface portions inside the passage.
@@ -174,14 +229,16 @@ def finish_passage(obj, cutter, liner_index, thin_panel):
         modifier.use_rim = True
         modifier.material_offset = liner_index + 1
         modifier.material_offset_rim = liner_index + 1
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
     else:
-        modifier = obj.modifiers.new("Physical tail passage", "BOOLEAN")
-        modifier.operation = "DIFFERENCE"
-        modifier.solver = "EXACT"
-        modifier.use_self = True
-        modifier.use_hole_tolerant = True
-        modifier.object = cutter
-    bpy.ops.object.modifier_apply(modifier=modifier.name)
+        for cutter in cutters:
+            modifier = obj.modifiers.new("Physical driver passage", "BOOLEAN")
+            modifier.operation = "DIFFERENCE"
+            modifier.solver = "EXACT"
+            modifier.use_self = True
+            modifier.use_hole_tolerant = True
+            modifier.object = cutter
+            bpy.ops.object.modifier_apply(modifier=modifier.name)
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     bmesh.ops.delete(bm, geom=[edge for edge in bm.edges if edge.is_wire], context="EDGES")
@@ -302,7 +359,8 @@ def export_mesh(obj, original_triangles, original_normals, transform, uv_count, 
 def build_mesh(asset, mesh_index, transform, spec, thin_panel):
     mesh = asset.document["meshes"][mesh_index]
     liner_index = len(asset.document.get("materials", []))
-    planes = [(np.asarray(row[:3]), row[3]) for row in spec["planes"]]
+    plane_sets = [[(np.asarray(row[:3]), row[3]) for row in volume["planes"]]
+                  for volume in spec.get("volumes", [spec])]
     uv_count = 2 if any("TEXCOORD_1" in p["attributes"] for p in mesh["primitives"]) else 1
     polygons, triangles, normals = [], [], []
     normal_transform = transform.to_3x3().inverted().transposed()
@@ -328,12 +386,15 @@ def build_mesh(asset, mesh_index, transform, spec, thin_panel):
             normals.append([transformed_normals[index] for index in face])
             rows = [np.asarray(tuple(transformed[index]) + tuple(value for channel in uv for value in channel[index]))
                     for index in face]
-            selected = subtract_surface(rows, planes) if thin_panel else [rows]
+            selected = [rows]
+            if thin_panel:
+                for planes in plane_sets:
+                    selected = [part for polygon in selected for part in subtract_surface(polygon, planes)]
             polygons.extend((polygon, primitive["material"]) for polygon in selected)
     obj = create_mesh("TailPassage_" + str(mesh_index), polygons, liner_index + 1, uv_count)
     before = mesh_topology(obj)
-    cutter = prepare_cutter(spec, liner_index + 1)
-    after = finish_passage(obj, cutter, liner_index, thin_panel)
+    cutters = prepare_cutters(spec, liner_index + 1)
+    after = finish_passage(obj, cutters, liner_index, thin_panel)
     result = export_mesh(obj, triangles, normals, transform, uv_count, liner_index)
     original = np.asarray(source_positions)
     generated = np.concatenate([part["attributes"]["POSITION"] for part in result])
@@ -348,11 +409,15 @@ def build_mesh(asset, mesh_index, transform, spec, thin_panel):
               "before": before, "after": after, "source_bounds_max_change": bound_difference,
               "method": "clipped surface with bounded closed inner panel" if thin_panel else "closed solid difference"}
     bpy.data.objects.remove(obj, do_unlink=True)
-    bpy.data.objects.remove(cutter, do_unlink=True)
+    for cutter in cutters:
+        bpy.data.objects.remove(cutter, do_unlink=True)
     return result, report
 
 
 def build_asset(source_root, output_root, design, category, spec, spec_sha):
+    if "platform_volumes" in spec:
+        tail = {key: spec[key] for key in ("vertices", "faces", "planes")}
+        spec = {**spec, "volumes": [tail] + spec["platform_volumes"][spec["platform_of"][design]]}
     relative = Path("assets/kart/production") / category / (design + ".glb")
     source = source_root / relative
     expected = spec["asset_sha256"].get("res://" + relative.as_posix())
@@ -393,6 +458,7 @@ def build_asset(source_root, output_root, design, category, spec, spec_sha):
     revision = {"revision": spec["revision"], "source_sha256": asset.sha256,
                 "spec_sha256": spec_sha, "panel_thickness_m": 0.004,
                 "solid_rim_bevel_m": 0.002 if category == "fleet" else 0.0,
+                "clearance_volumes": [volume.get("id", "tail_passage") for volume in spec.get("volumes", [spec])],
                 "generator_sha256": generator_sha, "geometry_writer_sha256": writer_sha,
                 "authoring_engine": "Blender " + bpy.app.version_string}
     output = output_root / relative
@@ -414,9 +480,10 @@ def main():
     parser.add_argument("--output-root", type=Path, default=ROOT)
     parser.add_argument("--only", action="append")
     parser.add_argument("--category", action="append", choices=("fleet", "meshy"))
+    parser.add_argument("--spec", type=Path, default=ROOT / SPEC_PATH)
     parser.add_argument("--report", type=Path, default=ROOT / "evidence/quality_refresh/tail_passage_build.json")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    raw = (ROOT / SPEC_PATH).read_bytes()
+    raw = args.spec.read_bytes()
     spec = json.loads(raw)
     spec_sha = hashlib.sha256(raw).hexdigest()
     designs = args.only or spec["designs"]

@@ -8,6 +8,8 @@ const COURSES = preload("res://scripts/games/kart_reference_courses.gd")
 const RULES = preload("res://scripts/games/kart_reference_rules.gd")
 const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
+const CATALOG = preload("res://scripts/games/kart_catalog.gd")
+const FLEET = preload("res://scripts/games/kart_fleet.gd")
 const STEP: float = 1.0 / 60.0
 const VIDEO_FPS: int = 15
 const MAX_RACE_STEPS: int = 54000
@@ -17,6 +19,9 @@ var reports: Array[Dictionary] = []
 var part: String = "states"
 var output: String = "user://reference_runtime"
 var video: String = ""
+var test_kart: String = "comet"
+var test_difficulty: String = "flott"
+var test_seed: int = 20261129
 var video_frame: int = 0
 var capture_index: int = 0
 var fixture_speed: float = -1.0
@@ -37,6 +42,16 @@ func _initialize() -> void:
 			output = argument.trim_prefix("--capture=")
 		elif argument.begins_with("--video="):
 			video = argument.trim_prefix("--video=")
+		elif argument.begins_with("--kart="):
+			test_kart = argument.trim_prefix("--kart=")
+		elif argument.begins_with("--difficulty="):
+			test_difficulty = argument.trim_prefix("--difficulty=")
+		elif argument.begins_with("--seed="):
+			var requested_seed: String = argument.trim_prefix("--seed=")
+			_require(requested_seed.is_valid_int(), "Race seed must be an integer")
+			if requested_seed.is_valid_int():
+				test_seed = requested_seed.to_int()
+				_require(test_seed >= 0, "Race seed must be non-negative for deterministic replay")
 	call_deferred("_run")
 
 
@@ -54,6 +69,18 @@ func _run() -> void:
 	_require(Engine.get_version_info().string.begins_with("4.6.3"), "Pinned Godot 4.6.3")
 	_require(video.is_empty() or DisplayServer.get_name() != "headless",
 		"Requested whole-race video requires a display renderer")
+	_require(FLEET.has(test_kart), "Requested test kart exists in the production fleet: " + test_kart)
+	var known_difficulty: bool = false
+	for rule: Dictionary in CATALOG.DIFFICULTIES:
+		known_difficulty = known_difficulty or str(rule.id) == test_difficulty
+	_require(known_difficulty, "Requested test difficulty exists in the production catalog: " + test_difficulty)
+	if not failures.is_empty():
+		_write(output.path_join("runtime_" + part + ".json"), {"part": part,
+			"passed": false, "failures": failures, "requested_setup": _requested_setup(),
+			"engine": Engine.get_version_info(), "runs": []})
+		print("[ReferenceRuntime] FAIL")
+		quit(1)
+		return
 	game = load("res://scenes/games/kart_island.tscn").instantiate()
 	root.add_child(game)
 	game.set_physics_process(false)
@@ -79,6 +106,7 @@ func _run() -> void:
 			_require(false, "Unknown requested part " + part)
 	var report: Dictionary = {
 		"part": part, "passed": failures.is_empty(), "failures": failures,
+		"requested_setup": _requested_setup(),
 		"engine": Engine.get_version_info(), "os": OS.get_name(),
 		"rendering_method": RenderingServer.get_current_rendering_method(),
 		"project_default_rendering_method": ProjectSettings.get_setting("rendering/renderer/rendering_method"),
@@ -106,11 +134,16 @@ func _run() -> void:
 	quit(0 if failures.is_empty() else 1)
 
 
+func _requested_setup() -> Dictionary:
+	return {"kart": test_kart, "difficulty": test_difficulty, "race_seed": test_seed, "driver": "fox"}
+
+
 func _start(id: String) -> void:
-	game.race_seed = 20261129
+	game.race_seed = test_seed
 	game.graphics_profile = "high"
 	game.lightweight = false
-	game._start_selected_race({"mode": "race", "driver": "fox", "kart": "comet", "track": id, "difficulty": "flott"})
+	game._start_selected_race({"mode": "race", "driver": "fox", "kart": test_kart,
+		"track": id, "difficulty": test_difficulty})
 	await process_frame
 	game.countdown = 0.0
 	game.preview_left = 0.0
@@ -259,6 +292,7 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		_require(game.reset_count == 0, id + ": clean whole race without an unscheduled rescue")
 	var report: Dictionary = {"track": id, "kind": "whole_race_input_only", "finished": game.finished,
 		"kart": game.selected_kart, "driver": game.selected_driver, "difficulty": game.difficulty,
+		"race_seed": game.race_seed,
 		"vehicle_factors": game.kart_factors.duplicate(true),
 		"simulated_seconds": game.elapsed, "steps": frame, "checkpoints": game.checkpoint_index,
 		"recurrent_hitch_seconds": 0.1 if recurrent_hitches else 0.0,
@@ -281,8 +315,10 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		report.measured_peak_mps = runtime.measured_peak_mps
 		report.measured_peak_ratio = runtime.measured_peak_ratio
 		report.speed_measurement = {"normal_samples": runtime._reference_samples,
+			"normal_speed_sample": runtime.normal_speed_sample.duplicate(true),
 			"formula": "maximum real position displacement / simulation delta; peak / measured normal maximum",
-			"reference_conditions": "same vehicle and factors; ordinary road; no boost, hit, flight or rescue; near normal top speed; straight, near-level surface",
+			"reference_settle_seconds": runtime.REFERENCE_SETTLE_SECONDS,
+			"reference_conditions": "same vehicle and factors; uninterrupted ordinary road; no boost, hit, flight, rescue or authored ramp; settled near normal top speed; straight, near-level surface",
 			"peak_zone": RULES.data(game.world).get("speed_zone", {}).duplicate(true),
 			"excluded": "rescue, restore and flight displacement"}
 		_require(absf(float(runtime.measured_peak_ratio) - float(runtime.measured_peak_mps) / maxf(0.01, float(runtime.measured_normal_mps))) < 0.000001,
@@ -452,7 +488,8 @@ func _harbor_fixtures() -> void:
 			"lane": route_lane, "resets": game.reset_count, "wall_contacts": game.wall_contacts})
 	_require(float(route_results[0].seconds) + 0.05 < float(route_results[1].seconds),
 		"Harbor: clean inner route earns a measured time advantage at the same entry speed")
-	_write(output.path_join("harbor_route_comparison.json"), {"same_vehicle": "comet", "entry_mps": 40.0,
+	_write(output.path_join("harbor_route_comparison.json"), {"same_vehicle": game.selected_kart,
+		"difficulty": game.difficulty, "race_seed": game.race_seed, "entry_mps": 40.0,
 		"common_start_lead_m": 45.0, "common_exit_after_m": 12.0, "actual_physics": true, "routes": route_results})
 	await _start("apex_lagune")
 	var fork: Dictionary = RULES.data(game.world).fork
@@ -518,6 +555,7 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 			break
 	await _capture(name + "_after")
 	var report: Dictionary = {"name": name, "kind": "explicit_approach_fixture_then_physics",
+		"kart": game.selected_kart, "difficulty": game.difficulty, "race_seed": game.race_seed,
 		"resets": game.reset_count, "loop_count": game.loop_count, "distance": game.distance,
 		"wall_contacts": game.wall_contacts, "actual_steps": actual_steps,
 		"real_movement_metres_excluding_rescues": path_metres,

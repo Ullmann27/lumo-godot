@@ -1,0 +1,29 @@
+{
+  "status": "OPERAND_AND_UV_REGRESSION_PASS",
+  "blender": "4.3.2",
+  "tests": 9,
+  "failures": 0,
+  "measured_operand": {
+    "vertices": 48,
+    "faces": 92,
+    "before_boundary_edges": 116,
+    "after_boundary_edges": 0
+  },
+  "source_capture_sha256": "3163c9ecd83b6c4372fd8bd8774c2e2d91f5a013c192425bd7cc293f8cdf090c",
+  "source_archive_sha256": "1ee9c875bc1da7956567b838b04cb55367b3a460fd082958a47f5917c1a4d464",
+  "code_and_input_sha256": {
+    "tools/lumo_kart_art/review/build_tail_passage.py": "94084c5d89572a0369c539288f2738ac190391479fe19f0b01aff494f8342328",
+    "tools/lumo_kart_art/review/build_driver_clearance_spec.py": "9cf59d895f2c922dbf1630401d9d565f8fc047f91ad4d25d1f72ef3916717e7e",
+    "tools/lumo_kart_art/review/test_clearance_cutter.py": "85fbc7be369003a689154d38fb17a9feedd4a5f3020b44a0c9143346970901b2",
+    "tools/lumo_kart_art/review/gltf_mesh_geometry.py": "f54571b11e11de0da020ff1eee4dda02cef0415777fc50d08fb455cb66c921ce",
+    "tools/tests/fixtures/driver_clearance_operand_comet.json": "ac9002feb705891204bab8d22d7290de04755f447e4b15f80e0d04319f6ed520",
+    "assets/kart/production/tail_passage/r01_clearance.json": "57c29e6e73d2f39abcb33f85a3402d56c5e0ad0d8c1258b5decde2cd4d238800",
+    "assets/kart/production/tail_passage/r02_driver_clearance.json": "d002c89c8a4cc542d09c8e704e04bbdf9e8f9074a7cb38f314cee6c5ed1c6613"
+  },
+  "log_sha256": {
+    "clearance-cutter-selftest.log": "fd8be2a17cd2a8f1a2a9db97a233cc182304974d944c13b9c71c8e615c054230",
+    "clearance-cutter-before.log": "e3de0119d9a21233eb2b54c34164381dfa89d16cc7fa216d3bf44fbf0c86e8cf",
+    "clearance-cutter-after.log": "f06f454b0b7eef8a09fbc9970f7924b6b1ea9eb5e37dbe6d13f4ce3da252bf8c"
+  },
+  "scope": "Exact indexed convex cutter reconstruction, all measured platform operands, malformed-input rejection, and UV seam preservation. This is not full vehicle geometry, runtime, render or Android acceptance."
+}

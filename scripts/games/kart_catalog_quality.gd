@@ -29,6 +29,10 @@ const PROFILES: Dictionary = {
 static func decorate(world) -> void:
 	if world.has_meta(META) or not PROFILES.has(str(world.track_id)):
 		return
+	# Material previews also flush instance batches before a course exists.
+	# Leave them untouched, and do not mark the later built world as decorated.
+	if world.curve == null or float(world.length) <= 0.0:
+		return
 	var profile: Dictionary = PROFILES[str(world.track_id)]
 	var report: Dictionary = {"revision": REVISION, "name": profile.name, "theme": profile.theme,
 		"sites": [], "skipped": [], "physics_changed": false, "runtime_acceptance": "offen"}
