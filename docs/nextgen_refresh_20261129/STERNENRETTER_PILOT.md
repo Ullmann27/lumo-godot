@@ -51,7 +51,7 @@ Das Blender-Skript erzeugt eine eigene Szene und speichert nur in den übergeben
 
 ## Abnahmestatus
 
-Der lokale Import-/Geometrieschritt ist bestanden. Die separate Workflow-Datei `lumo-sternenretter-pilot.yml` erzeugt drei echte Godot-Rendererbilder aus exakt den eingecheckten Dateien. Deren aktueller Laufstatus steht im gemeinsamen Prüfbericht; dieser Text behauptet vor Auswertung keinen Rendererfolg. Eine Registrierung als 25. Kart erfolgt erst nach den oben genannten Integrationsgates.
+Der lokale Import-/Geometrieschritt und der tatsächliche Renderer-Schritt sind bestanden. Lauf 46276789351 prüft exakt c8c1ed222f73496290fbb4e0a3a24e13689586a4; die korrigierten LOD0-/LOD2-Bilder wurden geöffnet. Die separate Workflow-Datei `lumo-sternenretter-pilot.yml` erzeugt drei echte Godot-Rendererbilder aus exakt den eingecheckten Dateien. Originalbilder, Artefakthashes und Renderergrenzen stehen im gemeinsamen Prüfbericht. Eine Registrierung als 25. Kart erfolgt erst nach den oben genannten Integrationsgates.
 
 ## Korrektur aus unabhängigem Review
 

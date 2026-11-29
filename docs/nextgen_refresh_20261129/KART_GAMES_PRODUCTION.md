@@ -8,7 +8,7 @@ LUMO besitzt bereits eine beträchtliche Spieleproduktion: eine tatsächlich auf
 
 Der wichtigste nachgewiesene Kart-Befund ist eine **uneinheitliche Materialpipeline**: Der vorhandene Aurora-Lack besitzt bereits differenzierte Oberflächen und Normaldetails. Die drei tatsächlich binär untersuchten Meshy-Nahhüllen Comet, Glider und Phantom besitzen dagegen jeweils nur eine 2048 × 2048 große Farbtextur, einen Materialslot, Roughness 1 und Metallic 0. Normal-, AO- und Metallic/Roughness-Texturen fehlen in genau diesen drei GLBs. Höhere Texturauflösung allein löst diese Lücke nicht.
 
-Ein begrenzter Materialadapter und eine konservative Serienlack-Verfeinerung wurden als **isolierter Entwicklungskandidat** geschrieben. 90 Prüfungen unter der exakten Godot-Version 4.6.3 sind bestanden, einschließlich des Imports der drei tatsächlichen GLBs. **Die visuelle Godot-Abnahme ist offen.** Ein lokaler X11-Renderer konnte wegen verweigerter Unix-Sockets nicht gestartet werden; der einmal eingereichte Eskalationsantrag wurde automatisch abgewiesen. Daraus folgt: kein Grafik-PASS, keine Android-Leistungsmessung und keine Freigabe dieses Materialkandidaten für die gemeinsame APK. Der Flutter-Integrationspin bleibt bis zur gesonderten Abnahme auf dem bekannten Godot-Stand.
+Ein begrenzter Materialadapter und eine konservative Serienlack-Verfeinerung wurden implementiert. **90 Prüfungen unter Godot 4.6.3, neun echte Material-Rendererbilder und zwölf vollständige Garagen-/Werkstattbilder sind inzwischen belegt.** Der anfängliche lokale Socket-Blocker wurde nicht umgangen; die Grafikprüfung fand in eigenständigen autorisierten Repository-Workflows statt. Einzelne originale Assets sind im Bildvergleich plastischer, die Farbauswahl ersetzt weiterhin keine semantischen Materialmasken. Ein zusätzlicher Sternenretter-Pilot besitzt drei produzierte LODs und eine eigene Studioszene. Der aktuelle Rendererbericht `evidence/renderer-status.md`, `STERNENRETTER_PILOT.md` und der gemeinsame Prüfbericht präzisieren Quellstände, Ergebnisse und Grenzen. Eine physische Android-/Fold7-Freigabe wird daraus nicht abgeleitet.
 
 ### Evidenzstufen
 
@@ -87,12 +87,12 @@ Die ergänzende Datei `evidence/comet-original-blender-cpu.png` zeigt die **unve
 
 | Priorität | Befund | Status | Arbeitsfolge |
 |---|---|---|---|
-| Kritisch | Freigabe neuer Grafik ohne vollständigen Renderer-/Android-Nachweis wäre unbelegt. | Visuelle Prüfung hier blockiert. | Kandidat isoliert lassen; Godot-Pin der gemeinsamen App erst nach den Gates ändern. |
+| Kritisch | Freigabe neuer Grafik ohne vollständigen Renderer-/Android-Nachweis wäre unbelegt. | Software-Rendererprüfung bestanden; physische Geräteabnahme offen. | Kandidat isoliert lassen; Godot-Pin der gemeinsamen App erst nach den Gates ändern. |
 | Hoch | Meshy-Nahhüllen der Stichprobe besitzen eine reine Farbtextur und ein einheitliches Material. | Binär nachgewiesen. | Echte Materialmasken und PBR-Maps für drei Pilotfahrzeuge produzieren. |
 | Hoch | Serienfarbe übersprang bisher `_apply_meshy_paint()`; nur eine geänderte Farbe bekam das vereinfachte Lackfinish. | Im Basiscodediff nachgewiesen. | Kleiner konsistenter Materialadapter; sichtbaren Nutzen vor Aktivierung vergleichen. |
 | Hoch | Meshy-Nahhülle und entfernte ältere Außenhülle können sich in Form und Lichtantwort unterscheiden. | Architektur nachgewiesen, sichtbares Springen offen. | Kamerafahrt über beide Grenzen bei allen Profilen, danach zusammengehörige LODs erzeugen. |
 | Hoch | Die Artqualität einer 2K-Farbtextur hängt von UV-Nutzung, Kanten, Materialtrennung und gebackenem Licht ab. | Methodischer Produktionsbefund; Gesamtflotte noch nicht bewertet. | UV-/Normal-/Materialaudit vor höherer Auflösung. |
-| Hoch | Nutzer empfindet Garage und Menüs als zu flach. | Nutzerbefund; neuer Laufzeitscreenshot offen. | Aktive 3D-Bühne mit klarer Bildhierarchie überarbeiten; vorhandene Bühne erhalten. |
+| Hoch | Nutzer empfindet Garage und Menüs als zu flach. | Nutzerbefund plus aktuelle vollständige Garagen-/Werkstattbilder. | Aktive 3D-Bühne mit klarer Bildhierarchie überarbeiten; vorhandene Bühne erhalten. |
 | Mittel | Uneinheitliche Qualitätsstufen zwischen 14 Nahhüllen und den übrigen Flottendesigns. | Unterschiedliche Assetpfade belegt; Qualitätsrangfolge offen. | Einheitliche Vergleichstafel mit identischer Kamera und gleichem Licht. |
 | Mittel | Große zentrale Kart-Skripte koppeln Rennablauf, Präsentation und Menü. | Quellstruktur belegt. | Kleine Extraktionen nach Verhalten, keine großflächige Neuschreibung parallel zu Artänderungen. |
 | Mittel | Offene Welt enthält ausdrücklich als `prototype` markierte Geometrie. | JSON-Schema und Builder belegt. | Sichtbare Hauptorte nach Priorität mit konsistenten finalen Kits ersetzen. |
@@ -119,7 +119,9 @@ Mechanik, Radpositionen, Lenkrad, Fahreranker, Kollisionen und LOD-Auswahl wurde
 | `kart_meshy_material_capture.gd` im Headlessmodus | Erwartungsgemäß Exit 2: Das Werkzeug verweigert Scheinbilder ohne echten Renderer. Kein Render-PASS. |
 | Isolierter Godot-X11-Lauf | Blockiert: lokale Unix-Sockets verweigert. Ein einmaliger automatischer Eskalationsantrag wurde abgewiesen, da Sandbox-Eskalation hier nicht zugelassen ist. Kein Umgehen dieser Grenze. |
 | Blender-Originalansicht | CPU-Render eines unveränderten Quellassets erfolgreich; keine Aussage über Godot-Shader oder Android. |
-| Vollständige Garage, Flotte, alle Rennen, APK/Fold7 | In dieser Teilprüfung nicht ausgeführt. Bereits vorhandene passende Regressionen sind nachfolgende Gates. |
+| Vollständige Garage und Werkstatt | Zwölf echte Vorher-/Nachher-Ansichten erfolgreich aufgenommen; ausgewählte Bilder geöffnet. Exakte Quell-/Laufangaben im Rendererbericht. |
+| Flottenintegration | Vorhandene Meshy-Fit-/LOD- und Fahrerregressionen im Repository-Workflow ausgeführt; keine pauschale visuelle Serienabnahme. |
+| Alle Rennen, APK/Fold7 | APK-Gates stehen im gemeinsamen Prüfbericht. Physische Geräteperformance bleibt offen. |
 
 Die installierte Godot-Version 4.7.2 war anfangs nur Diagnoseumgebung. Der entscheidende Lauf wurde anschließend mit der von root separat beschafften und geprüften Version **4.6.3.stable.official.7d41c59c4** wiederholt. Produktive Assets wurden nicht mit 4.7 neu importiert.
 
@@ -283,7 +285,7 @@ Die Lernwerkstatt kann aus Quizshow, Lesen, Logik und Lernstopps über eindeutig
 | Paket | Zuständigkeit / Dateien | Liefergegenstand | Freigabegate |
 |---|---|---|---|
 | G0 – Bestandsbeweise | Tech Art + QA; dieses Dokument, GLB-Bericht, vorhandene Capture-Skripte | Tatsächliche 24er-Flottentafel, 10er-Fahrertafel, Menü-/Rennbilder je Profil und Versionsmanifest. | Jedes Bild mit Commit, Engine, Profil, Kamera und Quelle; keine generierten Marketingbilder als Laufzeitbeleg. |
-| G1 – Materialadapter | Godot; `kart_meshy_material.gd`, `kart_meshy_paint.gdshader`, Aufruf in `kart_production_vehicle.gd` | Der hier vorbereitete schmale Kandidat mit Rückfällen. | 90 Prüfungen plus ausstehende gleiche Licht-/Kameravergleiche, kompletter Garagenlauf, Android. Bis dahin Draft. |
+| G1 – Materialadapter | Godot; `kart_meshy_material.gd`, `kart_meshy_paint.gdshader`, Aufruf in `kart_production_vehicle.gd` | Der hier vorbereitete schmale Kandidat mit Rückfällen. | 90 Prüfungen, gleiche Licht-/Kameravergleiche und kompletter Garagenlauf bestanden; Android-/Geräteabnahme bleibt eigenes Gate. |
 | G2 – Drei Hero-PBR-Sets | Blender/Texture Artist; zuerst Comet, Glider, Phantom, vorhandene `tools/lumo_kart_art/` nutzen | Drei vollständige Quellmodelle/Maps/Masken, zusammengehörige LODs, Materialmanifest, echte Render. | Silhouette erhalten, Reifen/Lichter getrennt, passende LOD-Übergänge und Profilspeicher. |
 | G3 – Garagenregie | UX + Godot; `kart_spatial_menu.gd`, `kart_garage_menu.gd`, Showroom/Track/Parts-Module | Eine kohärente Bühne, klare Aktionen, Kameravorgaben und verbesserte Kontraste. | Fold offen/geschlossen, Tablet, Safe Area, Textskalierung, reduzierte Bewegung, gespeicherte Auswahl. |
 | G4 – Rennmaterialien/FX | Tech Art + Gameplay; bestehende Track-/FX-Systeme | Drei abgestimmte Oberflächenfamilien als Pilot, kurze kontrollierte Drift-/Boost-/Zieleffekte. | Gemessene Sichtbarkeit und Profilkosten im gleichen Rennszenario; keine Steuerungs-/Physikänderung im Art-PR. |
@@ -313,7 +315,7 @@ Jeder PR nennt Ausgangsproblem, konkrete geänderte Darstellung, betroffene Date
 
 Die Abnahmematrix umfasst Fold7 offen und geschlossen, mindestens ein schwächeres Android-Gerät und ein Tablet. Jedes Gerät durchläuft Garage, Fahrzeug-/Fahrerwechsel, Tuning, Strecke/Modus, Rennstart, Drift/Boost, mehrere Rivalen, Pause, Hintergrund, Wiederaufnahme, Ziel und Rückkehr zur Flutter-App. Beim Falten dürfen Fokus, Auswahl und Spielstand nicht verloren gehen. Ein kalter und ein warmer Lauf werden getrennt protokolliert.
 
-Vor einem gemeinsamen APK-Pin sind außerdem die vorhandenen relevanten Regressionen auszuführen: `kart_meshy_assets_regression.gd` für Fit/Mechanik/LODs, Fahrer-/Arm-/Garagentests für die gewählten Modelle, Workshop-/Flottenprüfungen und je betroffenem Spiel Host-/Session-/Return-Tests. Diese vorhandenen Tests wurden für diesen Bericht gelesen beziehungsweise identifiziert; sie werden nicht als in dieser Sitzung bestanden dargestellt.
+Vor einem gemeinsamen APK-Pin sind außerdem die vorhandenen relevanten Regressionen auszuführen: `kart_meshy_assets_regression.gd` für Fit/Mechanik/LODs, Fahrer-/Arm-/Garagentests für die gewählten Modelle, Workshop-/Flottenprüfungen und je betroffenem Spiel Host-/Session-/Return-Tests. Der Meshy-Produktionsworkflow wurde inzwischen tatsächlich ausgeführt: unter anderem 404 Fit-/LOD-Checks, 1.663 Dyno-Parts-Checks und 333 zusätzliche Fahrerchecks ohne Fehler. Testläufe prüfen jeweils ihren exakten Quellstand. Weitere Prüfumfänge bleiben anhand des gemeinsamen Prüfberichts zu unterscheiden.
 
 ## 11. Quellen und Nachweispaket
 
@@ -329,4 +331,4 @@ Alle nachstehenden Repositorybezüge gelten für die oben genannte Basis, außer
 
 Für die Shader-/Material-API wurde ausschließlich die offizielle Godot-Dokumentation herangezogen: [Spatial shader, Godot 4.6](https://docs.godotengine.org/en/4.6/tutorials/shaders/shader_reference/spatial_shader.html) und [BaseMaterial3D, Godot 4.6](https://docs.godotengine.org/en/4.6/classes/class_basematerial3d.html). Diese Dokumentation begründet API-Semantik, keine Qualitätsbehauptung über das konkrete Produkt.
 
-**Ergebnis dieser Arbeitsstufe:** belegter Quellaudit, tatsächlicher Assetaudit, ausführbarer begrenzter Materialkandidat mit bestandenen Import-/Adapterprüfungen, reproduzierbarer ausstehender Rendervergleich und konkrete Produktionsaufträge. Die umfangreiche Art-, Inhalte- und Geräteproduktion ist in diesem Bericht präzise beauftragt, aber noch nicht als ausgeliefert ausgewiesen.
+**Ergebnis dieser Arbeitsstufe:** belegter Quellaudit, tatsächlicher Assetaudit, ausführbarer begrenzter Materialkandidat mit bestandenen Import-/Adapterprüfungen, tatsächliche Rendervergleiche, ein produzierter eigener Drei-LOD-Fahrzeugpilot und konkrete Produktionsaufträge. Die umfangreiche Art-, Inhalte- und Geräteproduktion ist in diesem Bericht präzise beauftragt, aber noch nicht als ausgeliefert ausgewiesen.
