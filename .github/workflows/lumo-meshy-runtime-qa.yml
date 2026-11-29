@@ -8,6 +8,9 @@ on:
       - scripts/games/kart_production_vehicle.gd
       - scripts/games/kart_garage_interior.gd
       - scripts/tests/kart_meshy_assets_regression.gd
+      - scripts/tests/kart_production_vehicle_regression.gd
+      - scripts/games/kart_meshy_material.gd
+      - assets/shaders/kart_meshy_paint.gdshader
       - config/kart-action-qa.json
       - .github/workflows/lumo-meshy-runtime-qa.yml
   pull_request:
@@ -27,6 +30,9 @@ on:
       - scripts/games/kart_rival_model_contract.gd
       - scripts/tests/kart_extra_drivers_regression.gd
       - scripts/tests/kart_meshy_assets_regression.gd
+      - scripts/tests/kart_production_vehicle_regression.gd
+      - scripts/games/kart_meshy_material.gd
+      - assets/shaders/kart_meshy_paint.gdshader
       - config/kart-action-qa.json
       - .github/workflows/lumo-meshy-runtime-qa.yml
   workflow_dispatch:
@@ -128,6 +134,7 @@ jobs:
           set -euo pipefail
           probes=(
             kart_meshy_assets_regression
+            kart_production_vehicle_regression
             kart_vehicle_regression
             kart_dyno_parts_regression
             kart_extra_drivers_regression
