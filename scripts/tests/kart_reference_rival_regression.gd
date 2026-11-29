@@ -89,6 +89,7 @@ func _run() -> void:
 	_test_flight(1.0 / 30.0, 0.0, Vector3(0, 0, -70), PRECISION.LANDING_LONG)
 	_test_flight(1.0 / 120.0, 0.0, Vector3(12, 0, -36), PRECISION.LANDING_SIDE)
 	_test_physical_lip()
+	_test_authoritative_road_contact()
 	_test_planning()
 	_test_loop_guard()
 	_test_visible_cues()
@@ -136,6 +137,21 @@ func _test_flight(step: float, slope: float, velocity: Vector3, expected: String
 		_check(float(game.opponent_distances[0]) >= 179.0 and game.opponent_stuns[0] > 0.0,
 			"Miss resumes beyond the gap with a real time penalty")
 	_check(not RIVALS.advance_spatial_flight(game, 0, step), "Completed flight releases its controller")
+	game.free()
+
+
+func _test_authoritative_road_contact() -> void:
+	var game: TestGame = _fixture()
+	# A bank/ramp reprojection can differ from the last progress accumulator.
+	# Actual road contact, not the stale accumulator, owns approach decisions.
+	game.opponent_distances[0] = 125.0
+	game.opponents[0].position = game.world.position_at(99.0) + Vector3.UP * 4.535
+	var contact: Dictionary = game.world.sample_road(game.opponents[0].position, 125.0)
+	var plan: Dictionary = RIVALS.update_before_drive(game, 0, 1.0 / 60.0, contact)
+	_check(not plan.kicker.is_empty(), "Actual road contact keeps the physical lip armed despite stale progress")
+	var before: Dictionary = game.opponents[0].get_meta(RIVALS.BEFORE_KEY)
+	_check(absf(float(before.distance) - 99.0) < 0.001 and float(before.progress) == 125.0,
+		"Physical contact and cumulative lap credit retain distinct meanings")
 	game.free()
 
 

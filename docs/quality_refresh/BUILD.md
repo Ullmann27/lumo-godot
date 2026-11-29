@@ -205,12 +205,20 @@ Testkörpern prüft das Werkzeug, nicht den Lumo-Kandidaten.
 ## Automatisierte Rendererprüfung
 
 `.github/workflows/lumo-kart-reference-quality.yml` startet ausschließlich bei
-Push auf `feature/apex-tiefenrausch-20261129` oder durch `workflow_dispatch`.
+Push auf `feature/apex-tiefenrausch-20261129`,
+`feature/apex-tiefenrausch-qa-20261129` oder durch `workflow_dispatch`.
 Die vier Jobgruppen sind Mechanik/Zustände, die beiden neuen Strecken als Matrix,
 übriger Katalog und Fahrer/Fahrzeug. Jede Gruppe hat ein Zeitlimit von höchstens
 60 Minuten. Fehler eines Kurses brechen die anderen nicht ab. Belege werden auch
 bei Fehlern hochgeladen. Es gibt nur Leseberechtigungen für Repository-Inhalte;
 dieser Workflow veröffentlicht keine APK und verändert keine Pins.
+
+Der zusätzliche QA-Zweig ist keinem Pull Request zugeordnet. Er ermöglicht
+gezielte Iterationen der fünf eigenen Jobs, ohne bei jedem Zwischenstand erneut
+alle bestehenden PR-Gates zu starten. Ein konsolidierter Kandidat muss vor der
+Integration weiterhin sämtliche ursprünglichen PR-Gates bestehen. Läufe
+verschiedener Commit-SHAs können parallel laufen; vorhandene Belege werden
+nicht durch Abbruch eines Vorgängers verworfen.
 
 `setup_ci.sh` verwendet dieselbe gepinnte Engine und die offiziellen signierten
 Ubuntu-Paketquellen wie die bestehende Garagenprüfung. Es läuft ausschließlich
@@ -222,6 +230,24 @@ Die Job-Artefakte tragen die Run-ID und enthalten unter anderem
 `SOURCE-COMMIT.txt`, `ENGINE.txt`, `HOST.txt`, Logs und die jeweiligen Ergebnisse.
 Eine erfolgreiche Workflow-YAML-Prüfung bedeutet nur, dass diese Konfiguration
 statisch konsistent ist. Ein tatsächlicher Run muss separat nachgewiesen werden.
+
+### Beobachtete Ergebnisse der ersten echten Serverläufe
+
+| Kandidat / Lauf | Tatsächlich geprüft | Ergebnis und Grenze |
+| --- | --- | --- |
+| `08e2799d393363fda63786c1c430251e698f114f`, Run `46280289667` | Vollständiger Godot-Import; Referenzmathematik 3.926; Kursvertrag 1.070; Gegner 133; Schweifbewegungsmodell 7 | Import und diese Quell-/Geometriesuiten bestanden. Rennstart brach anschließend an einem fehlenden `kind` in einer neuen Item-Gefahrenzone ab. |
+| `40f370c43177765c317f13e2a62093428bdf0520`, Run `46281277601` | Tatsächliche Szene mit normaler Rennkamera, 32 Zustandsbilder, gültige und ungültige Präzisionssprünge, Wasserfenster sowie Erfolg und Treffer an derselben Haibucht | Diese Zustandsprüfungen liefen ohne Scriptfehler. Der vollständige Looping scheiterte: `loop_count=0`, 22 Rücksetzungen. Der Zustandsjob ist deshalb insgesamt **nicht bestanden**. |
+| `08e2799d393363fda63786c1c430251e698f114f`, Driver-Artefakt `15318241364` | 24 tatsächliche Hüllen × 9 Zustände × 3 Detailstufen, insgesamt 648 erfasste Posen | Erfassung bestanden; BVH-Auswertung meldete 1.201 Befunde. Keine Freigabe der sichtbaren Schweifabstände. |
+
+Die Beobachtungen beziehen sich ausschließlich auf die genannten Kandidaten.
+Nachfolgende Fehlerkorrekturen benötigen neue Läufe. Die ursprünglichen
+Artefakte sind unter den jeweiligen GitHub-Actions-Läufen abgelegt; JSON-Belege
+und Herkunftszuordnung liegen zusätzlich unter `evidence/`. Die Zustandsbilder
+wurden mit OpenGL Compatibility / `opengl3` / Mesa llvmpipe in 1280 × 720
+aufgenommen. Der erste Capture-Bericht las beim Feld `rendering_method` den
+Projektstandard `forward_plus`; dieses Feld beschreibt dort den CLI-Override
+nicht korrekt. Treiberkennung, Runnerbefehl und Herkunftsnotiz gehen dieser
+unkorrekten Einzelangabe vor.
 
 ## Flutter-Integration und signierte Android-APK
 
@@ -264,8 +290,8 @@ Systemzustand und die unveränderten Diagnose-Logs stehen unter
 Kandidatenfreigabe. Verfügbar sind Godot 4.6.3, Blender 4.3.2 und FFmpeg 7.1.5;
 ein Fold7 und ein ausführbarer Android-Emulator wurden hier nicht festgestellt.
 
-Offen bleiben bis zu positiven tatsächlichen Ergebnissen: vollständiger
-Szenenimport, beide Rennvideos, alle Erfolgs-/Fehlzustände im Spiel, sichtbare
+Offen bleiben bis zu positiven tatsächlichen Ergebnissen: beide Rennvideos,
+vollständige Runden und der Looping im Spiel, sichtbare
 Fahrzeugabstände über den gesamten Katalog, native Android-Bedienung,
 Dauerlauf-/Speicher-/Bildzeitmessungen auf dem Zielgerät und die signierte
 integrierte APK. Desktop- und Headless-Berichte dürfen nicht als Fold7-Messung

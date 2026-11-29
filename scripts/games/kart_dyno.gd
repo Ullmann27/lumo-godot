@@ -76,7 +76,7 @@ static func corner_run(factors: Dictionary, drifting: bool = false) -> Dictionar
 		heading -= POWERTRAIN.turn_rate(factors, speed, drifting, false) * STEP
 		var forward := Vector3(-sin(heading), 0, -cos(heading))
 		velocity = velocity.lerp(
-			forward * speed, minf(1, STEP * POWERTRAIN.grip_rate(factors, drifting))
+			forward * speed, POWERTRAIN.grip_response(POWERTRAIN.grip_rate(factors, drifting), STEP)
 		)
 		position += velocity * STEP
 		var side: Vector3 = velocity - forward * velocity.dot(forward)

@@ -61,6 +61,25 @@ static func exit_lane(data: Dictionary) -> float:
 	return float(data.lane) + exit_shift_of(data)
 
 
+## A grounded kart owns its normal road motion up to this exact swept plane.
+## The loop owns only the remaining time after the crossing. This prevents the
+## removed base road from starting a fall one tick before loop contact begins.
+static func entry_crossing(world, data: Dictionary, from: Vector3, to: Vector3) -> Dictionary:
+	if data.is_empty():
+		return {}
+	var basis: Basis = world.frame(float(data.start))
+	var origin: Vector3 = world.position_at(float(data.start), float(data.lane))
+	var forward: Vector3 = -basis.z
+	var before: float = (from - origin).dot(forward)
+	var after: float = (to - origin).dot(forward)
+	if before > 0.0001 or after < 0.0 or after - before <= 0.000001:
+		return {}
+	var fraction: float = clampf(-before / (after - before), 0.0, 1.0)
+	var point: Vector3 = from.lerp(to, fraction)
+	return {"fraction": fraction, "point": point,
+		"lateral": (point - origin).dot(basis.x), "forward": forward}
+
+
 ## Fraction of the sideways shift done at u; flat at both road joins.
 static func shift_fraction(u: float) -> float:
 	var t: float = clampf(u, 0.0, 1.0)

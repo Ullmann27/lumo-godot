@@ -17,6 +17,28 @@ env:
   GODOT_SILENCE_ROOT_WARNING: '1'
 
 jobs:
+  driver-scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.scope.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Determine whether the exact driver fixture changed
+        id: scope
+        run: python3 tools/quality_refresh/driver_change_scope.py
+      - name: Preserve scheduling provenance without claiming driver acceptance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-REFERENCE-DRIVER-SCOPE-${{ github.run_id }}
+          path: quality-proof/driver-scope.json
+          retention-days: 30
+          if-no-files-found: error
+
   mechanics:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -35,7 +57,8 @@ jobs:
             --case 'kart_reference_rival_regression.gd:[ReferenceRivals] PASS' \
             --case 'kart_lumo_tail_motion_regression.gd:[LumoTailMotion] PASS' \
             --case 'kart_track_contract.gd:[TrackContract] tiefenrausch' \
-            --case 'kart_sonnenhafen_obstruction_regression.gd:[RoadObstruction] PASS'
+            --case 'kart_sonnenhafen_obstruction_regression.gd:[RoadObstruction] PASS' \
+            --case 'kart_surface_grip_regression.gd:KART_SURFACE_GRIP_OK'
       - name: Render success and intentional failure states
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-states-user
@@ -48,6 +71,28 @@ jobs:
             --rendering-method gl_compatibility --single-threaded-scene --resolution 1280x720 \
             --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
             --part=states "--capture=$GITHUB_WORKSPACE/quality-proof/states"
+      - name: Encode available state clips even when a gameplay assertion failed
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          import sys
+          failures = []
+          metadata_files = sorted(Path('quality-proof/states/clips').glob('*/video.json'))
+          for metadata in metadata_files:
+              frames = metadata.parent
+              output = frames.parent / (frames.name + '.mp4')
+              completed = subprocess.run([
+                  sys.executable, 'tools/quality_refresh/encode_capture_video.py',
+                  '--frames', str(frames), '--output', str(output), '--remove-frames',
+              ])
+              if completed.returncode:
+                  failures.append(frames.name)
+          print({'state_clips_found': len(metadata_files), 'encoding_failures': failures,
+                 'scope': 'Actual deterministic 15 fps capture, not device FPS or gameplay acceptance'})
+          raise SystemExit(1 if failures else 0)
+          PY
       - name: Preserve exact mechanical evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -141,6 +186,8 @@ jobs:
           if-no-files-found: error
 
   driver:
+    needs: driver-scope
+    if: needs.driver-scope.outputs.run == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:

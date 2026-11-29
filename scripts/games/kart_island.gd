@@ -19,6 +19,7 @@ const VEHICLE = preload("res://scripts/games/kart_vehicle.gd")
 const PHYSICAL_LOOP = preload("res://scripts/games/kart_physical_loop.gd")
 const REFERENCE_RULES = preload("res://scripts/games/kart_reference_rules.gd")
 const REFERENCE_RIVALS = preload("res://scripts/games/kart_reference_rivals.gd")
+const ROAD_SURFACES = preload("res://scripts/games/kart_road_surfaces.gd")
 const TRACK_PIECES = preload("res://scripts/games/track_pieces/kart_track_pieces.gd")
 const RIVAL_STUNTS = preload("res://scripts/games/kart_rival_stunts.gd")
 const RIVAL_FLIGHT = preload("res://scripts/games/kart_rival_flight.gd")
@@ -2368,14 +2369,17 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 	player_heading -= axis * turn_rate * delta
 	var forward := Vector3(-sin(player_heading), 0, -cos(player_heading))
 	var grip: float = POWERTRAIN.grip_rate(kart_factors, drifting)
-	if is_instance_valid(reference_runtime):
-		grip *= REFERENCE_RULES.water_grip(world, previous_road_distance, lane, elapsed)
+	var surface_grip: float = 1.0
+	if not airborne and mode != "arena":
+		surface_grip = ROAD_SURFACES.get_surface_grip(world, float(road.distance), lane, -1)
+		if is_instance_valid(reference_runtime):
+			surface_grip *= REFERENCE_RULES.water_grip(world, float(road.distance), lane, elapsed)
 	if is_instance_valid(item_ext):
 		grip *= item_ext.grip_factor(-1)
 	var drive_velocity := forward * speed
 	if not airborne and not road.is_empty() and mode != "arena":
 		drive_velocity = world.surface_velocity(road, forward, speed)
-	physical_velocity = physical_velocity.lerp(drive_velocity, minf(1, delta * grip))
+	physical_velocity = ROAD_SURFACES.blend_velocity(physical_velocity, drive_velocity, grip, surface_grip, delta)
 	# Child-friendly precision flight: velocity-only boundary, measured from
 	# the SAME curving road frame as the game's lane value. The lip frame alone
 	# cannot constrain a long curved flight (it drifted 2.98 m in CI).
@@ -2394,6 +2398,8 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 	var before_horizontal: Vector3 = player.position
 	reference_step_origin = before_horizontal
 	player.position += physical_velocity * delta
+	if _cross_reference_loop(before_horizontal, delta, axis, braking):
+		return
 	_constrain_tunnel_motion(before_horizontal)
 	if drifting and speed > 6 and not airborne:
 		drift_charge = minf(3, drift_charge + delta * POWERTRAIN.drift_charge_rate(kart_factors, axis))
@@ -2482,6 +2488,28 @@ static func _gem_key(lap: int, index: int) -> int:
 	return 1000000 + lap * 256 + index
 
 
+func _cross_reference_loop(from: Vector3, delta: float, axis: float, braking: float) -> bool:
+	if mode == "arena" or airborne or open_edge_fall or not bool(world.loop_layout.get("mandatory", false)):
+		return false
+	var layout: Dictionary = world.loop_layout
+	var lead: float = float(layout.start) - previous_road_distance
+	if lead < -0.10 or lead > maxf(3.0, physical_velocity.length() * delta + 1.0):
+		return false
+	var crossing: Dictionary = PHYSICAL_LOOP.entry_crossing(world, layout, from, player.position)
+	if crossing.is_empty():
+		return false
+	if speed < float(layout.min_entry_speed) or physical_velocity.dot(crossing.forward) < 8.0 \
+			or absf(float(crossing.lateral)) > float(layout.lane_tolerance):
+		_reference_loop_recover(layout)
+		return true
+	loop_state.enter(layout, speed, distance + lead, float(crossing.lateral), 0.0, kart_factors)
+	if is_instance_valid(reference_runtime):
+		reference_runtime.evidence.append({"event": "loop_entry", "time": elapsed,
+			"speed": speed, "lateral": crossing.lateral, "fraction": crossing.fraction})
+	_drive_loop(delta * (1.0 - float(crossing.fraction)), axis, braking)
+	return true
+
+
 func _drive_loop(delta: float, axis: float, braking: float) -> bool:
 	if not is_instance_valid(world) or world.loop_layout.is_empty():
 		loop_state.active = false
@@ -2534,6 +2562,9 @@ func _drive_loop(delta: float, axis: float, braking: float) -> bool:
 		message.text = "Wieder sicher auf der Straße. Mit mehr Schwung klappt der Loop!"
 	else:
 		loop_count += 1
+		if is_instance_valid(reference_runtime):
+			reference_runtime.evidence.append({"event": "loop_exit", "time": elapsed,
+				"distance": distance, "speed": speed, "progress": loop_state.progress})
 		boost_time = maxf(boost_time, _boost_for(1.5))
 		message.text = "Loop geschafft! Sternenturbo!"
 	physical_velocity = Vector3(-sin(player_heading), 0, -cos(player_heading)) * speed
@@ -2763,6 +2794,13 @@ func _move_vertically(road: Dictionary, road_distance: float, delta: float) -> b
 	# crosses BOTH the lip and the first0.5m of the road gap. Only a kart that
 	# did not leave a ramp should fall into the opening without launch momentum.
 	if not airborne and (world.in_gap(road_distance) or leap_gap):
+		if bool(world.loop_layout.get("mandatory", false)) \
+				and road_distance > float(world.loop_layout.start) \
+				and road_distance < float(world.loop_layout.start) + PHYSICAL_LOOP.advance_of(world.loop_layout):
+			# No invisible road and no repeated generic jump rescue inside the
+			# removed base interval: a missed entry returns to its safe run-up.
+			_reference_loop_recover(world.loop_layout)
+			return false
 		# Rolled or reversed into a gap without take-off: there is no road here.
 		airborne = true
 		air_trick = {}
@@ -3427,8 +3465,8 @@ func _drive_opponents(delta: float) -> void:
 			continue
 		if RIVAL_FLIGHT.update(self, i, delta):
 			continue
-		var reference_plan: Dictionary = REFERENCE_RIVALS.update_before_drive(self, i, delta)
 		var sampled: Dictionary = world.sample_road(rival.position, fposmod(opponent_distances[i], track_length))
+		var reference_plan: Dictionary = REFERENCE_RIVALS.update_before_drive(self, i, delta, sampled)
 		var bend: float = RIVAL_RACECRAFT.curvature(world, float(sampled.distance))
 		var target_lane: float = -2.8 + float(i) * 1.35
 		target_lane += sin(elapsed * float(profile.wobble_hz) + float(i)) * float(profile.wobble)
@@ -3463,6 +3501,7 @@ func _drive_opponents(delta: float) -> void:
 			target_lane = thrill_lane
 		if is_instance_valid(windwerk_trials):
 			target_lane = windwerk_trials.rival_lane(opponent_distances[i], absf(rival.motion_speed), elapsed, i, target_lane)
+		target_lane = ROAD_SURFACES.rival_lane(world, float(sampled.distance), i, difficulty, target_lane)
 		var traffic: PackedVector3Array = _rival_traffic(i, sampled)
 		target_lane = RIVAL_RACECRAFT.choose_lane(
 			float(sampled.lateral), target_lane, traffic, float(profile.overtake) + 10.0, i
@@ -3569,6 +3608,22 @@ func _drive_opponents(delta: float) -> void:
 		target_speed = paced.x
 		rival.set_braking(paced.y)
 		var drive_velocity: Vector3 = world.surface_velocity(sampled, forward, target_speed)
+		var surface_grip: float = ROAD_SURFACES.get_surface_grip(world, float(sampled.distance), float(sampled.lateral), i)
+		if is_instance_valid(reference_runtime):
+			surface_grip *= REFERENCE_RULES.water_grip(world, float(sampled.distance), float(sampled.lateral), elapsed)
+		var grip: float = POWERTRAIN.grip_rate(precision_factors, rival_drifting)
+		if is_instance_valid(item_ext):
+			grip *= item_ext.grip_factor(i)
+		var prior_velocity: Vector3 = world.surface_velocity(sampled, -rival.basis.z, absf(rival.motion_speed))
+		var contact_state: Dictionary = rival.get_meta(&"surface_contact_velocity", {})
+		if int(contact_state.get("world", -1)) == world.get_instance_id() \
+				and elapsed - float(contact_state.get("time", -1.0)) <= delta * 2.1 \
+				and rival.position.distance_squared_to(contact_state.get("position", rival.position)) < 9.0:
+			prior_velocity = contact_state.velocity
+		# The AI keeps its actual lateral inertia on ice and wet asphalt. The
+		# same rate and exponential integrator also govern the human vehicle.
+		drive_velocity = ROAD_SURFACES.blend_velocity(prior_velocity, drive_velocity, grip, surface_grip, delta)
+		target_speed = drive_velocity.length()
 		var rival_before: Vector3 = rival.position
 		rival.position += drive_velocity * delta
 		RIVAL_RACECRAFT.apply_contact_push(rival, delta)
@@ -3576,15 +3631,32 @@ func _drive_opponents(delta: float) -> void:
 			var contact: Dictionary = world.resolve_tunnel_motion(rival_before, rival.position, float(sampled.distance))
 			rival.position = contact.position
 			if bool(contact.collided):
+				drive_velocity = drive_velocity.slide(contact.normal)
 				target_speed *= 0.82
 		var next: Dictionary = world.sample_road(rival.position, float(sampled.distance))
-		var travel: float = fposmod(float(next.distance) - float(sampled.distance) + track_length * 0.5, track_length) - track_length * 0.5
-		opponent_distances[i] += travel
+		# Store the same authoritative 3D contact coordinate that the next tick
+		# will use. Subtracting a freshly reprojected 'sampled' value instead of
+		# the last stored coordinate accumulated ramp/bank projection errors.
+		var travel: float = fposmod(float(next.distance) - fposmod(opponent_distances[i], track_length) + track_length * 0.5, track_length) - track_length * 0.5
+		if absf(travel) <= maxf(3.0, drive_velocity.length() * delta * 2.5):
+			opponent_distances[i] += travel
+		else:
+			travel = 0.0
 		opponent_lanes[i] = float(next.lateral)
+		if RIVAL_STUNTS.cross_reference_entry(self, i, rival_before, delta, target_speed, travel):
+			continue
 		if REFERENCE_RIVALS.prepare_spatial_launch(self, i, reference_plan.kicker, delta):
 			continue
 		if RIVAL_FLIGHT.try_launch(self, i, sampled, next, target_speed):
 			continue
+		if is_instance_valid(reference_runtime) and world.in_gap(float(next.distance)):
+			# A reference gap has no invisible road for computer drivers. If an
+			# approach misses its real launch plane, apply the same explicit miss
+			# consequence instead of snapping the wheels to the absent base deck.
+			var missed_jump: Dictionary = REFERENCE_RULES.data(world).precision_jump
+			if float(next.distance) > float(missed_jump.gap_start) and float(next.distance) < float(missed_jump.gap_end):
+				REFERENCE_RIVALS._rescue(self, i, missed_jump, PRECISION.LANDING_SHORT)
+				continue
 		if THRILLS.lane_gap(world, float(next.distance), float(next.lateral)):
 			# Rolled into a leap gap without take-off: the cloud carries it past the gap.
 			RIVAL_FLIGHT.rescue_to(self, i, float(next.distance))
@@ -3642,6 +3714,8 @@ func _drive_opponents(delta: float) -> void:
 			opponent_boost_times[i] > 0.0,
 			rival_drifting
 		)
+		rival.set_meta(&"surface_contact_velocity", {"world": world.get_instance_id(),
+			"time": elapsed, "velocity": drive_velocity, "position": rival.position})
 
 
 func _reset_kart() -> void:

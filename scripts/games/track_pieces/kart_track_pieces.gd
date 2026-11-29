@@ -86,11 +86,14 @@ static func plan(world, node_markers: Array) -> Array:
 			continue
 		var span := Vector2(float(piece.start) - WARNING_LEAD_M, float(piece.end))
 		var conflict: bool = false
+		var conflicting_range := Vector2.ZERO
 		for range_value in blocked:
 			if span.x < range_value.y and span.y > range_value.x:
 				conflict = true
+				conflicting_range = range_value
+				break
 		if conflict:
-			push_warning("[TrackPieces] %s at %.0f m overlaps another element; skipped" % [piece.type, piece.start])
+			push_warning("[TrackPieces] %s at %.0f m overlaps reserved %.0f–%.0f m; skipped" % [piece.type, piece.start, conflicting_range.x, conflicting_range.y])
 			continue
 		blocked.append(span)
 		pieces.append(piece)

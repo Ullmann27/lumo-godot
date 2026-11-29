@@ -1,5 +1,6 @@
 class_name LumoKartRoadSurfaces
 extends RefCounted
+const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
 ## One road surface per course, so every track is recognisable by its ground
 ## alone. Styles are implemented in assets/shaders/kart_asphalt.gdshader.
 ## Courses without an entry keep the classic asphalt (Holo-City); Candy and
@@ -74,14 +75,15 @@ static func apply(material: ShaderMaterial, track_id: String) -> void:
 	material.set_shader_parameter("authored_ice_only", track_id == "winter_sprint")
 
 
-## One authored lane choice on Winter-Sprint. The surrounding 156–434 m
-## corridor was checked against the integrated action, thrill and passage plan.
+## One authored lane choice on Winter-Sprint, following the glacier bridge
+## and before the avalanche crest. Its warning replaces a generic bottleneck
+## in spectacle planning; it does not stack on top of the glacier tunnel.
 ## The icy inside lane keeps its speed but resists abrupt direction changes;
 ## the broad packed-snow lane on the right retains normal grip.
 static func authored_markers(world) -> Array:
 	if str(world.track_id) != "winter_sprint":
 		return []
-	return [{"name": "WinterIceLane", "type": "hazard_zone", "distance": 360.0,
+	return [{"name": "WinterIceLane", "type": "hazard_zone", "distance": 940.0,
 		"lane": -2.65, "params": {"kind": "ice", "length": 40.0, "width": 4.2,
 			"grip_factor": ICE_GRIP_FACTOR, "warning_lead_m": 120.0,
 			"warning_speed_mps": 75.0, "safe_lane": 2.5,
@@ -116,6 +118,27 @@ static func get_surface_grip(world, distance: float, lateral: float, _actor: int
 	return result
 
 
+## Uses only the visible authored signs/lanes. Cautious drivers select snow;
+## every third faster rival and the pro profile may take the icy inside line.
+## This changes preparation, never the common contact or traction rule.
+static func rival_lane(world, distance: float, index: int, difficulty: String, fallback: float) -> float:
+	for piece: Dictionary in world.get_meta(PIECES_META, []):
+		var params: Dictionary = piece.get("params", {})
+		if not bool(params.get("authored_surface", false)) or str(params.get("kind", "")) != "ice":
+			continue
+		var lead: float = float(params.get("warning_lead_m", 120.0))
+		var start: float = float(piece.start)
+		var end: float = float(piece.end)
+		if distance < start - lead or distance > end + 20.0:
+			continue
+		var cautious: bool = difficulty == "gemuetlich" or (difficulty != "pro" and posmod(index, 3) != 0)
+		var target: float = float(params.safe_lane) if cautious else float(piece.lane)
+		var approach: float = smoothstep(start - lead, start - lead * 0.35, distance)
+		var recovery: float = 1.0 - smoothstep(end, end + 20.0, distance)
+		return lerpf(fallback, target, approach * recovery)
+	return fallback
+
+
 ## Exact exponential response for a constant steering target over this step.
 ## The response time is measured in seconds, not in number of physics ticks.
 ## This is the only ice-direction integrator; TrackPieces.race_tick is HUD-only
@@ -125,7 +148,7 @@ static func blend_velocity(previous: Vector3, target: Vector3, base_rate: float,
 	if delta <= 0.0:
 		return previous
 	var rate: float = maxf(base_rate, 0.0) * clampf(grip_factor, 0.0, 1.0)
-	return previous.lerp(target, 1.0 - exp(-rate * delta))
+	return previous.lerp(target, POWERTRAIN.grip_response(rate, delta))
 
 
 ## Kulissen-Paket: Pfuetzen/Naesse je Strecke (0 trocken .. 1 nass nach Regen).

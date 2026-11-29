@@ -21,14 +21,17 @@ const ROAD_CLEARANCE: float = 0.035
 ## Call after the active loop/flight owners, before this tick's road movement.
 ## INF means that the existing AI keeps its own decision. Apply lane before
 ## aiming, speed before obstacle/traffic/stun limits and the drivetrain envelope.
-static func update_before_drive(game: Variant, opponent: int, _delta: float) -> Dictionary:
+static func update_before_drive(game: Variant, opponent: int, _delta: float, road: Dictionary = {}) -> Dictionary:
 	var plan: Dictionary = {"lane": INF, "speed": INF, "look_ahead": INF,
 		"kicker": {}, "mandatory_loop": false}
 	if not RULES.applies(game.world):
 		return plan
 	var rival: Node3D = game.opponents[opponent]
 	var progress: float = float(game.opponent_distances[opponent])
-	var local: float = fposmod(progress, float(game.track_length))
+	# Read the actual 3D road contact when the race supplies it. Cumulative
+	# progress can differ slightly after banking/ramp ground-height alignment;
+	# that bookkeeping must never suppress a real ramp-plane crossing.
+	var local: float = float(road.get("distance", fposmod(progress, float(game.track_length))))
 	rival.set_meta(BEFORE_KEY, {"position": rival.position, "progress": progress,
 		"distance": local, "world": game.world.get_instance_id()})
 	var factors: Dictionary = CRAFT.factors(rival.kart_style, opponent, game.difficulty)

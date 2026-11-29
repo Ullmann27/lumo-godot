@@ -68,7 +68,8 @@ func _run() -> void:
 	var report: Dictionary = {
 		"part": part, "passed": failures.is_empty(), "failures": failures,
 		"engine": Engine.get_version_info(), "os": OS.get_name(),
-		"rendering_method": ProjectSettings.get_setting("rendering/renderer/rendering_method"),
+		"rendering_method": RenderingServer.get_current_rendering_method(),
+		"project_default_rendering_method": ProjectSettings.get_setting("rendering/renderer/rendering_method"),
 		"rendering_driver": RenderingServer.get_current_rendering_driver_name(),
 		"adapter": RenderingServer.get_video_adapter_name(), "resolution": [1280, 720],
 		"graphics_profile": "high", "capture_camera": "unmodified gameplay chase camera",
@@ -242,13 +243,23 @@ func _race(id: String) -> void:
 		"script_step_ms": _timing_summary(), "device_performance": "NOT_MEASURED"}
 	for index in range(game.opponents.size()):
 		report.rivals.append({"kart": game.opponents[index].kart_style,
-			"distance": game.opponent_distances[index], "loops": game.opponents[index].get_meta(&"lumo_completed_loops", 0)})
+			"distance": game.opponent_distances[index], "loops": game.opponents[index].get_meta(&"lumo_completed_loops", 0),
+			"landings": game.opponents[index].get_meta(&"lumo_flight_landings", 0),
+			"flight_rescues": game.opponents[index].get_meta(&"lumo_flight_rescues", 0)})
 	if is_instance_valid(game.reference_runtime):
 		var runtime: Variant = game.reference_runtime
 		report.events = runtime.evidence.duplicate(true)
 		report.measured_reference_mps = runtime.measured_normal_mps
 		report.measured_peak_mps = runtime.measured_peak_mps
 		report.measured_peak_ratio = runtime.measured_peak_ratio
+		for index in range(game.opponents.size()):
+			var attempts: int = 0
+			for event: Dictionary in runtime.evidence:
+				if int(event.get("actor", -1)) == index and str(event.event) == "rival_spatial_takeoff":
+					attempts += 1
+			var passed_jumps: int = maxi(0, floori((game.opponent_distances[index] - float(RULES.data(game.world).precision_jump.gap_end) - 10.0) / game.track_length) + 1)
+			report.rivals[index]["recorded_spatial_launches"] = attempts
+			_require(attempts >= passed_jumps, id + ": rival %d physically launches on every completed jump passage" % index)
 		if id == "tiefenrausch":
 			_require(int(game.loop_count) >= 2, "Tiefenrausch: continuous loop on both laps")
 			_require(float(runtime.measured_normal_mps) > 1.0, "Tiefenrausch: measured ordinary reference speed")
@@ -282,6 +293,7 @@ func _pose(at: float, lane: float, speed: float, seconds: float = 0.0) -> void:
 	game.reference_runtime.previous_sample_valid = false
 	game.reference_runtime.last_seconds = seconds
 	game.reference_runtime.contact_cooldowns.clear()
+	game._update_hud()
 	game._update_camera(STEP, true)
 
 
@@ -345,23 +357,98 @@ func _states() -> void:
 	_require(game.loop_count == 1, "Full actual loop traversal, including delayed frame")
 	await _water_fixtures()
 	await _shark_fixtures()
+	await _rival_approaches()
 
 
-func _fixture(name: String, steps: int, hitch: bool = false) -> void:
+func _rival_approaches() -> void:
+	for id: String in ["apex_lagune", "tiefenrausch"]:
+		await _start(id)
+		_pose(5.0, 0.0, 0.0)
+		fixture_speed = 0.0
+		var kicker: Dictionary = RULES.data(game.world).precision_jump
+		for index in range(game.opponents.size()):
+			var at: float = float(kicker.take_off) - 105.0 - float(index) * 9.0
+			var lateral: float = float(index % 3 - 1) * 2.1
+			var rival: Node3D = game.opponents[index]
+			rival.transform = game.world.reset_transform(at, lateral)
+			rival.set_motion(35.0, 0.0, false, false)
+			game.opponent_distances[index] = at
+			game.opponent_lanes[index] = lateral
+			game.opponent_headings[index] = game._heading(at)
+		# The human remains before the start while all five computer karts
+		# drive their real approach, traffic decisions and flight controller.
+		await _fixture(id + "_five_rival_approaches", 1200, false, 0)
+		for index in range(game.opponents.size()):
+			var launches: int = 0
+			var outcomes: int = 0
+			for event: Dictionary in game.reference_runtime.evidence:
+				if int(event.get("actor", -1)) != index:
+					continue
+				launches += 1 if str(event.event) == "rival_spatial_takeoff" else 0
+				outcomes += 1 if str(event.event) in ["rival_spatial_landing", "shark_contact", "rival_spatial_reset"] else 0
+			_require(launches > 0 and outcomes > 0, "%s: rival %d completes a physical jump attempt" % [id, index])
+
+
+func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int = -1) -> void:
+	if follow_rival >= 0:
+		_rival_review_camera(follow_rival)
 	await _capture(name + "_before")
 	var midpoint: int = steps / 2
+	var clip_dir: String = output.path_join("clips").path_join(name)
+	DirAccess.make_dir_recursive_absolute(clip_dir)
+	var clip_frames: int = 0
+	var captured_events: int = game.reference_runtime.evidence.size()
+	var loop_samples: Array[Dictionary] = []
+	var loop_views: Dictionary = {}
+	var flight_view: bool = false
 	for tick in range(steps):
 		_tick(hitch and tick == 12)
-		if tick % 60 == 0:
+		if follow_rival >= 0:
+			_rival_review_camera(follow_rival)
+		if tick % 4 == 0:
+			clip_frames += 1
+			await _video_frame_to(clip_dir, clip_frames)
+		elif tick % 60 == 0:
 			await process_frame
+		if game.loop_state.active:
+			loop_samples.append({"time": game.elapsed, "progress": game.loop_state.progress,
+				"position": game.player.position, "up": game.player.basis.y, "speed": game.speed})
+			var stage: int = floori(game.loop_state.progress * 8.0)
+			if not loop_views.has(stage):
+				loop_views[stage] = true
+				await _capture(name + "_loop_%02d" % stage)
+		if not flight_view and not game.spatial_flight.is_empty() and game.air_time >= 0.40:
+			flight_view = true
+			await _capture(name + "_airborne")
+		var events: Array = game.reference_runtime.evidence
+		for event_index in range(captured_events, events.size()):
+			var event: Dictionary = events[event_index]
+			if int(event.get("actor", -1)) == -1 and str(event.event) in ["shark_contact", "shark_safe_reset", "ring_pass", "spatial_landing", "water_contact", "loop_entry", "loop_exit"]:
+				await _capture(name + "_event_%03d_" % event_index + str(event.event))
+		captured_events = events.size()
 		if tick == midpoint:
 			await _capture(name + "_during")
 	await _capture(name + "_after")
 	var report: Dictionary = {"name": name, "kind": "explicit_approach_fixture_then_physics",
 		"resets": game.reset_count, "loop_count": game.loop_count, "distance": game.distance,
-		"landing": game.last_precision_landing, "events": game.reference_runtime.evidence.duplicate(true)}
+		"landing": game.last_precision_landing, "events": game.reference_runtime.evidence.duplicate(true),
+		"loop_samples": loop_samples, "clip_frames": clip_frames,
+		"camera": "rival review chase camera" if follow_rival >= 0 else "normal player race camera",
+		"hitch_seconds": 0.1 if hitch else 0.0}
+	_write(clip_dir.path_join("video.json"), {"fps": VIDEO_FPS, "width": 1280, "height": 720,
+		"frames": clip_frames, "mode": "deterministic_input_replay", "measured_device_fps": false,
+		"classification": "explicit approach fixture then genuine input-controlled physics",
+		"camera": "rival review chase camera" if follow_rival >= 0 else "normal player race camera",
+		"scenario": name, "hitch_seconds": 0.1 if hitch else 0.0,
+		"nominal_seconds": float(steps) * STEP, "simulated_seconds": float(steps) * STEP + (0.1 - STEP if hitch else 0.0)})
 	reports.append(report)
 	_write(output.path_join(name + ".json"), report)
+
+
+func _rival_review_camera(index: int) -> void:
+	var kart: Node3D = game.opponents[index]
+	game.camera.position = kart.position + kart.basis.z * 8.5 + Vector3.UP * 4.0
+	game.camera.look_at(game.race_root.to_global(kart.position - kart.basis.z * 9.0 + Vector3.UP * 1.0), Vector3.UP)
 
 
 func _water_fixtures() -> void:
@@ -450,14 +537,18 @@ func _capture(name: String) -> void:
 
 
 func _video_frame() -> void:
+	video_frame += 1
+	await _video_frame_to(video, video_frame)
+
+
+func _video_frame_to(directory: String, index: int) -> void:
 	await process_frame
 	if DisplayServer.get_name() == "headless":
 		return
 	await RenderingServer.frame_post_draw
 	var picture: Image = root.get_texture().get_image()
 	if not picture.is_empty():
-		video_frame += 1
-		picture.save_jpg(video.path_join("frame_%06d.jpg" % video_frame), 0.90)
+		picture.save_jpg(directory.path_join("frame_%06d.jpg" % index), 0.90)
 
 
 func _timing_summary() -> Dictionary:

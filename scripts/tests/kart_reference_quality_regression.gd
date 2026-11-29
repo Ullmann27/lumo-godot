@@ -54,6 +54,7 @@ func _run() -> void:
 	_check(absf(LOOP.advance_of(mine.loop) - float(mine.loop.route_advance)) < 0.5, "Loop joins consume exactly the reserved base route")
 	_test_spatial_jump()
 	_test_hazards()
+	_test_loop_entry(mine.loop)
 	_test_loop(mine.loop)
 	var report: Dictionary = {"engine": Engine.get_version_info().string, "checks": checks,
 		"failures": failures, "passed": failures.is_empty(), "device_measured": false}
@@ -125,6 +126,28 @@ func _test_hazards() -> void:
 	_check(not RULES.ring_crossing(Vector3(0,0,-5), Vector3(0,0,5), Transform3D.IDENTITY, 5.0), "Backward passage does not count")
 	_check(float(apex.shark_bay.respawn) > float(apex.shark_bay.gap_end) + 20.0, "Shark reset lies beyond the attack corridor")
 	_check(RULES.simulation_step(280.0) * 280.0 <= RULES.MAX_SPATIAL_STEP_M + 0.001, "High-speed tick stays within sweep budget")
+
+
+func _test_loop_entry(layout: Dictionary) -> void:
+	var world := StraightWorld.new()
+	var start: float = float(layout.start)
+	for velocity: float in [20.0, 90.0, 240.0]:
+		for dt: float in [1.0/120.0, 1.0/60.0, 1.0/30.0, 0.1]:
+			var lead: float = velocity * dt * 0.37
+			var from: Vector3 = world.position_at(start - lead, 2.2)
+			var to: Vector3 = from + Vector3.FORWARD * velocity * dt
+			var hit: Dictionary = LOOP.entry_crossing(world, layout, from, to)
+			_check(not hit.is_empty(), "Ground-to-loop sweep detects the actual plane even in a 100ms frame")
+			_check(absf(float(hit.fraction) - 0.37) < 0.001, "Entry consumes only the true pre-contact fraction")
+			_check(absf(float(hit.lateral) - 2.2) < 0.001, "Loop entry retains the actual steering lane")
+			_check(hit.point.distance_to(world.position_at(start, 2.2)) < 0.001, "The transition point is on the physical deck entry")
+			var state = LOOP.new()
+			state.enter(layout, velocity, start, float(hit.lateral))
+			state.advance(world, dt * (1.0 - float(hit.fraction)), 0.0, 0.0, true)
+			_check(absf(lead + float(state._distance_along) - velocity * dt) < 0.02,
+				"Road and loop consume one elapsed frame without a skipped or duplicate step")
+	_check(LOOP.entry_crossing(world, layout, world.position_at(start + 2.0), world.position_at(start - 2.0)).is_empty(), "Reverse motion cannot enter a forward loop")
+	_check(LOOP.entry_crossing(world, layout, world.position_at(start - 4.0), world.position_at(start - 1.0)).is_empty(), "A kart before the plane is never pulled into the loop")
 
 
 func _test_loop(layout: Dictionary) -> void:

@@ -22,24 +22,36 @@ func _initialize() -> void:
 	var piece: Dictionary = {"type": marker.type, "start": marker.distance,
 		"end": float(marker.distance) + float(marker.params.length),
 		"lane": marker.lane, "params": marker.params}
-	_check(SURFACES.get_surface_grip(world, 380.0, -2.65) == 1.0,
+	_check(SURFACES.get_surface_grip(world, 960.0, -2.65) == 1.0,
 		"an unplanned marker has no invisible physical effect")
 	world.set_meta(SURFACES.PIECES_META, [piece])
 	for actor in [-1, 0, 1, 5, 11]:
-		_check(is_equal_approx(SURFACES.get_surface_grip(world, 380.0, -2.65, actor), 0.18),
+		_check(is_equal_approx(SURFACES.get_surface_grip(world, 960.0, -2.65, actor), 0.18),
 			"same icy contact for actor %d" % actor)
-		for position in [Vector2(359.99, -2.65), Vector2(400.01, -2.65),
-			Vector2(380.0, -4.751), Vector2(380.0, -0.549), Vector2(380.0, 2.5)]:
+		for position in [Vector2(939.99, -2.65), Vector2(980.01, -2.65),
+			Vector2(960.0, -4.751), Vector2(960.0, -0.549), Vector2(960.0, 2.5)]:
 			_check(SURFACES.get_surface_grip(world, position.x, position.y, actor) == 1.0,
 				"normal grip outside the visible footprint, actor %d" % actor)
 	for low in [false, true]:
 		world.low_detail = low
-		_check(is_equal_approx(SURFACES.get_surface_grip(world, 380.0, -2.65), 0.18),
+		_check(is_equal_approx(SURFACES.get_surface_grip(world, 960.0, -2.65), 0.18),
 			"graphics quality retains the ice rule")
 	var dry_width: float = 5.4 - (float(piece.lane) + float(piece.params.width) * 0.5)
 	_check(dry_width >= 5.0, "at least five metres of one continuous dry lane")
 	_check(float(marker.params.warning_lead_m) / float(marker.params.warning_speed_mps) >= 1.6,
 		"warning provides at least 1.6 seconds at the declared approach speed")
+	_check(SURFACES.rival_lane(world, 800.0, 0, "flott", 0.75) == 0.75,
+		"rival guidance begins only after the visible approach")
+	_check(SURFACES.rival_lane(world, 930.0, 0, "gemuetlich", 0.0) == 2.5,
+		"relaxed rivals choose the marked snow lane")
+	_check(SURFACES.rival_lane(world, 930.0, 1, "flott", 0.0) == 2.5,
+		"two thirds of faster rivals choose snow")
+	_check(SURFACES.rival_lane(world, 930.0, 3, "flott", 0.0) == -2.65,
+		"the adventurous third uses the visible icy line")
+	_check(SURFACES.rival_lane(world, 930.0, 1, "pro", 0.0) == -2.65,
+		"pro rivals may use the icy line under the same contact rule")
+	_check(SURFACES.rival_lane(world, 1001.0, 1, "flott", -0.5) == -0.5,
+		"normal route choice resumes after the recovery")
 	var expected: Dictionary = {}
 	for hz in [30, 60, 120]:
 		var trace: Dictionary = _response(world, hz)
@@ -97,15 +109,15 @@ func _response(world: ContactWorld, hz: int) -> Dictionary:
 	var delta: float = 1.0 / float(hz)
 	for index in range(roundi(float(hz) * 0.6)):
 		icy = SURFACES.blend_velocity(icy, target, 12.0,
-			SURFACES.get_surface_grip(world, 380.0, -2.65, -1), delta)
+			SURFACES.get_surface_grip(world, 960.0, -2.65, -1), delta)
 		rival = SURFACES.blend_velocity(rival, target, 12.0,
-			SURFACES.get_surface_grip(world, 380.0, -2.65, 3), delta)
+			SURFACES.get_surface_grip(world, 960.0, -2.65, 3), delta)
 		dry = SURFACES.blend_velocity(dry, target, 12.0,
-			SURFACES.get_surface_grip(world, 380.0, 2.5, -1), delta)
+			SURFACES.get_surface_grip(world, 960.0, 2.5, -1), delta)
 	var recovered: Vector3 = icy
 	for index in range(roundi(float(hz) * 0.4)):
 		recovered = SURFACES.blend_velocity(recovered, target, 12.0,
-			SURFACES.get_surface_grip(world, 401.0, -2.65, -1), delta)
+			SURFACES.get_surface_grip(world, 981.0, -2.65, -1), delta)
 	return {"hz": hz, "fixture_speed_mps": 48.0, "fixture_base_grip_per_s": 12.0,
 		"ice_turn_degrees": rad_to_deg(original.angle_to(icy)),
 		"dry_turn_degrees": rad_to_deg(original.angle_to(dry)),
