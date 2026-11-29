@@ -1,5 +1,7 @@
 # Originalbelege – LUMO Kart Audio, 29. November 2026
 
+**Historischer erster erfolgreicher Durchlauf:** Dieser Belegsatz gehört zu `df213af1dc5e88a49f92b50cd9585afcfe3cd122`. Der [finale Durchlauf mit unveränderten Import-Eingabedateien und sieben Python-Tests](import-stable/README.md) ist separat dokumentiert. Die zwölf Originaldateien dieses ersten Laufs bleiben unverändert erhalten.
+
 Dieses Verzeichnis enthält **zwölf unveränderte Textdateien, insgesamt 180.218 Bytes**, aus dem erfolgreichen GitHub-Actions-Artefakt des unten angegebenen Push-Laufs. Die Dateien wurden nach dem Entpacken bytegenau mit ihren Originalen verglichen. Das größere PCK verbleibt im CI-Artefakt; seine lokal berechnete Prüfsumme ist hier dokumentiert.
 
 ## Herkunft und Identität
