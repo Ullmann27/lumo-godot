@@ -5,6 +5,7 @@ const KART = preload("res://scripts/games/kart_vehicle.gd")
 const FINISH = preload("res://scripts/games/visual/kart_cinema_materials.gd")
 const FLEET = preload("res://scripts/games/kart_fleet.gd")
 const PRODUCTION = preload("res://scripts/games/kart_production_vehicle.gd")
+const MESHY_FINISH = preload("res://scripts/games/kart_meshy_material.gd")
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -24,7 +25,21 @@ func _check_imported_finish(kart: LumoRaceKart) -> void:
 		for index in range(meshes.size()):
 			for surface in range(meshes[index].mesh.get_surface_count()):
 				var active := meshes[index].get_active_material(surface)
-				assert(active is StandardMaterial3D, "Imported authored PBR remains active")
+				if bool(meshes[index].get_meta("meshy_visual_only", false)):
+					# All three fitted shells intentionally share the close shell's
+					# conservative finish and original texture, including far LODs.
+					var imported := kart.production_vehicle.meshy_close_mesh.mesh.surface_get_material(surface) as StandardMaterial3D
+					assert(imported != null, "Meshy finish is bound to the actual close-shell source")
+					if MESHY_FINISH._supports_finish(imported):
+						assert(active is ShaderMaterial, "Albedo-only Meshy shell retains its paint adapter")
+						assert(active.shader == MESHY_FINISH.PAINT_SHADER, "Only the reviewed Meshy paint shader may replace an albedo-only finish")
+						assert(active.get_shader_parameter("original_albedo") == imported.albedo_texture, "Quality retains the original painted shell texture")
+						assert(active.get_shader_parameter("original_albedo_factor") == imported.albedo_color, "Quality retains the original albedo factor")
+						assert(active.get_shader_parameter("source_uv_scale") == imported.uv1_scale and active.get_shader_parameter("source_uv_offset") == imported.uv1_offset, "Quality retains the authored UV mapping")
+					else:
+						assert(active is StandardMaterial3D, "Rich Meshy PBR remains active")
+				else:
+					assert(active is StandardMaterial3D, "Imported authored PBR remains active")
 				assert(active == originals[index][surface], "Quality cannot replace authored material resources")
 	assert(meshes.size() >= 30, "All three imported LODs retain their material families")
 

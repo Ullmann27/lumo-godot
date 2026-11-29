@@ -438,11 +438,19 @@ func _material_ownership() -> void:
 func _workshop_neon() -> void:
 	# These three original shells have no InsetCyanLens. The actual workshop
 	# contract instead lights chassis rails, a floor pool and optional rims.
-	var tuning = TUNING.new("mesh_feedback_probe_%d" % Time.get_ticks_usec(), 0)
+	# Isolated earned-star fixture; the real shop must unlock paid options
+	# before chosen() can legitimately return their installed appearance.
+	var tuning = TUNING.new("mesh_feedback_probe_%d" % Time.get_ticks_usec(), 40)
 	tuning.save_enabled = false
+	_check(not tuning.choose("glider", "neon", "pink"), "locked neon cannot be installed without ownership")
+	_check(tuning.chosen("glider", "neon") == "werk", "locked neon retains the actual stock appearance")
+	_check(tuning.buy_option("rims", "neon"), "actual workshop transaction unlocks neon rims")
+	for choice: String in ["pink", "gruen"]:
+		_check(tuning.buy_option("neon", choice), "actual workshop transaction unlocks " + choice)
 	for id: String in ["glider", "iva_aurora", "blitz"]:
 		for choice: String in ["pink", "gruen"]:
-			tuning.looks[id] = {"neon": choice, "rims": "neon"}
+			_check(tuning.choose(id, "neon", choice) and tuning.choose(id, "rims", "neon"),
+				id + " actual workshop installs both owned neon options")
 			var look: Dictionary = tuning.look(id)
 			var selected: Color = TUNING.option("neon", choice).color
 			_check(bool(look.underglow) and bool(look.neon_custom) and bool(look.rim_neon),

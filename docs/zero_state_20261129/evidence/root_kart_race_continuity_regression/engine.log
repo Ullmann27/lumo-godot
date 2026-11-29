@@ -1,0 +1,164 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] loaded profile:medium audio_muted:false
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 47 ms
+[KartContinuityDiag] before: ringCount=5 item= airborne=false speed=7.50 lap=0 distance=1.8651
+[KartContinuityDiag] after events: keys={ 0: true } item=boost
+[Perf] quality_profile:medium
+[KartDetail] sonnenhafen medium {"facade":0,"facade_skips":{"boxes":10263,"dark":0,"distance":0,"size":10263,"tilt":0},"life":70,"light":38,"props":62,"scenery_skips":20,"stage":20,"triangles":{"banner":20,"decal":356,"glow":1252,"props":84044},"wear":178} 44 ms
+[KartContinuity] rebuild: consumed prism stays hidden; next lap releases it
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartContinuityDiag] before: ringCount=5 item= airborne=false speed=7.50 lap=0 distance=1.8651
+[KartContinuityDiag] after events: keys={ 0: true } item=boost
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[KartContinuity] reopen: ConfigFile round-trip preserves prism and result ID
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:high
+[KartDetail] sonnenhafen high {"facade":0,"facade_skips":{"boxes":10263,"dark":0,"distance":0,"size":10263,"tilt":0},"life":104,"light":58,"props":64,"scenery_skips":70,"stage":17,"triangles":{"banner":10,"decal":536,"decal_wall":4,"glow":1892,"props":92352},"wear":270} 62 ms
+[KartContinuity] rivals: real item effects remain bounded, visible and paused after reopen
+[Perf] quality_profile:high
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:high
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:high
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:high
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartContinuity] compatibility: v1–v4 missing fields and malformed optional values load safely
+[Perf] quality_profile:high
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: bergwelt mode=training
+[KartDetail] bergwelt low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":7,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 7 ms
+[KartContinuity] reset: genuine ramp flight ends safely without landing turbo
+[Perf] quality_profile:high
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 5 ms
+[Perf] quality_profile:medium
+[KartDetail] sonnenhafen medium {"facade":0,"facade_skips":{"boxes":10263,"dark":0,"distance":0,"size":10263,"tilt":0},"life":70,"light":38,"props":62,"scenery_skips":20,"stage":20,"triangles":{"banner":20,"decal":356,"glow":1252,"props":84044},"wear":178} 47 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[LumoHost] reward reported: recovered-lap-continuity-1795981423837-27425165
+[Kart] completed: mode=race track=sonnenhafen stars=3 place=1
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[LumoHost] return: games
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 5 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Kart] completed: mode=race track=sonnenhafen stars=3 place=1
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=time_trial
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Kart] completed: mode=time_trial track=sonnenhafen stars=3 place=1
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Kart] completed: mode=training track=sonnenhafen stars=0 place=1
+[KartLapContinuity] PASS: 104 checks, 0 failures
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[LumoHost] reward reported: natural-ack-state-fixture-1795981457796-61383960
+[Kart] completed: mode=race track=sonnenhafen stars=3 place=1
+[LumoHost] return: games
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[LumoHost] reward reported: natural-ack-state-fixture-1795981460099-63686870
+[Kart] completed: mode=race track=sonnenhafen stars=3 place=1
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 5 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[LumoHost] return: games
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=cup
+[LumoHost] reward reported: natural-ack-state-fixture-1795981463848-67435953
+[Kart] completed: mode=cup track=sonnenhafen stars=3 place=1
+[LumoHost] return: games
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[LumoHost] reward reported: natural-ack-state-fixture-1795981465675-69262828
+[Kart] completed: mode=race track=sonnenhafen stars=3 place=1
+[LumoHost] return: games
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 5 ms
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[LumoHost] reward reported: natural-ack-state-fixture-1795981468908-72496245
+[Kart] completed: mode=race track=sonnenhafen stars=3 place=1
+[Router] goto:games (res://scenes/games/game_hub.tscn)
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartHandoffLifecycle] PASS: 10 checks, 0 failures
+[KartContinuity] PASS: quality change, save/reopen, next lap, rival states, legacy saves and flight reset

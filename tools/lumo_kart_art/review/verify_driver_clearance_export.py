@@ -22,7 +22,9 @@ from gltf_mesh_geometry import StaticGLB
 SPEC_SHA256 = "d002c89c8a4cc542d09c8e704e04bbdf9e8f9074a7cb38f314cee6c5ed1c6613"
 LOD_MANIFEST_SHA256 = "183f3de94d9fbf805cf677b40074169e604081c363e02a885813d989398aca12"
 PHASES = ("seated", "left", "right", "drift", "boost", "jump", "landing", "hit", "celebrate")
-BUDGETS = {1: 8000, 2: 3000}
+# Mirrors kart_production_vehicle.gd MESHY_LOD_TRIANGLE_BUDGETS. Original
+# authored hulls have different measured counts and no such absolute limit.
+MESHY_LOD_BUDGETS = {1: 8000, 2: 3000}
 INNER_MATERIAL = {"name": "TailPassageInterior", "pbrMetallicRoughness": {
     "baseColorFactor": [0.028, 0.044, 0.060, 1.0], "metallicFactor": 0.08,
     "roughnessFactor": 0.68}, "doubleSided": False}
@@ -231,6 +233,22 @@ def geometry_contract(asset, mesh_index, triangle_budget=None, require_exterior=
     return {"triangles": triangles, "triangle_budget": triangle_budget, "material_triangles": material_counts}
 
 
+def hull_contract(asset, mesh_index, family, level, previous_triangles=None):
+    if family not in ("authored", "meshy") or level not in (0, 1, 2):
+        raise ValueError("Unknown production hull family or distance")
+    budget = MESHY_LOD_BUDGETS.get(level) if family == "meshy" else None
+    facts = geometry_contract(asset, mesh_index, budget, require_exterior=family == "meshy")
+    if family == "meshy" and level > 0 and (previous_triangles is None or facts["triangles"] >= previous_triangles):
+        raise ValueError("Meshy exported distance hulls must have strictly decreasing triangle counts")
+    facts["budget_scope"] = "production_meshy_lod_contract" if family == "meshy" else "authored_count_observation_only"
+    return facts
+
+
+def source_triangle_count(asset, mesh_index):
+    return sum(asset.array(part["indices"]).size // 3
+               for part in asset.document["meshes"][mesh_index]["primitives"])
+
+
 def run(args):
     # Keep provenance/format contracts importable without starting Blender.
     from mathutils import Vector
@@ -291,11 +309,13 @@ def run(args):
             if not args.fleet_only and design in meshy_sources:
                 families.append("meshy")
             for family in families:
+                previous_triangles = None
                 for level in range(3):
                     points, faces = [], []
                     if family == "authored":
                         node_index, mesh_index = mesh_node(fleet, "LOD%d" % level)
-                        facts = geometry_contract(fleet, mesh_index, BUDGETS.get(level))
+                        facts = hull_contract(fleet, mesh_index, family, level)
+                        original_triangles = source_triangle_count(original, mesh_index)
                         append_mesh(fleet, mesh_index, fleet_transforms[node_index], points, faces)
                     else:
                         relative = args.family_root / ("meshy" if level == 0 else "meshy_lods") / (
@@ -309,10 +329,14 @@ def run(args):
                         if len(nodes) != 1:
                             raise ValueError("Expected one exported Meshy exterior node")
                         node_index, mesh_index = nodes[0]
-                        facts = geometry_contract(source, mesh_index, BUDGETS.get(level), require_exterior=True)
+                        facts = hull_contract(source, mesh_index, family, level, previous_triangles)
+                        original_triangles = source_triangle_count(original_meshy, mesh_index)
                         transform = captured_transform(spec["meshy_transforms"][design])
                         transform = transform @ node_transforms(source.document)[node_index]
                         append_mesh(source, mesh_index, transform, points, faces)
+                    previous_triangles = facts["triangles"]
+                    facts["source_triangles"] = original_triangles
+                    facts["triangle_delta"] = facts["triangles"] - original_triangles
                     mesh_facts["%s_%s_lod%d" % (design, family, level)] = facts
                     # Showroom detail is part of the close hull even when a
                     # racing scene hides it. Validate its delivered bytes too.
@@ -346,6 +370,7 @@ def run(args):
     result = {**matrix_result(rows, selected_keys, complete_keys, failures),
               "samples": rows, "failures": failures, "candidate_asset_sha256": assets,
               "exported_mesh_contracts": mesh_facts,
+              "triangle_budget_scope": "Only Meshy LOD1/2 use the existing 8000/3000 and strictly-decreasing production limits. Authored source/output counts are reported without inventing an absolute threshold.",
               "spec_sha256": SPEC_SHA256, "lod_manifest_sha256": LOD_MANIFEST_SHA256,
               "capture_sha256": spec["capture_sha256"],
               "source_archive_sha256": spec["source_archive_sha256"],

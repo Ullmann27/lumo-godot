@@ -224,6 +224,22 @@ class DriverClearanceExportContracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "triangle budget"):
             gate.geometry_contract(self.candidate(original, part), 0, 3000)
 
+    def test_authored_counts_do_not_inherit_meshy_only_limits(self):
+        original = self.original()
+        part = triangle()
+        part["indices"] *= 3998
+        candidate = self.candidate(original, part)
+        facts = gate.hull_contract(candidate, 0, "authored", 2)
+        self.assertEqual(facts["triangles"], 3998)
+        self.assertIsNone(facts["triangle_budget"])
+        self.assertEqual(facts["budget_scope"], "authored_count_observation_only")
+        with self.assertRaisesRegex(ValueError, "triangle budget"):
+            gate.hull_contract(candidate, 0, "meshy", 2, 8000)
+        smaller = self.candidate(original)
+        with self.assertRaisesRegex(ValueError, "strictly decreasing"):
+            gate.hull_contract(smaller, 0, "meshy", 1, 1)
+        self.assertEqual(gate.hull_contract(smaller, 0, "meshy", 1, 2)["triangles"], 1)
+
     def test_actual_export_attribute_and_index_failures_are_rejected(self):
         original = self.original()
         changes = {

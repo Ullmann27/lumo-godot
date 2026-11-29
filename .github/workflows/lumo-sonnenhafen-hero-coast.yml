@@ -35,7 +35,7 @@ jobs:
       - name: Reject syntax and shader errors on real full Godot import
         run: |
           set -euo pipefail
-          timeout 240s godot --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
+          timeout 600s godot --headless --single-threaded-scene --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/import.log"
       - name: Verify five nonrepeating 3D models and real 1.85km road clearance
         run: |

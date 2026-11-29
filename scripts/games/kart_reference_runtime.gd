@@ -492,8 +492,10 @@ func _measure(game: Variant, delta: float) -> void:
 			var road_distance: float = float(game.previous_road_distance)
 			var factor: float = RULES.speed_factor(world, road_distance)
 			var ramp_height: float = world.ramp_height(road_distance)
+			var gameplay_factor: float = float(game._gameplay_speed_factor())
 			ordinary_sample = factor < 1.001 and absf(float(game.speed) - reference) < reference * 0.015 \
 				and game.boost_time <= 0.0 and game.hit_timer <= 0.0 \
+				and is_equal_approx(gameplay_factor, 1.0) \
 				and absf(float(game.steering)) < 0.04 \
 				and absf(world.frame(road_distance).z.y) < 0.02 and absf(ramp_height) < 0.001
 			# A scalar target can already be back at ordinary speed while tyre
@@ -501,6 +503,8 @@ func _measure(game: Variant, delta: float) -> void:
 			# uninterrupted settling interval; never clamp measured speed to x5.
 			# Authored ramps are separate from the base road frame and cannot
 			# supply a level-road baseline through their extra vertical travel.
+			# Catch-up help and item modifiers can change top speed without a
+			# boost timer. They are not the same kart's unassisted reference.
 			if ordinary_sample:
 				_reference_settle_seconds += delta
 				if _reference_settle_seconds >= REFERENCE_SETTLE_SECONDS:
@@ -513,6 +517,7 @@ func _measure(game: Variant, delta: float) -> void:
 							"vertical_mps": (current.y - previous_sample_position.y) / delta,
 							"ramp_height_m": ramp_height, "ramp_pitch_rad": world.ramp_pitch(road_distance),
 							"boost_seconds": game.boost_time, "hit_seconds": game.hit_timer,
+							"gameplay_speed_factor": gameplay_factor,
 							"steering": game.steering, "position": current,
 							"previous_position": previous_sample_position}
 					measured_normal_mps = maxf(measured_normal_mps, measured)

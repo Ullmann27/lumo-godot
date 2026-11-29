@@ -1,4 +1,8 @@
-# Vier-Auftraege-Abgleich – gemeinsamer Integrationsstand
+# Auftragsabgleich – historischer erster Integrationsstand
+
+Aktuelle Fortsetzung: `FIRST_PASS_FIXES_2.md`. Die vier technischen Arbeitsbereiche
+dieses ersten Berichts belegen keine vier separaten Chats; die nachgeprüfte
+Quellenabdeckung und verbleibende vierte Quelle stehen in `CHAT_SOURCE_COVERAGE.md`.
 
 Stand: 29. November 2026. Dies ist ein pruefbarer Integrationsbericht, keine pauschale Nullerstand- oder Geraetefreigabe.
 

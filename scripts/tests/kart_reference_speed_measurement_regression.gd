@@ -27,6 +27,9 @@ class MeterGame extends RefCounted:
 	var hit_timer: float = 0.0
 	var steering: float = 0.0
 	var airborne: bool = false
+	var gameplay_factor: float = 1.0
+	func _gameplay_speed_factor() -> float:
+		return gameplay_factor
 
 
 func _initialize() -> void:
@@ -72,6 +75,8 @@ func _run() -> void:
 	_check(Engine.get_version_info().string.begins_with("4.6.3"), "Pinned Godot 4.6.3")
 	for step: float in [1.0 / 30.0, 1.0 / 60.0, 1.0 / 120.0, 0.1]:
 		_test_coasting_transient(step)
+		_test_gameplay_modifier(step, 1.01370439433136)
+		_test_gameplay_modifier(step, 0.99)
 	_test_ramp_exclusion()
 	print("[ReferenceSpeedMeasurement] ", "PASS" if failures.is_empty() else "FAIL",
 		" checks=", checks, " failures=", JSON.stringify(failures))
@@ -106,6 +111,34 @@ func _test_coasting_transient(step: float) -> void:
 		"Peak uses measured displacement rather than the target at dt=" + str(step))
 	_check(runtime.measured_peak_ratio >= 4.97 and runtime.measured_peak_ratio <= 5.03,
 		"Settled reference preserves the strict real x5 ratio at dt=" + str(step))
+	fixture.world.free()
+
+
+func _test_gameplay_modifier(step: float, modifier: float) -> void:
+	var fixture: Dictionary = _fixture()
+	var game: MeterGame = fixture.game
+	var runtime: Variant = fixture.runtime
+	var normal: float = game.speed
+	game.gameplay_factor = modifier
+	game.speed = normal * modifier
+	for _tick in range(ceili(2.0 / step)):
+		_advance(fixture, step, game.speed)
+	_check(runtime.measured_normal_mps == 0.0 and runtime._reference_samples == 0,
+		"A gameplay modifier without a boost timer cannot supply the ordinary reference: " + str(modifier) + " dt=" + str(step))
+	game.gameplay_factor = 1.0
+	game.speed = normal
+	for _tick in range(ceili(2.0 / step)):
+		_advance(fixture, step, normal)
+	_check(absf(runtime.measured_normal_mps - normal) < 0.02,
+		"Unassisted real movement supplies the reference after the modifier ends: " + str(modifier) + " dt=" + str(step))
+	game.previous_road_distance = 2100.0
+	runtime.previous_sample_valid = false
+	runtime._measure(game, step)
+	game.speed = normal * 5.0
+	for _tick in range(12):
+		_advance(fixture, step, game.speed)
+	_check(runtime.measured_peak_ratio >= 4.97 and runtime.measured_peak_ratio <= 5.03,
+		"Modifier exclusion keeps the actual x5 quotient strict: " + str(modifier) + " dt=" + str(step))
 	fixture.world.free()
 
 

@@ -1,5 +1,6 @@
 test_actual_export_attribute_and_index_failures_are_rejected (test_driver_clearance_export.DriverClearanceExportContracts.test_actual_export_attribute_and_index_failures_are_rejected) ... ok
 test_actual_export_mutations_to_render_bindings_are_rejected (test_driver_clearance_export.DriverClearanceExportContracts.test_actual_export_mutations_to_render_bindings_are_rejected) ... ok
+test_authored_counts_do_not_inherit_meshy_only_limits (test_driver_clearance_export.DriverClearanceExportContracts.test_authored_counts_do_not_inherit_meshy_only_limits) ... ok
 test_capture_matrix_rejects_duplicate_missing_and_omitted_pose (test_driver_clearance_export.DriverClearanceExportContracts.test_capture_matrix_rejects_duplicate_missing_and_omitted_pose) ... ok
 test_changed_spec_or_lod_manifest_cannot_redefine_provenance (test_driver_clearance_export.DriverClearanceExportContracts.test_changed_spec_or_lod_manifest_cannot_redefine_provenance) ... ok
 test_cli_error_replaces_old_pass_report (test_driver_clearance_export.DriverClearanceExportContracts.test_cli_error_replaces_old_pass_report) ... [DriverClearanceExport] FAIL bad source
@@ -13,6 +14,6 @@ test_subset_and_fleet_only_are_partial_and_nonzero (test_driver_clearance_export
 test_triangle_budget_uses_exported_index_count (test_driver_clearance_export.DriverClearanceExportContracts.test_triangle_budget_uses_exported_index_count) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.026s
+Ran 13 tests in 0.026s
 
 OK

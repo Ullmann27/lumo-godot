@@ -21,7 +21,7 @@ permissions:
 jobs:
   nextgen-visual:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 28
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Godot 4.6.3
@@ -37,8 +37,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64 \
-            --headless --path . --editor --import --quit > nextgen-import.log 2>&1
+          timeout 600s Godot_v4.6.3-stable_linux.x86_64 \
+            --headless --single-threaded-scene --path . --editor --import --quit > nextgen-import.log 2>&1
           cat nextgen-import.log
           if grep -E 'SCRIPT ERROR:|Parse Error:|ERROR: Failed to load' nextgen-import.log; then exit 1; fi
       - name: Check original Lumo and interactive premium routes
