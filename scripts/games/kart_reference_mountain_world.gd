@@ -72,8 +72,12 @@ static func context(data: Dictionary, frame_sampler: Callable = Callable()) -> D
 	var layout: Dictionary = plan(data)
 	if layout.has("error"):
 		return layout
-	var curve: Curve3D = data.curve
-	var length: float = float(data.length)
+	var curve: Curve3D = data.get("curve") as Curve3D
+	if curve == null:
+		return {"error": "Mountain geometry context requires the actual road Curve3D."}
+	var length: float = float(data.get("length", 0.0))
+	if length <= 0.0:
+		return {"error": "Mountain geometry context requires a positive road length."}
 	var samples: Array[Dictionary] = []
 	var bounds := Rect2()
 	var first: bool = true
@@ -548,7 +552,13 @@ static func _waterfall(ctx: Dictionary, root: Node3D, report: Dictionary) -> voi
 static func build(world, data: Dictionary) -> void:
 	if world.has_meta(META):
 		return
-	var ctx: Dictionary = context(data, world.frame)
+	# Reference-course metadata intentionally contains no Resource objects.
+	# Bind its sections to the road already built by this World; keep the
+	# serializable metadata unchanged and use the same frame for tunnel cuts.
+	var geometry_data: Dictionary = data.duplicate(false)
+	geometry_data["curve"] = world.curve
+	geometry_data["length"] = float(world.length)
+	var ctx: Dictionary = context(geometry_data, world.frame)
 	if ctx.has("error"):
 		push_error(str(ctx.error))
 		return
