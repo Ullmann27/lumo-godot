@@ -290,6 +290,7 @@ def export_mesh(obj, original_triangles, original_normals, transform, uv_count, 
     inverse = transform.inverted()
     normal_to_source = transform.to_3x3().transposed()
     groups = defaultdict(lambda: {"rows": [], "indices": [], "unique": {}})
+    repaired_normals = 0
     for face in mesh.loop_triangles:
         material = face.material_index
         points = [mesh.vertices[index].co for index in face.vertices]
@@ -303,10 +304,18 @@ def export_mesh(obj, original_triangles, original_normals, transform, uv_count, 
                 normal = sum((n * weight for n, weight in zip(original_normals[source_face], weights)), Vector()).normalized()
             else:
                 normal = mesh.corner_normals[loop_index].vector.normalized()
-                if normal.length_squared < 0.5:
-                    normal = normal_face
+            # Some original Meshy corners have zero normals. A source lookup
+            # must not bypass the same finite geometric fallback as a new rim.
+            # Positions, UVs and original material/image declarations stay exact.
+            if not np.isfinite(tuple(normal)).all() or normal.length_squared < 0.5:
+                normal = mesh.corner_normals[loop_index].vector.normalized()
+                repaired_normals += 1
+            if not np.isfinite(tuple(normal)).all() or normal.length_squared < 0.5:
+                normal = normal_face
             position = inverse @ point
             normal = (normal_to_source @ normal).normalized()
+            if not np.isfinite(tuple(normal)).all() or normal.length_squared < 0.5:
+                raise ValueError("A delivered surface corner has no valid geometric normal")
             row = tuple(position) + tuple(normal)
             for channel in range(uv_count):
                 row += tuple(mesh.uv_layers[channel].data[loop_index].uv)
@@ -325,8 +334,20 @@ def export_mesh(obj, original_triangles, original_normals, transform, uv_count, 
             attributes["TEXCOORD_%d" % channel] = rows[:, 6 + channel * 2:8 + channel * 2]
         attributes["TANGENT"] = tangents(attributes["POSITION"], attributes["NORMAL"],
                                           attributes["TEXCOORD_0"], group["indices"])
+        for attribute, values in attributes.items():
+            if not np.isfinite(values).all():
+                raise ValueError("Non-finite delivered mesh attribute: " + attribute)
+        normal_lengths = np.linalg.norm(attributes["NORMAL"], axis=1)
+        tangent_lengths = np.linalg.norm(attributes["TANGENT"][:, :3], axis=1)
+        orthogonality = np.abs((attributes["NORMAL"] * attributes["TANGENT"][:, :3]).sum(axis=1))
+        if np.any(np.abs(normal_lengths - 1.0) > 0.0001):
+            raise ValueError("Delivered normals are not unit length")
+        if np.any(np.abs(tangent_lengths - 1.0) > 0.0001) or np.any(orthogonality > 0.0001):
+            raise ValueError("Delivered tangents do not form a valid surface frame")
         output.append({"attributes": attributes, "indices": group["indices"], "material": material})
-    return output
+    return output, {"repaired_source_or_generated_corner_normals": repaired_normals,
+                    "finite_attributes": True, "unit_normals": True,
+                    "unit_orthogonal_tangents": True}
 
 
 def build_mesh(asset, mesh_index, transform, spec, thin_panel):
@@ -368,7 +389,7 @@ def build_mesh(asset, mesh_index, transform, spec, thin_panel):
     before = mesh_topology(obj)
     cutters = prepare_cutters(spec, liner_index + 1)
     after = finish_passage(obj, cutters, liner_index, thin_panel)
-    result = export_mesh(obj, triangles, normals, transform, uv_count, liner_index)
+    result, attribute_report = export_mesh(obj, triangles, normals, transform, uv_count, liner_index)
     original = np.asarray(source_positions)
     generated = np.concatenate([part["attributes"]["POSITION"] for part in result])
     bound_difference = float(max(np.max(np.abs(original.min(axis=0) - generated.min(axis=0))),
@@ -380,6 +401,7 @@ def build_mesh(asset, mesh_index, transform, spec, thin_panel):
     report = {"mesh": mesh_index, "source_triangles": len(triangles),
               "output_triangles": sum(len(part["indices"]) // 3 for part in result),
               "before": before, "after": after, "source_bounds_max_change": bound_difference,
+              "surface_attributes": attribute_report,
               "method": "clipped surface with bounded closed inner panel" if thin_panel else "closed solid difference"}
     bpy.data.objects.remove(obj, do_unlink=True)
     for cutter in cutters:

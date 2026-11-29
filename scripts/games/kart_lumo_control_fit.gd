@@ -3,6 +3,12 @@ extends RefCounted
 ## Solve shoulder/elbow/wrist analytically and approach each grip from behind
 ## the wheel plane. Do not stretch bones, move the chassis or relax contacts.
 
+# Original Lumo's two source sleeves have different bind roll. The measured
+# cuff envelopes require these anatomical forearm/wrist rolls; they are shared
+# by every vehicle, while the live wheel still owns position and approach.
+const FOREARM_ROLL_DEGREES := Vector2(-50.0, -15.0)
+const WRIST_ROLL_DEGREES := Vector2(-20.0, 0.0)
+
 var kart: Node3D
 var adapter: Node3D
 var skeleton: Skeleton3D
@@ -62,7 +68,9 @@ func bind(vehicle: Node3D, visual_adapter: Node3D) -> bool:
 			skeleton.global_basis.orthonormalized() * wrist.basis.orthonormalized())
 		var approach := (in_wheel * wrist_to_hand).normalized()
 		var palm_turn := Basis(Quaternion(approach, Vector3.FORWARD))
-		_wrist_frames.append((palm_turn * in_wheel).orthonormalized())
+		var wrist_frame := (palm_turn * in_wheel).orthonormalized()
+		wrist_frame *= Basis(Vector3.UP, deg_to_rad(WRIST_ROLL_DEGREES[side]))
+		_wrist_frames.append(wrist_frame)
 		# The bend pole stays in the sprung driver's frame, independently of
 		# wheel rotation. Its dimensions come from the real neutral elbow/grip.
 		var elbow := skeleton.to_global(skeleton.get_bone_global_pose(chain[2]).origin)
@@ -131,7 +139,11 @@ func solve(side: int, hand_target: Vector3) -> float:
 	wrist = skeleton.get_bone_global_pose(chain[3])
 	var forearm_turn := Quaternion(
 		(wrist.origin - forearm.origin).normalized(), (wrist_target - forearm.origin).normalized())
-	_set_global_rotation(chain[2], forearm_turn * forearm.basis.get_rotation_quaternion())
+	var forearm_rotation := forearm_turn * forearm.basis.get_rotation_quaternion()
+	# Rotate around the actual bone axis after locating the elbow and wrist.
+	# Endpoints and source lengths stay fixed; sleeve volume clears the rim.
+	forearm_rotation *= Quaternion(Vector3.UP, deg_to_rad(FOREARM_ROLL_DEGREES[side]))
+	_set_global_rotation(chain[2], forearm_rotation)
 	_set_global_rotation(chain[3], wrist_basis.get_rotation_quaternion())
 	var actual := skeleton.to_global(skeleton.get_bone_global_pose(chain[4]).origin)
 	endpoint_errors[side] = actual.distance_to(skeleton.to_global(hand_target))
