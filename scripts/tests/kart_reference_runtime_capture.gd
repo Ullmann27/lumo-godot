@@ -3,6 +3,7 @@ extends SceneTree
 ## Whole-race runs issue steering/brake/gas only. State fixtures are explicitly
 ## placed at an approach once, then run the same physical race controller.
 ## Fixed simulation time and software-rendered captures are NOT device FPS.
+const QUALITY = preload("res://scripts/systems/render/lumo_quality.gd")
 const TRACKS = preload("res://scripts/games/kart_tracks.gd")
 const COURSES = preload("res://scripts/games/kart_reference_courses.gd")
 const RULES = preload("res://scripts/games/kart_reference_rules.gd")
@@ -18,6 +19,7 @@ var game: Variant
 var failures: Array[String] = []
 var reports: Array[Dictionary] = []
 var part: String = "states"
+var graphics_profile: String = "high"
 var selected_legacy_tracks: Array[String] = []
 var legacy_filter_supplied: bool = false
 var output: String = "user://reference_runtime"
@@ -42,6 +44,8 @@ func _initialize() -> void:
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--part="):
 			part = argument.trim_prefix("--part=")
+		elif argument.begins_with("--graphics-profile="):
+			graphics_profile = argument.trim_prefix("--graphics-profile=")
 		elif argument.begins_with("--capture="):
 			output = argument.trim_prefix("--capture=")
 		elif argument.begins_with("--video="):
@@ -61,6 +65,10 @@ func _require(condition: bool, detail: String) -> void:
 
 
 func _run() -> void:
+	_require(graphics_profile in QUALITY.TIERS, "Known explicit graphics profile")
+	if graphics_profile not in QUALITY.TIERS:
+		quit(1)
+		return
 	DirAccess.make_dir_recursive_absolute(output)
 	if not video.is_empty():
 		DirAccess.make_dir_recursive_absolute(video)
@@ -123,7 +131,8 @@ func _run() -> void:
 		"rendering_driver": RenderingServer.get_current_rendering_driver_name(),
 		"adapter": RenderingServer.get_video_adapter_name(), "resolution": [1280, 720],
 		"display_server": DisplayServer.get_name(), "image_capture_available": DisplayServer.get_name() != "headless",
-		"graphics_profile": "high", "capture_camera": "gameplay chase; separately labelled reference and rival review views",
+		"graphics_profile": graphics_profile, "app_graphics_choice": QUALITY.graphics_choice(),
+		"viewport_render_settings": _viewport_render_settings(), "capture_camera": "gameplay chase; separately labelled reference and rival review views",
 		"input_source": "deterministic test driver; no human playtest",
 		"simulation_step_seconds": STEP, "video_fps": VIDEO_FPS,
 		"device_performance_measured": false, "fold7_60fps": "NOT_MEASURED",
@@ -144,8 +153,11 @@ func _run() -> void:
 
 func _start(id: String) -> void:
 	game.race_seed = 20261129
-	game.graphics_profile = "high"
-	game.lightweight = false
+	# App-wide antialiasing and the course geometry must use the same choice.
+	# Merely assigning game.graphics_profile leaves the viewport at its saved tier.
+	QUALITY.set_graphics_choice(graphics_profile, false)
+	game.graphics_profile = graphics_profile
+	game.lightweight = graphics_profile == "low"
 	game._start_selected_race({"mode": "race", "driver": "fox", "kart": "comet", "track": id, "difficulty": "flott"})
 	await process_frame
 	game.countdown = 0.0
@@ -780,6 +792,19 @@ func _has_event(name: String) -> bool:
 	return false
 
 
+func _viewport_render_settings() -> Dictionary:
+	return {
+		"msaa_3d": int(root.msaa_3d),
+		"msaa_3d_enum": "0=disabled, 1=2x, 2=4x, 3=8x",
+		"screen_space_aa_requested": int(root.screen_space_aa),
+		"screen_space_aa_supported_by_renderer": RenderingServer.get_current_rendering_method() != "gl_compatibility",
+		"temporal_aa": root.use_taa,
+		"scaling_3d_mode": int(root.scaling_3d_mode),
+		"scaling_3d_scale": root.scaling_3d_scale,
+		"anisotropic_filtering_level": ProjectSettings.get_setting("rendering/textures/default_filters/anisotropic_filtering_level"),
+	}
+
+
 func _capture(name: String, observation_kind: String = "runtime_pose") -> void:
 	await process_frame
 	if DisplayServer.get_name() == "headless":
@@ -794,7 +819,8 @@ func _capture(name: String, observation_kind: String = "runtime_pose") -> void:
 			"simulated_elapsed": game.elapsed, "road_distance": game.previous_road_distance,
 			"pixels": [picture.get_width(), picture.get_height()],
 			"window_pixels": [root.size.x, root.size.y],
-			"graphics_profile": game.graphics_profile, "low_detail_geometry": game.world.low_detail,
+			"graphics_profile": game.graphics_profile, "app_graphics_choice": QUALITY.graphics_choice(),
+			"viewport_render_settings": _viewport_render_settings(), "low_detail_geometry": game.world.low_detail,
 			"renderer": RenderingServer.get_current_rendering_method(),
 			"draw_calls": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 			"primitives": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),
