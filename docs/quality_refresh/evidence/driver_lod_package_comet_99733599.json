@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_PACKAGE_CONTRACT_PASS",
+  "scope": "selected_designs_only",
+  "manifest": "assets/kart/production/tail_passage/lod_families.json",
+  "manifest_sha256": "b811cee8f61d44e5ee2195a1ecc2aebd0ce51ee27c8eff37a3884dc1e00b66e0",
+  "families": [
+    {
+      "design": "comet",
+      "near_sha256": "d4cddf2d37620c34bec36f0f68a541f3be0fb6b6945d0db2ee29e8464e1e99f1",
+      "near_bytes": 7172216,
+      "near_triangles": 38450,
+      "embedded_image_sha256": [
+        "a935390c5197e92790198f00fe3e18633c20e921ee83476a4643310ed237e06b"
+      ],
+      "material_slots": [
+        0,
+        1
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "path": "assets/kart/production/tail_passage/lods/comet_lod1.glb",
+          "sha256": "e80059e0a34593c2d346bdc1f19573f965067a0d014ff174182a443b669619a0",
+          "bytes": 3754492,
+          "triangles": 37720
+        },
+        {
+          "level": 2,
+          "path": "assets/kart/production/tail_passage/lods/comet_lod2.glb",
+          "sha256": "fb5caaae4b30d2fb25ae32bddc498cc1bcd569f065e164ccd493b4251437f22f",
+          "bytes": 3082536,
+          "triangles": 33424
+        }
+      ]
+    }
+  ],
+  "engine_import_verified": false,
+  "live_material_binding_verified": false,
+  "driver_clearance_verified": false,
+  "visual_acceptance": false,
+  "device_performance_measured": false
+}
