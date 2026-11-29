@@ -8,6 +8,9 @@ var course: Dictionary = {}
 var shark: Node3D
 var shark_mouth: Node3D
 var shark_jaw: Node3D
+var warning_fin: MeshInstance3D
+var shark_signal: Label3D
+var splash_rings: Array[MeshInstance3D] = []
 var signals: Array[Label3D] = []
 var jets: Array[MeshInstance3D] = []
 var target_marker: Node3D
@@ -95,8 +98,8 @@ func _build_water() -> void:
 		# allocation. The active mesh and its contact window share water_state.
 		var stream := MeshInstance3D.new()
 		var mesh := CylinderMesh.new()
-		mesh.top_radius = 0.30
-		mesh.bottom_radius = 0.62
+		mesh.top_radius = 1.80
+		mesh.bottom_radius = 2.20
 		mesh.height = 4.6
 		mesh.radial_segments = 12
 		stream.mesh = mesh
@@ -105,6 +108,7 @@ func _build_water() -> void:
 		material.roughness = 0.08
 		stream.material_override = material
 		stream.transform = Transform3D(basis, world.position_at(plane, lane) + basis.y * 2.3)
+		stream.scale.z = 0.32
 		add_child(stream)
 		jets.append(stream)
 
@@ -148,6 +152,35 @@ func _build_shark() -> void:
 		_sphere(shark, Vector3(side * 1.48, 2.2, 0.87), Vector3(0.72, 0.94, 0.58), Color("fffbea"))
 		_sphere(shark, Vector3(side * 1.48, 2.22, 1.14), Vector3(0.34, 0.52, 0.22), Color("182b46"))
 		_sphere(shark, Vector3(side * 1.42, 2.37, 1.25), Vector3(0.13, 0.15, 0.06), Color.WHITE)
+	# The warning fin actually disturbs the same water from which the shark
+	# leaps. It is separate from the hidden submerged body, never a hitbox.
+	warning_fin = MeshInstance3D.new()
+	var fin := SurfaceTool.new()
+	fin.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var vertices: Array[Vector3] = [Vector3(-0.16, 0, 1.1), Vector3(0.16, 0, 1.1),
+		Vector3(-0.10, 1.7, -0.5), Vector3(0.10, 1.7, -0.5), Vector3(-0.16, 0, -1.5), Vector3(0.16, 0, -1.5)]
+	for index: int in [0,2,4, 1,5,3, 0,1,3, 0,3,2, 2,3,5, 2,5,4, 4,5,1, 4,1,0]:
+		fin.add_vertex(vertices[index])
+	fin.generate_normals()
+	warning_fin.mesh = fin.commit()
+	warning_fin.material_override = _material(Color("2f71ab"))
+	add_child(warning_fin)
+	var bay: Dictionary = course.shark_bay
+	var cue_distance: float = float(bay.take_off) - 13.0
+	shark_signal = _label(self, "SPRUNG FENSTER", world.position_at(cue_distance, 7.8) + Vector3.UP * 3.6, 0.026)
+	shark_signal.basis = world.frame(cue_distance)
+	for index in range(3):
+		var ring := MeshInstance3D.new()
+		var shape := TorusMesh.new()
+		shape.inner_radius = 1.8 + index * 1.1
+		shape.outer_radius = shape.inner_radius + 0.11
+		shape.rings = 32
+		shape.ring_segments = 6
+		ring.mesh = shape
+		ring.material_override = _material(Color("cdf6f1"))
+		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(ring)
+		splash_rings.append(ring)
 
 
 func _build_target() -> void:
@@ -177,8 +210,9 @@ func _shark_transform(seconds: float) -> Transform3D:
 	var d: float = float(bay.get("attack_distance", bay.get("ring_distance", 0.0)))
 	var basis: Basis = world.frame(d)
 	var state: Dictionary = RULES.shark_state(bay, seconds)
-	var height: float = lerpf(-6.0, float(bay.get("attack_height", 7.0)), float(state.rise))
-	return Transform3D(basis, world.position_at(d) + Vector3.UP * height)
+	var at: Vector3 = world.position_at(d)
+	at.y = lerpf(-7.3, at.y + float(bay.get("attack_height", 7.0)), float(state.rise))
+	return Transform3D(basis, at)
 
 
 func _mouth_at(seconds: float) -> Vector3:
@@ -198,7 +232,9 @@ func advance_race(game: Variant, delta: float) -> void:
 	_update_water_visuals(seconds)
 	if is_instance_valid(shark):
 		shark.transform = _shark_transform(seconds)
-		shark_jaw.rotation.x = float(RULES.shark_state(course.shark_bay, seconds).jaw) * 0.20
+		var state: Dictionary = RULES.shark_state(course.shark_bay, seconds)
+		shark_jaw.rotation.x = float(state.jaw) * 0.20
+		_update_shark_cues(seconds, state)
 	_update_prediction(game)
 	if not game.racing or game.finished:
 		_previous(game)
@@ -235,6 +271,22 @@ func _update_water_visuals(seconds: float) -> void:
 		jets[index].visible = bool(state.active)
 
 
+func _update_shark_cues(seconds: float, state: Dictionary) -> void:
+	var at: Vector3 = world.position_at(float(course.shark_bay.attack_distance))
+	at.y = -2.45
+	var frame: Basis = world.frame(float(course.shark_bay.attack_distance))
+	warning_fin.transform = Transform3D(frame, at + frame.x * sin(seconds * 1.7) * 1.3)
+	warning_fin.visible = str(state.phase) in ["prepare", "warning"]
+	shark_signal.text = "! HAI BEREIT" if str(state.phase) == "warning" else ("× HAI SPRINGT" if bool(state.active) else "↓ FENSTER PRÜFEN")
+	shark_signal.modulate = Color("ffca56") if str(state.phase) == "warning" else (Color("ff5656") if bool(state.active) else Color("75efcf"))
+	for index in range(splash_rings.size()):
+		var wave: MeshInstance3D = splash_rings[index]
+		wave.position = at + Vector3.UP * (0.025 * index)
+		var pulse: float = fposmod(seconds * (1.8 if bool(state.active) else 0.65) + index * 0.24, 1.0)
+		wave.scale = Vector3.ONE * (0.75 + pulse * (1.6 if bool(state.active) else 0.55))
+		wave.visible = str(state.phase) != "rest"
+
+
 func _check_actor(game: Variant, index: int, actor: Node3D, progress: float) -> void:
 	var seconds: float = float(game.elapsed)
 	var at: Vector3 = actor.position + Vector3.UP * 0.8
@@ -244,11 +296,20 @@ func _check_actor(game: Variant, index: int, actor: Node3D, progress: float) -> 
 		return
 	var water: Dictionary = course.get("water_window", {})
 	if not water.is_empty() and local >= float(water.start) and local <= float(water.end):
-		var road: Dictionary = world.sample_road(actor.position, local)
-		var lane: int = RULES.water_lane(world, local, float(road.lateral))
-		var phase: Dictionary = RULES.water_state(water, seconds, lane)
 		var plane: float = float(water.get("plane", (float(water.start) + float(water.end)) * 0.5))
-		if absf(local - plane) < 1.8 and bool(phase.active):
+		var basis: Basis = world.frame(plane)
+		var hit_lane: int = -1
+		for lane_index in range(3):
+			var phase: Dictionary = RULES.water_state(water, seconds, lane_index)
+			if not bool(phase.active):
+				continue
+			var side: float = (float(lane_index) - 1.0) * world.road_width_at(plane) / 3.0
+			var centre: Vector3 = world.position_at(plane, side) + basis.y * 2.3
+			if RULES.swept_contact(basis.inverse() * previous, basis.inverse() * at,
+				basis.inverse() * centre, basis.inverse() * centre, Vector3(2.2, 2.3, 0.70) + Vector3.ONE * RULES.CONTACT_RADIUS):
+				hit_lane = lane_index
+				break
+		if hit_lane >= 0:
 			contact_cooldowns[index] = seconds + 1.4
 			if index == -1:
 				game.speed *= 0.68
@@ -258,7 +319,7 @@ func _check_actor(game: Variant, index: int, actor: Node3D, progress: float) -> 
 				game._sound_effect("collision")
 			else:
 				game.opponent_stuns[index] = maxf(float(game.opponent_stuns[index]), 0.45)
-			evidence.append({"event": "water_contact", "actor": index, "time": seconds, "lane": lane})
+			evidence.append({"event": "water_contact", "actor": index, "time": seconds, "lane": hit_lane})
 	var bay: Dictionary = course.get("shark_bay", {})
 	if bay.is_empty() or not is_instance_valid(shark):
 		return

@@ -30,7 +30,11 @@ func _run() -> void:
 		print("REFERENCE_ENVIRONMENT ", JSON.stringify(entry))
 		world.queue_free()
 		await process_frame
-	report.passed = not failed
+	# Godot may continue after errors in lazily used preloads. Only the outer
+	# strict log scanner can promote this builder result to acceptance.
+	report.builder_checks_passed = not failed
+	report.accepted = false
+	report.status = "PENDING_STRICT_ERROR_SCAN"
 	var file := FileAccess.open("res://docs/quality_refresh/evidence/environment_build.json", FileAccess.WRITE)
 	if file != null:
 		file.store_string(JSON.stringify(report, "\t"))

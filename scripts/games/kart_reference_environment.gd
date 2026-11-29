@@ -314,7 +314,8 @@ static func _apex(world, data: Dictionary) -> void:
 	for point in world.curve.get_baked_points():
 		bounds = AABB(point, Vector3.ZERO) if first else bounds.expand(point)
 		first = false
-	_water(world, Vector3(bounds.get_center().x, -2.5, bounds.get_center().z),
+	var sea: float = float(data.sea_level)
+	_water(world, Vector3(bounds.get_center().x, sea, bounds.get_center().z),
 		Vector2(bounds.size.x + 1200.0, bounds.size.z + 1200.0), "LagoonSea")
 	for index in range(ceili(float(world.length) / (30.0 if world.low_detail else 21.0))):
 		var d: float = float(index) * (30.0 if world.low_detail else 21.0)
@@ -323,8 +324,8 @@ static func _apex(world, data: Dictionary) -> void:
 		var half: float = world.road_width_at(d) * 0.5
 		for side: float in [-1.0, 1.0]:
 			var base: Vector3 = world.position_at(d, side * (half - 0.3))
-			var height: float = maxf(base.y + 2.5, 1.0)
-			world._prop("box", Vector3(base.x, -2.5 + height * 0.5, base.z), Vector3(2.1, height, 2.5), STONE)
+			var height: float = maxf(base.y - sea, 1.0)
+			world._prop("box", Vector3(base.x, sea + height * 0.5, base.z), Vector3(2.1, height, 2.5), STONE)
 			world._prop("box", base - Vector3.UP * 0.65, Vector3(4.1, 1.1, 3.6), Color("d9cdb5"), world.frame(d))
 		if index % 2 == 0:
 			var side: float = -1.0 if index % 4 == 0 else 1.0
@@ -571,6 +572,31 @@ static func _tunnel(world, zone: Dictionary, mine: bool) -> void:
 			_lantern(world, base + basis.y * 3.7, basis, 0.8)
 		world._prop("box", world.position_at(d) + basis.y * height * 0.84,
 			Vector3(half * 2.0 + 0.6, 0.55, 0.7), WOOD if mine else STONE, basis)
+	if not mine and str(zone.get("kind", "")) == "waterfall":
+		_wet_gallery_lane(world, zone)
+
+
+static func _wet_gallery_lane(world, zone: Dictionary) -> void:
+	var begin: float = float(zone.start)
+	var end: float = float(zone.end)
+	var surface := _new_surface()
+	var count: int = ceili((end - begin) / 3.0)
+	for i in range(count):
+		var a: float = lerpf(begin, end, float(i) / count)
+		var b: float = lerpf(begin, end, float(i + 1) / count)
+		# The persistent grip rule uses exactly lateral < 1m in this tunnel.
+		_strip(world, surface, a, b, -world.road_width_at(a) * 0.5 + 0.34, 1.0,
+			-world.road_width_at(b) * 0.5 + 0.34, 1.0, 0.024)
+	var material := ShaderMaterial.new()
+	material.shader = ASPHALT
+	material.set_shader_parameter("road_tint", Color("304651"))
+	material.set_shader_parameter("road_gloss", 0.82)
+	material.set_shader_parameter("wetness", 0.92)
+	material.set_shader_parameter("road_detail", 0.38 if world.low_detail else 0.72)
+	material.set_shader_parameter("surface_grit", 0.0 if world.low_detail else 0.35)
+	material.set_shader_parameter("edge_energy", 0.0)
+	_mesh(world, "WaterfallWetDrivingStrip", surface, material)
+	_gate(world, begin - 35.0, "WASSERFALL · LINKE SPUR NASS", GOLD, 9.0)
 
 
 static func _waterfall(world, d: float, side: float, height: float) -> void:

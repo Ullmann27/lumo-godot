@@ -109,6 +109,8 @@ func build(
 		remove_child(child)
 		child.queue_free()
 	groups.clear()
+	if has_meta(&"catalog_quality_pass"):
+		remove_meta(&"catalog_quality_pass")
 	if has_meta(REFERENCES.META):
 		remove_meta(REFERENCES.META)
 	set_meta(TRACK_PIECES.PIECES_META, [])
@@ -393,6 +395,8 @@ func frame(distance: float) -> Basis:
 	var weight := bank_weight(distance)
 	var roll := lerpf(clampf(-bend * 0.68, -0.14, 0.14),
 		clampf(bend * THRILLS.BANK_GAIN, -THRILLS.BANK_LIMIT, THRILLS.BANK_LIMIT), weight)
+	if REFERENCES.has(track_id):
+		roll += REFERENCES.bank_angle(track_id, distance, bend)
 	return Basis(right, up, -ahead).rotated(ahead, roll)
 
 
@@ -612,9 +616,9 @@ func reset_transform(distance: float, lateral: float = 0.0) -> Transform3D:
 
 ## Query the real hollow tunnel proxy using the race's existing road coordinate space.
 ## Player origin is at the feet: radius 0.85 m, total capsule height 2.0 m, centre +1 m.
-func resolve_tunnel_motion(from: Vector3, desired: Vector3) -> Dictionary:
+func resolve_tunnel_motion(from: Vector3, desired: Vector3, hint: float = -1.0) -> Dictionary:
 	if REFERENCES.has(track_id):
-		return preload("res://scripts/games/kart_reference_rules.gd").constrain_motion(self, from, desired)
+		return preload("res://scripts/games/kart_reference_rules.gd").constrain_motion(self, from, desired, 0.85, 2.0, true, hint)
 	if track_id == GARDEN.ID:
 		return GARDEN.resolve_motion(self, from, desired)
 	if SIGNATURE.has(track_id):
@@ -624,9 +628,9 @@ func resolve_tunnel_motion(from: Vector3, desired: Vector3) -> Dictionary:
 	return production_tunnels.resolve_motion(from, desired)
 
 
-func clip_tunnel_camera(anchor: Vector3, desired: Vector3) -> Vector3:
+func clip_tunnel_camera(anchor: Vector3, desired: Vector3, hint: float = -1.0) -> Vector3:
 	if REFERENCES.has(track_id):
-		return preload("res://scripts/games/kart_reference_rules.gd").camera_position(self, anchor, desired)
+		return preload("res://scripts/games/kart_reference_rules.gd").camera_position(self, anchor, desired, hint)
 	if track_id == JUNGLE.ID:
 		return JUNGLE.clip_camera(self, anchor, desired)
 	if track_id == GARDEN.ID:

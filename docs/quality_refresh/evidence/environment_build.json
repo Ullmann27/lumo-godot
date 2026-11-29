@@ -1,0 +1,47 @@
+{
+  "date_utc": "2026-11-29T15:44:58",
+  "engine": {
+    "build": "official",
+    "hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+    "hex": 263683,
+    "major": 4,
+    "minor": 6,
+    "patch": 3,
+    "status": "stable",
+    "string": "4.6.3-stable (official)",
+    "timestamp": 0
+  },
+  "played_lap": false,
+  "renderer": "headless",
+  "tracks": [
+    {
+      "build_ms": 254,
+      "built": true,
+      "colliders": 48,
+      "decorations": 4784,
+      "id": "apex_lagune",
+      "instance_batches": 458,
+      "length_m": 3558.02978515625,
+      "mesh_instances": 203
+    },
+    {
+      "build_ms": 348,
+      "built": true,
+      "colliders": 79,
+      "decorations": 4405,
+      "id": "tiefenrausch",
+      "instance_batches": 451,
+      "length_m": 6181.00634765625,
+      "mesh_instances": 277
+    }
+  ],
+  "visual_acceptance": false,
+  "builder_checks_passed": true,
+  "accepted": false,
+  "status": "NOT_ACCEPTED_DUE_TO_IMPORT_ERRORS",
+  "observed_errors": [
+    "harbor_pavilion/*.glb imports missing at preload",
+    "cavern/mineral_kit/*.glb imports missing at preload",
+    "Dependent script compile errors emitted before builder execution"
+  ]
+}

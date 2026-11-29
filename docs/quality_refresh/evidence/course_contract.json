@@ -19,13 +19,13 @@
 		"wolkensturm_3300",
 		"kristallflut_2800"
 	],
-	"checks": 1070,
+	"checks": 1080,
 	"clearance": [
 		{
 			"excluded_nearby_route_m": 64.0,
 			"id": "apex_lagune",
 			"loop_geometry_included": false,
-			"minimum_margin_m": 32.2414461704808,
+			"minimum_margin_m": 32.2414558275994,
 			"pair_m": [
 				114.0,
 				180.0
@@ -62,52 +62,60 @@
 					"ref": "04"
 				},
 				{
-					"distance": 1202.26794405958,
+					"distance": 1203.60448117656,
 					"ref": "05"
 				},
 				{
-					"distance": 1378.2698564158,
+					"distance": 1379.62028058629,
 					"ref": "06"
 				},
 				{
-					"distance": 1408.2698564158,
+					"distance": 1409.62028058629,
 					"ref": "07"
 				}
 			],
 			"checkpoints": [
 				0.0,
-				444.753723144531,
-				889.507446289062,
-				1334.26116943359,
-				1779.01489257812,
-				2223.76861572266,
-				2668.52233886719,
-				3113.27606201172
+				444.929138183594,
+				889.858276367188,
+				1334.78741455078,
+				1779.71655273438,
+				2224.64569091797,
+				2669.57482910156,
+				3114.50396728516
 			],
 			"fork": {
 				"divider": 0.8,
-				"end": 2201.43956319728,
+				"end": 2202.82588521876,
 				"fast_lane": -5.2,
 				"safe_lane": 5.2,
-				"start": 1951.43956319728,
+				"start": 1952.82588521876,
 				"width": 22.0
 			},
 			"id": "apex_lagune",
-			"length": 3558.02978515625,
+			"length": 3559.43310546875,
 			"loop": {
 
+			},
+			"position_review": {
+				"bridge_descent_max_grade": 0.147074581931437,
+				"bridge_y": 28.0000038146973,
+				"ring_center_y": 12.2,
+				"sea_level_y": -2.5,
+				"shark_takeoff_road_y": 5.0,
+				"water_road_y": 5.0
 			},
 			"precision_jump": {
 				"angle": 0.218668945873942,
 				"flight_gravity": 18.0,
-				"gap_end": 1420.2698564158,
-				"gap_start": 1390.4198564158,
+				"gap_end": 1421.62028058629,
+				"gap_start": 1391.77028058629,
 				"height": 4.0,
 				"id": "shark_bay",
 				"landing_half_width": 6.0,
 				"landing_max": 62.0,
 				"landing_min": 30.0,
-				"landing_road_end": 1482.2698564158,
+				"landing_road_end": 1483.62028058629,
 				"landing_slope": 0.0,
 				"length": 18.0,
 				"lift_bonus": 0.0,
@@ -116,10 +124,11 @@
 				"profile": "linear",
 				"rival_speed": 36.9100067215763,
 				"spatial_jump": true,
-				"start": 1372.2698564158,
-				"take_off": 1390.2698564158
+				"start": 1373.62028058629,
+				"take_off": 1391.62028058629
 			},
 			"revision": "20261129-r1",
+			"sea_level": -2.5,
 			"sections": [
 				{
 					"choice": "Früher eng oder später mit weitem Ausgang.",
@@ -168,8 +177,8 @@
 				},
 				{
 					"choice": "Weite stabile Linie oder später enger Scheitel.",
-					"end": 1184.26794405958,
-					"estimated_seconds": "(12.84904, 9.63678, 7.709424)",
+					"end": 1185.60448117656,
+					"estimated_seconds": "(12.89359, 9.670194, 7.736155)",
 					"failure": "Kurvenausgang erfordert zusätzliches Bremsen.",
 					"id": "bridge",
 					"name": "Panorama-Viadukt",
@@ -183,52 +192,52 @@
 				},
 				{
 					"choice": "Sichere Spur halten oder kurz vor dem Tor wechseln.",
-					"end": 1344.2698564158,
-					"estimated_seconds": "(6.400076, 4.444498, 3.478302)",
+					"end": 1345.62028058629,
+					"estimated_seconds": "(6.400632, 4.444883, 3.478604)",
 					"failure": "Wasserstoß bremst kurz und spritzt sichtbar.",
 					"id": "water",
 					"name": "Wasserfenster",
 					"preview": "X, Pfeil, Warnzeichen und Pumpensignal.",
 					"reference": "05",
 					"speeds_mps": "(25.0, 36.0, 46.0)",
-					"start": 1184.26794405958,
+					"start": 1185.60448117656,
 					"success": "Trockene Durchfahrt erhält das Tempo.",
 					"task": "Die angekündigte freie Spur wählen.",
 					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
 				},
 				{
 					"choice": "Den sicheren Zyklus nutzen oder am Rampenvorplatz warten.",
-					"end": 1544.2711194377,
-					"estimated_seconds": "(8.000051, 5.555591, 4.545483)",
+					"end": 1545.62193044218,
+					"estimated_seconds": "(8.000066, 5.555602, 4.545492)",
 					"failure": "Sichtbarer Haikontakt mit sicherer Rücksetzung hinter der Bucht.",
 					"id": "shark",
 					"name": "Feuerring und Haibucht",
 					"preview": "Flosse, Wasserbewegung, Warnlicht und sichtbare Landung.",
 					"reference": "06/07",
 					"speeds_mps": "(25.0, 36.0, 44.0)",
-					"start": 1344.2698564158,
+					"start": 1345.62028058629,
 					"success": "Ring durchqueren, Hai passieren und aufsetzen.",
 					"task": "Tempo, Anfahrt und Haizyklus abstimmen.",
 					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
 				},
 				{
 					"choice": "Innen mit Bremspunkt, außen mit größerer Reserve.",
-					"end": 2231.43956319728,
-					"estimated_seconds": "(24.54173, 17.6197, 14.31601)",
+					"end": 2232.82588521876,
+					"estimated_seconds": "(24.543, 17.62062, 14.31675)",
 					"failure": "Fehler kosten den Vorteil; keine Sackgasse.",
 					"id": "harbor",
 					"name": "Hafenverzweigung",
 					"preview": "Richtungszeichen und sichtbarer gemeinsamer Ausgang.",
 					"reference": "08",
 					"speeds_mps": "(28.0, 39.0, 48.0)",
-					"start": 1544.2711194377,
+					"start": 1545.62193044218,
 					"success": "Verdienter Zeitvorteil durch saubere Linie.",
 					"task": "Kürzere enge Innenroute gegen breitere Außenroute abwägen.",
 					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
 				},
 				{
 					"choice": "Innen kürzer und nass, außen trockener.",
-					"end": 2833.03909369196,
+					"end": 2834.42541571344,
 					"estimated_seconds": "(18.79999, 14.3238, 11.79607)",
 					"failure": "Überlenken vergrößert den Drift.",
 					"id": "falls",
@@ -236,14 +245,14 @@
 					"preview": "Helle Fahrbahnkanten, Tropfenschimmer, beleuchtetes Tunnelende.",
 					"reference": "09",
 					"speeds_mps": "(32.0, 42.0, 51.0)",
-					"start": 2231.43956319728,
+					"start": 2232.82588521876,
 					"success": "Ruhige Lenkung bewahrt Traktion.",
 					"task": "Nasse Bereiche und weite Wechselkurven lesen.",
 					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
 				},
 				{
 					"choice": "Später Drift oder sichere Außenlinie.",
-					"end": 3404.46816470968,
+					"end": 3405.85448673116,
 					"estimated_seconds": "(19.70445, 14.28573, 11.66182)",
 					"failure": "Fehler kosten Zeit, kein unlesbarer letzter Angriff.",
 					"id": "stadium",
@@ -251,22 +260,22 @@
 					"preview": "Tribünen und weit sichtbare Zielgerade.",
 					"reference": "10",
 					"speeds_mps": "(29.0, 40.0, 49.0)",
-					"start": 2833.03909369196,
+					"start": 2834.42541571344,
 					"success": "Ziel mit kontrolliertem Endspurt.",
 					"task": "Letzten Rhythmuswechsel vor der Zielkurve meistern.",
 					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
 				},
 				{
 					"choice": "Windschatten oder freie Linie.",
-					"end": 3558.02978515625,
-					"estimated_seconds": "(5.484344, 3.839041, 3.071232)",
+					"end": 3559.43310546875,
+					"estimated_seconds": "(5.484951, 3.839465, 3.071572)",
 					"failure": "Kein neues Hindernis in der Ziellinie.",
 					"id": "finish",
 					"name": "Kurze Zielpassage",
 					"preview": "Zielbogen und Start-/Ziellinie.",
 					"reference": "10",
 					"speeds_mps": "(28.0, 40.0, 50.0)",
-					"start": 3404.46816470968,
+					"start": 3405.85448673116,
 					"success": "Saubere Runde und Checkpoints.",
 					"task": "Kurvenausgang öffnen und beschleunigen.",
 					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
@@ -282,29 +291,29 @@
 				689.729358925806,
 				798.796748141414,
 				937.684612898209,
-				1027.69630956266,
-				1184.26794405958,
-				1344.2698564158,
-				1544.2711194377,
-				1712.75349566556,
-				1832.75950895427,
-				1971.43956319728,
-				2833.03909369196,
-				2986.59904064858,
-				3404.46816470968,
-				3558.02978515625
+				1027.71016735096,
+				1185.60448117656,
+				1345.62028058629,
+				1545.62193044218,
+				1714.14194682954,
+				1834.14583097576,
+				1972.82588521876,
+				2834.42541571344,
+				2987.98536267007,
+				3405.85448673116,
+				3559.43310546875
 			],
 			"shark_bay": {
 				"active": 1.0,
 				"active_s": 1.0,
-				"attack_distance": 1414.2698564158,
+				"attack_distance": 1415.62028058629,
 				"attack_height": 4.7,
 				"attack_phase": 3.0,
 				"cycle": 7.2,
 				"cycle_seconds": 7.2,
-				"end": 1480.2698564158,
-				"gap_end": 1420.2698564158,
-				"gap_start": 1390.4698564158,
+				"end": 1481.62028058629,
+				"gap_end": 1421.62028058629,
+				"gap_start": 1391.82028058629,
 				"landing_max": 62.0,
 				"landing_min": 30.0,
 				"prepare_s": 1.3,
@@ -313,45 +322,46 @@
 					"06",
 					"07"
 				],
-				"respawn": 1470.2698564158,
-				"ring_distance": 1412.2698564158,
+				"respawn": 1471.62028058629,
+				"ring_distance": 1413.62028058629,
 				"ring_height": 7.2,
 				"ring_radius": 5.0,
-				"start": 1300.2698564158,
-				"take_off": 1390.2698564158,
+				"sea_level": -2.5,
+				"start": 1301.62028058629,
+				"take_off": 1391.62028058629,
 				"warn": 1.7,
 				"warn_s": 1.7,
-				"warning_start": 1300.2698564158
+				"warning_start": 1301.62028058629
 			},
 			"speed_zone": {
 
 			},
 			"tunnels": [
 				{
-					"end": 2803.03909369196,
+					"end": 2804.42541571344,
 					"height": 12.0,
 					"kind": "waterfall",
-					"start": 2271.43956319728
+					"start": 2272.82588521876
 				}
 			],
 			"water_window": {
 				"active": 1.7,
 				"active_s": 1.7,
 				"cycle": 7.2,
-				"end": 1268.26794405958,
+				"end": 1269.60448117656,
 				"lane_centres": [
 					-4.5,
 					0.0,
 					4.5
 				],
 				"period": 7.2,
-				"plane": 1238.26794405958,
+				"plane": 1239.60448117656,
 				"recover_s": 1.0,
-				"respawn": 1202.26794405958,
-				"start": 1214.26794405958,
+				"respawn": 1203.60448117656,
+				"start": 1215.60448117656,
 				"warn": 1.5,
 				"warn_s": 1.5,
-				"warning_start": 1134.26794405958
+				"warning_start": 1135.60448117656
 			},
 			"width_keys": [
 				[
@@ -367,47 +377,47 @@
 					14.0
 				],
 				[
-					1184.26794405958,
+					1185.60448117656,
 					15.0
 				],
 				[
-					1214.26794405958,
+					1215.60448117656,
 					16.0
 				],
 				[
-					1304.26794405958,
+					1305.60448117656,
 					16.0
 				],
 				[
-					1365.2698564158,
+					1366.62028058629,
 					14.0
 				],
 				[
-					1594.2711194377,
+					1595.62193044218,
 					14.0
 				],
 				[
-					1951.43956319728,
+					1952.82588521876,
 					22.0
 				],
 				[
-					2201.43956319728,
+					2202.82588521876,
 					22.0
 				],
 				[
-					2261.43956319728,
+					2262.82588521876,
 					15.0
 				],
 				[
-					2833.03909369196,
+					2834.42541571344,
 					15.0
 				],
 				[
-					3404.46816470968,
+					3405.85448673116,
 					17.0
 				],
 				[
-					3558.02978515625,
+					3559.43310546875,
 					17.0
 				]
 			]
@@ -717,7 +727,7 @@
 			]
 		}
 	],
-	"date_utc": "2026-11-29T15:36:21",
+	"date_utc": "2026-11-29T15:49:53",
 	"device_test": false,
 	"engine": {
 		"build": "official",

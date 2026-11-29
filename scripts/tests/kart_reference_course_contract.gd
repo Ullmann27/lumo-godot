@@ -37,11 +37,36 @@ func _initialize() -> void:
 			var d: float = float(i) * 10.0
 			_check(COURSES.width_at(id, d) >= 13.9, id + ": driving width at %.0f m" % d)
 		_road_clearance(id, data, curve)
+		var e: Array = data.segment_ends
+		var bank_metre: float = float(e[8]) - 40.0 if id == "apex_lagune" else (float(e[3]) + float(e[4])) * 0.5
+		var ahead: Vector3 = (curve.sample_baked(bank_metre + 0.5, true) - curve.sample_baked(bank_metre, true)).normalized()
+		var next_ahead: Vector3 = (curve.sample_baked(bank_metre + 5.5, true) - curve.sample_baked(bank_metre + 5.0, true)).normalized()
+		var bend: float = ahead.cross(Vector3.UP).normalized().dot(next_ahead - ahead)
+		var roll: float = clampf(-bend * 0.68, -0.14, 0.14) + COURSES.bank_angle(id, bank_metre, bend)
+		_check(absf(rad_to_deg(roll)) > (19.0 if id == "apex_lagune" else 7.0), id + ": authored bank visible")
+		_check(signf(roll) == signf(bend), id + ": outer edge rises in banked curve")
+		_check(COURSES.bank_angle(id, float(data.precision_jump.take_off), bend) == 0.0, id + ": jump launch unbanked")
 		var jump: Dictionary = data.precision_jump
 		_check(float(jump.gap_end) > float(jump.take_off) + 20.0, id + ": open jump gap")
 		_check(float(jump.landing_max) > float(jump.landing_min) + 20.0, id + ": readable landing zone")
 		_check(float(jump.rival_speed) > 15.0, id + ": nonzero computed rival launch speed")
 		_check(bool(jump.spatial_jump), id + ": full spatial jump path enabled")
+		if id == "apex_lagune":
+			var water_y: float = curve.sample_baked(float(data.water_window.plane), true).y
+			var bay_y: float = curve.sample_baked(float(jump.take_off), true).y
+			var bridge_y: float = curve.sample_baked(float(e[8]) + 30.0, true).y
+			var steepest: float = 0.0
+			for sample in range(ceili((float(e[10]) - float(e[9])) / 2.0)):
+				var d: float = float(e[9]) + sample * 2.0
+				var direction: Vector3 = curve.sample_baked(d + 2.0, true) - curve.sample_baked(d, true)
+				steepest = maxf(steepest, absf(direction.y) / maxf(Vector2(direction.x, direction.z).length(), 0.001))
+			_check(absf(water_y - 5.0) < 0.05, "apex: water road really at 5m")
+			_check(absf(bay_y - 5.0) < 0.05, "apex: shark bay really at 5m")
+			_check(absf(bridge_y - 28.0) < 0.1, "apex: high bridge retained")
+			_check(steepest < 0.16, "apex: descent no steeper than 16 percent")
+			data.position_review = {"sea_level_y": data.sea_level, "water_road_y": water_y,
+				"shark_takeoff_road_y": bay_y, "bridge_y": bridge_y, "bridge_descent_max_grade": steepest,
+				"ring_center_y": curve.sample_baked(float(data.shark_bay.ring_distance), true).y + float(data.shark_bay.ring_height)}
 		if id == "tiefenrausch":
 			var loop: Dictionary = data.loop
 			var basis_start: Vector3 = curve.sample_baked(float(loop.start) + 5.0, true) - curve.sample_baked(float(loop.start), true)

@@ -120,10 +120,12 @@ func _drive_pose(kart: Node3D, phase: String) -> void:
 	for frame: int in range(36):
 		if phase == "landing" and frame == 22:
 			kart.set_driver_runtime_state(false, false, false)
+		if phase == "hit" and frame == 28:
+			# Hits are edge-triggered. Reasserting an already true flag would
+			# capture a recovered pose after the first reaction had decayed.
+			kart.set_driver_runtime_state(false, false, false)
+			kart.set_driver_runtime_state(false, true, false)
 		kart._process(1.0 / 60.0)
-	if phase == "hit":
-		kart.set_driver_runtime_state(false, true, false)
-		kart._process(1.0 / 30.0)
 
 
 func _capture(kart: Node3D, design: String, phase: String, level: int) -> void:
@@ -132,8 +134,18 @@ func _capture(kart: Node3D, design: String, phase: String, level: int) -> void:
 	var points: PackedVector3Array = skin.points
 	if topology.is_empty():
 		topology.append({"vertex_count": points.size(), "tail_faces": skin.tail_faces, "body_faces": skin.body_faces, "weights": skin.weights})
+	elif int(topology[0].vertex_count) != points.size() or topology[0].tail_faces != skin.tail_faces:
+		failures.append(design + " original skin topology changed between captures")
+	if points.is_empty() or skin.tail_faces.is_empty():
+		failures.append(design + " missing evaluated Original-Lumo tail geometry")
 	var obstacle: Dictionary = _capture_vehicle(kart)
 	var key := "%s_%s_lod%d" % [design, phase, level]
+	if phase == "hit" and float(kart.lumo_animation.hit_amount) <= 0.2:
+		failures.append(key + " hit reaction was not active at capture")
+	if phase == "jump" and not bool(kart.driver_airborne):
+		failures.append(key + " airborne pose was not active at capture")
+	if phase == "landing" and (bool(kart.driver_airborne) or float(kart.lumo_animation.landing_amount) <= 0.0):
+		failures.append(key + " landing reaction was not active at capture")
 	_write_vectors(output_directory + "/" + key + "_skin.bin", points)
 	var fit: RefCounted = kart.production_lumo_seat
 	var skeleton: Skeleton3D = kart.lumo_animation.actor.skeleton
@@ -156,6 +168,9 @@ func _capture(kart: Node3D, design: String, phase: String, level: int) -> void:
 		"shell": kart.production_vehicle.shell_path, "meshy_shell": kart.production_vehicle.meshy_shell_path,
 		"hand_error_m": hand_error, "foot_error_m": fit.maximum_foot_error, "sole_error_m": sole_error if is_finite(sole_error) else -1.0,
 		"clip": kart.lumo_animation.actor.current_behavior, "clip_seconds": kart.lumo_animation.actor.player.current_animation_position,
+		"driver_airborne": kart.driver_airborne, "hit_amount": kart.lumo_animation.hit_amount,
+		"landing_amount": kart.lumo_animation.landing_amount,
+		"tail_angles_rad": [fit.tail_motion.angles.x, fit.tail_motion.angles.y],
 		"sprung_motion": [kart.production_vehicle.body_motion().x, kart.production_vehicle.body_motion().y, kart.production_vehicle.body_motion().z]})
 	print("[TailFleet] captured ", key, " actual visible triangles ", obstacle.total_visible_triangles)
 

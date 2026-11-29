@@ -11,6 +11,9 @@ const STATE_KEY: StringName = &"lumo_ballistic_flight"
 const BEFORE_KEY: StringName = &"reference_ground_step"
 const PLAN_KEY: StringName = &"reference_jump_plan"
 const CONTACT_KEY: StringName = &"lumo_last_road_contact"
+const LOOP_KEY: StringName = &"lumo_physical_loop"
+const FORK_KEY: StringName = &"reference_harbor_route"
+const SHARK_WAIT_KEY: StringName = &"reference_shark_wait"
 const ROAD_CLEARANCE: float = 0.035
 
 
@@ -35,6 +38,8 @@ static func update_before_drive(game: Variant, opponent: int, _delta: float) -> 
 		plan.lane = 0.0
 		plan.look_ahead = maxf(24.0, speed * 0.45)
 	var course: Dictionary = RULES.data(game.world)
+	_plan_visible_water(game, opponent, local, factors, course.get("water_window", {}), plan)
+	_plan_harbor_route(game, opponent, local, course.get("fork", {}), plan)
 	var kicker: Dictionary = course.get("precision_jump", {})
 	if not kicker.is_empty() and bool(kicker.get("spatial_jump", false)):
 		var remaining: float = float(kicker.take_off) - local
@@ -45,6 +50,7 @@ static func update_before_drive(game: Variant, opponent: int, _delta: float) -> 
 			plan.lane = 0.0
 			plan.look_ahead = 12.0
 			plan.speed = _planned_jump_speed(game.world, rival, kicker, factors)
+			_plan_shark_wait(game, opponent, local, factors, course.get("shark_bay", {}), kicker, plan)
 	var loop: Dictionary = game.world.loop_layout
 	if not loop.is_empty() and bool(loop.get("mandatory", false)):
 		var lead: float = float(loop.start) - local
@@ -52,6 +58,125 @@ static func update_before_drive(game: Variant, opponent: int, _delta: float) -> 
 			plan.lane = float(loop.get("lane", 0.0))
 			plan.mandatory_loop = true
 	return plan
+
+
+## These choices read only the currently shown lane symbols inside the authored
+## warning approach. They do not query a future hazard phase or another racer
+## around an unseen corner. The normal steering/envelope performs every change.
+static func _plan_visible_water(game: Variant, opponent: int, local: float, factors: Dictionary,
+		zone: Dictionary, plan: Dictionary) -> void:
+	if zone.is_empty():
+		return
+	var plane: float = float(zone.get("plane", (float(zone.start) + float(zone.end)) * 0.5))
+	if local < float(zone.get("warning_start", float(zone.start) - 65.0)) or local > plane:
+		return
+	var rival: Node3D = game.opponents[opponent]
+	var speed: float = absf(float(rival.motion_speed))
+	var current: float = float(game.opponent_lanes[opponent])
+	var lead: float = plane - local
+	var best_lane: float = current
+	var best_cost: float = INF
+	var found: bool = false
+	for lane_index: int in range(3):
+		var state: Dictionary = RULES.water_state(zone, float(game.elapsed), lane_index)
+		if bool(state.active) or bool(state.warn):
+			continue
+		var centres: Array = zone.get("lane_centres", [])
+		var candidate: float = float(centres[lane_index]) if centres.size() == 3 else (float(lane_index) - 1.0) * float(game.world.road_width_at(plane)) / 3.0
+		var change: float = absf(candidate - current)
+		var needed: float = speed * (0.28 + change / maxf(8.0, speed * 0.35))
+		if change > 0.65 and lead < needed:
+			continue
+		if not _visible_lane_open(game, opponent, local, candidate, maxf(12.0, speed * 0.75)):
+			continue
+		var cost: float = change + (1.0 if bool(state.wet) else 0.0)
+		if cost < best_cost:
+			found = true
+			best_lane = candidate
+			best_cost = cost
+	if found:
+		plan.lane = best_lane
+		plan.look_ahead = maxf(10.0, minf(20.0, lead * 0.45))
+	else:
+		# If the indicated escape lane is occupied or too late to reach, brake
+		# before the water plane. A genuinely late reaction can still be hit.
+		plan.lane = current
+		var brake: float = maxf(1.0, POWERTRAIN.acceleration(factors, true))
+		plan.speed = minf(RULES.reference_speed(factors), sqrt(2.0 * brake * maxf(0.0, lead - 4.0)))
+
+
+static func _plan_harbor_route(game: Variant, opponent: int, local: float,
+		fork: Dictionary, plan: Dictionary) -> void:
+	if fork.is_empty() or local < float(fork.start) - 60.0 or local > float(fork.end) + 6.0:
+		return
+	var rival: Node3D = game.opponents[opponent]
+	var lap: int = floori(float(game.opponent_distances[opponent]) / float(game.track_length))
+	var choice: Dictionary = rival.get_meta(FORK_KEY, {})
+	if int(choice.get("world", -1)) != game.world.get_instance_id() or int(choice.get("lap", -1)) != lap:
+		var safe: float = float(fork.safe_lane)
+		var fast: float = float(fork.fast_lane)
+		var preferred: float = safe if game.difficulty == "gemuetlich" or opponent % 3 == 0 else fast
+		var other: float = fast if is_equal_approx(preferred, safe) else safe
+		if not _visible_lane_open(game, opponent, local, preferred, 28.0) and _visible_lane_open(game, opponent, local, other, 28.0):
+			preferred = other
+		choice = {"world": game.world.get_instance_id(), "lap": lap, "lane": preferred}
+	# Once beside the physical island, keep the route actually reached. A late
+	# approach cannot make an AI drive laterally through the stone divider.
+	if local >= float(fork.start) and local <= float(fork.end):
+		var current: float = float(game.opponent_lanes[opponent])
+		if absf(current) > float(fork.get("divider", 0.8)):
+			choice.lane = float(fork.safe_lane) if current > 0.0 else float(fork.fast_lane)
+	rival.set_meta(FORK_KEY, choice)
+	plan.lane = float(choice.lane)
+	plan.look_ahead = 16.0
+
+
+static func _plan_shark_wait(game: Variant, opponent: int, local: float,
+		factors: Dictionary, bay: Dictionary, kicker: Dictionary, plan: Dictionary) -> void:
+	var rival: Node3D = game.opponents[opponent]
+	if bay.is_empty() or local < float(bay.warning_start) or local >= float(kicker.take_off):
+		rival.set_meta(SHARK_WAIT_KEY, false)
+		return
+	var state: Dictionary = RULES.shark_state(bay, float(game.elapsed))
+	var visibly_unsafe: bool = str(state.phase) in ["warning", "active"]
+	if not visibly_unsafe:
+		rival.set_meta(SHARK_WAIT_KEY, false)
+		return
+	var desired: float = float(plan.speed)
+	var acceleration: float = maxf(1.0, POWERTRAIN.acceleration(factors, false))
+	var brake: float = maxf(1.0, POWERTRAIN.acceleration(factors, true))
+	# Leave enough real road after the waiting line to regain the forecast's
+	# launch speed. The waiting line always lies before the ramp itself.
+	var run_up: float = maxf(26.0, desired * desired / (2.0 * acceleration) + 10.0)
+	var stop_at: float = minf(float(kicker.start) - 8.0, float(kicker.take_off) - run_up)
+	var remaining: float = stop_at - local
+	var was_waiting: bool = bool(rival.get_meta(SHARK_WAIT_KEY, false))
+	if remaining < 0.0 and not was_waiting:
+		return  # Already committed: preserve real launch momentum and risk.
+	rival.set_meta(SHARK_WAIT_KEY, true)
+	plan.speed = minf(desired, sqrt(2.0 * brake * maxf(0.0, remaining)))
+	plan.lane = 0.0
+
+
+static func _visible_lane_open(game: Variant, opponent: int, local: float,
+		lane: float, horizon: float) -> bool:
+	var rival: Node3D = game.opponents[opponent]
+	for index: int in range(game.opponents.size()):
+		if index != opponent and _visible_actor_blocks(game.world, rival, game.opponents[index], local, lane, horizon):
+			return false
+	if is_instance_valid(game.player) and _visible_actor_blocks(game.world, rival, game.player, local, lane, horizon):
+		return false
+	return true
+
+
+static func _visible_actor_blocks(world: Variant, rival: Node3D, other: Node3D,
+		local: float, lane: float, horizon: float) -> bool:
+	var relative: Vector3 = other.position - rival.position
+	if absf(relative.y) > 3.0 or relative.length_squared() > (horizon + 8.0) * (horizon + 8.0):
+		return false
+	var road: Dictionary = world.sample_road(other.position, local)
+	var ahead: float = _signed_distance(float(road.distance), local, float(world.length))
+	return ahead >= -5.0 and ahead <= horizon and absf(float(road.lateral) - lane) < 2.0
 
 
 ## Evaluate speed through the shared 3D predictor, including the real landing
@@ -86,6 +211,62 @@ static func _planned_jump_speed(world: Variant, rival: Node3D, kicker: Dictionar
 	rival.set_meta(PLAN_KEY, {"world": world.get_instance_id(), "lip": kicker.take_off,
 		"top": top, "speed": desired})
 	return desired
+
+
+## Call before the existing RIVAL_STUNTS.update_loop. A valid entry remains
+## owned by that exact loop solver. A failed entry returns to its acceleration
+## corridor instead of permitting a drive through the unavailable base route.
+static func guard_loop_entry(game: Variant, opponent: int, delta: float) -> bool:
+	var layout: Dictionary = game.world.loop_layout
+	if layout.is_empty() or not bool(layout.get("mandatory", false)):
+		return false
+	var rival: Node3D = game.opponents[opponent]
+	var loop_state: Variant = rival.get_meta(LOOP_KEY) if rival.has_meta(LOOP_KEY) else null
+	if loop_state != null:
+		if bool(loop_state.active):
+			return false
+		if bool(loop_state.failed):
+			_reset_loop_entry(game, opponent, layout, "contact_failure")
+			return true
+	var flight: Variant = rival.get_meta(STATE_KEY) if rival.has_meta(STATE_KEY) else null
+	if flight != null and bool(flight.active):
+		return false
+	var local: float = fposmod(float(game.opponent_distances[opponent]), float(game.track_length))
+	var offset: float = local - float(layout.start)
+	var speed: float = absf(float(rival.motion_speed))
+	var crossing_window: float = maxf(float(layout.get("entry_window", 1.6)), speed * maxf(0.0, delta) + 0.2)
+	if offset < 0.0 or offset > crossing_window:
+		return false
+	var road: Dictionary = game.world.sample_road(rival.position, local)
+	var lateral: float = float(road.lateral) - float(layout.get("lane", 0.0))
+	if absf(lateral) > float(layout.get("lane_tolerance", 0.9)):
+		_reset_loop_entry(game, opponent, layout, "wrong_lane")
+		return true
+	if speed < float(layout.get("min_entry_speed", 16.0)):
+		_reset_loop_entry(game, opponent, layout, "low_speed")
+		return true
+	return false
+
+
+static func _reset_loop_entry(game: Variant, opponent: int, layout: Dictionary, reason: String) -> void:
+	var rival: Node3D = game.opponents[opponent]
+	var target: float = maxf(0.0, float(layout.get("fail_distance", float(layout.start) - 160.0)))
+	var lane: float = float(layout.get("fail_lane", 0.0))
+	var entry_speed: float = absf(float(rival.motion_speed))
+	var progress: float = float(game.opponent_distances[opponent])
+	game.opponent_distances[opponent] = progress - fposmod(progress, float(game.track_length)) + target
+	game.opponent_lanes[opponent] = lane
+	game.opponent_headings[opponent] = game._heading(target)
+	game.opponent_stuns[opponent] = maxf(float(game.opponent_stuns[opponent]), 0.9)
+	rival.transform = game.world.reset_transform(target, lane)
+	rival.set_motion(8.0, 0.0, false, false)
+	rival.set_meta(CONTACT_KEY, target)
+	rival.set_meta(&"racecraft_drift_charge", 0.0)
+	rival.set_meta(&"reference_loop_failures", int(rival.get_meta(&"reference_loop_failures", 0)) + 1)
+	if rival.has_meta(LOOP_KEY):
+		rival.remove_meta(LOOP_KEY)
+	_evidence(game, {"event": "rival_mandatory_loop_reset", "actor": opponent,
+		"reason": reason, "entry_speed_mps": entry_speed, "distance": target})
 
 
 ## Call after actual road displacement, before ground snapping or legacy
@@ -147,7 +328,7 @@ static func prepare_spatial_launch(game: Variant, opponent: int, kicker: Diction
 ## No lane target changes velocity in the air: an off-axis launch really misses.
 static func advance_spatial_flight(game: Variant, opponent: int, delta: float) -> bool:
 	var rival: Node3D = game.opponents[opponent]
-	var value: Variant = rival.get_meta(STATE_KEY, null)
+	var value: Variant = rival.get_meta(STATE_KEY) if rival.has_meta(STATE_KEY) else null
 	if not value is Dictionary:
 		return false
 	var state: Dictionary = value

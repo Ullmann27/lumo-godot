@@ -50,9 +50,9 @@ static func _segments(id: String) -> Array:
 			{"turn": 60.0, "r": 85.0, "ramp": 20.0, "h": 12.0},
 			{"turn": 70.0, "r": 95.0, "ramp": 22.0, "h": 28.0},
 			{"s": 90.0, "h": 28.0},
-			{"turn": -70.0, "r": 110.0, "ramp": 22.0, "h": 20.0},
-			{"s": 160.0, "h": 20.0},
-			{"s": 200.0, "h": 20.0},
+			{"turn": -70.0, "r": 110.0, "ramp": 22.0, "h": 5.0},
+			{"s": 160.0, "h": 5.0},
+			{"s": 200.0, "h": 5.0},
 			{"turn": 100.0, "r": 85.0, "ramp": 20.0, "h": 13.0},
 			{"s": 120.0, "h": 12.0},
 			{"turn": 80.0, "r": 85.0, "ramp": 20.0, "h": 12.0},
@@ -168,6 +168,7 @@ static func _section(data: Dictionary, id: String, name: String, start: float, e
 
 static func _apex_plan(data: Dictionary) -> void:
 	var e: Array = data.segment_ends
+	data.sea_level = -2.5
 	_section(data, "start", "Start und Haarnadel", 0.0, e[1], "01", "Am 50-m-Schild bremsen und den Scheitel treffen.", "Startbogen, Bremsschilder, bepflanzte Insel.", "Früher eng oder später mit weitem Ausgang.", "Gerader Ausgang für die kurze Überholzone.", "Leitplankenkontakt kostet Tempo.", Vector3(21, 30, 39))
 	_section(data, "double", "Terrassen-Doppelkehre", e[1], e[5], "02", "Zwei unterschiedliche Kurvenlinien verbinden.", "Erste Kurve zeigt die nächste Terrasse.", "Später erster Scheitel für bessere zweite Kehre.", "Driftaufladung und sauberer Ausgang.", "Zu frühes Einlenken verschlechtert die zweite Kurve.", Vector3(22, 31, 40))
 	_section(data, "coast", "Küsten-S", e[5], e[7], "03", "Richtungswechsel ruhig verbinden.", "Cyanpfeile zeigen den nächsten Ausgang.", "Innen driften oder außen sicher rollen.", "Schwung bleibt bis zur Brücke erhalten.", "Wandkontakt reduziert Schwung.", Vector3(29, 39, 48))
@@ -187,6 +188,7 @@ static func _apex_plan(data: Dictionary) -> void:
 	var jump: Dictionary = _jump(lip, 18.0, 4.0, 18.0, 30.0, 62.0, 6.0, "shark_bay")
 	data.precision_jump = jump
 	data.shark_bay = {"start": lip - 90.0, "take_off": lip, "gap_start": lip + 0.2,
+		"sea_level": data.sea_level,
 		"gap_end": lip + 30.0, "landing_min": 30.0, "landing_max": 62.0,
 		"ring_distance": lip + 22.0, "ring_height": 7.2, "ring_radius": 5.0,
 		"attack_distance": lip + 24.0, "attack_height": 4.7,
@@ -273,6 +275,31 @@ static func width_at(id: String, distance: float, _length: float = 0.0) -> float
 		if d <= float(b[0]):
 			return lerpf(float(a[1]), float(b[1]), smoothstep(float(a[0]), float(b[0]), d))
 	return float(keys[keys.size() - 1][1])
+
+
+## Add to World's ordinary (-bend * 0.68) roll. The result reaches the
+## authored target instead of stacking a second arbitrary bank on the road.
+## Positive bend means right turn; rolling about forward then raises its
+## outer edge. Deck, collision, vehicle contact and camera all call frame().
+static func bank_angle(id: String, distance: float, bend: float) -> float:
+	if not has(id):
+		return 0.0
+	var data: Dictionary = plan(id)
+	var e: Array = data.segment_ends
+	var d: float = fposmod(distance, float(data.length))
+	var start: float = float(e[7]) if id == IDS[0] else float(e[3])
+	var end: float = float(e[10]) if id == IDS[0] else float(e[4])
+	if d <= start or d >= end:
+		return 0.0
+	var fade: float = 48.0 if id == IDS[0] else 60.0
+	var envelope: float = smoothstep(0.0, fade, minf(d - start, end - d))
+	var turn_weight: float = smoothstep(0.002, 0.040, absf(bend))
+	var degrees: float = 20.0
+	if id == IDS[1]:
+		degrees = 10.0 + 2.0 * sin(TAU * 3.0 * (d - start) / (end - start))
+	var base: float = clampf(-bend * 0.68, -0.14, 0.14)
+	var target: float = signf(bend) * deg_to_rad(degrees)
+	return (target - base) * envelope * turn_weight
 
 
 static func action_plan(world) -> Dictionary:

@@ -5,6 +5,7 @@ const RIVALS = preload("res://scripts/games/kart_reference_rivals.gd")
 const RULES = preload("res://scripts/games/kart_reference_rules.gd")
 const CRAFT = preload("res://scripts/games/kart_rival_racecraft.gd")
 const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
+const LOOP = preload("res://scripts/games/kart_physical_loop.gd")
 var checks: int = 0
 var failures: Array[String] = []
 
@@ -89,6 +90,8 @@ func _run() -> void:
 	_test_flight(1.0 / 120.0, 0.0, Vector3(12, 0, -36), PRECISION.LANDING_SIDE)
 	_test_physical_lip()
 	_test_planning()
+	_test_loop_guard()
+	_test_visible_cues()
 	print("[ReferenceRivals] ", "PASS" if failures.is_empty() else "FAIL", " checks=", checks,
 		" failures=", JSON.stringify(failures))
 	quit(0 if failures.is_empty() else 1)
@@ -98,6 +101,7 @@ func _test_flight(step: float, slope: float, velocity: Vector3, expected: String
 	var game: TestGame = _fixture(slope)
 	var kart: Node3D = game.opponents[0]
 	var kicker: Dictionary = RULES.data(game.world).precision_jump
+	_check(not RIVALS.advance_spatial_flight(game, 0, step), "A grounded kart has no flight owner")
 	# Start half a tick before the physical lip; a correct launch consumes
 	# exactly half of this tick as airborne time.
 	var lip: Vector3 = game.world.position_at(100.0)
@@ -132,6 +136,98 @@ func _test_flight(step: float, slope: float, velocity: Vector3, expected: String
 		_check(float(game.opponent_distances[0]) >= 179.0 and game.opponent_stuns[0] > 0.0,
 			"Miss resumes beyond the gap with a real time penalty")
 	_check(not RIVALS.advance_spatial_flight(game, 0, step), "Completed flight releases its controller")
+	game.free()
+
+
+func _test_visible_cues() -> void:
+	var game: TestGame = _fixture()
+	var kart: Node3D = game.opponents[0]
+	var course: Dictionary = RULES.data(game.world)
+	course.water_window = {"start": 380.0, "plane": 400.0, "end": 430.0,
+		"warning_start": 300.0, "cycle": 7.2, "warn_s": 1.5, "active_s": 1.7,
+		"recover_s": 1.0, "lane_centres": [-4.5, 0.0, 4.5]}
+	game.opponent_distances[0] = 299.0
+	kart.position = game.world.position_at(299.0)
+	var plan: Dictionary = RIVALS.update_before_drive(game, 0, 1.0 / 60.0)
+	_check(not is_finite(float(plan.lane)), "Water cue cannot influence a rival before its visible warning approach")
+	game.opponent_distances[0] = 320.0
+	kart.position = game.world.position_at(320.0)
+	plan = RIVALS.update_before_drive(game, 0, 1.0 / 60.0)
+	_check(is_equal_approx(float(plan.lane), 4.5), "Visible green arrow supplies the safe water lane")
+	var blocker := TestKart.new()
+	game.add_child(blocker)
+	blocker.position = game.world.position_at(330.0, 4.5)
+	game.opponents.append(blocker)
+	plan = RIVALS.update_before_drive(game, 0, 1.0 / 60.0)
+	_check(is_zero_approx(float(plan.lane)) and is_finite(float(plan.speed)), "An occupied green lane causes braking, not a forced side collision")
+	blocker.position.y += 12.0
+	plan = RIVALS.update_before_drive(game, 0, 1.0 / 60.0)
+	_check(is_equal_approx(float(plan.lane), 4.5), "Traffic on another deck cannot block the visible water lane")
+	game.opponent_distances[0] = 399.0
+	kart.position = game.world.position_at(399.0)
+	plan = RIVALS.update_before_drive(game, 0, 1.0 / 60.0)
+	_check(is_zero_approx(float(plan.lane)) and is_zero_approx(float(plan.speed)), "Late warning brakes in the actual lane without teleporting sideways")
+	course.fork = {"start": 500.0, "end": 740.0, "divider": 0.8, "safe_lane": 5.2, "fast_lane": -5.2}
+	game.opponent_distances[0] = 450.0
+	kart.position = game.world.position_at(450.0)
+	game.difficulty = "gemuetlich"
+	plan = RIVALS.update_before_drive(game, 0, 1.0 / 60.0)
+	_check(is_equal_approx(float(plan.lane), 5.2), "Beginner chooses the signed broad harbor approach")
+	game.opponent_distances[0] = 510.0
+	game.opponent_lanes[0] = -5.2
+	kart.position = game.world.position_at(510.0, -5.2)
+	plan = RIVALS.update_before_drive(game, 0, 1.0 / 60.0)
+	_check(is_equal_approx(float(plan.lane), -5.2), "A route already reached is kept on its side of the island")
+	course.shark_bay = {"warning_start": 10.0, "take_off": 100.0, "respawn": 180.0,
+		"prepare_s": 1.3, "warn_s": 1.7, "active_s": 1.0, "recover_s": 3.2, "cycle": 7.2}
+	game.opponent_distances[0] = 70.0
+	game.opponent_lanes[0] = 0.0
+	kart.position = game.world.position_at(70.0)
+	game.elapsed = 0.0
+	plan = RIVALS.update_before_drive(game, 0, 1.0 / 60.0)
+	var launch_target: float = float(plan.speed)
+	_check(not bool(kart.get_meta(RIVALS.SHARK_WAIT_KEY, false)), "A still-safe shark cue does not read hidden future attack timing")
+	game.elapsed = 1.6
+	plan = RIVALS.update_before_drive(game, 0, 1.0 / 60.0)
+	_check(float(plan.speed) < launch_target and bool(kart.get_meta(RIVALS.SHARK_WAIT_KEY, false)), "Visible shark warning brakes before a usable acceleration run-up")
+	game.elapsed = 4.2
+	plan = RIVALS.update_before_drive(game, 0, 1.0 / 60.0)
+	_check(is_equal_approx(float(plan.speed), launch_target), "Visible shark recovery releases the real drivetrain for take-off")
+	game.free()
+
+
+func _test_loop_guard() -> void:
+	var game: TestGame = _fixture()
+	var kart: Node3D = game.opponents[0]
+	var layout: Dictionary = {"mandatory": true, "start": 600.0, "lane": 0.0,
+		"fail_distance": 350.0, "fail_lane": 0.0, "min_entry_speed": 70.0,
+		"entry_window": 20.0, "lane_tolerance": 8.2, "radius": 100.0}
+	game.world.loop_layout = layout
+	game.opponent_distances[0] = 600.3
+	kart.position = game.world.position_at(600.3)
+	kart.set_motion(35.0, 0.0, false, false)
+	_check(RIVALS.guard_loop_entry(game, 0, 1.0 / 60.0), "Low-speed mandatory loop entry is an explicit failure")
+	_check(is_equal_approx(game.opponent_distances[0], 350.0) and kart.position.distance_to(game.world.reset_transform(350.0).origin) < 0.001,
+		"Low-speed loop reset uses the authored approach, with no skipped ring")
+	_check(not RIVALS.guard_loop_entry(game, 0, 1.0 / 60.0), "Approach reset cannot immediately repeat")
+	game.opponent_distances[0] = 600.1
+	kart.position = game.world.position_at(600.1, 8.9)
+	kart.set_motion(160.0, 0.0, false, false)
+	_check(RIVALS.guard_loop_entry(game, 0, 1.0 / 60.0), "A fast off-lane approach cannot bypass the mandatory loop")
+	game.opponent_distances[0] = 600.1
+	kart.position = game.world.position_at(600.1)
+	kart.set_motion(160.0, 0.0, false, false)
+	_check(not RIVALS.guard_loop_entry(game, 0, 1.0 / 60.0), "A valid entry is left for the existing loop solver")
+	var state: RefCounted = LOOP.new()
+	state.enter(layout, 2.0, 600.0)
+	kart.set_meta(RIVALS.LOOP_KEY, state)
+	_check(not RIVALS.guard_loop_entry(game, 0, 1.0 / 60.0), "Active loop has exactly one movement owner")
+	state.advance(game.world, 1.0 / 60.0, 0.0, 0.0, false)
+	_check(state.failed and not state.active, "Actual physical-loop solver exposes its insufficient momentum failure")
+	_check(RIVALS.guard_loop_entry(game, 0, 1.0 / 60.0), "Completed failure returns to the authored acceleration corridor")
+	_check(not kart.has_meta(RIVALS.LOOP_KEY) and int(kart.get_meta(&"reference_loop_failures", 0)) == 3,
+		"Failed loop state is retired once, without an automatic success")
+	_check(not RIVALS.guard_loop_entry(game, 0, 1.0 / 60.0), "Retired loop failure cannot reset again")
 	game.free()
 
 

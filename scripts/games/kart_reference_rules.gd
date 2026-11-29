@@ -105,8 +105,8 @@ static func divider_half_width(world: Variant, distance: float) -> float:
 ## Tunnel/camera collision follows the same road frame and half-ellipse as
 ## the authored shell. Ground motion is already substepped to <=1.8m.
 static func constrain_motion(world: Variant, from: Vector3, desired: Vector3,
-		radius: float = CONTACT_RADIUS, height: float = 2.0, splitters: bool = true) -> Dictionary:
-	var start: Dictionary = world.sample_road(from)
+		radius: float = CONTACT_RADIUS, height: float = 2.0, splitters: bool = true, hint: float = -1.0) -> Dictionary:
+	var start: Dictionary = world.sample_road(from, hint)
 	var road: Dictionary = world.sample_road(desired, float(start.distance))
 	var d: float = float(road.distance)
 	var basis: Basis = road.basis
@@ -137,14 +137,24 @@ static func constrain_motion(world: Variant, from: Vector3, desired: Vector3,
 	return {"position": position, "normal": normal, "collided": normal.length_squared() > 0.01}
 
 
-static func camera_position(world: Variant, anchor: Vector3, desired: Vector3) -> Vector3:
+static func camera_position(world: Variant, anchor: Vector3, desired: Vector3, hint: float = -1.0) -> Vector3:
 	# A camera can be many metres behind the racer. Sweep from the focus to
 	# the desired position; stopping at the first shell keeps it inside.
-	var steps: int = maxi(1, ceili(anchor.distance_to(desired) / 1.2))
+	var start: Dictionary = world.sample_road(anchor, hint)
+	var local: float = float(start.distance)
+	var span: float = anchor.distance_to(desired) + 4.0
+	var nearby: bool = false
+	for tunnel: Dictionary in data(world).get("tunnels", []):
+		if local >= float(tunnel.start) - span and local <= float(tunnel.end) + span:
+			nearby = true
+			break
+	if not nearby:
+		return desired
+	var steps: int = maxi(1, ceili(span / 1.2))
 	var previous: Vector3 = anchor
 	for index in range(1, steps + 1):
 		var next: Vector3 = anchor.lerp(desired, float(index) / float(steps))
-		var constrained: Dictionary = constrain_motion(world, previous, next, 0.3, 0.3, false)
+		var constrained: Dictionary = constrain_motion(world, previous, next, 0.3, 0.3, false, local)
 		if bool(constrained.collided):
 			return constrained.position
 		previous = next

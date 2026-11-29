@@ -41,7 +41,7 @@ Die Namen und vorhandenen Themen stammen aus den integrierten Kurs-/Katalogquell
 
 | ID / Name | Eigenständiges Erlebnis | Tatsächlicher Quellstand | Noch erforderliche Abnahme |
 |---|---|---|---|
-| `apex_lagune` / Apex-Lagune | Motorsportküste, frühe Haarnadel, Doppelkehren, S-Kurven, Brücke, Wasserfenster, gemeinsame Ring-/Haipassage, Hafen/Galerie/Stadion | Geschlossene 3.558,03-m-Route, zusammenhängendes Deck mit Kollisionsflächen, Stuntdaten, Umgebung und Kameraanker; Parser-/Geometrieprüfung vorhanden | Gesamte Runde, KI, Warn-/Trefferfälle, echte Hafenentscheidung, Bildabgleich, Aufzeichnung, Zielgerät |
+| `apex_lagune` / Apex-Lagune | Motorsportküste, frühe Haarnadel, Doppelkehren, S-Kurven, Brücke, Wasserfenster, gemeinsame Ring-/Haipassage, Hafen/Galerie/Stadion | Geschlossene 3.559,43-m-Route, zusammenhängendes Deck mit Kollisionsflächen, Stuntdaten, Umgebung und Kameraanker; Parser-/Geometrieprüfung vorhanden | Gesamte Runde, KI, Warn-/Trefferfälle, echte Hafenentscheidung, Bildabgleich, Aufzeichnung, Zielgerät |
 | `tiefenrausch` / Tiefenrausch | Bergwerkseinfahrt, 720°-Abfahrt, Tunnelpräzisionssprung, fahrzeugbezogen ×5, echter Loop und kontrollierte Rückkehr | Geschlossene 6.181,01-m-Hauptkoordinate, separate zwingende physische Looproute, 700-m-Auslauf, Sprungdaten, Höhle/Bergwelt und Kameraanker | Präzisionsmatrix, Weltbewegungsfaktor, vollständiger Loop/Fehlerfall, KI, lange Rückkehrpassage, Video-/Gerätemessung |
 
 Geometrie-, Abschnitts- und Referenzanalyse: [REFERENCE_PLAN.md](REFERENCE_PLAN.md). Maschinell prüfbare Quell-/Geometriedaten: [course_contract.json](evidence/course_contract.json). Diese Dateien bleiben von aktuellen Fahr-/Performanceberichten getrennt.
