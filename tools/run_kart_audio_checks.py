@@ -103,7 +103,7 @@ def main() -> None:
         run([engine, '--headless', '--audio-driver', 'Dummy', '--path', str(fixture),
              '--editor', '--import', '--quit'], fixture, out / 'import.log')
         for script, marker in SCRIPTS.items():
-            run([engine, '--headless', '--audio-driver', 'Dummy', '--path', str(fixture),
+            run([engine, '--headless', '--verbose', '--audio-driver', 'Dummy', '--path', str(fixture),
                  '--script', 'res://' + script], fixture,
                 out / (Path(script).stem + '.log'), marker)
         # Exercise imported sample remapping through an actual exported PCK.
@@ -118,7 +118,7 @@ def main() -> None:
         clean = fixture / 'empty-cwd'
         clean.mkdir()
         for script, marker in SCRIPTS.items():
-            run([engine, '--headless', '--audio-driver', 'Dummy', '--main-pack', str(pack),
+            run([engine, '--headless', '--verbose', '--audio-driver', 'Dummy', '--main-pack', str(pack),
                  '--script', 'res://' + script], clean,
                 out / (Path(script).stem + '-packed.log'), marker)
     changed = [name for name, digest in bindings.items() if sha(ROOT / name) != digest]

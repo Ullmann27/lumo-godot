@@ -238,9 +238,14 @@ func _run() -> void:
 	await _check_gates()
 	await _check_preferences_and_reentry()
 	audio.queue_free()
+	audio = null
+	await process_frame
 	await process_frame
 	AudioServer.remove_bus_effect(0, capture_effect_index)
 	capture = null
+	# The native mixer retires stopped playback handles on its own thread.
+	# Let the final music buffers drain before SceneTree/Resource teardown.
+	await create_timer(0.15).timeout
 	print("[KartMusicRefresh] measurements=" + JSON.stringify(metrics))
 	print("[KartMusicRefresh] %s checks=%d courses=%d parcours=%d failures=%d" % [
 		"PASS" if failures.is_empty() else "FAIL", checks, CATALOG.TRACKS.size(),
