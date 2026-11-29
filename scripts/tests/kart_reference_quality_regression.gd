@@ -36,6 +36,8 @@ func _run() -> void:
 		_check(curve.get_baked_length() > 1000.0, id + ": complete circuit length")
 		_check(curve.sample_baked(0).distance_to(curve.sample_baked(curve.get_baked_length())) < 0.20, id + ": continuous circuit closure")
 		_check(plan.checkpoints.size() == 8, id + ": eight ordered checkpoint sectors")
+		for area: Dictionary in COURSES.reserved_ranges(id):
+			_check(area.has("kind") and not str(area.kind).is_empty() and float(area.end) > float(area.start), id + ": complete item-zone hazard contract")
 		var previous_end: float = 0.0
 		for section: Dictionary in plan.sections:
 			_check(absf(float(section.start) - previous_end) < 0.1, id + ": no unassigned interval before " + str(section.id))

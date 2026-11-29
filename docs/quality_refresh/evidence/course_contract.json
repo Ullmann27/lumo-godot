@@ -19,7 +19,7 @@
 		"wolkensturm_3300",
 		"kristallflut_2800"
 	],
-	"checks": 1080,
+	"checks": 1085,
 	"clearance": [
 		{
 			"excluded_nearby_route_m": 64.0,
@@ -727,7 +727,7 @@
 			]
 		}
 	],
-	"date_utc": "2026-11-29T15:49:53",
+	"date_utc": "2026-11-29T15:53:19",
 	"device_test": false,
 	"engine": {
 		"build": "official",

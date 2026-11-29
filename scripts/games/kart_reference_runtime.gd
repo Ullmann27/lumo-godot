@@ -211,7 +211,7 @@ func _shark_transform(seconds: float) -> Transform3D:
 	var basis: Basis = world.frame(d)
 	var state: Dictionary = RULES.shark_state(bay, seconds)
 	var at: Vector3 = world.position_at(d)
-	at.y = lerpf(-7.3, at.y + float(bay.get("attack_height", 7.0)), float(state.rise))
+	at.y = lerpf(float(bay.get("sea_level", -2.5)) - 4.8, at.y + float(bay.get("attack_height", 7.0)), float(state.rise))
 	return Transform3D(basis, at)
 
 
@@ -273,7 +273,7 @@ func _update_water_visuals(seconds: float) -> void:
 
 func _update_shark_cues(seconds: float, state: Dictionary) -> void:
 	var at: Vector3 = world.position_at(float(course.shark_bay.attack_distance))
-	at.y = -2.45
+	at.y = float(course.shark_bay.get("sea_level", -2.5)) + 0.05
 	var frame: Basis = world.frame(float(course.shark_bay.attack_distance))
 	warning_fin.transform = Transform3D(frame, at + frame.x * sin(seconds * 1.7) * 1.3)
 	warning_fin.visible = str(state.phase) in ["prepare", "warning"]
@@ -316,7 +316,7 @@ func _check_actor(game: Variant, index: int, actor: Node3D, progress: float) -> 
 				game.physical_velocity *= 0.68
 				game.hit_timer = maxf(float(game.hit_timer), 0.25)
 				game.message.text = "Wasser erwischt! Achte auf den grünen Pfeil."
-				game._sound_effect("collision")
+				game._sound_effect("splash")
 			else:
 				game.opponent_stuns[index] = maxf(float(game.opponent_stuns[index]), 0.45)
 			evidence.append({"event": "water_contact", "actor": index, "time": seconds, "lane": hit_lane})
@@ -328,7 +328,11 @@ func _check_actor(game: Variant, index: int, actor: Node3D, progress: float) -> 
 		ring_passes[key] = true
 		evidence.append({"event": "ring_pass", "actor": index, "time": seconds})
 	if local > float(bay.gap_end) + 3.0 and local < float(bay.gap_end) + 40.0 and ring_passes.has(key) and not completed_bays.has(key):
-		if index != -1 or not game.airborne:
+		var landed: bool = not game.airborne if index == -1 else false
+		if index >= 0:
+			var flight: Variant = actor.get_meta(&"lumo_ballistic_flight") if actor.has_meta(&"lumo_ballistic_flight") else null
+			landed = (flight == null or not bool(flight.active)) and str(actor.get_meta(&"lumo_flight_result", "")) == PRECISION.LANDING_ZONE
+		if landed:
 			completed_bays[key] = true
 			evidence.append({"event": "shark_bay_success", "actor": index, "time": seconds})
 			if index == -1:
@@ -436,10 +440,12 @@ func _measure(game: Variant, delta: float) -> void:
 		if measured <= maxf(10.0, absf(float(game.speed)) * 1.12):
 			var reference: float = RULES.reference_speed(game.kart_factors)
 			var factor: float = RULES.speed_factor(world, float(game.previous_road_distance))
-			if factor < 1.001 and absf(float(game.speed) - reference) < reference * 0.015 and game.boost_time <= 0.0:
+			if factor < 1.001 and absf(float(game.speed) - reference) < reference * 0.015 and game.boost_time <= 0.0 and game.hit_timer <= 0.0 and absf(float(game.steering)) < 0.04 and absf(world.frame(float(game.previous_road_distance)).z.y) < 0.02:
 				measured_normal_mps = maxf(measured_normal_mps, measured)
 				_reference_samples += 1
-			if factor > 4.999 and _reference_samples >= 10:
+			var speed_zone: Dictionary = course.get("speed_zone", {})
+			var in_measuring_interval: bool = not speed_zone.is_empty() and game.previous_road_distance >= float(speed_zone.full_start) and game.previous_road_distance <= float(speed_zone.full_end)
+			if factor > 4.999 and _reference_samples >= 10 and in_measuring_interval:
 				var ratio: float = measured / maxf(0.01, measured_normal_mps)
 				if ratio > measured_peak_ratio:
 					measured_peak_ratio = ratio

@@ -57,7 +57,7 @@ static func update_loop(game, index: int, delta: float) -> bool:
 			return false
 		var local: float = fposmod(game.opponent_distances[index], game.track_length)
 		var offset: float = local - float(layout.start)
-		if offset < 0.0 or offset > maxf(1.6, float(rival.motion_speed) * delta + 0.2):
+		if offset < 0.0 or offset > maxf(float(layout.get("entry_window", 1.6)), float(rival.motion_speed) * delta + 0.2):
 			return false
 		var road: Dictionary = game.world.sample_road(rival.position, local)
 		var lane_offset: float = float(road.lateral) - float(layout.lane)

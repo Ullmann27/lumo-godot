@@ -255,6 +255,14 @@ func play_track(track_id: Variant) -> void:
 	if track == JUNGLE_ID:
 		_play_music(_jungle_music("main"))
 		return
+	# These original score recordings are already licensed project assets.
+	# Keep the new course ID for ambience while selecting an available score.
+	if track == "apex_lagune":
+		_play_music("sonnenhafen")
+		return
+	if track == "tiefenrausch":
+		_play_music("crystal_canyon")
+		return
 	if track not in PARCOURS_MUSIC and not COURSE_CATALOG.TRACKS.any(func(entry: Dictionary): return str(entry.id) == track):
 		track = "sonnenhafen"
 	_play_music(track)

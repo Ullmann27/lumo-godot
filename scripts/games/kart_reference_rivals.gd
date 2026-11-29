@@ -7,6 +7,7 @@ const RULES = preload("res://scripts/games/kart_reference_rules.gd")
 const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const CRAFT = preload("res://scripts/games/kart_rival_racecraft.gd")
 const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
+const LOOP = preload("res://scripts/games/kart_physical_loop.gd")
 const STATE_KEY: StringName = &"lumo_ballistic_flight"
 const BEFORE_KEY: StringName = &"reference_ground_step"
 const PLAN_KEY: StringName = &"reference_jump_plan"
@@ -235,7 +236,12 @@ static func guard_loop_entry(game: Variant, opponent: int, delta: float) -> bool
 	var offset: float = local - float(layout.start)
 	var speed: float = absf(float(rival.motion_speed))
 	var crossing_window: float = maxf(float(layout.get("entry_window", 1.6)), speed * maxf(0.0, delta) + 0.2)
-	if offset < 0.0 or offset > crossing_window:
+	if offset < 0.0:
+		return false
+	if offset > crossing_window:
+		if offset < LOOP.advance_of(layout) - 0.08:
+			_reset_loop_entry(game, opponent, layout, "missed_entry")
+			return true
 		return false
 	var road: Dictionary = game.world.sample_road(rival.position, local)
 	var lateral: float = float(road.lateral) - float(layout.get("lane", 0.0))

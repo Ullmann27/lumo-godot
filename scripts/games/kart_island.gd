@@ -3787,6 +3787,8 @@ func _place() -> int:
 func _track_events() -> void:
 	for obstacle in world.action_obstacles:
 		var separation: Vector3 = player.position - obstacle
+		if absf(separation.y) > 1.8:
+			continue
 		separation.y = 0.0
 		if separation.length() < 0.9 and hit_timer <= 0.0 and shield_time <= 0.0:
 			hit_timer = 0.15
@@ -3799,6 +3801,12 @@ func _track_events() -> void:
 			_sound_effect("collision")
 	for i in range(opponents.size()):
 		var away: Vector3 = player.position - opponents[i].position
+		# Stacked spiral decks and a kart overhead in the loop are separate
+		# physical spaces. Resolve only actual nearby vehicle volumes.
+		var player_centre: Vector3 = player.position + player.basis.y * 0.70
+		var rival_centre: Vector3 = opponents[i].position + opponents[i].basis.y * 0.70
+		if player_centre.distance_squared_to(rival_centre) > 1.65 * 1.65:
+			continue
 		away.y = 0
 		if rival_contact_timer <= 0 and away.length() < 1.45:
 			rival_contact_timer = 0.6
@@ -5487,6 +5495,8 @@ func _save_session() -> void:
 	config.set_value("race", "prism_layout", 2)
 	config.set_value("race", "rival_catalog_collected", rival_catalog_collected)
 	config.set_value("race", "track_pass_owner", _track_pass_owner)
+	if is_instance_valid(world):
+		config.set_value("race", "track_revision", str(world.definition.get("track_revision", "")))
 	for key in [
 		"distance", "result_id", "checkpoint_index", "lane", "speed", "countdown", "elapsed",
 		"lap_times", "lap_started_at",
@@ -5506,6 +5516,27 @@ func _save_session() -> void:
 		config.set_value("race", "previous_road_distance", float(world.loop_layout.start))
 		config.set_value("race", "player_heading", _heading(float(world.loop_layout.start)))
 		config.set_value("race", "player_position", world.reset_transform(float(world.loop_layout.start), float(world.loop_layout.lane)).origin)
+		if bool(world.loop_layout.get("mandatory", false)):
+			var approach: float = float(world.loop_layout.fail_distance)
+			config.set_value("race", "distance", loop_state.entry_progress - float(world.loop_layout.start) + approach)
+			config.set_value("race", "previous_road_distance", approach)
+			config.set_value("race", "player_heading", _heading(approach))
+			config.set_value("race", "player_position", world.reset_transform(approach).origin)
+			config.set_value("race", "lane", 0.0)
+			config.set_value("race", "speed", 35.0)
+	elif not spatial_flight.is_empty():
+		# Never restore an airborne position without its flight owner. Restart
+		# the same attempt before the ramp, preserving elapsed time and gates.
+		var kicker: Dictionary = spatial_flight.kicker
+		var before_ramp: float = maxf(0.0, float(kicker.start) - 18.0)
+		var lap_start: float = distance - fposmod(distance, track_length)
+		config.set_value("race", "distance", lap_start + before_ramp)
+		config.set_value("race", "previous_road_distance", before_ramp)
+		config.set_value("race", "player_heading", _heading(before_ramp))
+		config.set_value("race", "player_position", world.reset_transform(before_ramp).origin)
+		config.set_value("race", "lane", 0.0)
+		config.set_value("race", "speed", 0.0)
+		config.set_value("race", "boost_time", 0.0)
 	else:
 		config.set_value("race", "player_position", player.position)
 	RIVAL_STUNTS.save_positions(self, config)
@@ -5539,6 +5570,16 @@ func _restore_session() -> bool:
 	var saved_distance: float = float(config.get_value("race", "distance", -1))
 	if saved_distance < 0 or not is_finite(saved_distance):
 		return false
+	var saved_track: String = str(config.get_value("race", "track_id", ""))
+	var reference_courses = preload("res://scripts/games/kart_reference_courses.gd")
+	if reference_courses.has(saved_track) and str(config.get_value("race", "track_revision", "")) != str(reference_courses.REVISION):
+		return false
+	spatial_flight = {}
+	precision_kicker = {}
+	airborne = false
+	vertical_speed = 0.0
+	air_time = 0.0
+	loop_state.active = false
 	_track_pass_owner = str(config.get_value("race", "track_pass_owner", ""))
 	RIVAL_FLIGHT.clear(self)
 	_session_handed_off = false
@@ -6555,7 +6596,6 @@ func _update_aurora_contacts() -> void:
 		return
 	for i in range(opponents.size()):
 		var gap: Vector3 = opponents[i].global_position - player.global_position
-		gap.y = 0.0
 		if gap.length() < 1.9 and opponent_spin_times[i] <= 0.0 and opponent_shield_times[i] <= 0.0:
 			_spin_rival(i, ITEM_CATALOG.number("aurora", "spin_seconds", 1.0))
 			_stat("player_hits_scored")
@@ -6887,6 +6927,8 @@ func _mark_item_hint_seen(id: String) -> void:
 
 
 func _player_forward() -> Vector3:
+	if is_instance_valid(reference_runtime) and is_instance_valid(player):
+		return -player.global_basis.z.normalized()
 	var forward := Vector3(-sin(player_heading), 0.0, -cos(player_heading))
 	return forward.normalized()
 
@@ -6904,6 +6946,8 @@ func _pick_lock_target() -> int:
 		if i < opponent_grace_times.size() and opponent_grace_times[i] > 0.0:
 			continue
 		var offset: Vector3 = opponents[i].global_position - origin
+		if absf(offset.dot(player.global_basis.y)) > 4.0:
+			continue
 		offset.y = 0.0
 		var distance_m: float = offset.length()
 		if distance_m < 2.0 or distance_m > float(rules.range):

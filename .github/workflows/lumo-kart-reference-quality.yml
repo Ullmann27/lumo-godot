@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: lumo-kart-reference-${{ github.ref }}
+  group: lumo-kart-reference-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 
 env:

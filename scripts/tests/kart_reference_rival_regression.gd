@@ -201,7 +201,7 @@ func _test_loop_guard() -> void:
 	var kart: Node3D = game.opponents[0]
 	var layout: Dictionary = {"mandatory": true, "start": 600.0, "lane": 0.0,
 		"fail_distance": 350.0, "fail_lane": 0.0, "min_entry_speed": 70.0,
-		"entry_window": 20.0, "lane_tolerance": 8.2, "radius": 100.0}
+		"entry_window": 20.0, "lane_tolerance": 8.2, "radius": 100.0, "route_advance": 360.0}
 	game.world.loop_layout = layout
 	game.opponent_distances[0] = 600.3
 	kart.position = game.world.position_at(600.3)
@@ -228,6 +228,14 @@ func _test_loop_guard() -> void:
 	_check(not kart.has_meta(RIVALS.LOOP_KEY) and int(kart.get_meta(&"reference_loop_failures", 0)) == 3,
 		"Failed loop state is retired once, without an automatic success")
 	_check(not RIVALS.guard_loop_entry(game, 0, 1.0 / 60.0), "Retired loop failure cannot reset again")
+	game.opponent_distances[0] = 650.0
+	kart.position = game.world.position_at(650.0)
+	kart.set_motion(180.0, 0.0, false, false)
+	_check(RIVALS.guard_loop_entry(game, 0, 1.0 / 60.0) and is_equal_approx(game.opponent_distances[0], 350.0),
+		"A missed entry cannot drive along the removed mandatory-loop base interval")
+	game.opponent_distances[0] = 960.0
+	kart.position = game.world.position_at(960.0)
+	_check(not RIVALS.guard_loop_entry(game, 0, 1.0 / 60.0), "Real loop exit remains available for normal road driving")
 	game.free()
 
 

@@ -341,7 +341,8 @@ static func reserved_ranges(id: String) -> Array[Dictionary]:
 		if zone.is_empty():
 			continue
 		result.append({"start": float(zone.get("start", 0.0)) - 90.0,
-			"end": float(zone.get("end", zone.get("landing_road_end", 0.0))) + 20.0})
+			"end": float(zone.get("end", zone.get("landing_road_end", 0.0))) + 20.0,
+			"kind": "reference_" + key})
 	return result
 
 

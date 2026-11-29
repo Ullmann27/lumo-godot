@@ -51,6 +51,8 @@ func _initialize() -> void:
 		_check(float(jump.landing_max) > float(jump.landing_min) + 20.0, id + ": readable landing zone")
 		_check(float(jump.rival_speed) > 15.0, id + ": nonzero computed rival launch speed")
 		_check(bool(jump.spatial_jump), id + ": full spatial jump path enabled")
+		for hazard: Dictionary in COURSES.reserved_ranges(id):
+			_check(hazard.has("kind") and not str(hazard.kind).is_empty(), id + ": item exclusion has gameplay kind")
 		if id == "apex_lagune":
 			var water_y: float = curve.sample_baked(float(data.water_window.plane), true).y
 			var bay_y: float = curve.sample_baked(float(jump.take_off), true).y
