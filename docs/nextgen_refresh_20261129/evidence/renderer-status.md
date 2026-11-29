@@ -42,3 +42,13 @@ Die dedizierten Workflows und Capture-/Prüfskripte sind eingecheckt. Ihr Engine
 ## Finale Nachprüfung
 
 Die geometrisch korrigierten Pilotdateien auf c8c1ed2 bestehen im Lauf 46276789351 wieder alle 202 Checks und drei Rendererbilder. Deren Original-ZIP hat SHA-256 76dec6049943f27cb072cc5b173873659a0c4111e9bdbb16bd60fbe104c155b3. Die finale Garage aus Lauf 46276789328 wurde unter SHA-256 51897e74d76cb8f2cc82be1fa16abc75e8a700afaed839388555cb80dc971d77 heruntergeladen. Bilder der korrigierten Werkstatt und Fahrzeugkarten wurden geöffnet; Zahlen und Labels sind nun deutlich lesbar. Korrigierte LOD0- und LOD2-Pilotbilder wurden ebenfalls geöffnet. Diese endgültigen Bilder ergänzen die im QA-Review getrennt beschriebenen früheren Aufnahmen.
+
+## Produktionsfahrzeug-Vertrag nach tatsächlichem 2103-Racingfehler
+
+Der 2103-Gesamtworkflow deckte eine veraltete Typannahme im Produktionsfahrzeugtest auf: Der aktive Werkslack ist nach dem Materialfinish ein ShaderMaterial. Die neue Prüfung bestätigt weiterhin ausdrücklich die Identität der importierten Originaltextur und ihren Farbfaktor. Factory-Repaint bleibt aus; eine zweite getunte Instanz besitzt ihr eigenes Material und verändert die Werksinstanz nicht. LOD-, Mechanik-, Fahrer-, Garagen- und Kaufverträge wurden erhalten.
+
+Der Test ist jetzt zusätzlich Bestandteil des bestehenden Meshy-Runtime-Workflows. **Lauf 46279416733 auf a67345d72a5c055d56fa4447c964a02deddc564e erfolgreich:** Projekt 120 PASS/0 WARN/0 FAIL; Produktionsfahrzeuge 518 Assertions PASS; 14 Nahhüllen; zusätzliche Fahrer 333 Checks/0 Fehler. Die originalen fokussierten Logs und die Fahrerquellliste liegen unter `evidence/native-2104/`.
+
+Original-Artefakt 15317636122: 44.081 Bytes, ZIP-SHA-256 `164929fdc2896bee34d15b1ec35c9b5385d8c4b30fdb851fbeda76202db4f352`. Lokal gegen den GitHub-Digest geprüft. Dies ist ein tatsächlicher Engine-/Mechaniklauf; die bereits geprüften Rendererbilder auf c8c1ed2 bleiben gültige Bilder der unveränderten produktiven Materialien/Geometrien. Eine physische Android-Performance-Abnahme folgt daraus nicht.
+
+[Erfolgreicher nativer Workflow](https://github.com/Ullmann27/lumo-godot/actions/runs/46279416733).
