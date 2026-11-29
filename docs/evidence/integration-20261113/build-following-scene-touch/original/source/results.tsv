@@ -1,3 +1,0 @@
-probe	mode	result
-build_dialog_density_regression	headless	PASS
-build_dialog_density_regression	rendered	FAIL

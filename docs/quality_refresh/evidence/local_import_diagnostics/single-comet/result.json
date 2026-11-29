@@ -1,7 +1,0 @@
-{
-  "returncode": -9,
-  "seconds": 2.233,
-  "scope": "One exact production fleet/comet.glb (approximately 491 KB), no autoloads and no gameplay scripts",
-  "source": "Observed subprocess result recorded by integration_audit during this session",
-  "conclusion": "Import did not complete. SIGKILL cause not verified; no successful run or image evidence."
-}
