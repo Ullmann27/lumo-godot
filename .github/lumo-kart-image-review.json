@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "repository": "Ullmann27/lumo-godot",
+  "source_run_id": 46291671552,
+  "source_run_attempt": 1,
+  "source_head_sha": "69911ff332d886dc16a2db44507a83fc419296c7",
+  "selections": [
+    {
+      "motif": "loop_crown",
+      "artifact_id": 15322732626,
+      "artifact_name": "LUMO-KART-REFERENCE-MECHANICS-46291671552",
+      "png": "states/loop_complete_with_100ms_hitch_loop_04.png"
+    },
+    {
+      "motif": "shark_contact",
+      "artifact_id": 15322732626,
+      "artifact_name": "LUMO-KART-REFERENCE-MECHANICS-46291671552",
+      "png": "states/shark_hit_and_safe_recovery_event_002_shark_contact.png"
+    },
+    {
+      "motif": "precision_landing",
+      "artifact_id": 15322732626,
+      "artifact_name": "LUMO-KART-REFERENCE-MECHANICS-46291671552",
+      "png": "states/precision_valid_event_002_spatial_landing.png"
+    }
+  ]
+}
