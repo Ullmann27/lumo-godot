@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "source": "observed_original_github_job_log_index",
+  "repository": "Ullmann27/lumo-godot",
+  "commit": "0eb7ebda7e499f4fc2d7e9f7a2783968cd25b4c6",
+  "run_id": 46309284975,
+  "run_attempt": 1,
+  "job_id": 141491749634,
+  "conclusion": "success",
+  "original_job_log": {
+    "sha256": "ca51316a2ecbe601dfa155681ef84838f51abc5cb41703167e79cf71a5a40316",
+    "bytes": 1323860,
+    "source_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46309284975/job/141491749634"
+  },
+  "artifact": {
+    "id": 15330075154,
+    "bytes": 11498095,
+    "sha256": "f3a4e48d348d5d0ab880d36b9db11d66d8775e54ffcf1ad35a27261e58906e19"
+  },
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Prepare exact Godot 4.6.3 and software display",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Import exact candidate once",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Verify material batch lifecycle and actual original vehicle ownership",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Verify ordinary-input driving on the two new challenge courses",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Verify pickup continuity and unchanged save and reward gates in real rendering",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Verify declared material profiles and existing camera contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Preserve original logs and measured contract results including failures",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19
+    }
+  ],
+  "exact_observed_success_lines": [
+    "2026-11-29T21:00:48.5109573Z [KartCinemaRock] PASS: one shared shader, low mobile and non-harbor unchanged",
+    "2026-11-29T21:00:53.0219721Z [KartCinemaKart] PASS: live coachwork finish, high/mobile switches, unchanged pigments/mesh/brakes and workshop rebuild",
+    "2026-11-29T21:00:55.8819579Z [MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props",
+    "2026-11-29T21:02:14.5761841Z [KartCourseDriving] PASS: 2 selected courses completed through physical steering",
+    "2026-11-29T21:04:47.7862126Z [KartLapContinuity] PASS: 104 checks, 0 failures",
+    "2026-11-29T21:05:20.8606168Z [KartHandoffLifecycle] PASS: 10 checks, 0 failures",
+    "2026-11-29T21:05:21.5270796Z [KartContinuity] PASS: quality change, save/reopen, next lap, rival states, legacy saves and flight reset",
+    "2026-11-29T21:06:29.1287925Z [KartVideoGrade] PASS: complete chase framing, exact declared per-track material/light profiles and bounded boost FOV"
+  ],
+  "scope": {
+    "original_json_archive_replaced": false,
+    "full_pr_acceptance": false,
+    "visual_acceptance": false,
+    "physical_device_measurement": false,
+    "r02_driver_assets_active": false
+  }
+}

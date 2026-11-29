@@ -27,6 +27,8 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
+      - name: Verify bounded driver scheduling rules
+        run: python3 tools/quality_refresh/test_driver_change_scope.py
       - name: Determine whether the exact driver fixture changed
         id: scope
         run: python3 tools/quality_refresh/driver_change_scope.py

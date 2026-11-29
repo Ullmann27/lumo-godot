@@ -6,15 +6,15 @@ Stand: 29.11.2026. Dieses Dokument beschreibt den tatsächlichen Prüf- und Inte
 
 | Bestandteil | Tatsächlich gelesener oder geprüfter Stand |
 | --- | --- |
-| Integrierter Godot-Kandidat | `eeecdc98c296a49179db259e8b8ec3f3ed176db4`; [Run 46299415541](https://github.com/Ullmann27/lumo-godot/actions/runs/46299415541) |
+| Integrierter Godot-Zwischenstand | Vollrennen/21 Zustände auf `4ce5a11c18e406ce9aa830e2c1240ba230ae04e9`, [Run 46306611283](https://github.com/Ullmann27/lumo-godot/actions/runs/46306611283); gezielte Integrationskorrekturen auf `0eb7ebda7e499f4fc2d7e9f7a2783968cd25b4c6`, [Run 46309284975](https://github.com/Ullmann27/lumo-godot/actions/runs/46309284975) |
 | Zugehörige Engine | Godot `4.6.3.stable.official.7d41c59c4` |
 | Offizielles Linux-x86_64-Enginearchiv | SHA256 `d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3` |
-| Eigener Flutter-Integrationszweig | `feature/apex-tiefenrausch-android-qa-20261129`, Dokumentationsstand `b6e8dfe0abc0c47d06fa084da718307f32da1873` |
+| Eigener Flutter-Integrationszweig | `feature/apex-tiefenrausch-android-qa-20261129`, Paketvertragsstand `f45ed26c74d4d450b7e81dac15625f6e94750af3` |
 | Tatsächlich geprüfter Flutter-Quellstand | `8505ad23103e44896a3db0d34f7039f70e96c848`; [Run 46299102265](https://github.com/Ullmann27/lumo-lernen/actions/runs/46299102265) |
 | Flutter-Pin, bisher unverändert | Godot `a67345d72a5c055d56fa4447c964a02deddc564e`, Engine `4.6.3` |
 | Noch unveränderte Paketversion | `0.15.21+2104`; kein neues Kart-APK aus diesem Auftrag ausgeliefert |
-| Fremder Godot-Refresh, erneut nur gelesen um 19:46 UTC | `f53f28ce772521a67fe707e29136048897a696e9` |
-| Fremder Flutter-Refresh, erneut nur gelesen um 19:46 UTC | `f2ced55480bf893e5422dc5fd10e303be5e67ddc` |
+| Fremder Godot-Refresh, erneut nur gelesen um 20:27 UTC | `f53f28ce772521a67fe707e29136048897a696e9` |
+| Fremder Flutter-Refresh, erneut nur gelesen um 20:27 UTC | `f2ced55480bf893e5422dc5fd10e303be5e67ddc` |
 
 Der Godot-Referenzcommit `76e9da9c572ddfdb050a7e5f7da3479cf8086515` ist ein historischer Ausgangspunkt. Er wird nicht als aktueller Integrationspin oder neuer Laufzeitnachweis ausgegeben. Die aktuelle Einzelabnahme steht in [CURRENT_ACCEPTANCE.md](CURRENT_ACCEPTANCE.md); Streckenidentität und Einzelstatus stehen in [TRACK_CATALOG.md](TRACK_CATALOG.md).
 
@@ -25,7 +25,7 @@ Einen vollständigen Checkout des angegebenen Git-Commits verwenden. Assets, Sze
 ```bash
 git clone https://github.com/Ullmann27/lumo-godot.git lumo-kart-review
 cd lumo-kart-review
-git checkout --detach eeecdc98c296a49179db259e8b8ec3f3ed176db4
+git checkout --detach 0eb7ebda7e499f4fc2d7e9f7a2783968cd25b4c6
 godot --version
 godot --headless --editor --path . --import
 godot --path . --rendering-method gl_compatibility --resolution 1280x720 res://scenes/games/kart_island.tscn
@@ -113,3 +113,11 @@ Dieser Logger setzt `native_fps`, `gpu_frame_time` und `touch_latency` ausdrück
 Für die Geräteabnahme fehlen weiterhin die tatsächlich neue APK/PCK-Identität, der beobachtete Fold7-/Android-Stand, das gewählte Profil und die tatsächliche Renderauflösung sowie zugeordnete 3D-Framezeiten und Belastungsspitzen über längere Rennsitzungen. 60 FPS sind ein Ziel und wurden in diesem Auftrag nicht auf Fold7 gemessen. Auch native 4K-Aufnahmen sind noch nicht vorhanden.
 
 Die späteren Geräteeinträge müssen Quelle, APK-Version und SHA, PCK-SHA, Engine, Renderer, Profil, Auflösung, Strecke/Abschnitt und Messdauer zusammen nennen. Die vorhandenen `low`/`medium`/`high`/`ultra`-Profile und die Kartoption für leichte Grafik dürfen ihre Gefahrensignale und Spielregeln dabei nicht verändern. Ein Profilwechsel allein ist kein Leistungsnachweis.
+
+## Grenzen der vorhandenen Desktop-Frameprobe
+
+Der bestehende Prüfer `scripts/tests/kart_race_frame_sample.gd` (unveränderter Blob `8d86a91599dbc91144e5e754b9f8bb07645ddf43`) setzt `game.set_physics_process(false)`, platziert das Kart einmal und erfasst nach sieben Vorbereitungsframes 30 gezeichnete Frames. Seine Median-/p95-Zeiten und Draw-Calls gehören zur stationären Ansicht auf dem genannten Renderer. Sie belegen weder eine fahrende Rennsitzung noch native Android-/Fold7-Frameraten. Die manuell fortgeschriebenen CPU-Zeiten unserer Rennproben und die 15-fps-Videowiedergabe bleiben ebenso getrennt.
+
+## Vorbereiteter Vertrag für kohärente Fahrzeug-LODs
+
+Auf dem eigenen Flutter-Zweig ist unter Commit `f45ed26c74d4d450b7e81dac15625f6e94750af3` der neue `scripts/validate_driver_lod_families.py` mit 16 tatsächlichen lokalen Python-Vertragsproben gesichert. Er verlangt einen ausdrücklich geprüften SHA256 des separaten `lod_families.json`, die vollständige Menge von 14 Nahhüllen mit 28 Geometrie-LODs und konsistente tatsächliche GLB-/Bild-/Materialdaten. Ein einzelner Comet-Kandidat wird ausschließlich als Teilumfang protokolliert. Die reale 997-Comet-Dateigruppe bestand diesen Paketcheck; ihre Engine-Topologie-/LOD-Budget-/Bildabnahme ist davon unabhängig und noch offen. Der Exportpfad, Godot-Pin und die APK-Version wurden damit noch nicht geändert.
