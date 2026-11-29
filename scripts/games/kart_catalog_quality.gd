@@ -29,6 +29,10 @@ const PROFILES: Dictionary = {
 static func decorate(world) -> void:
 	if world.has_meta(META) or not PROFILES.has(str(world.track_id)):
 		return
+	# Material-only instance flushes are valid before World builds its route.
+	# Do not mark this pass complete: a later real build still needs its sites.
+	if world.curve == null or world.curve.get_point_count() < 2 or float(world.length) <= 0.0:
+		return
 	var profile: Dictionary = PROFILES[str(world.track_id)]
 	var report: Dictionary = {"revision": REVISION, "name": profile.name, "theme": profile.theme,
 		"sites": [], "skipped": [], "physics_changed": false, "runtime_acceptance": "offen"}

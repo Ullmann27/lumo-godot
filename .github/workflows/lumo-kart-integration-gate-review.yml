@@ -1,0 +1,82 @@
+name: LUMO Kart targeted integration regressions
+
+on:
+  push:
+    branches: [review/lumo-kart-integration-gates-20261129]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lumo-kart-integration-gates-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  existing-regressions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare exact Godot 4.6.3 and software display
+        run: bash tools/quality_refresh/setup_ci.sh
+      - name: Import exact candidate once
+        id: import_source
+        run: |
+          python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
+            --output quality-proof/import --import-project --timeout 900
+      - name: Verify material batch lifecycle and actual original vehicle ownership
+        if: ${{ !cancelled() && steps.import_source.outcome == 'success' }}
+        run: |
+          python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
+            --output quality-proof/materials --timeout 600 \
+            --case 'kart_cinema_rock_material_regression.gd:[KartCinemaRock] PASS:' \
+            --case 'kart_cinema_kart_regression.gd:[KartCinemaKart] PASS:' \
+            --case 'kart_meshy_assets_regression.gd:[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props'
+      - name: Verify ordinary-input driving on the two new challenge courses
+        if: ${{ !cancelled() && steps.import_source.outcome == 'success' }}
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-gate-course-user
+        run: |
+          python3 tools/run_godot_probe.py --timeout 900 --required '[KartCourseDriving] PASS: 2 selected courses' \
+            --log quality-proof/course-driving.log -- \
+            godot --headless --path . --audio-driver Dummy --single-threaded-scene \
+            --script res://scripts/tests/kart_courses_driving_regression.gd -- \
+            --tracks=apex_lagune,tiefenrausch
+      - name: Verify pickup continuity and unchanged save and reward gates in real rendering
+        if: ${{ !cancelled() && steps.import_source.outcome == 'success' }}
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-gate-continuity-user
+          LUMO_QA_DIR: ${{ github.workspace }}/quality-proof/continuity
+        run: |
+          python3 tools/run_godot_probe.py --timeout 900 --required '[KartContinuity] PASS:' \
+            --log quality-proof/continuity.log -- \
+            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene --resolution 1280x720 \
+            --script res://scripts/tests/kart_race_continuity_regression.gd
+      - name: Verify declared material profiles and existing camera contracts
+        if: ${{ !cancelled() && steps.import_source.outcome == 'success' }}
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-gate-profile-user
+        run: |
+          python3 tools/run_godot_probe.py --timeout 900 --required '[KartVideoGrade] PASS:' \
+            --log quality-proof/video-grade.log -- \
+            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene --resolution 1280x720 \
+            --script res://scripts/tests/kart_video_visual_regression.gd
+      - name: Preserve original logs and measured contract results including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-INTEGRATION-GATES-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            quality-proof/
+            exports/video-reference-grade/
+          retention-days: 30
+          if-no-files-found: error
