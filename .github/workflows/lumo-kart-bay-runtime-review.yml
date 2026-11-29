@@ -1,0 +1,80 @@
+name: LUMO focused shark contact and ring runtime review
+
+on:
+  push:
+    branches: [review/lumo-kart-bay-runtime-20261129]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lumo-kart-bay-runtime-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  bay-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare exact Godot 4.6.3 and software display
+        run: bash tools/quality_refresh/setup_ci.sh
+      - name: Import the actual integrated project
+        run: |
+          python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
+            --output quality-proof/import --import-project --timeout 900
+      - name: Render two actual bay success and failure fixtures
+        id: fixture_capture
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-bay-runtime-user
+        run: |
+          set -euo pipefail
+          mkdir -p quality-proof/states
+          git rev-parse HEAD > quality-proof/SOURCE-COMMIT.txt
+          python3 tools/run_godot_probe.py --timeout 900 --required '[ReferenceRuntime] PASS' \
+            --log quality-proof/bay-runtime.log -- \
+            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene --resolution 1280x720 \
+            --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+            --part=bay "--capture=$GITHUB_WORKSPACE/quality-proof/states"
+      - name: Encode completed original clips even after a failed fixture
+        if: always()
+        env:
+          LUMO_FIXTURE_OUTCOME: ${{ steps.fixture_capture.outcome }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+          failures = []
+          metadata_files = sorted(Path('quality-proof/states/clips').glob('*/video.json'))
+          for metadata in metadata_files:
+              frames = metadata.parent
+              output = frames.parent / (frames.name + '.mp4')
+              completed = subprocess.run([
+                  sys.executable, 'tools/quality_refresh/encode_capture_video.py',
+                  '--frames', str(frames), '--output', str(output), '--remove-frames',
+                  '--source-acceptance', os.environ.get('LUMO_FIXTURE_OUTCOME', 'unknown'),
+              ])
+              if completed.returncode:
+                  failures.append(frames.name)
+          print({'complete_clips': len(metadata_files), 'encoding_failures': failures,
+                 'scope': 'Two real deterministic bay fixtures; 15 simulated fps, no device-performance or whole-race acceptance.'})
+          raise SystemExit(1 if failures else 0)
+          PY
+      - name: Preserve original observations including every failed assertion
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-BAY-RUNTIME-REVIEW-${{ github.run_id }}-${{ github.run_attempt }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error

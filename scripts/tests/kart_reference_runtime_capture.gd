@@ -76,6 +76,8 @@ func _run() -> void:
 		"water_and_drift":
 			await _water_fixtures()
 			await _coast_drift_fixture()
+		"bay":
+			await _shark_fixtures()
 		"harbor":
 			await _harbor_fixtures()
 		"rivals":
@@ -520,6 +522,7 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 	var flight_view: bool = false
 	var drift_view: bool = false
 	var release_view: bool = false
+	var catch_review: Dictionary = {}
 	var peak_drift_charge: float = 0.0
 	var actual_steps: int = 0
 	var path_metres: float = 0.0
@@ -529,6 +532,18 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 		_tick(hitch and tick == 12)
 		actual_steps += 1
 		peak_drift_charge = maxf(peak_drift_charge, float(game.drift_charge))
+		if catch_review.is_empty() and game.reference_runtime.holding_player(game.elapsed) and game.reference_runtime.catch_until - game.elapsed <= 0.45:
+			var kart_focus: Vector3 = game.player.global_position + Vector3.UP
+			var mouth_focus: Vector3 = game.reference_runtime.shark_mouth.global_position
+			var kart_screen: Vector2 = game.camera.unproject_position(kart_focus)
+			var mouth_screen: Vector2 = game.camera.unproject_position(mouth_focus)
+			var rect: Rect2 = root.get_visible_rect().grow(-36.0)
+			var centres_visible: bool = rect.has_point(kart_screen) and rect.has_point(mouth_screen) and not game.camera.is_position_behind(kart_focus) and not game.camera.is_position_behind(mouth_focus)
+			catch_review = {"time": game.elapsed, "hold_remaining": game.reference_runtime.catch_until - game.elapsed,
+				"kart_screen": kart_screen, "mouth_screen": mouth_screen, "both_centres_in_frame": centres_visible,
+				"occlusion_approval": "requires inspection of the actual rendered image"}
+			_require(centres_visible, "Hit review keeps kart and shark mouth inside the visible frame")
+			await _capture(name + "_catch_readable")
 		if fixture_drift_requested and not drift_view and game.drift_charge >= game.DRIFT_TIERS[0]:
 			drift_view = true
 			await _capture(name + "_charged_drift")
@@ -574,6 +589,7 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 		"landing": game.last_precision_landing, "events": game.reference_runtime.evidence.duplicate(true),
 		"loop_samples": loop_samples, "clip_frames": clip_frames,
 		"peak_drift_charge": peak_drift_charge, "drift_button_release": fixture_drift_release.duplicate(true),
+		"shark_catch_review": catch_review,
 		"camera": "rival review chase camera" if follow_rival >= 0 else "normal player race camera",
 		"hitch_seconds": 0.1 if hitch else 0.0}
 	_write(clip_dir.path_join("video.json"), {"fps": VIDEO_FPS, "width": 1280, "height": 720,
