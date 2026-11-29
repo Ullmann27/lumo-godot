@@ -26,7 +26,7 @@ func check(ok: bool, description: String) -> void:
 
 
 func _tap(voice, enabled: bool) -> void:
-	for source in [voice.body, voice.induction, voice.road]:
+	for source in [voice.body, voice.induction, voice.road, voice.shift]:
 		if source:
 			source.bus = "MotorCapture" if enabled else "Master"
 
@@ -37,31 +37,6 @@ func _touch(pedal: Control, down: bool, index: int) -> void:
 	event.position = pedal.size * .5
 	event.pressed = down
 	pedal._gui_input(event)
-
-
-# The stock and short gear use the same exhaust. Match the actual low motor
-# period in the mixer output. Spectral brightness also depends on the phase
-# between body and intake and cannot reliably identify a transmission change.
-func _motor_frequency(samples: PackedVector2Array) -> float:
-	const STRIDE := 4
-	var rate := AudioServer.get_mix_rate()
-	var best_score := -1.0
-	var best_lag := 0
-	for lag in range(roundi(rate / 180.0), roundi(rate / 90.0) + 1):
-		var cross := 0.0
-		var first_energy := 0.0
-		var second_energy := 0.0
-		for i in range(lag, samples.size(), STRIDE):
-			var first := samples[i - lag].x
-			var second := samples[i].x
-			cross += first * second
-			first_energy += first * first
-			second_energy += second * second
-		var score := cross / sqrt(maxf(first_energy * second_energy, 0.000001))
-		if score > best_score:
-			best_score = score
-			best_lag = lag
-	return rate / best_lag if best_lag > 0 and best_score > 0.80 else 0.0
 
 
 func _sample(label: String) -> Dictionary:
@@ -97,7 +72,9 @@ func _sample(label: String) -> Dictionary:
 	var rms := sqrt((left + right) / (2.0 * maxi(1, samples.size())))
 	var metrics := {"rms": rms, "brightness": sqrt(variation / maxf(.000001, left + right)), "left": left, "right": right, "peak": peak}
 	if label in ["stock", "short_gear"]:
-		metrics["motor_hz"] = _motor_frequency(samples)
+		# Field recordings are not periodic sine oscillators. Verify the real
+		# playback ratio at equal road speed alongside non-silent mixer PCM.
+		metrics["motor_pitch"] = game.kart_audio.player_motor.body.pitch_scale
 	measurements[label] = metrics
 	check(samples.size() > 256, "AudioServer delivered PCM for " + label)
 	check(peak < .6, "Headroom for " + label)
@@ -169,8 +146,9 @@ func _run() -> void:
 		await _sample(setup[0])
 	for key in ["twin", "rocket", "electric", "heavy", "hybrid"]:
 		check(absf(measurements[key].brightness / measurements.stock.brightness - 1.0) > .045, key + " changes measured spectrum at identical speed")
-	check(measurements.stock.motor_hz > 0.0 and measurements.short_gear.motor_hz > measurements.stock.motor_hz * 1.075,
-		"Shorter gearing raises the measured motor frequency at identical road speed")
+	check(measurements.stock.rms > .001 and measurements.short_gear.rms > .001
+		and measurements.short_gear.motor_pitch > measurements.stock.motor_pitch * 1.075,
+		"Shorter gearing raises actual playback pitch with audible PCM at identical road speed")
 	_tap(player, false)
 	for style in ["boru_rally", "zuri_volt"]:
 		var kart := RivalEmitter.new()

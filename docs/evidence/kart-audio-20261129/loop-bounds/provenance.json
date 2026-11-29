@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "purpose": "Source-bound evidence for the corrected kart motor loop endpoints",
+  "runtime_pin": "b28667005e1db285c69b4142565b11c23b86ad12",
+  "runtime_tree": "6544b3c2d50b5e86f148d4dd13e04e1728221450",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_zip_sha256": "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3",
+  "push_run": 46292450673,
+  "push_artifact": {
+    "id": 15323120513,
+    "bytes": 14462236,
+    "sha256": "b2ef6f7daec753820fc4abff7ce93ff96424c7da8e578039ee51a85af330db24"
+  },
+  "pr_run": 46292455149,
+  "pr_artifact": {
+    "id": 15323035736,
+    "bytes": 14462246,
+    "sha256": "764b0dd38645bfd380e9279791859a8cae3bd7bdaec11c2973d96e6c44b2e3c5"
+  },
+  "source_bindings_sha256": "5b5736c95af5bc9592b67a893d488da3a7ae8260dd9a23f3f073c673e50da4a9",
+  "push_and_pr_bindings_identical": true,
+  "source_files": 152,
+  "original_logs": [
+    "engine.txt",
+    "import.log",
+    "kart_motor_loop_bounds-packed.log",
+    "kart_motor_loop_bounds.log",
+    "kart_music_refresh_regression-packed.log",
+    "kart_music_refresh_regression.log",
+    "kart_sample_motor_regression-packed.log",
+    "kart_sample_motor_regression.log",
+    "kart_workshop_motor_voices-packed.log",
+    "kart_workshop_motor_voices.log",
+    "pack-export.log",
+    "sample-files.log",
+    "source-bindings.json",
+    "summary.json"
+  ],
+  "scope": "Original push-run logs. Native Linux source fixture and exported audio PCK only; Android APK, race and backup/update acceptance require separate run evidence."
+}

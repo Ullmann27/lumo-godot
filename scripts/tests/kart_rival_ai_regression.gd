@@ -15,6 +15,8 @@ const STEP := 1.0 / 60.0
 const TRACKS = preload("res://scripts/games/kart_tracks.gd")
 const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
 const CRAFT = preload("res://scripts/games/kart_rival_racecraft.gd")
+const TEARDOWN = preload("res://scripts/tests/helpers/kart_scene_teardown.gd")
+const GLOBAL_TEARDOWN = preload("res://scripts/tests/lumo_scene_teardown.gd")
 const STALL_WINDOW := 15.0
 const STALL_METRES := 8.0
 const MAX_STEP_M := 1.5
@@ -117,6 +119,7 @@ func _run() -> void:
 			int(totals.gemuetlich.mistakes) > int(totals.pro.mistakes),
 			"Entdecken rivals make more mistakes than Extrem rivals"
 		)
+	_check(await GLOBAL_TEARDOWN.release(self, "[KartRivalAI]"), "global audio released")
 	if failures.is_empty():
 		print(
 			(
@@ -289,9 +292,11 @@ func _race(track: String, level: String) -> Dictionary:
 		"stats": stats,
 	}
 	game.abandoned = true
-	game.queue_free()
-	await process_frame
-	await process_frame
+	_check(
+		await TEARDOWN.release_scene(self, game, "[KartRivalAI] %s %s" % [track, level]),
+		"%s %s: scene and audio released" % [track, level]
+	)
+	game = null
 	return row
 
 

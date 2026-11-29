@@ -1,75 +1,106 @@
 extends RefCounted
-## Two seamless, original PCM loops per motor. Synthesize once on the grid, then
-## let Godot resample/mix them on its audio thread as the physics state changes.
-## Chassis voicing: shaft cycles per half-second, firing asymmetry, electric share.
+## Recorded chassis loops; Godot's native mixer handles all per-sample playback.
+## Sources and offline processing: assets/audio/kart/motors/manifest.json.
+## x: small pitch trim, y: clutch time, z: electric share (>= .9 = single speed).
 const CHASSIS := {
-	"comet": Vector3(35, .36, .02), "gecko_velo": Vector3(41, .50, .04),
-	"boru_rally": Vector3(28, .83, .0), "glider": Vector3(39, .14, .30),
-	"nala_comet": Vector3(32, .62, .02), "noa_tide": Vector3(26, .40, .08),
-	"iva_aurora": Vector3(37, .19, .40), "turbo": Vector3(34, .27, .10),
-	"zuri_volt": Vector3(40, .06, 1.0), "blitz": Vector3(30, .92, .02),
-	"terra": Vector3(25, .76, .01), "koloss": Vector3(21, .87, .02),
-	"phantom": Vector3(31, .08, 1.0), "stella": Vector3(36, .24, .16),
-	"kupferpfeil": Vector3(24, .76, .0), "duenenspur": Vector3(27, .71, .02),
-	"schneewacht": Vector3(23, .48, .18), "kristallfalter": Vector3(43, .16, .46),
-	"hafenflitzer": Vector3(29, .57, .05), "glutstrom": Vector3(33, .94, .03),
-	"wolkenkurier": Vector3(38, .22, .72), "mooslaeufer": Vector3(26, .80, .02),
-	"mondsprint": Vector3(42, .03, .97), "werkmeister": Vector3(20, .91, .02),
+	"comet": Vector3(1.0, .18, .02), "gecko_velo": Vector3(1.04, .15, .04),
+	"boru_rally": Vector3(.96, .20, .0), "glider": Vector3(1.02, .16, .30),
+	"nala_comet": Vector3(1.03, .16, .02), "noa_tide": Vector3(.95, .21, .08),
+	"iva_aurora": Vector3(1.01, .17, .40), "turbo": Vector3(.98, .14, .10),
+	"zuri_volt": Vector3(1.0, .18, 1.0), "blitz": Vector3(.97, .14, .02),
+	"terra": Vector3(.94, .22, .01), "koloss": Vector3(.91, .24, .02),
+	"phantom": Vector3(.96, .18, 1.0), "stella": Vector3(1.02, .15, .16),
+	"kupferpfeil": Vector3(.95, .23, .0), "duenenspur": Vector3(.97, .20, .02),
+	"schneewacht": Vector3(.93, .22, .18), "kristallfalter": Vector3(1.05, .17, .46),
+	"hafenflitzer": Vector3(.98, .20, .05), "glutstrom": Vector3(.96, .15, .03),
+	"wolkenkurier": Vector3(1.0, .18, .72), "mooslaeufer": Vector3(.94, .22, .02),
+	"mondsprint": Vector3(1.04, .18, 1.0), "werkmeister": Vector3(.92, .24, .02),
 }
-const ENGINE_PITCH := {"sprint": 1.16, "dauer": .88, "lader": .93, "leicht": 1.23, "hybrid": 1.04, "berg": .78, "axial": .95}
-# Harmonic, resonance gain and low collector contribution for each outlet.
-# The same values voice the showroom kart and spatial opponents.
-const EXHAUST_RESONANCE := {
-	"serie": Vector3(4, .16, 0), "doppel": Vector3(2, .16, .87),
-	"rakete": Vector3(7, .23, 0), "rally": Vector3(3, .35, .32),
-	"schiefer": Vector3(5, .23, 0), "kupfer": Vector3(2, .30, .26),
-	"gitter": Vector3(6, .25, 0), "versatz": Vector3(3, .23, .56),
+const ENGINE_PITCH := {
+	"sprint": 1.12, "dauer": .91, "lader": .96, "leicht": 1.16,
+	"hybrid": 1.03, "berg": .85, "axial": .98,
 }
-const GEAR_RATIO := {"kurz": 1.18, "lang": .82, "turbo": .92, "gelaende": 1.27, "sperre": 1.06}
+## Coloration of installed parts, computed once on configuration.
+## x: low-pass Hz, y: low collector gain, z: soft saturation drive.
+const ENGINE_COLOR := {
+	"serie": Vector3(5600, .0, 1.0), "sprint": Vector3(6400, -.12, 1.20),
+	"dauer": Vector3(2400, .28, 1.02), "lader": Vector3(3900, .38, 1.38),
+	"leicht": Vector3(7100, -.24, 1.10), "hybrid": Vector3(4500, .12, 1.08),
+	"berg": Vector3(1800, .55, 1.25), "axial": Vector3(5000, -.16, .96),
+}
+const EXHAUST_COLOR := {
+	"serie": Vector3(5600, .0, 1.0), "doppel": Vector3(2600, .62, 1.10),
+	"rakete": Vector3(6800, -.24, 1.40), "rally": Vector3(3400, .28, 1.60),
+	"schiefer": Vector3(1900, .12, .95), "kupfer": Vector3(1500, .48, 1.20),
+	"gitter": Vector3(4600, -.10, 1.28), "versatz": Vector3(3000, .44, 1.46),
+}
+## Short pipe reflections make twin/offset/copper outlets audibly different
+## even when a recording already has little treble. Applied only at setup.
+const EXHAUST_REFLECTION := {
+	"doppel": Vector2(.0031, .25), "kupfer": Vector2(.0068, .20),
+	"versatz": Vector2(.0107, .27),
+}
+const GEAR_RATIO := {
+	"kurz": 1.18, "lang": .82, "turbo": .92, "gelaende": 1.27,
+	"sperre": 1.06, "doppelkupplung": 1.08,
+}
 const PARTS = preload("res://scripts/games/kart_part_catalog.gd")
-const SAMPLE_RATE := 12000
-const FRAMES := 6000
+const SAMPLE_PATH := "res://assets/audio/kart/motors/%s.wav"
 const RADIUS := 40.0
-## Sequential kart gearbox heard in the motor: wheel-rate thresholds of the
-## upshifts. The motor climbs within a gear, drops on each shift and pulls up
-## again; electric motors (electric >= 0.9) have one long gear.
-const SHIFT_POINTS: Array[float] = [0.26, 0.50, 0.76]
-## How much of the motor speed follows the gear (the rest follows road speed).
-const GEAR_SHARE := 0.42
-const SHIFT_DIP := 0.24
-const SHIFT_PITCH_DROP := 0.42
+const SHIFT_POINTS: Array[float] = [.26, .50, .76]
+## A higher gear retains a lower shaft/wheel ratio after the clutch closes.
+## Audio model only; vehicle physics remains in kart_powertrain.gd.
+const SHAFT_RATIOS: Array[float] = [3.85, 2.05, 1.36, .96]
+const SHIFT_HYSTERESIS := .055
+const MIN_GEAR_HOLD := .18
+const SILENT_DB := -80.0
 
-var body
-var induction
-var road
-var rpm := 0.0
-var load_amount := 0.0
-var electric := 0.0
-var gear_ratio := 1.0
-var brake_timbre := 1.0
-var tire_grip := 1.0
-var boost_timbre := 1.0
-var previous_speed := 0.0
-var regen_brake := false
-var distance_sq := INF
-var gear := 0
-var shifts := 0
-var _shift_dip := 0.0
+## AudioStreamPlayer and AudioStreamPlayer3D have no common playback base class.
+var body: Variant
+var induction: Variant
+var road: Variant
+var shift: Variant
+var rpm: float = 0.0
+var load_amount: float = 0.0
+var electric: float = 0.0
+var gear_ratio: float = 1.0
+var brake_timbre: float = 1.0
+var tire_grip: float = 1.0
+var boost_timbre: float = 1.0
+var previous_speed: float = 0.0
+var regen_brake: bool = false
+var distance_sq: float = INF
+var gear: int = 0
+var shifts: int = 0
+var downshifts: int = 0
+var style_id: String = "comet"
+var shift_duration: float = .18
+var _shift_left: float = 0.0
+var _gear_hold: float = 0.0
+var _pitch_trim: float = 1.0
+var _fade_in: float = 0.0
+var _phase_offset: float = 0.0
+var _sync_on_resume: bool = true
+var _shift_up: AudioStreamWAV
+var _shift_down: AudioStreamWAV
+var _disposed: bool = false
 
 
 func _init(parent: Node, spatial: bool) -> void:
+	_phase_offset = float(posmod(get_instance_id(), 997)) / 997.0
 	body = _player(parent, spatial, "Motor")
 	induction = _player(parent, spatial, "Intake")
+	shift = _player(parent, spatial, "GearShift")
 	if spatial:
 		road = _player(parent, true, "TiresOrTurbo")
 
 
-func _player(parent: Node, spatial: bool, label: String) -> Node:
+func _player(parent: Node, spatial: bool, label: String) -> Variant:
 	if spatial:
 		var source := AudioStreamPlayer3D.new()
 		source.name = label
 		source.unit_size = 6.0
-		source.max_distance = RADIUS + 12.0 # Chase camera sits behind the child.
+		source.max_distance = RADIUS + 12.0
 		source.max_db = 0.0
 		parent.add_child(source)
 		return source
@@ -80,126 +111,249 @@ func _player(parent: Node, spatial: bool, label: String) -> Node:
 
 
 func configure(style: String, look: Dictionary) -> void:
+	if _disposed:
+		return
 	stop()
 	rpm = 0.0
 	load_amount = 0.0
 	previous_speed = 0.0
 	gear = 0
 	shifts = 0
-	_shift_dip = 0.0
-	var chassis: Vector3 = CHASSIS.get(style, CHASSIS.comet)
-	var engine: String = look.get("engine", "serie")
-	var exhaust: String = look.get("exhaust", "serie")
+	downshifts = 0
+	_shift_left = 0.0
+	_gear_hold = 0.0
+	style_id = style if CHASSIS.has(style) else "comet"
+	var chassis: Vector3 = CHASSIS[style_id]
+	var engine: String = str(look.get("engine", "serie"))
+	var exhaust: String = str(look.get("exhaust", "serie"))
 	var levels: Dictionary = look.get("levels", {})
-	var turns := roundi(chassis.x * float(ENGINE_PITCH.get(engine, 1.0)) + float(levels.get("motor", 0)))
-	var engine_electric := .92 if engine == "axial" else (.68 if engine == "hybrid" else 0.0)
+	var motor_level := clampi(int(levels.get("motor", 0)), 0, 3)
+	var engine_electric := .98 if engine == "axial" else (.68 if engine == "hybrid" else 0.0)
 	electric = maxf(chassis.z, engine_electric)
-	gear_ratio = GEAR_RATIO.get(look.get("gearbox", "serie"), 1.0)
-	brake_timbre = PARTS.option("brakes", look.get("brakes", "serie")).mul.get("brake", 1.0)
+	_pitch_trim = chassis.x * float(ENGINE_PITCH.get(engine, 1.0)) * (1.0 + .015 * motor_level)
+	gear_ratio = float(GEAR_RATIO.get(str(look.get("gearbox", "serie")), 1.0))
+	shift_duration = .10 if look.get("gearbox") == "doppelkupplung" else chassis.y
+	brake_timbre = float(PARTS.option("brakes", str(look.get("brakes", "serie"))).mul.get("brake", 1.0))
 	regen_brake = look.get("brakes") == "reku"
-	tire_grip = PARTS.option("tires", look.get("tires", "serie")).mul.get("grip", 1.0)
-	boost_timbre = PARTS.option("booster", look.get("booster", "serie")).mul.get("boost_power", 1.0)
-	var resonance: Vector3 = EXHAUST_RESONANCE.get(exhaust, EXHAUST_RESONANCE.serie)
-	var nozzle := exhaust == "rakete"
-	var collector_turns := maxi(1, roundi(turns * .5))
-	var core := PackedByteArray()
-	var intake := PackedByteArray()
-	core.resize(FRAMES * 2)
-	intake.resize(FRAMES * 2)
-	for i in FRAMES:
-		var cycle := TAU * float(i) / float(FRAMES)
-		# Every shaft completes an integer number of turns, including the small
-		# variations in firing time, so the last PCM frame leads into the first.
-		var shaft := turns * cycle + .13 * sin(2.0 * cycle) + .045 * sin(7.0 * cycle)
-		var wobble := chassis.y * sin(shaft)
-		var pulse := sin(shaft + wobble) + .48 * sin(2.0 * shaft - wobble)
-		pulse += .22 * sin(3.0 * shaft + wobble) + .11 * sin(5.0 * shaft)
-		var resonator := sin(resonance.x * shaft + .8 * sin(shaft)) * resonance.y
-		if resonance.z > 0.0:
-			resonator += resonance.z * sin(collector_turns * cycle + .2 * sin(shaft))
-		var rotor := .77 * sin(shaft * 2.0) + .21 * sin(shaft * 5.0 + .4 * sin(shaft))
-		var shell := lerpf(pulse * (.79 + .21 * cos(shaft + wobble)), rotor, electric)
-		var reed := .44 * sin(3.0 * shaft + 1.65 * sin(shaft)) + .23 * sin(5.0 * shaft + wobble)
-		if engine == "lader" or nozzle:
-			reed += .23 * sin(8.0 * shaft + .9 * sin(cycle * 3.0))
-		var winding := .49 * sin(shaft * 4.0 + .23 * sin(2.0 * shaft)) + .18 * sin(6.0 * shaft)
-		core.encode_s16(i * 2, roundi(17000.0 * tanh(shell + resonator)))
-		intake.encode_s16(i * 2, roundi(17000.0 * tanh(lerpf(reed, winding, electric) + resonator)))
-	body.stream = _loop(core)
-	induction.stream = _loop(intake)
+	tire_grip = float(PARTS.option("tires", str(look.get("tires", "serie"))).mul.get("grip", 1.0))
+	boost_timbre = float(PARTS.option("booster", str(look.get("booster", "serie"))).mul.get("boost_power", 1.0))
+	var body_sample := _sample(style_id + "_body", true)
+	var load_sample := _sample(style_id + "_load", true)
+	if engine in ["hybrid", "axial"] and chassis.z < .9:
+		var electric_mix := .87 if engine == "axial" else .45
+		body_sample = _blend_electric(body_sample, _sample("zuri_volt_body", true), electric_mix)
+		load_sample = _blend_electric(load_sample, _sample("zuri_volt_load", true), electric_mix)
+	body.stream = _colored_loop(body_sample, engine, exhaust, motor_level)
+	induction.stream = _colored_loop(load_sample, engine, exhaust, motor_level)
+	_shift_up = _sample("gear_up", false)
+	_shift_down = _sample("gear_down", false)
 
 
-func _loop(pcm: PackedByteArray) -> AudioStreamWAV:
-	var stream := AudioStreamWAV.new()
-	stream.format = AudioStreamWAV.FORMAT_16_BITS
-	stream.mix_rate = SAMPLE_RATE
-	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	stream.loop_end = FRAMES
-	stream.data = pcm
+func _sample(key: String, looping: bool) -> AudioStreamWAV:
+	var path := SAMPLE_PATH % key
+	if not ResourceLoader.exists(path):
+		push_warning("[KartMotor] Missing licensed sample: " + path)
+		return null
+	var original := load(path) as AudioStreamWAV
+	if original == null:
+		return null
+	var stream := original.duplicate() as AudioStreamWAV
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD if looping else AudioStreamWAV.LOOP_DISABLED
+	stream.loop_begin = 0
+	# Godot 4.6's forward WAV mixer can read loop_end itself. Keep that
+	# endpoint on the last stored frame, including after tuning duplicates.
+	stream.loop_end = maxi(0, roundi(stream.get_length() * stream.mix_rate) - 1)
+	return stream
+
+
+func _colored_loop(source: AudioStreamWAV, engine: String, exhaust: String, level: int) -> AudioStreamWAV:
+	if source == null or (engine == "serie" and exhaust == "serie" and level == 0):
+		return source
+	# Import settings preserve PCM16. Never interpret compressed bytes as PCM
+	# if somebody changes the resource's editor import settings later.
+	if source.format != AudioStreamWAV.FORMAT_16_BITS or source.stereo:
+		push_warning("[KartMotor] Tuning needs mono PCM16: " + style_id)
+		return source
+	var engine_color: Vector3 = ENGINE_COLOR.get(engine, ENGINE_COLOR.serie)
+	var exhaust_color: Vector3 = EXHAUST_COLOR.get(exhaust, EXHAUST_COLOR.serie)
+	var cutoff := minf(engine_color.x, exhaust_color.x)
+	var collector := engine_color.y + exhaust_color.y
+	var drive := engine_color.z * exhaust_color.z * (1.0 + .05 * level)
+	var alpha := 1.0 - exp(-TAU * cutoff / source.mix_rate)
+	var bass_alpha := 1.0 - exp(-TAU * 260.0 / source.mix_rate)
+	var pcm := source.data
+	var frames: int = pcm.size() / 2
+	var reflection: Vector2 = EXHAUST_REFLECTION.get(exhaust, Vector2.ZERO)
+	var reflection_frames := roundi(reflection.x * source.mix_rate)
+	var result := PackedByteArray()
+	result.resize(pcm.size())
+	var filtered := 0.0
+	var bass := 0.0
+	# Warm filters with the actual tail so the loop boundary stays continuous.
+	for index in range(maxi(0, frames - 512), frames):
+		var value := float(pcm.decode_s16(index * 2)) / 32768.0
+		if reflection_frames > 0:
+			value = lerpf(value, float(pcm.decode_s16(posmod(index - reflection_frames, frames) * 2)) / 32768.0, reflection.y)
+		filtered += alpha * (value - filtered)
+		bass += bass_alpha * (value - bass)
+	for index in frames:
+		var value := float(pcm.decode_s16(index * 2)) / 32768.0
+		if reflection_frames > 0:
+			value = lerpf(value, float(pcm.decode_s16(posmod(index - reflection_frames, frames) * 2)) / 32768.0, reflection.y)
+		filtered += alpha * (value - filtered)
+		bass += bass_alpha * (value - bass)
+		var shaped := tanh((filtered + collector * bass) * drive) / maxf(1.0, drive * .82)
+		result.encode_s16(index * 2, roundi(clampf(shaped, -.92, .92) * 32767.0))
+	var stream := source.duplicate() as AudioStreamWAV
+	stream.data = result
+	return stream
+
+
+func _blend_electric(source: AudioStreamWAV, rotor: AudioStreamWAV, amount: float) -> AudioStreamWAV:
+	if source == null or rotor == null:
+		return source
+	if source.format != AudioStreamWAV.FORMAT_16_BITS or rotor.format != AudioStreamWAV.FORMAT_16_BITS:
+		return source
+	var pcm := source.data
+	var winding := rotor.data
+	var frames: int = pcm.size() / 2
+	var rotor_frames: int = winding.size() / 2
+	if frames == 0 or rotor_frames == 0:
+		return source
+	var result := PackedByteArray()
+	result.resize(pcm.size())
+	for index in frames:
+		# Match complete loop lengths, including their common seam, rather than
+		# cutting a repeating electrical sample halfway through its last cycle.
+		var position := float(index) * float(rotor_frames) / float(frames)
+		var first := floori(position)
+		var second := (first + 1) % rotor_frames
+		var electric_sample := lerpf(float(winding.decode_s16(first * 2)),
+			float(winding.decode_s16(second * 2)), position - first)
+		var value := lerpf(float(pcm.decode_s16(index * 2)), electric_sample, amount)
+		result.encode_s16(index * 2, clampi(roundi(value), -32767, 32767))
+	var stream := source.duplicate() as AudioStreamWAV
+	stream.data = result
 	return stream
 
 
 func advance(step: float, speed: float, throttle: float, brake: float, boost: bool, free_rev: bool, gain_db: float) -> void:
+	# A render-only call must not invent acceleration or advance the gearbox.
+	if _disposed or not is_finite(step) or step <= 0.0:
+		return
+	if not is_finite(speed) or not is_finite(throttle) or not is_finite(brake) or not is_finite(gain_db):
+		stop()
+		return
+	if not is_instance_valid(body) or body.stream == null or induction.stream == null:
+		stop()
+		return
+	var delta := minf(step, .1)
 	var road_speed := absf(speed)
-	var acceleration := (road_speed - previous_speed) / maxf(step, .001)
+	var gas := clampf(throttle, 0.0, 1.0)
+	var braking := clampf(brake, 0.0, 1.0)
+	var acceleration := 0.0 if _sync_on_resume else (road_speed - previous_speed) / delta
 	previous_speed = road_speed
 	var wheel_rate := clampf(road_speed * gear_ratio / 43.0, 0.0, 1.35)
-	var shaft_rate := _geared(wheel_rate) * .83
-	if free_rev:
-		shaft_rate = maxf(shaft_rate, .82 * throttle)
-	var target_load := throttle * (1.0 if free_rev else 1.0 - brake)
-	target_load *= clampf(.76 + acceleration * .014, .4, 1.0)
+	var reverse := speed < -.1
+	_gear_hold = maxf(0.0, _gear_hold - delta)
+	_shift_left = maxf(0.0, _shift_left - delta)
+	var changed := 0
+	if _sync_on_resume:
+		gear = _gear_at(wheel_rate) if not reverse and electric < .9 and not free_rev else 0
+	elif not free_rev:
+		changed = _advance_gear(wheel_rate, reverse)
+	var shaft_rate := wheel_rate * SHAFT_RATIOS[gear]
+	if electric >= .9:
+		shaft_rate = wheel_rate * .82
+	elif reverse:
+		shaft_rate = minf(.72, wheel_rate * 2.1)
+	var target_load := gas * (1.0 if free_rev else 1.0 - braking)
+	target_load *= clampf(.80 + acceleration * .012, .45, 1.0)
 	if boost:
-		shaft_rate += .14
 		target_load = 1.0
-	shaft_rate += .15 * target_load
-	var shifting := _shift_dip > 0.0
-	if shifting:
-		# A short actual drop in shaft pitch, not just a small change in gain.
-		# The normal gear curve resumes smoothly as the clutch closes.
-		var envelope := clampf(_shift_dip / SHIFT_DIP, 0.0, 1.0)
-		shaft_rate *= 1.0 - SHIFT_PITCH_DROP * envelope
-		target_load *= 1.0 - 0.68 * envelope
-		_shift_dip = maxf(0.0, _shift_dip - step)
-	var falling := 12.0 if shifting else 1.25
-	rpm = move_toward(rpm, shaft_rate, step * (2.2 if rpm < shaft_rate else falling))
-	load_amount = move_toward(load_amount, target_load, step * 5.0)
-	var pitch := .80 + 1.84 * rpm
-	var regen := brake * minf(1.0, wheel_rate) * (1.0 if regen_brake else electric)
+		shaft_rate += .055
+	if free_rev:
+		shaft_rate = maxf(shaft_rate, .94 * gas)
+	shaft_rate = clampf(shaft_rate + .055 * target_load, 0.0, 1.18)
+	if _shift_left > 0.0:
+		target_load *= 1.0 - .78 * clampf(_shift_left / shift_duration, 0.0, 1.0)
+	if _sync_on_resume and road_speed > 2.0 and not free_rev:
+		rpm = shaft_rate
+	_sync_on_resume = false
+	rpm = move_toward(rpm, shaft_rate, delta * (3.2 if shaft_rate > rpm else 7.0))
+	load_amount = move_toward(load_amount, target_load, delta * (4.5 if target_load > load_amount else 8.0))
+	_fade_in = move_toward(_fade_in, 1.0, delta * 14.0)
+	var pitch := clampf((.68 + 1.12 * rpm) * _pitch_trim, .55, 2.35)
+	var regen := braking * minf(1.0, wheel_rate) * (1.0 if regen_brake else electric)
 	body.pitch_scale = pitch
-	induction.pitch_scale = pitch * (1.0 + .11 * regen)
-	body.volume_db = gain_db + linear_to_db(.47 + .27 * minf(1.0, wheel_rate) + .26 * load_amount)
-	induction.volume_db = gain_db + linear_to_db(.08 + .66 * load_amount + .35 * regen)
+	induction.pitch_scale = pitch * (1.0 + .045 * regen)
+	var body_gain := (.22 + .16 * minf(1.0, rpm) + .16 * load_amount) * _fade_in
+	var load_gain := (.018 + .68 * load_amount * (.35 + .65 * minf(1.0, rpm)) + .12 * regen) * _fade_in
+	var comfort := .80 if electric >= .9 else 1.0
+	body.volume_db = _level(gain_db, body_gain * comfort)
+	induction.volume_db = _level(gain_db, load_gain * comfort)
 	if not body.playing:
-		body.play()
-		induction.play()
+		body.play(body.stream.get_length() * _phase_offset)
+	if not induction.playing:
+		induction.play(induction.stream.get_length() * fposmod(_phase_offset + .31, 1.0))
+	if changed != 0 and electric < .9:
+		shift.stop()
+		shift.stream = _shift_up if changed > 0 else _shift_down
+		shift.pitch_scale = clampf(_pitch_trim, .85, 1.2)
+		shift.volume_db = gain_db - (9.0 if changed > 0 else 12.0)
+		if shift.stream != null:
+			shift.play()
 
 
-## Road-following motor speed with the saw tooth of the gears laid in.
-func _geared(wheel_rate: float) -> float:
-	if electric >= 0.9:
-		gear = 0
-		return wheel_rate
-	var wanted := 0
+func _gear_at(wheel_rate: float) -> int:
+	var selected := 0
 	for point in SHIFT_POINTS:
 		if wheel_rate > point:
-			wanted += 1
-	# Shift down a little later than up, so the motor does not hunt at a threshold.
-	if wanted < gear and wheel_rate > SHIFT_POINTS[gear - 1] - 0.04:
-		wanted = gear
-	if wanted > gear:
+			selected += 1
+	return selected
+
+
+func _advance_gear(wheel_rate: float, reverse: bool) -> int:
+	if electric >= .9 or reverse:
+		gear = 0
+		_shift_left = 0.0
+		return 0
+	if _gear_hold > 0.0:
+		return 0
+	var change := 0
+	if gear < SHIFT_POINTS.size() and wheel_rate > SHIFT_POINTS[gear]:
+		gear += 1
 		shifts += 1
-		_shift_dip = SHIFT_DIP
-	gear = wanted
-	var low := 0.0 if gear == 0 else SHIFT_POINTS[gear - 1]
-	var high := SHIFT_POINTS[gear] if gear < SHIFT_POINTS.size() else 1.35
-	var within := clampf((wheel_rate - low) / maxf(0.01, high - low), 0.0, 1.0)
-	# Inside a gear the motor sweeps from ~60 % to 100 % of the shift speed.
-	var geared := lerpf(high * 0.6, high, within) if gear < SHIFT_POINTS.size() else wheel_rate
-	return lerpf(wheel_rate, geared, GEAR_SHARE)
+		change = 1
+	elif gear > 0 and wheel_rate < SHIFT_POINTS[gear - 1] - SHIFT_HYSTERESIS:
+		gear -= 1
+		downshifts += 1
+		change = -1
+	if change != 0:
+		_shift_left = shift_duration
+		_gear_hold = maxf(MIN_GEAR_HOLD, shift_duration)
+	return change
+
+
+func _level(base_db: float, gain: float) -> float:
+	return SILENT_DB if gain <= .0001 else base_db + linear_to_db(gain)
 
 
 func stop() -> void:
-	for player in [body, induction, road]:
+	for player in [body, induction, road, shift]:
 		if is_instance_valid(player) and player.playing:
 			player.stop()
+	_fade_in = 0.0
+	_sync_on_resume = true
+
+
+## Reconfiguration releases nodes owned by a previous rival voice.
+func dispose() -> void:
+	stop()
+	for player in [body, induction, road, shift]:
+		if is_instance_valid(player):
+			player.stream = null
+			player.queue_free()
+	_shift_up = null
+	_shift_down = null
+	_disposed = true

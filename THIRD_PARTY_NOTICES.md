@@ -31,3 +31,30 @@ SOFTWARE.
 ## Research-only references
 
 TheDuckCow/godot-road-generator (MIT) and TokisanGames/Terrain3D (MIT) were reviewed as architecture/authoring references. Their plugins are not vendored by this branch.
+
+## LUMO Kart motor recordings and driving music (29 November 2026)
+
+The new motor voices in `assets/audio/kart/motors/` combine CC0 recordings and
+CC0 synthetic layers published by Ziph, GiocoSound, AndrewAlexander, soundjoao,
+overmedium, lmbubec, Sclolex, Tim_Verberne, microman502 and greatsoundstube.
+These are 24 individually designed sound profiles, not recordings of 24 separate
+cars. Freesound inputs use the publicly provided HQ MP3 versions. Exact source
+pages, download URLs, authors, source hashes, selected segments and processing
+are documented in that directory's `CREDITS.md` and `manifest.json`.
+
+The five complete music loops in `assets/audio/kart/music_refresh/` are by
+MintoDog, published under CC0 on OpenGameArt:
+
+- Sunny City: https://opengameart.org/content/sunny-city
+- Cool Highway [Remake]: https://opengameart.org/content/cool-highway-remake
+- Joyful Jungle: https://opengameart.org/content/joyful-jungle
+- Hot Roadway [Remake]: https://opengameart.org/content/hot-roadway-remake
+- Pure Raceway: https://opengameart.org/content/pure-raceway
+
+Music processing retains the complete original arrangements and tempos, with
+linear loudness matching and Ogg Vorbis encoding. Exact input and output hashes
+and measurements are in `assets/audio/kart/music_refresh/manifest.json`.
+
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+The original files are identified by their authors' release pages; the project
+claims no authorship of their recordings or compositions.

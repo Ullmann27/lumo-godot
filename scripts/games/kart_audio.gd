@@ -1,11 +1,25 @@
 extends Node
-## Original offline Lumo score. Music crossfades; focus loss and pause are silent.
+## Offline kart soundtrack. Music crossfades; focus loss and pause are silent.
 ## API: play_menu(), play_track(track_id), effect(kind), set_muted(bool),
 ## set_paused(bool). The owner persists its existing sound preference.
 
 const MOTOR = preload("res://scripts/games/kart_fx/kart_motor_voice.gd")
 const RIVAL_LIMIT := {"low": 1, "medium": 2, "high": 3}
 const MUSIC_PATH := "res://assets/audio/kart/%s.ogg"
+## Five complete CC0 compositions by MintoDog, chosen by course atmosphere.
+## The manifest records the actual source files, licence and mastering levels.
+const MUSIC_THEMES := {
+	"garage": "menu",
+	"sonnenhafen": "coast", "zauberwald": "forest", "bergwelt": "mountain", "holo_city": "neon",
+	"crystal_canyon": "mountain", "jungle_temple": "forest", "candy_cloud": "coast",
+	"volcano_night": "mountain", "winter_sprint": "coast", "galaxy_ringway": "neon",
+	"desert_drift": "mountain", "learning_lab": "neon", "riesengarten_2400": "forest",
+	"windwerk_3000": "coast", "vulkanexpress_3100": "mountain", "wolkensturm_3300": "coast",
+	"kristallflut_2800": "neon", "jungle_emerald_3600": "forest",
+	"jungle_emerald_3600/main": "forest", "jungle_emerald_3600/calm": "forest",
+	"jungle_emerald_3600/final": "forest",
+	"wolkenwerkstatt": "coast", "eisturm": "mountain", "dschungeltempel": "forest",
+}
 const JUNGLE_ID := "jungle_emerald_3600"
 const JUNGLE_AMBIENCE = preload("res://scripts/games/kart_jungle_audio.gd")
 ## Hook items-neu: Töne der erweiterten Items (gleicher Ordner items/).
@@ -49,7 +63,7 @@ const LOOP_TRIM := {
 	"scrape": -9.0, "squeal": -15.0, "gravel": -12.0, "snow": -11.0, "turbo": -12.0, "wind": -15.0,
 	"rocket_fly": -13.0, "curb": -13.0,
 }
-const MUSIC_DB := -17.0
+const MUSIC_DB := -13.0
 const EFFECT_DB := -9.0
 const QUIET_DB := -60.0
 
@@ -127,16 +141,29 @@ func set_volumes(music: float, effects: float) -> void:
 	effects_volume = clampf(effects, 0.0, 1.0)
 	if effects_volume <= .01:
 		stop_loops()
-	if not _music.is_empty() and _music[_active].playing:
+		for player in _effects + _fx_players:
+			player.stop()
+		if is_instance_valid(_tone):
+			_tone.stop()
+	if not _music.is_empty():
 		if is_instance_valid(_fade):
 			_fade.kill()
+		_fade = null
+		_fade_paused = false
+		for index in _music.size():
+			if index != _active:
+				_music[index].stop()
 		_music[_active].volume_db = music_db()
+	_apply_pause()
 	if is_instance_valid(_ambience):
 		_ambience.set_audio_state(_blocked(), effects_volume)
 
 
 func configure_motors(player, rivals: Array) -> void:
+	_ensure_players()
 	stop_motors()
+	for voice in rival_motors:
+		voice.dispose()
 	rival_motors.clear()
 	player_motor.configure(player.kart_style, player.look)
 	for kart in rivals:
@@ -168,7 +195,11 @@ func update_motors(race, step: float) -> void:
 func update_rival_motors(step: float, listener_position: Vector3, profile: String, grid: bool, parked: Array = []) -> void:
 	var near: Array[MOTOR] = []
 	for voice in rival_motors:
+		if not is_instance_valid(voice.body):
+			continue
 		var kart = voice.body.get_parent()
+		if not is_instance_valid(kart):
+			continue
 		voice.distance_sq = listener_position.distance_squared_to(kart.global_position)
 		if not _blocked() and effects_volume > .01 and not parked.has(kart) and voice.distance_sq < MOTOR.RADIUS * MOTOR.RADIUS:
 			near.append(voice)
@@ -219,21 +250,21 @@ func update_player_motor(step: float, speed: float, brake: float, manual: bool,
 	_motors_fed = Time.get_ticks_msec()
 	var braking := 0.0 if grid else brake
 	var throttle := manual or (auto_gas and not grid and braking < .5)
-	var rev := manual and (grid or (braking > .5 and absf(speed) < 3.0) or airborne)
+	var rev := throttle and (grid or (braking > .5 and absf(speed) < 3.0) or airborne)
 	var before: int = player_motor.shifts
 	# Keep the player's motor in front of music and the distant rival motors.
 	# The existing effects slider, parent mute and focus/pause gates still apply.
 	player_motor.advance(step, 0.0 if grid else speed, float(throttle), braking,
 		boost and not grid, rev, effect_db() - 2.0)
 	if player_motor.shifts > before and throttle and not grid:
-		# Briefly clear the soundtrack from the real upshift; combustion
-		# motors get their soft original exhaust cue, not an electric shift.
+		# Clear the music briefly for the falling motor note and its actual
+		# mechanical shift sample. No repeated synthetic exhaust bang.
 		duck(0.32)
-		effect("backfire", 0.90, 0.60)
 
 
 func music_db() -> float:
-	return QUIET_DB if music_volume <= 0.01 else MUSIC_DB + linear_to_db(music_volume)
+	var section_trim := -3.0 if _current == JUNGLE_ID + "/calm" else 0.0
+	return QUIET_DB if music_volume <= 0.01 else MUSIC_DB + section_trim + linear_to_db(music_volume)
 
 
 func effect_db() -> float:
@@ -272,6 +303,15 @@ func _play_music(track: String, preserve_phase: bool = false) -> void:
 	if is_instance_valid(_fade):
 		_fade.kill()
 	var previous := _music[_active]
+	# Courses sharing a theme and the jungle's quieter section keep the musical
+	# phrase running instead of starting duplicate, out-of-phase copies.
+	if previous.stream == stream and previous.playing:
+		for player in _music:
+			if player != previous:
+				player.stop()
+		previous.volume_db = music_db()
+		_apply_pause()
+		return
 	var phase := previous.get_playback_position() if preserve_phase and previous.playing else 0.0
 	_active = 1 - _active
 	var next := _music[_active]
@@ -417,8 +457,6 @@ func duck(seconds: float = 0.3) -> void:
 
 func _update_duck(now: int) -> void:
 	var want := now < _duck_until_msec and not _blocked()
-	if want == ducking and not want:
-		return
 	if _music.is_empty() or (is_instance_valid(_fade) and _fade.is_running()):
 		return
 	var player := _music[_active]
@@ -457,7 +495,7 @@ func _blocked() -> bool:
 func _apply_pause() -> void:
 	var blocked := _blocked()
 	for player in _music:
-		player.stream_paused = blocked
+		player.stream_paused = blocked or music_volume <= .01
 	if blocked:
 		for player in _effects:
 			player.stop()
@@ -480,18 +518,19 @@ func _apply_pause() -> void:
 
 
 func _load_stream(key: String, loop: bool) -> AudioStreamOggVorbis:
-	if _streams.has(key):
-		return _streams[key] as AudioStreamOggVorbis
-	var path := MUSIC_PATH % key
+	var asset_key: String = "music_refresh/" + str(MUSIC_THEMES[key]) if MUSIC_THEMES.has(key) else key
+	if _streams.has(asset_key):
+		return _streams[asset_key] as AudioStreamOggVorbis
+	var path := MUSIC_PATH % asset_key
 	if not ResourceLoader.exists(path):
-		_streams[key] = null
-		push_warning("[KartAudio] Missing original audio: %s" % key)
+		_streams[asset_key] = null
+		push_warning("[KartAudio] Missing audio: %s" % asset_key)
 		return null
 	var stream := load(path) as AudioStreamOggVorbis
 	if stream == null:
 		return null
 	stream.loop = loop
-	_streams[key] = stream
+	_streams[asset_key] = stream
 	return stream
 
 
@@ -513,6 +552,8 @@ func _notification(what: int) -> void:
 
 func _exit_tree() -> void:
 	stop_motors()
+	for voice in rival_motors:
+		voice.dispose()
 	rival_motors.clear()
 	if is_instance_valid(_fade):
 		_fade.kill()
