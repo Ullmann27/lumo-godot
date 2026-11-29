@@ -25,9 +25,16 @@ func _init() -> void:
 
 func show_for(speed: float, kicker: Dictionary) -> void:
 	var result: Dictionary = PRECISION.prediction(speed, kicker)
-	var changed: bool = not visible or str(result.status) != status or absf(float(result.predicted_distance) - predicted) > 0.05
+	show_prediction(result, kicker)
+
+
+func show_prediction(result: Dictionary, kicker: Dictionary) -> void:
+	var predicted_distance: float = float(result.get("predicted_distance", 0.0))
+	if result.has("longitudinal"):
+		predicted_distance = (float(kicker.landing_min) + float(kicker.landing_max)) * 0.5 + float(result.longitudinal)
+	var changed: bool = not visible or str(result.status) != status or absf(predicted_distance - predicted) > 0.05
 	status = str(result.status)
-	predicted = float(result.predicted_distance)
+	predicted = predicted_distance
 	zone_min = float(kicker.landing_min)
 	zone_max = float(kicker.landing_max)
 	text = str(PRECISION.hint(status).text)

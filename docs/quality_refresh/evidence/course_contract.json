@@ -1,0 +1,736 @@
+{
+	"catalog_profiles": [
+		"sonnenhafen",
+		"zauberwald",
+		"bergwelt",
+		"holo_city",
+		"crystal_canyon",
+		"jungle_temple",
+		"candy_cloud",
+		"volcano_night",
+		"winter_sprint",
+		"galaxy_ringway",
+		"desert_drift",
+		"learning_lab",
+		"jungle_emerald_3600",
+		"riesengarten_2400",
+		"windwerk_3000",
+		"vulkanexpress_3100",
+		"wolkensturm_3300",
+		"kristallflut_2800"
+	],
+	"checks": 1070,
+	"clearance": [
+		{
+			"excluded_nearby_route_m": 64.0,
+			"id": "apex_lagune",
+			"loop_geometry_included": false,
+			"minimum_margin_m": 32.2414461704808,
+			"pair_m": [
+				114.0,
+				180.0
+			],
+			"step_m": 6.0,
+			"vertical_filter_m": 8.0
+		},
+		{
+			"excluded_nearby_route_m": 64.0,
+			"id": "tiefenrausch",
+			"loop_geometry_included": false,
+			"minimum_margin_m": 37.8351821899414,
+			"pair_m": [
+				2076.0,
+				2142.0
+			],
+			"step_m": 6.0,
+			"vertical_filter_m": 8.0
+		}
+	],
+	"courses": [
+		{
+			"camera_motifs": [
+				{
+					"distance": 22.0,
+					"ref": "01"
+				},
+				{
+					"distance": 300.607971919417,
+					"ref": "02"
+				},
+				{
+					"distance": 882.684612898209,
+					"ref": "04"
+				},
+				{
+					"distance": 1202.26794405958,
+					"ref": "05"
+				},
+				{
+					"distance": 1378.2698564158,
+					"ref": "06"
+				},
+				{
+					"distance": 1408.2698564158,
+					"ref": "07"
+				}
+			],
+			"checkpoints": [
+				0.0,
+				444.753723144531,
+				889.507446289062,
+				1334.26116943359,
+				1779.01489257812,
+				2223.76861572266,
+				2668.52233886719,
+				3113.27606201172
+			],
+			"fork": {
+				"divider": 0.8,
+				"end": 2201.43956319728,
+				"fast_lane": -5.2,
+				"safe_lane": 5.2,
+				"start": 1951.43956319728,
+				"width": 22.0
+			},
+			"id": "apex_lagune",
+			"length": 3558.02978515625,
+			"loop": {
+
+			},
+			"precision_jump": {
+				"angle": 0.218668945873942,
+				"flight_gravity": 18.0,
+				"gap_end": 1420.2698564158,
+				"gap_start": 1390.4198564158,
+				"height": 4.0,
+				"id": "shark_bay",
+				"landing_half_width": 6.0,
+				"landing_max": 62.0,
+				"landing_min": 30.0,
+				"landing_road_end": 1482.2698564158,
+				"landing_slope": 0.0,
+				"length": 18.0,
+				"lift_bonus": 0.0,
+				"max_lift": 1000.0,
+				"precision_jump": true,
+				"profile": "linear",
+				"rival_speed": 36.9100067215763,
+				"spatial_jump": true,
+				"start": 1372.2698564158,
+				"take_off": 1390.2698564158
+			},
+			"revision": "20261129-r1",
+			"sections": [
+				{
+					"choice": "Früher eng oder später mit weitem Ausgang.",
+					"end": 200.523001513883,
+					"estimated_seconds": "(9.548715, 6.6841, 5.141615)",
+					"failure": "Leitplankenkontakt kostet Tempo.",
+					"id": "start",
+					"name": "Start und Haarnadel",
+					"preview": "Startbogen, Bremsschilder, bepflanzte Insel.",
+					"reference": "01",
+					"speeds_mps": "(21.0, 30.0, 39.0)",
+					"start": 0.0,
+					"success": "Gerader Ausgang für die kurze Überholzone.",
+					"task": "Am 50-m-Schild bremsen und den Scheitel treffen.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Später erster Scheitel für bessere zweite Kehre.",
+					"end": 569.713963640297,
+					"estimated_seconds": "(16.78141, 11.90939, 9.229774)",
+					"failure": "Zu frühes Einlenken verschlechtert die zweite Kurve.",
+					"id": "double",
+					"name": "Terrassen-Doppelkehre",
+					"preview": "Erste Kurve zeigt die nächste Terrasse.",
+					"reference": "02",
+					"speeds_mps": "(22.0, 31.0, 40.0)",
+					"start": 200.523001513883,
+					"success": "Driftaufladung und sauberer Ausgang.",
+					"task": "Zwei unterschiedliche Kurvenlinien verbinden.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Innen driften oder außen sicher rollen.",
+					"end": 798.796748141414,
+					"estimated_seconds": "(7.899406, 5.873918, 4.772558)",
+					"failure": "Wandkontakt reduziert Schwung.",
+					"id": "coast",
+					"name": "Küsten-S",
+					"preview": "Cyanpfeile zeigen den nächsten Ausgang.",
+					"reference": "03",
+					"speeds_mps": "(29.0, 39.0, 48.0)",
+					"start": 569.713963640297,
+					"success": "Schwung bleibt bis zur Brücke erhalten.",
+					"task": "Richtungswechsel ruhig verbinden.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Weite stabile Linie oder später enger Scheitel.",
+					"end": 1184.26794405958,
+					"estimated_seconds": "(12.84904, 9.63678, 7.709424)",
+					"failure": "Kurvenausgang erfordert zusätzliches Bremsen.",
+					"id": "bridge",
+					"name": "Panorama-Viadukt",
+					"preview": "Durchgehende Geländer und sichtbare Fahrbahn am Gegenhang.",
+					"reference": "04",
+					"speeds_mps": "(30.0, 40.0, 50.0)",
+					"start": 798.796748141414,
+					"success": "Gute Ausgangslage für das Wasserfenster.",
+					"task": "Überhöhte Kurve und Kuppe früh lesen.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Sichere Spur halten oder kurz vor dem Tor wechseln.",
+					"end": 1344.2698564158,
+					"estimated_seconds": "(6.400076, 4.444498, 3.478302)",
+					"failure": "Wasserstoß bremst kurz und spritzt sichtbar.",
+					"id": "water",
+					"name": "Wasserfenster",
+					"preview": "X, Pfeil, Warnzeichen und Pumpensignal.",
+					"reference": "05",
+					"speeds_mps": "(25.0, 36.0, 46.0)",
+					"start": 1184.26794405958,
+					"success": "Trockene Durchfahrt erhält das Tempo.",
+					"task": "Die angekündigte freie Spur wählen.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Den sicheren Zyklus nutzen oder am Rampenvorplatz warten.",
+					"end": 1544.2711194377,
+					"estimated_seconds": "(8.000051, 5.555591, 4.545483)",
+					"failure": "Sichtbarer Haikontakt mit sicherer Rücksetzung hinter der Bucht.",
+					"id": "shark",
+					"name": "Feuerring und Haibucht",
+					"preview": "Flosse, Wasserbewegung, Warnlicht und sichtbare Landung.",
+					"reference": "06/07",
+					"speeds_mps": "(25.0, 36.0, 44.0)",
+					"start": 1344.2698564158,
+					"success": "Ring durchqueren, Hai passieren und aufsetzen.",
+					"task": "Tempo, Anfahrt und Haizyklus abstimmen.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Innen mit Bremspunkt, außen mit größerer Reserve.",
+					"end": 2231.43956319728,
+					"estimated_seconds": "(24.54173, 17.6197, 14.31601)",
+					"failure": "Fehler kosten den Vorteil; keine Sackgasse.",
+					"id": "harbor",
+					"name": "Hafenverzweigung",
+					"preview": "Richtungszeichen und sichtbarer gemeinsamer Ausgang.",
+					"reference": "08",
+					"speeds_mps": "(28.0, 39.0, 48.0)",
+					"start": 1544.2711194377,
+					"success": "Verdienter Zeitvorteil durch saubere Linie.",
+					"task": "Kürzere enge Innenroute gegen breitere Außenroute abwägen.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Innen kürzer und nass, außen trockener.",
+					"end": 2833.03909369196,
+					"estimated_seconds": "(18.79999, 14.3238, 11.79607)",
+					"failure": "Überlenken vergrößert den Drift.",
+					"id": "falls",
+					"name": "Wasserfall-Galerie",
+					"preview": "Helle Fahrbahnkanten, Tropfenschimmer, beleuchtetes Tunnelende.",
+					"reference": "09",
+					"speeds_mps": "(32.0, 42.0, 51.0)",
+					"start": 2231.43956319728,
+					"success": "Ruhige Lenkung bewahrt Traktion.",
+					"task": "Nasse Bereiche und weite Wechselkurven lesen.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Später Drift oder sichere Außenlinie.",
+					"end": 3404.46816470968,
+					"estimated_seconds": "(19.70445, 14.28573, 11.66182)",
+					"failure": "Fehler kosten Zeit, kein unlesbarer letzter Angriff.",
+					"id": "stadium",
+					"name": "Stadion und letzte Schikane",
+					"preview": "Tribünen und weit sichtbare Zielgerade.",
+					"reference": "10",
+					"speeds_mps": "(29.0, 40.0, 49.0)",
+					"start": 2833.03909369196,
+					"success": "Ziel mit kontrolliertem Endspurt.",
+					"task": "Letzten Rhythmuswechsel vor der Zielkurve meistern.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Windschatten oder freie Linie.",
+					"end": 3558.02978515625,
+					"estimated_seconds": "(5.484344, 3.839041, 3.071232)",
+					"failure": "Kein neues Hindernis in der Ziellinie.",
+					"id": "finish",
+					"name": "Kurze Zielpassage",
+					"preview": "Zielbogen und Start-/Ziellinie.",
+					"reference": "10",
+					"speeds_mps": "(28.0, 40.0, 50.0)",
+					"start": 3404.46816470968,
+					"success": "Saubere Runde und Checkpoints.",
+					"task": "Kurvenausgang öffnen und beschleunigen.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				}
+			],
+			"segment_ends": [
+				110.0,
+				200.523001513883,
+				280.607971919417,
+				382.605923786868,
+				467.685090663314,
+				569.713963640297,
+				689.729358925806,
+				798.796748141414,
+				937.684612898209,
+				1027.69630956266,
+				1184.26794405958,
+				1344.2698564158,
+				1544.2711194377,
+				1712.75349566556,
+				1832.75950895427,
+				1971.43956319728,
+				2833.03909369196,
+				2986.59904064858,
+				3404.46816470968,
+				3558.02978515625
+			],
+			"shark_bay": {
+				"active": 1.0,
+				"active_s": 1.0,
+				"attack_distance": 1414.2698564158,
+				"attack_height": 4.7,
+				"attack_phase": 3.0,
+				"cycle": 7.2,
+				"cycle_seconds": 7.2,
+				"end": 1480.2698564158,
+				"gap_end": 1420.2698564158,
+				"gap_start": 1390.4698564158,
+				"landing_max": 62.0,
+				"landing_min": 30.0,
+				"prepare_s": 1.3,
+				"recover_s": 3.2,
+				"reference_ids": [
+					"06",
+					"07"
+				],
+				"respawn": 1470.2698564158,
+				"ring_distance": 1412.2698564158,
+				"ring_height": 7.2,
+				"ring_radius": 5.0,
+				"start": 1300.2698564158,
+				"take_off": 1390.2698564158,
+				"warn": 1.7,
+				"warn_s": 1.7,
+				"warning_start": 1300.2698564158
+			},
+			"speed_zone": {
+
+			},
+			"tunnels": [
+				{
+					"end": 2803.03909369196,
+					"height": 12.0,
+					"kind": "waterfall",
+					"start": 2271.43956319728
+				}
+			],
+			"water_window": {
+				"active": 1.7,
+				"active_s": 1.7,
+				"cycle": 7.2,
+				"end": 1268.26794405958,
+				"lane_centres": [
+					-4.5,
+					0.0,
+					4.5
+				],
+				"period": 7.2,
+				"plane": 1238.26794405958,
+				"recover_s": 1.0,
+				"respawn": 1202.26794405958,
+				"start": 1214.26794405958,
+				"warn": 1.5,
+				"warn_s": 1.5,
+				"warning_start": 1134.26794405958
+			},
+			"width_keys": [
+				[
+					0.0,
+					17.0
+				],
+				[
+					95.0,
+					17.0
+				],
+				[
+					125.0,
+					14.0
+				],
+				[
+					1184.26794405958,
+					15.0
+				],
+				[
+					1214.26794405958,
+					16.0
+				],
+				[
+					1304.26794405958,
+					16.0
+				],
+				[
+					1365.2698564158,
+					14.0
+				],
+				[
+					1594.2711194377,
+					14.0
+				],
+				[
+					1951.43956319728,
+					22.0
+				],
+				[
+					2201.43956319728,
+					22.0
+				],
+				[
+					2261.43956319728,
+					15.0
+				],
+				[
+					2833.03909369196,
+					15.0
+				],
+				[
+					3404.46816470968,
+					17.0
+				],
+				[
+					3558.02978515625,
+					17.0
+				]
+			]
+		},
+		{
+			"camera_motifs": [
+				{
+					"distance": 1562.06754553002,
+					"ref": "H04"
+				},
+				{
+					"distance": 2445.75244100861,
+					"ref": "H05"
+				}
+			],
+			"checkpoints": [
+				0.0,
+				772.625793457031,
+				1545.25158691406,
+				2317.87738037109,
+				3090.50317382812,
+				3863.12896728516,
+				4635.75476074219,
+				5408.38055419922
+			],
+			"id": "tiefenrausch",
+			"length": 6181.00634765625,
+			"loop": {
+				"approach_m": 120.0,
+				"branch": true,
+				"deck_half_width": 9.0,
+				"entry_window": 20.0,
+				"exit_lane": 0.0,
+				"exit_shift": 0.0,
+				"fail_distance": 2230.75244100861,
+				"fail_lane": 0.0,
+				"lane": 0.0,
+				"lane_tolerance": 8.2,
+				"lateral_limit": 7.5,
+				"mandatory": true,
+				"min_entry_speed": 70.0,
+				"outer_lane": 85.0,
+				"radius": 100.0,
+				"reference_loop": true,
+				"return_m": 228.0,
+				"ring_advance": 12.0,
+				"ring_shift": 24.0,
+				"route_advance": 360.001791383033,
+				"start": 2480.75244100861,
+				"stunt": true
+			},
+			"precision_jump": {
+				"angle": 0.221314442347791,
+				"flight_gravity": 18.0,
+				"gap_end": 1374.05553880806,
+				"gap_start": 1338.20553880806,
+				"height": 4.5,
+				"id": "mine_precision",
+				"landing_half_width": 5.4,
+				"landing_max": 67.0,
+				"landing_min": 36.0,
+				"landing_road_end": 1435.05553880806,
+				"landing_slope": 0.0,
+				"length": 20.0,
+				"lift_bonus": 0.0,
+				"max_lift": 1000.0,
+				"precision_jump": true,
+				"profile": "linear",
+				"rival_speed": 38.8626945511731,
+				"spatial_jump": true,
+				"start": 1318.05553880806,
+				"take_off": 1338.05553880806
+			},
+			"revision": "20261129-r1",
+			"sections": [
+				{
+					"choice": "Vor der Einfahrt ruhig einlenken.",
+					"end": 435.436804114884,
+					"estimated_seconds": "(15.55131, 10.88592, 9.0716)",
+					"failure": "Randkontakt kostet Tempo.",
+					"id": "entry",
+					"name": "Bergwerkseinfahrt",
+					"preview": "Bergwerksportal und Lampenstaffelung.",
+					"reference": "H01",
+					"speeds_mps": "(28.0, 40.0, 48.0)",
+					"start": 0.0,
+					"success": "Klarer Übergang in die Höhle.",
+					"task": "Aus der Berglandschaft die beleuchtete Einfahrt lesen.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Konstanter Drift oder breite sichere Linie.",
+					"end": 1282.05553880806,
+					"estimated_seconds": "(31.35625, 22.27944, 18.01316)",
+					"failure": "Außenwandkontakt, kein Ebenenwechsel.",
+					"id": "spiral",
+					"name": "Kristall-Spiralabfahrt",
+					"preview": "Unteres Deck und Laternenketten sind voraus sichtbar.",
+					"reference": "H02",
+					"speeds_mps": "(27.0, 38.0, 47.0)",
+					"start": 435.436804114884,
+					"success": "Schwung bis zur Sprungvorbereitung.",
+					"task": "Zwei volle Umläufe auf getrennten Ebenen fahren.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Beschleunigen, bremsen oder seitlich nachführen.",
+					"end": 1462.06754553002,
+					"estimated_seconds": "(7.5005, 5.294471, 4.186326)",
+					"failure": "Zu kurz, zu weit oder seitlich: sichere Rücksetzung.",
+					"id": "precision",
+					"name": "Sprung in den Stollen",
+					"preview": "Prognostizierter Landepunkt und beleuchteter Öffnungsrand.",
+					"reference": "H03",
+					"speeds_mps": "(24.0, 34.0, 43.0)",
+					"start": 1282.05553880806,
+					"success": "Tatsächliche Landung innerhalb der markierten Fläche.",
+					"task": "Tempo und seitliche Ausrichtung auf die Tunnelöffnung bringen.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Gas für fünffaches Referenztempo, Bremse bleibt wirksam.",
+					"end": 2480.75244100861,
+					"estimated_seconds": "(11.31872, 6.366781, 4.630386)",
+					"failure": "Bremsen bleibt jederzeit möglich.",
+					"id": "speed",
+					"name": "Tiefenrausch ×5",
+					"preview": "Geschwindigkeitsbogen und durchgehende Kurvenpfeile.",
+					"reference": "H04",
+					"speeds_mps": "(90.0, 160.0, 220.0)",
+					"start": 1462.06754553002,
+					"success": "Gemessene Weltbewegung erreicht ×5.",
+					"task": "Im breiten, weit sichtbaren Beschleunigungsbogen bleiben.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Mittige Einfahrt und kontrollierte Lenkung.",
+					"end": 2840.75423239164,
+					"estimated_driving_length": 1028.08819929706,
+					"estimated_seconds": "(9.346256, 6.047578, 4.673128)",
+					"failure": "Zu wenig Tempo führt zur definierten sicheren Rücksetzung.",
+					"id": "loop",
+					"name": "Bergwerks-Looping",
+					"preview": "Loop ist bereits vor dem Beschleunigungsabschnitt sichtbar.",
+					"reference": "H05",
+					"speeds_mps": "(110.0, 170.0, 220.0)",
+					"start": 2480.75244100861,
+					"success": "Durchgehende Überkopfbewegung bis zur Ausfahrt.",
+					"task": "Die volle 360-Grad-Fahrbahn durchfahren.",
+					"timing_status": "Entwurfswert aus physischem Loopweg; keine gemessene Durchfahrt"
+				},
+				{
+					"choice": "Früh sanft bremsen oder später stärker.",
+					"end": 3540.78939118544,
+					"estimated_seconds": "(11.66725, 7.778168, 5.833626)",
+					"failure": "Randkontakt kostet Tempo; keine blinde Kuppe.",
+					"id": "runout",
+					"name": "Kontrollierter Auslauf",
+					"preview": "Drei Bremsbögen und zunehmendes Tageslicht.",
+					"reference": "H06",
+					"speeds_mps": "(60.0, 90.0, 120.0)",
+					"start": 2840.75423239164,
+					"success": "Normales Karttempo vor engeren Kurven.",
+					"task": "Tempo vor der Ausfahrtskurve zurücknehmen.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Panoramaline oder spätere Innenlinie.",
+					"end": 4082.18815821038,
+					"estimated_seconds": "(18.04663, 12.89045, 10.82798)",
+					"failure": "Zusätzliches Bremsen kostet Rundenzeit.",
+					"id": "daylight",
+					"name": "Wasserfall-Ausfahrt",
+					"preview": "Helle Öffnung, Wasserfall und Talpanorama.",
+					"reference": "H06",
+					"speeds_mps": "(30.0, 42.0, 50.0)",
+					"start": 3540.78939118544,
+					"success": "Kontrollierte Rückkehr in die Bergwelt.",
+					"task": "Der Bergstraße zurück ins Tageslicht folgen.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				},
+				{
+					"choice": "Driftrhythmus oder ruhige Außenlinie.",
+					"end": 6181.00634765625,
+					"estimated_seconds": "(67.70381, 48.80973, 41.1533)",
+					"failure": "Kein Abkürzen über eine andere Höhlenebene.",
+					"id": "return",
+					"name": "Bergkamm und Heimkehr",
+					"preview": "Steinmarken, Hütten und die Startanlage als Zielpunkt.",
+					"reference": "H06",
+					"speeds_mps": "(31.0, 43.0, 51.0)",
+					"start": 4082.18815821038,
+					"success": "Vollständiger Rundenschluss auf demselben Kurs.",
+					"task": "Weite Bergwechselkurven und kurze Überholabschnitte verbinden.",
+					"timing_status": "Entwurfswert; reale Fahrprobe ausstehend"
+				}
+			],
+			"segment_ends": [
+				120.000550508499,
+				192.393726380416,
+				362.939400500927,
+				435.436804114884,
+				1282.05553880806,
+				1462.06754553002,
+				2480.75244100861,
+				2840.75423239164,
+				3540.78939118544,
+				3764.3237609385,
+				4082.18815821038,
+				4318.97636766073,
+				5946.89713170271,
+				6181.00634765625
+			],
+			"shark_bay": {
+
+			},
+			"speed_zone": {
+				"end": 3540.78939118544,
+				"factor": 5.0,
+				"full_end": 2455.75244100861,
+				"full_start": 1752.06754553002,
+				"reference": "same_vehicle_normal_top_speed",
+				"runout_end": 3540.78939118544,
+				"runout_start": 2840.75423239164,
+				"start": 1480.06754553002
+			},
+			"tunnels": [
+				{
+					"end": 435.436804114884,
+					"height": 16.0,
+					"kind": "entry",
+					"start": 180.0
+				},
+				{
+					"end": 1450.06754553002,
+					"height": 13.0,
+					"kind": "landing",
+					"start": 1393.05553880806
+				},
+				{
+					"end": 3844.3237609385,
+					"height": 18.0,
+					"kind": "exit",
+					"start": 3540.78939118544
+				}
+			],
+			"water_window": {
+
+			},
+			"width_keys": [
+				[
+					0.0,
+					18.0
+				],
+				[
+					405.436804114884,
+					18.0
+				],
+				[
+					465.436804114884,
+					16.0
+				],
+				[
+					1252.05553880806,
+					16.0
+				],
+				[
+					1302.05553880806,
+					16.0
+				],
+				[
+					1462.06754553002,
+					22.0
+				],
+				[
+					1582.06754553002,
+					26.0
+				],
+				[
+					2445.75244100861,
+					26.0
+				],
+				[
+					2480.75244100861,
+					18.0
+				],
+				[
+					2840.75423239164,
+					18.0
+				],
+				[
+					2920.75423239164,
+					26.0
+				],
+				[
+					3500.78939118544,
+					26.0
+				],
+				[
+					3540.78939118544,
+					18.0
+				],
+				[
+					6181.00634765625,
+					18.0
+				]
+			]
+		}
+	],
+	"date_utc": "2026-11-29T15:36:21",
+	"device_test": false,
+	"engine": {
+		"build": "official",
+		"hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+		"hex": 263683,
+		"major": 4,
+		"minor": 6,
+		"patch": 3,
+		"status": "stable",
+		"string": "4.6.3-stable (official)",
+		"timestamp": 0
+	},
+	"failures": 0,
+	"played_lap": false,
+	"status": "source_geometry_contract"
+}

@@ -45,6 +45,8 @@ const PASSAGE_ART = preload("res://scripts/games/kart_passage_art.gd")
 const THRILLS = preload("res://scripts/games/kart_track_thrills.gd")
 const THRILL_ART = preload("res://scripts/games/kart_track_thrill_art.gd")
 const SPECTACLE = preload("res://scripts/games/kart_course_spectacle.gd")
+const REFERENCES = preload("res://scripts/games/kart_reference_courses.gd")
+const REFERENCE_RUNTIME = preload("res://scripts/games/kart_reference_runtime.gd")
 ## Strukturierte Kulissen-Pflanzen (Art -> transforms/custom), instanziert von SCENERY.
 var scenery_plants: Dictionary = {}
 var _piece_markers: Array = []
@@ -107,6 +109,8 @@ func build(
 		remove_child(child)
 		child.queue_free()
 	groups.clear()
+	if has_meta(REFERENCES.META):
+		remove_meta(REFERENCES.META)
 	set_meta(TRACK_PIECES.PIECES_META, [])
 	set_meta(SPECTACLE.META, {})
 	production_tunnels = null
@@ -133,11 +137,17 @@ func build(
 	_rng.seed = definition.seed
 	# Deferred details must see the finished scenery, including on a staged build.
 	var staged_classic := spread_frames and track_id in ["zauberwald", "sonnenhafen"]
-	if not staged_classic:
+	if not staged_classic and not REFERENCES.has(track_id):
 		DETAIL_LAYER.schedule(self)
 	_make_curve()
 	jump={}
 	loop_layout={}
+	if REFERENCES.has(track_id):
+		REFERENCES.build(self, geometry_only)
+		var reference_runtime: Node3D = REFERENCE_RUNTIME.new()
+		add_child(reference_runtime)
+		reference_runtime.setup(self)
+		return
 	if track_id == TRACKS.WINDWERK.ID:
 		load("res://scripts/games/windwerk/kart_windwerk_world.gd").build(self, geometry_only)
 		return
@@ -272,7 +282,9 @@ func build(
 		DETAIL_LAYER.schedule(self)
 
 func _make_curve() -> void:
-	if track_id == JUNGLE.ID:
+	if REFERENCES.has(track_id):
+		curve = REFERENCES.make_curve(track_id)
+	elif track_id == JUNGLE.ID:
 		curve = JUNGLE.make_curve()
 	elif track_id == TRACKS.WINDWERK.ID:
 		curve = TRACKS.WINDWERK.make_curve()
@@ -284,7 +296,7 @@ func _make_curve() -> void:
 		_make_legacy_curve()
 	length = curve.get_baked_length()
 	PASSAGES.plan(self)
-	adventure_tunnel = {} if track_id in [JUNGLE.ID, GARDEN.ID, TRACKS.WINDWERK.ID] or SIGNATURE.has(track_id) else ADVENTURE_TUNNELS.layout(self)
+	adventure_tunnel = {} if track_id in [JUNGLE.ID, GARDEN.ID, TRACKS.WINDWERK.ID] or SIGNATURE.has(track_id) or REFERENCES.has(track_id) else ADVENTURE_TUNNELS.layout(self)
 	set_meta("adventure_tunnel_plan", adventure_tunnel.duplicate())
 	_road_samples.clear()
 	_road_distances.clear()
@@ -331,6 +343,8 @@ func _make_legacy_curve() -> void:
 		curve.add_point(points[index], -tangent, tangent)
 
 func road_width_at(distance: float) -> float:
+	if REFERENCES.has(track_id):
+		return REFERENCES.width_at(track_id, distance, length)
 	if track_id == TRACKS.WINDWERK.ID:
 		return TRACKS.WINDWERK.WIDTH
 	var deck: float = PASSAGES.deck_half(self, distance)
@@ -343,6 +357,8 @@ func road_width_at(distance: float) -> float:
 	return JUNGLE.width_at(distance) if track_id == JUNGLE.ID else WIDTH
 
 func wall_lateral_at(distance: float) -> float:
+	if REFERENCES.has(track_id):
+		return road_width_at(distance) * 0.5 - 0.9
 	var base_wall: float = WALL_LATERAL
 	if track_id == TRACKS.WINDWERK.ID:
 		base_wall = TRACKS.WINDWERK.WIDTH * .5 - .9
@@ -403,6 +419,10 @@ func banked_velocity(road: Dictionary, heading: Vector3, speed: float, weight: f
 
 
 func surface_velocity(road: Dictionary, heading: Vector3, speed: float) -> Vector3:
+	if REFERENCES.has(track_id):
+		# Reference speed is metres along the real inclined road. Projecting the
+		# horizontal velocity and then snapping Y inflated downhill x5 readings.
+		return heading.slide((road.basis as Basis).y).normalized() * speed
 	if track_id == GARDEN.ID:
 		return GARDEN.wall_velocity(self, road, heading, speed)
 	return banked_velocity(road, heading, speed, bank_weight(road.distance))
@@ -450,6 +470,8 @@ func sample_road(world_position: Vector3, hint_distance: float = -1.0) -> Dictio
 
 func in_gap(distance: float) -> bool:
 	var d: float = fposmod(distance, length)
+	if bool(loop_layout.get("mandatory", false)) and d > float(loop_layout.start) + 0.08 and d < float(loop_layout.start) + STUNT.LOOP.advance_of(loop_layout) - 0.08:
+		return true
 	return SKY_ISLANDS.in_gap(jump, d) or not ACTION.precision_gap_at(action, d).is_empty()
 
 ## Height of the ramp surface above the road at this distance (0 without a ramp).
@@ -537,6 +559,12 @@ func safe_respawn_distance(candidate: float, floor_distance: float, ceiling_dist
 	var lower: float = maxf(0.0, floor_distance)
 	var upper: float = maxf(lower + 0.5, ceiling_distance)
 	var safe: float = clampf(candidate, lower, upper)
+	if REFERENCES.has(track_id) and not loop_layout.is_empty():
+		var d: float = fposmod(safe, length)
+		if d >= float(loop_layout.start) - 1.0 and d <= float(loop_layout.start) + STUNT.LOOP.advance_of(loop_layout) + 1.0:
+			# Mandatory loop recovery returns to its acceleration approach. A
+			# checkpoint already crossed is not awarded again by this reset.
+			return safe - d + float(loop_layout.get("fail_distance", float(loop_layout.start) - 80.0))
 	# LUMO-Passage: never set a kart down on a narrow deck or under the swinging vine.
 	var passage_point: float = PASSAGES.respawn_for(self, safe)
 	if passage_point >= 0.0:
@@ -572,12 +600,21 @@ func safe_respawn_distance(candidate: float, floor_distance: float, ceiling_dist
 
 func reset_transform(distance: float, lateral: float = 0.0) -> Transform3D:
 	var basis: Basis = frame(distance)
+	if REFERENCES.has(track_id):
+		var d: float = fposmod(distance, length)
+		var reference_rules = preload("res://scripts/games/kart_reference_rules.gd")
+		var half: float = reference_rules.divider_half_width(self, d)
+		if half > 0.02 and absf(lateral) < half + 0.85:
+			lateral = float(get_meta(&"reference_course").fork.safe_lane)
+		return Transform3D(basis, position_at(distance, clampf(lateral, -road_width_at(d) * 0.5 + 1.0, road_width_at(d) * 0.5 - 1.0)) + basis.y * 0.035)
 	return Transform3D(basis,position_at(distance,clampf(lateral,-3.5,3.5))+basis.y*0.08)
 
 
 ## Query the real hollow tunnel proxy using the race's existing road coordinate space.
 ## Player origin is at the feet: radius 0.85 m, total capsule height 2.0 m, centre +1 m.
 func resolve_tunnel_motion(from: Vector3, desired: Vector3) -> Dictionary:
+	if REFERENCES.has(track_id):
+		return preload("res://scripts/games/kart_reference_rules.gd").constrain_motion(self, from, desired)
 	if track_id == GARDEN.ID:
 		return GARDEN.resolve_motion(self, from, desired)
 	if SIGNATURE.has(track_id):
@@ -588,6 +625,8 @@ func resolve_tunnel_motion(from: Vector3, desired: Vector3) -> Dictionary:
 
 
 func clip_tunnel_camera(anchor: Vector3, desired: Vector3) -> Vector3:
+	if REFERENCES.has(track_id):
+		return preload("res://scripts/games/kart_reference_rules.gd").camera_position(self, anchor, desired)
 	if track_id == JUNGLE.ID:
 		return JUNGLE.clip_camera(self, anchor, desired)
 	if track_id == GARDEN.ID:
@@ -693,6 +732,7 @@ func _prop(kind: String, at: Vector3, size: Vector3, color: Color, basis: Basis 
 	decoration_count+=1
 
 func _flush_instances() -> void:
+	preload("res://scripts/games/kart_catalog_quality.gd").decorate(self)
 	for key in groups:
 		var group: Dictionary=groups[key]
 		var instances := MultiMesh.new()
@@ -709,6 +749,7 @@ func _flush_instances() -> void:
 		var material: StandardMaterial3D=_material(Color.WHITE,group.get("glow",false))
 		material.vertex_color_use_as_albedo=true
 		material.vertex_color_is_srgb=true
+		material = preload("res://scripts/games/kart_catalog_quality.gd").material_for(self, str(group.kind), bool(group.get("glow", false)), material)
 		if track_id == "candy_cloud" and not group.get("glow", false):
 			material = material.duplicate()
 			material.albedo_color = Color(0.73, 0.73, 0.73)

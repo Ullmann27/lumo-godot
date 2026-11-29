@@ -17,6 +17,7 @@ const ARENA_BATTLE = preload("res://scripts/games/kart_arena_battle.gd")
 const ARENA = preload("res://scripts/games/kart_arena.gd")
 const VEHICLE = preload("res://scripts/games/kart_vehicle.gd")
 const PHYSICAL_LOOP = preload("res://scripts/games/kart_physical_loop.gd")
+const REFERENCE_RULES = preload("res://scripts/games/kart_reference_rules.gd")
 const TRACK_PIECES = preload("res://scripts/games/track_pieces/kart_track_pieces.gd")
 const RIVAL_STUNTS = preload("res://scripts/games/kart_rival_stunts.gd")
 const RIVAL_FLIGHT = preload("res://scripts/games/kart_rival_flight.gd")
@@ -244,6 +245,8 @@ var camera_base_fov: float = 0.0
 var gap_falls: int = 0
 ## Sonnenhafen precision jump: the kicker in flight, and the measured results.
 var precision_kicker: Dictionary = {}
+var spatial_flight: Dictionary = {}
+var reference_runtime: Node3D
 var precision_launch_lateral: float = 0.0
 var last_precision_landing: String = ""
 var last_precision_flown: float = 0.0
@@ -550,6 +553,7 @@ func _build_world() -> void:
 	windwerk_trials = null
 	roadside_lasso = null
 	world = null
+	reference_runtime = null
 	arena = null
 	battle = null
 	crystal_mesh = _gem_mesh()
@@ -572,6 +576,7 @@ func _build_world() -> void:
 		world.set_meta("reduce_motion", reduced_motion)
 		race_root.add_child(world)
 		world.build(lightweight, track_id)
+		reference_runtime = world.get_node_or_null("ReferenceCourseRuntime")
 		if is_instance_valid(kart_audio):
 			kart_audio.bind_world(world)
 		roadside_lasso = ROADSIDE_LASSO.new()
@@ -1147,6 +1152,7 @@ func _begin_race() -> void:
 	_passage_last_phase.clear()
 	_passage_hit_cooldown = 0.0
 	precision_kicker = {}
+	spatial_flight = {}
 	precision_launch_lateral = 0.0
 	last_precision_landing = ""
 	last_precision_flown = 0.0
@@ -2072,6 +2078,23 @@ func _advance_garden_world(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if not is_finite(delta) or delta <= 0.0:
+		return
+	if is_instance_valid(reference_runtime) and racing and not paused and not finished:
+		# Bound physical travel, not the wall clock: every elapsed second is
+		# simulated. This preserves swept lips, collisions and ordered gates at
+		# x5, including a 100-ms rendering hitch, without accepting teleports.
+		var maximum: float = maxf(absf(speed), REFERENCE_RULES.reference_speed(kart_factors) * 5.0)
+		for rival: LumoRaceKart in opponents:
+			maximum = maxf(maximum, absf(rival.motion_speed))
+		var steps: int = maxi(1, ceili(delta / REFERENCE_RULES.simulation_step(maximum)))
+		for _step in range(steps):
+			_race_physics_step(delta / float(steps))
+	else:
+		_race_physics_step(delta)
+
+
+func _race_physics_step(delta: float) -> void:
 	if menu_active or not is_instance_valid(player):
 		return
 	_advance_jungle_world(delta)
@@ -2130,6 +2153,8 @@ func _physics_process(delta: float) -> void:
 				_finish()
 		else:
 			_drive_opponents(delta)
+			if is_instance_valid(reference_runtime):
+				reference_runtime.advance_race(self, delta)
 			_update_gameplay_layer(delta)
 			_track_events()
 			_update_passages(delta)
@@ -2235,6 +2260,11 @@ func _boost_for(seconds: float) -> float:
 
 
 func _drive_player(delta: float, axis: float, braking: float) -> void:
+	if is_instance_valid(reference_runtime) and reference_runtime.holding_player(elapsed):
+		return
+	if not spatial_flight.is_empty():
+		_advance_spatial_flight(delta, axis)
+		return
 	if player_spin_time > 0.0:
 		# A friendly spin: steering is muted for a moment, the kart keeps rolling.
 		axis *= 0.25
@@ -2283,6 +2313,8 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 		target *= _factor("stability", 0.45)
 	if target > 0.0:
 		target *= _gameplay_speed_factor()
+	if is_instance_valid(reference_runtime) and target > 0.0 and REFERENCE_RULES.speed_factor(world, previous_road_distance) > 1.00001:
+		target = REFERENCE_RULES.speed_target(world, previous_road_distance, kart_factors, target) * throttle * (1.0 - braking)
 	var road: Dictionary = {}
 	if mode != "arena":
 		road = world.sample_road(player.position, previous_road_distance)
@@ -2301,6 +2333,8 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 	var approach_braking: bool = is_finite(precision_limit) and speed > precision_limit
 	target = minf(target, precision_limit)
 	var acceleration: float = POWERTRAIN.acceleration(kart_factors, braking > 0.1 or approach_braking)
+	if is_instance_valid(reference_runtime) and not airborne and speed > target and REFERENCE_RULES.speed_factor(world, previous_road_distance) > 1.001:
+		acceleration = POWERTRAIN.acceleration(kart_factors, true)
 	if approach_braking:
 		message.text = "Präzisionssprung: Bremshilfe hält den Tunnel frei."
 	if hit_timer > 0.0 and braking <= 0.1 and not approach_braking and target >= 0.0 and target < speed:
@@ -2311,6 +2345,10 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 		speed = move_toward(speed, target, delta * acceleration)
 	# Lenkrate, Haftung, Drift-Ladung und Landung aus kart_powertrain.gd (wie der Prüfstand).
 	var turn_rate: float = POWERTRAIN.turn_rate(kart_factors, speed, drifting, airborne)
+	if is_instance_valid(reference_runtime):
+		# Constant lateral steering sensitivity in the wide x5 section. Steering
+		# still belongs to the player; it is not an automatic path follower.
+		turn_rate /= sqrt(maxf(1.0, REFERENCE_RULES.speed_factor(world, previous_road_distance)))
 	if landing_settle > 0.0:
 		turn_rate *= lerpf(1.0, 0.62, clampf(landing_settle / 0.32, 0.0, 1.0))
 		landing_settle = maxf(0.0, landing_settle - delta)
@@ -2319,6 +2357,8 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 	player_heading -= axis * turn_rate * delta
 	var forward := Vector3(-sin(player_heading), 0, -cos(player_heading))
 	var grip: float = POWERTRAIN.grip_rate(kart_factors, drifting)
+	if is_instance_valid(reference_runtime):
+		grip *= REFERENCE_RULES.water_grip(world, previous_road_distance, lane, elapsed)
 	if is_instance_valid(item_ext):
 		grip *= item_ext.grip_factor(-1)
 	var drive_velocity := forward * speed
@@ -2443,6 +2483,9 @@ func _drive_loop(delta: float, axis: float, braking: float) -> bool:
 		var min_speed: float = float(layout.get("min_entry_speed", 16.0))
 		var off_lane: bool = absf(float(road.lateral) - float(layout.lane)) > lane_tolerance
 		var too_slow: bool = speed < min_speed or physical_velocity.dot(road.forward) < 8
+		if bool(layout.get("mandatory", false)) and entry_offset >= 0.0 and entry_offset <= maxf(window, speed * delta + 0.2) and (too_slow or off_lane) and not airborne:
+			_reference_loop_recover(layout)
+			return true
 		# Enter only after reaching the lip. The old symmetric window pulled the
 		# kart forward before entry and discarded its lateral position.
 		if entry_offset < 0.0 or entry_offset > maxf(window, speed * delta + 0.2) or off_lane or too_slow or airborne:
@@ -2471,6 +2514,9 @@ func _drive_loop(delta: float, axis: float, braking: float) -> bool:
 	player.transform = world.reset_transform(exit_distance, exit_lane)
 	lane = exit_lane
 	if loop_state.failed:
+		if bool(layout.get("mandatory", false)):
+			_reference_loop_recover(layout)
+			return true
 		speed = 8
 		ghost_valid = false
 		message.text = "Wieder sicher auf der Straße. Mit mehr Schwung klappt der Loop!"
@@ -2484,6 +2530,158 @@ func _drive_loop(delta: float, axis: float, braking: float) -> bool:
 
 ## Ground contact, ramp, take-off, flight, landing and the cloud rescue over the gap.
 ## Returns false when the kart was rescued (the caller then stops this physics step).
+func _reference_loop_recover(layout: Dictionary) -> void:
+	var local: float = fposmod(distance, track_length)
+	var target: float = float(layout.get("fail_distance", float(layout.start) - 100.0))
+	distance = distance - local + target
+	previous_road_distance = target
+	player.transform = world.reset_transform(target)
+	player_heading = _heading(target)
+	lane = 0.0
+	speed = minf(REFERENCE_RULES.reference_speed(kart_factors), 35.0)
+	physical_velocity = -player.basis.z * speed
+	airborne = false
+	spatial_flight = {}
+	precision_kicker = {}
+	loop_state.active = false
+	reset_count += 1
+	ghost_valid = false
+	shield_time = maxf(shield_time, 2.0)
+	message.text = "Mehr Schwung für den Loop! Hier kannst du sicher neu anfahren."
+	if is_instance_valid(reference_runtime):
+		reference_runtime.previous_sample_valid = false
+		reference_runtime.evidence.append({"event": "loop_low_speed_reset", "time": elapsed, "distance": target})
+
+
+func _start_spatial_flight(kicker: Dictionary, road_distance: float, delta: float, launch_lane: float) -> void:
+	var lip: float = float(kicker.take_off)
+	var ramp_basis: Basis = world.frame(lip)
+	var origin: Vector3 = world.position_at(lip, launch_lane) + Vector3.UP * (float(kicker.height) + 0.035)
+	var velocity: Vector3 = PRECISION.spatial_launch_velocity(physical_velocity, ramp_basis, kicker)
+	var landing: Transform3D = REFERENCE_RULES.landing_frame(world, kicker)
+	var forecast: Dictionary = PRECISION.spatial_prediction(origin, velocity, float(kicker.flight_gravity), landing,
+		float(kicker.landing_half_width), (float(kicker.landing_max) - float(kicker.landing_min)) * 0.5)
+	spatial_flight = {"kicker": kicker, "velocity": velocity, "landing": landing, "forecast": forecast}
+	precision_kicker = kicker
+	precision_launch_lateral = launch_lane
+	airborne = true
+	air_trick = {}
+	action_kicker_jumps += 1
+	air_time = 0.0
+	current_jump_gravity = float(kicker.flight_gravity)
+	vertical_speed = velocity.y
+	player.position = origin
+	var step_metres: float = maxf(0.001, road_distance - previous_road_distance)
+	var remainder: float = clampf((road_distance - lip) / step_metres, 0.0, 1.0) * delta
+	# The take-off occurs inside this tick. Consume only the time after the
+	# actual lip crossing so a coarse tick cannot add fictitious flight height.
+	distance += lip - previous_road_distance
+	previous_road_distance = lip
+	if is_instance_valid(reference_runtime):
+		reference_runtime.evidence.append({"event": "spatial_takeoff", "time": elapsed,
+			"origin": origin, "velocity": velocity, "forecast": forecast})
+	if remainder > 0.000001:
+		_advance_spatial_flight(remainder, 0.0)
+
+
+func _advance_spatial_flight(delta: float, axis: float) -> void:
+	if spatial_flight.is_empty():
+		return
+	var kicker: Dictionary = spatial_flight.kicker
+	var velocity: Vector3 = spatial_flight.velocity
+	# Small genuine air steering remains available. A corrected input changes
+	# the actual trajectory; the approach marker predicts unchanged input.
+	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
+	horizontal = horizontal.rotated(Vector3.UP, -axis * delta * 0.32 * _factor("air_turn"))
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
+	var gravity: float = float(kicker.flight_gravity)
+	var landing: Transform3D = spatial_flight.landing
+	var impact: Dictionary = PRECISION.spatial_prediction(player.position, velocity, gravity, landing,
+		float(kicker.landing_half_width), (float(kicker.landing_max) - float(kicker.landing_min)) * 0.5)
+	var contact: bool = float(impact.time) > 0.0 and float(impact.time) <= delta
+	var consumed: float = float(impact.time) if contact else delta
+	player.position = PRECISION.spatial_position(player.position, velocity, gravity, consumed)
+	velocity.y -= gravity * consumed
+	spatial_flight.velocity = velocity
+	physical_velocity = Vector3(velocity.x, 0.0, velocity.z)
+	speed = horizontal.length()
+	vertical_speed = velocity.y
+	air_time += consumed
+	var road: Dictionary = world.sample_road(player.position, previous_road_distance)
+	var next_distance: float = float(road.distance)
+	var travel: float = fposmod(next_distance - previous_road_distance + track_length * 0.5, track_length) - track_length * 0.5
+	if absf(travel) < maxf(3.0, speed * delta * 2.5):
+		distance += travel
+	previous_road_distance = next_distance
+	lane = float(road.lateral)
+	player_heading = atan2(-velocity.x, -velocity.z)
+	player.basis = Basis(Vector3.UP, player_heading).rotated(Vector3(cos(player_heading), 0, -sin(player_heading)), clampf(vertical_speed * 0.025, -0.32, 0.32))
+	_update_air_trick(delta)
+	if contact:
+		var classification: String = str(impact.classification)
+		if is_instance_valid(reference_runtime):
+			reference_runtime.evidence.append({"event": "spatial_landing", "time": elapsed,
+				"classification": classification, "actual_position": player.position,
+				"launch_forecast": spatial_flight.forecast})
+		_record_precision_landing(classification, next_distance)
+		spatial_flight = {}
+		if classification != PRECISION.LANDING_ZONE:
+			_rescue_reference_jump(kicker, classification)
+			return
+		airborne = false
+		air_trick = {}
+		precision_kicker = {}
+		landing_count += 1
+		player.position = world.position_at(next_distance, lane) + Vector3.UP * 0.035
+		player.basis = world.frame(next_distance)
+		current_jump_gravity = JUMP_GRAVITY
+		vertical_speed = 0.0
+		physical_velocity = world.surface_velocity(road, horizontal.normalized(), speed)
+		if is_instance_valid(drive_feedback):
+			drive_feedback.landed(absf(velocity.y), true, race_root.global_basis * player.basis)
+		if is_instance_valid(drive_fx):
+			drive_fx.landed(absf(velocity.y), race_root.global_basis * player.basis)
+		message.text = "Präzise gelandet! Weiter geht's."
+		_sound_effect("drift")
+		air_time = 0.0
+	elif air_time > 8.0 or player.position.y < landing.origin.y - 20.0:
+		_record_precision_landing(PRECISION.LANDING_SHORT, next_distance)
+		spatial_flight = {}
+		_rescue_reference_jump(kicker, PRECISION.LANDING_SHORT)
+
+
+func _rescue_reference_jump(kicker: Dictionary, classification: String) -> void:
+	var target: float = float(kicker.take_off) + float(kicker.landing_max) + 12.0
+	var bay: Dictionary = REFERENCE_RULES.data(world).get("shark_bay", {})
+	if not bay.is_empty():
+		target = maxf(target, float(bay.respawn))
+	distance = distance - fposmod(distance, track_length) + target
+	previous_road_distance = target
+	player.transform = world.reset_transform(target)
+	player_heading = _heading(target)
+	lane = 0.0
+	speed = 8.0
+	physical_velocity = -player.basis.z * speed
+	airborne = false
+	air_trick = {}
+	spatial_flight = {}
+	precision_kicker = {}
+	vertical_speed = 0.0
+	air_time = 0.0
+	gap_falls += 1
+	reset_count += 1
+	ghost_valid = false
+	shield_time = maxf(shield_time, 2.5)
+	player_grace_time = maxf(player_grace_time, 2.5)
+	hit_timer = maxf(hit_timer, 0.7)
+	var reason: String = "Zu kurz" if classification == PRECISION.LANDING_SHORT else ("Zu weit" if classification == PRECISION.LANDING_LONG else "Seitlich vorbei")
+	message.text = "%s! Die Wolke setzt dich sicher auf die Strecke." % reason
+	if is_instance_valid(reference_runtime):
+		reference_runtime.previous_sample_valid = false
+		reference_runtime.contact_cooldowns[-1] = elapsed + 3.0
+
+
 func _move_vertically(road: Dictionary, road_distance: float, delta: float) -> bool:
 	var ground: float = float(road.height) + 0.035 + world.ramp_height(road_distance) + world.alternate_route_height(road_distance, lane)
 	var jump: Dictionary = world.jump
@@ -2513,6 +2711,9 @@ func _move_vertically(road: Dictionary, road_distance: float, delta: float) -> b
 			world.action, fposmod(previous_road_distance, track_length), fposmod(road_distance, track_length)
 		)
 		if not kicker.is_empty() and speed > 6.0:
+			if bool(kicker.get("spatial_jump", false)):
+				_start_spatial_flight(kicker, road_distance, delta, lane)
+				return false
 			# Sprungschanze: abheben, kurz fliegen und mit Turbo landen.
 			airborne = true
 			air_trick = {}
@@ -3399,6 +3600,7 @@ func _drive_opponents(delta: float) -> void:
 func _reset_kart() -> void:
 	loop_state.active = false
 	precision_kicker = {}
+	spatial_flight = {}
 	if menu_active or not is_instance_valid(player) or finished:
 		return
 	var fell_from_edge: bool = (
@@ -3521,7 +3723,10 @@ func _update_jump_hint(enabled: bool) -> void:
 	if kicker.is_empty():
 		jump_hint.hide_hint()
 	else:
-		jump_hint.show_for(speed, kicker)
+		if bool(kicker.get("spatial_jump", false)):
+			jump_hint.show_prediction(REFERENCE_RULES.jump_prediction(world, kicker, player.position, physical_velocity), kicker)
+		else:
+			jump_hint.show_for(speed, kicker)
 
 
 func arena_time_limit() -> float:
@@ -3734,7 +3939,7 @@ func _update_arena(delta: float) -> void:
 
 
 func _update_checkpoints() -> void:
-	if absf(lane) > _road_width_at(distance) * 0.5 + 0.8:
+	if not loop_state.active and absf(lane) > _road_width_at(distance) * 0.5 + 0.8:
 		return
 	var spacing: float = track_length / 8.0
 	var target: float = (checkpoint_index + 1) * spacing
@@ -3795,6 +4000,18 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 	# Heinz' racing references keep the kart large in frame and put the horizon/
 	# setpiece directly ahead. Speed stretches the view; boost never teleports it.
 	if loop_state.active:
+		if bool(world.loop_layout.get("reference_loop", false)):
+			# A real chase camera follows the continuous contact frame through
+			# the complete loop. Avoid the legacy exterior cut through cave walls.
+			var loop_up: Vector3 = player.basis.y
+			var follow: Vector3 = player.position + player.basis.z * 11.5 + loop_up * 5.2
+			var focus: Vector3 = player.position - player.basis.z * 8.0 + loop_up * 1.1
+			var desired_basis: Basis = Basis.looking_at(focus - follow, loop_up)
+			var weight: float = 1.0 if snap else 1.0 - exp(-delta * 12.0)
+			camera.position = camera.position.lerp(follow, weight)
+			camera.quaternion = camera.quaternion.slerp(desired_basis.get_rotation_quaternion(), weight)
+			_update_camera_speed_effects(delta, snap, 1.0)
+			return
 		var origin: Vector3 = world.position_at(float(world.loop_layout.start), float(world.loop_layout.lane))
 		var entry_basis: Basis = world.frame(float(world.loop_layout.start))
 		var radius: float = PHYSICAL_LOOP.radius_of(world.loop_layout)
@@ -3826,6 +4043,10 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 	# steadier angle. Wide and square screens keep their authored chase view.
 	var upright: float = clampf((0.82 - view.x / maxf(view.y, 1.0)) / 0.44, 0.0, 1.0)
 	var chase_distance: float = VISUAL_GRADE.camera_distance(speed_ratio) + upright * 0.5
+	var reference_extra: float = 0.0
+	if is_instance_valid(reference_runtime):
+		reference_extra = clampf(absf(speed) / maxf(1.0, REFERENCE_RULES.reference_speed(kart_factors)) - 1.0, 0.0, 4.0)
+		chase_distance += reference_extra * 0.8
 	var air_lift: float = 0.28 if airborne and not reduced_motion else 0.0
 	var lateral_lead: float = 0.0 if reduced_motion else clampf(steering, -1.0, 1.0) * 0.24
 	lateral_lead *= 1.0 - upright * 0.45
@@ -3840,6 +4061,9 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 		+ ahead * (VISUAL_GRADE.CAMERA_LOOK_AHEAD + speed_ratio * 1.8)
 		+ Vector3.UP * VISUAL_GRADE.CAMERA_TARGET_HEIGHT
 	)
+	if reference_extra > 0.0:
+		target += ahead * reference_extra * 5.0
+		desired.y += reference_extra * 0.65
 	if mode != "arena" and not airborne and is_instance_valid(world):
 		var road_ahead: Vector3 = world.forward(previous_road_distance)
 		var slope := clampf(road_ahead.y * ahead.dot(road_ahead), -0.35, 0.35)
@@ -5561,6 +5785,10 @@ static func _chevron_arm_geometry(track_basis: Basis, side: float) -> Dictionary
 ## Fraction-placed elements avoid LUMO passages and Strecken-2.0 jumps (ramps, gaps).
 func _clear_at(distance_on_track: float) -> float:
 	var at := THRILLS.clear_distance(world, PASSAGES.clear_distance(world, distance_on_track))
+	if REFERENCE_RULES.applies(world):
+		for zone: Dictionary in WORLD.REFERENCES.reserved_ranges(track_id):
+			if at >= float(zone.start) and at <= float(zone.end):
+				at = fposmod(float(zone.end) + 14.0, track_length)
 	return WINDWERK_TRIALS.clear_distance(at, world.action.trials) if is_instance_valid(windwerk_trials) else at
 
 

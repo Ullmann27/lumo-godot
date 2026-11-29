@@ -1,0 +1,272 @@
+# LUMO Kart: Quellstand, Start und Abnahme
+
+Stand dieser Integrationsprüfung: 29. November 2026. Dieses Dokument beschreibt
+die reproduzierbare Prüfkette. Es ist keine visuelle Freigabe und kein Nachweis
+von 60 Bildern pro Sekunde auf einem Fold7.
+
+## Verwendete Quellen und parallele Arbeiten
+
+Die Qualitätsänderungen entstehen auf dem isolierten Zweig
+`feature/apex-tiefenrausch-20261129`. Die vorhandenen fremden Arbeitsverzeichnisse
+wurden ausschließlich gelesen. Lern-App, Schreibtrainer, Journal, Signierung und
+Produktionszweig wurden durch die Infrastrukturarbeit nicht verändert.
+
+| Quelle | Beobachteter Stand | Bedeutung |
+| --- | --- | --- |
+| Historischer geprüfter Godot-Ausgangspunkt | `76e9da9c572ddfdb050a7e5f7da3479cf8086515` | Ausgangsinformation aus dem Auftrag; alte Belege gelten nicht als Test des neuen Kandidaten. |
+| Baseline des isolierten Arbeitszweigs | `1f99f7c5fd15ae80ade3bc31cdffda7ec5e14060`, Tree `d59c577ea07f01e4262d95202ef5efaa4be29a13` | Fester Ausgangspunkt der Änderungen und aller Asset-Hashvergleiche. |
+| Sauberer Remote-Clone zur Asset-Wiederherstellung | `c8c1ed222f73496290fbb4e0a3a24e13689586a4`, Tree `a1636a88bb5da07312c04785f6181c8ac6bbf8e3` | Lieferte fehlende Blobs; übernommen wurden ausschließlich Dateien mit dem von der festen Baseline erwarteten Git-Hash. |
+| Remote-Basis vor Veröffentlichung | `53b3b16af11e4f109c01c5b434c01f1d5408f042` auf `refresh/lumo-nextgen-20261129` | Die elf bereits bearbeiteten Gameplay-Dateien sind gegenüber der Ausgangsbasis bytegleich; neue Änderungen können darauf übernommen werden, ohne spätere Fremdänderungen anderer Dateien zurückzusetzen. |
+| Parallel bearbeitetes Godot-Repository, 15:31 UTC | `6ea6be19da6595efbf3aa991e2e1233d17aceee9` auf `refresh/lumo-nextgen-20261129` | Beweglicher Fremdstand; vor einer späteren Integration erneut vergleichen. |
+| Parallel bearbeitetes Flutter-Repository, 15:31 UTC | `a2ca9fe09ecb345f7c0722c98819fb21af4d5b01` auf `refresh/lumo-nextgen-20261129` | `0.15.20+2103`; `config/godot-source.json` nennt `c8c1ed222f73496290fbb4e0a3a24e13689586a4` und Engine `4.6.3`. |
+
+Die aktuelle Baseline-Commitdatei wurde zusätzlich mit dem Git-Objekt-Header
+erneut SHA-1-gehasht. Der berechnete Hash stimmt mit der genannten Commit-ID
+überein. Der isolierte Arbeitsstand enthält vor der Veröffentlichung weitere
+Quelländerungen; deshalb gehören Commit-ID und Quellhashliste in jeden neuen
+Prüfbericht. `run_acceptance.py` erledigt dies für seine Prüfläufe.
+
+`OPUS_NEXT.md` aus dem sauberen Remote-Clone enthält historische Oktoberstände,
+einschließlich ausdrücklich als nicht fertig gekennzeichneter visueller Arbeit.
+Diese Angaben ersetzen weder den aktuellen Flutter-Pin noch aktuelle Laufproben.
+
+## Verbindliche Engine und Renderer
+
+Verwendet wird **Godot `4.6.3.stable.official.7d41c59c4`**. Das entspricht der
+vorhandenen Exportpipeline und dem nativen Flutter-Host
+`org.godotengine:godot:4.6.3.stable`. Das Linux-Archiv ist:
+
+```text
+https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip
+SHA-256: d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3
+```
+
+Ein anderswo installiertes `godot` kann eine andere Version haben. Der
+Prüf-Wrapper lehnt deshalb jede andere vollständige Versionskennung ab. Auf dem
+untersuchten Arbeitsplatz meldete `/usr/local/bin/godot` Version 4.7.2 und wurde
+für diesen Auftrag nicht verwendet.
+
+Die Projektkonfiguration unterscheidet Forward Plus für Desktop, Mobile für
+Mobilgeräte und OpenGL Compatibility für Web. Die neue Rendererprüfung verwendet
+auf Ubuntu 24.04 ausdrücklich OpenGL Compatibility mit Mesa-Software-Rendering
+und **1280 × 720**. Dies prüft die tatsächliche Szene dieses Rendererpfads. Es
+misst weder den Android-Mobile-Renderer noch native 4K-Qualität oder Fold7-FPS.
+Godot `--headless` liefert einen Dummy-Renderer und keine Bildabnahme.
+
+## Assets exakt wiederherstellen
+
+Ein vollständiger normaler Git-Checkout benötigt diesen Reparaturschritt nicht.
+Er ist für den untersuchten, unvollständigen Cloud-Checkout gedacht. Das Werkzeug
+vergleicht Dateien mit `git ls-tree` der festen Referenz und dem vollständigen
+Git-Blob-Hash einschließlich Objektheader. Vorhandene abweichende Dateien werden
+gemeldet und niemals überschrieben. Gameplay-Quellen werden nicht kopiert.
+
+```bash
+python3 tools/quality_refresh/restore_runtime_assets.py \
+  --source /pfad/zu/einem/vollstaendigen/lumo-godot-checkout \
+  --prefix assets/kart/ \
+  --prefix assets/characters/ \
+  --prefix assets/fonts/ \
+  --prefix assets/audio/ \
+  --prefix scenes/ \
+  --prefix icon.svg \
+  --report /tmp/lumo-asset-restore.json
+```
+
+Die Berichte `evidence/production_asset_restore.json` und
+`evidence/kart_scene_asset_restore.json` dokumentieren erfolgreiche, bytegenaue
+Wiederherstellungen. Die vorherigen `asset_restore.json` und
+`font_restore.json` sind ausdrücklich unvollständige Zwischenstände. Alle
+24 vorhandenen Fleet-Fahrzeughüllen sowie Original-Lumo, Aurora-Modelle,
+vorhandene Meshy-Hüllen, Fahrzeugteile, Szenen und Nunito-Schriften wurden aus
+vorhandenen Projektquellen hergestellt. Es wurden keine Ersatzmodelle erzeugt
+oder neue Fremdasset-Lizenzen behauptet. Die vorhandenen Herkunftsdateien bleiben
+maßgeblich.
+
+## Lokal starten und mathematische Prüfungen ausführen
+
+Auf einem Rechner mit funktionierendem Renderer und ausreichend Speicher:
+
+```bash
+export LUMO_GODOT_BIN=/pfad/zu/Godot_v4.6.3-stable_linux.x86_64
+"$LUMO_GODOT_BIN" --version
+
+python3 tools/quality_refresh/run_acceptance.py \
+  --godot "$LUMO_GODOT_BIN" \
+  --output /tmp/lumo-reference-check \
+  --import-project \
+  --case 'kart_reference_quality_regression.gd:[ReferenceQuality] PASS' \
+  --timeout 900
+
+"$LUMO_GODOT_BIN" --path .
+```
+
+Der normale Start verwendet die bestehende Boot-Szene und die bestehende
+Spieleauswahl. Der Wrapper setzt für Tests einen separaten `XDG_DATA_HOME` und
+verändert keine vorhandenen Spielstände. Er führt den bereits vorhandenen
+strengen `tools/run_godot_probe.py` aus: Fehlerausgaben, nicht erfolgreiche
+Prozessenden, Zeitüberschreitungen oder fehlende Erfolgsmarker sind Fehler.
+Veränderte Gameplay-Quellen während eines Prüflaufs machen den Bericht ungültig.
+
+Für reine Skriptprüfungen ohne Anwendungs-Autoloads kann ein separater kleiner
+Prüfkontext erstellt werden. Dabei behalten Quellpfade ihre `res://`-Adresse;
+Quelldateien werden verlinkt, Importoptionen kopiert und Abhängigkeiten erfasst.
+
+```bash
+python3 tools/quality_refresh/prepare_minimal_harness.py \
+  --output /tmp/lumo-reference-minimal \
+  --entry scripts/tests/kart_reference_quality_regression.gd
+
+"$LUMO_GODOT_BIN" --headless --path /tmp/lumo-reference-minimal \
+  --script res://scripts/tests/kart_reference_quality_regression.gd
+```
+
+Diese reduzierte Ausführung ersetzt keine echte Runde, Fahrzeugoberflächenprüfung
+oder Integration mit Autoloads. Ein unvollständiger Ressourcenimport kann auch
+einen kleinen Prüfkontext blockieren.
+
+## Rennaufnahmen und Herausforderungen
+
+`scripts/tests/kart_reference_runtime_capture.gd` ist der vereinbarte Eintritt
+in die reale Spielszene. Der Workflow erwartet den Marker
+`[ReferenceRuntime] PASS`, einzelne PNG-Aufnahmen und die zum Lauf gehörenden
+Messdateien. Die Teile werden getrennt gestartet:
+
+| `--part` | Gegenstand |
+| --- | --- |
+| `apex_lagune` | Vollständige Runde der neuen Küstenstrecke. |
+| `tiefenrausch` | Vollständige Runde mit Spirale, Sprung, Beschleunigung und Looping. |
+| `states` | Gezielte Erfolgs- und Fehlerzustände der Herausforderungen. |
+| `legacy` | Einzelprüfungen des tatsächlichen übrigen Streckenkatalogs. |
+
+Beispiel auf einem Linux-Rechner, auf dem ein Xvfb-Display zulässig ist:
+
+```bash
+mkdir -p /tmp/lumo-apex-capture /tmp/lumo-apex-video
+LIBGL_ALWAYS_SOFTWARE=1 \
+xvfb-run -a -s '-screen 0 1280x720x24' \
+  "$LUMO_GODOT_BIN" --path . --audio-driver Dummy \
+  --rendering-method gl_compatibility --single-threaded-scene \
+  --resolution 1280x720 \
+  --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+  --part=apex_lagune --capture=/tmp/lumo-apex-capture \
+  --video=/tmp/lumo-apex-video
+```
+
+Eine vorhandene Testdatei oder ein erfolgreiches mathematisches Modell gilt
+nicht als vollständiges Fahrvideo. Dateien, Vollrundenstatus, Erfolgs- und
+Fehlerzustände müssen am tatsächlichen Lauf überprüft werden. Ein aus Bildern
+erstelltes Video muss seine wirkliche Aufnahmefrequenz ausweisen; Software-GL
+ist kein Beleg für die Bildrate des Zielgeräts.
+
+Der vereinbarte Video-Capture speichert bei 60 Physikschritten je simulierter
+Sekunde jeden vierten Schritt: 15 JPEG-Bilder je simulierter Sekunde,
+`frame_000001.jpg` fortlaufend, dazu `video.json`. Die Bildrate wird nicht aus der
+benötigten realen Rechenzeit abgeleitet. Nach dem Lauf erzeugt der Workflow mit
+`encode_capture_video.py` eine MP4-Datei. Das Werkzeug verlangt eine lückenlose
+Bildfolge und passende Metadaten, prüft mit FFprobe Bildzahl, Auflösung,
+Zeitbasis und Dauer, protokolliert SHA-256 für die Bilder und das Video und
+entfernt Einzelbilder nur nach erfolgreicher Videoprüfung.
+
+```bash
+python3 tools/quality_refresh/encode_capture_video.py \
+  --frames /tmp/lumo-apex-video --output /tmp/lumo-apex.mp4
+```
+
+## Lumo, Fahrzeugoberflächen und Schweif
+
+Die Capture-Prüfung erzeugt pro tatsächlicher Fahrzeughülle neun Zustände mit
+jeweils drei Detailstufen. Ohne `--designs` untersucht sie alle 24 Hüllen aus dem
+tatsächlichen Fahrzeugkatalog. Sie exportiert ausgewertete Lumo-Geometrie und
+sichtbare Fahrzeugoberflächen sowie ihre Transformationen. Für die Abnahme
+folgt eine gesonderte Prüfung dieser Oberflächen mit Blender-BVH.
+
+```bash
+"$LUMO_GODOT_BIN" --headless --single-threaded-scene --path . \
+  --script res://scripts/tests/kart_tail_fleet_capture.gd -- \
+  --output=/tmp/lumo-tail-fleet
+
+blender -b -t 1 --python-exit-code 1 \
+  --python tools/lumo_kart_art/review/test_tail_fleet_geometry.py
+
+blender -b -t 1 --python-exit-code 1 \
+  --python tools/lumo_kart_art/review/verify_tail_fleet.py -- \
+  --samples /tmp/lumo-tail-fleet \
+  --output /tmp/lumo-tail-fleet/report.json
+```
+
+Für eine begrenzte Diagnose kann der erste Befehl
+`--designs=comet,glider,turbo` oder eine einzige Hülle verwenden. Das muss im
+Ergebnis stehen. `captures.json` belegt Erfassung und Kontaktprüfungen;
+`report.json` enthält die tatsächliche BVH-Auswertung. Ein erfolgreicher Capture
+ist keine bestandene Durchdringungsprüfung. Die BVH-Selbstprüfung mit bekannten
+Testkörpern prüft das Werkzeug, nicht den Lumo-Kandidaten.
+
+## Automatisierte Rendererprüfung
+
+`.github/workflows/lumo-kart-reference-quality.yml` startet ausschließlich bei
+Push auf `feature/apex-tiefenrausch-20261129` oder durch `workflow_dispatch`.
+Die vier Jobgruppen sind Mechanik/Zustände, die beiden neuen Strecken als Matrix,
+übriger Katalog und Fahrer/Fahrzeug. Jede Gruppe hat ein Zeitlimit von höchstens
+60 Minuten. Fehler eines Kurses brechen die anderen nicht ab. Belege werden auch
+bei Fehlern hochgeladen. Es gibt nur Leseberechtigungen für Repository-Inhalte;
+dieser Workflow veröffentlicht keine APK und verändert keine Pins.
+
+`setup_ci.sh` verwendet dieselbe gepinnte Engine und die offiziellen signierten
+Ubuntu-Paketquellen wie die bestehende Garagenprüfung. Es läuft ausschließlich
+auf einem autorisierten GitHub-Actions-Runner und installiert dort die benötigte
+Software. Es darf nicht verwendet werden, um lokale Anzeige- oder
+Installationsbeschränkungen zu umgehen.
+
+Die Job-Artefakte tragen die Run-ID und enthalten unter anderem
+`SOURCE-COMMIT.txt`, `ENGINE.txt`, `HOST.txt`, Logs und die jeweiligen Ergebnisse.
+Eine erfolgreiche Workflow-YAML-Prüfung bedeutet nur, dass diese Konfiguration
+statisch konsistent ist. Ein tatsächlicher Run muss separat nachgewiesen werden.
+
+## Flutter-Integration und signierte Android-APK
+
+Die ausgelieferte App ist das Flutter-Projekt `Ullmann27/lumo-lernen`. Sein
+`config/godot-source.json` pinnt einen konkreten Godot-Commit; die aktuelle
+Integration nutzt Flutter 3.44.9 und Godot 4.6.3. Der alleinige Godot-Android-Export
+mit Paket `dev.ullmann.lumo3d` ist eine getrennte Anwendung und kein Update der
+Flutter-App `dev.ullmann.lumo.lumo_lernen.coachpreview`.
+
+Nach bestandenen Quell- und Laufzeitprüfungen erfolgt die Integration auf einem
+eigenen Flutter-Zweig: aktuellen Parallelstand vergleichen, exakten neuen
+Godot-Commit pinnen, Version und vorhandene Buildaufträge konsistent erhöhen und
+die bestehende Kette `.github/workflows/lumo-intelligence-2-0.yml` beibehalten.
+Die vollständigen Flutter-Tests, nativen Verträge, Godot-Gates,
+APK/PCK-Provenienz, Paketidentität, Signatur, ARM64-/16-KB-Prüfungen,
+Datensicherung, Updateprüfung und echte Android-Tour bleiben verbindlich.
+Ein einzelner Kart-Rendererlauf ersetzt diese Kette nicht.
+
+Die geltenden Flutter-Projektanweisungen verlangen danach eine neue signierte
+ARM64-Test-APK mit überprüftem direktem Download, Version, Commit, Godot-Revision,
+Signaturfingerprint und SHA-256. In dieser Infrastrukturarbeit wurde noch keine
+solche APK gebaut oder veröffentlicht. Ein alter Build darf nicht als neuer
+Kandidat ausgegeben werden. Der Produktionszweig bleibt geschützt.
+
+## Tatsächlich beobachtete lokale Grenzen
+
+Die dokumentierten lokalen Importversuche sind **nicht bestanden**. Der letzte
+gezielte Versuch enthielt nur `fleet/comet.glb` mit ungefähr 491 KB, keine
+Gameplay-Skripte und keine Autoloads. Auch dieser Prozess endete nach 2,233 s mit
+Rückgabecode `-9` (`SIGKILL`). Der auslösende Systemgrund wurde nicht verifiziert;
+Speichermangel ist damit nicht als bewiesene Ursache zu bezeichnen. Vollimport
+und kleinere Fahrzeugprüfkontexte wurden ebenfalls beendet. Nach diesem Befund
+wurden keine weiteren unveränderten Importversuche gestartet.
+
+Der vorhandene lokale Xvfb konnte keine lokalen Listening-Sockets anlegen. Es
+existiert aus diesem Arbeitsplatz keine erfolgreiche Rendereraufnahme. Der
+Systemzustand und die unveränderten Diagnose-Logs stehen unter
+`evidence/environment_snapshot.json` und
+`evidence/local_import_diagnostics/`. Sie sind Umgebungsdiagnosen, keine
+Kandidatenfreigabe. Verfügbar sind Godot 4.6.3, Blender 4.3.2 und FFmpeg 7.1.5;
+ein Fold7 und ein ausführbarer Android-Emulator wurden hier nicht festgestellt.
+
+Offen bleiben bis zu positiven tatsächlichen Ergebnissen: vollständiger
+Szenenimport, beide Rennvideos, alle Erfolgs-/Fehlzustände im Spiel, sichtbare
+Fahrzeugabstände über den gesamten Katalog, native Android-Bedienung,
+Dauerlauf-/Speicher-/Bildzeitmessungen auf dem Zielgerät und die signierte
+integrierte APK. Desktop- und Headless-Berichte dürfen nicht als Fold7-Messung
+beschriftet werden.

@@ -1,0 +1,226 @@
+"""Verify actual Godot skin against visible selected vehicle surfaces and solids.
+
+blender -b -t 1 --python-exit-code 1 --python verify_tail_fleet.py -- \
+    --samples /tmp/lumo-tail-fleet --output /tmp/lumo-tail-fleet/report.json
+
+Geometry is captured once per live Mesh resource; each pose records its exact
+transform. No authored Blender source is substituted for the selected GLB.
+"""
+
+import argparse
+import json
+import struct
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
+
+EPSILON = 0.000001
+RAY_DIRECTIONS = tuple(Vector(v).normalized() for v in (
+    (1.0, 0.3713907, 0.2171331), (-0.319117, 1.0, 0.482371),
+    (0.173319, -0.293117, 1.0)))
+
+
+def read_vectors(path: Path) -> list[Vector]:
+    data = path.read_bytes()
+    count, = struct.unpack_from("<I", data)
+    if len(data) != 4 + 12 * count:
+        raise ValueError(f"Invalid geometry length: {path}")
+    return [Vector(value) for value in struct.iter_unpack("<fff", data[4:])]
+
+
+def point_bounds(points):
+    if not points:
+        return None
+    return tuple(Vector(value) for value in (
+        [min(point[axis] for point in points) for axis in range(3)],
+        [max(point[axis] for point in points) for axis in range(3)]))
+
+
+def in_bounds(point, bounds, margin=EPSILON):
+    return bounds is not None and all(
+        bounds[0][axis] - margin <= point[axis] <= bounds[1][axis] + margin
+        for axis in range(3))
+
+
+def bounds_overlap(a, b, margin=EPSILON):
+    return a is not None and b is not None and all(
+        a[1][axis] + margin >= b[0][axis] and b[1][axis] + margin >= a[0][axis]
+        for axis in range(3))
+
+
+def components(points, faces):
+    """Weld split render vertices, then classify edge-connected closed shells."""
+    unique = {}
+    welded = []
+    for point in points:
+        key = tuple(round(value, 7) for value in point)
+        welded.append(unique.setdefault(key, len(unique)))
+    parent = list(range(len(faces)))
+
+    def root(index):
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    edges = defaultdict(list)
+    valid = set()
+    for index, face in enumerate(faces):
+        ids = [welded[v] for v in face]
+        if len(set(ids)) != 3:
+            continue
+        if (points[face[1]] - points[face[0]]).cross(points[face[2]] - points[face[0]]).length_squared < 1e-18:
+            continue
+        valid.add(index)
+        for a, b in zip(ids, ids[1:] + ids[:1]):
+            edges[tuple(sorted((a, b)))].append(index)
+    for linked in edges.values():
+        for index in linked[1:]:
+            parent[root(index)] = root(linked[0])
+    groups = defaultdict(list)
+    for index in valid:
+        groups[root(index)].append(index)
+    bad_groups = set()
+    for linked in edges.values():
+        if len(linked) != 2:
+            bad_groups.add(root(linked[0]))
+    return [{"faces": [faces[index] for index in indices], "closed": group not in bad_groups,
+             "vertices": sorted({v for index in indices for v in faces[index]})}
+            for group, indices in groups.items()]
+
+
+def strictly_inside(point, tree, bounds):
+    """Three-direction parity on a topologically closed component, away from skin."""
+    if not in_bounds(point, bounds, -EPSILON):
+        return False
+    nearest = tree.find_nearest(point)
+    if nearest[0] is None or nearest[3] <= EPSILON:
+        return False
+    maximum_distance = (bounds[1] - bounds[0]).length * 4.0 + 1.0
+    votes = 0
+    for direction in RAY_DIRECTIONS:
+        origin = point.copy()
+        remaining = maximum_distance
+        crossings = 0
+        for _ in range(2048):
+            location, normal, face, distance = tree.ray_cast(origin, direction, remaining)
+            if location is None:
+                break
+            if abs(normal.dot(direction)) > EPSILON:
+                crossings += 1
+            step = max(distance, 0.0) + EPSILON * 4.0
+            remaining -= step
+            origin += direction * step
+            if remaining <= 0.0:
+                break
+        else:
+            raise ValueError("Closed-component ray exceeded its traversal bound")
+        votes += crossings % 2
+    return votes >= 2
+
+
+def transformed(points, values):
+    if len(values) != 12:
+        raise ValueError("Invalid captured Transform3D")
+    basis = Matrix((values[0:3], values[3:6], values[6:9])).transposed()
+    origin = Vector(values[9:12])
+    return [basis @ point + origin for point in points]
+
+
+def run(samples_path: Path, output_path: Path) -> bool:
+    capture = json.loads((samples_path / "captures.json").read_text())
+    failures = list(capture["failures"])
+    if not capture["topology"]:
+        raise ValueError("The capture contains no original Lumo skin")
+    topology = capture["topology"][0]
+    tail_faces = topology["tail_faces"]
+    body_faces = topology["body_faces"]
+    weights = topology["weights"]
+    free_tail_faces = {
+        index for index, face in enumerate(tail_faces)
+        if any(weights[v]["dominant_bone"] in ("Tail1", "Tail2", "Tail3", "TailTip") for v in face)}
+    tail_vertices = sorted({index for face in tail_faces for index in face})
+    geometry = {}
+    for key, resource in capture["vehicle_geometries"].items():
+        points = read_vectors(samples_path / resource["file"])
+        if len(points) % 3:
+            raise ValueError("Vehicle geometry is not triangular: " + key)
+        faces = [(i, i + 1, i + 2) for i in range(0, len(points), 3)]
+        geometry[key] = (points, faces, components(points, faces))
+    results = []
+    for sample in capture["samples"]:
+        skin = read_vectors(samples_path / sample["skin"])
+        if len(skin) != topology["vertex_count"]:
+            raise ValueError("Skin topology changed: " + sample["key"])
+        tail = BVHTree.FromPolygons(skin, tail_faces, all_triangles=True)
+        body = BVHTree.FromPolygons(skin, body_faces, all_triangles=True)
+        tail_bounds = point_bounds([skin[index] for index in tail_vertices])
+        parts = Counter()
+        contained = Counter()
+        minimum_gap = None
+        closed_count = 0
+        open_count = 0
+        for piece in sample["pieces"]:
+            local, faces, shells = geometry[piece["geometry"]]
+            points = transformed(local, piece["transform"])
+            bounds = point_bounds(points)
+            if not bounds_overlap(bounds, tail_bounds, 0.12):
+                continue
+            obstacle = BVHTree.FromPolygons(points, faces, all_triangles=True)
+            hits = obstacle.overlap(tail)
+            if hits:
+                parts[piece["node"]] += len(hits)
+            for index in tail_vertices:
+                nearest = obstacle.find_nearest(skin[index])
+                if nearest[0] is not None:
+                    minimum_gap = nearest[3] if minimum_gap is None else min(minimum_gap, nearest[3])
+            for shell in shells:
+                if not shell["closed"]:
+                    open_count += 1
+                    continue
+                closed_count += 1
+                shell_bounds = point_bounds([points[index] for index in shell["vertices"]])
+                candidates = [index for index in tail_vertices if in_bounds(skin[index], shell_bounds, -EPSILON)]
+                if not candidates:
+                    continue
+                solid = BVHTree.FromPolygons(points, shell["faces"], all_triangles=True)
+                inside = sum(strictly_inside(skin[index], solid, shell_bounds) for index in candidates)
+                if inside:
+                    contained[piece["node"]] += inside
+        free_hits = [(a, b) for a, b in body.overlap(tail) if b in free_tail_faces]
+        if parts:
+            failures.append(f"{sample['key']}: {sum(parts.values())} tail/vehicle surface intersections")
+        if contained:
+            failures.append(f"{sample['key']}: {sum(contained.values())} tail vertices inside closed vehicle solids")
+        if free_hits:
+            failures.append(f"{sample['key']}: {len(free_hits)} free-tail/body surface intersections")
+        result = {**sample, "tail_vehicle_intersections": sum(parts.values()), "vehicle_parts": dict(parts),
+                  "contained_tail_vertices": sum(contained.values()), "containing_vehicle_parts": dict(contained),
+                  "closed_vehicle_components_near_tail": closed_count, "open_vehicle_components_near_tail": open_count,
+                  "free_tail_body_intersections": len(free_hits), "minimum_sampled_vertex_gap_m": minimum_gap}
+        results.append(result)
+        print(json.dumps({"key": sample["key"], "vehicle_intersections": sum(parts.values()),
+                          "contained_vertices": sum(contained.values()), "free_tail_body": len(free_hits),
+                          "parts": dict(parts), "vertex_gap_m": minimum_gap}), flush=True)
+    report = {"status": "PASS" if not failures and results else "FAIL", "failures": failures,
+              "method": "Blender triangle BVH overlap on current visible Godot vehicle surfaces and evaluated original skinned tail, plus three-direction parity for tail vertices inside edge-connected closed vehicle components. Split render vertices are welded geometrically to 1e-7 metres. Self-check includes distal-tail triangles; the anatomical TailBase attachment is excluded from the free-tail/body test.",
+              "limits": "Open/non-manifold artistic meshes have no asserted solid interior; surface crossings are still checked. A vehicle component entirely enclosed by an open tail patch without any crossed surfaces is not a certified solid-volume test. Sampled vertex gap is not a conservative triangle-to-triangle clearance. Device performance and visible-animation review remain separate checks.",
+              "engine": capture["engine"], "designs": capture["designs"], "phases": capture["phases"],
+              "lods": capture["lods"], "sample_count": len(results), "samples": results,
+              "seat_sha256": capture["seat_sha256"], "vehicle_sha256": capture["vehicle_sha256"],
+              "asset_sha256": capture.get("asset_sha256", {})}
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    print(f"[TailFleetBVH] {report['status']}: {len(results)} actual runtime poses", flush=True)
+    return report["status"] == "PASS"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--samples", type=Path, default=Path("/tmp/lumo-tail-fleet"))
+    parser.add_argument("--output", type=Path, default=Path("/tmp/lumo-tail-fleet/report.json"))
+    arguments = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    raise SystemExit(0 if run(arguments.samples, arguments.output) else 1)

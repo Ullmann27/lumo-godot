@@ -1,0 +1,705 @@
+extends RefCounted
+## Runtime geometry for Apex-Lagune and Tiefenrausch. All coordinates come from
+## reference course metres. No decorative controller advances a kart or an event.
+const COURSES = preload("res://scripts/games/kart_reference_courses.gd")
+const RAMP = preload("res://scripts/games/track_pieces/kart_ramp_piece.gd")
+const ASPHALT = preload("res://assets/shaders/kart_asphalt.gdshader")
+const WATER = preload("res://assets/shaders/kart_water.gdshader")
+const NAVY: Color = Color("142b43")
+const CYAN: Color = Color("32dce9")
+const WHITE: Color = Color("f3f2df")
+const RED: Color = Color("e84a42")
+const GOLD: Color = Color("ffcc60")
+const WOOD: Color = Color("966037")
+const STONE: Color = Color("bfa47b")
+const CHUNK: float = 160.0
+
+
+static func build(world, geometry_only: bool) -> void:
+	var data: Dictionary = world.get_meta(COURSES.META)
+	world.road_width = 18.0 if str(world.track_id) == "tiefenrausch" else 14.0
+	_road(world, data)
+	_build_jump(world, data.precision_jump)
+	var actions: Script = load("res://scripts/games/kart_action_course.gd")
+	for pad in world.action.pads:
+		actions._build_pad(world, pad, CYAN)
+	if not world.loop_layout.is_empty():
+		var loop: Script = load("res://scripts/games/kart_physical_loop.gd")
+		loop.build_track(world, world.loop_layout, {"deck_color": Color("354250"),
+			"chevron_color": CYAN, "edge_color": RED, "wall_color": WOOD,
+			"wall_glow": GOLD, "spine_color": Color("4b4041"), "chevron_spacing": 12.0})
+	_start_finish(world)
+	_navigation(world, data)
+	if not geometry_only:
+		_lighting(world)
+		if str(world.track_id) == "apex_lagune":
+			_apex(world, data)
+		else:
+			_mine(world, data)
+	world._flush_instances()
+	# Critical rails/signs are built with the road and are never removed by LOW.
+	world.set_meta("reference_environment_built", true)
+	world.set_meta("reference_geometry_only", geometry_only)
+
+
+static func _material(color: Color, roughness: float = 0.65, metallic: float = 0.0) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = roughness
+	material.metallic = metallic
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return material
+
+
+static func _quad(tool: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3,
+		normal: Vector3, ua: Vector2 = Vector2.ZERO, ub: Vector2 = Vector2.RIGHT,
+		uc: Vector2 = Vector2.ONE, ud: Vector2 = Vector2.DOWN) -> void:
+	var points: Array[Vector3] = [a, b, c, d]
+	var uv: Array[Vector2] = [ua, ub, uc, ud]
+	for index: int in [0, 1, 2, 0, 2, 3]:
+		tool.set_normal(normal)
+		tool.set_uv(uv[index])
+		tool.add_vertex(points[index])
+
+
+static func _new_surface() -> SurfaceTool:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	return tool
+
+
+static func _mesh(parent: Node3D, label: String, tool: SurfaceTool, material: Material,
+		collision: bool = false) -> MeshInstance3D:
+	var node := MeshInstance3D.new()
+	node.name = label
+	node.mesh = tool.commit()
+	node.material_override = material
+	parent.add_child(node)
+	if collision and node.mesh != null and node.mesh.get_surface_count() > 0:
+		var body := StaticBody3D.new()
+		body.name = label + "Collision"
+		body.collision_layer = 1
+		body.collision_mask = 0
+		var shape := CollisionShape3D.new()
+		var concave: ConcavePolygonShape3D = node.mesh.create_trimesh_shape()
+		concave.backface_collision = true
+		shape.shape = concave
+		body.add_child(shape)
+		parent.add_child(body)
+	return node
+
+
+static func _cuts(data: Dictionary) -> Array[Vector2]:
+	var jump: Dictionary = data.precision_jump
+	var result: Array[Vector2] = [Vector2(float(jump.gap_start), float(jump.gap_end))]
+	var loop: Dictionary = data.loop
+	if not loop.is_empty():
+		result.append(Vector2(float(loop.start), float(loop.start) + float(loop.route_advance)))
+	return result
+
+
+static func _inside_cut(d: float, cuts: Array[Vector2]) -> bool:
+	for cut in cuts:
+		if d > cut.x and d < cut.y:
+			return true
+	return false
+
+
+static func _road(world, data: Dictionary) -> void:
+	var root := Node3D.new()
+	root.name = "ReferenceRoad"
+	world.add_child(root)
+	var asphalt := ShaderMaterial.new()
+	asphalt.shader = ASPHALT
+	asphalt.set_shader_parameter("road_tint", world.definition.asphalt)
+	asphalt.set_shader_parameter("road_gloss", 0.28)
+	asphalt.set_shader_parameter("surface_grit", 0.0 if world.low_detail else 0.64)
+	asphalt.set_shader_parameter("road_detail", 0.0 if world.low_detail else 0.72)
+	asphalt.set_shader_parameter("wetness", 0.16 if str(world.track_id) == "apex_lagune" else 0.07)
+	asphalt.set_shader_parameter("edge_glow_color", CYAN)
+	asphalt.set_shader_parameter("edge_energy", 0.12)
+	var pale: StandardMaterial3D = _material(WHITE, 0.74)
+	var curb: StandardMaterial3D = _material(RED, 0.65)
+	var shoulder: StandardMaterial3D = _material(Color("39aeb5"), 0.7)
+	var rail: StandardMaterial3D = _material(NAVY, 0.35, 0.4)
+	var bright: StandardMaterial3D = _material(CYAN, 0.25, 0.5)
+	var foundation: StandardMaterial3D = _material(Color("c3b7a1"), 0.84)
+	var cuts: Array[Vector2] = _cuts(data)
+	var chunk_count: int = ceili(float(world.length) / CHUNK)
+	for chunk_index in range(chunk_count):
+		var begin: float = float(chunk_index) * CHUNK
+		var end: float = minf(begin + CHUNK, float(world.length))
+		var samples: Array[float] = [begin, end]
+		for index in range(1, ceili((end - begin) / 2.0)):
+			samples.append(minf(end, begin + float(index) * 2.0))
+		for cut in cuts:
+			if cut.x > begin and cut.x < end:
+				samples.append(cut.x)
+			if cut.y > begin and cut.y < end:
+				samples.append(cut.y)
+		samples.sort()
+		var deck: SurfaceTool = _new_surface()
+		var paint: SurfaceTool = _new_surface()
+		var red: SurfaceTool = _new_surface()
+		var teal: SurfaceTool = _new_surface()
+		var walls: SurfaceTool = _new_surface()
+		var caps: SurfaceTool = _new_surface()
+		var underside: SurfaceTool = _new_surface()
+		var wrote: bool = false
+		for index in range(samples.size() - 1):
+			var a: float = samples[index]
+			var b: float = samples[index + 1]
+			if b - a < 0.001 or _inside_cut((a + b) * 0.5, cuts):
+				continue
+			wrote = true
+			var ba: Basis = world.frame(a)
+			var bb: Basis = world.frame(b)
+			var ha: float = world.road_width_at(a) * 0.5
+			var hb: float = world.road_width_at(b) * 0.5
+			_strip(world, deck, a, b, -ha, ha, -hb, hb, 0.0)
+			for side: float in [-1.0, 1.0]:
+				_strip(world, paint, a, b, side * (ha - 0.28), side * (ha - 0.10), side * (hb - 0.28), side * (hb - 0.10), 0.018)
+				var curb_tool: SurfaceTool = red if floori(a / 3.0) % 2 == 0 else paint
+				_strip(world, curb_tool, a, b, side * ha, side * (ha + 0.60), side * hb, side * (hb + 0.60), 0.028)
+				_strip(world, teal, a, b, side * (ha + 0.60), side * (ha + 1.20), side * (hb + 0.60), side * (hb + 1.20), -0.025)
+				var left: Vector3 = world.position_at(a, side * (ha + 0.30))
+				var right: Vector3 = world.position_at(b, side * (hb + 0.30))
+				_quad(walls, left, right, right + bb.y * 0.90, left + ba.y * 0.90, -ba.x * side)
+				_quad(caps, left + ba.y * 0.92, right + bb.y * 0.92,
+					right + bb.y * 1.05, left + ba.y * 1.05, -ba.x * side)
+				_quad(underside, left - ba.y * 0.10, left - ba.y * 0.65,
+					right - bb.y * 0.65, right - bb.y * 0.10, ba.x * side)
+		if not wrote:
+			continue
+		var segment := Node3D.new()
+		segment.name = "Segment_%04d" % chunk_index
+		root.add_child(segment)
+		var road: MeshInstance3D = _mesh(segment, "Asphalt", deck, asphalt, true)
+		if world.road == null:
+			world.road = road
+		_mesh(segment, "EdgePaint", paint, pale)
+		_mesh(segment, "RedKerbs", red, curb)
+		_mesh(segment, "TurquoiseVerge", teal, shoulder)
+		_mesh(segment, "ContinuousRail", walls, rail, true)
+		_mesh(segment, "RailCap", caps, bright)
+		_mesh(segment, "DeckFoundation", underside, foundation)
+	world.set_meta("reference_road_chunks", chunk_count)
+	world.set_meta("reference_road_gaps", cuts)
+
+
+static func _strip(world, tool: SurfaceTool, a: float, b: float, la: float, ra: float,
+		lb: float, rb: float, rise: float) -> void:
+	var ba: Basis = world.frame(a)
+	var bb: Basis = world.frame(b)
+	_quad(tool, world.position_at(a, la) + ba.y * rise, world.position_at(a, ra) + ba.y * rise,
+		world.position_at(b, rb) + bb.y * rise, world.position_at(b, lb) + bb.y * rise,
+		ba.y.lerp(bb.y, 0.5).normalized(), Vector2(la, a), Vector2(ra, a), Vector2(rb, b), Vector2(lb, b))
+
+
+static func _build_jump(world, jump: Dictionary) -> void:
+	var half: float = world.road_width_at(float(jump.start)) * 0.5
+	RAMP.build(world, float(jump.start), float(jump.length), float(jump.height), half,
+		{"deck": Color("354452"), "side": NAVY, "paint": CYAN, "profile": "linear"})
+	for i in range(4):
+		var d: float = float(jump.gap_end) + 3.0 + float(i) * 7.0
+		var basis: Basis = world.frame(d)
+		for side: float in [-1.0, 1.0]:
+			var at: Vector3 = world.position_at(d, side * float(jump.landing_half_width))
+			world._prop("box", at + basis.y * 0.05, Vector3(0.24, 0.07, 4.5), CYAN, basis, true)
+	_gate(world, float(jump.start) - 55.0, "SPRUNG · ZIEL ANPEILEN", CYAN, 8.8)
+
+
+static func _start_finish(world) -> void:
+	_gate(world, 0.0, "LUMO KART  /  " + str(world.track_name).to_upper(), CYAN, 8.5)
+	var half: float = world.road_width_at(0.0) * 0.5
+	for row in range(2):
+		for col in range(int(half * 2.0 / 0.72)):
+			var d: float = 1.0 + float(row) * 0.75
+			var lateral: float = -half + 0.4 + float(col) * 0.72
+			world._prop("box", world.position_at(d, lateral) + world.frame(d).y * 0.035,
+				Vector3(0.72, 0.035, 0.75), WHITE if (col + row) % 2 == 0 else NAVY, world.frame(d))
+	for row in range(4):
+		for lane in [-1.0, 1.0]:
+			var d: float = float(world.length) - 8.0 - row * 8.0
+			var at: Vector3 = world.position_at(d, lane * 3.0)
+			world._prop("box", at + world.frame(d).y * 0.025, Vector3(2.8, 0.02, 0.12), WHITE, world.frame(d))
+
+
+static func _gate(world, d: float, label: String, accent: Color, height: float = 7.0) -> void:
+	var basis: Basis = world.frame(d)
+	var at: Vector3 = world.position_at(d)
+	var half: float = world.road_width_at(d) * 0.5 + 1.5
+	for side: float in [-1.0, 1.0]:
+		world._prop("box", at + basis.x * side * half + basis.y * height * 0.5,
+			Vector3(0.75, height, 0.8), NAVY, basis)
+		world._prop("box", at + basis.x * side * half + basis.y * height * 0.5 + basis.z * 0.43,
+			Vector3(0.15, height - 0.6, 0.08), accent, basis, true)
+	world._prop("box", at + basis.y * height, Vector3(half * 2.0 + 1.0, 1.1, 0.7), NAVY, basis)
+	world._prop("box", at + basis.y * (height + 0.6), Vector3(half * 2.0 + 1.3, 0.15, 0.9), accent, basis, true)
+	world._sign(at + basis.y * height + basis.z * 0.39, basis, label, 0.019)
+
+
+static func _navigation(world, data: Dictionary) -> void:
+	for section in data.sections:
+		if float(section.start) < 40.0:
+			continue
+		_gate(world, float(section.start) + 8.0, str(section.name).to_upper(), GOLD if str(world.track_id) == "tiefenrausch" else CYAN, 9.5)
+	for index in range(ceili(float(world.length) / 34.0)):
+		var d: float = float(index) * 34.0 + 18.0
+		if _inside_cut(d, _cuts(data)):
+			continue
+		var basis: Basis = world.frame(d)
+		var bend: float = basis.x.dot(world.forward(d + 18.0) - world.forward(d))
+		if absf(bend) < 0.025:
+			continue
+		var side: float = -signf(bend)
+		var at: Vector3 = world.position_at(d, side * (world.road_width_at(d) * 0.5 + 1.4))
+		world._prop("box", at + basis.y * 1.65, Vector3(2.1, 1.15, 0.15), NAVY, basis)
+		for n in range(2):
+			var x: float = -0.5 + n * 0.9
+			for upper: float in [-1.0, 1.0]:
+				world._prop("box", at + basis.y * (1.65 + upper * 0.22) + basis.x * x + basis.z * 0.10,
+					Vector3(0.72, 0.16, 0.04), WHITE, basis.rotated(basis.z, upper * signf(bend) * 0.62))
+	for d: float in [55.0, 80.0]:
+		var at: Vector3 = world.position_at(d, -world.road_width_at(d) * 0.5 - 1.3)
+		world._prop("box", at + Vector3.UP * 2.0, Vector3(1.8, 2.1, 0.2), NAVY, world.frame(d))
+		world._sign(at + Vector3.UP * 2.0 + world.frame(d).z * 0.15, world.frame(d), "50" if d > 60.0 else "100", 0.03)
+
+
+static func _lighting(world) -> void:
+	world._lighting()
+	var mine: bool = str(world.track_id) == "tiefenrausch"
+	for child in world.get_children():
+		if child is WorldEnvironment:
+			var env: Environment = child.environment
+			env.ambient_light_color = Color("bad6df") if mine else Color("dae6e8")
+			env.ambient_light_energy = 0.36 if mine else 0.44
+			env.tonemap_exposure = 1.0
+			env.adjustment_saturation = 1.04
+			env.fog_density = 0.0008 if mine else 0.00032
+			env.fog_light_color = Color("426b7d") if mine else Color("cce9ec")
+			env.glow_enabled = false
+		elif child is DirectionalLight3D and child.shadow_enabled:
+			child.rotation_degrees = Vector3(-48, -34, 0)
+			child.light_energy = 0.90 if mine else 1.10
+			child.directional_shadow_max_distance = 115.0
+			child.shadow_normal_bias = 0.8
+
+
+static func _water(world, center: Vector3, size: Vector2, label: String) -> void:
+	var mesh := PlaneMesh.new()
+	mesh.size = size
+	mesh.subdivide_width = 12
+	mesh.subdivide_depth = 12
+	var node := MeshInstance3D.new()
+	node.name = label
+	node.mesh = mesh
+	node.position = center
+	var material := ShaderMaterial.new()
+	material.shader = WATER
+	material.set_shader_parameter("deep_water", Color("08759c"))
+	material.set_shader_parameter("shallow_water", Color("29ced5"))
+	node.material_override = material
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	world.add_child(node)
+
+
+static func _beam(world, a: Vector3, b: Vector3, width: float, color: Color) -> void:
+	world._beam(a, b, width, color)
+
+
+static func _apex(world, data: Dictionary) -> void:
+	var bounds := AABB()
+	var first: bool = true
+	for point in world.curve.get_baked_points():
+		bounds = AABB(point, Vector3.ZERO) if first else bounds.expand(point)
+		first = false
+	_water(world, Vector3(bounds.get_center().x, -2.5, bounds.get_center().z),
+		Vector2(bounds.size.x + 1200.0, bounds.size.z + 1200.0), "LagoonSea")
+	for index in range(ceili(float(world.length) / (30.0 if world.low_detail else 21.0))):
+		var d: float = float(index) * (30.0 if world.low_detail else 21.0)
+		if _inside_cut(d, _cuts(data)):
+			continue
+		var half: float = world.road_width_at(d) * 0.5
+		for side: float in [-1.0, 1.0]:
+			var base: Vector3 = world.position_at(d, side * (half - 0.3))
+			var height: float = maxf(base.y + 2.5, 1.0)
+			world._prop("box", Vector3(base.x, -2.5 + height * 0.5, base.z), Vector3(2.1, height, 2.5), STONE)
+			world._prop("box", base - Vector3.UP * 0.65, Vector3(4.1, 1.1, 3.6), Color("d9cdb5"), world.frame(d))
+		if index % 2 == 0:
+			var side: float = -1.0 if index % 4 == 0 else 1.0
+			var at: Vector3 = world.position_at(d, side * (half + 15.0))
+			if not world._near_road(at, 12.0):
+				_island_cliff(world, at - Vector3.UP * 7.0, 12.0 + float(index % 4) * 2.0)
+				_palm(world, at + Vector3.UP * 1.3, 0.8 + float(index % 3) * 0.12)
+				_flowers(world, at + Vector3.UP * 1.0, index)
+	for index in range(9):
+		var d: float = 12.0 + float(index) * 11.0
+		_pit(world, d)
+	for d: float in [18.0, 48.0, 78.0, float(data.segment_ends[16]) + 30.0,
+			float(data.segment_ends[18]) - 90.0]:
+		_grandstand(world, d, -1.0)
+	for index in range(16):
+		var d: float = float(data.length) * (float(index) + 0.35) / 16.0
+		var at: Vector3 = world.position_at(d, -48.0 - float(index % 3) * 15.0)
+		if not world._near_road(at, 20.0):
+			_island_cliff(world, at - Vector3.UP * 12.0, 27.0)
+			_villa(world, at + Vector3.UP * 10.0, world.frame(d), index)
+	_lighthouse(world, world.position_at(float(data.segment_ends[8]), -85.0))
+	_waterworks(world, data.water_window)
+	_fire_ring(world, data.shark_bay)
+	_harbor(world, data)
+	for tunnel in data.tunnels:
+		_tunnel(world, tunnel, false)
+		_waterfall(world, float(tunnel.start) + 25.0, -1.0, 16.0)
+		_waterfall(world, float(tunnel.end) - 15.0, 1.0, 18.0)
+
+
+static func _island_cliff(world, at: Vector3, size: float) -> void:
+	world._prop("rock", at, Vector3(size, size * 0.82, size * 0.85), Color("cda068"))
+	world._prop("rock", at + Vector3(-size * 0.27, size * 0.48, size * 0.12),
+		Vector3(size * 0.72, size * 0.29, size * 0.68), Color("80a85b"))
+	world._prop("rock", at + Vector3(size * 0.35, -size * 0.2, -size * 0.1),
+		Vector3(size * 0.62, size * 0.7, size * 0.60), Color("e0ba86"))
+
+
+static func _palm(world, at: Vector3, scale: float) -> void:
+	var top: Vector3 = at + Vector3(0.7, 8.5, 0.2) * scale
+	_beam(world, at, top, 0.45 * scale, Color("88603d"))
+	for index in range(8):
+		var angle: float = float(index) * TAU / 8.0
+		var direction := Vector3(cos(angle), 0, sin(angle))
+		var middle: Vector3 = top + (direction * 2.3 + Vector3.UP * 0.45) * scale
+		var tip: Vector3 = top + (direction * 4.7 - Vector3.UP * 1.15) * scale
+		_beam(world, top, middle, 0.55 * scale, Color("64a638"))
+		_beam(world, middle, tip, 0.35 * scale, Color("8ac845"))
+	world._prop("ball", top - Vector3.UP * 0.5 * scale, Vector3.ONE * 0.65 * scale, Color("72563b"))
+
+
+static func _flowers(world, at: Vector3, index: int) -> void:
+	for i in range(6):
+		var angle: float = float(i) * TAU / 6.0
+		var offset := Vector3(cos(angle) * 2.5, 0.2, sin(angle) * 2.5)
+		world._prop("ball", at + offset, Vector3(1.15, 0.65, 1.0), Color("4d9147"))
+		world._prop("flower", at + offset + Vector3.UP * 0.6, Vector3.ONE * 0.6,
+			Color("ef70b6") if (index + i) % 2 == 0 else Color("fff0b2"))
+
+
+static func _pit(world, d: float) -> void:
+	var basis: Basis = world.frame(d)
+	var at: Vector3 = world.position_at(d, -19.0)
+	world._prop("box", at + basis.y * 3.2, Vector3(13.0, 6.4, 10.0), Color("eee1c8"), basis)
+	world._prop("box", at + basis.y * 2.6 + basis.x * 6.55, Vector3(0.12, 4.8, 7.6), Color("22546a"), basis)
+	world._prop("box", at + basis.y * 5.45 + basis.x * 6.65, Vector3(0.12, 0.18, 8.0), CYAN, basis, true)
+	world._prop("box", at + basis.y * 6.6, Vector3(14.4, 0.5, 10.8), WHITE, basis)
+	world._prop("box", at + basis.y * 1.0 + basis.x * 7.0, Vector3(0.8, 1.7, 1.2), RED, basis)
+	world._sign(at + basis.y * 4.5 + basis.x * 6.72, basis.rotated(basis.y, PI * 0.5), "%02d" % (int(d / 11.0) + 1), 0.035)
+
+
+static func _grandstand(world, d: float, side: float) -> void:
+	var basis: Basis = world.frame(d)
+	var at: Vector3 = world.position_at(d, side * (world.road_width_at(d) * 0.5 + 20.0))
+	for row in range(4):
+		var p: Vector3 = at + basis.x * side * float(row) * 1.6 + basis.y * (2.0 + float(row) * 1.1)
+		world._prop("box", p, Vector3(1.8, 1.2, 25.0), Color("d6d0bb"), basis)
+		for col in range(12):
+			var seat: Vector3 = p + basis.y * 1.0 + basis.z * (float(col) - 5.5) * 1.8
+			var tint: Color = [Color("d98b40"), Color("b2a6ad"), Color("ead6a1"), Color("687d9a")][(row + col) % 4]
+			world._prop("ball", seat, Vector3(0.4, 0.6, 0.4), tint, basis)
+			world._prop("ball", seat + basis.y * 0.72, Vector3.ONE * 0.43, tint, basis)
+			for ear in [-1.0, 1.0]:
+				world._prop("cone", seat + basis.y * 1.05 + basis.x * ear * 0.26, Vector3(0.18, 0.4, 0.18), tint, basis)
+	world._prop("box", at + basis.y * 8.0 + basis.x * side * 2.2, Vector3(11.0, 0.45, 27.0), WHITE, basis)
+	for z in [-12.0, 12.0]:
+		world._prop("box", at + basis.y * 4.0 + basis.z * z, Vector3(0.45, 8.0, 0.45), NAVY, basis)
+
+
+static func _villa(world, at: Vector3, basis: Basis, index: int) -> void:
+	var tint: Color = [Color("f2dfb8"), Color("e7ddc7"), Color("f2d0ad")][index % 3]
+	world._prop("box", at + Vector3.UP * 5.0, Vector3(13, 10, 10), tint, basis)
+	world._prop("roof", at + Vector3.UP * 11.1, Vector3(15, 3.2, 12), Color("bc6849"), basis)
+	for level in [3.0, 7.0]:
+		for x in [-4.0, 0.0, 4.0]:
+			world._prop("box", at + Vector3.UP * level + basis.x * x + basis.z * 5.1,
+				Vector3(1.7, 2.2, 0.18), Color("27708a"), basis)
+	world._prop("box", at + basis.y * 1.0 + basis.z * 6.8, Vector3(16, 1.0, 3.8), STONE, basis)
+
+
+static func _lighthouse(world, at: Vector3) -> void:
+	_island_cliff(world, at - Vector3.UP * 9.0, 27.0)
+	for index in range(6):
+		world._prop("cylinder", at + Vector3.UP * (float(index) * 3.0 + 1.5),
+			Vector3(3.1 - index * 0.17, 3.0, 3.1 - index * 0.17), WHITE if index % 2 == 0 else RED)
+	world._prop("cylinder", at + Vector3.UP * 18.5, Vector3(3.6, 1.1, 3.6), NAVY)
+	world._prop("cylinder", at + Vector3.UP * 20.2, Vector3(2.4, 2.4, 2.4), Color("a8eeef"), Basis.IDENTITY, true)
+	world._prop("cone", at + Vector3.UP * 22.3, Vector3(3.3, 2.2, 3.3), RED)
+
+
+static func _waterworks(world, zone: Dictionary) -> void:
+	var d: float = float(zone.plane)
+	var basis: Basis = world.frame(d)
+	var at: Vector3 = world.position_at(d)
+	var half: float = world.road_width_at(d) * 0.5 + 2.0
+	for side: float in [-1.0, 1.0]:
+		var p: Vector3 = at + basis.x * side * half
+		world._prop("cylinder", p + basis.y * 2.0, Vector3(0.7, 4.0, 0.7), Color("2496a2"), basis)
+		world._prop("cylinder", p + basis.y * 3.5, Vector3(0.95, 0.4, 0.95), GOLD, basis)
+	_beam(world, at - basis.x * half + basis.y * 5.3, at + basis.x * half + basis.y * 5.3, 0.65, Color("248c9c"))
+	var works: Vector3 = at - basis.x * (half + 16.0)
+	_villa(world, works, basis, 1)
+	var wheel := TorusMesh.new()
+	wheel.inner_radius = 4.2
+	wheel.outer_radius = 4.8
+	wheel.rings = 40
+	wheel.ring_segments = 8
+	var node := MeshInstance3D.new()
+	node.name = "WaterworksWheel"
+	node.mesh = wheel
+	node.material_override = _material(WOOD)
+	node.transform = Transform3D(basis.rotated(basis.x, PI * 0.5), works + basis.y * 5.0 + basis.z * 6.0)
+	world.add_child(node)
+	world._sign(works + basis.y * 8.6 + basis.z * 5.4, basis, "WASSERWERK", 0.043)
+
+
+static func _fire_ring(world, zone: Dictionary) -> void:
+	var d: float = float(zone.ring_distance)
+	var basis: Basis = world.frame(d)
+	var center: Vector3 = world.position_at(d) + basis.y * float(zone.ring_height)
+	var radius: float = float(zone.ring_radius)
+	var ring := TorusMesh.new()
+	ring.inner_radius = radius
+	ring.outer_radius = radius + 0.5
+	ring.rings = 64
+	ring.ring_segments = 12
+	var node := MeshInstance3D.new()
+	node.name = "SharkBayFireRing"
+	node.mesh = ring
+	var material: StandardMaterial3D = _material(Color("ffb62e"), 0.35, 0.25)
+	material.emission_enabled = true
+	material.emission = Color("ff8a1c")
+	material.emission_energy_multiplier = 1.7
+	node.material_override = material
+	node.transform = Transform3D(basis.rotated(basis.x, PI * 0.5), center)
+	world.add_child(node)
+	for side in [-1.0, 1.0]:
+		var leg: Vector3 = center + basis.x * side * (radius + 1.6)
+		var foot: Vector3 = Vector3(leg.x, -2.2, leg.z)
+		_beam(world, foot, leg + basis.y * (radius * 0.7), 0.65, NAVY)
+		world._prop("box", foot + Vector3.UP * 1.5, Vector3(4.0, 3.0, 4.0), STONE, basis)
+		world._prop("box", leg + basis.y * radius * 0.55, Vector3(0.8, 2.6, 0.5), CYAN, basis)
+	_gate(world, float(zone.take_off) - 75.0, "HAIBUCHT · AUF DIE FLOSSE ACHTEN", GOLD, 9.0)
+	var recovery: Vector3 = world.position_at(float(zone.respawn), 12.5)
+	world._prop("cylinder", recovery - Vector3.UP * 0.5, Vector3(4.2, 1.0, 4.2), Color("447f91"))
+	world._sign(recovery + Vector3.UP * 2.0, world.frame(float(zone.respawn)), "SICHER WEITER", 0.03)
+
+
+static func _harbor(world, data: Dictionary) -> void:
+	var start: float = float(data.fork.start)
+	var end: float = float(data.fork.end)
+	var half: float = float(data.fork.divider)
+	var divider := _new_surface()
+	var count: int = ceili((end - start) / 2.0)
+	for index in range(count):
+		var a: float = lerpf(start, end, float(index) / count)
+		var b: float = lerpf(start, end, float(index + 1) / count)
+		var wa: float = half * smoothstep(0.0, 20.0, minf(a - start, end - a))
+		var wb: float = half * smoothstep(0.0, 20.0, minf(b - start, end - b))
+		_strip(world, divider, a, b, -wa, wa, -wb, wb, 0.46)
+		for side: float in [-1.0, 1.0]:
+			var pa: Vector3 = world.position_at(a, side * wa)
+			var pb: Vector3 = world.position_at(b, side * wb)
+			_quad(divider, pa, pb, pb + world.frame(b).y * 0.46,
+				pa + world.frame(a).y * 0.46, world.frame(a).x * side)
+	# Same authored splitter as the lane restriction. Only this island gets
+	# physical geometry; both driving lanes remain parts of the shared deck.
+	_mesh(world, "HarborLaneDivider", divider, _material(STONE, 0.78), true)
+	for offset: float in [32.0, 92.0, 152.0, 212.0]:
+		var d: float = start + offset
+		for lane: float in [float(data.fork.fast_lane), float(data.fork.safe_lane)]:
+			var f: Basis = world.frame(d)
+			var p: Vector3 = world.position_at(d, lane) + f.y * 0.04
+			for side: float in [-1.0, 1.0]:
+				var tip: Vector3 = p - f.z * 1.8
+				var rear: Vector3 = p + f.x * side * 0.95 + f.z * 0.8
+				_beam(world, rear, tip, 0.15, CYAN if lane < 0.0 else WHITE)
+	for index in range(5):
+		var d: float = start + 35.0 + float(index) * 40.0
+		var at: Vector3 = world.position_at(d, 27.0)
+		world._prop("box", at - Vector3.UP * 0.7, Vector3(19, 1.5, 28), Color("b5a17f"), world.frame(d))
+		world._prop("box", at + Vector3.UP * 3.0, Vector3(8, 6, 13), Color("367a8e"), world.frame(d))
+		world._prop("roof", at + Vector3.UP * 7.0, Vector3(9, 2.4, 14), Color("d7cfb5"), world.frame(d))
+		var boat: Vector3 = at + world.frame(d).x * 18.0
+		boat.y = -1.8
+		world._boat(boat, WHITE, index % 2 == 0)
+	var crane: Vector3 = world.position_at(start + 120.0, 36.0)
+	_beam(world, crane, crane + Vector3.UP * 28.0, 1.3, GOLD)
+	_beam(world, crane + Vector3.UP * 27.0 - world.frame(start).x * 12.0,
+		crane + Vector3.UP * 27.0 + world.frame(start).x * 18.0, 1.0, GOLD)
+	_gate(world, start - 30.0, "HAFEN · INNEN SCHNELL / AUSSEN WEIT", CYAN, 9.0)
+
+
+static func _tunnel(world, zone: Dictionary, mine: bool) -> void:
+	var begin: float = float(zone.start)
+	var end: float = float(zone.end)
+	var height: float = float(zone.height)
+	var tool: SurfaceTool = _new_surface()
+	var count: int = maxi(2, ceili((end - begin) / 7.0))
+	for i in range(count):
+		var a: float = lerpf(begin, end, float(i) / count)
+		var b: float = lerpf(begin, end, float(i + 1) / count)
+		var ba: Basis = world.frame(a)
+		var bb: Basis = world.frame(b)
+		var half_a: float = world.road_width_at(a) * 0.5 + 2.5
+		var half_b: float = world.road_width_at(b) * 0.5 + 2.5
+		for arc in range(12):
+			var t0: float = PI * float(arc) / 12.0
+			var t1: float = PI * float(arc + 1) / 12.0
+			var aa: Vector3 = world.position_at(a) + ba.x * cos(t0) * half_a + ba.y * sin(t0) * height
+			var ab: Vector3 = world.position_at(a) + ba.x * cos(t1) * half_a + ba.y * sin(t1) * height
+			var bbp: Vector3 = world.position_at(b) + bb.x * cos(t1) * half_b + bb.y * sin(t1) * height
+			var bap: Vector3 = world.position_at(b) + bb.x * cos(t0) * half_b + bb.y * sin(t0) * height
+			_quad(tool, aa, ab, bbp, bap, (-ba.x * cos((t0 + t1) * 0.5) - ba.y * sin((t0 + t1) * 0.5)).normalized())
+	_mesh(world, "MineTunnel" if mine else "WaterfallGallery", tool,
+		_material(Color("3f515b") if mine else Color("b4a687"), 0.92), true)
+	for i in range(ceili((end - begin) / 14.0) + 1):
+		var d: float = minf(end, begin + float(i) * 14.0)
+		var basis: Basis = world.frame(d)
+		var half: float = world.road_width_at(d) * 0.5 + 1.1
+		for side in [-1.0, 1.0]:
+			var base: Vector3 = world.position_at(d, side * half)
+			world._prop("box", base + basis.y * height * 0.42, Vector3(0.5, height * 0.84, 0.7), WOOD if mine else STONE, basis)
+			_lantern(world, base + basis.y * 3.7, basis, 0.8)
+		world._prop("box", world.position_at(d) + basis.y * height * 0.84,
+			Vector3(half * 2.0 + 0.6, 0.55, 0.7), WOOD if mine else STONE, basis)
+
+
+static func _waterfall(world, d: float, side: float, height: float) -> void:
+	var basis: Basis = world.frame(d)
+	var at: Vector3 = world.position_at(d, side * (world.road_width_at(d) * 0.5 + 4.5))
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(7.0, height)
+	var node := MeshInstance3D.new()
+	node.name = "ReferenceWaterfall"
+	node.mesh = plane
+	var material: StandardMaterial3D = _material(Color("8de0ec"), 0.19)
+	material.emission_enabled = true
+	material.emission = Color("2c687c")
+	material.emission_energy_multiplier = 0.18
+	node.material_override = material
+	node.transform = Transform3D(basis.rotated(basis.x, PI * 0.5), at + Vector3.UP * height * 0.5)
+	world.add_child(node)
+	world._prop("rock", at + Vector3.UP * (height - 1.0), Vector3(9, 3, 6), STONE, basis)
+
+
+static func _lantern(world, at: Vector3, basis: Basis, scale: float = 1.0) -> void:
+	world._prop("box", at, Vector3(0.65, 0.95, 0.65) * scale, GOLD, basis, true)
+	for y in [-0.55, 0.55]:
+		world._prop("box", at + basis.y * y * scale, Vector3(0.82, 0.14, 0.82) * scale, Color("614333"), basis)
+	for x in [-0.35, 0.35]:
+		world._prop("box", at + basis.x * x * scale, Vector3(0.10, 1.1, 0.75) * scale, Color("76533a"), basis)
+
+
+static func _mine(world, data: Dictionary) -> void:
+	var e: Array = data.segment_ends
+	var spiral_center: Vector3 = world.position_at(float(e[3]) + 200.0)
+	_water(world, Vector3(spiral_center.x, -126.0, spiral_center.z), Vector2(650, 650), "MineUndergroundLake")
+	_cavern(world, float(e[3]), float(e[8]), 190.0, 280.0)
+	for tunnel in data.tunnels:
+		_tunnel(world, tunnel, true)
+	_gate(world, 170.0, "TIEFENRAUSCH  /  DAS BERGWERK", GOLD, 12.0)
+	_gate(world, float(data.speed_zone.start), "TEMPO ×5", CYAN, 12.0)
+	for offset: float in [100.0, 340.0, 590.0]:
+		_gate(world, float(e[7]) + offset, "AUSLAUF · TEMPO ZURÜCKNEHMEN", GOLD, 12.0)
+	for index in range(ceili((float(e[8]) - float(e[3])) / 24.0)):
+		var d: float = float(e[3]) + float(index) * 24.0
+		if _inside_cut(d, _cuts(data)):
+			continue
+		var basis: Basis = world.frame(d)
+		var half: float = world.road_width_at(d) * 0.5
+		var p: Vector3 = world.position_at(d)
+		for side in [-1.0, 1.0]:
+			var at: Vector3 = p + basis.x * side * (half + 1.8)
+			_lantern(world, at + basis.y * 2.4, basis)
+			world._prop("box", at + basis.y * 1.1, Vector3(0.45, 2.2, 0.45), WOOD, basis)
+			var base: Vector3 = Vector3(at.x, -128.0, at.z)
+			_beam(world, base, at - basis.y * 0.4, 0.85, WOOD)
+			if index % 2 == 0:
+				var cluster: Vector3 = p + basis.x * side * (half + 12.0)
+				for crystal in range(3):
+					world._prop("crystal", cluster + basis.z * float(crystal) * 2.5 + basis.y * 2.0,
+						Vector3(1.8, 5.0 + float(crystal), 1.8), Color("39c4d2"), basis, true)
+				world._prop("rock", cluster - basis.y * 1.5, Vector3(7, 5, 8), Color("53616b"), basis)
+		_beam(world, p - basis.x * (half + 2.8) - basis.y * 0.7,
+			p + basis.x * (half + 2.8) - basis.y * 0.7, 0.8, WOOD)
+		if index % 5 == 0:
+			var hut: Vector3 = p + basis.x * (half + 32.0)
+			_mining_hut(world, hut, basis)
+	_loop_supports(world, data.loop)
+	for index in range(18):
+		var d: float = lerpf(float(e[9]), float(data.length), (float(index) + 0.4) / 18.0)
+		var p: Vector3 = world.position_at(d, -60.0 - float(index % 4) * 12.0)
+		if not world._near_road(p, 20.0):
+			world._prop("mountain", p - Vector3.UP * 35.0, Vector3(90, 110 + index % 4 * 12, 100), Color("66817a"))
+			if index % 3 == 0:
+				_mining_hut(world, p + Vector3.UP * 15.0, world.frame(d))
+	for d: float in [60.0, 115.0, float(e[9]) + 120.0, float(e[10]) - 70.0]:
+		var at: Vector3 = world.position_at(d, -32.0)
+		_island_cliff(world, at - Vector3.UP * 10.0, 25.0)
+		world._prop("fir", at + Vector3.UP * 3.0, Vector3(4, 14, 4), Color("407a60"))
+	_waterfall(world, float(e[9]) + 90.0, -1.0, 45.0)
+
+
+static func _cavern(world, begin: float, end: float, half: float, height: float) -> void:
+	var tool: SurfaceTool = _new_surface()
+	var count: int = ceili((end - begin) / 70.0)
+	for index in range(count):
+		var a: float = lerpf(begin, end, float(index) / float(count))
+		var b: float = lerpf(begin, end, float(index + 1) / float(count))
+		var ba: Basis = world.frame(a)
+		var bb: Basis = world.frame(b)
+		for arc in range(14):
+			var t0: float = PI * float(arc) / 14.0
+			var t1: float = PI * float(arc + 1) / 14.0
+			var offset_a: float = sin(float(index) * 1.7 + float(arc)) * 10.0
+			var offset_b: float = sin(float(index + 1) * 1.7 + float(arc)) * 10.0
+			var aa: Vector3 = world.position_at(a) + ba.x * cos(t0) * (half + offset_a) + Vector3.UP * (sin(t0) * height - 35.0)
+			var ab: Vector3 = world.position_at(a) + ba.x * cos(t1) * (half + offset_a) + Vector3.UP * (sin(t1) * height - 35.0)
+			var bc: Vector3 = world.position_at(b) + bb.x * cos(t1) * (half + offset_b) + Vector3.UP * (sin(t1) * height - 35.0)
+			var bd: Vector3 = world.position_at(b) + bb.x * cos(t0) * (half + offset_b) + Vector3.UP * (sin(t0) * height - 35.0)
+			_quad(tool, aa, ab, bc, bd, (-ba.x * cos((t0 + t1) * 0.5) - Vector3.UP * sin((t0 + t1) * 0.5)).normalized())
+	_mesh(world, "GreatMineCavern", tool, _material(Color("354655"), 0.95))
+
+
+static func _mining_hut(world, at: Vector3, basis: Basis) -> void:
+	world._prop("box", at + basis.y * 3.0, Vector3(8, 6, 7), WOOD, basis)
+	world._prop("roof", at + basis.y * 7.1, Vector3(9.5, 2.8, 8.5), Color("4b5057"), basis)
+	for x in [-2.5, 2.5]:
+		world._prop("box", at + basis.y * 3.6 + basis.x * x + basis.z * 3.6, Vector3(1.4, 1.8, 0.15), GOLD, basis, true)
+	world._prop("box", at - basis.y * 0.5, Vector3(12, 0.8, 11), Color("695144"), basis)
+	_lantern(world, at + basis.y * 5.0 + basis.z * 4.0, basis)
+	for x in [-3.5, 3.5]:
+		_beam(world, at + basis.x * x - Vector3.UP * 15.0, at + basis.x * x, 0.7, WOOD)
+
+
+static func _loop_supports(world, data: Dictionary) -> void:
+	if data.is_empty():
+		return
+	var loop: Script = load("res://scripts/games/kart_physical_loop.gd")
+	for index in range(0, 41):
+		var u: float = float(index) / 40.0
+		var at: Vector3 = loop.point(world, data, u)
+		var basis: Basis = loop.frame_at(world, data, u)
+		for side in [-1.0, 1.0]:
+			var edge: Vector3 = at + basis.x * side * 10.8
+			world._prop("box", edge, Vector3(0.85, 0.8, 3.0), WOOD, basis)
+			_lantern(world, edge + basis.y * 1.7, basis, 0.8)
+			if index % 5 == 0:
+				var floor_point: Vector3 = Vector3(edge.x, -125.0, edge.z)
+				_beam(world, floor_point, edge - basis.y, 1.4, WOOD)
+				world._prop("rock", floor_point + Vector3.UP * 2.5, Vector3(5, 7, 6), Color("6b6970"))
+		if u > 0.37 and u < 0.62:
+			var a: Vector3 = at - basis.x * 11.0
+			var b: Vector3 = at + basis.x * 11.0
+			_beam(world, a, a + basis.y * 6.0, 0.85, WOOD)
+			_beam(world, b, b + basis.y * 6.0, 0.85, WOOD)
+			_beam(world, a + basis.y * 6.0, b + basis.y * 6.0, 0.85, WOOD)

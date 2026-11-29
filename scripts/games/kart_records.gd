@@ -28,6 +28,10 @@ func begin(track: String, kart: String, difficulty: String) -> void:
 	# Strecken 2.0: jumps and gaps changed the drivable road again ("_s2").
 	var thrills: Script = load("res://scripts/games/kart_track_thrills.gd")
 	var suffix: String = passages.ghost_suffix(track) + ("_s2" if thrills.has(track) else "")
+	var tracks: Script = load("res://scripts/games/kart_tracks.gd")
+	var revision: String = str(tracks.definition(track).get("track_revision", ""))
+	if not revision.is_empty():
+		suffix += "_" + revision.validate_filename()
 	record_key = "%s%s_%s_%s_v3" % [track, suffix, kart, difficulty]
 	previous_best = float(config.get_value("times", record_key, 0.0))
 	recording.clear()
