@@ -31,17 +31,17 @@ const SURFACES: Dictionary = {
 		"marking": Color("fff2c4"), "matte": 1.0},
 	"bergwelt": {"style": STONE_SLABS, "tint": Color("7d84bd"), "detail": Color("c9d4ff"),
 		"marking": Color("f4f6ff"), "matte": 1.0},
-	"crystal_canyon": {"style": STONE_SLABS, "tint": Color("7566b3"), "detail": Color("c3b2ff"),
+	"crystal_canyon": {"style": STONE_SLABS, "tint": Color("766e88"), "detail": Color("a2a0b3"),
 		"marking": Color("f4efff"), "matte": 1.0},
-	"desert_drift": {"style": SAND, "tint": Color("d2a770"), "detail": Color("96703f"),
+	"desert_drift": {"style": SAND, "tint": Color("bd9867"), "detail": Color("866641"),
 		"marking": Color("fff6dd"), "matte": 1.0},
-	"winter_sprint": {"style": SNOW_ICE, "tint": Color("e3edf7"), "detail": Color("86bfee"),
+	"winter_sprint": {"style": SNOW_ICE, "tint": Color("b9cedd"), "detail": Color("689dbd"),
 		"marking": Color("2f5fae"), "matte": 1.0},
 	"volcano_night": {"style": BASALT_LAVA, "tint": Color("46404a"), "detail": Color("ff7a1f"),
-		"marking": Color("ffd9a0"), "matte": 1.0},
-	"galaxy_ringway": {"style": STAR_GLASS, "tint": Color("2c2060"), "detail": Color("a6d4ff"),
-		"marking": Color("dff1ff"), "matte": 1.0},
-	"learning_lab": {"style": LAB_TILES, "tint": Color("cbd6e2"), "detail": Color("23b6e6"),
+		"marking": Color("ffd9a0"), "matte": 1.0, "decoration_energy": 0.42},
+	"galaxy_ringway": {"style": STAR_GLASS, "tint": Color("4f5477"), "detail": Color("8fb4d3"),
+		"marking": Color("dff1ff"), "matte": 1.0, "decoration_energy": 0.80},
+	"learning_lab": {"style": LAB_TILES, "tint": Color("9eafc1"), "detail": Color("348aa6"),
 		"marking": Color("27407a"), "matte": 1.0},
 }
 
@@ -82,6 +82,7 @@ static func apply(material: ShaderMaterial, track_id: String) -> void:
 	material.set_shader_parameter("surface_style", int(entry.style))
 	material.set_shader_parameter("surface_matte", float(entry.matte))
 	material.set_shader_parameter("authored_ice_only", track_id == "winter_sprint")
+	material.set_shader_parameter("decoration_energy", float(entry.get("decoration_energy", 1.0)))
 
 
 ## One authored lane choice on Winter-Sprint, following the glacier bridge

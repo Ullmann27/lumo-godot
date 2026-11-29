@@ -258,6 +258,15 @@ func _arrange_activity(portrait: bool) -> void:
 
 func _layout() -> void:
 	super._layout()
+	# A deferred callback can outlive removal from the SceneTree. The base
+	# clears its pending flag, but its early return does not stop this override.
+	if (
+		not is_inside_tree()
+		or not is_instance_valid(camera)
+		or not is_instance_valid(header)
+		or not is_instance_valid(footer)
+	):
+		return
 	if activity.kind in ["pattern", "task_card", "plant_parts"]:
 		_fit_explanation_bounds()
 	if activity.kind == "syllables":
@@ -372,7 +381,9 @@ func _update_focus() -> void:
 
 func _update_director_view() -> void:
 	if (
-		not is_instance_valid(fox)
+		not is_inside_tree()
+		or not is_instance_valid(camera)
+		or not is_instance_valid(fox)
 		or not fox.is_usable()
 		or not is_instance_valid(header)
 		or not is_instance_valid(footer)

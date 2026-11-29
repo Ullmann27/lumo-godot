@@ -23,6 +23,7 @@ var targets: Array[Dictionary] = []
 var kart_minimap_layouts: Array[Dictionary] = []
 var kart_minimap_images: Array[Dictionary] = []
 var kart_minimap_transitions: Array[Dictionary] = []
+var kart_compass_layouts: Array[Dictionary] = []
 var images: Array[Dictionary] = []
 var events: Array[Dictionary] = []
 var mobile: Node
@@ -284,13 +285,48 @@ func _extra_readers_contract() -> void:
 		_check(after_rect.end.x <= 2264.5 and after_rect.position.x < before_rect.position.x - 100,
 			spec[0] + " updates its existing layout after same-size inset change")
 		await _complete_current(LANDSCAPE_INSETS)
+		var retired_learning_view := Rect2()
+		var retired_learning_camera: Camera3D
+		if spec[0] == "learning":
+			var director = game.fox.director
+			var top: float = game.header.get_global_rect().end.y
+			var bottom: float = game.footer.get_global_rect().position.y
+			var expected_view := Rect2(Vector2(0, top),
+				Vector2(root.get_visible_rect().size.x, maxf(0.0, bottom - top)))
+			_check(game.fox.is_usable() and director._camera == game.camera,
+				"active NextGen learning director uses the real lesson camera")
+			_check(expected_view.has_area() and director._usable_rect.is_equal_approx(expected_view),
+				"active NextGen learning director retains the actual usable lesson view")
+			# Queue through the production path while attached, then remove the
+			# scene before any callback runs. The override must still let the
+			# base clear this flag without querying a departed Viewport.
+			game._queue_layout()
+			_check(game._layout_queued, "learning layout is genuinely pending before scene exit")
 		game.call_deferred(spec[2])
 		if spec[0] == "learning":
 			game.call_deferred("_queue_layout")
+			game.call_deferred("_update_director_view")
 		root.remove_child(game)
+		if spec[0] == "learning":
+			_check(not game.is_inside_tree() and game.get_viewport() == null,
+				"retained learning scene has no Viewport after removal")
+			_check(not root.size_changed.is_connected(Callable(game, "_layout")),
+				"learning disconnects the real Viewport layout signal on exit")
+			retired_learning_view = game.fox.director._usable_rect
+			retired_learning_camera = game.fox.director._camera
 		mobile.safe_area_changed.emit()
 		await _frames()
 		_check(mobile.safe_area_changed.get_connections().size() == before, spec[0] + " existing callback disconnects on exit")
+		if spec[0] == "learning":
+			_check(not game._layout_queued, "exited learning layout retires its pending base callback")
+			_check(game.fox.director._usable_rect == retired_learning_view
+					and game.fox.director._camera == retired_learning_camera,
+				"late learning layout and director callbacks do not rewrite the retired view")
+			events.append({"event": "learning_layout_after_exit",
+				"has_viewport": game.get_viewport() != null,
+				"layout_pending": game._layout_queued,
+				"view_unchanged": game.fox.director._usable_rect == retired_learning_view,
+				"camera_unchanged": game.fox.director._camera == retired_learning_camera})
 		game.free()
 	var helper = load("res://scripts/ui/mobile_safe_area.gd")
 	var control := Control.new()
@@ -426,11 +462,21 @@ func _observe_kart_minimap(
 		_check(content_rect.size.x / density >= 79.95
 				and content_rect.size.y / density >= 63.95,
 			label + " visible map retains a readable overview")
+	var compass_rects: Array[Dictionary] = []
+	if is_instance_valid(game.item_hud) and game.item_hud.is_visible_in_tree():
+		for local_rect: Rect2 in game.item_hud.compass_occupied_rects():
+			var painted: Rect2 = _local_pixels(game.item_hud, local_rect)
+			compass_rects.append({"rect_px": _values(painted)})
+			_check(safe.grow(0.51).encloses(painted),
+				label + " complete compass drawing remains inside the true safe area")
+			if shown:
+				_check(not map_rect.intersects(painted),
+					label + " minimap leaves the compass halo and result name unobscured")
 	return {"label": label, "surface": [dimensions.x, dimensions.y],
 		"density": density, "insets_px": _values(insets), "safe_rect_px": _values(safe),
 		"visible": shown, "map_rect_px": _values(map_rect),
 		"content_rect_px": _values(content_rect), "controls": control_rects,
-		"notice_rects_px": notice_rects}
+		"notice_rects_px": notice_rects, "compass_rects_px": compass_rects}
 
 
 func _kart_minimap_hint_transition(game, density: float, insets: Rect2) -> void:
@@ -467,6 +513,101 @@ func _kart_minimap_hint_transition(game, density: float, insets: Rect2) -> void:
 			and restored_map.size.distance_to(original_map.size) < 0.6,
 		"hiding the real hint restores the available map space without a resize")
 	await _capture_kart_minimap("expanded-hint-hidden")
+
+
+
+func _local_pixels(control: Control, rectangle: Rect2) -> Rect2:
+	var factor := Vector2(root.size) / root.get_visible_rect().size
+	var transform := control.get_global_transform_with_canvas()
+	var converted := Rect2((transform * rectangle.position) * factor, Vector2.ZERO)
+	for point in [rectangle.position + Vector2(rectangle.size.x, 0.0),
+			rectangle.end, rectangle.position + Vector2(0.0, rectangle.size.y)]:
+		converted = converted.expand((transform * point) * factor)
+	return converted
+
+
+func _advance_kart_compass(game, seconds: float) -> void:
+	var remaining := seconds
+	while remaining > 0.000001:
+		var delta := minf(1.0 / 60.0, remaining)
+		game._update_item_experience(delta)
+		game._update_item_hud(delta)
+		remaining -= delta
+
+
+func _kart_compass_transition(game, profile: Dictionary, reduce_motion: bool) -> void:
+	var dimensions: Vector2i = profile["size"]
+	var density: float = profile["density"]
+	var insets: Rect2 = profile["insets"]
+	var label: String = str(profile["label"]) + ("-reduced" if reduce_motion else "-animated")
+	var original_message: String = game.message.text
+	var original_reduced: bool = game.reduced_motion
+	var original_map: Rect2 = _pixels(game.map_panel)
+	var original_controls: Array[Rect2] = []
+	var actions: Array = [game.gas_button, game.brake_button, game.drift_button,
+		game.boost_button, game.item_button]
+	for action in actions:
+		original_controls.append(_pixels(action))
+	game.reduced_motion = reduce_motion
+	game._grant_item_with_roulette("star_magnet")
+	var original_charges: int = game.item_charges
+	_advance_kart_compass(game, 0.1)
+	await _frames(12)
+	_check(root.size == dimensions and game.item_roulette_time > 0.0,
+		label + " starts the actual item selection without resizing")
+	var mapped_slot: Rect2 = _local_pixels(game.item_hud, game.item_hud._local_item_rect())
+	var actual_slot: Rect2 = _pixels(game.item_button)
+	_check(mapped_slot.position.distance_to(actual_slot.position) < 0.6
+			and mapped_slot.size.distance_to(actual_slot.size) < 0.6,
+		label + " compass uses the actual item target in the inset HUD coordinates")
+	var reserved: Array[Rect2] = game.item_hud.compass_occupied_rects().duplicate()
+	_check(reserved.size() == 2, label + " reserves the complete halo and result label")
+	kart_compass_layouts.append(_observe_kart_minimap(game, label + "-spinning",
+		dimensions, density, insets, bool(profile["map_visible"])))
+	var spinning_map: Rect2 = _pixels(game.map_panel)
+	for tick in range(3):
+		_advance_kart_compass(game, 1.0 / 60.0)
+		await _frames(2)
+		var current_map: Rect2 = _pixels(game.map_panel)
+		_check(current_map.position.distance_to(spinning_map.position) < 0.6
+				and current_map.size.distance_to(spinning_map.size) < 0.6,
+			label + " animation tick does not make the minimap jump")
+	var take_picture: bool = str(profile["label"]) in [
+		"dense-left-cutout", "expanded-inner-display"]
+	if take_picture:
+		await _capture_kart_minimap(label + "-compass-spinning")
+	_advance_kart_compass(game, game.item_roulette_time + 1.0 / 60.0)
+	await _frames(12)
+	_check(game.item_roulette_time <= 0.0 and game.star_compass.present_left > 0.0,
+		label + " real selection completion reaches the result presentation")
+	_check(game.item_hud.compass_occupied_rects() == reserved,
+		label + " result halo and fade retain the already reserved drawing area")
+	_check(str(game.item) == "star_magnet" and game.item_charges == original_charges,
+		label + " displaying and reflowing the compass never consumes the selected item")
+	kart_compass_layouts.append(_observe_kart_minimap(game, label + "-result",
+		dimensions, density, insets, bool(profile["map_visible"])))
+	if take_picture:
+		await _capture_kart_minimap(label + "-compass-result")
+	_advance_kart_compass(game, game.star_compass.present_left + 1.0 / 60.0)
+	game.message.text = original_message
+	await _frames(12)
+	_check(game.item_hud.compass_occupied_rects().is_empty(),
+		label + " completed presentation releases the occupied drawing area")
+	kart_compass_layouts.append(_observe_kart_minimap(game, label + "-retired",
+		dimensions, density, insets, bool(profile["map_visible"])))
+	var restored_map: Rect2 = _pixels(game.map_panel)
+	_check(restored_map.position.distance_to(original_map.position) < 0.6
+			and restored_map.size.distance_to(original_map.size) < 0.6,
+		label + " normal map layout returns without a resize or direct layout call")
+	for index in range(actions.size()):
+		var current: Rect2 = _pixels(actions[index])
+		_check(current.position.distance_to(original_controls[index].position) < 0.6
+				and current.size.distance_to(original_controls[index].size) < 0.6,
+			label + " compass cycle preserves driving target " + str(actions[index].name))
+	_check(root.size == dimensions, label + " complete compass cycle keeps the same surface")
+	if take_picture:
+		await _capture_kart_minimap(label + "-compass-retired")
+	game.reduced_motion = original_reduced
 
 
 func _kart_minimap_contract() -> void:
@@ -519,12 +660,16 @@ func _kart_minimap_contract() -> void:
 		kart_minimap_layouts.append(_observe_kart_minimap(
 			game, label, dimensions, density, insets, bool(profile["map_visible"])))
 		await _capture_kart_minimap(label)
+		for reduce_motion in [false, true]:
+			await _kart_compass_transition(game, profile, reduce_motion)
 		if label == "expanded-inner-display":
 			await _kart_minimap_hint_transition(game, density, insets)
 	_check(kart_minimap_layouts.size() == profiles.size(),
 		"all seven Kart minimap density, cutout and resize observations execute")
 	_check(kart_minimap_transitions.size() == 2,
 		"both live jump-hint visibility transitions execute without a resize")
+	_check(kart_compass_layouts.size() == profiles.size() * 2 * 3,
+		"all seven surfaces execute animated and reduced selection, result and retirement")
 	game.abandoned = true
 	root.remove_child(game)
 	game.free()
@@ -563,7 +708,8 @@ func _run() -> void:
 		"surface": [2400, 1080], "density": DENSITY, "observed_system_inset_fixture": [136, 63, 0, 63],
 		"checks": checks, "failures": failures, "targets": targets, "events": events, "images": images,
 		"kart_minimap_layouts": kart_minimap_layouts, "kart_minimap_images": kart_minimap_images,
-		"kart_minimap_transitions": kart_minimap_transitions}
+		"kart_minimap_transitions": kart_minimap_transitions,
+		"kart_compass_layouts": kart_compass_layouts}
 	if file != null:
 		file.store_string(JSON.stringify(report, "  "))
 		file.close()

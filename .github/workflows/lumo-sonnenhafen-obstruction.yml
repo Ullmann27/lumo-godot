@@ -2,6 +2,7 @@ name: Lumo Sonnenhafen 1.85km obstacle-clearance regression
 on:
   push:
     branches:
+      - integration/lumo-four-chat-zero-20261129
       - chatgpt/lumo-b6-clear-sonnenhafen-road-2026-10-17
   pull_request:
     paths:

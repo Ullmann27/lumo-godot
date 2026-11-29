@@ -1,0 +1,142 @@
+{
+  "candidate_sha256": "6a98871de941ea9002afe6473b98b314aafc0b0b492c12a3c54cb3d3398c468e",
+  "original_sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+  "spec_sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00",
+  "capture_archive_sha256": "0ed3239548d4d3673fc67c12ab2e8266c2694311947ad48957a0e81f0c3b19ec",
+  "format_and_source_contracts": "PASS",
+  "exported_geometry": {
+    "triangles": 19427,
+    "triangle_budget": null,
+    "material_triangles": {
+      "0": 18640,
+      "1": 787
+    }
+  },
+  "export_halfspace_proof": [
+    {
+      "role": "source_exterior",
+      "triangles": 18640,
+      "by_volume": [
+        {
+          "volume": "tail",
+          "minimum_support_plane_separation_m": -2.696751966180244e-08,
+          "unseparated_at_2e_7_m": 0
+        },
+        {
+          "volume": "seat_and_controls",
+          "minimum_support_plane_separation_m": -1.672076588299376e-08,
+          "unseparated_at_2e_7_m": 0
+        },
+        {
+          "volume": "head_clearance",
+          "minimum_support_plane_separation_m": -1.95404840641622e-08,
+          "unseparated_at_2e_7_m": 0
+        },
+        {
+          "volume": "left_footwell",
+          "minimum_support_plane_separation_m": -2.249363140194305e-09,
+          "unseparated_at_2e_7_m": 0
+        },
+        {
+          "volume": "right_footwell",
+          "minimum_support_plane_separation_m": -1.3612043714417155e-08,
+          "unseparated_at_2e_7_m": 0
+        }
+      ]
+    },
+    {
+      "role": "cut_rim",
+      "triangles": 787,
+      "by_volume": [
+        {
+          "volume": "tail",
+          "minimum_support_plane_separation_m": -1.0634330427361505e-07,
+          "unseparated_at_2e_7_m": 0
+        },
+        {
+          "volume": "seat_and_controls",
+          "minimum_support_plane_separation_m": -1.1018819467967234e-07,
+          "unseparated_at_2e_7_m": 0
+        },
+        {
+          "volume": "head_clearance",
+          "minimum_support_plane_separation_m": -1.1962952814470462e-07,
+          "unseparated_at_2e_7_m": 0
+        },
+        {
+          "volume": "left_footwell",
+          "minimum_support_plane_separation_m": -6.104228011949431e-09,
+          "unseparated_at_2e_7_m": 0
+        },
+        {
+          "volume": "right_footwell",
+          "minimum_support_plane_separation_m": -1.3612043714417155e-08,
+          "unseparated_at_2e_7_m": 0
+        }
+      ]
+    }
+  ],
+  "whole_skin_poses": [
+    {
+      "key": "comet_seated_lod0",
+      "triangles": 34320,
+      "uncovered_complete_triangles": 0,
+      "minimum_common_volume_interior_margin_m": 0.006000000000000005
+    },
+    {
+      "key": "comet_left_lod0",
+      "triangles": 34320,
+      "uncovered_complete_triangles": 0,
+      "minimum_common_volume_interior_margin_m": 0.006000161728050013
+    },
+    {
+      "key": "comet_right_lod0",
+      "triangles": 34320,
+      "uncovered_complete_triangles": 0,
+      "minimum_common_volume_interior_margin_m": 0.006000471870643259
+    },
+    {
+      "key": "comet_drift_lod0",
+      "triangles": 34320,
+      "uncovered_complete_triangles": 0,
+      "minimum_common_volume_interior_margin_m": 0.006000512816242559
+    },
+    {
+      "key": "comet_boost_lod0",
+      "triangles": 34320,
+      "uncovered_complete_triangles": 0,
+      "minimum_common_volume_interior_margin_m": 0.006000859282949106
+    },
+    {
+      "key": "comet_jump_lod0",
+      "triangles": 34320,
+      "uncovered_complete_triangles": 0,
+      "minimum_common_volume_interior_margin_m": 0.006000617659933621
+    },
+    {
+      "key": "comet_landing_lod0",
+      "triangles": 34320,
+      "uncovered_complete_triangles": 0,
+      "minimum_common_volume_interior_margin_m": 0.006000835879178074
+    },
+    {
+      "key": "comet_hit_lod0",
+      "triangles": 34320,
+      "uncovered_complete_triangles": 0,
+      "minimum_common_volume_interior_margin_m": 0.006000970409465567
+    },
+    {
+      "key": "comet_celebrate_lod0",
+      "triangles": 34320,
+      "uncovered_complete_triangles": 0,
+      "minimum_common_volume_interior_margin_m": 0.0076822371575203385
+    }
+  ],
+  "maximum_export_halfspace_deficit_m": 1.1962952814470462e-07,
+  "minimum_skin_interior_margin_m": 0.006000000000000005,
+  "conservative_triangle_separation_lower_bound_m": 0.005999880370471861,
+  "passed_geometric_separation_only": true,
+  "rendered": false,
+  "source_surface_area_and_rim_completeness_still_pending": true,
+  "seconds": 0.523
+}

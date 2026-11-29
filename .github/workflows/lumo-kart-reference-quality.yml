@@ -61,6 +61,10 @@ jobs:
             --case 'kart_track_contract.gd:[TrackContract] tiefenrausch' \
             --case 'kart_sonnenhafen_obstruction_regression.gd:[RoadObstruction] PASS' \
             --case 'kart_surface_grip_regression.gd:KART_SURFACE_GRIP_OK' \
+            --case 'kart_road_surface_regression.gd:[KartRoadSurface] PASS' \
+            --case 'kart_track_pieces_regression.gd:[TrackPieces] PASS' \
+            --case 'kart_catalog_dune_geometry.gd:CATALOG_DUNE_GEOMETRY_OK' \
+            --case 'kart_star_compass_regression.gd:[KartStarCompass] PASS' \
             --case 'kart_chase_follow_regression.gd:[KartChaseFollow]' \
             --case 'kart_reference_lighting_regression.gd:REFERENCE_LIGHTING_REGRESSION' \
             --case 'kart_reference_visibility_regression.gd:REFERENCE_VISIBILITY_REGRESSION' \
@@ -72,26 +76,6 @@ jobs:
             --case 'mobile_safe_area_regression.gd:MOBILE_SAFE_AREA_PASS' \
             --case 'kart_record_revision_regression.gd:[KartRecordRevisions] PASS' \
             --case 'kart_harbor_route_regression.gd:[KartHarborRoutes]'
-      - name: Render unobstructed jump assistance across real display layouts
-        env:
-          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-hud-user
-        run: |
-          python3 tools/run_godot_probe.py --timeout 360 --required '[JumpHintLayout] PASS' \
-            --log quality-proof/jump-hint-layout.log -- \
-            xvfb-run -a -s '-screen 0 2500x2500x24' godot --path . --audio-driver Dummy \
-            --rendering-method gl_compatibility --single-threaded-scene \
-            --script res://scripts/tests/kart_jump_hint_layout_regression.gd -- \
-            "--capture=$GITHUB_WORKSPACE/quality-proof/jump-hint-layout"
-      - name: Verify actual countdown pause and resume touches
-        env:
-          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-countdown-user
-          LUMO_QA_DIR: ${{ github.workspace }}/quality-proof/countdown-pause
-        run: |
-          python3 tools/run_godot_probe.py --timeout 240 --required '[KartCountdownPause] PASS' \
-            --log quality-proof/countdown-pause.log -- \
-            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
-            --rendering-method gl_compatibility --single-threaded-scene \
-            --script res://scripts/tests/kart_countdown_pause_regression.gd
       - name: Verify camera-driven LOD and all harbor and rival jump approaches
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-route-user
@@ -183,6 +167,59 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: LUMO-KART-REFERENCE-MECHANICS-${{ github.run_id }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error
+
+  hud:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare pinned engine and software display
+        run: bash tools/quality_refresh/setup_ci.sh
+      - name: Import exact UI candidate
+        run: |
+          python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
+            --output quality-proof/import --import-project --timeout 900
+      - name: Render unobstructed jump assistance across real display layouts
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-hud-user
+        run: |
+          python3 tools/run_godot_probe.py --timeout 360 --required '[JumpHintLayout] PASS' \
+            --log quality-proof/jump-hint-layout.log -- \
+            xvfb-run -a -s '-screen 0 2500x2500x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene \
+            --script res://scripts/tests/kart_jump_hint_layout_regression.gd -- \
+            "--capture=$GITHUB_WORKSPACE/quality-proof/jump-hint-layout"
+      - name: Verify actual countdown pause and resume touches
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-countdown-user
+          LUMO_QA_DIR: ${{ github.workspace }}/quality-proof/countdown-pause
+        run: |
+          python3 tools/run_godot_probe.py --timeout 240 --required '[KartCountdownPause] PASS' \
+            --log quality-proof/countdown-pause.log -- \
+            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene \
+            --script res://scripts/tests/kart_countdown_pause_regression.gd
+      - name: Render real safe-area and compass transitions
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-safe-area-user
+          LUMO_CAPTURE_DIR: ${{ github.workspace }}/quality-proof/safe-area
+          LUMO_KART_MINIMAP_CAPTURE_DIR: ${{ github.workspace }}/quality-proof/safe-area/kart-minimap
+        run: |
+          python3 tools/run_godot_probe.py --timeout 900 --required 'MOBILE_SAFE_AREA_PASS' \
+            --log quality-proof/mobile-safe-area.log -- \
+            xvfb-run -a -s '-screen 0 2500x2500x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene \
+            --script res://scripts/tests/mobile_safe_area_regression.gd -- --capture
+      - name: Preserve actual HUD originals and observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-REFERENCE-HUD-${{ github.run_id }}
           path: quality-proof/
           retention-days: 30
           if-no-files-found: error

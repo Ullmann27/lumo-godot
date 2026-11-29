@@ -1,0 +1,137 @@
+{
+  "schema": "lumo.kart.reference_capture_provenance_repair.v1",
+  "base_commit": "9b6aa0a68200891326888cd5f17ea4dcf855e4f9",
+  "base_blob": "2e0f6b3fdd69f4d9139627698db696645138c3c7",
+  "changed_existing_functions": [
+    "_start",
+    "_race",
+    "_capture",
+    "_video_frame_to"
+  ],
+  "new_functions": [
+    "_catalog_material_target",
+    "_capture_catalog_material"
+  ],
+  "preserved_existing_functions": [
+    "_initialize",
+    "_require",
+    "_run",
+    "_requested_setup",
+    "_verify_applied_setup",
+    "_tick",
+    "_pilot",
+    "_pose",
+    "_reference_views",
+    "_states",
+    "_rival_approaches",
+    "_harbor_fixtures",
+    "_fixture",
+    "_rival_review_camera",
+    "_review_lod_state",
+    "_vehicle_lod_facts",
+    "_water_fixtures",
+    "_shark_fixtures",
+    "_find_shark_phase",
+    "_has_event",
+    "_video_frame",
+    "_timing_summary",
+    "_write"
+  ],
+  "unique_replacement_count": 6,
+  "engine_parse_status": "PENDING_GODOT_4_6_3",
+  "runtime_status": "PENDING_COMBINED_CI",
+  "production_files_changed": false,
+  "existing_two_review_views_preserved": true,
+  "eight_loop_views_preserved": true,
+  "rival_lod_probe_preserved": true,
+  "expected_new_png": "winter_sprint_catalog_ice_surface.png",
+  "scope": "Additional original chase-camera observation inside the physically sampled authored ice strip during the same first full lap; actual player/rival ice grip and dry escape-lane grip recorded and asserted; material binding reported.",
+  "candidate_predecessor_blob": "cfbfbdde4ef1dac206f85b586c324fa55dd3d25a",
+  "capture_overwrite_bug": {
+    "source_run": 46310676466,
+    "job": 141496118368,
+    "artifact": 15330399774,
+    "observations": 24,
+    "unique_png_names": 22,
+    "colliding_names": [
+      "apex_lagune_start.png",
+      "apex_lagune_finish.png"
+    ],
+    "invalidated_evidence": "The earlier sections.start/finish PNG links refer to files overwritten by later captures. The actual complete race result is unaffected."
+  },
+  "remedy": {
+    "true_start_finish_names_retained": true,
+    "section_names": [
+      "<track>_section_start.png",
+      "<track>_section_finish.png"
+    ],
+    "repeated_fixture_start_names": "<track>_start_01.png, _start_02.png, ...",
+    "all_png_and_video_frame_overwrites_rejected": true,
+    "video_save_error_assertions_preserved": true,
+    "headless_video_counter_false_frames_fix_preserved": true,
+    "all_image_names_come_from_same_name_used_for_frame_metadata": true
+  },
+  "additional_source_replacement_count": 8,
+  "candidate_blob": "aeabe4292559218145f60386a762f10ba11e1a29",
+  "status": "EXACT_SOURCE_DELTA_AND_LOCAL_MATERIALIZATION_VERIFIED_ENGINE_AND_RENDER_PENDING",
+  "source_patches": [
+    {
+      "before": "const CATALOG_REVIEW = preload(\"res://scripts/tests/kart_catalog_review_plan.gd\")\n",
+      "after": "const CATALOG_REVIEW = preload(\"res://scripts/tests/kart_catalog_review_plan.gd\")\nconst ROAD_SURFACES = preload(\"res://scripts/games/kart_road_surfaces.gd\")\n"
+    },
+    {
+      "before": "\tvar catalog_views: Dictionary = {}\n",
+      "after": "\tvar catalog_views: Dictionary = {}\n\tvar material_target: Dictionary = _catalog_material_target(id, catalog_plan)\n\tvar material_view: Dictionary = {}\n"
+    },
+    {
+      "before": "\t\tvar before_progress: float = float(game.distance)\n\t\tvar before_resets: int = int(game.reset_count)\n",
+      "after": "\t\tvar before_progress: float = float(game.distance)\n\t\tvar before_road: float = fposmod(float(game.previous_road_distance), float(game.track_length))\n\t\tvar before_resets: int = int(game.reset_count)\n"
+    },
+    {
+      "before": "\t\t\t\tcatalog_views[view.key] = observed\n\t\tif int(game.reset_count) == previous_resets:\n",
+      "after": "\t\t\t\tcatalog_views[view.key] = observed\n\t\tif not material_target.is_empty() and material_view.is_empty():\n\t\t\tvar current_road: float = fposmod(float(game.previous_road_distance), float(game.track_length))\n\t\t\tif before_progress < float(game.track_length) and before_resets == int(game.reset_count) \\\n\t\t\t\t\tand before_road < float(material_target.target_m) and current_road >= float(material_target.target_m):\n\t\t\t\tmaterial_view = await _capture_catalog_material(id, material_target)\n\t\tif int(game.reset_count) == previous_resets:\n"
+    },
+    {
+      "before": "\t_require(game.finished, id + \": complete two-lap race\")\n",
+      "after": "\tif id == \"winter_sprint\":\n\t\t_require(not material_view.is_empty(), \"Winter-Sprint: actual first-lap ice surface passage reached\")\n\t\tif DisplayServer.get_name() != \"headless\" and not material_view.is_empty():\n\t\t\t_require(bool(material_view.image_captured), \"Winter-Sprint: actual ice and dry lane image saved\")\n\t_require(game.finished, id + \": complete two-lap race\")\n"
+    },
+    {
+      "before": "\t\t\"catalog_review_plan\": catalog_plan, \"catalog_views\": catalog_views,\n",
+      "after": "\t\t\"catalog_review_plan\": catalog_plan, \"catalog_views\": catalog_views,\n\t\t\"catalog_material_view\": material_view,\n"
+    },
+    {
+      "before": "var capture_index: int = 0\n",
+      "after": "var start_capture_counts: Dictionary = {}\nvar captured_image_names: Dictionary = {}\n"
+    },
+    {
+      "before": "\tawait _capture(id + \"_start\")\n",
+      "after": "\tvar start_index: int = int(start_capture_counts.get(id, 0))\n\tvar start_name: String = id + \"_start\" if start_index == 0 else id + \"_start_%02d\" % start_index\n\tstart_capture_counts[id] = start_index + 1\n\tawait _capture(start_name)\n"
+    },
+    {
+      "before": "\t\t\t\t\tvar capture_name: String = id + \"_\" + str(section.id)\n",
+      "after": "\t\t\t\t\tvar section_id: String = str(section.id)\n\t\t\t\t\tvar capture_name: String = id + \"_\" + section_id\n\t\t\t\t\tif section_id in [\"start\", \"finish\"]:\n\t\t\t\t\t\tcapture_name = id + \"_section_\" + section_id\n"
+    },
+    {
+      "before": "func _capture(name: String) -> bool:\n\tawait process_frame\n\tif DisplayServer.get_name() == \"headless\":\n\t\treturn false\n\tawait RenderingServer.frame_post_draw\n",
+      "after": "func _capture(name: String) -> bool:\n\tawait process_frame\n\tif DisplayServer.get_name() == \"headless\":\n\t\treturn false\n\tvar image_path: String = output.path_join(name + \".png\")\n\tif captured_image_names.has(name) or FileAccess.file_exists(image_path):\n\t\t_require(false, name + \": refusing to overwrite an original captured PNG\")\n\t\treturn false\n\tawait RenderingServer.frame_post_draw\n"
+    },
+    {
+      "before": "\t\tvar saved: bool = picture.save_png(output.path_join(name + \".png\")) == OK\n",
+      "after": "\t\tvar saved: bool = picture.save_png(image_path) == OK\n"
+    },
+    {
+      "before": "\t\tif not saved:\n\t\t\treturn false\n\t\tvar facts: Dictionary = {\n",
+      "after": "\t\tif not saved:\n\t\t\treturn false\n\t\tcaptured_image_names[name] = true\n\t\tvar facts: Dictionary = {\n"
+    },
+    {
+      "before": "func _video_frame_to(directory: String, index: int) -> bool:\n\tawait process_frame\n\tif DisplayServer.get_name() == \"headless\":\n\t\treturn false\n\tawait RenderingServer.frame_post_draw\n",
+      "after": "func _video_frame_to(directory: String, index: int) -> bool:\n\tawait process_frame\n\tif DisplayServer.get_name() == \"headless\":\n\t\treturn false\n\tvar image_path: String = directory.path_join(\"frame_%06d.jpg\" % index)\n\tif FileAccess.file_exists(image_path):\n\t\t_require(false, image_path + \": refusing to overwrite an original captured video frame\")\n\t\treturn false\n\tawait RenderingServer.frame_post_draw\n"
+    },
+    {
+      "before": "\tvar saved: bool = picture.save_jpg(directory.path_join(\"frame_%06d.jpg\" % index), 0.90) == OK\n",
+      "after": "\tvar saved: bool = picture.save_jpg(image_path, 0.90) == OK\n"
+    }
+  ],
+  "added_functions": "\n\nfunc _catalog_material_target(id: String, plan: Dictionary) -> Dictionary:\n\tif id != \"winter_sprint\":\n\t\treturn {}\n\tvar matches: Array[Dictionary] = []\n\tfor view: Dictionary in plan.views:\n\t\tif str(view.get(\"feature_id\", \"\")) == \"authored_winter_ice\":\n\t\t\tmatches.append(view.resolved_entry)\n\t_require(matches.size() == 1, \"Winter-Sprint: one actual authored ice band resolves the material view\")\n\tif matches.size() != 1:\n\t\treturn {}\n\tvar piece: Dictionary = matches[0]\n\tvar params: Dictionary = piece.params\n\tvar first: float = float(piece.start)\n\tvar last: float = float(piece.end)\n\tvar valid: bool = str(piece.type) == \"hazard_zone\" and str(params.kind) == \"ice\" \\\n\t\tand bool(params.get(\"authored_surface\", false)) and params.has(\"safe_lane\") \\\n\t\tand is_finite(first) and is_finite(last) and last > first + 2.0\n\t_require(valid, \"Winter-Sprint: material view uses the actual finite ice band and dry escape lane\")\n\tif not valid:\n\t\treturn {}\n\treturn {\"target_m\": first + minf(8.0, (last - first) * 0.25),\n\t\t\"start_m\": first, \"end_m\": last, \"ice_lane_m\": float(piece.lane),\n\t\t\"ice_width_m\": float(params.width), \"dry_lane_m\": float(params.safe_lane),\n\t\t\"source\": \"resolved actual authored_winter_ice track piece\"}\n\n\nfunc _capture_catalog_material(id: String, target: Dictionary) -> Dictionary:\n\t# Sample the physical road coordinate, not accumulated race progress.\n\t# The existing approach photo is before the band and cannot prove its material.\n\tvar at: float = fposmod(float(game.previous_road_distance), float(game.track_length))\n\tvar view: Dictionary = target.duplicate(true)\n\tview[\"actual_road_distance\"] = at\n\tview[\"actual_unwrapped_distance\"] = float(game.distance)\n\tview[\"simulated_elapsed\"] = float(game.elapsed)\n\tview[\"resets\"] = int(game.reset_count)\n\tview[\"player_lane_m\"] = float(game.lane)\n\tview[\"ice_grip_player\"] = ROAD_SURFACES.get_surface_grip(game.world, at, float(target.ice_lane_m), -1)\n\tview[\"ice_grip_rival\"] = ROAD_SURFACES.get_surface_grip(game.world, at, float(target.ice_lane_m), 0)\n\tview[\"dry_grip\"] = ROAD_SURFACES.get_surface_grip(game.world, at, float(target.dry_lane_m), -1)\n\t_require(at >= float(target.start_m) and at < float(target.end_m),\n\t\t\"Winter-Sprint: the material image is taken inside the actual ice band\")\n\t_require(is_equal_approx(float(view.ice_grip_player), 0.18)\n\t\tand is_equal_approx(float(view.ice_grip_rival), 0.18) and is_equal_approx(float(view.dry_grip), 1.0),\n\t\t\"Winter-Sprint: imaged ice retains shared 0.18 grip beside the dry 1.0 escape lane\")\n\tvar node_name: String = \"HazardZone_ice_%d\" % int(target.start_m)\n\tvar ice_geometry: MeshInstance3D = game.world.get_node_or_null(node_name) as MeshInstance3D\n\t_require(ice_geometry != null and ice_geometry.mesh != null,\n\t\t\"Winter-Sprint: the imaged ice has actual production geometry\")\n\tif ice_geometry != null and ice_geometry.mesh != null:\n\t\tview[\"ice_mesh_surfaces\"] = ice_geometry.mesh.get_surface_count()\n\t\tvar material: Material = ice_geometry.material_override\n\t\tview[\"ice_material_class\"] = material.get_class() if material != null else \"\"\n\t\tview[\"ice_shader\"] = str((material as ShaderMaterial).shader.resource_path) \\\n\t\t\tif material is ShaderMaterial and (material as ShaderMaterial).shader != null else \"\"\n\tview[\"classification\"] = \"first actual passage inside the authored ice band; unchanged gameplay chase camera and controls\"\n\tvar name: String = id + \"_catalog_ice_surface\"\n\tvar captured: bool = await _capture(name)\n\tview[\"image_captured\"] = captured\n\tview[\"screenshot\"] = name + \".png\" if captured else \"\"\n\tview[\"image_capture_available\"] = DisplayServer.get_name() != \"headless\"\n\treturn view\n",
+  "local_materialization": "All13selected source blobs were checked against their exact old9b6a blob before any edit and atomically installed; each resulting blob SHA matches the saved GitHub object. No index/ref mutation; no engine run."
+}

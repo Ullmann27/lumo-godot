@@ -1863,8 +1863,15 @@ func _apply_minimap_layout() -> void:
 		occupied_rects.append(occupied)
 		if occupied.end.y + gap > top:
 			candidate_rights.append(minf(safe_right, occupied.position.x - gap))
-	# Try the right edge first, then only the real control edges. Dense views
-	# can use the free space left of SPEED/DRIFT without covering instructions.
+	if is_instance_valid(item_hud) and item_hud.is_visible_in_tree():
+		var hud_transform: Transform2D = item_hud.get_global_transform()
+		for painted: Rect2 in item_hud.compass_occupied_rects():
+			var occupied: Rect2 = hud_transform * painted
+			occupied_rects.append(occupied)
+			if occupied.end.y + gap > top:
+				candidate_rights.append(minf(safe_right, occupied.position.x - gap))
+	# Try the right edge first, then the actual control and compass edges.
+	# The map uses the available space without shrinking any driving target.
 	candidate_rights.sort()
 	candidate_rights.reverse()
 	for right in candidate_rights:
@@ -6965,6 +6972,9 @@ func _build_item_experience() -> void:
 		item_hud = ITEM_HUD.new()
 		safe_ui.add_child(item_hud)
 		safe_ui.move_child(item_hud, 0)
+		item_hud.compass_layout_changed.connect(_queue_minimap_layout)
+		item_hud.item_rect_changed.connect(_queue_minimap_layout)
+		item_hud.visibility_changed.connect(_queue_minimap_layout)
 	if is_instance_valid(item_hud):
 		item_hud.camera = camera
 		item_hud.reduced_motion = reduced_motion

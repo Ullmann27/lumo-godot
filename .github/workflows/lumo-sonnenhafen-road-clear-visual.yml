@@ -2,6 +2,7 @@ name: Lumo B6 genuine before-after obstruction screenshots
 on:
   push:
     branches:
+      - integration/lumo-four-chat-zero-20261129
       - chatgpt/lumo-b6-clear-sonnenhafen-road-2026-10-17
   pull_request:
     paths:

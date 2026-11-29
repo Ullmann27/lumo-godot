@@ -22,6 +22,14 @@ const FLASH_SECONDS: float = 0.32
 const STAR_COMPASS = preload("res://scripts/games/kart_items/kart_star_compass.gd")
 const ICON_ORDER: Array[String] = ["star_rocket", "shield", "boost", "spark_ball", "bubble_trap", "pulse", "star_magnet", "aurora", "triple_boost"]
 
+signal compass_layout_changed
+
+var _compass_layout_size := Vector2(-1.0, -1.0)
+var _compass_layout_item_rect := Rect2()
+var _compass_layout_result: String = ""
+var _compass_layout_reduced: bool = false
+var _compass_rects: Array[Rect2] = []
+
 var reduced_motion: bool = false
 ## "screen": lock-on, warning, shield bar and hint over the whole race view.
 ## "slot": only the item icon/state ring, as an overlay child of the item button.
@@ -75,7 +83,40 @@ func push_state(next_state: Dictionary, delta: float) -> void:
 		var follow: float = 1.0 if reduced_motion else minf(1.0, delta * 9.0)
 		seeker = goal if not seeker_ready else seeker.lerp(goal, follow)
 		seeker_ready = true
+	_refresh_compass_layout()
 	queue_redraw()
+
+
+## The button rectangle uses canvas coordinates; drawing and the reserved
+## compass rectangles use the safe-area Control's local coordinates.
+func _local_item_rect() -> Rect2:
+	var rectangle: Rect2 = state.get("item_rect", Rect2())
+	if rectangle.size.x <= 0.0:
+		return Rect2()
+	return get_global_transform().affine_inverse() * rectangle
+
+
+func _refresh_compass_layout() -> void:
+	if mode != "screen":
+		return
+	var compass: Dictionary = state.get("compass", {})
+	var result_id: String = str(compass.get("result", ""))
+	var reduced: bool = bool(compass.get("reduced", false))
+	var item_rect: Rect2 = _local_item_rect()
+	if size == _compass_layout_size and item_rect == _compass_layout_item_rect \
+			and result_id == _compass_layout_result and reduced == _compass_layout_reduced:
+		return
+	_compass_layout_size = size
+	_compass_layout_item_rect = item_rect
+	_compass_layout_result = result_id
+	_compass_layout_reduced = reduced
+	_compass_rects = STAR_COMPASS.occupied_rects(size, item_rect, _ui_scale(), compass)
+	compass_layout_changed.emit()
+
+
+func compass_occupied_rects() -> Array[Rect2]:
+	_refresh_compass_layout()
+	return _compass_rects
 
 
 func _ui_scale() -> float:
@@ -115,7 +156,7 @@ func _draw() -> void:
 		_draw_hint(s)
 	_draw_popups(s)
 	# Sternenkompass (Ziehung) und Energiebahn vom Prisma: kart_star_compass.gd.
-	STAR_COMPASS.draw_on(self, state.get("compass", {}), state.get("item_rect", Rect2()), s)
+	STAR_COMPASS.draw_on(self, state.get("compass", {}), _local_item_rect(), s)
 
 
 func _draw_popups(s: float) -> void:

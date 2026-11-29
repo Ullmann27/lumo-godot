@@ -1,0 +1,707 @@
+{
+  "schema": "lumo.kart.legacy_source_candidate_image_review.v1",
+  "status": "TWELVE_ORIGINAL_IMAGES_VIEWED_BOUNDED_INTEGRATION_RECOMMENDED_ACCEPTANCE_INCOMPLETE",
+  "source_commit": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
+  "source_workflow_run": 46306611283,
+  "source_artifact": {
+    "id": 15329171822,
+    "size_bytes": 67383218,
+    "sha256": "982645383e4a94b525d31d406328580d49f8e1bca8fa5faf2a23f23cb42191f8"
+  },
+  "transport": {
+    "commit": "9bd534bff408f6c6489af098010625aa6a4ad5b2",
+    "workflow_run": 46312403252,
+    "read_only_permissions": [
+      "contents:read",
+      "actions:read"
+    ],
+    "archive_validated_before_emitting": true,
+    "images_modified_or_resized": false,
+    "all_png_git_hashes_independently_matched_create_blob": true
+  },
+  "reviewed_images": 12,
+  "reviewed_tracks": [
+    "winter_sprint",
+    "zauberwald",
+    "learning_lab",
+    "crystal_canyon",
+    "desert_drift",
+    "galaxy_ringway"
+  ],
+  "recommendation": {
+    "bounded_ten_production_file_integration": true,
+    "scope": "The ten prepared production files from the exact proposal, preserving the integration's reference-course, physics, environment, camera, records and capture fixes. Both stricter tests remain required.",
+    "supporting_observations": [
+      "Actual dune slopes and uneven crests are visible outside the drivable strip.",
+      "The pictured crystal course has lit crystal faces, readable surfaces and visible real tunnel/gap geometry.",
+      "Laboratory, winter, forest and space courses have distinguishable scenery and readable road surfaces in these selected views."
+    ],
+    "not_an_approval_of_all_eighteen_worlds": true,
+    "not_a_joint_integration_runtime_pass": true,
+    "no_same_position_historical_comparison_obtained_here": true
+  },
+  "remaining_gates": [
+    {
+      "id": "winter_ice_material",
+      "status": "OPEN",
+      "reason": "The winter mechanic image is an approach at actual road distance901.524m, before the authored ice marker940m. Nearby pickup objects obscure part of the view. The later landmark image is at1560.877m and cannot replace an image of the actual ice strip.",
+      "required": "A real normal-camera passage frame showing the authored blue ice strip and its dry escape lane at useful contact/approach distance, plus unchanged actual grip gates."
+    },
+    {
+      "id": "item_wheel_minimap_overlap",
+      "status": "CONFIRMED_IN_QA_IMAGES_CURRENT_INTEGRATION_REPAIR_OWNED_BY_ROOT",
+      "reason": "In both Crystal/mechanic and Desert/mechanic the open item wheel overlaps the lower part of the minimap.",
+      "required": "Root checks the current source and validates the targeted layout repair."
+    },
+    {
+      "id": "all_18_legacy_worlds",
+      "status": "OPEN",
+      "reason": "These are twelve images covering six worlds of the fullQA candidate. They do not accept all18worlds or the newer combined integration.",
+      "required": "Review the actual selected interior views for all18worlds on the combined integration."
+    },
+    {
+      "id": "combined_source_runtime",
+      "status": "OPEN",
+      "reason": "The full QA candidate differs from integration in unrelated reference/vehicle content, and the strengthened dune test has not yet been parsed or executed.",
+      "required": "Godot4.6.3 source parse, strengthened geometry and world/material guards, unchanged warning/grip/track-piece tests, complete combined races and renderer captures."
+    },
+    {
+      "id": "device_performance",
+      "status": "NOT_MEASURED",
+      "reason": "These are high-profile gl_compatibility renderer images with cost counters only. No device frame time was measured."
+    }
+  ],
+  "render_counters": {
+    "profile": "high",
+    "renderer": "gl_compatibility",
+    "draw_calls_min": 449,
+    "draw_calls_max": 1032,
+    "primitives_min": 498914,
+    "primitives_max": 1473248,
+    "device_fps_claim": false
+  },
+  "images": [
+    {
+      "path": "docs/quality_refresh/evidence/legacy_interiors_4ce5/winter_sprint_catalog_mechanic.png",
+      "git_blob_sha1": "808c62f67d9e88c8f522dee685e41fe7c87c0a1b",
+      "sha256": "2d7050f0c9ec233f7e0aae2432b6e9fd9c9bc0690f6953510f3452c0481fc6d8",
+      "bytes": 898577,
+      "archive_member": "legacy/winter_sprint_catalog_mechanic.png",
+      "archive_crc32": "3d2622f7",
+      "diagnostic_job": 141501572324,
+      "original_frame_member": "legacy/winter_sprint_catalog_mechanic_frame.json",
+      "original_frame_sha256_reported_by_reader": "fb5807d6447c9f636c28b8052d03ce167227b9130f5005e4fa5400f7f5db84f4",
+      "frame_facts": {
+        "camera_fov": 60.051326751709,
+        "camera_player_distance_m": 5.57829999923706,
+        "camera_transform": "[X: (0.190869, 0.004127, -0.981607), Y: (-0.211444, 0.976689, -0.037008), Z: (0.958572, 0.214618, 0.187293), O: (123.7397, 19.84724, -304.4747)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 644,
+        "graphics_profile": "high",
+        "image": "winter_sprint_catalog_mechanic.png",
+        "low_detail_geometry": false,
+        "objects": 1021,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.169001, -0.016854, -0.985472), Y: (-0.065445, 0.997455, -0.028282), Z: (0.983441, 0.069274, 0.167468), O: (119.0634, 16.99431, -305.5285)]",
+        "primitives": 597205,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 901.524085659068,
+        "simulated_elapsed": 19.6166666666668,
+        "static_memory_bytes": 187214913,
+        "track": "winter_sprint",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      },
+      "frame_json_note": "Parsed metadata copied from the verified original frame JSON; this document does not claim byte identity to that original JSON member.",
+      "review": {
+        "id": "winter_sprint/winter_sprint_catalog_mechanic.png",
+        "observed": [
+          "The blue-white snowy route, mountains and ice-like crystal formations identify a winter course.",
+          "The real ice-left/right-safe sign is visible; three large nearby pickups and their translucent light columns obscure part of the approach.",
+          "The screenshot's actual road distance is 901.52m; the authored ice begins at 940m."
+        ],
+        "limits": [
+          "This approach image does not establish the appearance of the new ice strip at contact distance.",
+          "A new real passage frame at the actual ice strip is required before accepting that material."
+        ],
+        "actually_viewed": true
+      }
+    },
+    {
+      "path": "docs/quality_refresh/evidence/legacy_interiors_4ce5/winter_sprint_catalog_landmark.png",
+      "git_blob_sha1": "568ceb033b378c39113453553c74e422015ccc9f",
+      "sha256": "700e302b2a034e5447f46b2d63fdbfda55d92d4d8d854b389064799c6e4c01cc",
+      "bytes": 903669,
+      "archive_member": "legacy/winter_sprint_catalog_landmark.png",
+      "archive_crc32": "d41942c4",
+      "diagnostic_job": 141501572324,
+      "original_frame_member": "legacy/winter_sprint_catalog_landmark_frame.json",
+      "original_frame_sha256_reported_by_reader": "687ab194fd556e25bf6108a8415abfb199b17c04050b7ff0f1b5390d23a7542e",
+      "frame_facts": {
+        "camera_fov": 60,
+        "camera_player_distance_m": 5.54433679580688,
+        "camera_transform": "[X: (-0.998652, 0.022373, 0.046827), Y: (0.031334, 0.979215, 0.200391), Z: (-0.04137, 0.201588, -0.978596), O: (-307.5687, 13.54424, 42.70999)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 449,
+        "graphics_profile": "high",
+        "image": "winter_sprint_catalog_landmark.png",
+        "low_detail_geometry": false,
+        "objects": 830,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (-0.970455, 0.236121, 0.049633), Y: (0.238242, 0.970285, 0.042278), Z: (-0.038175, 0.052853, -0.997872), O: (-307.4186, 10.7687, 47.50723)]",
+        "primitives": 498914,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 1560.87747043697,
+        "simulated_elapsed": 33.816666666666,
+        "static_memory_bytes": 188315171,
+        "track": "winter_sprint",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      },
+      "frame_json_note": "Parsed metadata copied from the verified original frame JSON; this document does not claim byte identity to that original JSON member.",
+      "review": {
+        "id": "winter_sprint/winter_sprint_catalog_landmark.png",
+        "observed": [
+          "A banked snowy bend, its barrier, a glacier hut on the left and alpine scenery are visible.",
+          "The pale road remains distinguishable in the large shadow across its right side.",
+          "The normal racing camera shows the substantial banking."
+        ],
+        "limits": [
+          "This is a different section at1560.88m and cannot substitute for an image of the authored ice band."
+        ],
+        "actually_viewed": true
+      }
+    },
+    {
+      "path": "docs/quality_refresh/evidence/legacy_interiors_4ce5/zauberwald_catalog_mechanic.png",
+      "git_blob_sha1": "4f6a6519a9734dd63b18c92a05093e5aca5125e9",
+      "sha256": "6540df8b15d7375ed0e24713de70f79a585262d6fcf95a29d737c0d20a9084df",
+      "bytes": 1179391,
+      "archive_member": "legacy/zauberwald_catalog_mechanic.png",
+      "archive_crc32": "182b1afe",
+      "diagnostic_job": 141501572318,
+      "original_frame_member": "legacy/zauberwald_catalog_mechanic_frame.json",
+      "original_frame_sha256_reported_by_reader": "03e8fdf218af6ce6d840ff23a8f6639fe20fde0c2dd02c50c8b5d17202dab61e",
+      "frame_facts": {
+        "camera_fov": 60.629753112793,
+        "camera_player_distance_m": 5.20189476013184,
+        "camera_transform": "[X: (-0.052801, 0.004868, -0.998593), Y: (-0.189751, 0.981721, 0.014819), Z: (0.980412, 0.190266, -0.050912), O: (121.8286, 26.5864, -274.8175)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 1032,
+        "graphics_profile": "high",
+        "image": "zauberwald_catalog_mechanic.png",
+        "low_detail_geometry": false,
+        "objects": 1260,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (-0.072356, -0.022634, -0.997122), Y: (-0.045872, 0.99876, -0.019343), Z: (0.996324, 0.04434, -0.073304), O: (117.2428, 24.13348, -274.702)]",
+        "primitives": 1473248,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 899.199527406832,
+        "simulated_elapsed": 19.6833333333335,
+        "static_memory_bytes": 178300401,
+        "track": "zauberwald",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      },
+      "frame_json_note": "Parsed metadata copied from the verified original frame JSON; this document does not claim byte identity to that original JSON member.",
+      "review": {
+        "id": "zauberwald/zauberwald_catalog_mechanic.png",
+        "observed": [
+          "The road enters an enclosed root tunnel with repeated wooden arches, mushrooms and visible leaves near the exit.",
+          "Root posts separate the route ahead, consistent with the selected Wurzelbögen passage.",
+          "Despite the darker tunnel, the centre markings and route remain readable."
+        ],
+        "limits": [
+          "The current game item/spin effects are visible and are not removed for review.",
+          "The single frame does not establish contact behavior of the root passage."
+        ],
+        "actually_viewed": true
+      }
+    },
+    {
+      "path": "docs/quality_refresh/evidence/legacy_interiors_4ce5/zauberwald_catalog_landmark.png",
+      "git_blob_sha1": "ebd4994ba7e7a5780c3ca2c9ae5d0ee9185ba050",
+      "sha256": "8b476d86c0a564af76a94f229f9539ab850564652c29f35ccadc1e1d3f02d16a",
+      "bytes": 1092355,
+      "archive_member": "legacy/zauberwald_catalog_landmark.png",
+      "archive_crc32": "c36b0113",
+      "diagnostic_job": 141501572318,
+      "original_frame_member": "legacy/zauberwald_catalog_landmark_frame.json",
+      "original_frame_sha256_reported_by_reader": "e382e03d7f5524dcbaa8bdf5ef9d9b441fdb3f8152a932b1e3ba1c130eb7e13e",
+      "frame_facts": {
+        "camera_fov": 67.9980545043945,
+        "camera_player_distance_m": 5.47309923171997,
+        "camera_transform": "[X: (-0.993413, 0.003515, 0.114533), Y: (0.02569, 0.980917, 0.19272), Z: (-0.11167, 0.194393, -0.974547), O: (-295.8703, 25.08046, -64.74805)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 896,
+        "graphics_profile": "high",
+        "image": "zauberwald_catalog_landmark.png",
+        "low_detail_geometry": false,
+        "objects": 1085,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (-0.991136, -0.015094, 0.131991), Y: (-0.008331, 0.998631, 0.051639), Z: (-0.13259, 0.050082, -0.989905), O: (-295.4363, 22.3852, -60.00441)]",
+        "primitives": 1285105,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 1464.74841988715,
+        "simulated_elapsed": 31.6666666666661,
+        "static_memory_bytes": 178876101,
+        "track": "zauberwald",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      },
+      "frame_json_note": "Parsed metadata copied from the verified original frame JSON; this document does not claim byte identity to that original JSON member.",
+      "review": {
+        "id": "zauberwald/zauberwald_catalog_landmark.png",
+        "observed": [
+          "The next passage shows dense green foliage, yellow-orange tips, broad mushroom-like forms and an amber-brown road.",
+          "The road, guardrails and white markings remain visible through the foliage corridor.",
+          "Forest color and lighting differ clearly from the other five pictured settings."
+        ],
+        "limits": [
+          "The exact complete Wurzellichtung composition is not established by this one approach frame.",
+          "The high-profile frame reports1285105 primitives and896draw calls, which are render counters and not device FPS."
+        ],
+        "actually_viewed": true
+      }
+    },
+    {
+      "path": "docs/quality_refresh/evidence/legacy_interiors_4ce5/learning_lab_catalog_mechanic.png",
+      "git_blob_sha1": "4dd6db6c3ba52ce49d57281fdd6a35a3fdac6412",
+      "sha256": "d29a842f79d8306e82715b7142102bbce37ef49d16f2569bddd77cb75a217713",
+      "bytes": 1019099,
+      "archive_member": "legacy/learning_lab_catalog_mechanic.png",
+      "archive_crc32": "13af3e1a",
+      "diagnostic_job": 141501572260,
+      "original_frame_member": "legacy/learning_lab_catalog_mechanic_frame.json",
+      "original_frame_sha256_reported_by_reader": "a2f25ef7f8cbe0ac3f1b73f93aaa5306a758c695a8fe11931533812b577f4eb2",
+      "frame_facts": {
+        "camera_fov": 60.0067749023438,
+        "camera_player_distance_m": 5.46112060546875,
+        "camera_transform": "[X: (0.979133, 0.00484, 0.203161), Y: (0.031582, 0.983947, -0.175646), Z: (-0.20075, 0.178397, 0.963262), O: (315.2459, 24.92512, 103.1877)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 641,
+        "graphics_profile": "high",
+        "image": "learning_lab_catalog_mechanic.png",
+        "low_detail_geometry": false,
+        "objects": 982,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.983582, -0.023452, 0.178933), Y: (0.027835, 0.99937, -0.022024), Z: (-0.178304, 0.026642, 0.983615), O: (316.372, 22.30864, 98.52827)]",
+        "primitives": 973800,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 393.293591871858,
+        "simulated_elapsed": 8.98333333333336,
+        "static_memory_bytes": 188389511,
+        "track": "learning_lab",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      },
+      "frame_json_note": "Parsed metadata copied from the verified original frame JSON; this document does not claim byte identity to that original JSON member.",
+      "review": {
+        "id": "learning_lab/learning_lab_catalog_mechanic.png",
+        "observed": [
+          "The tiled pale-blue road, lane markings and cyan shoulders are distinguishable.",
+          "The Molekül-Kuppe sign is readable on the right, with the raised road and lit gantry ahead.",
+          "Blue laboratory blocks and spherical rooftop details identify the setting; this remains geometric stylized scenery."
+        ],
+        "limits": [
+          "The exact laboratory landmark is not established by the image filename alone.",
+          "This frame alone cannot demonstrate an improvement over an identical-location historical frame or device FPS."
+        ],
+        "actually_viewed": true
+      }
+    },
+    {
+      "path": "docs/quality_refresh/evidence/legacy_interiors_4ce5/learning_lab_catalog_landmark.png",
+      "git_blob_sha1": "125243f907c7b2544015b513eeeb745b51d8fc3d",
+      "sha256": "1d3b17c7fc88d9646e906df91cf80d7fa97e74369b0f2639a02f46f1f036052e",
+      "bytes": 798300,
+      "archive_member": "legacy/learning_lab_catalog_landmark.png",
+      "archive_crc32": "a8747f10",
+      "diagnostic_job": 141501572260,
+      "original_frame_member": "legacy/learning_lab_catalog_landmark_frame.json",
+      "original_frame_sha256_reported_by_reader": "005f2450b7abcc5b7646c961744547ce11c57bd39664a4449d38e95e97ef792b",
+      "frame_facts": {
+        "camera_fov": 60.0259094238281,
+        "camera_player_distance_m": 5.51068544387817,
+        "camera_transform": "[X: (-0.10238, 0.005082, -0.994732), Y: (-0.185951, 0.982262, 0.024157), Z: (0.977211, 0.187445, -0.099619), O: (36.13313, 11.82008, -309.6686)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 738,
+        "graphics_profile": "high",
+        "image": "learning_lab_catalog_landmark.png",
+        "low_detail_geometry": false,
+        "objects": 1069,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (-0.126789, -0.02917, -0.991501), Y: (-0.031951, 0.999169, -0.02531), Z: (0.991415, 0.028471, -0.127616), O: (31.34719, 9.108919, -309.3338)]",
+        "primitives": 906404,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 978.807990819216,
+        "simulated_elapsed": 20.7500000000001,
+        "static_memory_bytes": 188560008,
+        "track": "learning_lab",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      },
+      "frame_json_note": "Parsed metadata copied from the verified original frame JSON; this document does not claim byte identity to that original JSON member.",
+      "review": {
+        "id": "learning_lab/learning_lab_catalog_landmark.png",
+        "observed": [
+          "The chase view shows a ribbed blue tunnel, repeated side panels and lamps, and a clear road through the interior.",
+          "Yellow and purple light beams are visible beside the road, with other racers ahead.",
+          "The entire lane and the touch controls remain visible."
+        ],
+        "limits": [
+          "The capture is a single fixed passage, not a continuity or performance measurement."
+        ],
+        "actually_viewed": true
+      }
+    },
+    {
+      "path": "docs/quality_refresh/evidence/legacy_interiors_4ce5/crystal_canyon_catalog_mechanic.png",
+      "git_blob_sha1": "2d685873ed9e0ab5721c5afbb7255b5b76b9aa3e",
+      "sha256": "a5eaffee40ebc34349f322ff2a915e6ed08ca7e7bf0076f72e4013fcdd2d7152",
+      "bytes": 893752,
+      "archive_member": "legacy/crystal_canyon_catalog_mechanic.png",
+      "archive_crc32": "f388a3ce",
+      "diagnostic_job": 141501572307,
+      "original_frame_member": "legacy/crystal_canyon_catalog_mechanic_frame.json",
+      "original_frame_sha256_reported_by_reader": "944a612b96aa72f8eda5d671638435f8b906999b7c855fafb279f5230d815636",
+      "frame_facts": {
+        "camera_fov": 69.5993881225586,
+        "camera_player_distance_m": 5.55968999862671,
+        "camera_transform": "[X: (0.787524, 0.001669, 0.616282), Y: (0.124942, 0.978798, -0.16231), Z: (-0.603486, 0.204822, 0.770618), O: (246.451, 10.24768, 199.4574)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 797,
+        "graphics_profile": "high",
+        "image": "crystal_canyon_catalog_mechanic.png",
+        "low_detail_geometry": false,
+        "objects": 1451,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.79261, -0.011964, 0.609612), Y: (0.042505, 0.998459, -0.035668), Z: (-0.608246, 0.054183, 0.791897), O: (249.4516, 7.443208, 195.7102)]",
+        "primitives": 878448,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 271.644273445942,
+        "simulated_elapsed": 6.51666666666665,
+        "static_memory_bytes": 180112949,
+        "track": "crystal_canyon",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      },
+      "frame_json_note": "Parsed metadata copied from the verified original frame JSON; this document does not claim byte identity to that original JSON member.",
+      "review": {
+        "id": "crystal_canyon/crystal_canyon_catalog_mechanic.png",
+        "observed": [
+          "The actual road enters a violet crystal tunnel with repeated lit arches and cyan crystal shapes along the walls.",
+          "The road surface and boundaries remain readable despite speed streaks.",
+          "An open Lichtimpuls item wheel on the right partly overlaps the lower part of the minimap."
+        ],
+        "limits": [
+          "Boost streaks and the item overlay reduce the unobstructed scenery in this particular frame.",
+          "The item/minimap overlap belongs to the pictured QA candidate; equivalence to current integration UI must be checked before treating it as a current defect."
+        ],
+        "actually_viewed": true
+      }
+    },
+    {
+      "path": "docs/quality_refresh/evidence/legacy_interiors_4ce5/crystal_canyon_catalog_landmark.png",
+      "git_blob_sha1": "14c8161e3b3e522047849791d1db2930995a07c8",
+      "sha256": "b14e8c8b075770bd0bc4df8a788139b5bcb2e5f1773fbf8a344f3ba6e1d6f348",
+      "bytes": 975189,
+      "archive_member": "legacy/crystal_canyon_catalog_landmark.png",
+      "archive_crc32": "dbe044ad",
+      "diagnostic_job": 141501572307,
+      "original_frame_member": "legacy/crystal_canyon_catalog_landmark_frame.json",
+      "original_frame_sha256_reported_by_reader": "1a906dfc6bc5a22cc3b77a1bec241e0325ae152e89576b447925c62912c92b71",
+      "frame_facts": {
+        "camera_fov": 73.0438079833984,
+        "camera_player_distance_m": 5.45580148696899,
+        "camera_transform": "[X: (0.303566, 0.006775, -0.952786), Y: (-0.159791, 0.986174, -0.043899), Z: (0.939316, 0.165573, 0.300451), O: (157.0592, 26.26403, -272.4375)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 956,
+        "graphics_profile": "high",
+        "image": "crystal_canyon_catalog_landmark.png",
+        "low_detail_geometry": false,
+        "objects": 1267,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.285611, -0.028192, -0.957931), Y: (0.143905, 0.989495, 0.013785), Z: (0.94748, -0.141788, 0.286668), O: (152.5228, 23.6742, -274.0123)]",
+        "primitives": 734846,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 830.792571268044,
+        "simulated_elapsed": 18.6333333333336,
+        "static_memory_bytes": 180514134,
+        "track": "crystal_canyon",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      },
+      "frame_json_note": "Parsed metadata copied from the verified original frame JSON; this document does not claim byte identity to that original JSON member.",
+      "review": {
+        "id": "crystal_canyon/crystal_canyon_catalog_landmark.png",
+        "observed": [
+          "The original frame visibly shows the open gap, yellow ramp lip and landing road.",
+          "Large cyan crystals have differently lit faces on either side of the route; the surrounding rocks and pink-violet sky distinguish the course.",
+          "Other racers and item objects are visible beyond the gap."
+        ],
+        "limits": [
+          "Bright boost emission and speed streaks are present.",
+          "One launch frame does not prove the landing outcome."
+        ],
+        "actually_viewed": true
+      }
+    },
+    {
+      "path": "docs/quality_refresh/evidence/legacy_interiors_4ce5/desert_drift_catalog_mechanic.png",
+      "git_blob_sha1": "6990d452b06de788c64fad7b2d56182458c2a5e9",
+      "sha256": "d0c5854b894c66687e2166d6779368aa59577cfc7add5d90e83d9fac2e33c402",
+      "bytes": 976497,
+      "archive_member": "legacy/desert_drift_catalog_mechanic.png",
+      "archive_crc32": "c5f79ba4",
+      "diagnostic_job": 141501572124,
+      "original_frame_member": "legacy/desert_drift_catalog_mechanic_frame.json",
+      "original_frame_sha256_reported_by_reader": "f791eafb0032d17e009cd18ecbc751586fd349c01de9e3f5b5f180d4de20b735",
+      "frame_facts": {
+        "camera_fov": 71.8343124389648,
+        "camera_player_distance_m": 5.32365655899048,
+        "camera_transform": "[X: (0.576827, -0.000394, 0.816866), Y: (0.100261, 0.992473, -0.070321), Z: (-0.81069, 0.122463, 0.572525), O: (261.2924, 22.84408, 211.3758)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 1006,
+        "graphics_profile": "high",
+        "image": "desert_drift_catalog_mechanic.png",
+        "low_detail_geometry": false,
+        "objects": 1487,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.573763, 0.000017, 0.819021), Y: (-0.037845, 0.998932, 0.026491), Z: (-0.818146, -0.046196, 0.573151), O: (265.2018, 20.54579, 208.5873)]",
+        "primitives": 936309,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 279.293134870124,
+        "simulated_elapsed": 6.76666666666665,
+        "static_memory_bytes": 187642776,
+        "track": "desert_drift",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      },
+      "frame_json_note": "Parsed metadata copied from the verified original frame JSON; this document does not claim byte identity to that original JSON member.",
+      "review": {
+        "id": "desert_drift/desert_drift_catalog_mechanic.png",
+        "observed": [
+          "Large golden dunes have smooth uneven slopes and asymmetric crests, visibly distinct from the former generic conical mountain primitive used by the source.",
+          "The sand-colored road and its borders remain readable between the dunes.",
+          "An open item wheel overlaps the lower part of the minimap, as in the crystal approach."
+        ],
+        "limits": [
+          "The visible dunes support the bounded authored-landform change, but no same-location historical screenshot was obtained in this review.",
+          "Boost streaks and the item wheel are present in the original frame."
+        ],
+        "actually_viewed": true
+      }
+    },
+    {
+      "path": "docs/quality_refresh/evidence/legacy_interiors_4ce5/desert_drift_catalog_landmark.png",
+      "git_blob_sha1": "a4c75e70bf80e59ed1276a79c72ce628aae09fc0",
+      "sha256": "b5b6110917cabd58b8c6755f6080d24d42570c8918e71b0b347889fad7f1fc5e",
+      "bytes": 920553,
+      "archive_member": "legacy/desert_drift_catalog_landmark.png",
+      "archive_crc32": "a96bc3d0",
+      "diagnostic_job": 141501572124,
+      "original_frame_member": "legacy/desert_drift_catalog_landmark_frame.json",
+      "original_frame_sha256_reported_by_reader": "3f4626aa4460ab3bf2a34c1d330d2e721f61c83ff6abae7e92f3a17fea34f1d6",
+      "frame_facts": {
+        "camera_fov": 67.9877319335938,
+        "camera_player_distance_m": 5.48027181625366,
+        "camera_transform": "[X: (0.51906, 0.002844, -0.854733), Y: (-0.158605, 0.982948, -0.093047), Z: (0.839893, 0.183862, 0.51066), O: (190.0463, 26.69636, -269.0735)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 732,
+        "graphics_profile": "high",
+        "image": "desert_drift_catalog_landmark.png",
+        "low_detail_geometry": false,
+        "objects": 1067,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.506359, -0.006681, -0.862297), Y: (-0.025042, 0.999434, -0.022449), Z: (0.861959, 0.03296, 0.505905), O: (185.9966, 24.04418, -271.6424)]",
+        "primitives": 772280,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 846.662538858247,
+        "simulated_elapsed": 18.3500000000002,
+        "static_memory_bytes": 188214999,
+        "track": "desert_drift",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      },
+      "frame_json_note": "Parsed metadata copied from the verified original frame JSON; this document does not claim byte identity to that original JSON member.",
+      "review": {
+        "id": "desert_drift/desert_drift_catalog_landmark.png",
+        "observed": [
+          "The course continues between warm dunes with yellow upright gates and cyan crossbars; the next tunnel entrance is visible.",
+          "The road's sand tint, white lane markings and cyan boost pads are distinct.",
+          "The dunes remain outside the pictured drivable strip."
+        ],
+        "limits": [
+          "The original rocket warning and speed effects partially cover the near field.",
+          "A single image is not a complete route-clearance or performance test."
+        ],
+        "actually_viewed": true
+      }
+    },
+    {
+      "path": "docs/quality_refresh/evidence/legacy_interiors_4ce5/galaxy_ringway_catalog_mechanic.png",
+      "git_blob_sha1": "1977dd993aeb3d76382fc44a843e7a595a04e757",
+      "sha256": "9d55a0c5429079b96cbb5b8d510bf3addf3bbbbca600f2cd57f6d87e19d6a196",
+      "bytes": 928101,
+      "archive_member": "legacy/galaxy_ringway_catalog_mechanic.png",
+      "archive_crc32": "6d2d1472",
+      "diagnostic_job": 141501572554,
+      "original_frame_member": "legacy/galaxy_ringway_catalog_mechanic_frame.json",
+      "original_frame_sha256_reported_by_reader": "ace8ca3e26436304fe625184f4a6038f99106bc1a1ee29721649e64e4b6cf951",
+      "frame_facts": {
+        "camera_fov": 75.5284576416016,
+        "camera_player_distance_m": 5.67360401153564,
+        "camera_transform": "[X: (0.995251, -0.001054, 0.097339), Y: (0.019795, 0.98124, -0.191772), Z: (-0.095311, 0.192788, 0.9766), O: (326.8129, 28.068, -44.69886)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 892,
+        "graphics_profile": "high",
+        "image": "galaxy_ringway_catalog_mechanic.png",
+        "low_detail_geometry": false,
+        "objects": 1227,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.994335, 0.003827, 0.106227), Y: (0.000536, 0.999159, -0.041012), Z: (-0.106294, 0.040836, 0.993496), O: (327.2405, 25.31383, -49.64067)]",
+        "primitives": 1002585,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 554.575593628688,
+        "simulated_elapsed": 12.3000000000002,
+        "static_memory_bytes": 185953764,
+        "track": "galaxy_ringway",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      },
+      "frame_json_note": "Parsed metadata copied from the verified original frame JSON; this document does not claim byte identity to that original JSON member.",
+      "review": {
+        "id": "galaxy_ringway/galaxy_ringway_catalog_mechanic.png",
+        "observed": [
+          "Large ringed planets, stars, spacecraft and blue-violet structures establish the space setting.",
+          "The slate-blue road, edge strips and lane markings remain readable; the asphalt is not uniformly bright purple.",
+          "The next planetary turn and asteroid-area signage are visible."
+        ],
+        "limits": [
+          "Speed streaks and temporary boost emission remain present.",
+          "The pictured signs are partly crowded at the approach; this image is not a complete signage-layout acceptance."
+        ],
+        "actually_viewed": true
+      }
+    },
+    {
+      "path": "docs/quality_refresh/evidence/legacy_interiors_4ce5/galaxy_ringway_catalog_landmark.png",
+      "git_blob_sha1": "aac2cc575364094799b4d17d0625afaa943c4f4a",
+      "sha256": "25553d420f7e1c7292cbcb6eaee76998633b0946da7be7e4c19626f086137d09",
+      "bytes": 842085,
+      "archive_member": "legacy/galaxy_ringway_catalog_landmark.png",
+      "archive_crc32": "5e99e065",
+      "diagnostic_job": 141501572554,
+      "original_frame_member": "legacy/galaxy_ringway_catalog_landmark_frame.json",
+      "original_frame_sha256_reported_by_reader": "da1d523bdbb915ecefedd2922791b7938ea7ae5ae370dadad7f9deb4d8fcfb13",
+      "frame_facts": {
+        "camera_fov": 67.8259963989258,
+        "camera_player_distance_m": 5.51479864120483,
+        "camera_transform": "[X: (0.443332, 0.002511, -0.896354), Y: (-0.186534, 0.978362, -0.089518), Z: (0.876733, 0.206887, 0.434208), O: (112.5944, 39.12, -297.91)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 616,
+        "graphics_profile": "high",
+        "image": "galaxy_ringway_catalog_landmark.png",
+        "low_detail_geometry": false,
+        "objects": 953,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.436342, -0.015935, -0.89964), Y: (-0.051697, 0.997747, -0.042747), Z: (0.898295, 0.065161, 0.434535), O: (108.3528, 36.33155, -300.0656)]",
+        "primitives": 755420,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 920.720451914473,
+        "simulated_elapsed": 19.5500000000002,
+        "static_memory_bytes": 186264526,
+        "track": "galaxy_ringway",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      },
+      "frame_json_note": "Parsed metadata copied from the verified original frame JSON; this document does not claim byte identity to that original JSON member.",
+      "review": {
+        "id": "galaxy_ringway/galaxy_ringway_catalog_landmark.png",
+        "observed": [
+          "The original chase frame shows the road toward a circular tunnel, an orbiting spherical structure on the left and a ring ahead.",
+          "White lane markings and the yellow-black/cone-marked right boundary are distinguishable.",
+          "The blue-violet road has visible darker and lighter surface regions under the actual lighting."
+        ],
+        "limits": [
+          "The exact full Orbit-Relais composition is not established solely by this filename or one angle.",
+          "This is QA4ce5 evidence, not a rendered acceptance of the later combined integration."
+        ],
+        "actually_viewed": true
+      }
+    }
+  ]
+}

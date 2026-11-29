@@ -337,10 +337,11 @@ static func _build_zone(world, piece: Dictionary) -> void:
 			world.position_at(a, lane - half) + up_a, world.position_at(a, lane + half) + up_a,
 			world.position_at(b, lane + half) + up_b, world.position_at(b, lane - half) + up_b
 		]
-		for corner in [corners[0], corners[1], corners[2], corners[0], corners[2], corners[3]]:
-			tool.set_normal(world.frame(a).y)
-			tool.set_uv(Vector2((corner - corners[0]).length(), a))
-			tool.add_vertex(corner)
+		var uvs: Array[Vector2] = [Vector2(-half, a), Vector2(half, a), Vector2(half, b), Vector2(-half, b)]
+		for corner_index: int in [0, 1, 2, 0, 2, 3]:
+			tool.set_normal(world.frame(a if corner_index < 2 else b).y)
+			tool.set_uv(uvs[corner_index])
+			tool.add_vertex(corners[corner_index])
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color.darkened(0.25) if lava else color
 	material.emission_enabled = true
@@ -353,6 +354,12 @@ static func _build_zone(world, piece: Dictionary) -> void:
 	node.name = "HazardZone_%s_%d" % [piece.params.kind, int(piece.start)]
 	node.mesh = tool.commit()
 	node.material_override = material
+	if not lava and str(world.track_id) == "winter_sprint" and bool(piece.params.get("authored_surface", false)):
+		var ice := ShaderMaterial.new()
+		ice.shader = preload("res://assets/shaders/kart_winter_ice.gdshader")
+		ice.set_shader_parameter("half_width", half)
+		ice.set_shader_parameter("surface_detail", 0.0 if world.low_detail else 1.0)
+		node.material_override = ice
 	world.add_child(node)
 	# Glowing striped border on both sides, so the edge reads from far away.
 	var along: float = float(piece.start)

@@ -12,6 +12,7 @@ const CATALOG = preload("res://scripts/games/kart_catalog.gd")
 const FLEET = preload("res://scripts/games/kart_fleet.gd")
 const INPUT_DRIVER = preload("res://scripts/tests/kart_reference_input_driver.gd")
 const CATALOG_REVIEW = preload("res://scripts/tests/kart_catalog_review_plan.gd")
+const ROAD_SURFACES = preload("res://scripts/games/kart_road_surfaces.gd")
 const STEP: float = 1.0 / 60.0
 const VIDEO_FPS: int = 15
 const MAX_RACE_STEPS: int = 54000
@@ -25,7 +26,8 @@ var test_kart: String = "comet"
 var test_difficulty: String = "flott"
 var test_seed: int = 20261129
 var video_frame: int = 0
-var capture_index: int = 0
+var start_capture_counts: Dictionary = {}
+var captured_image_names: Dictionary = {}
 var fixture_speed: float = -1.0
 var fixture_lane: float = INF
 var fixture_lane_switch_time: float = INF
@@ -182,7 +184,10 @@ func _start(id: String) -> void:
 	game._update_camera(STEP, true)
 	game._update_hud()
 	game._update_item_hud(0.0)
-	await _capture(id + "_start")
+	var start_index: int = int(start_capture_counts.get(id, 0))
+	var start_name: String = id + "_start" if start_index == 0 else id + "_start_%02d" % start_index
+	start_capture_counts[id] = start_index + 1
+	await _capture(start_name)
 
 
 func _verify_applied_setup(id: String) -> void:
@@ -252,6 +257,8 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 	await _start(id)
 	var catalog_plan: Dictionary = CATALOG_REVIEW.plan(game.world)
 	var catalog_views: Dictionary = {}
+	var material_target: Dictionary = _catalog_material_target(id, catalog_plan)
+	var material_view: Dictionary = {}
 	for detail: String in catalog_plan.errors:
 		_require(false, id + ": catalog review plan: " + detail)
 	var frame: int = 0
@@ -263,6 +270,7 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 	var maximum_progress: float = 0.0
 	while not game.finished and frame < MAX_RACE_STEPS:
 		var before_progress: float = float(game.distance)
+		var before_road: float = fposmod(float(game.previous_road_distance), float(game.track_length))
 		var before_resets: int = int(game.reset_count)
 		_tick(recurrent_hitches and frame % 17 == 8)
 		frame += 1
@@ -296,6 +304,11 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 				observed["screenshot"] = str(view.screenshot_stem) + ".png" if captured else ""
 				observed["image_capture_available"] = DisplayServer.get_name() != "headless"
 				catalog_views[view.key] = observed
+		if not material_target.is_empty() and material_view.is_empty():
+			var current_road: float = fposmod(float(game.previous_road_distance), float(game.track_length))
+			if before_progress < float(game.track_length) and before_resets == int(game.reset_count) \
+					and before_road < float(material_target.target_m) and current_road >= float(material_target.target_m):
+				material_view = await _capture_catalog_material(id, material_target)
 		if int(game.reset_count) == previous_resets:
 			path_metres += game.player.position.distance_to(previous)
 		previous_resets = int(game.reset_count)
@@ -308,7 +321,10 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		if frame % 120 == 0:
 			for section: Dictionary in RULES.data(game.world).get("sections", []):
 				if game.previous_road_distance >= float(section.start) and game.previous_road_distance < float(section.end) and not sections_seen.has(section.id):
-					var capture_name: String = id + "_" + str(section.id)
+					var section_id: String = str(section.id)
+					var capture_name: String = id + "_" + section_id
+					if section_id in ["start", "finish"]:
+						capture_name = id + "_section_" + section_id
 					var captured: bool = await _capture(capture_name)
 					sections_seen[section.id] = {"elapsed": game.elapsed, "camera_position": game.camera.global_position,
 						"road_distance": game.previous_road_distance, "image_captured": captured,
@@ -320,6 +336,10 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		if DisplayServer.get_name() != "headless":
 			for key: String in catalog_views:
 				_require(bool(catalog_views[key].image_captured), id + ": actual catalog " + key + " view saved")
+	if id == "winter_sprint":
+		_require(not material_view.is_empty(), "Winter-Sprint: actual first-lap ice surface passage reached")
+		if DisplayServer.get_name() != "headless" and not material_view.is_empty():
+			_require(bool(material_view.image_captured), "Winter-Sprint: actual ice and dry lane image saved")
 	_require(game.finished, id + ": complete two-lap race")
 	_require(int(game.checkpoint_index) == 16, id + ": all sixteen ordered gates")
 	if COURSES.has(id):
@@ -337,6 +357,7 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		"lap_coordinate_length": game.track_length, "maximum_progress": maximum_progress,
 		"loops_completed": game.loop_count, "sections": sections_seen, "loop_views": loop_views, "rivals": [],
 		"catalog_review_plan": catalog_plan, "catalog_views": catalog_views,
+		"catalog_material_view": material_view,
 		"static_memory_bytes": Performance.get_monitor(Performance.MEMORY_STATIC),
 		"script_step_ms": _timing_summary(), "device_performance": "NOT_MEASURED"}
 	for index in range(game.opponents.size()):
@@ -388,6 +409,69 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 	await _capture(id + "_finish")
 	print("[ReferenceRuntime] race " + JSON.stringify({"track": id, "finished": game.finished, "seconds": game.elapsed, "checkpoints": game.checkpoint_index, "resets": game.reset_count}))
 
+
+
+func _catalog_material_target(id: String, plan: Dictionary) -> Dictionary:
+	if id != "winter_sprint":
+		return {}
+	var matches: Array[Dictionary] = []
+	for view: Dictionary in plan.views:
+		if str(view.get("feature_id", "")) == "authored_winter_ice":
+			matches.append(view.resolved_entry)
+	_require(matches.size() == 1, "Winter-Sprint: one actual authored ice band resolves the material view")
+	if matches.size() != 1:
+		return {}
+	var piece: Dictionary = matches[0]
+	var params: Dictionary = piece.params
+	var first: float = float(piece.start)
+	var last: float = float(piece.end)
+	var valid: bool = str(piece.type) == "hazard_zone" and str(params.kind) == "ice" \
+		and bool(params.get("authored_surface", false)) and params.has("safe_lane") \
+		and is_finite(first) and is_finite(last) and last > first + 2.0
+	_require(valid, "Winter-Sprint: material view uses the actual finite ice band and dry escape lane")
+	if not valid:
+		return {}
+	return {"target_m": first + minf(8.0, (last - first) * 0.25),
+		"start_m": first, "end_m": last, "ice_lane_m": float(piece.lane),
+		"ice_width_m": float(params.width), "dry_lane_m": float(params.safe_lane),
+		"source": "resolved actual authored_winter_ice track piece"}
+
+
+func _capture_catalog_material(id: String, target: Dictionary) -> Dictionary:
+	# Sample the physical road coordinate, not accumulated race progress.
+	# The existing approach photo is before the band and cannot prove its material.
+	var at: float = fposmod(float(game.previous_road_distance), float(game.track_length))
+	var view: Dictionary = target.duplicate(true)
+	view["actual_road_distance"] = at
+	view["actual_unwrapped_distance"] = float(game.distance)
+	view["simulated_elapsed"] = float(game.elapsed)
+	view["resets"] = int(game.reset_count)
+	view["player_lane_m"] = float(game.lane)
+	view["ice_grip_player"] = ROAD_SURFACES.get_surface_grip(game.world, at, float(target.ice_lane_m), -1)
+	view["ice_grip_rival"] = ROAD_SURFACES.get_surface_grip(game.world, at, float(target.ice_lane_m), 0)
+	view["dry_grip"] = ROAD_SURFACES.get_surface_grip(game.world, at, float(target.dry_lane_m), -1)
+	_require(at >= float(target.start_m) and at < float(target.end_m),
+		"Winter-Sprint: the material image is taken inside the actual ice band")
+	_require(is_equal_approx(float(view.ice_grip_player), 0.18)
+		and is_equal_approx(float(view.ice_grip_rival), 0.18) and is_equal_approx(float(view.dry_grip), 1.0),
+		"Winter-Sprint: imaged ice retains shared 0.18 grip beside the dry 1.0 escape lane")
+	var node_name: String = "HazardZone_ice_%d" % int(target.start_m)
+	var ice_geometry: MeshInstance3D = game.world.get_node_or_null(node_name) as MeshInstance3D
+	_require(ice_geometry != null and ice_geometry.mesh != null,
+		"Winter-Sprint: the imaged ice has actual production geometry")
+	if ice_geometry != null and ice_geometry.mesh != null:
+		view["ice_mesh_surfaces"] = ice_geometry.mesh.get_surface_count()
+		var material: Material = ice_geometry.material_override
+		view["ice_material_class"] = material.get_class() if material != null else ""
+		view["ice_shader"] = str((material as ShaderMaterial).shader.resource_path) \
+			if material is ShaderMaterial and (material as ShaderMaterial).shader != null else ""
+	view["classification"] = "first actual passage inside the authored ice band; unchanged gameplay chase camera and controls"
+	var name: String = id + "_catalog_ice_surface"
+	var captured: bool = await _capture(name)
+	view["image_captured"] = captured
+	view["screenshot"] = name + ".png" if captured else ""
+	view["image_capture_available"] = DisplayServer.get_name() != "headless"
+	return view
 
 func _pose(at: float, lane: float, speed: float, seconds: float = 0.0) -> void:
 	game.distance = at
@@ -774,14 +858,19 @@ func _capture(name: String) -> bool:
 	await process_frame
 	if DisplayServer.get_name() == "headless":
 		return false
+	var image_path: String = output.path_join(name + ".png")
+	if captured_image_names.has(name) or FileAccess.file_exists(image_path):
+		_require(false, name + ": refusing to overwrite an original captured PNG")
+		return false
 	await RenderingServer.frame_post_draw
 	var picture: Image = root.get_texture().get_image()
 	_require(not picture.is_empty(), name + ": rendered framebuffer is available")
 	if not picture.is_empty():
-		var saved: bool = picture.save_png(output.path_join(name + ".png")) == OK
+		var saved: bool = picture.save_png(image_path) == OK
 		_require(saved, name + ": image saved")
 		if not saved:
 			return false
+		captured_image_names[name] = true
 		var facts: Dictionary = {
 			"image": name + ".png", "track": game.track_id,
 			"simulated_elapsed": game.elapsed, "road_distance": game.previous_road_distance,
@@ -816,12 +905,16 @@ func _video_frame_to(directory: String, index: int) -> bool:
 	await process_frame
 	if DisplayServer.get_name() == "headless":
 		return false
+	var image_path: String = directory.path_join("frame_%06d.jpg" % index)
+	if FileAccess.file_exists(image_path):
+		_require(false, image_path + ": refusing to overwrite an original captured video frame")
+		return false
 	await RenderingServer.frame_post_draw
 	var picture: Image = root.get_texture().get_image()
 	_require(not picture.is_empty(), "Video frame %d: rendered framebuffer is available" % index)
 	if picture.is_empty():
 		return false
-	var saved: bool = picture.save_jpg(directory.path_join("frame_%06d.jpg" % index), 0.90) == OK
+	var saved: bool = picture.save_jpg(image_path, 0.90) == OK
 	_require(saved, "Video frame %d: image saved in %s" % [index, directory])
 	return saved
 

@@ -1,0 +1,120 @@
+{
+  "schema": "lumo-independent-surface-ci-verification-v1",
+  "head": "61fd663402131e8674011633989c90b90026e5f5",
+  "branch": "diag/r03-comet-clearance-20261129",
+  "workflow_run": 46312777917,
+  "job": 141502733116,
+  "job_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46312777917/job/141502733116",
+  "status": "NAMED_SUITES_PASS_COMBINED_JOB_FAIL",
+  "combined_test_count": 62,
+  "combined_failures": 1,
+  "combined_failure": {
+    "test": "FAIL: test_planar_interior_reduction_is_exact_and_real_export_keeps_original_endpoints (test_meshy_far_clearance.FarClearanceTests.test_planar_interior_reduction_is_exact_and_real_export_keeps_original_endpoints)",
+    "assertion": "AssertionError: 8.940698847936801e-08 not less than or equal to 1e-12"
+  },
+  "named_suites": [
+    {
+      "suite": "test_meshy_surface_contract",
+      "tests": 19,
+      "failures": 0,
+      "all_results_individually_passed": true
+    },
+    {
+      "suite": "test_driver_clearance_export",
+      "tests": 20,
+      "failures": 0,
+      "all_results_individually_passed": true
+    },
+    {
+      "suite": "test_gltf_geometry_writer",
+      "tests": 5,
+      "failures": 0,
+      "all_results_individually_passed": true
+    },
+    {
+      "suite": "test_meshy_surface_clearance",
+      "tests": 8,
+      "failures": 0,
+      "all_results_individually_passed": true
+    }
+  ],
+  "independent_contract_cases_passed": 39,
+  "writer_cases_passed": 5,
+  "builder_cases_passed": 8,
+  "source_binding": "Freshly fetched remote directory metadata at the exact checked-out CI commit; every listed Git blob matches the supplied candidate/dependency.",
+  "source_files": [
+    {
+      "path": "tools/lumo_kart_art/review/verify_meshy_surface_clearance.py",
+      "expected_blob": "8514f411c9fbf0c8dc5d8bbcdaf8afc3cf3d57e6",
+      "actual_blob": "8514f411c9fbf0c8dc5d8bbcdaf8afc3cf3d57e6",
+      "matched": true,
+      "type": "file",
+      "bytes": 27290
+    },
+    {
+      "path": "tools/lumo_kart_art/review/test_meshy_surface_contract.py",
+      "expected_blob": "b2e4d97e7aa6828788402446c88e9734075db53b",
+      "actual_blob": "b2e4d97e7aa6828788402446c88e9734075db53b",
+      "matched": true,
+      "type": "file",
+      "bytes": 9516
+    },
+    {
+      "path": "tools/lumo_kart_art/review/verify_driver_clearance_export.py",
+      "expected_blob": "9f8807030c4bf48a86912e4d9432ffb04402b92b",
+      "actual_blob": "9f8807030c4bf48a86912e4d9432ffb04402b92b",
+      "matched": true,
+      "type": "file",
+      "bytes": 34354
+    },
+    {
+      "path": "tools/lumo_kart_art/review/test_driver_clearance_export.py",
+      "expected_blob": "b9396a43d9172210b0cc5ce115e92e1343994368",
+      "actual_blob": "b9396a43d9172210b0cc5ce115e92e1343994368",
+      "matched": true,
+      "type": "file",
+      "bytes": 21488
+    },
+    {
+      "path": "tools/lumo_kart_art/review/gltf_mesh_geometry.py",
+      "expected_blob": "dbae7e51a861e0ee1a8713601b9d482ec8393a41",
+      "actual_blob": "dbae7e51a861e0ee1a8713601b9d482ec8393a41",
+      "matched": true,
+      "type": "file",
+      "bytes": 8888
+    },
+    {
+      "path": "tools/lumo_kart_art/review/test_gltf_geometry_writer.py",
+      "expected_blob": "c1ed9fd94cf7c3c09e49229735398c8f2c6906a7",
+      "actual_blob": "c1ed9fd94cf7c3c09e49229735398c8f2c6906a7",
+      "matched": true,
+      "type": "file",
+      "bytes": 5603
+    },
+    {
+      "path": "tools/lumo_kart_art/review/meshy_surface_clearance.py",
+      "expected_blob": "64c850b30ecad7d7c1dffb8e9ef6e1ea126bd250",
+      "actual_blob": "64c850b30ecad7d7c1dffb8e9ef6e1ea126bd250",
+      "matched": true,
+      "type": "file",
+      "bytes": 17634
+    },
+    {
+      "path": "tools/lumo_kart_art/review/test_meshy_surface_clearance.py",
+      "expected_blob": "ae379e849ad025ea1b3066d5d767d5f6920822a8",
+      "actual_blob": "ae379e849ad025ea1b3066d5d767d5f6920822a8",
+      "matched": true,
+      "type": "file",
+      "bytes": 7867
+    }
+  ],
+  "log_kind": "Unmodified source-commit lines and continuous test-output excerpt from the original fetched GitHub job log; combined failure retained.",
+  "actual_comet_18_case_probe": "PENDING: this failed combined fixture gate prevented the subsequent production candidate generation/probe.",
+  "complete_fleet_acceptance": false,
+  "runtime_acceptance": false,
+  "limits": [
+    "Fixtures and contract tests do not establish the real frozen Comet source passes the final complete-rim derivation.",
+    "The near-only diagnostic must remain PARTIAL/exit2 even when all18 selected cases pass.",
+    "Authored, Showroom detail and far LOD retain their strict closure gates; 1026 complete keys unchanged."
+  ]
+}

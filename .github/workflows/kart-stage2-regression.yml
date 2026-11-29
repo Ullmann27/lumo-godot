@@ -1,6 +1,8 @@
 name: Verify Lumo Kart Stage 2
 
 on:
+  push:
+    branches: [integration/lumo-four-chat-zero-20261129]
   pull_request:
     paths:
       - .github/workflows/kart-stage2-regression.yml

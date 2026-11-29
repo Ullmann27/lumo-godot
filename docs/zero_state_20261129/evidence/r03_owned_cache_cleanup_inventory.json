@@ -1,0 +1,2151 @@
+{
+  "scope": "Only this agent's regenerable shader caches and exact duplicate of the retained frozen v2; pinned R03 archive, all screenshots/logs and other threads untouched.",
+  "files": [
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/index",
+      "bytes": 1310728,
+      "sha256": "849ac96754f860e63e235dc23da79f040f26835ecec204769ba8d57441b314e2",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/marker",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part49/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "7fb846ae80c1c2e8e79adfd6eb4f90c29339e86c23ef8d0d5d9aa47fd409be6d",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part49/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "7fb846ae80c1c2e8e79adfd6eb4f90c29339e86c23ef8d0d5d9aa47fd409be6d",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part48/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "ef2061f574a985ea257095789a45b6690a3cb09481001fb11ef7a3118cf27fd2",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part48/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "ef2061f574a985ea257095789a45b6690a3cb09481001fb11ef7a3118cf27fd2",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part47/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "e78d9a1c27c06347334f2389475afcebd5b7cc801dd18cd09c96a17d3df604ac",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part47/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "e78d9a1c27c06347334f2389475afcebd5b7cc801dd18cd09c96a17d3df604ac",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part46/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "3a7bb151e27c9952712c2bc8bce0f14cea9416e69e8a53d0d9feb09ad6683fef",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part46/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "3a7bb151e27c9952712c2bc8bce0f14cea9416e69e8a53d0d9feb09ad6683fef",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part45/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "f11b1e54e79091d6d9bd5b55b06d5fe86df2e1b0cabddee23e76b6ac96f080e1",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part45/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "f11b1e54e79091d6d9bd5b55b06d5fe86df2e1b0cabddee23e76b6ac96f080e1",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part44/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "40ff8126acef0dc3e19bba5ede0dfffbbcaa41b6c2409cca6cfde7b561c14a81",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part44/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "40ff8126acef0dc3e19bba5ede0dfffbbcaa41b6c2409cca6cfde7b561c14a81",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part43/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "bf05241843e6205ac72efe36086e1028d499e983422569fda1ca0108116bfa64",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part43/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "bf05241843e6205ac72efe36086e1028d499e983422569fda1ca0108116bfa64",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part42/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "7da6945c4e7d4ed889c4eb6502802a666f3448d21d93647b340b794e0488ee81",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part42/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "7da6945c4e7d4ed889c4eb6502802a666f3448d21d93647b340b794e0488ee81",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part41/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "949d54e1d8ef400252023c5f9a1454726dd394f1a1d6081bae8c1e70f00e8f4a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part41/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "949d54e1d8ef400252023c5f9a1454726dd394f1a1d6081bae8c1e70f00e8f4a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part40/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "12c78b98247cd59df50c3096cc8e5eb49ac38ccacaebfc5968988af665a50e17",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part40/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "12c78b98247cd59df50c3096cc8e5eb49ac38ccacaebfc5968988af665a50e17",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part39/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "58d71841f23638b3bbb4aea34edc6f51b89dcf0a6e7204fd061e51522a475600",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part39/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "58d71841f23638b3bbb4aea34edc6f51b89dcf0a6e7204fd061e51522a475600",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part38/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "fbb5ec0bc6d7d5659bd1b41e781918c0573fe0b53b10b826717ff85ffa4cc2e3",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part38/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "fbb5ec0bc6d7d5659bd1b41e781918c0573fe0b53b10b826717ff85ffa4cc2e3",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part37/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "e0ebae1d075a3b617ab1faf591500e93d8f6e2e45271b0d2f3024872412f2755",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part37/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "e0ebae1d075a3b617ab1faf591500e93d8f6e2e45271b0d2f3024872412f2755",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part36/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "8cc632e3d1d3cc7176b0ae3d6e8743df50d5e6954c04d56f385dbcb95062f327",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part36/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "8cc632e3d1d3cc7176b0ae3d6e8743df50d5e6954c04d56f385dbcb95062f327",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part35/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "9a4e52ef34a087a2f8fc4d2f26e1ae5e2915715d5e32488eef10f96964f79315",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part35/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "9a4e52ef34a087a2f8fc4d2f26e1ae5e2915715d5e32488eef10f96964f79315",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part34/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "006e63e793a4d0caf69bddef60a38820249458cc27c3812cc89ac89ace957795",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part34/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "006e63e793a4d0caf69bddef60a38820249458cc27c3812cc89ac89ace957795",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part33/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "555470ab62a2cd0b164028a57cc89960f34a2c269a13638f7dde2d8c46e8e3c7",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part33/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "555470ab62a2cd0b164028a57cc89960f34a2c269a13638f7dde2d8c46e8e3c7",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part32/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "69c677b5dad46dcb33415db0d1ab4b76b0edebf1e578cd973df817cd570c9988",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part32/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "69c677b5dad46dcb33415db0d1ab4b76b0edebf1e578cd973df817cd570c9988",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part31/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "72f82294eafb3ea520c3516bcd1ada15b75868a0007d4af43356d7c8fbdd0e55",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part31/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "72f82294eafb3ea520c3516bcd1ada15b75868a0007d4af43356d7c8fbdd0e55",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part30/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "130fce46ea6e7144cf3b525da519ed11be9529c45835e59a06948ae4d7817de9",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part30/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "130fce46ea6e7144cf3b525da519ed11be9529c45835e59a06948ae4d7817de9",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part29/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "25925e73a2ef503a56d9ce79cfe1faea57ca267854c0ea57903d08e428ddcc3c",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part29/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "25925e73a2ef503a56d9ce79cfe1faea57ca267854c0ea57903d08e428ddcc3c",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part28/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "c35691e18609306c18cd56d6da35ee4eecf76c5a41bab3e7f3485586e24e8c90",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part28/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "c35691e18609306c18cd56d6da35ee4eecf76c5a41bab3e7f3485586e24e8c90",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part27/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "2e9ba5cafd0f0934e8f9e84dcd2426f783e95023c6a968bd1d6cf8e7d17b0295",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part27/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "2e9ba5cafd0f0934e8f9e84dcd2426f783e95023c6a968bd1d6cf8e7d17b0295",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part26/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "d8ae9ecc13d4b220e133a7d7abd3443f107dcf8f877366017ca240b724450e31",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part26/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "d8ae9ecc13d4b220e133a7d7abd3443f107dcf8f877366017ca240b724450e31",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part25/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "963a426a3da183b683347eac987afebbc34753f249e31c6d60fdfc0f1dc85671",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part25/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "963a426a3da183b683347eac987afebbc34753f249e31c6d60fdfc0f1dc85671",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part24/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "b32a75258c3aee441e3a804e395e1e90f8757ea922c114b6710d585b64de7739",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part24/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "b32a75258c3aee441e3a804e395e1e90f8757ea922c114b6710d585b64de7739",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part23/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "b8bd57acbfd550c14d77dd8df84469ac5aa45ee3e8677220358cfc6700e311ce",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part23/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "b8bd57acbfd550c14d77dd8df84469ac5aa45ee3e8677220358cfc6700e311ce",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part22/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "a509301d2249130bd76e9855d28d06c248d1440d246d86dfb769345826a4e50c",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part22/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "a509301d2249130bd76e9855d28d06c248d1440d246d86dfb769345826a4e50c",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part21/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "266ec87ff9746f4ea4fd20d87b3e712a59402ce3a627df59190ed69b6f3eafa4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part21/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "266ec87ff9746f4ea4fd20d87b3e712a59402ce3a627df59190ed69b6f3eafa4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part20/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "f0eb9c2634a3d6a02415f34a0497900af87c00fdaa076374d8b88b7e4f3e728f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part20/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "f0eb9c2634a3d6a02415f34a0497900af87c00fdaa076374d8b88b7e4f3e728f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part19/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "498dd683f25806095291b2cf4bcea20b06967e592b010dcba48e39bd58f54690",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part19/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "498dd683f25806095291b2cf4bcea20b06967e592b010dcba48e39bd58f54690",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part18/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "7ba9476eb983889bef6773858b324e4fe599b292fa29164fe0823b167ad5dca8",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part18/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "7ba9476eb983889bef6773858b324e4fe599b292fa29164fe0823b167ad5dca8",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part17/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "64dde1af4db59e534a9dd0641391c0403a4bd0d832984901ea962808fe091f27",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part17/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "64dde1af4db59e534a9dd0641391c0403a4bd0d832984901ea962808fe091f27",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part16/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "d1a14a57f58aa3deffadd452f05708381b49d31e6d53d0385f7896425453e009",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part16/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "d1a14a57f58aa3deffadd452f05708381b49d31e6d53d0385f7896425453e009",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part15/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "16bdf2a105d6e95aa71fa507a7c8ba0369edf3fe4bb5578e08c27c69a40a2c58",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part15/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "16bdf2a105d6e95aa71fa507a7c8ba0369edf3fe4bb5578e08c27c69a40a2c58",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part14/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "04525a4fb8f3d231d5a89a787ed4f200b8c4c9f2b4df96885642d3ac464fcb42",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part14/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "04525a4fb8f3d231d5a89a787ed4f200b8c4c9f2b4df96885642d3ac464fcb42",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part13/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "417ae8d6c57b68568395760be55df806668a1296591ccf9752dc8c2270e15fd0",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part13/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "417ae8d6c57b68568395760be55df806668a1296591ccf9752dc8c2270e15fd0",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part12/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "ef4009909e7455a463b545c730041e233bc12e4f1b25578569e60ee50bc7a572",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part12/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "ef4009909e7455a463b545c730041e233bc12e4f1b25578569e60ee50bc7a572",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part11/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "62a91f69738ae674879bdd1280fd0dd04e425369bc41476c8b324146a306efee",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part11/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "62a91f69738ae674879bdd1280fd0dd04e425369bc41476c8b324146a306efee",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part10/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "39d40af93920ef521e93f9e9aedf52de30dbf306ab9c7a0439a7a56cdb872d46",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part10/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "39d40af93920ef521e93f9e9aedf52de30dbf306ab9c7a0439a7a56cdb872d46",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part9/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "0f08f970ebf81a289bb15f86210b9d8719106595742255ffc99cb0526d9353e6",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part9/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "0f08f970ebf81a289bb15f86210b9d8719106595742255ffc99cb0526d9353e6",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part8/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "c95a0125214bd141ef6732213ebb2e4097af56e81b6666ecfe9c6747b974af5e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part8/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "c95a0125214bd141ef6732213ebb2e4097af56e81b6666ecfe9c6747b974af5e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part7/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "5d58916391936f875b250a863f7a5c1133aa50c631f13eef87434c1e3e45e2b4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part7/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "5d58916391936f875b250a863f7a5c1133aa50c631f13eef87434c1e3e45e2b4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part6/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "03637856e0a4e95e35b69767a18f023124024116729677ad669874375d1bb007",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part6/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "03637856e0a4e95e35b69767a18f023124024116729677ad669874375d1bb007",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part5/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "00e2ae5822a63760c54b0e725d6974a0f121308686c88a3a9e3b2f5a2c3f7e6a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part5/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "00e2ae5822a63760c54b0e725d6974a0f121308686c88a3a9e3b2f5a2c3f7e6a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part4/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "b4ccff6a4e3a5dd86a1af769d0ac441820529454ea2f436061077cadb307295e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part4/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "b4ccff6a4e3a5dd86a1af769d0ac441820529454ea2f436061077cadb307295e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part3/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "eaa06fec0fdc3a986c8ce98783db31e885ef4b466055836ff96a21319d57e7e2",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part3/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "eaa06fec0fdc3a986c8ce98783db31e885ef4b466055836ff96a21319d57e7e2",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part2/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "2657f375097c430dfd6b05b6018ea28bf7346fbbf2eeca0b8ebde59b0d97c8ac",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part2/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "2657f375097c430dfd6b05b6018ea28bf7346fbbf2eeca0b8ebde59b0d97c8ac",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part1/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "8321250d59c2fc08e485e7d9a50e5699fda0b2a9c40d48697090232b4dd484f9",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part1/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "8321250d59c2fc08e485e7d9a50e5699fda0b2a9c40d48697090232b4dd484f9",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part0/mesa_cache.idx",
+      "bytes": 4304,
+      "sha256": "42dd9dcfa10742db4ce676d83254133d2613cfb2d6fd00a17616ef2a30f8961f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/cache/mesa_shader_cache_db/part0/mesa_cache.db",
+      "bytes": 1300473,
+      "sha256": "ef8548a88c2a8a3c1812eb71a5d473002dfd38ba804df62735c400af4e6221d9",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/43d45783219c79fd1cbd0eab4ac6d6e1b3efad92.cache",
+      "bytes": 594030,
+      "sha256": "b92971e96204f8d4266268c0a933b72c9ae4d42c71e4bcfdef0b593dcfb99487",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/dd5bdb9945f82508f6306c93363c41087914bb08.cache",
+      "bytes": 585898,
+      "sha256": "2385e8343280339c12f0642948e6278c403b7f7ec6c98b268d01b9dbfe6d7046",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/84366ed46520476083c6b869fefb772ed1a067ee.cache",
+      "bytes": 585806,
+      "sha256": "287e0ec05e7ccde94c5b34f39502f686d0652bb48a996a801d716bb4ffb814f6",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/7610c7e24170c9ff2ef8d8f3a542d89520b2e49f.cache",
+      "bytes": 581366,
+      "sha256": "c4d606d676e3bd3591b8d91c7d1e3deeacfc27c3ef68827ef316e0889c064810",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/34c2a5e259e3a4e858e3fa56317c18ca02785954.cache",
+      "bytes": 583022,
+      "sha256": "2c4d6c2a56c3581d789e3f9340689765515b9c3c2863cc81cb86bec4cc197da9",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/35d0e8fda4d8ab34e500fb219fa5e8bbf2d47770.cache",
+      "bytes": 584002,
+      "sha256": "6d9de0c5124abffddfdbca483cd3004d0252127c3f5cd0c3db2382a512ebf257",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/4f0e14e32639545d3a044b9b4db87af07bbb13b6.cache",
+      "bytes": 577354,
+      "sha256": "1fc29fd2fb7bdcbc9042c909e265da843704e9423940d0f6a39c2f9f8a3b8996",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/dece577e13c80a54b396bd25898b1e14efe194df.cache",
+      "bytes": 580250,
+      "sha256": "1c256d29aa83fb44133d9bc49462c6d4e267aaa1088ba090b100d71c9a999000",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/bd3ec329b8d412569093905d27cab3f30a500a45.cache",
+      "bytes": 581582,
+      "sha256": "347aba41200bab8442f1222711c8420e7d9b88c795d5b462776d2673bc41121e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/75dbda390b4d6b8d1bba67e8943ace8a4f64f756.cache",
+      "bytes": 576158,
+      "sha256": "27b8d4dc79f9edfb77128102249880e4a183c3f2db8bf13386433c10cfcc9b90",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/f2e328ac8a780a17a0c65e242b0c8bc4fc063f03.cache",
+      "bytes": 575942,
+      "sha256": "214ee597d15ed0ef4fd2694c307668c73e62983420effc36077b5821078f940a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 520008,
+      "sha256": "92eefb26ca4f4ba532ac65f0f236ba7dd936f681d2d1b297b1851f5f1481d3d8",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/FeedShaderGLES3/9c5f15371d9ed62661ff3bb3ecc28f82cb15be9a4be89518b1f6fd8d372fbe4b/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 3837,
+      "sha256": "45f150660aeef3d3f528e7f6f8faa49c02cdfecc683ce7b3f8cdc6137513014f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/PostShaderGLES3/a31034a68aa96e1495d69b387fe1f9198e7da7c39aaca2ae4881120445f14d7a/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 9397,
+      "sha256": "b0747e4d1d2e463cda81e77f91eb06153d56e3e5d5067f7b399425c65cbf14f4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/CopyShaderGLES3/e360dbabe48fbad4409fd02e3794a652b8c7d7778b2d408785702371b1c962c6/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 55106,
+      "sha256": "ed11060f44dfa845f71e1aa05aa345c5535556069573cfc9f65c0ba2f2248972",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-a/data/godot/app_userdata/Lumo 3D/shader_cache/SkeletonShaderGLES3/e42116215ed2a92dea7085176e3b3f1089edcb71a3405ab67073ce8e77114587/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 33141,
+      "sha256": "edb5d650c512c3e4854518a679a950ac57774b9b85722c34f2150cc45bca721f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/index",
+      "bytes": 1310728,
+      "sha256": "849ac96754f860e63e235dc23da79f040f26835ecec204769ba8d57441b314e2",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/marker",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part49/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "12bdac8115a5cceba7efe3fc6c1ca9784737f25da6173b73c5ae2982f24ad163",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part49/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "12bdac8115a5cceba7efe3fc6c1ca9784737f25da6173b73c5ae2982f24ad163",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part48/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "fc664c9c2a626bc0ef471d0c62a4f1eed6633d88e88ab7edbe3e311c2887ba66",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part48/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "fc664c9c2a626bc0ef471d0c62a4f1eed6633d88e88ab7edbe3e311c2887ba66",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part47/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "3db47439777939d63655b5a7894f14086323937519d92cde447188d98f7de0a7",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part47/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "3db47439777939d63655b5a7894f14086323937519d92cde447188d98f7de0a7",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part46/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "a8814f190f39f2d65b585823efa3721683ec2ae68378ded84063d5c4549ecf94",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part46/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "a8814f190f39f2d65b585823efa3721683ec2ae68378ded84063d5c4549ecf94",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part45/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "0887aa5fffdd74911a0fc6c9b3934c4bafe858132de79924612cb3589dd7b9eb",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part45/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "0887aa5fffdd74911a0fc6c9b3934c4bafe858132de79924612cb3589dd7b9eb",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part44/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "21e0f1f01de8e2e4d8baaf0bb9899f327905a258ec7ebb0f4a562b0bfa494971",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part44/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "21e0f1f01de8e2e4d8baaf0bb9899f327905a258ec7ebb0f4a562b0bfa494971",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part43/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "39d76f1adccf5029051ccf9dbc4e03889984cd17db7db0567382a1129793afc2",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part43/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "39d76f1adccf5029051ccf9dbc4e03889984cd17db7db0567382a1129793afc2",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part42/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "7a562cbb3a99c1db48ce47b8b89bb287569223f96f2a6aa19a4e093b674e402a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part42/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "7a562cbb3a99c1db48ce47b8b89bb287569223f96f2a6aa19a4e093b674e402a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part41/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "83d835e7d07ed0a9d44a4873ebbb0bd7e3df655e718a13e1e73855b6fa7c06e8",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part41/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "83d835e7d07ed0a9d44a4873ebbb0bd7e3df655e718a13e1e73855b6fa7c06e8",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part40/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "ec2fe0cafa3ecd3910b31e4aae4f130d1465e8285719aca9c4c0078ea853cc2b",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part40/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "ec2fe0cafa3ecd3910b31e4aae4f130d1465e8285719aca9c4c0078ea853cc2b",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part39/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "bbd915b1f09565f8b0b51c552c5617b3d01403f18966669cbe713324387e97b7",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part39/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "bbd915b1f09565f8b0b51c552c5617b3d01403f18966669cbe713324387e97b7",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part38/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "f5adaf9915f7c4e7b186d01186d1f6b515cc86d013a5335b633545375761208d",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part38/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "f5adaf9915f7c4e7b186d01186d1f6b515cc86d013a5335b633545375761208d",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part37/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "a0070409ff6fc709dd3ff28d17713d5253fef5c3a7c6ba09dff3a64aca0c63b4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part37/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "a0070409ff6fc709dd3ff28d17713d5253fef5c3a7c6ba09dff3a64aca0c63b4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part36/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "2a55c44c2c2a615a9cc2af3f116da7e057564de7d96136c28c05d3a57c082545",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part36/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "2a55c44c2c2a615a9cc2af3f116da7e057564de7d96136c28c05d3a57c082545",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part35/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "75769170163961920bb906c5be8139097384d519804d86c2fccf33206788dd64",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part35/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "75769170163961920bb906c5be8139097384d519804d86c2fccf33206788dd64",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part34/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "9bb0e936b27d35fe63ec665cbbf8fde9af037e800c911aa239deb025be4f5c85",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part34/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "9bb0e936b27d35fe63ec665cbbf8fde9af037e800c911aa239deb025be4f5c85",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part33/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "38a89dc7faaf519ed009d74ac29cdca44d693df20a05cdd4a6601ee94a15b536",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part33/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "38a89dc7faaf519ed009d74ac29cdca44d693df20a05cdd4a6601ee94a15b536",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part32/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "ea6a8271e51455647506e497813d15e21e095c98bc18b4cbc60072b380887b97",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part32/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "ea6a8271e51455647506e497813d15e21e095c98bc18b4cbc60072b380887b97",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part31/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "2a2e34a3aac9338c249a42a40f0813c76beee44b0cf25cce749df6bb4e0a0262",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part31/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "2a2e34a3aac9338c249a42a40f0813c76beee44b0cf25cce749df6bb4e0a0262",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part30/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "c6531dfaa90debb49f4d180d634a6aa58d80e00a2e526543f1b05bfcb996d24f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part30/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "c6531dfaa90debb49f4d180d634a6aa58d80e00a2e526543f1b05bfcb996d24f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part29/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "dfe2a8ab6edcf7b345a92b837c486b2b7c3e57878e02cd48ba44454b592bdae3",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part29/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "dfe2a8ab6edcf7b345a92b837c486b2b7c3e57878e02cd48ba44454b592bdae3",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part28/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "723790cd75ceb656a2cda9a82579fdc7954b056f7e186264b9b4d2e9670fb0fc",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part28/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "723790cd75ceb656a2cda9a82579fdc7954b056f7e186264b9b4d2e9670fb0fc",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part27/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "2889464091dea7d509b1bc8209e8aea05eb0ddb215d5c03e24ccc72489993350",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part27/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "2889464091dea7d509b1bc8209e8aea05eb0ddb215d5c03e24ccc72489993350",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part26/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "ab404b2a2228a9c7a501cc02984b49704837161f7c4eca0e7f614ce0c7f6c16f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part26/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "ab404b2a2228a9c7a501cc02984b49704837161f7c4eca0e7f614ce0c7f6c16f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part25/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "cd1db0c0c3d41c8f57c280910485c24b27f58e037a3040a433d002bc5c58a973",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part25/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "cd1db0c0c3d41c8f57c280910485c24b27f58e037a3040a433d002bc5c58a973",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part24/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "21b335847b08a06d37324786828b2e62c58c7cece4a0f189613d637262e05751",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part24/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "21b335847b08a06d37324786828b2e62c58c7cece4a0f189613d637262e05751",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part23/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "178d7ab58c65abf4be6fd056f2ec9e42e75fc47f0b0c1e99607639437842c6b3",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part23/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "178d7ab58c65abf4be6fd056f2ec9e42e75fc47f0b0c1e99607639437842c6b3",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part22/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "5335f417a89e3474c03b67123c5b8b3cd6f11dbb086ef42dae74d63aa3e224c9",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part22/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "5335f417a89e3474c03b67123c5b8b3cd6f11dbb086ef42dae74d63aa3e224c9",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part21/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "cbecca7050a0f49627163c877f27d4398c1da3cf7681eb144a2ba5eff4a8dda4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part21/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "cbecca7050a0f49627163c877f27d4398c1da3cf7681eb144a2ba5eff4a8dda4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part20/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "dc9f265f3c080df2b89f103368b0b593472cdca8ddd93a167b4234da893e5b5e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part20/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "dc9f265f3c080df2b89f103368b0b593472cdca8ddd93a167b4234da893e5b5e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part19/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "3b945597e72e1dbaa8dcf25d66f91cd922c43665e87f4c81940cca944939af18",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part19/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "3b945597e72e1dbaa8dcf25d66f91cd922c43665e87f4c81940cca944939af18",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part18/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "6b73c4acb15615c06706869c4061c496ab06b52efc0c20c43be5e68a0f467ef8",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part18/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "6b73c4acb15615c06706869c4061c496ab06b52efc0c20c43be5e68a0f467ef8",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part17/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "ca431efb8875cebca01bee2b9fe14ddc3e5f14f2cb514fe0421691714d0087bb",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part17/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "ca431efb8875cebca01bee2b9fe14ddc3e5f14f2cb514fe0421691714d0087bb",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part16/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "fd45fd34ca808aabbd4d15a8c171590bc536ab517dfb362f15fc7f7d12418a11",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part16/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "fd45fd34ca808aabbd4d15a8c171590bc536ab517dfb362f15fc7f7d12418a11",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part15/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "652b44085527849182e6acc466ff682851ac7d59482ce94b3511717aa8ab34cf",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part15/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "652b44085527849182e6acc466ff682851ac7d59482ce94b3511717aa8ab34cf",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part14/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "a9bb4a15df7cce57f875f6178b7c8e296866eafd0b33fc8f37821e1c3e3bec81",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part14/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "a9bb4a15df7cce57f875f6178b7c8e296866eafd0b33fc8f37821e1c3e3bec81",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part13/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "f53f2cd6ee42157a8d9c9db905867d10c7926f9f012298d8222f53962d19ba80",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part13/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "f53f2cd6ee42157a8d9c9db905867d10c7926f9f012298d8222f53962d19ba80",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part12/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "b577accf3a95ff899892948689824aa217a8e669fa889e37452c7bd528cf46b6",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part12/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "b577accf3a95ff899892948689824aa217a8e669fa889e37452c7bd528cf46b6",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part11/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "8c698803e1cd299a5b7e3ffd1d4940dc605902055f15725e715d1c60301bd592",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part11/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "8c698803e1cd299a5b7e3ffd1d4940dc605902055f15725e715d1c60301bd592",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part10/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "a37e511ae9d2e165bd871e582da7fe69036b5115c57cc0660ac851dbf4b05d29",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part10/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "a37e511ae9d2e165bd871e582da7fe69036b5115c57cc0660ac851dbf4b05d29",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part9/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "1b9d3e62929d9b62b787c2d2294d2ee314a5c17866b7f63ff8caf786a63c4d7c",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part9/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "1b9d3e62929d9b62b787c2d2294d2ee314a5c17866b7f63ff8caf786a63c4d7c",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part8/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "a496a57df70e356d8c20df543cd2c560dedfd4e972c51f69d36f701cfc54d169",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part8/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "a496a57df70e356d8c20df543cd2c560dedfd4e972c51f69d36f701cfc54d169",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part7/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "e2d78cea54a30443fbd2c54b7d873893fe2afb1a89b75f64ca93bd252da9b1dd",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part7/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "e2d78cea54a30443fbd2c54b7d873893fe2afb1a89b75f64ca93bd252da9b1dd",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part6/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "56e4b3793b4aaa389f21d0993d4c9f950bbd8b6ae25d235af3e115163b30c115",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part6/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "56e4b3793b4aaa389f21d0993d4c9f950bbd8b6ae25d235af3e115163b30c115",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part5/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "ca769166a8682345278e0ac5289fd75b257fac63f2c2c3f2ec82449e9c49ee13",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part5/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "ca769166a8682345278e0ac5289fd75b257fac63f2c2c3f2ec82449e9c49ee13",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part4/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "663d1cabddbdb77994d2feae348eac59152a1f3ededff792122c745909645bc1",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part4/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "663d1cabddbdb77994d2feae348eac59152a1f3ededff792122c745909645bc1",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part3/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "bfd4ed1d23697348f6ad1d283c734883fa67e6cf63ca54be88de9ee92f22fa6e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part3/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "bfd4ed1d23697348f6ad1d283c734883fa67e6cf63ca54be88de9ee92f22fa6e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part2/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "4cc3c2c1bdc7167ff3c7eed975e953660ad3b28b1259cb717025cce123d8e10c",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part2/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "4cc3c2c1bdc7167ff3c7eed975e953660ad3b28b1259cb717025cce123d8e10c",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part1/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "e09ecbc8de831b73346629841862fd40a96e1c9ef3e15d193cc1127ec9f9f244",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part1/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "e09ecbc8de831b73346629841862fd40a96e1c9ef3e15d193cc1127ec9f9f244",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part0/mesa_cache.idx",
+      "bytes": 4304,
+      "sha256": "8f90c707bf285c6c1fb3d174c03fdd2f646dce2ef4c05eea9f4296a8a876ffec",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/cache/mesa_shader_cache_db/part0/mesa_cache.db",
+      "bytes": 1300473,
+      "sha256": "77d6f5bbd87f4d13790b6c908fb366480fba360a0353fc18aec2972a627f3329",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/43d45783219c79fd1cbd0eab4ac6d6e1b3efad92.cache",
+      "bytes": 594030,
+      "sha256": "b92971e96204f8d4266268c0a933b72c9ae4d42c71e4bcfdef0b593dcfb99487",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/dd5bdb9945f82508f6306c93363c41087914bb08.cache",
+      "bytes": 585898,
+      "sha256": "2385e8343280339c12f0642948e6278c403b7f7ec6c98b268d01b9dbfe6d7046",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/84366ed46520476083c6b869fefb772ed1a067ee.cache",
+      "bytes": 585806,
+      "sha256": "287e0ec05e7ccde94c5b34f39502f686d0652bb48a996a801d716bb4ffb814f6",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/7610c7e24170c9ff2ef8d8f3a542d89520b2e49f.cache",
+      "bytes": 581366,
+      "sha256": "c4d606d676e3bd3591b8d91c7d1e3deeacfc27c3ef68827ef316e0889c064810",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/34c2a5e259e3a4e858e3fa56317c18ca02785954.cache",
+      "bytes": 583022,
+      "sha256": "2c4d6c2a56c3581d789e3f9340689765515b9c3c2863cc81cb86bec4cc197da9",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/35d0e8fda4d8ab34e500fb219fa5e8bbf2d47770.cache",
+      "bytes": 584002,
+      "sha256": "6d9de0c5124abffddfdbca483cd3004d0252127c3f5cd0c3db2382a512ebf257",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/4f0e14e32639545d3a044b9b4db87af07bbb13b6.cache",
+      "bytes": 577354,
+      "sha256": "1fc29fd2fb7bdcbc9042c909e265da843704e9423940d0f6a39c2f9f8a3b8996",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/dece577e13c80a54b396bd25898b1e14efe194df.cache",
+      "bytes": 580250,
+      "sha256": "1c256d29aa83fb44133d9bc49462c6d4e267aaa1088ba090b100d71c9a999000",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/bd3ec329b8d412569093905d27cab3f30a500a45.cache",
+      "bytes": 581582,
+      "sha256": "347aba41200bab8442f1222711c8420e7d9b88c795d5b462776d2673bc41121e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/75dbda390b4d6b8d1bba67e8943ace8a4f64f756.cache",
+      "bytes": 576158,
+      "sha256": "27b8d4dc79f9edfb77128102249880e4a183c3f2db8bf13386433c10cfcc9b90",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/f2e328ac8a780a17a0c65e242b0c8bc4fc063f03.cache",
+      "bytes": 575942,
+      "sha256": "214ee597d15ed0ef4fd2694c307668c73e62983420effc36077b5821078f940a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 520008,
+      "sha256": "92eefb26ca4f4ba532ac65f0f236ba7dd936f681d2d1b297b1851f5f1481d3d8",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/FeedShaderGLES3/9c5f15371d9ed62661ff3bb3ecc28f82cb15be9a4be89518b1f6fd8d372fbe4b/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 3837,
+      "sha256": "45f150660aeef3d3f528e7f6f8faa49c02cdfecc683ce7b3f8cdc6137513014f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/PostShaderGLES3/a31034a68aa96e1495d69b387fe1f9198e7da7c39aaca2ae4881120445f14d7a/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 9397,
+      "sha256": "b0747e4d1d2e463cda81e77f91eb06153d56e3e5d5067f7b399425c65cbf14f4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/CopyShaderGLES3/e360dbabe48fbad4409fd02e3794a652b8c7d7778b2d408785702371b1c962c6/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 55106,
+      "sha256": "ed11060f44dfa845f71e1aa05aa345c5535556069573cfc9f65c0ba2f2248972",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-r03/data/godot/app_userdata/Lumo 3D/shader_cache/SkeletonShaderGLES3/e42116215ed2a92dea7085176e3b3f1089edcb71a3405ab67073ce8e77114587/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 33141,
+      "sha256": "edb5d650c512c3e4854518a679a950ac57774b9b85722c34f2150cc45bca721f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/index",
+      "bytes": 1310728,
+      "sha256": "849ac96754f860e63e235dc23da79f040f26835ecec204769ba8d57441b314e2",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/marker",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part49/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "b62d60d503f6b59332357105d2fd8ca2f638b608a55bb6c9ccd69fa4f61c2074",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part49/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "b62d60d503f6b59332357105d2fd8ca2f638b608a55bb6c9ccd69fa4f61c2074",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part48/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "300e23dc3d26b8fd3412c50d3a039dce6815f9d61fb703c02407ddd820aa4d63",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part48/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "300e23dc3d26b8fd3412c50d3a039dce6815f9d61fb703c02407ddd820aa4d63",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part47/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "af02d150cccfa08d22500fb5c3965ac3656f71a38c57ee9ab25f377b51a7067d",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part47/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "af02d150cccfa08d22500fb5c3965ac3656f71a38c57ee9ab25f377b51a7067d",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part46/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "9af4a00fad73f8ddc50c60dd47a1ed661e270c5af2f5c1ceef144ebd3dbd040e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part46/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "9af4a00fad73f8ddc50c60dd47a1ed661e270c5af2f5c1ceef144ebd3dbd040e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part45/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "c21ddc542bc20902b7ff6f3a72e03ff599f0b5803b2f456692c494e0fa471090",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part45/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "c21ddc542bc20902b7ff6f3a72e03ff599f0b5803b2f456692c494e0fa471090",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part44/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "57ccc0c4532e867c0f371dfaedef81d97ba2ca6b970ca5cc6904f111b50512ef",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part44/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "57ccc0c4532e867c0f371dfaedef81d97ba2ca6b970ca5cc6904f111b50512ef",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part43/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "17b81a5afa4fdaf5f73fa40c823c4ad330db837571c7672c8e2596c9bb3a3909",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part43/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "17b81a5afa4fdaf5f73fa40c823c4ad330db837571c7672c8e2596c9bb3a3909",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part42/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "9188026638705dd58641d636f82a0e11491a8e43c5dd1925d79b1dedf6ac667d",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part42/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "9188026638705dd58641d636f82a0e11491a8e43c5dd1925d79b1dedf6ac667d",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part41/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "d8b52a54680312129d9df1c88fc57ef7dfb1a919495e0290e7777bc960923fa2",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part41/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "d8b52a54680312129d9df1c88fc57ef7dfb1a919495e0290e7777bc960923fa2",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part40/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "3b58d725f78515587398b8ceb5c9c3d1b41008e4c0fc55fd5ab115cfb3285760",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part40/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "3b58d725f78515587398b8ceb5c9c3d1b41008e4c0fc55fd5ab115cfb3285760",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part39/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "748c8d032231d2844eb99040e74cd515ff6b734a690dde31c85540e60c57f74e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part39/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "748c8d032231d2844eb99040e74cd515ff6b734a690dde31c85540e60c57f74e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part38/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "d5e07792d7f8544997c9d5d13bead01fe1e5f7acf85b633e302401d81e23ec9a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part38/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "d5e07792d7f8544997c9d5d13bead01fe1e5f7acf85b633e302401d81e23ec9a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part37/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "dcb7bd4ee855f3c1a4f5dd3a80a988b346bea0ca78c8303b452292a40b16687a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part37/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "dcb7bd4ee855f3c1a4f5dd3a80a988b346bea0ca78c8303b452292a40b16687a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part36/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "8e81efdd69d40b7938ff9cd7115f0b836550aeb0529ea7aa99223d725d4993d8",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part36/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "8e81efdd69d40b7938ff9cd7115f0b836550aeb0529ea7aa99223d725d4993d8",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part35/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "16c6fb1ca8e7d5886230cab2b1ff08ce35f4d5c8d63b1bcb6dd076895db47469",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part35/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "16c6fb1ca8e7d5886230cab2b1ff08ce35f4d5c8d63b1bcb6dd076895db47469",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part34/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "ee4a004faa2686be2a72ca60b233aef5cd79ab1e739fd7cbb3fab9e9ed115931",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part34/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "ee4a004faa2686be2a72ca60b233aef5cd79ab1e739fd7cbb3fab9e9ed115931",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part33/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "ca1df5403cf5fee7fc0763a3c02717173af55f488d36adfcba3fdd28faa15911",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part33/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "ca1df5403cf5fee7fc0763a3c02717173af55f488d36adfcba3fdd28faa15911",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part32/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "668f2452b4aeb78253e31c6c49e97ed15ed7ab8db8dc001c7ccac26c8e782828",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part32/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "668f2452b4aeb78253e31c6c49e97ed15ed7ab8db8dc001c7ccac26c8e782828",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part31/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "dd768f56fb9a02bfc0538dcf9140dfff903d7893a1d992f20e5b7c540a960d3b",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part31/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "dd768f56fb9a02bfc0538dcf9140dfff903d7893a1d992f20e5b7c540a960d3b",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part30/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "1a30dbf56aac1f1ef8b8f185f84fd6b08ad7c719a48b32ffb1162a303b4373b0",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part30/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "1a30dbf56aac1f1ef8b8f185f84fd6b08ad7c719a48b32ffb1162a303b4373b0",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part29/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "38ab23f841549360ac072a1228bd29207480987203b5248a331c0dc36a03810f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part29/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "38ab23f841549360ac072a1228bd29207480987203b5248a331c0dc36a03810f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part28/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "cccc821c6df5d2dc947aff4053155f79460f51425529f0413510382d10ec108f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part28/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "cccc821c6df5d2dc947aff4053155f79460f51425529f0413510382d10ec108f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part27/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "5c840351b3b8cd18057e805e63454e7ff1ad057ccb2fd01e9f181b4bc01f19f6",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part27/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "5c840351b3b8cd18057e805e63454e7ff1ad057ccb2fd01e9f181b4bc01f19f6",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part26/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "acd8a73fab525c62a2831c306b112582617a0140de59a16caf2786b080954cd6",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part26/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "acd8a73fab525c62a2831c306b112582617a0140de59a16caf2786b080954cd6",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part25/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "6da0346d6916667e67daca2386d8a813818a6238e488bd7db15e0854f11df1b7",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part25/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "6da0346d6916667e67daca2386d8a813818a6238e488bd7db15e0854f11df1b7",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part24/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "b893cdcef7a12787ce8ffb703238837e6fc7fcad1f974b78eb3e92eb6f72e2e4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part24/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "b893cdcef7a12787ce8ffb703238837e6fc7fcad1f974b78eb3e92eb6f72e2e4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part23/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "d86c663d483bfc181eb36c4d15f002c65615ffc2a83e6bd7c9e7ae04bef705ec",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part23/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "d86c663d483bfc181eb36c4d15f002c65615ffc2a83e6bd7c9e7ae04bef705ec",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part22/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "7a14ea5a50b3c41a3874c1e3e9a0e2fea213bfc8d1ed46dd7d5b40eeb43366fc",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part22/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "7a14ea5a50b3c41a3874c1e3e9a0e2fea213bfc8d1ed46dd7d5b40eeb43366fc",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part21/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "3358bd854790b3221186c354fd3de08ef0b60806b75f4d6dea9087e9d9c702e3",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part21/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "3358bd854790b3221186c354fd3de08ef0b60806b75f4d6dea9087e9d9c702e3",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part20/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "e291db86486ae73bccdfaf248da7a2a0538fbe1fbb62085111bce0c19fffb2d4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part20/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "e291db86486ae73bccdfaf248da7a2a0538fbe1fbb62085111bce0c19fffb2d4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part19/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "023292dfc5460e39221465d724fa337725d93185ddaf7ac0a4a1cb47a86fcdc7",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part19/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "023292dfc5460e39221465d724fa337725d93185ddaf7ac0a4a1cb47a86fcdc7",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part18/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "b1849cb4f6e9a7f2b12a4580ba993d374a6ca913ddd21aa55b695568a061ab6e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part18/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "b1849cb4f6e9a7f2b12a4580ba993d374a6ca913ddd21aa55b695568a061ab6e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part17/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "65102257b6818e81126fa50ef10cbf8dbed930f9bf2cc136faa622aa450c5f16",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part17/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "65102257b6818e81126fa50ef10cbf8dbed930f9bf2cc136faa622aa450c5f16",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part16/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "26f87e3237ad35ffacb1a723a332b6f2ab0949b5145ba99bd10210999975b477",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part16/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "26f87e3237ad35ffacb1a723a332b6f2ab0949b5145ba99bd10210999975b477",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part15/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "0eb6e5588bf665a59757ac721ddcff88b73c6e63c3a1925ab7d37769d5abe803",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part15/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "0eb6e5588bf665a59757ac721ddcff88b73c6e63c3a1925ab7d37769d5abe803",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part14/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "84540e6e313e1f81066c0633ccea9e6b6871bc4bbc1675f586eca2b2128e8192",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part14/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "84540e6e313e1f81066c0633ccea9e6b6871bc4bbc1675f586eca2b2128e8192",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part13/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "b6220cf729d3aa4cfedb68d1932c9ac851da9ab28735149452d9a53c58fe8df6",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part13/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "b6220cf729d3aa4cfedb68d1932c9ac851da9ab28735149452d9a53c58fe8df6",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part12/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "3362686290b99168feba88fd888ccb4b6196d50f0ef986c23d3a464c2955e42d",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part12/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "3362686290b99168feba88fd888ccb4b6196d50f0ef986c23d3a464c2955e42d",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part11/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "9499eccb72dc9232e31adbb91e9db46a47b584b73f2cb0e8f2b26a13f75fed82",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part11/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "9499eccb72dc9232e31adbb91e9db46a47b584b73f2cb0e8f2b26a13f75fed82",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part10/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "31b1f5cdd8e91c3c067bca4175940cba4632cff66518ed8a2735ca0127609402",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part10/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "31b1f5cdd8e91c3c067bca4175940cba4632cff66518ed8a2735ca0127609402",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part9/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "770a5e303605f00d1ba92cb6080b2d55819224fb1d0a2f8d81ffa3c38c747fbe",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part9/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "770a5e303605f00d1ba92cb6080b2d55819224fb1d0a2f8d81ffa3c38c747fbe",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part8/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "38ade763f51abe9ff137875951a2960d6d78e77ea8fa0c1cd49af3857d98ea2f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part8/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "38ade763f51abe9ff137875951a2960d6d78e77ea8fa0c1cd49af3857d98ea2f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part7/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "d716c9688785c2684abeab7cd9b8b36f086a6037e9eecc39d58060491e49496d",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part7/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "d716c9688785c2684abeab7cd9b8b36f086a6037e9eecc39d58060491e49496d",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part6/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "4599d91e13ab94501c50fa010619a0c771e32793bd92ea4d5959654cdacb459b",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part6/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "4599d91e13ab94501c50fa010619a0c771e32793bd92ea4d5959654cdacb459b",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part5/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "03d620429ddf7995dbc5433545f9b0b830b1dc9642231c92234137b7a31e7d4a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part5/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "03d620429ddf7995dbc5433545f9b0b830b1dc9642231c92234137b7a31e7d4a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part4/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "7ba8dea55eee74a85dd2a7aded3f955277c2c942f53979edc46bc2a8bc56f593",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part4/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "7ba8dea55eee74a85dd2a7aded3f955277c2c942f53979edc46bc2a8bc56f593",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part3/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "2970f73595481cd88a6fe6ed688b4a4e26293d35866ce4c7a08e8d3fb0d3f4c4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part3/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "2970f73595481cd88a6fe6ed688b4a4e26293d35866ce4c7a08e8d3fb0d3f4c4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part2/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "adc75460b4347642a547915d3976a3b86df87e9eb8093018ac9745f0f0c8862f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part2/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "adc75460b4347642a547915d3976a3b86df87e9eb8093018ac9745f0f0c8862f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part1/mesa_cache.idx",
+      "bytes": 20,
+      "sha256": "0bcd184b35221e7aed55435fc122e86e16e728ee86d1b99b1862ba9c1b336194",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part1/mesa_cache.db",
+      "bytes": 20,
+      "sha256": "0bcd184b35221e7aed55435fc122e86e16e728ee86d1b99b1862ba9c1b336194",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part0/mesa_cache.idx",
+      "bytes": 4304,
+      "sha256": "5b179e728dd0419d070be187aebce235fb83011e438696f6f22842bc04ff3c58",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/cache/mesa_shader_cache_db/part0/mesa_cache.db",
+      "bytes": 1300473,
+      "sha256": "e3647ef893af7c40f92503fc3fa8003f741063fbead82b9d120a35749f9b3c90",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/43d45783219c79fd1cbd0eab4ac6d6e1b3efad92.cache",
+      "bytes": 594030,
+      "sha256": "b92971e96204f8d4266268c0a933b72c9ae4d42c71e4bcfdef0b593dcfb99487",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/dd5bdb9945f82508f6306c93363c41087914bb08.cache",
+      "bytes": 585898,
+      "sha256": "2385e8343280339c12f0642948e6278c403b7f7ec6c98b268d01b9dbfe6d7046",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/84366ed46520476083c6b869fefb772ed1a067ee.cache",
+      "bytes": 585806,
+      "sha256": "287e0ec05e7ccde94c5b34f39502f686d0652bb48a996a801d716bb4ffb814f6",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/7610c7e24170c9ff2ef8d8f3a542d89520b2e49f.cache",
+      "bytes": 581366,
+      "sha256": "c4d606d676e3bd3591b8d91c7d1e3deeacfc27c3ef68827ef316e0889c064810",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/34c2a5e259e3a4e858e3fa56317c18ca02785954.cache",
+      "bytes": 583022,
+      "sha256": "2c4d6c2a56c3581d789e3f9340689765515b9c3c2863cc81cb86bec4cc197da9",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/35d0e8fda4d8ab34e500fb219fa5e8bbf2d47770.cache",
+      "bytes": 584002,
+      "sha256": "6d9de0c5124abffddfdbca483cd3004d0252127c3f5cd0c3db2382a512ebf257",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/4f0e14e32639545d3a044b9b4db87af07bbb13b6.cache",
+      "bytes": 577354,
+      "sha256": "1fc29fd2fb7bdcbc9042c909e265da843704e9423940d0f6a39c2f9f8a3b8996",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/dece577e13c80a54b396bd25898b1e14efe194df.cache",
+      "bytes": 580250,
+      "sha256": "1c256d29aa83fb44133d9bc49462c6d4e267aaa1088ba090b100d71c9a999000",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/bd3ec329b8d412569093905d27cab3f30a500a45.cache",
+      "bytes": 581582,
+      "sha256": "347aba41200bab8442f1222711c8420e7d9b88c795d5b462776d2673bc41121e",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/75dbda390b4d6b8d1bba67e8943ace8a4f64f756.cache",
+      "bytes": 576158,
+      "sha256": "27b8d4dc79f9edfb77128102249880e4a183c3f2db8bf13386433c10cfcc9b90",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/f2e328ac8a780a17a0c65e242b0c8bc4fc063f03.cache",
+      "bytes": 575942,
+      "sha256": "214ee597d15ed0ef4fd2694c307668c73e62983420effc36077b5821078f940a",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 520008,
+      "sha256": "92eefb26ca4f4ba532ac65f0f236ba7dd936f681d2d1b297b1851f5f1481d3d8",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/FeedShaderGLES3/9c5f15371d9ed62661ff3bb3ecc28f82cb15be9a4be89518b1f6fd8d372fbe4b/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 3837,
+      "sha256": "45f150660aeef3d3f528e7f6f8faa49c02cdfecc683ce7b3f8cdc6137513014f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/PostShaderGLES3/a31034a68aa96e1495d69b387fe1f9198e7da7c39aaca2ae4881120445f14d7a/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 9397,
+      "sha256": "b0747e4d1d2e463cda81e77f91eb06153d56e3e5d5067f7b399425c65cbf14f4",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/CopyShaderGLES3/e360dbabe48fbad4409fd02e3794a652b8c7d7778b2d408785702371b1c962c6/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 55106,
+      "sha256": "ed11060f44dfa845f71e1aa05aa345c5535556069573cfc9f65c0ba2f2248972",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-comet-render-20261129/run-rim-v2/data/godot/app_userdata/Lumo 3D/shader_cache/SkeletonShaderGLES3/e42116215ed2a92dea7085176e3b3f1089edcb71a3405ab67073ce8e77114587/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 33141,
+      "sha256": "edb5d650c512c3e4854518a679a950ac57774b9b85722c34f2150cc45bca721f",
+      "kind": "regenerable_owned_shader_cache"
+    },
+    {
+      "path": "/tmp/lumo-driver-clearance/r03-rim-comet/assets/kart/production/driver_clearance/surface_probe_report.json",
+      "bytes": 2244,
+      "sha256": "f4e43fbcec84b38955aced4fa6f000dc50852b6b00e847d7570672c3ad322825",
+      "retained_byte_identical_path": "/tmp/lumo-driver-clearance/r03-rim-comet-v2/assets/kart/production/driver_clearance/surface_probe_report.json",
+      "kind": "duplicate_candidate"
+    },
+    {
+      "path": "/tmp/lumo-driver-clearance/r03-rim-comet/assets/kart/production/driver_clearance/meshy/comet.glb",
+      "bytes": 4582848,
+      "sha256": "6a98871de941ea9002afe6473b98b314aafc0b0b492c12a3c54cb3d3398c468e",
+      "retained_byte_identical_path": "/tmp/lumo-driver-clearance/r03-rim-comet-v2/assets/kart/production/driver_clearance/meshy/comet.glb",
+      "kind": "duplicate_candidate"
+    },
+    {
+      "path": "/tmp/lumo-driver-clearance/r03-rim-comet/assets/kart/production/driver_clearance/fleet/comet.glb",
+      "bytes": 1883248,
+      "sha256": "796be670c297479c878fb2169cb422d8847a843c33de700d5694c3a5eca9db4e",
+      "retained_byte_identical_path": "/tmp/lumo-driver-clearance/r03-rim-comet-v2/assets/kart/production/driver_clearance/fleet/comet.glb",
+      "kind": "duplicate_candidate"
+    }
+  ],
+  "total_bytes": 35401432
+}
