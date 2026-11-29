@@ -2,7 +2,7 @@ name: Lumo Kart deterministic resonance racing gameplay
 on:
   push:
     branches:
-      - review/lumo-kart-import-budgets-20261129
+      - review/lumo-kart-resonance-sync-20261129
       - chatgpt/lumo-racing-skill-resonance-gates-2026-10-18
   pull_request:
     paths:
