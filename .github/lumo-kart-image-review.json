@@ -6,40 +6,40 @@
   "source_head_sha": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
   "selections": [
     {
-      "motif": "legacy_riesengarten_2400_mechanic",
+      "motif": "legacy_winter_sprint_mechanic",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/riesengarten_2400_catalog_mechanic.png"
+      "png": "legacy/winter_sprint_catalog_mechanic.png"
     },
     {
-      "motif": "legacy_sonnenhafen_mechanic",
+      "motif": "legacy_desert_drift_mechanic",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/sonnenhafen_catalog_mechanic.png"
+      "png": "legacy/desert_drift_catalog_mechanic.png"
     },
     {
-      "motif": "legacy_volcano_night_mechanic",
+      "motif": "legacy_zauberwald_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/volcano_night_catalog_mechanic.png"
+      "png": "legacy/zauberwald_catalog_landmark.png"
     },
     {
-      "motif": "legacy_vulkanexpress_3100_mechanic",
+      "motif": "legacy_learning_lab_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/vulkanexpress_3100_catalog_mechanic.png"
+      "png": "legacy/learning_lab_catalog_landmark.png"
     },
     {
-      "motif": "legacy_windwerk_3000_mechanic",
+      "motif": "legacy_galaxy_ringway_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/windwerk_3000_catalog_mechanic.png"
+      "png": "legacy/galaxy_ringway_catalog_landmark.png"
     },
     {
-      "motif": "legacy_wolkensturm_3300_mechanic",
+      "motif": "legacy_crystal_canyon_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/wolkensturm_3300_catalog_mechanic.png"
+      "png": "legacy/crystal_canyon_catalog_landmark.png"
     }
   ]
 }
