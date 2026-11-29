@@ -19,11 +19,13 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - { fixture: mine_81b, file: race }
-          - { fixture: mine_81b, file: world }
-          - { fixture: mine_81b, file: visibility }
-          - { fixture: mine_81b, file: rhythm }
-          - { fixture: mine_81b, file: source }
+          - { fixture: comet_df1, file: before }
+          - { fixture: comet_df1, file: after }
+          - { fixture: comet_df1, file: contract }
+          - { fixture: comet_df1, file: authoring }
+          - { fixture: comet_df1, file: clearance }
+          - { fixture: comet_df1, file: lod }
+          - { fixture: comet_df1, file: visual }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
