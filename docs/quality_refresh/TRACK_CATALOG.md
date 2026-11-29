@@ -42,7 +42,7 @@ Die Namen und vorhandenen Themen stammen aus den integrierten Kurs-/Katalogquell
 | ID / Name | Eigenständiges Erlebnis | Tatsächlicher Quellstand | Noch erforderliche Abnahme |
 |---|---|---|---|
 | `apex_lagune` / Apex-Lagune | Motorsportküste, frühe Haarnadel, Doppelkehren, S-Kurven, Brücke, Wasserfenster, gemeinsame Ring-/Haipassage, Hafen/Galerie/Stadion | Geschlossene 3.559,43-m-Route, zusammenhängendes Deck mit Kollisionsflächen, Stuntdaten, Umgebung und Kameraanker; Parser-/Geometrieprüfung vorhanden | Zwei automatische Runden in r1 belegt; Hafen r2, KI-/Warn-/Fehlerfälle der neuen Revision, Bildabgleich und Zielgerät weiter gesondert prüfen |
-| `tiefenrausch` / Tiefenrausch | Bergwerkseinfahrt, 720°-Abfahrt, Tunnelpräzisionssprung, fahrzeugbezogen ×5, echter Loop und kontrollierte Rückkehr | Geschlossene 6.181,01-m-Hauptkoordinate, separate zwingende physische Looproute, 700-m-Auslauf, Sprungdaten, Höhle/Bergwelt und Kameraanker | 40f370c ist wegen 0 gefahrenen Loops und 162 Rücksetzungen kein Kurs-PASS; Loopkorrektur/Präzisionsmatrix, ×5, KI und Bildvergleich in neuem Snapshot getrennt nachweisen |
+| `tiefenrausch` / Tiefenrausch | Bergwerkseinfahrt, 720°-Abfahrt, Tunnelpräzisionssprung, fahrzeugbezogen ×5, echter Loop und kontrollierte Rückkehr | Geschlossene 6.181,01-m-Hauptkoordinate, separate zwingende physische Looproute, 700-m-Auslauf, Sprungdaten, Höhle/Bergwelt und Kameraanker | 40f370c ist wegen 0 Loops/162 Rücksetzungen ein historischer Fehlstand. 609ba1b belegt zwei Runden/16 Checkpoints, zwei physische Loops, 0 Rücksetzungen/0 Wandkontakte; Weltbewegung erreicht nach endgültiger Rohrechnung 4,99823427×. Grafik, aktuelle Revision und Zielgerät bleiben gesondert offen |
 
 Geometrie-, Abschnitts- und Referenzanalyse: [REFERENCE_PLAN.md](REFERENCE_PLAN.md). Maschinell prüfbare Quell-/Geometriedaten: [course_contract.json](evidence/course_contract.json). Diese Dateien bleiben von aktuellen Fahr-/Performanceberichten getrennt.
 
@@ -115,16 +115,50 @@ Dieser Bildbefund liegt deutlich unter der gewünschten Referenzabnahme. Die dan
 
 [kart_road_surfaces.gd](../../scripts/games/kart_road_surfaces.gd) definiert ein 40 m langes Eisband bei **940–980 m**, seitlich −4,75 bis −0,55 m. Rechts bleibt eine durchgehende Schneespur von 5,95 m. Die erste Warnung steht 120 m vorher, eine Wiederholung 32 m vorher; Cyanpfeile führen zur sicheren rechten Spur. Die zufälligen blau glänzenden Shaderflächen sind auf dieser Strecke abgeschaltet. Sichtbares Eis und geringer Grip entstehen aus demselben tatsächlich angenommenen TrackPiece.
 
-Der zunächst untersuchte Standort bei 360 m wurde verworfen, weil er mit dem vorhandenen Gletschertunnel kollidiert hätte. Für 820–1000 m wurde der echte integrierte Plan geprüft: maximale Längsneigung rund 7,07 %, Richtungsänderung höchstens rund 5,48° pro 10 m, kein Produktionstunnel und keine überlagerte generische Engstelle. Der sonst vorgesehene generische Engpass 905–933 m wird durch die reservierte Eis-Anfahrt verdrängt. Siehe [catalog_mechanics_selected.json](evidence/catalog_mechanics_selected.json).
+Der zunächst untersuchte Standort bei 360 m wurde wegen des vorhandenen Gletschertunnels verworfen. Die Geometriemessung für 820–1000 m ergab maximal rund 7,07 % Längsneigung und 5,48° Richtungsänderung pro 10 m. Der erste Survey erfasste jedoch den zusätzlichen generischen `world.jump` noch nicht: dessen Lippe bei 842,456 m und Ende bei 850,456 m hätten die Eisvorwarnung in einen Flugabschnitt gelegt. Der vollständige Warnbereichstest deckte dies auf. `ROAD_SURFACES.prepare()` ersetzt deshalb ausschließlich bei Winter-Sprint diesen Standard-Expansionssprung durch die explizite Eisentscheidung. Die drei eigenen Schneekuppen, Gletscherspalte und Gletscherbrücke bleiben erhalten. Der generische Engpass 905–933 m wird ebenfalls aus der reservierten Eis-Anfahrt verdrängt. Der alte [Survey](evidence/catalog_mechanics_selected.json) bleibt als entsprechend begrenzte Ausgangsinformation erhalten; die neue tatsächliche World-Prüfung hat die vollständig aufgelöste Platzierung mit den erhaltenen Themenhindernissen bestätigt.
 
-Der Gripfaktor 0,18 reduziert die Geschwindigkeit der Richtungsanpassung, nicht pauschal das Tempo. Spieler und Gegner verwenden denselben zeitbasierten Integrator. Vorsichtige Gegner wählen ab der sichtbaren Vorwarnung Schnee; der Pro-Modus und jeder dritte schnellere Gegner können bewusst die Eislinie nehmen. Sie erhalten keine Gripbefreiung. [surface_grip.json](evidence/surface_grip.json) enthält 58 erfolgreiche Regelprüfungen: identische Kontaktgrenzen und Spieler-/KI-Reaktion, 30/60/120-Hz-Vergleich, Erholung und 200-ms-Schritt. Das sind Physikregeln, noch kein neuer kompletter Eis-Rennlauf und keine Android-Messung.
+Der Gripfaktor 0,18 reduziert die Geschwindigkeit der Richtungsanpassung, nicht pauschal das Tempo. Spieler und Gegner verwenden denselben zeitbasierten Integrator. Vorsichtige Gegner wählen ab der sichtbaren Vorwarnung Schnee; der Pro-Modus und jeder dritte schnellere Gegner können bewusst die Eislinie nehmen. Sie erhalten keine Gripbefreiung. Die [aktuelle Ergebnissicherung](evidence/local_gate_summary_20261129.json) dokumentiert 60 erfolgreiche Regelprüfungen: identische Kontaktgrenzen und Spieler-/KI-Reaktion, 30/60/120-Hz-Vergleich, Erholung und 200-ms-Schritt. Das sind Physikregeln, noch kein neuer kompletter Eis-Rennlauf und keine Android-Messung.
 
 ### Drei vorrangige weitere Fahrproben
 
 | Priorität | Konkrete Lücke | Prüfaufgabe und Grenze des vorhandenen Belegs |
 |---|---|---|
 | 1: Winter-Lesbarkeit und Beherrschbarkeit | Die neue explizite Eisfläche ersetzt zuvor rein optische Zufallsflecken; Regelgleichheit ist belegt, Fahrbarkeit im Verkehr noch nicht. | Beide Spuren mit gleichem Kart, bewusst zu spätes Einlenken, Wiedererlangung der Kontrolle und gleichzeitige Gegnerdurchfahrt in normaler Rennkamera fahren; LOW/HIGH vergleichen. |
-| 2: Dschungelherz-Rhythmus | Acht eigene Kuppen plus zwei generische Sprünge und weitere generische Engstellen können thematische Entscheidungen überdecken. Eine hohe Zahl allein ist kein Qualitätsmerkmal. | Kiri-Passage um 2652–2704 m, generischen Sprung um 2778–2866 m, Engstelle um 2922–2950 m und eigene Kuppe um 3092–3168 m zusammen fahren. Überlappungen anhand wirklicher Warn-/Flug-/Erholungsräume entscheiden; ohne belegten Konflikt keine bestehende Mechanik entfernen. |
+| 2: Dschungelherz-Rhythmus | Belegter Planungskonflikt: Die 88-m-Warnung vor der Engstelle bei 2.922 m lag bei 2.834 m innerhalb des vorherigen generischen Sprung-/Landebereichs 2.778–2.866 m. Die bisherige Reservierung berücksichtigte nur 34 m. | Volle Warnspannen und eigene Themenwarnungen sind nun reserviert. Der gezielte World-Survey erhielt alle acht eigenen Kuppen; zwei generische Zusatzsprünge wichen optionalen Turbofeldern. Anschließende tatsächliche Fahrt durch Kiri-Passage, Warnung, Engstelle und Zielkuppe ist als neuer Snapshot getrennt nötig. |
 | 3: Themenbezogene Tore der klassischen Kurse | Vollrunden-PASS belegt erfolgreiche Navigation, aber nicht die Fairness eines bewusst falsch getimten Tores. | Hafen-Tor, Holo-Lichttor, Tempel-Steintor und Laborroboter jeweils mit gültiger sowie absichtlich ungültiger Anfahrt prüfen; dieselben Zustände müssen Grafik, Ton, Treffer und KI steuern. |
 
 Die übrigen vorhandenen Themenaufgaben bleiben individuelle Prüfgegenstände: Wurzelöffnungen im Zauberwald, Amethyst-Doppelkehre im Canyon, drei Candy-Wellen, Planeten-Doppelkehre, Oasenkurve, Vulkanimpuls, Gartenschlauch/Gießkanne, Windweichen, Expresszug, Wolkenauftrieb und Gezeitenpassage. Sie werden weder durch drei neue Landmarken noch durch den automatischen Zieleinlauf als ausgewogen erklärt.
+
+
+## Kontrollierter Warnbereichsvergleich und aktuelle Kursrevisionen
+
+Der aktuelle strikte Godot-4.6.3-Lauf hat **484 Prüfungen bei 18 real aufgebauten Strecken ohne Fehler** abgeschlossen. Er prüft Warnungen außerhalb tatsächlicher Lücken, Rampen und Flug-/Landeräume, die physische Engstellenbreite sowie den Erhalt der eigenen Themenaufgaben. Winter besitzt im aufgebauten World-Knoten die sichtbare Eisfläche; Spieler und Gegner erhalten dort dieselbe Gripregel, während die sichere Schneespur frei bleibt.
+
+Für die Revisionszuordnung wurden anschließend beide tatsächlichen 18-Strecken-Pläne verglichen. Die Vergleichsbasis ersetzt ausschließlich `kart_course_spectacle.gd` und `track_pieces/kart_track_pieces.gd` durch deren genaue `01810e2`-Fassungen; alle übrigen aktuellen World-Quellen und Assets bleiben gleich. Die Winter-Ersetzung des generischen Expansionssprungs ist bereits in beiden Läufen aktiv und deshalb zusätzlich zu betrachten. Dies ist ein kontrollierter Vergleich der Warnplaner, keine behauptete vollständige Wiederholung des historischen Builds.
+
+| Strecke | Sprungrampen vorher → nachher | Boostfelder vorher → nachher | TrackPieces vorher → nachher | Zusatzaktionen vorher → nachher | Mechanischer Plan geändert |
+|---|---:|---:|---:|---:|---|
+| `sonnenhafen` | 5 → 4 | 4 → 6 | 1 → 1 | 3 → 3 | Ja |
+| `zauberwald` | 5 → 5 | 9 → 9 | 0 → 0 | 2 → 2 | Nein |
+| `bergwelt` | 5 → 4 | 9 → 9 | 1 → 0 | 4 → 2 | Ja |
+| `holo_city` | 5 → 5 | 12 → 9 | 1 → 0 | 4 → 2 | Ja |
+| `crystal_canyon` | 4 → 4 | 12 → 14 | 1 → 0 | 4 → 4 | Ja |
+| `jungle_temple` | 5 → 5 | 13 → 5 | 0 → 0 | 4 → 0 | Ja |
+| `candy_cloud` | 3 → 3 | 12 → 12 | 1 → 1 | 4 → 4 | Ja |
+| `volcano_night` | 4 → 3 | 12 → 12 | 0 → 1 | 4 → 4 | Ja |
+| `winter_sprint` | 4 → 4 | 10 → 8 | 1 → 1 | 2 → 1 | Ja |
+| `galaxy_ringway` | 4 → 4 | 13 → 15 | 1 → 0 | 4 → 4 | Ja |
+| `desert_drift` | 5 → 5 | 12 → 7 | 1 → 0 | 4 → 1 | Ja |
+| `learning_lab` | 4 → 4 | 14 → 11 | 1 → 0 | 4 → 2 | Ja |
+| `jungle_emerald_3600` | 10 → 8 | 9 → 13 | 2 → 2 | 6 → 6 | Ja |
+| `riesengarten_2400` | 2 → 2 | 13 → 13 | 0 → 0 | 3 → 3 | Nein |
+| `windwerk_3000` | 4 → 3 | 16 → 18 | 2 → 2 | 5 → 5 | Ja |
+| `vulkanexpress_3100` | 6 → 4 | 19 → 23 | 2 → 2 | 5 → 5 | Ja |
+| `wolkensturm_3300` | 4 → 4 | 26 → 26 | 2 → 2 | 6 → 6 | Ja |
+| `kristallflut_2800` | 3 → 2 | 21 → 27 | 2 → 0 | 5 → 5 | Ja |
+
+Gleiche Zähler bei Candy Cloud und Wolkensturm bedeuten keine unveränderte Position: Dort verschieben sich die tatsächlichen Pläne. Bei allen 18 Strecken bleiben die Anzahl und Identität der eigenen Themenaufgaben und Passagen erhalten. Wirkliche Verlagerungen der Produktions-Tunnelgeometrie wurden nur bei Dschungel-Tempel, Candy Cloud und Desert Drift festgestellt; zusätzliche Unterschiede in anderen Tunnel-Dictionaries betreffen reservierte Bereiche, nicht deren Baupositionen.
+
+Die 16 als geändert ausgewiesenen Strecken brauchen eine neue Kursrevision. Zauberwald und Riesengarten bekommen allein wegen dieser Warnplanung keine neue Geometrierevision. Eine gemeinsame Fahrverhaltensrevision wegen des zeitbasierten Gripintegrators bleibt ein eigener, übergreifender Grund für die Zuordnung von Rekorden. Materialänderungen werden nicht als neuer Kursweg ausgegeben.
+
+Die [gesicherte Ergebnistabelle](evidence/local_gate_summary_20261129.json) enthält Beobachtungen und Quellblobs. Wegen erneuter Trennung der Arbeitsumgebung konnten die vollständigen lokalen Rohberichte noch nicht dauerhaft archiviert werden; die Tabelle ist als übertragener Befund gekennzeichnet. Die älteren vollständigen 40f-Fahrten bleiben historisch gültig, belegen aber weder die neu angeordneten 16 Pläne noch das neue Winter-Gripverhalten. Diese Fassungen brauchen eigene vollständige Fahrproben mit Gegnern, Erfolgs-/Fehlerzuständen und normaler Rennkamera.

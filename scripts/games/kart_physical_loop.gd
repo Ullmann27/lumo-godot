@@ -451,7 +451,7 @@ static func _quad(
 	]
 	# Mesh fronts must agree with the contact normal. This changes no point,
 	# path, contact frame or arc-length integration.
-	var order: Array[int] = [0, 2, 1, 3, 5, 4] if (b - a).cross(c - a).dot(normal_a + normal_b) > 0.0 else [0, 1, 2, 3, 4, 5]
+	var order: Array = [0, 2, 1, 3, 5, 4] if (b - a).cross(c - a).dot(normal_a + normal_b) > 0.0 else [0, 1, 2, 3, 4, 5]
 	for i: int in order:
 		tool.set_normal(normals[i])
 		tool.set_uv(uvs[i])

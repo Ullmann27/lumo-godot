@@ -71,7 +71,7 @@ static func _quad(tool: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vect
 	# Godot fronts use clockwise winding. A cull-disabled surface with the
 	# opposite winding is still drawn but receives back-face lighting; this
 	# made the asphalt almost black and produced unstable shadow stripes.
-	var order: Array[int] = [0, 2, 1, 0, 3, 2] if (b - a).cross(c - a).dot(normal) > 0.0 else [0, 1, 2, 0, 2, 3]
+	var order: Array = [0, 2, 1, 0, 3, 2] if (b - a).cross(c - a).dot(normal) > 0.0 else [0, 1, 2, 0, 2, 3]
 	for index: int in order:
 		tool.set_normal(normal)
 		tool.set_uv(uv[index])

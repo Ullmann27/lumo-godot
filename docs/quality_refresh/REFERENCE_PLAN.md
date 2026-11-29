@@ -1,6 +1,6 @@
 # Apex-Lagune und Tiefenrausch – räumlicher Entwurf und Quellenstatus
 
-Stand: 29.11.2026. Zuständige Quellen sind `kart_reference_courses.gd` für den Kurs und `kart_reference_environment.gd` für seine sichtbare Geometrie. Die Meterwerte unten wurden mit **Godot 4.6.3.stable.official.7d41c59c4** aus diesen Dateien erzeugt. Die automatische Prüfung ist in [course_contract.json](evidence/course_contract.json) nachvollziehbar.
+Stand: 29.11.2026. Zuständige Quellen sind `kart_reference_courses.gd` für den Kurs und `kart_reference_environment.gd` für seine sichtbare Geometrie. Die Meterwerte unten wurden mit **Godot 4.6.3.stable.official.7d41c59c4** aus diesen Dateien erzeugt. Die automatische Prüfung ist in [course_contract_r2.json](evidence/course_contract_r2.json) nachvollziehbar.
 
 **Diese Datei ist keine spielerische oder grafische Abnahme.** Ein erfolgreicher Daten-/Geometrietest belegt weder eine gefahrene Runde noch Bildqualität, Android-Leistung oder Spaß. Laufzeitnachweise werden getrennt erfasst; historische Aufnahmen ersetzen sie nicht.
 
@@ -27,7 +27,7 @@ Gemeinsame visuelle Vorgaben: dunkler, klar lesbarer Asphalt; maßvolle Cyanfüh
 
 ## 2. Gemeinsame Zuständigkeiten und Koordinaten
 
-`kart_reference_courses.gd` ist unabhängig von Catalog, World, Action und Powertrain. Dadurch entsteht beim Laden des Katalogs kein Preload-Kreis. Die beiden IDs sind `apex_lagune` und `tiefenrausch`; Revision `20261129-r1`.
+`kart_reference_courses.gd` ist unabhängig von Catalog, World, Action und Powertrain. Dadurch entsteht beim Laden des Katalogs kein Preload-Kreis. Die beiden IDs sind `apex_lagune` und `tiefenrausch`; Revision `20261129-r2`.
 
 | Aufgabe | Maßgebliche Quelle |
 |---|---|
@@ -61,13 +61,15 @@ Die Hauptkurve ist **3.559,43 m** lang. Aufeinanderfolgende Abschnitte decken di
 
 ### Verbindliche Stuntdaten
 
-Wasserfenster und Haibucht liegen auf 5 m Welt-Höhe, der Meeresspiegel auf −2,5 m. Die Panoramabrücke behält 28 m Höhe; der folgende weiche Abstieg erreicht maximal rund 14,8 % Gefälle. Die Referenzpositionsprüfung verhindert damit einen über dem Meer schwebenden ruhenden Hai. Das Laufzeitmodell setzt den Hai relativ zum tatsächlichen Meeresspiegel an.
+Wasserfenster und Haibucht liegen auf 5 m Welt-Höhe, der Meeresspiegel auf −2,5 m. Die Panoramabrücke behält 28 m Höhe; der folgende weiche Abstieg erreicht maximal rund 14,7 % Gefälle. Die Referenzpositionsprüfung verhindert damit einen über dem Meer schwebenden ruhenden Hai. Das Laufzeitmodell setzt den Hai relativ zum tatsächlichen Meeresspiegel an.
 
 Wasserfenster: Warnbeginn 1.135,60 m; Passage 1.215,60–1.269,60 m; gemeinsames Tor bei 1.239,60 m; drei Spurmitten −4,5 / 0 / +4,5 m. Der Zyklus beträgt 7,2 s, mit 1,5 s Vorwarnung, 1,7 s aktivem Fenster und 1 s Erholung. Das eigentliche freie Fenster wird vom gemeinsamen Zustandsmodell bestimmt.
 
 Haibucht: Rampenbeginn 1.373,62 m; Lippe 1.391,62 m; 18 m Rampe, 4 m Höhe, Schwerkraft 18 m/s². Die Straßenlücke endet bei 1.421,62 m. Der Ringmittelpunkt liegt bei 1.413,62 m und 7,2 m über der Straßenbasis, sein **freier Innenradius** beträgt 5 m. Gültiger Landeweg: 30–62 m nach der Lippe, halbe Breite 6 m. Die sichere Rücksetzung liegt bei 1.471,62 m. Es gibt genau eine Passage für 06 und 07.
 
-Der Hafen trennt 1.952,83–2.202,83 m. Deckbreite 22 m, Teiler-Halbbreite 0,8 m, Spurmitten −5,2 / +5,2 m; die Insel wird über 20 m ein-/ausgefädelt. Die Galerie beginnt bei 2.272,83 m und endet bei 2.804,43 m. Ihre Fahrbahn und physische Höhen-/Kurvenlage kommen aus derselben Kurve.
+Der Hafen der Revision r2 trennt **1.804,15–2.062,83 m** und umfasst jetzt den vollständigen 80°-Bogen mit Radius 85 m. Die bisherige Trennung lag überwiegend auf der anschließenden Geraden und verdiente ihren behaupteten Routenvorteil dadurch nicht. Das Deck erweitert sich vor dem Eingang auf 22 m. Die gemeinsame Funktion `fork_island()` beschreibt die Insel mit Mittelpunkt −2,4 m, Halbbreite 2,6 m und 25-m-Ein-/Ausfädelung. Innen verbleiben 6,0 m Fahrbahnbreite mit Zielspur −8,0 m, außen 10,8 m mit Zielspur +5,6 m. Rendering, physische Begrenzung und Gegnerwahl verwenden dieselben Inselgrenzen. Der innere Boost liegt auf dieser wirklichen Innenroute.
+
+Die vorausgehende Messung [harbor_geometry_before_r2.json](evidence/harbor_geometry_before_r2.json) erklärt die Entscheidung: Bei ±5,2 m Spurabstand brachte der alte überwiegend gerade Abschnitt nur 1,201 m Wegunterschied; der neue Bogenbereich 14,512 m. Diese Werte beziehen sich auf die damaligen ±5,2-m-Messspuren, nicht auf die späteren r2-Spurmitten. Ein konkreter Zeitgewinn und die Eignung im Mehrfahrzeugverkehr benötigen die gesonderten aktuellen Routenfahrten. Die Galerie bleibt bei 2.272,83–2.804,43 m; ihre linke Nassfläche und Gripregel sind räumlich deckungsgleich.
 
 ## 4. Tiefenrausch
 
@@ -98,15 +100,48 @@ Alle neuen geometrischen Modelle werden im Projekt prozedural erzeugt; es wurden
 
 Die Daten enthalten Kameraanker `camera_motifs` für alle tatsächlich vorliegenden Motive. 06 und 07 haben verschiedene Beobachtungsanker **an derselben Passage**. Für die Abnahme sind pro Motiv eine reproduzierbare Vergleichskamera und zusätzlich die normale Verfolgerkamera erforderlich. Eine Aufnahme aus der Übersicht zählt nicht als Nachweis der Lesbarkeit während der Fahrt.
 
-## 6. Aktuelle Prüfgrenzen und nächste Abnahme
+## 6. Aktueller Nachweisstand und konkrete Bildkorrekturen
 
-`kart_reference_course_contract.gd` prüft mit Engine 4.6.3 aktuell 1.080 Bedingungen ohne Fehler: geschlossener Kurs und Tangente, vollständige Abschnittsfolge, fahrbare Breiten, Sprungdaten, gerade Loopanschlussspanne, 700-m-Auslauf, getrennte Spiralebenen, 18 unterschiedliche Altstreckenprofile und nicht benachbarte Straßenabstände. Die Abstandsprüfung tastet alle 6 m ab, betrachtet Ebenen unter 8 m Höhendifferenz und nimmt 64 m benachbarte Routenstrecke aus. **Die separate physische Loopgeometrie ist in dieser Prüfung ausdrücklich nicht enthalten.**
+### Tatsächlich gefahrene Fassungen
 
-Der volle World-Bautest liegt als `kart_reference_environment_smoke.gd` vor. Nach Wiederherstellung des fehlenden Terrainmaterials liefen beide Builder: Apex erzeugte 48 Kollisionsformen und 4.784 Dekoinstanzen, Tiefenrausch 79 und 4.405. Der Lauf meldete aber weiterhin Import-/Kompilierfehler bestehender Hafenpavillon- und Höhlen-GLBs. Sein Ergebnis in `environment_build.json` ist deshalb ausdrücklich `NOT_ACCEPTED_DUE_TO_IMPORT_ERRORS`. Die Builderzahlen sind belegt; ein fehlerfreier Gesamtaufbau und ein Rendernachweis sind es noch nicht. Künftige Läufe werden erst durch den strikten externen Fehler-Scan zur Abnahme freigegeben.
+| Fassung / Strecke | Belegt | Geltungsgrenze |
+|---|---|---|
+| 40f370c / Apex-Lagune r1 | Zwei Runden, 16 Checkpoints, 151,989 s simulierte Zeit, 7.144,167 m tatsächliche Bewegung, 0 Rücksetzungen, 0 Wandkontakte, zwei erfolgreiche Haibucht-Durchfahrten | Automatischer Eingabefahrer; noch keine r2-Hafenfahrt, menschliche Spielspaßprüfung oder Bildabnahme. [Originalbericht](evidence/apex_fullrace_40f370c.json) |
+| 40f370c / Tiefenrausch | Historischer Fehlbefund: 0 vollständige Loops und 162 Rücksetzungen trotz Zieleinlauf | Diese Fassung war ausdrücklich kein erfolgreicher Nachweis der Strecke. |
+| 609ba1b / Tiefenrausch | Zwei Runden, 16 Checkpoints, zwei vollständige physische Loops, 212,25 s, 13.747,029 m Weltbewegung, 0 Rücksetzungen und 0 Wandkontakte | Automatischer Eingabefahrer. Fünf Rivalen haben je zwei räumliche Absprünge, Landungen und Loops sowie 0 Flugrücksetzungen aufgezeichnet; ihr eigener kompletter Zieleinlauf war damit noch nicht belegt. [Originalbericht](evidence/tiefenrausch_fullrace_609ba1b.json), [Herkunft und Berechnung](evidence/tiefenrausch_fullrace_609ba1b_provenance.json) |
 
-Noch einzeln zu bestätigen sind: komplette Runden, alle Erfolgs-/Fehlerzustände, Treffer-/Warnungsabgleich, sichere wiederholte Rücksetzung, Präzisionsprognose über mehrere Geschwindigkeiten und Seitenwinkel, gemessener ×5-Faktor, voller Loop und sein Langsamfehler, Rivalenfahrten, Kameraschnittfreiheit und sichtbare Lumo-/Kartfreiheit. Der Hafenteiler ist derzeit keine eigenständige verzweigte Straßenführung. Die lange Mine-Rückkehr benötigt Fahrspaßprüfung. Die Flammen-, Spritz- und Wasserfalldarstellung sowie die gesamte Bildnähe müssen aus echten Aufnahmen beurteilt werden.
+Für ×5 gilt die überprüfbare Rohrechnung **239,801545143127 / 47,9772520065308 = 4,998234269659391**. Das ist rund 5× mit einer Abweichung von etwa 0,0353 %. Das ältere JSON-Feld 4,99860239992414 verwendete ein früheres Normalmaximum als Nenner und stimmt deshalb nicht mit den endgültigen beiden Rohwerten überein. Beide Originalwerte bleiben dokumentiert; die aktuelle Telemetrie wird mit dem endgültigen gemessenen Bezug berechnet. Es wird kein exakt gemessener Faktor 5,000 behauptet.
 
-Für Fold7/Android werden Hardware, Betriebssystem, Engine, Renderer, Profil, Renderauflösung, Framezeiten, Speichermenge und längere Sitzungen separat protokolliert. Ein headless Desktoptest ist weder ein Renderbenchmark noch ein Fold7-Nachweis.
+Die Nachweise entstanden auf Linux mit llvmpipe, OpenGL3/Compatibility und 1280×720. Die aufgezeichnete simulierte Zeit ist keine reale Gerätebildrate. `script_step_ms` misst den manuell fortgeschriebenen Physik-/Animationscode, weder GPU-Framezeiten noch vollständige Anwendungs-Latenz. Die Speicherzahl ist ebenfalls keine Messung des gesamten Prozesses oder des GPU-Speichers. Es liegen keine Fold7-, Android-Dauertest- oder nativen 4K-Nachweise vor.
+
+### Echter Bildbefund 01810e2 und daraus entstandene Änderungen
+
+Die normalen Laufzeitbilder bleiben deutlich unter der gestalterischen Referenz. Im Loopbild `loop_complete_with_100ms_hitch_loop_04.png` schnitt die große Höhlenhülle den rechten Fahrbahn-/Kamerabereich. Im Haikontaktbild `shark_hit_and_safe_recovery_event_002_shark_contact.png` waren der Himmel fast einfarbig türkis, Asphalt fast schwarz und Küstenterrassen deutlich zylindrisch. Diese Bilder sind keine Grafikfreigabe.
+
+Der folgende Quellpass behandelt die konkreten Ursachen:
+
+- **Straßenvorderseite:** Der bisherige Referenz-Quad hatte im echten Godot-4.6.3-Gegencheck Kreuzprodukt·Normale = +1; das eingebaute PlaneMesh hat −1. Godot verlangt clockwise Vorderseiten. Straßen-, Höhlen- und Loop-Meshquads werden jetzt zur maßgeblichen Normale orientiert. Fahrbahnposition und Loop-Solver ändern sich dabei nicht. [Godot SurfaceTool](https://docs.godotengine.org/en/4.6/classes/class_surfacetool.html)
+- **Himmel:** Der Referenz-Build kehrt vor der alten `World._lighting()` zurück; ein späterer VISUAL_GRADE-Ersatz war nicht die Ursache. `fog_sky_affect` stand auf dem Standardwert 1 und konnte den Himmel vollständig mit Nebelfarbe füllen. Jetzt beträgt er 0,08. Eine statische Wolken-Batch ergänzt die Tiefe, während die Low-Einstellung weiterhin keine dynamischen Sonnenschatten aktiviert. [Godot Environment](https://docs.godotengine.org/en/4.6/classes/class_environment.html#class-environment-property-fog-sky-affect)
+- **Loopkammer:** Der alte elliptische Querschnitt mit 190 m Halbbreite und 280 m Höhe lag am seitlich versetzten Loop-Scheitel nur wenige Meter über der Mitte und schnitt bereits dessen Außenkante. Die neue Hülle wird aus den wirklichen Loopkanten und Rennkamera-Punkten mit zusätzlichem Freiraum bemessen und weich an die Nachbarabschnitte angeschlossen. Render- und Kollisionshülle verwenden dieselben Dreiecke. Gemeinsame Winkel-/Längskoordinaten verhindern offene Nähte zwischen benachbarten Streifen.
+- **Materialmaßstab:** Ein eigener matter Loopshader begrenzt die Pfeile auf 3,6 m Breite bei 22 m Abstand; sie zeigen in Fahrtrichtung und überstrahlen nicht das ganze Deck. Steinfarbvariation ersetzt die stark wiederholten großen Konturrillen. Unregelmäßige, facettierte Felskörper mit passender ebener Vegetationskappe ersetzen die vorherigen Terrassenzylinder.
+
+Diese Änderungen sind implementierte Quellen. Ihre neue sichtbare Wirkung muss durch den zugehörigen Engine-Renderlauf beurteilt werden; der alte 018-Bildbefund wird dadurch nicht nachträglich zum PASS.
+
+### Automatische Quellen- und Geometrieprüfungen
+
+Der aktuelle isolierte Abhängigkeits-Harness mit unveränderten Spielquellen und Godot 4.6.3 bestand den strikten externen Fehler-Scan: **1.086 Kurs-/Geometriechecks**, **60 Gripchecks** und **36 Lichtübergangschecks**, jeweils 0 Fehler. [Übertragene aktuelle Prüfergebnisse und Herkunft](evidence/local_gate_summary_20261129.json). Das sind keine gefahrenen Runden.
+
+Der tatsächliche World-Lauf von `kart_reference_visibility_regression.gd` bestand **53 Prüfungen ohne Fehler**. Alle 3.532 Apex- und 6.606 Mine-Straßendreiecke besitzen die richtige Vorderseite. Die 3.024 Dreiecke der neuen Loopkammer stimmen mit ihrer Kollisionshülle überein. Alle 39 geprüften Loop-Rennkameralagen – alle 45° sowie Ein-/Ausfahrt, jeweils mittig und an beiden erlaubten Lenkgrenzen – hatten freie Mesh-Sicht zum Kart und zu den getesteten Fahrbahnpunkten. Das prüft konkrete Geometrie, nicht Bildästhetik, jede mögliche Kamerapose oder GPU-Shaderkompilierung.
+
+`kart_catalog_warning_regression.gd` bestand mit allen 18 tatsächlichen World-Aufbauten **484 Prüfungen ohne Fehler**. Der kontrollierte Layoutvergleich baute jede Strecke zweimal: mit identischer aktueller Welt und identischen Assets, einmal mit exakt den beiden Warnplaner-Dateien aus `01810e2`, einmal mit deren neuer Fassung. 16 Altstrecken ändern dadurch tatsächlich Zusatzsprünge, Boostpositionen oder Engstellen; nur Zauberwald und Riesengarten bleiben in diesem Vergleich unverändert. Alle eigenen Themenaufgaben und Passagen bleiben erhalten. Die genaue Zuordnung steht im [Katalog](TRACK_CATALOG.md). Diese Ergebnisse sind noch keine aktuellen vollständigen Fahrten.
+
+Der nachfolgende vollständige Referenz-Environment-Bau bestand ebenfalls den strikten Fehlerscan: Apex 48 Kollisionskörper / 6.363 Dekorinstanzen / 679 Instanzgruppen / 255 Meshinstanzen, Mine 80 / 6.993 / 549 / 279. Die einzelnen CPU-Bauzeiten von 853 bzw. 587 ms sind keine Framezeit- oder Geräteleistungsmessung.
+
+**Sicherungshinweis:** Nach diesen sauberen Läufen wurde die Arbeitsumgebung erneut getrennt, bevor alle lokalen Rohdateien in Git gesichert werden konnten. Die [Ergebnissicherung](evidence/local_gate_summary_20261129.json) ist ausdrücklich eine Übertragung der beobachteten Tool-Ausgaben mit den zugehörigen Quellblobs; sie ist kein erfundener oder als bytegleich ausgegebener Ersatz der Original-JSON-Dateien. Ein vollständig archivierter Folgelauf bleibt für die endgültige Übergabe nötig.
+
+Der erste lokale Environment-Versuch hatte noch Importfehler und bleibt in `environment_build.json` historisch als `NOT_ACCEPTED_DUE_TO_IMPORT_ERRORS` gekennzeichnet. Ein bloß gedruckter Builderzähler ist kein sauberer Import- oder Rendererbeleg. Weitere Läufe müssen vollständig durch `tools/run_godot_probe.py` geprüft werden.
+
+Die Mine-Rückkehr, die vollständige Bildnähe, Feuer-/Wasser-/Landeeffekte, Lumo-/Kartfreiheit aller Varianten und die menschliche Spielerbeurteilung bleiben gesonderte Abnahmepunkte. Referenz-Licht wechselt über 180–305 m in den Berg und über 3.744,32–3.924,32 m zurück ins Tageslicht; die kontinuierliche Übergangsregel verwendet dieselbe Rundenkoordinate, berücksichtigt Runde zwei und springt nach einer echten Rücksetzung unmittelbar zur Zielbeleuchtung.
 
 ## 7. Reproduzierbare Prüfaufrufe
 
@@ -114,7 +149,8 @@ Im Projektverzeichnis, mit der tatsächlich verwendeten Godot-4.6.3-Binärdatei:
 
 ```bash
 godot --headless --path . --script res://scripts/tests/kart_reference_course_contract.gd
-godot --headless --path . --script res://scripts/tests/kart_reference_environment_smoke.gd
+python3 tools/run_godot_probe.py --log /tmp/reference-environment.log --timeout 120 --required REFERENCE_ENVIRONMENT -- godot --headless --path . --script res://scripts/tests/kart_reference_environment_smoke.gd
+python3 tools/run_godot_probe.py --log /tmp/reference-visibility.log --timeout 120 --required REFERENCE_VISIBILITY_REGRESSION -- godot --headless --path . --script res://scripts/tests/kart_reference_visibility_regression.gd
 ```
 
 Diese Aufrufe erzeugen Daten-/Bautests. Normale Spielstarts und Exportanweisungen stehen im Integrationsbericht. Sie ersetzen nicht die angeforderten vollständigen Fahrvideos.

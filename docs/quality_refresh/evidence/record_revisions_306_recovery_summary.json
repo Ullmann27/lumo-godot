@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "kind": "recovered_summary_from_observed_tool_output",
+  "raw_report_available": false,
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "checks": 306,
+  "failures": 0,
+  "observed_exit_code": 0,
+  "observed_console_marker": "[KartRecordRevisions] PASS 306 checks",
+  "observed_runs": 2,
+  "command": "Godot_v4.6.3-stable_linux.x86_64 --headless --path /tmp/lumo-revision-harness-r2 --script res://scripts/tests/kart_record_revision_regression.gd -- --report=/tmp/lumo-kart-quality-godot/docs/quality_refresh/evidence/record_revisions.json",
+  "source_blobs": [
+    {
+      "path": "scripts/games/kart_record_revision.gd",
+      "sha": "7757f3fb124ef808d12aa8992871ba0b92339f6f"
+    },
+    {
+      "path": "scripts/tests/kart_record_revision_regression.gd",
+      "sha": "42c8372ef47631a109f8faa057c4c1b181c3dae6"
+    }
+  ],
+  "scope": "Actual isolated Godot execution of ConfigFile persistence, shared ghost binary codec and course-aware resume predicates. The ephemeral execution environment disappeared before raw JSON upload; this document transcribes observed tool results and is not the original generated JSON.",
+  "original_report_recovery_note": "The previous 268-check JSON remains separately versioned. The new 306-check source was reconstructed from its exact observed patches and must be independently rerun by the next CI candidate.",
+  "course_override_count": 16,
+  "unchanged_legacy_course_ids": [
+    "zauberwald",
+    "riesengarten_2400"
+  ],
+  "visual_acceptance": false,
+  "full_race_resume_acceptance": false,
+  "android_device_measurement": false
+}
