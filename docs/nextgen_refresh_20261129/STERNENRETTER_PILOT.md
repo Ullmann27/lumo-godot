@@ -6,9 +6,9 @@ Stand: 29. November 2026. Eigener modellierter Feuerwehr-/Rettungs-Kart, keine L
 
 - Reproduzierbares Blender-4.3-Skript: `tools/art/build_sternenretter_pilot.py`.
 - Drei echte GLB-Dateien mit UV-Koordinaten, konstanten PBR-Materialien, separaten Radobjekten und gleich benannten Ankern.
-- LOD0: 22.790 Dreiecke, 5 Meshobjekte, 26 Materialslots, 1.270.160 Byte.
-- LOD1: 10.918 Dreiecke, 5 Meshobjekte, 26 Materialslots, 583.164 Byte.
-- LOD2: 3.974 Dreiecke, 5 Meshobjekte, 22 Materialslots, 205.536 Byte.
+- LOD0: 22.790 Dreiecke, 5 Meshobjekte, 26 Materialslots, 1.270.032 Byte.
+- LOD1: 10.918 Dreiecke, 5 Meshobjekte, 26 Materialslots, 582.780 Byte.
+- LOD2: 3.990 Dreiecke, 5 Meshobjekte, 22 Materialslots, 205.920 Byte.
 - Rotierbare unabhängige Godot-Studioszene mit drei LOD-Schaltern; nicht im Produktions-Fleet-Register.
 - Bearbeitbare Blender-Quelldatei und CPU-Cycles-Vorschau im Auslieferungsarchiv.
 - Dateihashes und Maße im Asset-Manifest neben den GLBs.
@@ -52,3 +52,7 @@ Das Blender-Skript erzeugt eine eigene Szene und speichert nur in den übergeben
 ## Abnahmestatus
 
 Der lokale Import-/Geometrieschritt ist bestanden. Die separate Workflow-Datei `lumo-sternenretter-pilot.yml` erzeugt drei echte Godot-Rendererbilder aus exakt den eingecheckten Dateien. Deren aktueller Laufstatus steht im gemeinsamen Prüfbericht; dieser Text behauptet vor Auswertung keinen Rendererfolg. Eine Registrierung als 25. Kart erfolgt erst nach den oben genannten Integrationsgates.
+
+## Korrektur aus unabhängigem Review
+
+Zwei der drei ursprünglichen Lenkradspeichen lagen außerhalb der geneigten Kranzebene. Der Builder verwendet jetzt dieselbe tatsächliche Kranz-Quaternion für alle radialen Speichen. Alle drei GLBs und die Blender-Quelle wurden neu exportiert; LOD2 besitzt nach dieser Geometrieänderung 3.990 Dreiecke. Der neue Importtest und Renderer-Nachweis gelten für die neuen Hashes. Der separate QA-Bericht hält den früheren Befund und die Nachprüfung fest.

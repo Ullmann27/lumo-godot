@@ -145,6 +145,7 @@ func apply_size(scale_factor: float, compact: bool) -> void:
 	lock_label.add_theme_font_size_override("font_size", roundi((11 if compact else 13) * scale_factor))
 	badge.add_theme_font_size_override("font_size", roundi(11 * scale_factor))
 	bars.row_height = (15.0 if compact else 16.0) * scale_factor
+	bars.font_scale = scale_factor
 	bars.visible = not compact or not locked
 	role_label.visible = true
 	queue_redraw()

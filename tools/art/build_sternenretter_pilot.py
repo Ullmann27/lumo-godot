@@ -141,8 +141,11 @@ def build_lod(level: int, palette: dict):
     steering = finish(bpy.context.object, 'Steering rim', palette['graphite'], root, smooth=True)
     steering.rotation_euler.x = math.radians(26)
     body.append(steering)
+    steering_center = Vector((0, -.22, 1.03))
+    steering_rotation = steering.rotation_euler.to_quaternion()
     for angle in (0, 2*math.pi/3, 4*math.pi/3):
-        bar('Steering spoke', (0,-.22,1.03), (.145*math.cos(angle),-.22+.13*math.sin(angle),1.03), .012, 'metal')
+        radial = steering_rotation @ Vector((.145*math.cos(angle), .145*math.sin(angle), 0))
+        bar('Steering spoke', tuple(steering_center), tuple(steering_center + radial), .012, 'metal')
     bar('Roll arch left', (-.43,.52,.75), (-.43,.56,1.43), .035, 'metal')
     bar('Roll arch right', (.43,.52,.75), (.43,.56,1.43), .035, 'metal')
     bar('Roll arch top', (-.43,.56,1.43), (.43,.56,1.43), .035, 'metal')

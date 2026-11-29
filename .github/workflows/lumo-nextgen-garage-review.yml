@@ -6,6 +6,7 @@ on:
       - .github/workflows/lumo-nextgen-garage-review.yml
       - config/nextgen-garage-review.json
       - scripts/games/kart_stat_bars.gd
+      - scripts/games/kart_vehicle_card.gd
 permissions:
   contents: read
 concurrency:
@@ -57,6 +58,7 @@ jobs:
           git show "$BASE:scripts/games/kart_production_vehicle.gd" > scripts/games/kart_production_vehicle.gd
           git show "$BASE:assets/shaders/kart_meshy_paint.gdshader" > assets/shaders/kart_meshy_paint.gdshader
           git show "$BASE:scripts/games/kart_stat_bars.gd" > scripts/games/kart_stat_bars.gd
+          git show "$BASE:scripts/games/kart_vehicle_card.gd" > scripts/games/kart_vehicle_card.gd
           printf '%s\n' "$BASE" > garage-proof/MATERIAL-BASELINE.txt
           timeout 360s xvfb-run -a -s '-screen 0 1280x1024x24' godot --path . --audio-driver Dummy --rendering-method gl_compatibility --single-threaded-scene --script res://scripts/tests/kart_garage_capture.gd -- "$GITHUB_WORKSPACE/garage-proof/before" 1200 > garage-proof/before.log 2>&1
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed' garage-proof/before.log
