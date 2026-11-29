@@ -20,6 +20,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_FILE_TEST = ROOT / 'tools/tests/test_kart_motor_samples.py'
 SCRIPTS = {
+    'scripts/tests/kart_motor_loop_bounds.gd': '[KartMotorLoopBounds] PASS',
     'scripts/tests/kart_sample_motor_regression.gd': '[KartSampleMotor] PASS',
     'scripts/tests/kart_music_refresh_regression.gd': '[KartMusicRefresh] PASS',
     'scripts/tests/kart_workshop_motor_voices.gd': '[WorkshopMotorVoices] PASS',

@@ -20,5 +20,5 @@ edit/trim=false
 edit/normalize=false
 edit/loop_mode=1
 edit/loop_begin=0
-edit/loop_end=5280
+edit/loop_end=5279
 compress/mode=0
