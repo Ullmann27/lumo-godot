@@ -6,40 +6,40 @@
   "source_head_sha": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
   "selections": [
     {
-      "motif": "legacy_bergwelt_landmark",
+      "motif": "legacy_riesengarten_2400_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/bergwelt_catalog_landmark.png"
+      "png": "legacy/riesengarten_2400_catalog_landmark.png"
     },
     {
-      "motif": "legacy_candy_cloud_landmark",
+      "motif": "legacy_sonnenhafen_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/candy_cloud_catalog_landmark.png"
+      "png": "legacy/sonnenhafen_catalog_landmark.png"
     },
     {
-      "motif": "legacy_holo_city_landmark",
+      "motif": "legacy_volcano_night_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/holo_city_catalog_landmark.png"
+      "png": "legacy/volcano_night_catalog_landmark.png"
     },
     {
-      "motif": "legacy_jungle_emerald_3600_landmark",
+      "motif": "legacy_vulkanexpress_3100_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/jungle_emerald_3600_catalog_landmark.png"
+      "png": "legacy/vulkanexpress_3100_catalog_landmark.png"
     },
     {
-      "motif": "legacy_jungle_temple_landmark",
+      "motif": "legacy_windwerk_3000_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/jungle_temple_catalog_landmark.png"
+      "png": "legacy/windwerk_3000_catalog_landmark.png"
     },
     {
-      "motif": "legacy_kristallflut_2800_landmark",
+      "motif": "legacy_wolkensturm_3300_landmark",
       "artifact_id": 15329171822,
       "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/kristallflut_2800_catalog_landmark.png"
+      "png": "legacy/wolkensturm_3300_catalog_landmark.png"
     }
   ]
 }
