@@ -11,6 +11,7 @@ import argparse
 from collections import defaultdict
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -212,7 +213,7 @@ def prepare_cutters(spec, material_count):
     return result
 
 
-def finish_passage(obj, cutters, liner_index, thin_panel):
+def finish_passage(obj, cutters, liner_index, thin_panel, solid_rim_bevel_m=0.002):
     bpy.context.view_layer.objects.active = obj
     if thin_panel:
         # Clipping removes only source surface portions inside the passage.
@@ -254,10 +255,10 @@ def finish_passage(obj, cutters, liner_index, thin_panel):
         edge[weights] = 1.0 if len(edge.link_faces) == 2 and liner_index in kinds and len(kinds) > 1 else 0.0
     bm.to_mesh(obj.data)
     bm.free()
-    if not thin_panel:
+    if not thin_panel and solid_rim_bevel_m > 0.0:
         bevel = obj.modifiers.new("Rounded tail passage lip", "BEVEL")
         bevel.limit_method = "WEIGHT"
-        bevel.width = 0.002
+        bevel.width = solid_rim_bevel_m
         bevel.segments = 2
         bevel.use_clamp_overlap = True
         bevel.material = liner_index
@@ -310,29 +311,46 @@ def tangents(positions, normals, uv, indices):
 
 def export_mesh(obj, original_triangles, original_normals, transform, uv_count, liner_index):
     mesh = obj.data
+    # Boolean geometry is evaluated in common vehicle coordinates. Returning
+    # it to the original GLB's float32 coordinates can collapse a sub-ULP lip
+    # triangle. Clean and triangulate in the delivered coordinate system,
+    # before computing render vertices; never silently emit a zero-area face.
+    mesh.transform(transform.inverted())
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-8, edges=list(bm.edges))
+    bmesh.ops.triangulate(bm, faces=list(bm.faces), quad_method="BEAUTY", ngon_method="BEAUTY")
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+    status = mesh_topology(obj)
+    if status["boundary_edges"] or status["nonmanifold_edges"]:
+        raise ValueError("Export-coordinate cleanup opened a physical panel: " + json.dumps(status))
     mesh.calc_loop_triangles()
     source_points = [point for triangle in original_triangles for point in triangle]
     source_tree = BVHTree.FromPolygons(source_points,
         [(i, i + 1, i + 2) for i in range(0, len(source_points), 3)], all_triangles=True)
-    inverse = transform.inverted()
     normal_to_source = transform.to_3x3().transposed()
+    normal_to_vehicle = transform.to_3x3().inverted().transposed()
     groups = defaultdict(lambda: {"rows": [], "indices": [], "unique": {}})
     for face in mesh.loop_triangles:
         material = face.material_index
-        points = [mesh.vertices[index].co for index in face.vertices]
+        local_points = [mesh.vertices[index].co for index in face.vertices]
+        points = [transform @ point for point in local_points]
         normal_face = (points[1] - points[0]).cross(points[2] - points[0]).normalized()
         nearest = source_tree.find_nearest(sum(points, Vector()) / 3.0) if material != liner_index else (None, None, None, None)
         source_face = nearest[2] if nearest[0] is not None and nearest[3] < 0.00002 else None
         group = groups[material]
-        for point, loop_index in zip(points, face.loops):
+        for position, point, loop_index in zip(local_points, points, face.loops):
             if source_face is not None:
                 weights = barycentric(point, original_triangles[source_face])
                 normal = sum((n * weight for n, weight in zip(original_normals[source_face], weights)), Vector()).normalized()
-            else:
-                normal = mesh.corner_normals[loop_index].vector.normalized()
                 if normal.length_squared < 0.5:
-                    normal = normal_face
-            position = inverse @ point
+                    normal = (normal_to_vehicle @ mesh.corner_normals[loop_index].vector).normalized()
+            else:
+                normal = (normal_to_vehicle @ mesh.corner_normals[loop_index].vector).normalized()
+            if normal.length_squared < 0.5:
+                normal = normal_face
             normal = (normal_to_source @ normal).normalized()
             row = tuple(position) + tuple(normal)
             for channel in range(uv_count):
@@ -356,9 +374,13 @@ def export_mesh(obj, original_triangles, original_normals, transform, uv_count, 
     return output
 
 
-def build_mesh(asset, mesh_index, transform, spec, thin_panel):
+def build_mesh(asset, mesh_index, transform, spec, thin_panel,
+               precollapse_ratio=1.0, bounds_tolerance=0.001, solid_rim_bevel_m=0.002,
+               bounds_tolerance_m=None):
+    if not math.isfinite(precollapse_ratio) or not 0.0 < precollapse_ratio <= 1.0:
+        raise ValueError("Surface precollapse ratio must be finite and in (0, 1]")
     mesh = asset.document["meshes"][mesh_index]
-    liner_index = len(asset.document.get("materials", []))
+    liner_index = max(1, len(asset.document.get("materials", [])))
     plane_sets = [[(np.asarray(row[:3]), row[3]) for row in volume["planes"]]
                   for volume in spec.get("volumes", [spec])]
     uv_count = 2 if any("TEXCOORD_1" in p["attributes"] for p in mesh["primitives"]) else 1
@@ -387,26 +409,65 @@ def build_mesh(asset, mesh_index, transform, spec, thin_panel):
             rows = [np.asarray(tuple(transformed[index]) + tuple(value for channel in uv for value in channel[index]))
                     for index in face]
             selected = [rows]
-            if thin_panel:
+            if thin_panel and precollapse_ratio >= 1.0:
                 for planes in plane_sets:
                     selected = [part for polygon in selected for part in subtract_surface(polygon, planes)]
-            polygons.extend((polygon, primitive["material"]) for polygon in selected)
+            polygons.extend((polygon, primitive.get("material", 0)) for polygon in selected)
+    if precollapse_ratio < 1.0:
+        if not thin_panel or not 0.0 < precollapse_ratio < 1.0:
+            raise ValueError("Surface precollapse requires a bounded thin-panel ratio")
+        reduced = create_mesh("UnchangedSourceReduction", polygons, liner_index + 1, uv_count)
+        bpy.context.view_layer.objects.active = reduced
+        decimate = reduced.modifiers.new("Bounded exterior distance reduction", "DECIMATE")
+        decimate.decimate_type = "COLLAPSE"
+        decimate.ratio = precollapse_ratio
+        decimate.use_collapse_triangulate = True
+        bpy.ops.object.modifier_apply(modifier=decimate.name)
+        reduced.data.calc_loop_triangles()
+        polygons = []
+        for triangle in reduced.data.loop_triangles:
+            rows = []
+            for vertex, loop in zip(triangle.vertices, triangle.loops):
+                row = tuple(reduced.data.vertices[vertex].co)
+                for channel in range(uv_count):
+                    row += tuple(reduced.data.uv_layers[channel].data[loop].uv)
+                rows.append(np.asarray(row))
+            selected = [rows]
+            for planes in plane_sets:
+                selected = [part for polygon in selected for part in subtract_surface(polygon, planes)]
+            polygons.extend((polygon, triangle.material_index) for polygon in selected)
+        bpy.data.objects.remove(reduced, do_unlink=True)
     obj = create_mesh("TailPassage_" + str(mesh_index), polygons, liner_index + 1, uv_count)
     before = mesh_topology(obj)
     cutters = prepare_cutters(spec, liner_index + 1)
-    after = finish_passage(obj, cutters, liner_index, thin_panel)
+    after = finish_passage(obj, cutters, liner_index, thin_panel, solid_rim_bevel_m)
     result = export_mesh(obj, triangles, normals, transform, uv_count, liner_index)
     original = np.asarray(source_positions)
     generated = np.concatenate([part["attributes"]["POSITION"] for part in result])
-    bound_difference = float(max(np.max(np.abs(original.min(axis=0) - generated.min(axis=0))),
-                                 np.max(np.abs(original.max(axis=0) - generated.max(axis=0)))))
+    bound_changes = np.maximum(np.abs(original.min(axis=0) - generated.min(axis=0)),
+                               np.abs(original.max(axis=0) - generated.max(axis=0)))
+    bound_difference = float(bound_changes.max())
+    vehicle_bound_changes = np.abs(np.asarray(transform.to_3x3())) @ bound_changes
     # Full shell extrema determine the existing runtime fit. A material change
     # or accidentally deleted body must never be accepted as a successful hole.
-    if thin_panel and bound_difference > 0.001:
-        raise ValueError("Meshy fit bounds changed by %.6f source units" % bound_difference)
+    if thin_panel:
+        if bounds_tolerance_m is None and bound_difference > bounds_tolerance:
+            raise ValueError("Meshy fit bounds changed by %.6f source units; vehicle axes m=%s" %
+                             (bound_difference, vehicle_bound_changes.tolist()))
+        if bounds_tolerance_m is not None and vehicle_bound_changes.max() > bounds_tolerance_m:
+            raise ValueError("Meshy outer envelope changed beyond %.6f m: %s" %
+                             (bounds_tolerance_m, vehicle_bound_changes.tolist()))
     report = {"mesh": mesh_index, "source_triangles": len(triangles),
               "output_triangles": sum(len(part["indices"]) // 3 for part in result),
               "before": before, "after": after, "source_bounds_max_change": bound_difference,
+              "export_topology": mesh_topology(obj),
+              "vehicle_bounds_axis_change_m": vehicle_bound_changes.tolist(),
+              "original_source_min": original.min(axis=0).tolist(),
+              "original_source_max": original.max(axis=0).tolist(),
+              "generated_source_min": generated.min(axis=0).tolist(),
+              "generated_source_max": generated.max(axis=0).tolist(),
+              "surface_precollapse_ratio": precollapse_ratio,
+              "solid_rim_bevel_m": solid_rim_bevel_m if not thin_panel else 0.0,
               "method": "clipped surface with bounded closed inner panel" if thin_panel else "closed solid difference"}
     bpy.data.objects.remove(obj, do_unlink=True)
     for cutter in cutters:

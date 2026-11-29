@@ -4,6 +4,7 @@ extends SceneTree
 ## offsets as kart_island.gd. Mesh visibility and shell contact share triangles.
 const WORLD = preload("res://scripts/games/kart_world.gd")
 const LOOP = preload("res://scripts/games/kart_physical_loop.gd")
+const RULES = preload("res://scripts/games/kart_reference_rules.gd")
 var checks: int = 0
 var failures: Array[String] = []
 var output: String = "/tmp/lumo-reference-visibility.json"
@@ -43,6 +44,8 @@ func _run() -> void:
 			"backwards_triangles": backwards, "fog_sky_affect": environment.environment.fog_sky_affect}
 		if id == "tiefenrausch":
 			entry.loop = _loop_visibility(world)
+		else:
+			entry.shark_sign = await _shark_sign_visibility(world)
 		report.courses.append(entry)
 		print("REFERENCE_VISIBILITY_TRACK ", JSON.stringify(entry))
 		world.queue_free()
@@ -59,6 +62,55 @@ func _run() -> void:
 		failures.append("Unable to write visibility report")
 	print("REFERENCE_VISIBILITY_REGRESSION checks=", checks, " failures=", failures.size())
 	quit(0 if failures.is_empty() else 1)
+
+
+func _shark_sign_visibility(world) -> Dictionary:
+	var runtime = world.get_node_or_null("ReferenceCourseRuntime")
+	_check(runtime != null, "Apex has its real race-clock runtime")
+	if runtime == null:
+		return {}
+	var board: Node3D = runtime.get_node_or_null("SharkSignalBoard")
+	var label: Label3D = runtime.shark_signal
+	_check(board != null and label != null, "shark warning uses a compact physical roadside board")
+	if board == null or label == null:
+		return {}
+	var panel: MeshInstance3D = board.get_node("Panel")
+	var panel_bounds: AABB = panel.mesh.get_aabb()
+	_check(panel_bounds.size.x <= 3.5 and panel_bounds.size.y <= 1.8,
+		"actual shark panel remains smaller than a kart-length roadside sign")
+	var zone: Dictionary = runtime.course.shark_bay
+	var distance: float = float(zone.take_off) - 13.0
+	var half_width: float = float(world.road_width_at(distance)) * 0.5
+	var road_inverse: Transform3D = Transform3D(world.frame(distance), world.position_at(distance)).affine_inverse()
+	var panel_minimum_side: float = INF
+	for corner: int in range(8):
+		panel_minimum_side = minf(panel_minimum_side,
+			(road_inverse * (panel.global_transform * panel_bounds.get_endpoint(corner))).x)
+	_check(panel_minimum_side >= half_width + 0.5, "the whole warning panel is outside the actual driving deck")
+	var prepare: float = float(zone.get("prepare_s", 2.0))
+	var warning: float = float(zone.get("warn_s", 1.5))
+	var attack: float = float(zone.get("active_s", 1.15))
+	var phases: Array = []
+	for seconds: float in [0.0, prepare + warning * 0.5, prepare + warning + attack * 0.5]:
+		var state: Dictionary = RULES.shark_state(zone, seconds)
+		runtime._update_shark_cues(seconds, state)
+		await process_frame
+		await process_frame
+		var bounds: AABB = label.get_aabb()
+		_check(bounds.size.x > 0.1 and bounds.size.y > 0.1,
+			"actual warning glyph geometry exists in phase " + str(state.phase))
+		_check(bounds.size.x <= panel_bounds.size.x - 0.2 and bounds.size.y <= panel_bounds.size.y - 0.15,
+			"actual warning glyphs fit their panel in phase " + str(state.phase))
+		var minimum_side: float = INF
+		for corner: int in range(8):
+			minimum_side = minf(minimum_side,
+				(road_inverse * (label.global_transform * bounds.get_endpoint(corner))).x)
+		_check(minimum_side >= half_width + 0.5,
+			"complete warning text stays outside the driving deck in phase " + str(state.phase))
+		phases.append({"phase": state.phase, "text": label.text,
+			"actual_glyph_metres": bounds.size, "nearest_text_edge": minimum_side})
+	return {"road_half_width": half_width, "panel_metres": panel_bounds.size,
+		"nearest_panel_edge": panel_minimum_side, "phases": phases}
 
 
 func _loop_visibility(world) -> Dictionary:
@@ -144,4 +196,5 @@ func _check(condition: bool, message: String) -> void:
 	if not condition:
 		failures.append(message)
 		printerr("[ReferenceVisibility] FAIL: ", message)
+
 

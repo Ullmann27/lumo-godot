@@ -61,7 +61,7 @@ func sample(kart: Node3D) -> Array:
 				tail.append(tail_weight > 0.5)
 				attached.append(tail_weight > 0.05)
 				pelvis.append(pelvis_weight > 0.5)
-			var selected := {"tail_faces": [], "pelvis_faces": [], "body_faces": []}
+			var selected := {"full_faces": [], "tail_faces": [], "pelvis_faces": [], "body_faces": []}
 			var remap := {}
 			var vertices: Array = []
 			var vertex_weights: Array = []
@@ -70,8 +70,6 @@ func sample(kart: Node3D) -> Array:
 				var include_tail: bool = tail[face[0]] or tail[face[1]] or tail[face[2]]
 				var include_pelvis: bool = pelvis[face[0]] or pelvis[face[1]] or pelvis[face[2]]
 				var include_body: bool = not attached[face[0]] and not attached[face[1]] and not attached[face[2]]
-				if not include_tail and not include_pelvis and not include_body:
-					continue
 				var compact_face: Array = []
 				for index in face:
 					if not remap.has(index):
@@ -79,6 +77,9 @@ func sample(kart: Node3D) -> Array:
 						vertices.append(points[index])
 						vertex_weights.append(skin_weights[index])
 					compact_face.append(remap[index])
+				# Hull clearance must also include anatomical transition faces.
+				# The tail/body subsets remain separate for the self-contact test.
+				selected.full_faces.append(compact_face)
 				if include_tail:
 					selected.tail_faces.append(compact_face)
 				if include_pelvis:
@@ -87,5 +88,7 @@ func sample(kart: Node3D) -> Array:
 					selected.body_faces.append(compact_face)
 			if not vertices.is_empty():
 				rows.append({"vertices": vertices, "vertex_weights": vertex_weights, "mesh": mesh.name, "tail_faces": selected.tail_faces,
-					"pelvis_faces": selected.pelvis_faces, "body_faces": selected.body_faces, "surface": surface})
+					"pelvis_faces": selected.pelvis_faces, "body_faces": selected.body_faces,
+					"full_faces": selected.full_faces, "source_triangle_count": indices.size() / 3,
+					"surface": surface})
 	return rows

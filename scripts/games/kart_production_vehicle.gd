@@ -55,6 +55,7 @@ var boost_positions: Array[Vector3] = []
 var lod_level := -1
 var source_paths: Array[String] = []
 var _lod_meshes: Array = [[], [], []]
+var _brake_feedback: Array = [[], [], []]
 var _pivot_bases: Array[Basis] = []
 var _rotor_bases: Array[Basis] = []
 var _steering_basis := Basis.IDENTITY
@@ -511,6 +512,10 @@ func _apply_appearance(mesh: MeshInstance3D, look: Dictionary, stock: Dictionary
 		if original == null:
 			continue
 		var material_name := original.resource_name
+		if material_name == "RearBrakeLens":
+			for level: int in range(_lod_meshes.size()):
+				if _lod_meshes[level].has(mesh):
+					_brake_feedback[level].append({"mesh": mesh, "surface": surface})
 		var key := material_name + (":wheel" if wheel_part else ":body")
 		if _materials.has(key):
 			mesh.set_surface_override_material(surface, _materials[key])
@@ -636,6 +641,17 @@ func set_braking(amount: float) -> void:
 	if _brake_finish != null:
 		_brake_finish.emission_enabled = true
 		_brake_finish.emission_energy_multiplier = 0.35 + value * 2.25
+
+
+func has_visible_brake_feedback() -> bool:
+	if _brake_finish == null or lod_level < 0:
+		return false
+	for binding: Dictionary in _brake_feedback[lod_level]:
+		var carrier: MeshInstance3D = binding.mesh as MeshInstance3D
+		if is_instance_valid(carrier) and carrier.is_visible_in_tree() \
+			and carrier.get_active_material(int(binding.surface)) == _brake_finish:
+			return true
+	return false
 
 
 func set_graphics_quality(profile: String) -> void:

@@ -104,6 +104,39 @@ class ClearanceCutterTests(unittest.TestCase):
             for cutter, volume in zip(cutters, source):
                 self.assert_closed(cutter, len(volume["vertices"]), len(volume["faces"]))
 
+    def test_export_retriangulates_a_closed_panel_with_a_collapsed_lip_face(self):
+        # Coordinates from the rejected Comet export: the middle lip point is
+        # exactly collinear at delivered float32 precision. A closed source
+        # edge graph alone must not let a zero-area rendering triangle through.
+        xs = [-0.09426464885473251, -0.05890800803899765, -0.05275999754667282]
+        y, z = 0.1939709186553955, -0.06200003623962402
+        section = [(xs[0], y), (xs[1], y), (xs[2], y), (xs[2], y + 0.06), (xs[0], y + 0.06)]
+        local = [builder.Vector((x, height, z + depth)) for depth in (0.0, 0.01) for x, height in section]
+        transform = builder.Matrix.Translation(builder.Vector((-0.12, 0.467, 1.122)))
+        vertices = [transform @ point for point in local]
+        faces = [(2, 1, 0), (3, 2, 0), (4, 3, 0), (5, 6, 7, 8, 9)]
+        faces += [(index, (index + 1) % 5, (index + 1) % 5 + 5, index + 5) for index in range(5)]
+        mesh = bpy.data.meshes.new("MeasuredCollapsedLip")
+        mesh.from_pydata(vertices, [], faces)
+        mesh.materials.append(bpy.data.materials.new("Exterior"))
+        uv = mesh.uv_layers.new(name="TEXCOORD_0")
+        for loop in mesh.loops:
+            uv.data[loop.index].uv = local[loop.vertex_index].xy
+        obj = bpy.data.objects.new("MeasuredCollapsedLip", mesh)
+        bpy.context.collection.objects.link(obj)
+        self.assertEqual(builder.mesh_topology(obj)["boundary_edges"], 0)
+        mesh.calc_loop_triangles()
+        triangles = [[mesh.vertices[index].co.copy() for index in face.vertices] for face in mesh.loop_triangles]
+        normals = [[builder.Vector((0, 0, 1)) for _ in range(3)] for _ in triangles]
+        exported = builder.export_mesh(obj, triangles, normals, transform, 1, 1)
+        for primitive in exported:
+            points = primitive["attributes"]["POSITION"][np.asarray(primitive["indices"]).reshape(-1, 3)]
+            areas = np.linalg.norm(np.cross(points[:, 1] - points[:, 0], points[:, 2] - points[:, 0]), axis=1) * 0.5
+            self.assertTrue(np.all(areas > 1e-14))
+        topology = builder.mesh_topology(obj)
+        self.assertEqual(topology["boundary_edges"], 0)
+        self.assertEqual(topology["nonmanifold_edges"], 0)
+
 
 if __name__ == "__main__":
     unittest.main(argv=[__file__], verbosity=2)

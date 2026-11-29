@@ -172,8 +172,28 @@ func _build_shark() -> void:
 	add_child(warning_fin)
 	var bay: Dictionary = course.shark_bay
 	var cue_distance: float = float(bay.take_off) - 13.0
-	shark_signal = _label(self, "SPRUNG FENSTER", world.position_at(cue_distance, 7.8) + Vector3.UP * 3.6, 0.026)
-	shark_signal.basis = world.frame(cue_distance)
+	# Keep the complete warning outside the actual deck. The previous long,
+	# world-sized label crossed the driving view and the minimap in real captures.
+	var board := Node3D.new()
+	board.name = "SharkSignalBoard"
+	board.transform = Transform3D(world.frame(cue_distance),
+		world.position_at(cue_distance, float(world.road_width_at(cue_distance)) * 0.5 + 3.0))
+	add_child(board)
+	for part: Dictionary in [
+		{"name": "Post", "size": Vector3(0.14, 3.2, 0.14), "at": Vector3(0, 1.6, 0)},
+		{"name": "Panel", "size": Vector3(3.2, 1.65, 0.16), "at": Vector3(0, 3.2, 0)},
+	]:
+		var mesh := BoxMesh.new()
+		mesh.size = part.size
+		var piece := MeshInstance3D.new()
+		piece.name = part.name
+		piece.mesh = mesh
+		piece.position = part.at
+		piece.material_override = _material(Color("10263b"))
+		piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		board.add_child(piece)
+	shark_signal = _label(board, "FENSTER\nPRÜFEN", Vector3(0, 3.2, 0.10), 0.008)
+	shark_signal.name = "SharkTimingCue"
 	for index in range(3):
 		var ring := MeshInstance3D.new()
 		var shape := TorusMesh.new()
@@ -234,6 +254,12 @@ func advance_race(game: Variant, delta: float) -> void:
 	if not is_instance_valid(game.player) or game.paused:
 		return
 	LIGHTING.update(world, float(game.distance), delta)
+	if is_instance_valid(game.kart_audio):
+		var selected_score: String = game.kart_audio.update_reference_course(world)
+		if not selected_score.is_empty():
+			evidence.append({"event": "course_music_transition", "actor": -1,
+				"time": game.elapsed, "distance": game.previous_road_distance, "score": selected_score,
+				"crossfade_seconds": 1.2, "audio_output_measured": false})
 	var seconds: float = float(game.elapsed)
 	_update_water_visuals(seconds)
 	if is_instance_valid(shark):
@@ -283,7 +309,7 @@ func _update_shark_cues(seconds: float, state: Dictionary) -> void:
 	var frame: Basis = world.frame(float(course.shark_bay.attack_distance))
 	warning_fin.transform = Transform3D(frame, at + frame.x * sin(seconds * 1.7) * 1.3)
 	warning_fin.visible = str(state.phase) in ["prepare", "warning"]
-	shark_signal.text = "! HAI BEREIT" if str(state.phase) == "warning" else ("× HAI SPRINGT" if bool(state.active) else "↓ FENSTER PRÜFEN")
+	shark_signal.text = "! HAI\nBEREIT" if str(state.phase) == "warning" else ("× HAI\nSPRINGT" if bool(state.active) else "FENSTER\nPRÜFEN")
 	shark_signal.modulate = Color("ffca56") if str(state.phase) == "warning" else (Color("ff5656") if bool(state.active) else Color("75efcf"))
 	for index in range(splash_rings.size()):
 		var wave: MeshInstance3D = splash_rings[index]
@@ -510,3 +536,4 @@ func telemetry() -> Dictionary:
 		"normal_speed_sample": normal_speed_sample.duplicate(true),
 		"peak_measured_mps": measured_peak_mps, "peak_measured_ratio": measured_peak_ratio,
 		"events": evidence.duplicate(true)}
+

@@ -6,7 +6,7 @@ if [[ "${GITHUB_ACTIONS:-}" != true ]]; then
 fi
 packages=(xvfb libgl1-mesa-dri ffmpeg python3-pil)
 if [[ "${LUMO_INSTALL_BLENDER:-0}" == 1 ]]; then
-  packages+=(blender)
+  packages+=(blender python3-numpy)
 fi
 test -f /etc/apt/sources.list.d/ubuntu.sources
 sudo apt-get -o Dir::Etc::sourceparts=- -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -qq update

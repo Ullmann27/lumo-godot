@@ -10,11 +10,17 @@ um drei getrennte Felder:
 | `physics_revision` | Gemeinsame Handlingregel, aktuell `p20261129-r2` für die zeitabhängig exponentielle Haftungsantwort. |
 | `track_revision` | Kompatibilitätsschlüssel für Bestzeiten und Geister: Physikrevision allein oder `c<course_revision>_<physics_revision>`. |
 
-Winter-Sprint und Dschungel erhalten ausdrücklich die Kursrevision
-`20261129-r2`. Die beiden Referenzstrecken übernehmen ihre im gemeinsamen
-Kursplan erklärte Revision. Weitere mechanische Änderungen sind anhand des
-tatsächlichen Vorher-/Nachher-Plans zuzuordnen; ein reiner Materialwechsel
-erzeugt keine erfundene Änderung des Streckenverlaufs.
+Der Recovery-Stand `3e606efdb2023f186f2888d7d81eff7391092f66` dokumentiert
+einen Vorher-/Nachhervergleich der 18 bestehenden Welten und ordnet geänderte
+Kicker, Beschleunigungsfelder oder Engstellen genau 16 Strecken zu.
+Sie erhalten ausdrücklich die Kursrevision `20261129-r2`: Sonnenhafen,
+Himmelsinseln, Hologramm-City, Crystal Canyon, Jungle Temple, Candy Cloud,
+Volcano Night, Winter-Sprint, Galaxy Ringway, Desert Drift, Learning Lab,
+Dschungel, Windwerk, Vulkanexpress, Wolkensturm und Kristallflut.
+Zauberwald und Riesengarten behalten ihre bisherige Kursrevision.
+Die beiden Referenzstrecken übernehmen ihre im gemeinsamen Kursplan erklärte
+Revision. Ein reiner Materialwechsel erzeugt keine erfundene Änderung des
+Streckenverlaufs.
 
 ## Beste Zeiten und Geister bleiben erhalten
 
@@ -44,7 +50,8 @@ für einen neuen gültigen Geist gesperrt.
 ## Prüfung
 
 `scripts/tests/kart_record_revision_regression.gd` hat in Godot
-`4.6.3.stable.official.7d41c59c4` tatsächlich **268 Prüfungen** bestanden.
+`4.6.3.stable.official.7d41c59c4` am 29.11.2026 erneut tatsächlich **306
+Prüfungen** bestanden (Prozessende 0; 0,36 Sekunden für diesen Komponentenlauf).
 Der Test verwendet die tatsächliche Records-Klasse mit einer ausschließlich
 für diesen Lauf erzeugten Datei. Er speichert alte Daten, schreibt einen
 gültigen Rekord unter der neuen Revision und lädt beide Generationen erneut.
@@ -55,7 +62,17 @@ Die Anwendung behält ohne ausdrücklich injizierten Testpfad ihre bisherige
 Datei `user://kart_holographic_records.cfg`. Die Testdatei wird anschließend
 entfernt; ein vorhandener Nutzerspielstand wird dabei nicht bearbeitet.
 
-Der lokale Bericht `evidence/record_revisions.json` dokumentiert diesen
-Quellen- und Persistenztest. Die tatsächliche Wiederaufnahme innerhalb
-der vollständigen Rennszene benötigt zusätzlich deren Laufzeitprüfung.
-Dieser Bericht enthält keine Aussage über Grafikqualität oder Geräte-FPS.
+Der Bericht `evidence/record_revisions.json` dokumentiert den vorherigen
+268-Prüfungen-Stand. Der neue 306-Fall-Test wurde im Nullstand-Abgleich frisch
+ausgeführt; alle 80 eingebundenen Quelldateien waren bei der anschließenden
+Hashprüfung unverändert. Der Executor wurde danach erneut zurückgesetzt,
+bevor die neuen Rohdateien remote gesichert waren.
+`evidence/nullstand_track_recovery_summary_20261129.json` bewahrt deshalb
+explizit den tatsächlichen Werkzeugbefund und die bekannten Quellblobs als
+transkribierte Zusammenfassung. Es ist kein vorgeblicher Originalbericht.
+Die finale CI muss den vollständigen Kandidaten erneut prüfen und die
+originalen Protokolle erhalten.
+
+Die tatsächliche Wiederaufnahme innerhalb der vollständigen Rennszene benötigt
+zusätzlich deren Laufzeitprüfung. Diese Berichte enthalten keine Aussage über
+Grafikqualität oder Geräte-FPS.

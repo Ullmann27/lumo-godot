@@ -145,7 +145,10 @@ class StaticGLB:
             view = self.document["bufferViews"][original["bufferView"]]
             start = view.get("byteOffset", 0)
             image["bufferView"] = blob(self.binary[start:start + view["byteLength"]])
-        document.setdefault("materials", []).append(copy.deepcopy(additional_material))
+        extra_materials = additional_material if isinstance(additional_material, list) else [additional_material]
+        if not extra_materials or any(not isinstance(material, dict) for material in extra_materials):
+            raise ValueError("Additional materials must be a nonempty list of material definitions")
+        document.setdefault("materials", []).extend(copy.deepcopy(extra_materials))
         document.setdefault("asset", {}).setdefault("extras", {})["lumo_tail_passage"] = revision
         document["bufferViews"] = views
         document["accessors"] = accessors
@@ -162,6 +165,9 @@ class StaticGLB:
         check = StaticGLB(path)
         if check.image_hashes() != self.image_hashes():
             raise ValueError("Embedded production images changed during geometry export")
-        if check.document["materials"][:-1] != self.document.get("materials", []):
+        original_materials = self.document.get("materials", [])
+        if check.document["materials"][:len(original_materials)] != original_materials:
             raise ValueError("An original production material changed during geometry export")
+        if check.document["materials"][len(original_materials):] != extra_materials:
+            raise ValueError("Additional physical material definitions changed during geometry export")
         return check

@@ -17,6 +17,34 @@ func _has_property(object: Object, property_name: String) -> bool:
 	return false
 
 
+func _check_visible_brake_feedback(braking: bool) -> void:
+	var kart = game.player
+	var production = kart.production_vehicle
+	if is_instance_valid(production) and production.has_visible_brake_feedback():
+		var driven_surfaces: int = 0
+		for candidate: Node in production.find_children("*", "MeshInstance3D", true, false):
+			var mesh: MeshInstance3D = candidate as MeshInstance3D
+			if not mesh.is_visible_in_tree():
+				continue
+			for surface: int in range(mesh.mesh.get_surface_count()):
+				var original: Material = mesh.mesh.surface_get_material(surface)
+				if original == null or original.resource_name != "RearBrakeLens":
+					continue
+				var actual: StandardMaterial3D = mesh.get_active_material(surface) as StandardMaterial3D
+				assert(actual != null and actual.emission_enabled, "Visible imported rear lenses must carry the real brake material.")
+				assert(actual.emission_energy_multiplier > 2.0 if braking
+					else is_equal_approx(actual.emission_energy_multiplier, 0.35),
+					"Actual visible rear lenses must follow brake hold and release.")
+				driven_surfaces += 1
+		assert(driven_surfaces > 0, "Brake ownership must be backed by visible imported geometry.")
+		for light: MeshInstance3D in kart.brake_lights:
+			assert(not light.is_visible_in_tree(), "Imported brake lenses must not be overdrawn by duplicate near boxes.")
+	else:
+		for light: MeshInstance3D in kart.brake_lights:
+			assert(light.is_visible_in_tree() == braking,
+				"Vehicles without imported rear lenses retain brake hold and release feedback.")
+
+
 func _run() -> void:
 	root.size = Vector2i(1280, 720)
 	game = load("res://scenes/games/kart_island.tscn").instantiate()
@@ -57,8 +85,7 @@ func _run() -> void:
 	assert(game.player.brake_lights.size() == 2)
 	game._update_vehicles(STEP)
 	game.player._process(STEP)
-	for light in game.player.brake_lights:
-		assert(light.visible, "Brake lights stay visible while the brake is held.")
+	_check_visible_brake_feedback(true)
 
 	# Explicit GAS wins over reverse engagement so simultaneous right-thumb
 	# input cannot accidentally select reverse.
@@ -74,13 +101,12 @@ func _run() -> void:
 	game._physics_process(STEP)
 	game._update_vehicles(STEP)
 	game.player._process(STEP)
-	for light in game.player.brake_lights:
-		assert(not light.visible, "Brake lights turn off after release.")
+	_check_visible_brake_feedback(false)
 
 	game.abandoned = true
 	game.queue_free()
 	await process_frame
-	print("[KartBrakeReverse] PASS: Auto-Gas reverse, manual-GAS interlock, two visible brake lights")
+	print("[KartBrakeReverse] PASS: Auto-Gas reverse, manual-GAS interlock, actual brake feedback and proxy fallback")
 	# Real menu/race audio releases playback references on the mix thread.
 	await create_timer(0.25).timeout
 	quit(0)

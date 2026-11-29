@@ -64,6 +64,7 @@ func _skin(kart: Node3D) -> Dictionary:
 	var points := PackedVector3Array()
 	var tail_faces: Array = []
 	var body_faces: Array = []
+	var full_faces: Array = []
 	var weights: Array = []
 	for row: Dictionary in raw:
 		var start: int = points.size()
@@ -73,8 +74,20 @@ func _skin(kart: Node3D) -> Dictionary:
 			tail_faces.append([start + int(face[0]), start + int(face[1]), start + int(face[2])])
 		for face: Array in row.body_faces:
 			body_faces.append([start + int(face[0]), start + int(face[1]), start + int(face[2])])
+		if row.full_faces.size() != int(row.source_triangle_count):
+			failures.append("Original skin capture omitted source triangles: " + str(row.mesh))
+		for face: Array in row.full_faces:
+			full_faces.append([start + int(face[0]), start + int(face[1]), start + int(face[2])])
 		weights.append_array(row.vertex_weights)
-	return {"points": points, "tail_faces": tail_faces, "body_faces": body_faces, "weights": weights}
+	return {"points": points, "tail_faces": tail_faces, "body_faces": body_faces,
+		"full_faces": full_faces, "weights": weights}
+
+
+func _transform_values(transform: Transform3D) -> Array:
+	return [transform.basis.x.x, transform.basis.x.y, transform.basis.x.z,
+		transform.basis.y.x, transform.basis.y.y, transform.basis.y.z,
+		transform.basis.z.x, transform.basis.z.y, transform.basis.z.z,
+		transform.origin.x, transform.origin.y, transform.origin.z]
 
 
 func _capture_vehicle(kart: Node3D) -> Dictionary:
@@ -97,12 +110,15 @@ func _capture_vehicle(kart: Node3D) -> Dictionary:
 		var key: String = _mesh_keys[resource_id]
 		var count: int = vehicle_geometries[key].triangle_count
 		var transform: Transform3D = to_kart * mesh.global_transform
+		var production: Node3D = kart.production_vehicle
+		var driver_hull: bool = production.meshy_lod_meshes.has(mesh) \
+			or production._showcase_meshes.has(mesh) \
+			or bool(mesh.get_meta("fleet_feedback_only", false)) \
+			or (mesh.name in ["LOD0", "LOD1", "LOD2"]
+				and mesh.get_parent() == production.stock_close_mesh.get_parent())
 		all_triangles += count
 		pieces.append({"node": str(asset_root.get_path_to(mesh)), "geometry": key,
-			"transform": [transform.basis.x.x, transform.basis.x.y, transform.basis.x.z,
-				transform.basis.y.x, transform.basis.y.y, transform.basis.y.z,
-				transform.basis.z.x, transform.basis.z.y, transform.basis.z.z,
-				transform.origin.x, transform.origin.y, transform.origin.z]})
+			"driver_hull": driver_hull, "transform": _transform_values(transform)})
 	return {"pieces": pieces, "total_visible_triangles": all_triangles}
 
 
@@ -133,8 +149,10 @@ func _capture(kart: Node3D, design: String, phase: String, level: int) -> void:
 	var skin: Dictionary = _skin(kart)
 	var points: PackedVector3Array = skin.points
 	if topology.is_empty():
-		topology.append({"vertex_count": points.size(), "tail_faces": skin.tail_faces, "body_faces": skin.body_faces, "weights": skin.weights})
-	elif int(topology[0].vertex_count) != points.size() or topology[0].tail_faces != skin.tail_faces:
+		topology.append({"vertex_count": points.size(), "tail_faces": skin.tail_faces,
+			"body_faces": skin.body_faces, "full_faces": skin.full_faces, "weights": skin.weights})
+	elif int(topology[0].vertex_count) != points.size() or topology[0].tail_faces != skin.tail_faces \
+		or topology[0].body_faces != skin.body_faces or topology[0].full_faces != skin.full_faces:
 		failures.append(design + " original skin topology changed between captures")
 	if points.is_empty() or skin.tail_faces.is_empty():
 		failures.append(design + " missing evaluated Original-Lumo tail geometry")
@@ -171,6 +189,8 @@ func _capture(kart: Node3D, design: String, phase: String, level: int) -> void:
 		"driver_airborne": kart.driver_airborne, "hit_amount": kart.lumo_animation.hit_amount,
 		"landing_amount": kart.lumo_animation.landing_amount,
 		"tail_angles_rad": [fit.tail_motion.angles.x, fit.tail_motion.angles.y],
+		"sprung_transform": _transform_values(kart.global_transform.affine_inverse()
+			* kart.production_vehicle._sprung_body.global_transform),
 		"sprung_motion": [kart.production_vehicle.body_motion().x, kart.production_vehicle.body_motion().y, kart.production_vehicle.body_motion().z]})
 	print("[TailFleet] captured ", key, " actual visible triangles ", obstacle.total_visible_triangles)
 

@@ -256,6 +256,8 @@ func _feedback(kart: PRODUCTION, id: String, selected: int) -> void:
 				id + " feedback state is shared within its LOD family")
 	var brake: StandardMaterial3D = _feedback_material(kart, selected, "RearBrakeLens")
 	_check(brake != null, id + " selected LOD exposes a driven brake lens")
+	_check(kart.has_visible_brake_feedback(),
+		id + " actual selected lens owns visible brake feedback")
 	if brake != null:
 		kart.set_braking(0.0)
 		_check(is_equal_approx(brake.emission_energy_multiplier, 0.35),
@@ -409,6 +411,16 @@ func _material_ownership() -> void:
 				# cyan lens. Preserve that source contract; do not invent a surface.
 				_check((neon != null and neon.emission.is_equal_approx(selected)) if has_neon else neon == null,
 					id + " selected workshop neon follows its actual imported lens geometry")
+		var brake_a: StandardMaterial3D = _feedback_material(vehicles[0], 0, "RearBrakeLens")
+		var brake_b: StandardMaterial3D = _feedback_material(vehicles[1], 0, "RearBrakeLens")
+		_check(brake_a != null and brake_b != null and brake_a != brake_b,
+			id + " different vehicles own independent brake materials")
+		vehicles[0].set_braking(0.0)
+		vehicles[1].set_braking(1.0)
+		if brake_a != null and brake_b != null:
+			_check(is_equal_approx(brake_a.emission_energy_multiplier, 0.35)
+				and is_equal_approx(brake_b.emission_energy_multiplier, 2.6),
+				id + " braking one vehicle does not light another vehicle")
 		var original_material: StandardMaterial3D = vehicles[0].meshy_close_mesh.mesh.surface_get_material(0) as StandardMaterial3D
 		var original_factor: Color = original_material.albedo_color
 		var edited_finish: ShaderMaterial = finishes[1] as ShaderMaterial

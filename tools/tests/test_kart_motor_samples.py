@@ -89,7 +89,7 @@ class KartMotorSamplesTest(unittest.TestCase):
                 for key in ('force/8_bit', 'force/max_rate', 'edit/trim', 'edit/normalize'):
                     self.assertEqual(values[key], 'false', key)
                 self.assertEqual(values['edit/loop_mode'], '2' if metadata['loop'] else '1')
-                self.assertEqual(int(values['edit/loop_end']), len(self.decoded[name][3]))
+                self.assertEqual(int(values['edit/loop_end']), len(self.decoded[name][3]) - 1)
                 uid = values['uid'].strip('"')
                 self.assertRegex(uid, r'^uid://[a-y0-8]{1,13}$')
                 self.assertNotIn(uid, uids)

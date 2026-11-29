@@ -9,6 +9,7 @@ transform. No authored Blender source is substituted for the selected GLB.
 
 import argparse
 import json
+import math
 import struct
 import sys
 from collections import Counter, defaultdict
@@ -28,7 +29,10 @@ def read_vectors(path: Path) -> list[Vector]:
     count, = struct.unpack_from("<I", data)
     if len(data) != 4 + 12 * count:
         raise ValueError(f"Invalid geometry length: {path}")
-    return [Vector(value) for value in struct.iter_unpack("<fff", data[4:])]
+    points = [Vector(value) for value in struct.iter_unpack("<fff", data[4:])]
+    if any(not all(math.isfinite(coordinate) for coordinate in point) for point in points):
+        raise ValueError(f"Non-finite captured geometry: {path}")
+    return points
 
 
 def point_bounds(points):
@@ -135,14 +139,61 @@ def transformed(points, values):
     return [basis @ point + origin for point in points]
 
 
+def driver_hull_clearance(skin, driver, driver_vertices, pieces, geometry):
+    """Whole original driver versus actual exterior/seat/feedback geometry.
+
+    Hands touching their mechanical grips and soles on pedals remain covered
+    by the independent contact-error gate. They are not exterior-shell solids.
+    The anatomical tail attachment is included in this whole-skin check.
+    """
+    driver_bounds = point_bounds([skin[index] for index in driver_vertices])
+    crossings, contained, open_parts = Counter(), Counter(), Counter()
+    hull_count = 0
+    for piece in pieces:
+        if not piece.get("driver_hull", False):
+            continue
+        hull_count += 1
+        local, faces, shells = geometry[piece["geometry"]]
+        points = transformed(local, piece["transform"])
+        open_parts[piece["node"]] += sum(not shell["closed"] for shell in shells)
+        if not bounds_overlap(point_bounds(points), driver_bounds):
+            continue
+        obstacle = BVHTree.FromPolygons(points, faces, all_triangles=True)
+        crossings[piece["node"]] += len(obstacle.overlap(driver))
+        for shell in shells:
+            if not shell["closed"]:
+                continue
+            bounds = point_bounds([points[index] for index in shell["vertices"]])
+            candidates = [index for index in driver_vertices if in_bounds(skin[index], bounds, -EPSILON)]
+            if not candidates:
+                continue
+            solid = BVHTree.FromPolygons(points, shell["faces"], all_triangles=True)
+            contained[piece["node"]] += sum(strictly_inside(skin[index], solid, bounds) for index in candidates)
+    return {"driver_hull_count": hull_count,
+            "driver_hull_intersections": sum(crossings.values()),
+            "driver_hull_parts": {key: count for key, count in crossings.items() if count},
+            "contained_driver_vertices": sum(contained.values()),
+            "containing_driver_hulls": {key: count for key, count in contained.items() if count},
+            "open_driver_hull_components": sum(open_parts.values()),
+            "open_driver_hulls": {key: count for key, count in open_parts.items() if count}}
+
+
 def run(samples_path: Path, output_path: Path) -> bool:
     capture = json.loads((samples_path / "captures.json").read_text())
     failures = list(capture["failures"])
     if not capture["topology"]:
         raise ValueError("The capture contains no original Lumo skin")
     topology = capture["topology"][0]
+    if capture.get("status") != "PASS":
+        failures.append("The actual runtime capture did not pass acquisition")
+    if not topology.get("full_faces"):
+        raise ValueError("Full original skin topology is required, including anatomical transition triangles")
+    if len(capture["samples"]) != capture["expected_samples"]:
+        failures.append("The captured pose matrix is incomplete")
     tail_faces = topology["tail_faces"]
     body_faces = topology["body_faces"]
+    full_faces = topology["full_faces"]
+    driver_vertices = sorted({index for face in full_faces for index in face})
     weights = topology["weights"]
     free_tail_faces = {
         index for index, face in enumerate(tail_faces)
@@ -162,6 +213,8 @@ def run(samples_path: Path, output_path: Path) -> bool:
             raise ValueError("Skin topology changed: " + sample["key"])
         tail = BVHTree.FromPolygons(skin, tail_faces, all_triangles=True)
         body = BVHTree.FromPolygons(skin, body_faces, all_triangles=True)
+        driver = BVHTree.FromPolygons(skin, full_faces, all_triangles=True)
+        driver_result = driver_hull_clearance(skin, driver, driver_vertices, sample["pieces"], geometry)
         tail_bounds = point_bounds([skin[index] for index in tail_vertices])
         parts = Counter()
         contained = Counter()
@@ -202,17 +255,26 @@ def run(samples_path: Path, output_path: Path) -> bool:
             failures.append(f"{sample['key']}: {sum(contained.values())} tail vertices inside closed vehicle solids")
         if free_hits:
             failures.append(f"{sample['key']}: {len(free_hits)} free-tail/body surface intersections")
-        result = {**sample, "tail_vehicle_intersections": sum(parts.values()), "vehicle_parts": dict(parts),
+        if not driver_result["driver_hull_count"]:
+            failures.append(f"{sample['key']}: missing actual visible driver hull geometry")
+        for field in ("driver_hull_intersections", "contained_driver_vertices", "open_driver_hull_components"):
+            if driver_result[field]:
+                failures.append(f"{sample['key']}: {driver_result[field]} {field}")
+        result = {**sample, **driver_result, "tail_vehicle_intersections": sum(parts.values()), "vehicle_parts": dict(parts),
                   "contained_tail_vertices": sum(contained.values()), "containing_vehicle_parts": dict(contained),
                   "closed_vehicle_components_near_tail": closed_count, "open_vehicle_components_near_tail": open_count,
                   "free_tail_body_intersections": len(free_hits), "minimum_sampled_vertex_gap_m": minimum_gap}
         results.append(result)
         print(json.dumps({"key": sample["key"], "vehicle_intersections": sum(parts.values()),
                           "contained_vertices": sum(contained.values()), "free_tail_body": len(free_hits),
+                          "driver_hull_intersections": driver_result["driver_hull_intersections"],
+                          "contained_driver_vertices": driver_result["contained_driver_vertices"],
+                          "open_driver_hulls": driver_result["open_driver_hull_components"],
                           "parts": dict(parts), "vertex_gap_m": minimum_gap}), flush=True)
     report = {"status": "PASS" if not failures and results else "FAIL", "failures": failures,
-              "method": "Blender triangle BVH overlap on current visible Godot vehicle surfaces and evaluated original skinned tail, plus three-direction parity for tail vertices inside edge-connected closed vehicle components. Split render vertices are welded geometrically to 1e-7 metres. Self-check includes distal-tail triangles; the anatomical TailBase attachment is excluded from the free-tail/body test.",
-              "limits": "Open/non-manifold artistic meshes have no asserted solid interior; surface crossings are still checked. A vehicle component entirely enclosed by an open tail patch without any crossed surfaces is not a certified solid-volume test. Sampled vertex gap is not a conservative triangle-to-triangle clearance. Device performance and visible-animation review remain separate checks.",
+              "method": "Blender triangle BVH overlap on current visible Godot vehicle surfaces and evaluated original skinned tail, plus three-direction parity for tail vertices inside closed components. Additionally every original skinned triangle, including anatomical transition faces, is checked against all actual visible exterior/seat/feedback hulls; open hulls fail. Split render vertices are welded geometrically to 1e-7 metres. Only the separate free-tail/body self-contact test excludes the anatomical TailBase attachment.",
+              "limits": "Mechanical hand/grip and sole/pedal contacts use independent error gates. Other open artistic mechanical meshes have no asserted solid interior, but tail surface crossings are checked. A vehicle component entirely enclosed by an open skin patch without crossed surfaces is not a certified solid-volume test. Sampled vertex gap is not a conservative triangle-to-triangle clearance. Device performance and visible-animation review remain separate checks.",
+              "full_original_skin_triangles": len(full_faces),
               "engine": capture["engine"], "designs": capture["designs"], "phases": capture["phases"],
               "lods": capture["lods"], "sample_count": len(results), "samples": results,
               "seat_sha256": capture["seat_sha256"], "vehicle_sha256": capture["vehicle_sha256"],

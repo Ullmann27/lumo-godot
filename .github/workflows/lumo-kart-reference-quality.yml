@@ -91,6 +91,30 @@ jobs:
             godot --headless --path . --audio-driver Dummy --single-threaded-scene \
             --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
             --part=tiefenrausch_hitches "--capture=$GITHUB_WORKSPACE/quality-proof/mine-hitches"
+      - name: Exercise fleet extremes with alternate difficulty and random seeds
+        run: |
+          set -euo pipefail
+          failures=0
+          while IFS='|' read -r case_id part kart difficulty race_seed; do
+            capture="$GITHUB_WORKSPACE/quality-proof/sweep-extremes/$case_id"
+            mkdir -p "$capture"
+            if XDG_DATA_HOME="$RUNNER_TEMP/lumo-extreme-$case_id-user" \
+              python3 tools/run_godot_probe.py --timeout 900 --required '[ReferenceRuntime] PASS' \
+              --log "$capture/probe.log" -- \
+              godot --headless --path . --audio-driver Dummy --single-threaded-scene \
+              --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+              "--part=$part" "--kart=$kart" "--difficulty=$difficulty" "--seed=$race_seed" \
+              "--capture=$capture"; then
+              echo "Fleet edge replay passed: $case_id"
+            else
+              echo "Fleet edge replay failed: $case_id"
+              failures=$((failures + 1))
+            fi
+          done <<'CASES'
+          mine_wolkenkurier_discovery_seed1|tiefenrausch_hitches|wolkenkurier|gemuetlich|1
+          apex_koloss_extreme_seed20261130|apex_lagune|koloss|pro|20261130
+          CASES
+          test "$failures" -eq 0
       - name: Render success and intentional failure states
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-states-user
@@ -230,6 +254,15 @@ jobs:
           persist-credentials: false
       - name: Prepare pinned engine and geometric analysis
         run: bash tools/quality_refresh/setup_ci.sh
+      - name: Verify real GLB roundtrips and independent export contracts
+        run: |
+          mkdir -p quality-proof
+          /usr/bin/python3 -m unittest discover \
+            -s tools/lumo_kart_art/review -p test_gltf_geometry_writer.py -v \
+            > quality-proof/gltf-writer-selftest.log 2>&1
+          /usr/bin/python3 -m unittest discover \
+            -s tools/lumo_kart_art/review -p test_driver_clearance_export.py -v \
+            > quality-proof/driver-export-contracts.log 2>&1
       - name: Import exact candidate
         run: |
           python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \

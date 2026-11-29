@@ -31,6 +31,7 @@ var fixture_lane_after: float = INF
 var fixture_ignore_shark: bool = false
 var frame_times: Array[float] = []
 var rendered_frames: Array[Dictionary] = []
+var applied_setup: Dictionary = {}
 var _seen_events: int = 0
 
 
@@ -145,6 +146,7 @@ func _start(id: String) -> void:
 	game._start_selected_race({"mode": "race", "driver": "fox", "kart": test_kart,
 		"track": id, "difficulty": test_difficulty})
 	await process_frame
+	_verify_applied_setup(id)
 	game.countdown = 0.0
 	game.preview_left = 0.0
 	game.racing = true
@@ -165,6 +167,37 @@ func _start(id: String) -> void:
 	game._update_hud()
 	game._update_item_hud(0.0)
 	await _capture(id + "_start")
+
+
+func _verify_applied_setup(id: String) -> void:
+	_require(str(game.track_id) == id and str(game.world.track_id) == id,
+		"Requested course is the actual built world: " + id)
+	_require(str(game.selected_kart) == test_kart and str(game.player.kart_style) == test_kart,
+		"Requested kart is the actual player vehicle: " + test_kart)
+	_require(str(game.difficulty) == test_difficulty,
+		"Requested difficulty is the controller difficulty: " + test_difficulty)
+	_require(int(game.race_seed) == test_seed and int(game.rng.seed) == test_seed,
+		"Requested seed reached the actual item RandomNumberGenerator")
+	var expected_factors: Dictionary = game._ensure_workshop().multipliers(test_kart)
+	for key: String in ["speed", "accel", "brake", "turn", "grip"]:
+		_require(is_equal_approx(float(game.kart_factors.get(key, -1.0)), float(expected_factors.get(key, -2.0))),
+			"Actual drivetrain uses the selected kart's " + key + " factor")
+	var rules: Dictionary = game.CATALOG.entry(game.CATALOG.DIFFICULTIES, game.difficulty)
+	var rival_policies: Array[Dictionary] = []
+	for index in range(game.opponents.size()):
+		var kart: String = str(game.opponents[index].kart_style)
+		rival_policies.append({"kart": kart,
+			"cruise_mps": game.RIVAL_RACECRAFT.cruise_speed(kart, rules, index),
+			"factors": game.RIVAL_RACECRAFT.factors(kart, index, game.difficulty).duplicate(true)})
+	applied_setup = {"built_track": game.world.track_id, "player_vehicle": game.player.kart_style,
+		"controller_difficulty": game.difficulty, "item_rng_seed": str(game.rng.seed),
+		"item_rng_state_at_start": str(game.rng.state),
+		"player_drivetrain": game.kart_factors.duplicate(true),
+		"player_ordinary_top_mps": POWERTRAIN.top_speed(game.kart_factors, float(rules.speed)),
+		"rival_speed_multiplier": rules.rival,
+		"rival_steering_policy": game._rival_profile().duplicate(true),
+		"rivals": rival_policies,
+		"scope": "Actual player node, drivetrain, item RNG and production rival-policy inputs; complete movement is recorded separately"}
 
 
 func _tick(hitch: bool = false) -> void:
@@ -281,9 +314,11 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		if frame % 120 == 0:
 			for section: Dictionary in RULES.data(game.world).get("sections", []):
 				if game.previous_road_distance >= float(section.start) and game.previous_road_distance < float(section.end) and not sections_seen.has(section.id):
+					var capture_name: String = id + "_" + str(section.id)
+					var captured: bool = await _capture(capture_name)
 					sections_seen[section.id] = {"elapsed": game.elapsed, "camera_position": game.camera.global_position,
-						"road_distance": game.previous_road_distance, "screenshot": id + "_" + str(section.id) + ".png"}
-					await _capture(id + "_" + str(section.id))
+						"road_distance": game.previous_road_distance, "image_captured": captured,
+						"screenshot": capture_name + ".png" if captured else ""}
 		if frame % 1800 == 0:
 			print("[ReferenceRuntime] %s t=%.1f d=%.1f cp=%d speed=%.2f resets=%d" % [id, game.elapsed, game.distance, game.checkpoint_index, game.speed, game.reset_count])
 	_require(game.finished, id + ": complete two-lap race")
@@ -292,7 +327,7 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		_require(game.reset_count == 0, id + ": clean whole race without an unscheduled rescue")
 	var report: Dictionary = {"track": id, "kind": "whole_race_input_only", "finished": game.finished,
 		"kart": game.selected_kart, "driver": game.selected_driver, "difficulty": game.difficulty,
-		"race_seed": game.race_seed,
+		"race_seed": game.race_seed, "applied_setup": applied_setup.duplicate(true),
 		"vehicle_factors": game.kart_factors.duplicate(true),
 		"simulated_seconds": game.elapsed, "steps": frame, "checkpoints": game.checkpoint_index,
 		"recurrent_hitch_seconds": 0.1 if recurrent_hitches else 0.0,
@@ -657,15 +692,18 @@ func _has_event(name: String) -> bool:
 	return false
 
 
-func _capture(name: String) -> void:
+func _capture(name: String) -> bool:
 	await process_frame
 	if DisplayServer.get_name() == "headless":
-		return
+		return false
 	await RenderingServer.frame_post_draw
 	var picture: Image = root.get_texture().get_image()
 	_require(not picture.is_empty(), name + ": rendered framebuffer is available")
 	if not picture.is_empty():
-		_require(picture.save_png(output.path_join(name + ".png")) == OK, name + ": image saved")
+		var saved: bool = picture.save_png(output.path_join(name + ".png")) == OK
+		_require(saved, name + ": image saved")
+		if not saved:
+			return false
 		var facts: Dictionary = {
 			"image": name + ".png", "track": game.track_id,
 			"simulated_elapsed": game.elapsed, "road_distance": game.previous_road_distance,
@@ -685,6 +723,8 @@ func _capture(name: String) -> void:
 		}
 		rendered_frames.append(facts)
 		_write(output.path_join(name + "_frame.json"), facts)
+		return true
+	return false
 
 
 func _video_frame() -> void:

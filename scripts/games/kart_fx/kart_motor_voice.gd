@@ -160,7 +160,9 @@ func _sample(key: String, looping: bool) -> AudioStreamWAV:
 	var stream := original.duplicate() as AudioStreamWAV
 	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD if looping else AudioStreamWAV.LOOP_DISABLED
 	stream.loop_begin = 0
-	stream.loop_end = roundi(stream.get_length() * stream.mix_rate)
+	# Godot 4.6's forward WAV mixer can read loop_end itself. Keep that
+	# endpoint on the last stored frame, including after tuning duplicates.
+	stream.loop_end = maxi(0, roundi(stream.get_length() * stream.mix_rate) - 1)
 	return stream
 
 

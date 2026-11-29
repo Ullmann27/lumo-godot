@@ -280,7 +280,9 @@ def write_import_settings(path: Path, loop: bool, frames: int) -> None:
 
     Godot's default QOA import is unsuitable for code reading decode_s16(). The
     checked-in sidecar also prevents normalization, trimming, or resampling from
-    changing the tested levels and loop boundaries. The resource URI is always
+    changing the tested levels and loop boundaries. Godot 4.6 can read the loop
+    endpoint itself, so it must be the last stored frame rather than the count.
+    The resource URI is always
     the final game path, including when building into a temporary output folder.
     """
     source_uri = f"res://assets/audio/kart/motors/{path.name}"
@@ -304,7 +306,7 @@ def write_import_settings(path: Path, loop: bool, frames: int) -> None:
         'edit/normalize=false\n'
         f'edit/loop_mode={2 if loop else 1}\n'
         'edit/loop_begin=0\n'
-        f'edit/loop_end={frames}\n'
+        f'edit/loop_end={max(0, frames - 1)}\n'
         'compress/mode=0\n'
     )
     Path(str(path) + ".import").write_text(settings, encoding="utf-8")

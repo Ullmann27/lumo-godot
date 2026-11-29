@@ -53,7 +53,7 @@ func _distance(kart, metres: float) -> void:
 func _material(kart, fragment: String, wheel: bool = false) -> StandardMaterial3D:
 	for item in kart.production_vehicle.asset_root.find_children("*", "MeshInstance3D", true, false):
 		var mesh := item as MeshInstance3D
-		if not mesh.visible or (wheel and not str(mesh.name).begins_with("Wheel_")):
+		if not mesh.is_visible_in_tree() or (wheel and not str(mesh.name).begins_with("Wheel_")):
 			continue
 		for surface in range(mesh.mesh.get_surface_count()):
 			var source := mesh.mesh.surface_get_material(surface) as StandardMaterial3D
@@ -144,6 +144,7 @@ func _check_variant(variant: String) -> void:
 	kart.set_preview_detail(true)
 	_distance(kart, 60.0)
 	_require(production.lod_level == 0 and not kart.far_detail, "Garage presentation keeps the full-detail model")
+	_check_brake_authority(kart)
 	var paused_basis: Basis = kart.wheel_rotors[0].basis
 	var paused_time: float = kart.animation_time
 	kart.set_driver_runtime_state(false, false, true)
@@ -156,6 +157,40 @@ func _check_variant(variant: String) -> void:
 	results.append({"variant": variant, "lod_paths": production.source_paths.duplicate(), "visible_surfaces": production.visible_surface_count(), "mechanics_pause_lod_passed": true,
 		"original_lumo_steering_sample_hand_error_m": original_lumo_contact})
 	kart.free()
+
+
+func _check_brake_authority(kart) -> void:
+	var production = kart.production_vehicle
+	kart.set_braking(1.0)
+	kart._process(0.016)
+	_require(production.has_visible_brake_feedback(), "The selected imported LOD owns visible working brake geometry")
+	for proxy: MeshInstance3D in kart.brake_lights:
+		_require(not proxy.is_visible_in_tree(), "Working imported rear lenses suppress duplicate near brake boxes")
+	var carriers: Array[MeshInstance3D] = []
+	for binding: Dictionary in production._brake_feedback[production.lod_level]:
+		var carrier: MeshInstance3D = binding.mesh as MeshInstance3D
+		if carrier.is_visible_in_tree() and not carriers.has(carrier):
+			carriers.append(carrier)
+	_require(not carriers.is_empty(), "Brake ownership is backed by actual visible carrier nodes")
+	for carrier: MeshInstance3D in carriers:
+		carrier.hide()
+	kart._process(0.016)
+	_require(not production.has_visible_brake_feedback(), "A hidden imported carrier cannot suppress fallback feedback")
+	for proxy: MeshInstance3D in kart.brake_lights:
+		_require(proxy.is_visible_in_tree(), "Near brake feedback remains visible when imported carriers are unavailable")
+	for carrier: MeshInstance3D in carriers:
+		carrier.show()
+	kart._process(0.016)
+	_require(production.has_visible_brake_feedback(), "Restored imported carriers resume brake ownership")
+	for proxy: MeshInstance3D in kart.brake_lights:
+		_require(not proxy.is_visible_in_tree(), "Restored imported geometry removes duplicate near brake draws")
+	kart.set_braking(0.0)
+	kart._process(0.016)
+	var released: StandardMaterial3D = _material(kart, "RearBrakeLens")
+	_require(released != null and is_equal_approx(released.emission_energy_multiplier, 0.35),
+		"Releasing the brake restores the actual rear lens baseline")
+	kart.set_braking(1.0)
+	kart._process(0.016)
 
 
 func _check_tuning() -> void:
@@ -177,7 +212,8 @@ func _check_tuning() -> void:
 	_require(finish.get_shader_parameter("original_albedo_factor").is_equal_approx(source.albedo_color), "The selected paint preserves the imported albedo factor")
 	_require(_material(edited, "BrushedAluminium", true).albedo_color.is_equal_approx(Color("e8b34c")), "Workshop rim selection reaches the wheel surfaces")
 	edited.production_vehicle.set_lod(1)
-	_require(_material(edited, "InsetCyanLens").emission.is_equal_approx(Color("ff44bb")), "Workshop neon reaches the actual light surfaces")
+	var neon: StandardMaterial3D = _material(edited, "InsetCyanLens")
+	_require(neon != null and neon.emission.is_equal_approx(Color("ff44bb")), "Workshop neon reaches the actual light surfaces")
 	_require(reference.production_vehicle.meshy_close_mesh.get_active_material(0) == stock, "A tuned vehicle cannot mutate shared stock materials")
 	_require(not stock.get_shader_parameter("repaint_enabled") and stock.get_shader_parameter("selected_paint").is_equal_approx(factory_colour), "Tuning a second vehicle leaves the factory finish unchanged")
 	for level in [1, 2]:
@@ -239,6 +275,17 @@ func _run() -> void:
 	PRODUCTION.fallback_only = false
 	_require(not is_instance_valid(previous.production_vehicle), "A missing body falls back to the sculpted in-code model")
 	_require(previous.wheel_rotors.size() == 4, "Fallback vehicle API remains intact")
+	previous.set_preview_detail(true)
+	_distance(previous, 3.0)
+	previous.set_braking(1.0)
+	previous._process(0.016)
+	_require(previous.brake_lights.size() == 2, "Procedural fallback retains both brake feedback anchors")
+	for proxy: MeshInstance3D in previous.brake_lights:
+		_require(proxy.is_visible_in_tree(), "Vehicles without imported lenses retain visible braking feedback")
+	previous.set_braking(0.0)
+	previous._process(0.016)
+	for proxy: MeshInstance3D in previous.brake_lights:
+		_require(not proxy.is_visible_in_tree(), "Procedural brake feedback releases normally")
 	previous.free()
 	# Garage resolves project autoloads after the SceneTree has initialized.
 	var garage = load(GARAGE).new()

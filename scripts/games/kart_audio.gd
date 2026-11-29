@@ -4,6 +4,7 @@ extends Node
 ## set_paused(bool). The owner persists its existing sound preference.
 
 const MOTOR = preload("res://scripts/games/kart_fx/kart_motor_voice.gd")
+const REFERENCE_LIGHTING = preload("res://scripts/games/kart_reference_lighting.gd")
 const RIVAL_LIMIT := {"low": 1, "medium": 2, "high": 3}
 const MUSIC_PATH := "res://assets/audio/kart/%s.ogg"
 ## Five complete CC0 compositions by MintoDog, chosen by course atmosphere.
@@ -17,6 +18,8 @@ const MUSIC_THEMES := {
 	"windwerk_3000": "coast", "vulkanexpress_3100": "mountain", "wolkensturm_3300": "coast",
 	"kristallflut_2800": "neon", "jungle_emerald_3600": "forest",
 	"apex_lagune": "coast", "tiefenrausch": "mountain",
+	# The cavern uses a different licensed master, not a second alias of mountain.
+	"tiefenrausch/cavern": "neon",
 	"jungle_emerald_3600/main": "forest", "jungle_emerald_3600/calm": "forest",
 	"jungle_emerald_3600/final": "forest",
 	"wolkenwerkstatt": "coast", "eisturm": "mountain", "dschungeltempel": "forest",
@@ -287,17 +290,29 @@ func play_track(track_id: Variant) -> void:
 	if track == JUNGLE_ID:
 		_play_music(_jungle_music("main"))
 		return
-	# These original score recordings are already licensed project assets.
-	# Keep the new course ID for ambience while selecting an available score.
-	if track == "apex_lagune":
-		_play_music("sonnenhafen")
-		return
-	if track == "tiefenrausch":
-		_play_music("crystal_canyon")
-		return
 	if track not in PARCOURS_MUSIC and not COURSE_CATALOG.TRACKS.any(func(entry: Dictionary): return str(entry.id) == track):
 		track = "sonnenhafen"
 	_play_music(track)
+
+
+## Portal lighting and score share the actual blended course state. Hysteresis
+## keeps small boundary movements from repeatedly starting a new crossfade.
+func update_reference_course(world: Node) -> String:
+	if _track_id != "tiefenrausch" or _blocked() or not is_instance_valid(world):
+		return ""
+	if not world.has_meta(REFERENCE_LIGHTING.STATE_META):
+		return ""
+	var state: Dictionary = world.get_meta(REFERENCE_LIGHTING.STATE_META)
+	var weight: float = float(state.get("weight", 0.0))
+	var desired: String = ""
+	if weight > 0.62:
+		desired = "tiefenrausch/cavern"
+	elif weight < 0.38:
+		desired = "tiefenrausch"
+	if desired.is_empty() or desired == _current:
+		return ""
+	_play_music(desired, true)
+	return desired if _current == desired else ""
 
 
 func _play_music(track: String, preserve_phase: bool = false) -> void:
@@ -513,7 +528,7 @@ func _apply_pause() -> void:
 		for fx_player in _fx_players:
 			fx_player.stop()
 		stop_loops()
-	if _track_id == JUNGLE_ID and is_instance_valid(_fade) and _fade.is_valid():
+	if is_instance_valid(_fade) and _fade.is_valid():
 		# Only resume a crossfade this code paused: a finished Tween may still be
 		# valid, and play() on it reports an engine ERROR.
 		if blocked and _fade.is_running():
@@ -588,3 +603,4 @@ func _exit_tree() -> void:
 	if is_instance_valid(_ambience):
 		_ambience.queue_free()
 	_ambience = null
+
