@@ -1,0 +1,29 @@
+name: Inspect pinned original LUMO review frames
+on:
+  push:
+    branches: [diag/lumo-visual-evidence-20261129]
+    paths:
+      - .github/workflows/lumo-original-frame-review.yml
+      - tools/quality_refresh/emit_original_review_frames.py
+      - tools/quality_refresh/visual_artifact_tasks.json
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original-frames:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        track: [winter_sprint, zauberwald, learning_lab, crystal_canyon, desert_drift, galaxy_ringway]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify source artifact and emit its unmodified original PNGs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/quality_refresh/emit_original_review_frames.py --task '${{ matrix.track }}'

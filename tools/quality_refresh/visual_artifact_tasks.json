@@ -1,0 +1,74 @@
+{
+  "winter_sprint": {
+    "artifact_id": 15329171822,
+    "archive_bytes": 67383218,
+    "archive_sha256": "982645383e4a94b525d31d406328580d49f8e1bca8fa5faf2a23f23cb42191f8",
+    "run_id": 46306611283,
+    "source_commit": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
+    "track": "winter_sprint",
+    "members": [
+      "legacy/winter_sprint_catalog_mechanic.png",
+      "legacy/winter_sprint_catalog_landmark.png"
+    ]
+  },
+  "zauberwald": {
+    "artifact_id": 15329171822,
+    "archive_bytes": 67383218,
+    "archive_sha256": "982645383e4a94b525d31d406328580d49f8e1bca8fa5faf2a23f23cb42191f8",
+    "run_id": 46306611283,
+    "source_commit": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
+    "track": "zauberwald",
+    "members": [
+      "legacy/zauberwald_catalog_mechanic.png",
+      "legacy/zauberwald_catalog_landmark.png"
+    ]
+  },
+  "learning_lab": {
+    "artifact_id": 15329171822,
+    "archive_bytes": 67383218,
+    "archive_sha256": "982645383e4a94b525d31d406328580d49f8e1bca8fa5faf2a23f23cb42191f8",
+    "run_id": 46306611283,
+    "source_commit": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
+    "track": "learning_lab",
+    "members": [
+      "legacy/learning_lab_catalog_mechanic.png",
+      "legacy/learning_lab_catalog_landmark.png"
+    ]
+  },
+  "crystal_canyon": {
+    "artifact_id": 15329171822,
+    "archive_bytes": 67383218,
+    "archive_sha256": "982645383e4a94b525d31d406328580d49f8e1bca8fa5faf2a23f23cb42191f8",
+    "run_id": 46306611283,
+    "source_commit": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
+    "track": "crystal_canyon",
+    "members": [
+      "legacy/crystal_canyon_catalog_mechanic.png",
+      "legacy/crystal_canyon_catalog_landmark.png"
+    ]
+  },
+  "desert_drift": {
+    "artifact_id": 15329171822,
+    "archive_bytes": 67383218,
+    "archive_sha256": "982645383e4a94b525d31d406328580d49f8e1bca8fa5faf2a23f23cb42191f8",
+    "run_id": 46306611283,
+    "source_commit": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
+    "track": "desert_drift",
+    "members": [
+      "legacy/desert_drift_catalog_mechanic.png",
+      "legacy/desert_drift_catalog_landmark.png"
+    ]
+  },
+  "galaxy_ringway": {
+    "artifact_id": 15329171822,
+    "archive_bytes": 67383218,
+    "archive_sha256": "982645383e4a94b525d31d406328580d49f8e1bca8fa5faf2a23f23cb42191f8",
+    "run_id": 46306611283,
+    "source_commit": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
+    "track": "galaxy_ringway",
+    "members": [
+      "legacy/galaxy_ringway_catalog_mechanic.png",
+      "legacy/galaxy_ringway_catalog_landmark.png"
+    ]
+  }
+}
