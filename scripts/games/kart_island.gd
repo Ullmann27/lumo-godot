@@ -513,9 +513,26 @@ func _wait_for_landscape() -> bool:
 
 
 func _build_world() -> void:
+	# All production callers require a synchronous world replacement. Unbind
+	# external owners before freeing the old subtree, and let exit-tree hooks
+	# restore their camera/vehicle offsets while those nodes are still valid.
+	darkride_event.bind_world(null)
+	if is_instance_valid(kart_audio):
+		kart_audio.bind_world(null)
+		kart_audio.stop_motors()
+	if is_instance_valid(item_hud):
+		item_hud.camera = null
 	if is_instance_valid(race_root):
 		remove_child(race_root)
-		race_root.queue_free()
+		race_root.free()
+	race_root = null
+	player = null
+	camera = null
+	drive_fx = null
+	drive_feedback = null
+	speed_fx = null
+	shield_visual = null
+	pulse_visual = null
 	race_root = Node3D.new()
 	race_root.name = "ActiveRace"
 	add_child(race_root)
@@ -552,9 +569,6 @@ func _build_world() -> void:
 	track_triggers.clear()
 	trigger_cooldowns.clear()
 	ghost = null
-	darkride_event.bind_world(null)
-	if is_instance_valid(kart_audio):
-		kart_audio.bind_world(null)
 	windwerk_trials = null
 	roadside_lasso = null
 	world = null

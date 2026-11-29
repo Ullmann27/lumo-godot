@@ -1,0 +1,21 @@
+{
+  "scope": "Parser-only check of the new lifetime regression in an empty project. No product World/Restart/Graphics execution.",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "command": [
+    "/tmp/lumo-tools-20261129/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/tmp/lumo-race-lifetime-parse",
+    "--script",
+    "/tmp/lumo-race-lifetime-candidate/scripts/tests/kart_race_world_lifetime_regression.gd",
+    "--check-only"
+  ],
+  "exit_code": 0,
+  "engine_errors": false,
+  "log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "runtime_executed": false,
+  "source_files": {
+    "scripts/games/kart_island.gd": "5cfc7d5c421c6516dbc66d45869c241f5c55b67152dfb2a3433c970d8e0317b8",
+    "scripts/tests/kart_race_world_lifetime_regression.gd": "9987c06acfab1f8bdff9934444ee1a88ca7821dc4dd5d26487dee4834d0a7e98"
+  }
+}
