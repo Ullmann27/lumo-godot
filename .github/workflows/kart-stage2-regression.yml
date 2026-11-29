@@ -510,7 +510,7 @@ jobs:
                   if head_blob != expected_blob:
                       raise RuntimeError('Unreviewed source blob: ' + relative)
               actor_blob = subprocess.check_output(
-                  ['git', 'hash-object', '--', actor], text=True).strip()
+                  ['git', 'hash-object', '--no-filters', '--', actor], text=True).strip()
               if actor_blob != reviewed_blobs[actor]:
                   raise RuntimeError('Learning actor bytes changed during import')
               original = subprocess.check_output(['git', 'show', 'HEAD:' + metadata])
@@ -523,7 +523,7 @@ jobs:
                   'reviewed_blobs': reviewed_blobs,
                   'uid_only_restored': current != restored,
                   'before_sha256': hashlib.sha256(current).hexdigest(),
-                  'after_sha256': hashlib.sha256(restored).hexdigest(),
+                  'after_sha256': hashlib.sha256(Path(metadata).read_bytes()).hexdigest(),
               }, indent=2) + '\n')
           finally:
               preserve_import_diff('after')
