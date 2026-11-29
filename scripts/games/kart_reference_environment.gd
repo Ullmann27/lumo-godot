@@ -7,7 +7,8 @@ const ASPHALT = preload("res://assets/shaders/kart_reference_asphalt.gdshader")
 const STONE_SHADER = preload("res://assets/shaders/kart_reference_stone.gdshader")
 const FIRE_SHADER = preload("res://assets/shaders/kart_reference_fire.gdshader")
 const LIGHTING = preload("res://scripts/games/kart_reference_lighting.gd")
-const WATER = preload("res://assets/shaders/kart_water.gdshader")
+const WATER = preload("res://assets/shaders/kart_reference_water.gdshader")
+const TURF = preload("res://assets/shaders/kart_reference_turf.gdshader")
 const NAVY: Color = Color("142b43")
 const CYAN: Color = Color("32dce9")
 const WHITE: Color = Color("f3f2df")
@@ -42,6 +43,7 @@ static func build(world, geometry_only: bool) -> void:
 		else:
 			_mine(world, data)
 	world._flush_instances()
+	_finish_reference_materials(world)
 	# Critical rails/signs are built with the road and are never removed by LOW.
 	world.set_meta("reference_environment_built", true)
 	world.set_meta("reference_geometry_only", geometry_only)
@@ -185,7 +187,7 @@ static func _road(world, data: Dictionary) -> void:
 				if floori(a / 6.0) != floori(b / 6.0):
 					world._prop("box", right + bb.y * 0.53, Vector3(0.22, 1.12, 0.24), NAVY, bb)
 					if floori(b / 6.0) % 3 == 0:
-						world._prop("ball", right + bb.y * 1.20, Vector3.ONE * 0.20, GOLD, bb, true)
+						world._prop("reference_small_globe", right + bb.y * 1.20, Vector3.ONE * 0.20, GOLD, bb, true)
 				_quad(underside, left - ba.y * 0.10, left - ba.y * 0.65,
 					right - bb.y * 0.65, right - bb.y * 0.10, ba.x * side)
 		if not wrote:
@@ -354,7 +356,7 @@ static func _clouds(world, data: Dictionary) -> void:
 	var instances := MultiMesh.new()
 	instances.transform_format = MultiMesh.TRANSFORM_3D
 	instances.use_colors = true
-	instances.mesh = world._shape("ball")
+	instances.mesh = world.meshes["reference_cloud_globe"]
 	instances.instance_count = clusters * 5
 	for index in range(clusters):
 		var d: float = float(data.length) * (float(index) + 0.35) / float(clusters)
@@ -401,14 +403,31 @@ static func _beam(world, a: Vector3, b: Vector3, width: float, color: Color) -> 
 
 
 static func _reference_meshes(world) -> void:
+	# Tiny lamps, foliage and crowd heads do not need the vehicle-scale sphere.
+	# Dedicated mesh keys keep every legacy track and Lumo model untouched.
+	for key: String in ["reference_small_globe", "reference_cloud_globe"]:
+		if not world.meshes.has(key):
+			var globe := SphereMesh.new()
+			globe.radius = 1.0
+			globe.height = 2.0
+			globe.radial_segments = 12 if key == "reference_small_globe" else 16
+			globe.rings = 6 if key == "reference_small_globe" else 8
+			world.meshes[key] = globe
+	if not world.meshes.has("reference_small_cone"):
+		var cone := CylinderMesh.new()
+		cone.top_radius = 0.0
+		cone.bottom_radius = 1.0
+		cone.height = 1.0
+		cone.radial_segments = 8
+		world.meshes["reference_small_cone"] = cone
 	if not world.meshes.has("reference_cliff_rock"):
 		var stone := _new_surface()
 		var turf := _new_surface()
-		var layers: Array[Vector2] = [Vector2(1.07, -1.0), Vector2(1.0, -0.72),
-			Vector2(0.86, -0.30), Vector2(0.73, 0.0)]
-		for side in range(18):
-			var a: float = TAU * float(side) / 18.0
-			var b: float = TAU * float(side + 1) / 18.0
+		var layers: Array[Vector2] = [Vector2(1.10, -1.0), Vector2(1.04, -0.78),
+			Vector2(0.91, -0.56), Vector2(0.97, -0.39), Vector2(0.74, -0.09), Vector2(0.72, 0.0)]
+		for side in range(24):
+			var a: float = TAU * float(side) / 24.0
+			var b: float = TAU * float(side + 1) / 24.0
 			for layer in range(layers.size() - 1):
 				var aa: Vector3 = _cliff_vertex(a, layers[layer])
 				var ab: Vector3 = _cliff_vertex(b, layers[layer])
@@ -455,26 +474,37 @@ static func _ground_at(data: Dictionary, d: float) -> bool:
 static func _coast_section(world, data: Dictionary, d: float, side: float) -> Array[Vector3]:
 	var half: float = world.road_width_at(d) * 0.5
 	var inner: float = half + 1.24
-	var outer: float = 58.0 if side < 0.0 else 36.0
-	# Clip the land apron before it can bury a separate nearby road deck.
+	# Connected headlands vary slowly along the course. This is a continuous
+	# cross-section, not one circular pedestal per decorative palm or villa.
+	var outer: float = (74.0 if side < 0.0 else 44.0) + sin(d * 0.011 + side) * 7.0 + sin(d * 0.027) * 3.5
 	for step in range(ceili((outer - half - 6.0) / 4.0)):
 		var lateral: float = half + 6.0 + float(step) * 4.0
 		if world._near_road(world.position_at(d, side * lateral), 10.0):
 			outer = maxf(inner + 4.0, lateral - 4.0)
 			break
 	var plateau: float = half + 6.2
+	var civic: bool = false
 	if side < 0.0 and d < 120.0:
 		plateau = 37.0
+		civic = true
 	elif side < 0.0 and absf(d - float(data.water_window.plane)) < 45.0:
 		plateau = 38.0
+		civic = true
 	elif side > 0.0 and d > float(data.fork.start) - 15.0 and d < float(data.fork.end) + 20.0:
 		plateau = 32.0
-	plateau = clampf(plateau, inner + 0.4, outer - 2.5)
+		civic = true
+	plateau = clampf(plateau, inner + 0.4, outer - 3.0)
+	var room: float = maxf(0.0, outer - plateau)
+	var ridge: float = 0.0 if civic else (12.0 + 7.0 * sin(d * 0.009 + 0.6)) * smoothstep(8.0, 30.0, room)
+	if side > 0.0:
+		ridge *= 0.14
 	var road_y: float = world.position_at(d).y
 	var sea: float = float(data.sea_level)
-	var offsets: Array[float] = [inner, plateau, minf(plateau + 2.5, outer - 0.3), outer, outer + 2.0]
+	var offsets: Array[float] = [inner, plateau, plateau + room * 0.36,
+		plateau + room * 0.69, outer, outer + 3.0]
 	var heights: Array[float] = [world.position_at(d, side * inner).y - 0.20,
-		road_y - 0.25, road_y - 2.8, sea + 0.15, sea - 6.0]
+		road_y - 0.25, road_y - 0.5 + ridge,
+		lerpf(road_y + ridge * 0.65, sea + 0.8, 0.40), sea + 0.25, sea - 7.0]
 	var result: Array[Vector3] = []
 	for index in range(offsets.size()):
 		var p: Vector3 = world.position_at(d, side * offsets[index])
@@ -483,9 +513,27 @@ static func _coast_section(world, data: Dictionary, d: float, side: float) -> Ar
 	return result
 
 
+static func _coast_placement(world, data: Dictionary, d: float, lateral: float) -> Vector3:
+	var section: Array[Vector3] = _coast_section(world, data, d, signf(lateral))
+	var origin: Vector3 = world.position_at(d)
+	var across: Vector3 = world.frame(d).x * signf(lateral)
+	var at: Vector3 = world.position_at(d, lateral)
+	for index in range(section.size() - 1):
+		var near: float = (section[index] - origin).dot(across)
+		var far: float = (section[index + 1] - origin).dot(across)
+		if absf(lateral) >= near and absf(lateral) <= far:
+			at.y = lerpf(section[index].y, section[index + 1].y,
+				inverse_lerp(near, far, absf(lateral)))
+			return at
+	at.y = section[0].y
+	return at
+
+
 static func _coastal_ground(world, data: Dictionary) -> void:
-	var stone: ShaderMaterial = _stone_material(Color("c09b70"))
-	var grass: StandardMaterial3D = _material(Color("4c8748"), 0.98)
+	var stone: ShaderMaterial = _stone_material(Color("bc9673"))
+	stone.set_shader_parameter("vegetation_cover", 0.38)
+	var grass := ShaderMaterial.new()
+	grass.shader = TURF
 	var terrain := Node3D.new()
 	terrain.name = "ConnectedLagoonHeadlands"
 	world.add_child(terrain)
@@ -496,18 +544,23 @@ static func _coastal_ground(world, data: Dictionary) -> void:
 		var wrote: bool = false
 		var begin: float = float(chunk) * CHUNK
 		var finish: float = minf(begin + CHUNK, float(world.length))
-		for index in range(ceili((finish - begin) / 8.0)):
-			var a: float = begin + float(index) * 8.0
-			var b: float = minf(a + 8.0, finish)
+		for index in range(ceili((finish - begin) / 6.0)):
+			var a: float = begin + float(index) * 6.0
+			var b: float = minf(a + 6.0, finish)
 			if not _ground_at(data, a + 0.01) or not _ground_at(data, b - 0.01):
 				continue
 			for side in [-1.0, 1.0]:
 				var left: Array[Vector3] = _coast_section(world, data, a, side)
 				var right: Array[Vector3] = _coast_section(world, data, b, side)
-				for layer in range(4):
-					var normal: Vector3 = Vector3.UP if layer == 0 else (world.frame(a).x * side + Vector3.UP * 0.35).normalized()
-					_quad(turf if layer == 0 else rock, left[layer], left[layer + 1],
-						right[layer + 1], right[layer], normal)
+				for layer in range(left.size() - 1):
+					var a0: Vector3 = left[layer]
+					var a1: Vector3 = left[layer + 1]
+					var b1: Vector3 = right[layer + 1]
+					var normal: Vector3 = (a1 - a0).cross(b1 - a0).normalized()
+					var expected: Vector3 = Vector3.UP if layer < 2 else (world.frame(a).x * side + Vector3.UP * 0.35).normalized()
+					if normal.dot(expected) < 0.0:
+						normal = -normal
+					_quad(turf if layer == 0 else rock, a0, a1, b1, right[layer], normal)
 				wrote = true
 		if wrote:
 			_mesh(terrain, "Cliff_%03d" % chunk, rock, stone)
@@ -563,25 +616,42 @@ static func _apex(world, data: Dictionary) -> void:
 			world._prop("box", base - Vector3.UP * 0.65, Vector3(4.1, 1.1, 3.6), Color("d9cdb5"), world.frame(d))
 		if index % 2 == 0:
 			var side: float = -1.0 if index % 4 == 0 else 1.0
-			var at: Vector3 = world.position_at(d, side * (half + 15.0))
-			if not world._near_road(at, 12.0):
-				_island_cliff(world, at - Vector3.UP * 0.1, 10.5 + float(index % 4))
-				_palm(world, at, 0.9 + float(index % 3) * 0.15)
-				_flowers(world, at + Vector3.UP * 0.1, index)
+			if _ground_at(data, d):
+				# The vegetation is rooted in the continuous headland surface.
+				var at: Vector3 = _coast_placement(world, data, d, side * (half + 4.2))
+				if not world._near_road(at, half + 2.0):
+					_palm(world, at, 1.05 + float(index % 3) * 0.13)
+					if index % 4 == 0:
+						_flowers(world, at + world.frame(d).z * 3.0, index)
+			elif index % 4 == 0:
+				var at: Vector3 = world.position_at(d, side * (half + 24.0))
+				if not world._near_road(at, 18.0):
+					at.y = sea + 2.0 + float(index % 3)
+					_island_cliff(world, at, 15.0 + float(index % 4))
+					_palm(world, at, 0.9)
 	for index in range(9):
 		var d: float = 12.0 + float(index) * 11.0
 		_pit(world, d)
 	for d: float in [18.0, 48.0, 78.0, float(data.segment_ends[16]) + 30.0,
 			float(data.segment_ends[18]) - 90.0]:
 		_grandstand(world, d, -1.0)
-	for index in range(16):
-		var d: float = float(data.length) * (float(index) + 0.35) / 16.0
-		var at: Vector3 = world.position_at(d, -48.0 - float(index % 3) * 15.0)
-		if not world._near_road(at, 37.0):
-			var terrace: Vector3 = at + Vector3.UP * 10.0
-			_island_cliff(world, terrace, 27.0)
-			_villa(world, terrace + Vector3.UP * 0.05, world.frame(d), index)
-			_palm(world, terrace + world.frame(d).x * 13.0, 1.05)
+	for index in range(14):
+		var d: float = float(data.length) * (float(index) + 0.35) / 14.0
+		if not _ground_at(data, d):
+			continue
+		var lateral: float = -38.0 - float(index % 2) * 9.0
+		var at: Vector3 = world.position_at(d, lateral)
+		if not world._near_road(at, 29.0):
+			var section: Array[Vector3] = _coast_section(world, data, d, -1.0)
+			at.y = world.position_at(d).y + 3.0
+			for point: Vector3 in section:
+				at.y = maxf(at.y, point.y + 1.1)
+			_island_cliff(world, at, 24.0)
+			var forward: Vector3 = world.forward(d)
+			forward.y = 0.0
+			var upright := Basis.looking_at(forward.normalized(), Vector3.UP)
+			_villa(world, at + Vector3.UP * 0.05, upright, index)
+			_palm(world, at + upright.x * 10.0 + upright.z * 3.0, 1.05)
 	_lighthouse(world, world.position_at(float(data.segment_ends[8]), -85.0))
 	_waterworks(world, data.water_window)
 	_fire_ring(world, data.shark_bay)
@@ -593,10 +663,14 @@ static func _apex(world, data: Dictionary) -> void:
 
 
 static func _cliff_vertex(angle: float, layer: Vector2) -> Vector3:
-	var irregular: float = 1.0 + sin(angle * 5.0 + 0.4) * 0.075 + sin(angle * 11.0) * 0.045
-	var ledge: float = sin(angle * 7.0 + layer.y * 2.0) * 0.035 * sin(-layer.y * PI)
-	return Vector3(cos(angle) * layer.x * irregular, layer.y + ledge,
-		sin(angle) * layer.x * irregular)
+	# Broad asymmetric lobes, a stepped rock shelf and a shared flat crown make
+	# a geological outcrop instead of a regularly tapered cylinder.
+	var outline: float = 1.0 + sin(angle * 3.0 + 0.7) * 0.19 + sin(angle * 5.0 - 0.4) * 0.10 + sin(angle * 11.0) * 0.045
+	var depth: float = -layer.y
+	var ledge: float = sin(angle * 7.0 + depth * 1.2) * 0.035 * sin(depth * PI)
+	var x: float = cos(angle) * layer.x * outline + sin(depth * PI) * 0.13
+	var z: float = sin(angle) * layer.x * outline * (1.0 + cos(angle * 2.0) * 0.16)
+	return Vector3(x, layer.y + ledge, z)
 
 
 static func _island_cliff(world, at: Vector3, size: float) -> void:
@@ -620,11 +694,11 @@ static func _palm(world, at: Vector3, scale: float) -> void:
 	for index in range(8):
 		var angle: float = float(index) * TAU / 8.0
 		var basis := Basis(Vector3.UP, angle)
-		world._prop("reference_palm_frond", top, Vector3(1.05, 2.2, 5.6) * scale,
-			Color("347e3d") if index % 2 == 0 else Color("579b39"), basis)
+		world._prop("reference_palm_frond", top, Vector3(3.1, 2.3, 5.7) * scale,
+			Color("3c853f") if index % 2 == 0 else Color("74a83f"), basis)
 	for index in range(3):
 		var angle: float = float(index) * TAU / 3.0
-		world._prop("ball", top + Vector3(cos(angle) * 0.35, -0.5, sin(angle) * 0.35) * scale,
+		world._prop("reference_small_globe", top + Vector3(cos(angle) * 0.35, -0.5, sin(angle) * 0.35) * scale,
 			Vector3.ONE * 0.45 * scale, Color("634729"))
 
 
@@ -632,7 +706,7 @@ static func _flowers(world, at: Vector3, index: int) -> void:
 	for i in range(6):
 		var angle: float = float(i) * TAU / 6.0
 		var offset := Vector3(cos(angle) * 2.5, 0.2, sin(angle) * 2.5)
-		world._prop("ball", at + offset, Vector3(1.15, 0.65, 1.0), Color("4d9147"))
+		world._prop("reference_small_globe", at + offset, Vector3(1.15, 0.65, 1.0), Color("4d9147"))
 		world._prop("flower", at + offset + Vector3.UP * 0.6, Vector3.ONE * 0.6,
 			Color("ef70b6") if (index + i) % 2 == 0 else Color("fff0b2"))
 
@@ -658,10 +732,10 @@ static func _grandstand(world, d: float, side: float) -> void:
 		for col in range(12):
 			var seat: Vector3 = p + basis.y * 1.0 + basis.z * (float(col) - 5.5) * 1.8
 			var tint: Color = [Color("d98b40"), Color("b2a6ad"), Color("ead6a1"), Color("687d9a")][(row + col) % 4]
-			world._prop("ball", seat, Vector3(0.4, 0.6, 0.4), tint, basis)
-			world._prop("ball", seat + basis.y * 0.72, Vector3.ONE * 0.43, tint, basis)
+			world._prop("reference_small_globe", seat, Vector3(0.4, 0.6, 0.4), tint, basis)
+			world._prop("reference_small_globe", seat + basis.y * 0.72, Vector3.ONE * 0.43, tint, basis)
 			for ear in [-1.0, 1.0]:
-				world._prop("cone", seat + basis.y * 1.05 + basis.x * ear * 0.26, Vector3(0.18, 0.4, 0.18), tint, basis)
+				world._prop("reference_small_cone", seat + basis.y * 1.05 + basis.x * ear * 0.26, Vector3(0.18, 0.4, 0.18), tint, basis)
 	world._prop("box", at + basis.y * 8.0 + basis.x * side * 2.2, Vector3(11.0, 0.45, 27.0), WHITE, basis)
 	for z in [-12.0, 12.0]:
 		world._prop("box", at + basis.y * 4.0 + basis.z * z, Vector3(0.45, 8.0, 0.45), NAVY, basis)
@@ -685,7 +759,7 @@ static func _lighthouse(world, at: Vector3) -> void:
 			Vector3(3.1 - index * 0.17, 3.0, 3.1 - index * 0.17), WHITE if index % 2 == 0 else RED)
 	world._prop("cylinder", at + Vector3.UP * 18.5, Vector3(3.6, 1.1, 3.6), NAVY)
 	world._prop("cylinder", at + Vector3.UP * 20.2, Vector3(2.4, 2.4, 2.4), Color("a8eeef"), Basis.IDENTITY, true)
-	world._prop("cone", at + Vector3.UP * 22.3, Vector3(3.3, 2.2, 3.3), RED)
+	world._prop("reference_small_cone", at + Vector3.UP * 22.3, Vector3(3.3, 2.2, 3.3), RED)
 
 
 static func _waterworks(world, zone: Dictionary) -> void:
@@ -781,7 +855,7 @@ static func _harbor(world, data: Dictionary) -> void:
 	for offset: float in [45.0, 85.0, 125.0, 165.0, 205.0]:
 		var d: float = start + offset
 		var at: Vector3 = world.position_at(d, float(data.fork.island_center))
-		world._prop("ball", at + Vector3.UP * 0.58,
+		world._prop("reference_small_globe", at + Vector3.UP * 0.58,
 			Vector3(1.25, 0.38, 1.8), Color("448348"))
 	for offset: float in [32.0, 92.0, 152.0, 212.0]:
 		var d: float = start + offset
@@ -1168,3 +1242,27 @@ static func _loop_supports(world, data: Dictionary) -> void:
 			_beam(world, a, a + basis.y * 6.0, 0.85, WOOD)
 			_beam(world, b, b + basis.y * 6.0, 0.85, WOOD)
 			_beam(world, a + basis.y * 6.0, b + basis.y * 6.0, 0.85, WOOD)
+
+
+
+static func _finish_reference_materials(world) -> void:
+	# _prop batches receive the classic generic vertex-colour material. Bind
+	# the authored rock/turf materials after that one flush, by dedicated keys.
+	var cliff: ShaderMaterial = _stone_material(Color("bc9673"))
+	cliff.set_shader_parameter("strata_strength", 0.095)
+	var turf := ShaderMaterial.new()
+	turf.shader = TURF
+	var tiny_instances: int = 0
+	for child: Node in world.get_children():
+		if not child is MultiMeshInstance3D:
+			continue
+		var node := child as MultiMeshInstance3D
+		if str(node.name).begins_with("Decor_reference_cliff_rock"):
+			node.material_override = cliff
+		elif str(node.name).begins_with("Decor_reference_cliff_turf"):
+			node.material_override = turf
+		elif str(node.name).begins_with("Decor_reference_small_globe"):
+			tiny_instances += node.multimesh.instance_count
+	world.set_meta("reference_small_globe_budget", {"instances": tiny_instances,
+		"radial_segments": 12, "rings": 6, "classic_sphere_untouched": true,
+		"measured_performance": false})
