@@ -27,6 +27,7 @@ var fixture_lane_after: float = INF
 var fixture_ignore_shark: bool = false
 var fixture_drift_requested: bool = false
 var fixture_drift_release_time: float = INF
+var fixture_drift_release_distance: float = INF
 var fixture_drift_release: Dictionary = {}
 var frame_times: Array[float] = []
 var rendered_frames: Array[Dictionary] = []
@@ -133,6 +134,7 @@ func _start(id: String) -> void:
 	fixture_ignore_shark = false
 	fixture_drift_requested = false
 	fixture_drift_release_time = INF
+	fixture_drift_release_distance = INF
 	fixture_drift_release.clear()
 	_seen_events = 0
 	frame_times.clear()
@@ -230,12 +232,12 @@ func _pilot() -> void:
 	game.brake = clampf(1.0 - desired / maxf(1.0, engine_target), 0.0, 1.0)
 	if game.speed > desired + 3.0:
 		game.brake = 1.0
-	if fixture_drift_requested and game.elapsed >= fixture_drift_release_time:
+	if fixture_drift_requested and (game.elapsed >= fixture_drift_release_time or game.previous_road_distance >= fixture_drift_release_distance):
 		var charged: float = float(game.drift_charge)
 		var boost_before: float = float(game.boost_time)
 		game._release_drift()
 		fixture_drift_requested = false
-		fixture_drift_release = {"time": float(game.elapsed), "charge": charged,
+		fixture_drift_release = {"time": float(game.elapsed), "road_distance": float(game.previous_road_distance), "charge": charged,
 			"boost_before": boost_before, "boost_after": float(game.boost_time),
 			"tier_counts": game.drift_tier_count.duplicate(), "source": "production drift button release"}
 	elif not fixture_drift_requested:
@@ -663,13 +665,16 @@ func _coast_drift_fixture() -> void:
 	_require(not coast.is_empty(), "The coast drift uses the resolved S-curve section")
 	if coast.is_empty():
 		return
-	_pose(float(coast.start) + 12.0, 0.0, 32.0)
+	_pose(float(coast.start) + 8.0, 0.0, 32.0)
 	fixture_speed = 32.0
 	fixture_lane = 0.0
 	fixture_drift_requested = true
-	fixture_drift_release_time = game.elapsed + 2.0
+	fixture_drift_release_time = game.elapsed + 9.0
+	fixture_drift_release_distance = float(coast.end) - 12.0
 	game._press_drift()
-	await _fixture("apex_coast_drift_release", 270)
+	await _fixture("apex_coast_drift_release", 660, false, -1, float(coast.end) + 60.0)
+	_require(float(fixture_drift_release.get("road_distance", -1.0)) >= float(coast.end) - 12.1,
+		"The coastal drift is held through the real alternating bends, then released before the bridge")
 	_require(not fixture_drift_release.is_empty(), "The production drift button is actually released")
 	_require(float(fixture_drift_release.get("charge", 0.0)) >= float(game.DRIFT_TIERS[0]),
 		"Real grounded steering accumulates a drift tier")
