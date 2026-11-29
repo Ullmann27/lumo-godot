@@ -93,18 +93,22 @@ func _draw() -> void:
 	var keys: Array[String] = _keys()
 	var rows: int = keys.size()
 	var row: float = size.y / float(rows) if size.y > 0.0 else row_height
+	# Layout receives canvas units. Clamp typography in logical dp, then scale
+	# once; a fixed 22-canvas-pixel cap shrinks to 7dp on a narrow phone.
+	var scale: float = maxf(font_scale, 0.01)
+	var row_dp: float = row / scale
 	var compact: bool = compact_labels and show_labels
 	var label_width: float = (minf(size.x * 0.40, 168.0 * font_scale) if show_labels else 0.0)
 	if compact:
-		label_width = clampf(row * 6.3, 48.0, size.x * 0.42)
+		label_width = clampf(row * 6.3, 48.0 * scale, size.x * 0.42)
 	var number_width: float = 74.0 * font_scale if show_numbers else 0.0
-	var bar_left: float = label_width + (8.0 if show_labels else 0.0)
-	var bar_width: float = maxf(20.0, size.x - bar_left - number_width - 4.0)
-	var bar_height: float = clampf(row * 0.34, 5.0, 14.0)
-	var font_size: int = clampi(roundi(row * 0.46), 10, 22)
+	var bar_left: float = label_width + (8.0 * scale if show_labels else 0.0)
+	var bar_width: float = maxf(20.0 * scale, size.x - bar_left - number_width - 4.0 * scale)
+	var bar_height: float = clampf(row_dp * 0.34, 5.0, 14.0) * scale
+	var font_size: int = roundi(clampf(row_dp * 0.46, 14.0, 22.0) * scale)
 	if compact:
-		bar_height = clampf(row * 0.52, 4.0, 12.0)
-		font_size = clampi(roundi(row * 1.05), 9, 16)
+		bar_height = clampf(row_dp * 0.52, 4.0, 12.0) * scale
+		font_size = roundi(clampf(row_dp * 1.05, 10.0, 16.0) * scale)
 	for index in range(rows):
 		var key: String = keys[index]
 		var top: float = float(index) * row
@@ -112,10 +116,10 @@ func _draw() -> void:
 		var value_base: float = float(_shown_base.get(key, base.get(key, 0.0)))
 		var value_bonus: float = float(_shown_bonus.get(key, bonus.get(key, 0.0)))
 		if compact:
-			var dot: float = maxf(2.0, row * 0.26)
-			draw_circle(Vector2(dot + 1.0, middle), dot, STAT_COLORS[key])
-			draw_string(UI.HEADING, Vector2(dot * 2.0 + 5.0, middle + font_size * 0.36), str(SHORT_NAMES[key]),
-				HORIZONTAL_ALIGNMENT_LEFT, label_width - dot * 2.0 - 5.0, font_size, Color("e4f2ff"))
+			var dot: float = maxf(2.0 * scale, row * 0.26)
+			draw_circle(Vector2(dot + scale, middle), dot, STAT_COLORS[key])
+			draw_string(UI.HEADING, Vector2(dot * 2.0 + 5.0 * scale, middle + font_size * 0.36), str(SHORT_NAMES[key]),
+				HORIZONTAL_ALIGNMENT_LEFT, label_width - dot * 2.0 - 5.0 * scale, font_size, Color("e4f2ff"))
 		elif show_labels:
 			var label: String = str(label_names.get(key, FLEET.STAT_NAMES[key]))
 			draw_string(UI.BODY, Vector2(0, middle + font_size * 0.36), label, HORIZONTAL_ALIGNMENT_LEFT, label_width, font_size, Color("c4d8ee"))
@@ -132,7 +136,7 @@ func _draw() -> void:
 		# Skalenstriche bei 3, 6 und 9 helfen beim Vergleichen.
 		for tick in [3.0, 6.0, 9.0]:
 			var x: float = track.position.x + bar_width * FLEET.bar(tick)
-			draw_line(Vector2(x, track.position.y), Vector2(x, track.end.y), Color(0.02, 0.07, 0.14, 0.55), 1.0)
+			draw_line(Vector2(x, track.position.y), Vector2(x, track.end.y), Color(0.02, 0.07, 0.14, 0.55), scale)
 		if show_numbers:
 			var total: float = value_base + value_bonus
 			var text: String = "%.1f" % total if value_bonus > 0.04 else "%d" % roundi(total) if is_equal_approx(total, roundf(total)) else "%.1f" % total

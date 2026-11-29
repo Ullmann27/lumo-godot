@@ -38,4 +38,3 @@ func _run() -> void:
 	scene.queue_free()
 	await process_frame
 	quit(0)
-

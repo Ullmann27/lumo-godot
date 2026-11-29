@@ -46,4 +46,3 @@ func _run() -> void:
 		await process_frame
 	print("[SternenretterPilot] checks=%d failures=%d" % [checks, failures])
 	quit(0 if failures == 0 else 1)
-

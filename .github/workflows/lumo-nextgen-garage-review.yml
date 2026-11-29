@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/lumo-nextgen-garage-review.yml
       - config/nextgen-garage-review.json
+      - scripts/games/kart_stat_bars.gd
 permissions:
   contents: read
 concurrency:
@@ -55,6 +56,7 @@ jobs:
           git fetch --depth 1 origin "$BASE"
           git show "$BASE:scripts/games/kart_production_vehicle.gd" > scripts/games/kart_production_vehicle.gd
           git show "$BASE:assets/shaders/kart_meshy_paint.gdshader" > assets/shaders/kart_meshy_paint.gdshader
+          git show "$BASE:scripts/games/kart_stat_bars.gd" > scripts/games/kart_stat_bars.gd
           printf '%s\n' "$BASE" > garage-proof/MATERIAL-BASELINE.txt
           timeout 360s xvfb-run -a -s '-screen 0 1280x1024x24' godot --path . --audio-driver Dummy --rendering-method gl_compatibility --single-threaded-scene --script res://scripts/tests/kart_garage_capture.gd -- "$GITHUB_WORKSPACE/garage-proof/before" 1200 > garage-proof/before.log 2>&1
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed' garage-proof/before.log
@@ -69,7 +71,7 @@ jobs:
           root=Path('garage-proof')
           entries=[{'path':str(p.relative_to(root)),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(root.rglob('*.png'))]
           assert len(entries)==12
-          (root/'capture-index.json').write_text(json.dumps({'scope':'Actual complete garage and tuning UI; software GL, not Android. Before restores exact baseline material shader/vehicle script; all other source is candidate. Auto rotation may differ between process starts.','images':entries},indent=2)+'\n')
+          (root/'capture-index.json').write_text(json.dumps({'scope':'Actual complete garage and tuning UI; software GL, not Android. Before restores exact baseline material shader/vehicle script and stat typography; all other source is candidate. Auto rotation may differ between process starts.','images':entries},indent=2)+'\n')
           PY
       - name: Preserve renderer evidence
         if: always()

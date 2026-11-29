@@ -128,4 +128,3 @@ func _build_stage() -> void:
 		button.custom_minimum_size = Vector2(142, 52)
 		button.pressed.connect(set_lod.bind(level))
 		choices.add_child(button)
-
