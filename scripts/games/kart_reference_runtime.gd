@@ -6,7 +6,8 @@ const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const LIGHTING = preload("res://scripts/games/kart_reference_lighting.gd")
 const SPEED_MEASUREMENT = preload("res://scripts/games/kart_speed_measurement.gd")
 const BAY_VISUALS = preload("res://scripts/games/kart_reference_bay_visuals.gd")
-const WATERFALL_SHADER = preload("res://assets/shaders/kart_waterfall.gdshader")
+const WATER_STREAMS = preload("res://scripts/games/kart_water_window_streams.gd")
+const WET_LANES = preload("res://scripts/games/kart_water_lane_marks.gd")
 var world: Variant
 var course: Dictionary = {}
 var shark: Node3D
@@ -17,6 +18,7 @@ var shark_signal: Label3D
 var splash_rings: Array[MeshInstance3D] = []
 var signals: Array[Label3D] = []
 var jets: Array[MeshInstance3D] = []
+var wet_lanes: Array[MeshInstance3D] = []
 var target_marker: Node3D
 var target_ring: MeshInstance3D
 var target_label: Label3D
@@ -99,30 +101,42 @@ func _build_water() -> void:
 	var plane: float = float(zone.get("plane", (float(zone.start) + float(zone.end)) * 0.5))
 	var basis: Basis = world.frame(plane)
 	var width: float = float(world.road_width_at(plane))
+	var sign_mesh := BoxMesh.new()
+	sign_mesh.size = Vector3(3.3, 1.9, 0.22)
+	var sign_material: StandardMaterial3D = _material(Color("122b40"))
+	var nozzle_mesh := CylinderMesh.new()
+	nozzle_mesh.top_radius = 0.43
+	nozzle_mesh.bottom_radius = 0.35
+	nozzle_mesh.height = 0.90
+	nozzle_mesh.radial_segments = 20
+	var nozzle_material: StandardMaterial3D = _material(Color("31566a"))
+	nozzle_material.metallic = 0.45
 	for lane_index in range(3):
 		var lane: float = (float(lane_index) - 1.0) * width / 3.0
-		var label: Label3D = _label(self, "↓", world.position_at(plane, lane) + basis.y * 5.3, 0.045)
+		var signal_centre: Vector3 = world.position_at(plane, lane) + basis.y * 5.5 + basis.z * 0.66
+		var plate := MeshInstance3D.new()
+		plate.name = "WaterLaneSignal%d" % lane_index
+		plate.mesh = sign_mesh
+		plate.material_override = sign_material
+		plate.transform = Transform3D(basis, signal_centre)
+		add_child(plate)
+		var label: Label3D = _label(self, "↓", signal_centre + basis.z * 0.13, 0.021)
 		label.basis = basis
+		label.outline_size = 5
 		signals.append(label)
-		# A continuous translucent stream on each lane, not a per-frame particle
-		# allocation. The active mesh and its contact window share water_state.
-		var stream := MeshInstance3D.new()
-		var mesh := CylinderMesh.new()
-		mesh.top_radius = 1.80
-		mesh.bottom_radius = 2.20
-		mesh.height = 4.6
-		mesh.radial_segments = 12
-		stream.mesh = mesh
-		var material := ShaderMaterial.new()
-		material.shader = WATERFALL_SHADER
-		material.set_shader_parameter("water", Color("75c9e5"))
-		material.set_shader_parameter("foam", Color("e6f5f2"))
-		material.set_shader_parameter("speed", 1.25)
-		stream.material_override = material
+		var nozzle := MeshInstance3D.new()
+		nozzle.name = "WaterLaneNozzle%d" % lane_index
+		nozzle.mesh = nozzle_mesh
+		nozzle.material_override = nozzle_material
+		nozzle.transform = Transform3D(basis, world.position_at(plane, lane) + basis.y * 4.85)
+		add_child(nozzle)
+		# Sparse water strands retain the real contact footprint and let the
+		# player see the exit; phase and visibility remain owned by water_state.
+		var stream: MeshInstance3D = WATER_STREAMS.build()
 		stream.transform = Transform3D(basis, world.position_at(plane, lane) + basis.y * 2.3)
-		stream.scale.z = 0.32
 		add_child(stream)
 		jets.append(stream)
+		wet_lanes.append(WET_LANES.build(self, world, zone, lane_index))
 
 
 func _build_shark() -> void:
@@ -194,16 +208,12 @@ func _ring_transform() -> Transform3D:
 	return Transform3D(world.frame(d), world.position_at(d) + Vector3.UP * float(bay.ring_height))
 
 
-func advance_race(game: Variant, delta: float) -> void:
-	if not is_instance_valid(game.player) or game.paused:
+func sync_visuals(game: Variant, delta: float = 0.0) -> void:
+	# A capture/restore can synchronise the visible state without running a
+	# second contact query, advancing an actor, emitting audio or measuring speed.
+	if not is_instance_valid(game.player):
 		return
 	LIGHTING.update(world, float(game.distance), delta)
-	if is_instance_valid(game.kart_audio):
-		var selected_score: String = game.kart_audio.update_reference_course(world)
-		if not selected_score.is_empty():
-			evidence.append({"event": "course_music_transition", "actor": -1,
-				"time": game.elapsed, "distance": game.previous_road_distance, "score": selected_score,
-				"crossfade_seconds": 1.2, "audio_output_measured": false})
 	var seconds: float = float(game.elapsed)
 	_update_water_visuals(seconds)
 	if is_instance_valid(shark):
@@ -214,6 +224,19 @@ func advance_race(game: Variant, delta: float) -> void:
 		BAY_VISUALS.advance_fire(world, seconds)
 		_update_shark_cues(seconds, state)
 	_update_prediction(game)
+
+
+func advance_race(game: Variant, delta: float) -> void:
+	if not is_instance_valid(game.player) or game.paused:
+		return
+	sync_visuals(game, delta)
+	if is_instance_valid(game.kart_audio):
+		var selected_score: String = game.kart_audio.update_reference_course(world)
+		if not selected_score.is_empty():
+			evidence.append({"event": "course_music_transition", "actor": -1,
+				"time": game.elapsed, "distance": game.previous_road_distance, "score": selected_score,
+				"crossfade_seconds": 1.2, "audio_output_measured": false})
+	var seconds: float = float(game.elapsed)
 	if not game.racing or game.finished:
 		_previous(game)
 		last_seconds = seconds
@@ -223,8 +246,14 @@ func advance_race(game: Variant, delta: float) -> void:
 			_rescue_player(game)
 		else:
 			var u: float = clampf(1.0 - (catch_until - seconds) / 0.70, 0.0, 1.0)
-			game.player.position = caught_position + Vector3.UP * sin(PI * u) * 0.8
-			game.player.basis = caught_basis.rotated(caught_basis.z, sin(PI * u) * 0.30)
+			# The real swept hit has already happened. The short held reaction
+			# keeps the kart outside the rising body, with its nose at the mouth,
+			# instead of letting the shark mesh swallow the seated driver.
+			var attack_frame: Basis = world.frame(float(course.shark_bay.attack_distance))
+			var contact_pose: Vector3 = _mouth_at(seconds) + attack_frame.z * 2.05 - Vector3.UP * 0.60
+			game.player.position = caught_position.lerp(contact_pose, smoothstep(0.0, 0.30, u))
+			game.player.position += Vector3.UP * sin(PI * u) * 0.35
+			game.player.basis = caught_basis.rotated(caught_basis.z, sin(PI * u) * 0.20)
 	else:
 		_check_actor(game, -1, game.player, float(game.distance))
 	for index in range(game.opponents.size()):
@@ -244,9 +273,13 @@ func _update_water_visuals(seconds: float) -> void:
 	var zone: Dictionary = course.get("water_window", {})
 	for index in range(signals.size()):
 		var state: Dictionary = RULES.water_state(zone, seconds, index)
-		signals[index].text = "×" if bool(state.active) else ("!" if bool(state.warn) else "↓")
-		signals[index].modulate = Color("ff5555") if bool(state.active) else (Color("ffd15c") if bool(state.warn) else Color("75f5b8"))
+		var recovery: bool = str(state.phase) == "recovery"
+		signals[index].text = "×" if bool(state.active) else ("!" if bool(state.warn) else ("↓ ≈" if recovery else "↓"))
+		signals[index].modulate = Color("ff5555") if bool(state.active) else (Color("ffd15c") if bool(state.warn) else (Color("80d7e7") if recovery else Color("75f5b8")))
 		jets[index].visible = bool(state.active)
+		if jets[index].visible:
+			WATER_STREAMS.update(jets[index], seconds)
+		WET_LANES.update(wet_lanes[index], state, seconds)
 
 
 func _update_shark_cues(seconds: float, state: Dictionary) -> void:

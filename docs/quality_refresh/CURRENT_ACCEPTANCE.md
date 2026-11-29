@@ -1,6 +1,6 @@
 # Aktueller Prüfstand LUMO Kart
 
-Stand: 29.11.2026. Maßgeblicher integrierter Kandidat ist `eeecdc98c296a49179db259e8b8ec3f3ed176db4`. Beide neuen Strecken und alle 18 Bestandsstrecken sind auf diesem Stand in tatsächlichen automatischen Zweirundenrennen bestanden. Der gesamte Qualitätslauf bleibt **fehlgeschlagen**, weil die aktuelle Serienflotte den geometrischen Fahrer-/Hüllenabstandstest nicht besteht. Die visuelle Referenzabnahme, vollständige Fahrzeugfamilien, die neue Android-APK und die Fold7-Messung sind weiterhin offen.
+Stand: 29.11.2026. Letzter vollständig gefahrener integrierter Prüfstand ist `eeecdc98c296a49179db259e8b8ec3f3ed176db4`. Beide neuen Strecken und alle 18 Bestandsstrecken sind auf diesem Stand in tatsächlichen automatischen Zweirundenrennen bestanden. Der gesamte Qualitätslauf bleibt **fehlgeschlagen**, weil die aktuelle Serienflotte den geometrischen Fahrer-/Hüllenabstandstest nicht besteht. Die visuelle Referenzabnahme, vollständige Fahrzeugfamilien, die neue Android-APK und die Fold7-Messung sind weiterhin offen.
 
 Der Review-PR wird auf diesen geprüften Quellstand plus die hier verknüpften Originalnachweise gebracht. Neuere Küsten-, Wasser-, Bay- und Fahrerkandidaten laufen auf getrennten Prüfzweigen. Ihre Teilresultate werden unten mit eigenem Commit genannt und ändern frühere Ergebnisse nicht rückwirkend.
 
@@ -58,7 +58,7 @@ Tiefenrausch r2 erfasste über 12.318 normale Schritte **13.749,5813499 m tatsä
 | `apex_lagune.mp4` | 128.057.770 Bytes; `884a1f891a4ad19e9a98b6aae2a6c956bb78bfea2edc177224fe25b0a64bc8f2` | 2.277 echte Frames, 1280×720, 15 Bilder je simulierter Sekunde, 151,8 s |
 | `tiefenrausch.mp4` | 125.700.056 Bytes; `d2faf821c4478f784b03f2b6631b016d69b070627a52adebb0112259d507e292` | 3.079 echte Frames, 1280×720, 15 Bilder je simulierter Sekunde, 205,2667 s |
 
-Die [vollständige Medienprovenienz](evidence/fullrace_media_eeecdc98.json) enthält beide ZIP-Digests, alle extrahierten Bild-/Frame-Hashes und die exakten Rohberichte. Die unveränderten [Apex-Encodingdaten](evidence/apex_video_encoding_eeecdc98.json) und [Mine-Encodingdaten](evidence/tiefenrausch_video_encoding_eeecdc98.json) erhalten die einzelnen Originalframe-Prüfsummen und Encoderprüfung. Die Abweichung von Videolänge und Rennzeit folgt dem festen 15-Hz-Abtastintervall. **Die Videobildrate ist keine gemessene Gerätebildrate.**
+Die [vollständige Medienprovenienz](evidence/fullrace_media_eeecdc98.json) enthält beide ZIP-Digests, alle extrahierten Bild-/Frame-Hashes und die exakten Rohberichte. Die unveränderten [Apex-Encodingdaten](evidence/apex_video_encoding_eeecdc98.json) und [Mine-Encodingdaten](evidence/tiefenrausch_video_encoding_eeecdc98.json) erhalten die einzelnen Originalframe-Prüfsummen und Encoderprüfung. Die Abweichung von Videolänge und Rennzeit folgt dem festen 15-Hz-Abtastintervall. **Die Videobildrate ist keine gemessene Gerätebildrate. Beide gelieferten MP4s sind ohne Ton.** Die tatsächlichen Dateien wurden mit ffprobe geprüft: jeweils genau ein H.264-Videostream, keine Audiospur. Audiozustandsereignisse bei Dummy-Ausgabe sind deshalb kein hörbarer Klang-/Mischungsnachweis.
 
 Apex r2 enthielt im als Küsten-S bezeichneten Abschnitt noch eine lange Gerade mit anschließendem Bogen. Der später geometrisch verbesserte r3-Kurs besitzt eine echte wechselnde S-Linie; das vollständige r2-Video wird nicht als r3-Fahrt ausgegeben.
 
@@ -89,7 +89,7 @@ Alle fünf Gegner werden in beiden neuen Welten zusätzlich mit eigener realer A
 
 ## Neuere, getrennte Kandidaten
 
-Diese Änderungen sind noch nicht Teil des oben dokumentierten eeec-Vollrennstands:
+Diese Änderungen sind noch nicht Teil des oben dokumentierten eeec-Vollrennstands. Der nächste zusammengeführte Prüfstand ist in [CANDIDATE_R3.md](CANDIDATE_R3.md) vor der Ausführung beschrieben; seine neuen Laufzeitergebnisse sind bis zum Abschluss offen:
 
 | Kandidat | Tatsächlich geprüft | Weiterhin offen |
 | --- | --- | --- |

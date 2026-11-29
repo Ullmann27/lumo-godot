@@ -485,5 +485,41 @@
   ],
   "graphics_acceptance": false,
   "fold7_measured": false,
-  "new_android_apk": false
+  "new_android_apk": false,
+  "media_stream_verification": {
+    "method": "ffprobe -show_entries stream=index,codec_type,codec_name,width,height,r_frame_rate -of json",
+    "files": [
+      {
+        "artifact_id": 15326635997,
+        "path": "apex_lagune.mp4",
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "15/1"
+          }
+        ],
+        "audio_streams": 0
+      },
+      {
+        "artifact_id": 15327255096,
+        "path": "tiefenrausch.mp4",
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "15/1"
+          }
+        ],
+        "audio_streams": 0
+      }
+    ],
+    "audible_audio_acceptance": false
+  }
 }

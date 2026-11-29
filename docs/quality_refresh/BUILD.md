@@ -62,7 +62,7 @@ Der Wrapper verlangt erfolgreichen Exit, den tatsächlichen PASS-Marker und ein 
 
 ### Bedeutung der Videos und Messwerte
 
-Die normalen Ganzrundenclips werden in unveränderter Rennkamera mit **15 Bildern pro simulierter Sekunde** erzeugt. Die Physik läuft dabei deterministisch mit 60 Simulationsschritten pro Sekunde. Software-Rendering kann dafür erheblich länger als Echtzeit brauchen. Die Videobildrate ist deshalb **kein Nachweis von 15 oder 60 FPS auf einem Gerät**.
+Die normalen Ganzrundenclips werden in unveränderter Rennkamera mit **15 Bildern pro simulierter Sekunde** erzeugt. Die Physik läuft dabei deterministisch mit 60 Simulationsschritten pro Sekunde. Software-Rendering kann dafür erheblich länger als Echtzeit brauchen. Die Videobildrate ist deshalb **kein Nachweis von 15 oder 60 FPS auf einem Gerät**. Beide ausgelieferten r2-MP4s sind **ohne Ton**; ffprobe bestätigt jeweils einen H.264-Videostream und keine Audiospur. Die Bildaufnahme und Dummy-Audioausgabe belegen keine hörbare Klangmischung.
 
 Jede PNG-Aufnahme erhält ein eigenes Frame-JSON mit tatsächlichen Pixelmaßen, Renderer, Grafikprofil, Kameratransform und Renderzählern. Gestellte Referenzvergleichsansichten werden von der durchgehenden Fahrt getrennt beschriftet. Original-PNGs werden zur Sichtprüfung nicht retuschiert. Renderzähler, manuell fortgeschrittene CPU-Skriptschritte und ein Headless-Durchlauf werden nicht als GPU-Bildzeiten ausgegeben.
 

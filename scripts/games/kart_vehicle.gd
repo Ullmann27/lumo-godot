@@ -2634,9 +2634,9 @@ func _process(delta: float) -> void:
 		)
 	for spark in sparks:
 		spark.visible = motion_drift and absf(motion_steer) > 0.2 and motion_speed > 1.0 \
-			and not driver_airborne and not driver_hit_active and not far_detail
+			and not driver_airborne and not driver_hit_active
 		if spark.visible:
-			TYRE_SPARKS.update(spark, animation_time, motion_speed, motion_steer, reduced_motion)
+			TYRE_SPARKS.update(spark, animation_time, motion_speed, motion_steer, reduced_motion or far_detail)
 	for lamp in brake_lights:
 		lamp.visible = motion_brake > 0.05 and not far_detail
 	detail_check_time -= delta

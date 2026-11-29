@@ -1164,6 +1164,7 @@ func _ribbon(mesh_name: String, left: float, right: float, height: float, materi
 		surface.generate_tangents()
 	var node := MeshInstance3D.new()
 	node.name=mesh_name
+	node.set_meta(&"kart_road_part", mesh_name)
 	node.mesh=surface.commit()
 	node.material_override=material
 	add_child(node)
