@@ -2649,8 +2649,10 @@ func _process(delta: float) -> void:
 		spark.visible = motion_drift and absf(motion_steer) > 0.2 and motion_speed > 1.0
 		var spark_boost: float = 1.0 + 0.18 * maxf(0, drift_spark_tier)
 		spark.scale.z = (0.9 + sin(animation_time * 23.0) * 0.3) * spark_boost
+	var use_brake_proxies: bool = not is_instance_valid(production_vehicle) \
+		or not production_vehicle.has_visible_brake_feedback()
 	for lamp in brake_lights:
-		lamp.visible = motion_brake > 0.05 and not far_detail
+		lamp.visible = motion_brake > 0.05 and not far_detail and use_brake_proxies
 	detail_check_time -= delta
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if camera and detail_check_time <= 0:

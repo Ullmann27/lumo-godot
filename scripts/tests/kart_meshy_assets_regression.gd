@@ -205,6 +205,70 @@ func _family_visibility(kart: PRODUCTION, id: String, selected: int) -> void:
 				id + " exactly one original-derived exterior at selected LOD%d" % selected)
 
 
+func _feedback_material(kart: PRODUCTION, level: int, material_name: String) -> StandardMaterial3D:
+	for candidate: MeshInstance3D in kart._lod_meshes[level]:
+		if not bool(candidate.get_meta("fleet_feedback_only", false)):
+			continue
+		for surface: int in range(candidate.mesh.get_surface_count()):
+			var original: Material = candidate.mesh.surface_get_material(surface)
+			if original != null and original.resource_name == material_name:
+				return candidate.get_active_material(surface) as StandardMaterial3D
+	return null
+
+
+func _feedback(kart: PRODUCTION, id: String) -> void:
+	var shared_brake: StandardMaterial3D
+	for level: int in range(3):
+		var source: MeshInstance3D = kart.asset_root.find_child("LOD%d" % level, true, false) as MeshInstance3D
+		var expected: Array[int] = []
+		for surface: int in range(source.mesh.get_surface_count()):
+			var material: Material = source.mesh.surface_get_material(surface)
+			if material != null and material.resource_name in ["RearBrakeLens", "InsetCyanLens"]:
+				expected.append(surface)
+		var feedback_nodes: Array[MeshInstance3D] = []
+		for candidate: MeshInstance3D in kart._lod_meshes[level]:
+			if bool(candidate.get_meta("fleet_feedback_only", false)):
+				feedback_nodes.append(candidate)
+		_check(not expected.is_empty() and feedback_nodes.size() == 1,
+			id + " keeps its existing functional light surfaces at LOD%d" % level)
+		if feedback_nodes.size() != 1:
+			continue
+		var feedback: MeshInstance3D = feedback_nodes[0]
+		_check(feedback.mesh.get_surface_count() == expected.size(),
+			id + " light carrier cannot expose old paint, panels or seat at LOD%d" % level)
+		_check(feedback.global_transform.is_equal_approx(source.global_transform),
+			id + " functional lenses retain the exact authored transform at LOD%d" % level)
+		for surface: int in range(mini(feedback.mesh.get_surface_count(), expected.size())):
+			var actual: Array = feedback.mesh.surface_get_arrays(surface)
+			var original: Array = source.mesh.surface_get_arrays(expected[surface])
+			_check(actual[Mesh.ARRAY_VERTEX] == original[Mesh.ARRAY_VERTEX]
+				and actual[Mesh.ARRAY_NORMAL] == original[Mesh.ARRAY_NORMAL]
+				and actual[Mesh.ARRAY_INDEX] == original[Mesh.ARRAY_INDEX],
+				id + " preserved exact imported light geometry at LOD%d" % level)
+			_check(feedback.mesh.surface_get_material(surface) == source.mesh.surface_get_material(expected[surface]),
+				id + " light source materials remain unchanged at LOD%d" % level)
+		kart.set_lod(level)
+		await _settle_frame()
+		_check(feedback.is_visible_in_tree() and not source.is_visible_in_tree(),
+			id + " selected functional lights are drawn without the old exterior at LOD%d" % level)
+		var brake: StandardMaterial3D = _feedback_material(kart, level, "RearBrakeLens")
+		_check(brake != null, id + " has an actual driven rear lens at LOD%d" % level)
+		if brake != null:
+			if shared_brake == null:
+				shared_brake = brake
+			_check(brake == shared_brake, id + " brake state remains continuous across LODs")
+			kart.set_braking(0.0)
+			_check(brake.emission_enabled and is_equal_approx(brake.emission_energy_multiplier, 0.35),
+				id + " actual rear lens releases the brake at LOD%d" % level)
+			kart.set_braking(1.0)
+			_check(is_equal_approx(brake.emission_energy_multiplier, 2.6),
+				id + " actual rear lens receives full braking at LOD%d" % level)
+		_family_visibility(kart, id, level)
+	kart.set_braking(0.0)
+	kart.set_lod(0)
+	await _settle_frame()
+
+
 func _vehicle(id: String) -> void:
 	var stock: Dictionary = FLEET.entry(id).look.duplicate(true)
 	var kart = PRODUCTION.new()
@@ -223,6 +287,7 @@ func _vehicle(id: String) -> void:
 		id + " exact Meshy path")
 	_check(kart.source_paths.has(kart.meshy_shell_path), id + " source provenance")
 	_family(kart, id)
+	await _feedback(kart, id)
 	if is_instance_valid(kart.meshy_close_mesh):
 		var source_size: Vector3 = kart.meshy_close_mesh.get_meta("fit_source_size", Vector3.ZERO)
 		var target_size: Vector3 = kart.meshy_close_mesh.get_meta("fit_target_size", Vector3.ZERO)
@@ -322,6 +387,8 @@ func _material_ownership() -> void:
 			var kart: PRODUCTION = PRODUCTION.new()
 			var look: Dictionary = stock.duplicate(true)
 			look.paint = selected
+			look.neon = selected
+			look.neon_custom = true
 			root.add_child(kart)
 			_check(kart.build(id, look, stock), id + " independently painted family build")
 			vehicles.append(kart)
@@ -335,6 +402,20 @@ func _material_ownership() -> void:
 				await _settle_frame()
 				_check(kart.meshy_lod_meshes[level].get_active_material(0) == finish,
 					id + " own paint material is shared across its three exteriors")
+				if id == "comet":
+					var neon: StandardMaterial3D = _feedback_material(kart, level, "InsetCyanLens")
+					_check(neon != null and neon.emission_enabled and neon.emission.is_equal_approx(selected),
+						id + " selected neon reaches the actual light geometry at LOD%d" % level)
+		var brake_a: StandardMaterial3D = _feedback_material(vehicles[0], 0, "RearBrakeLens")
+		var brake_b: StandardMaterial3D = _feedback_material(vehicles[1], 0, "RearBrakeLens")
+		_check(brake_a != null and brake_b != null and brake_a != brake_b,
+			id + " different vehicles own independent brake materials")
+		vehicles[0].set_braking(0.0)
+		vehicles[1].set_braking(1.0)
+		if brake_a != null and brake_b != null:
+			_check(is_equal_approx(brake_a.emission_energy_multiplier, 0.35)
+				and is_equal_approx(brake_b.emission_energy_multiplier, 2.6),
+				id + " braking one vehicle does not light another vehicle")
 		var original_material: StandardMaterial3D = vehicles[0].meshy_close_mesh.mesh.surface_get_material(0) as StandardMaterial3D
 		var original_factor: Color = original_material.albedo_color
 		var edited_finish: ShaderMaterial = finishes[1] as ShaderMaterial

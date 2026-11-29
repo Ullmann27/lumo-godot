@@ -16,7 +16,7 @@ jobs:
   real-native-proof:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -43,7 +43,7 @@ jobs:
           mkdir -p exports/native-proof exports/creative-build
           git rev-parse HEAD | tee exports/native-proof/source-sha.txt
           cp exports/native-proof/source-sha.txt exports/creative-build/source-sha.txt
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit > exports/native-proof/import.log 2>&1
+          timeout 600s Godot_v4.6.3-stable_linux.x86_64 --headless --single-threaded-scene --path . --editor --import --quit > exports/native-proof/import.log 2>&1
           if grep -E 'SCRIPT ERROR:|Parse Error:|ERROR:' exports/native-proof/import.log; then exit 1; fi
       - name: Precision capture and complete resource diagnostics
         if: matrix.probe == 'precision'

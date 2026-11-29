@@ -1,0 +1,54 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+ERROR: [ProductionKart] Brake state reaches the actual imported rear lenses
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _require (res://scripts/tests/kart_production_vehicle_regression.gd:32)
+       [1] _check_variant (res://scripts/tests/kart_production_vehicle_regression.gd:143)
+       [2] _run (res://scripts/tests/kart_production_vehicle_regression.gd:228)
+SCRIPT ERROR: Assertion failed: Brake state reaches the actual imported rear lenses
+          at: _require (res://scripts/tests/kart_production_vehicle_regression.gd:34)
+          GDScript backtrace (most recent call first):
+              [0] _require (res://scripts/tests/kart_production_vehicle_regression.gd:34)
+              [1] _check_variant (res://scripts/tests/kart_production_vehicle_regression.gd:143)
+              [2] _run (res://scripts/tests/kart_production_vehicle_regression.gd:228)
+ERROR: [ProductionKart] Brake state reaches the actual imported rear lenses
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _require (res://scripts/tests/kart_production_vehicle_regression.gd:32)
+       [1] _check_variant (res://scripts/tests/kart_production_vehicle_regression.gd:143)
+       [2] _run (res://scripts/tests/kart_production_vehicle_regression.gd:228)
+SCRIPT ERROR: Assertion failed: Brake state reaches the actual imported rear lenses
+          at: _require (res://scripts/tests/kart_production_vehicle_regression.gd:34)
+          GDScript backtrace (most recent call first):
+              [0] _require (res://scripts/tests/kart_production_vehicle_regression.gd:34)
+              [1] _check_variant (res://scripts/tests/kart_production_vehicle_regression.gd:143)
+              [2] _run (res://scripts/tests/kart_production_vehicle_regression.gd:228)
+ERROR: [ProductionKart] Brake state reaches the actual imported rear lenses
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _require (res://scripts/tests/kart_production_vehicle_regression.gd:32)
+       [1] _check_variant (res://scripts/tests/kart_production_vehicle_regression.gd:143)
+       [2] _run (res://scripts/tests/kart_production_vehicle_regression.gd:228)
+SCRIPT ERROR: Assertion failed: Brake state reaches the actual imported rear lenses
+          at: _require (res://scripts/tests/kart_production_vehicle_regression.gd:34)
+          GDScript backtrace (most recent call first):
+              [0] _require (res://scripts/tests/kart_production_vehicle_regression.gd:34)
+              [1] _check_variant (res://scripts/tests/kart_production_vehicle_regression.gd:143)
+              [2] _run (res://scripts/tests/kart_production_vehicle_regression.gd:228)
+SCRIPT ERROR: Invalid access to property or key 'emission' on a base object of type 'Nil'.
+          at: _check_tuning (res://scripts/tests/kart_production_vehicle_regression.gd:180)
+          GDScript backtrace (most recent call first):
+              [0] _check_tuning (res://scripts/tests/kart_production_vehicle_regression.gd:180)
+              [1] _run (res://scripts/tests/kart_production_vehicle_regression.gd:229)
