@@ -10,6 +10,12 @@ const BLUE: Color = Color("257db1")
 const PALE: Color = Color("eeeedd")
 const NAVY: Color = Color("16374f")
 const CYAN: Color = Color("42dbe5")
+const BODY_PROFILE: Array[Vector4] = [
+	Vector4(4.35, 0.0, 0.0, 0.70), Vector4(4.10, 0.62, 0.63, 0.52),
+	Vector4(3.65, 1.45, 1.0, 0.20), Vector4(2.90, 1.92, 1.20, -0.05),
+	Vector4(1.80, 2.07, 1.50, -0.20), Vector4(0.40, 2.02, 1.70, -0.30),
+	Vector4(-1.0, 1.72, 1.52, -0.35), Vector4(-2.20, 1.12, 1.17, -0.40),
+	Vector4(-3.35, 0.50, 0.65, -0.50), Vector4(-4.10, 0.0, 0.0, -0.55)]
 
 
 static func _material(color: Color, roughness: float = 0.40, metallic: float = 0.0) -> StandardMaterial3D:
@@ -88,12 +94,84 @@ static func _finish(surface: SurfaceTool) -> ArrayMesh:
 	return surface.commit()
 
 
+static func _batch_static_children(parent: Node3D, excluded: Array[String]) -> void:
+	var groups: Dictionary = {}
+	for child: Node in parent.get_children():
+		if not child is MeshInstance3D or str(child.name) in excluded:
+			continue
+		var node := child as MeshInstance3D
+		var material: Material = node.material_override
+		var key: int = material.get_instance_id()
+		if not groups.has(key):
+			var surface := SurfaceTool.new()
+			surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+			groups[key] = {"surface": surface, "material": material}
+		var builder: SurfaceTool = groups[key].surface
+		builder.append_from(node.mesh, 0, node.transform)
+		node.free()
+	for key: int in groups:
+		var builder: SurfaceTool = groups[key].surface
+		builder.index()
+		_node(parent, "BayStaticBatch", builder.commit(), groups[key].material)
+
+
 static func _body_point(latitude: float, angle: float) -> Vector3:
-	var ring: float = sin(latitude)
-	var y: float = 0.20 + cos(latitude) * 3.35
-	var shoulder: float = 1.0 + 0.12 * exp(-pow((y - 1.4) / 1.4, 2.0))
-	return Vector3(cos(angle) * ring * 1.82 * shoulder, y,
-		sin(angle) * ring * 1.45 - 0.28)
+	var shape: Vector4 = _body_profile(latitude / PI)
+	return Vector3(cos(angle) * shape.y, shape.x, sin(angle) * shape.z + shape.w)
+
+
+static func _body_profile(fraction: float) -> Vector4:
+	var cursor: float = clampf(fraction, 0.0, 1.0) * (BODY_PROFILE.size() - 1)
+	var index: int = mini(floori(cursor), BODY_PROFILE.size() - 2)
+	var t: float = cursor - index
+	var a: Vector4 = BODY_PROFILE[maxi(0, index - 1)]
+	var b: Vector4 = BODY_PROFILE[index]
+	var c: Vector4 = BODY_PROFILE[index + 1]
+	var d: Vector4 = BODY_PROFILE[mini(index + 2, BODY_PROFILE.size() - 1)]
+	var shape: Vector4 = 0.5 * (b * 2.0 + (c - a) * t
+		+ (a * 2.0 - b * 5.0 + c * 4.0 - d) * t * t
+		+ (-a + b * 3.0 - c * 3.0 + d) * t * t * t)
+	shape.y = maxf(0.0, shape.y)
+	shape.z = maxf(0.0, shape.z)
+	return shape
+
+
+static func _body_profile_at_height(height: float) -> Vector4:
+	var low: float = 0.0
+	var high: float = 1.0
+	for step in range(16):
+		var middle: float = (low + high) * 0.5
+		if _body_profile(middle).x > height:
+			low = middle
+		else:
+			high = middle
+	return _body_profile((low + high) * 0.5)
+
+
+static func _face_shell(start_angle: float, end_angle: float) -> ArrayMesh:
+	var surface: SurfaceTool = _surface()
+	const SECTIONS: int = 40
+	const BANDS: int = 6
+	for section in range(SECTIONS):
+		for band in range(BANDS):
+			var points: Array[Vector3] = []
+			var colors: Array[Color] = []
+			for key: Vector2 in [Vector2(section, band), Vector2(section, band + 1),
+				Vector2(section + 1, band + 1), Vector2(section + 1, band)]:
+				var a: float = lerpf(start_angle, end_angle, key.x / SECTIONS)
+				var u: float = key.y / BANDS
+				var inner := Vector3(cos(a) * 1.60, sin(a) * 1.25, 0.50)
+				var outer := Vector3(cos(a) * 1.98, sin(a) * 1.80, 0.0)
+				var body: Vector4 = _body_profile_at_height(outer.y + MOUTH_CENTER.y)
+				outer.x = clampf(outer.x, -body.y * 0.96, body.y * 0.96)
+				outer.z = body.w + body.z * sqrt(maxf(0.0, 1.0 - pow(outer.x / maxf(body.y, 0.01), 2.0))) - MOUTH_CENTER.z - 0.035
+				var point: Vector3 = inner.lerp(outer, smoothstep(0.0, 1.0, u))
+				point.z += sin(u * PI) * 0.13
+				points.append(point)
+				var blue_weight: float = smoothstep(0.60, 1.25, point.y) * smoothstep(0.06, 0.34, u)
+				colors.append(PALE.lerp(BLUE, blue_weight))
+			_quad(surface, points[0], points[3], points[2], points[1], colors[0], colors[3], colors[2], colors[1])
+	return _finish(surface)
 
 
 static func _skin_color(point: Vector3, angle: float) -> Color:
@@ -239,6 +317,7 @@ static func create_shark(parent: Node3D) -> Dictionary:
 	parent.add_child(body)
 	var skin: StandardMaterial3D = _material(Color.WHITE, 0.31)
 	skin.vertex_color_use_as_albedo = true
+	skin.vertex_color_is_srgb = true
 	skin.clearcoat_enabled = true
 	skin.clearcoat = 0.35
 	skin.clearcoat_roughness = 0.26
@@ -251,13 +330,15 @@ static func create_shark(parent: Node3D) -> Dictionary:
 	body.add_child(mouth)
 	var inside: StandardMaterial3D = _material(Color.WHITE, 0.76)
 	inside.vertex_color_use_as_albedo = true
+	inside.vertex_color_is_srgb = true
 	_node(mouth, "MouthCavity", _mouth_mesh(), inside)
-	_node(mouth, "UpperLip", _lip_mesh(0.0, PI, 0.14), pale)
+	_node(mouth, "UpperJawShell", _face_shell(0.0, PI), skin)
+	_node(mouth, "UpperLip", _lip_mesh(0.0, PI, 0.075), pale)
 	var jaw := Node3D.new()
 	jaw.name = "LowerJaw"
 	mouth.add_child(jaw)
-	_node(jaw, "LowerLip", _lip_mesh(PI, TAU, 0.17), pale)
-	_ellipsoid(jaw, "Chin", Vector3(0.0, -1.18, 0.23), Vector3(2.82, 0.48, 0.75), pale)
+	_node(jaw, "LowerJawShell", _face_shell(PI, TAU), skin)
+	_node(jaw, "LowerLip", _lip_mesh(PI, TAU, 0.105), pale)
 	_teeth(mouth, true, pale)
 	_teeth(jaw, false, pale)
 	var left: MeshInstance3D = _node(body, "LeftPectoralFin", _flipper_mesh(-1.0), blue)
@@ -265,23 +346,25 @@ static func create_shark(parent: Node3D) -> Dictionary:
 	body.set_meta(&"lumo_flippers", [left, right])
 	var dorsal: MeshInstance3D = _node(body, "DorsalFin", _fin_mesh(), blue, Vector3(0.0, -0.60, -1.30))
 	dorsal.rotation.x = -PI * 0.5
-	var tail: MeshInstance3D = _node(body, "TailFin", _fin_mesh(), blue, Vector3(0.0, -2.65, -0.35))
+	var tail: MeshInstance3D = _node(body, "TailFin", _fin_mesh(), blue, Vector3(0.0, -3.50, -0.50))
 	tail.rotation.z = PI
 	tail.scale = Vector3(1.2, 0.85, 1.1)
 	body.set_meta(&"lumo_tail_fin", tail)
 	var eyes: StandardMaterial3D = _material(Color("fff8e6"), 0.24)
 	var pupil: StandardMaterial3D = _material(Color("102339"), 0.20)
 	var iris: StandardMaterial3D = _material(Color("2f9eb6"), 0.23)
+	var gills: StandardMaterial3D = _material(Color("155178"), 0.52)
 	for side: float in [-1.0, 1.0]:
-		_ellipsoid(body, "EyeWhite", Vector3(side * 1.39, 2.83, 0.83), Vector3(0.73, 0.87, 0.51), eyes)
-		_ellipsoid(body, "EyeIris", Vector3(side * 1.36, 2.80, 1.075), Vector3(0.38, 0.52, 0.14), iris, 16)
-		_ellipsoid(body, "EyePupil", Vector3(side * 1.34, 2.80, 1.13), Vector3(0.23, 0.37, 0.08), pupil, 16)
-		_ellipsoid(body, "EyeCatchlight", Vector3(side * 1.32 - 0.065, 2.94, 1.18), Vector3(0.10, 0.13, 0.05), eyes, 16)
-		var brow: MeshInstance3D = _ellipsoid(body, "FriendlyBrow", Vector3(side * 1.34, 3.19, 0.84), Vector3(0.79, 0.18, 0.40), blue)
+		_ellipsoid(body, "EyeWhite", Vector3(side * 1.72, 3.15, 0.82), Vector3(0.63, 0.73, 0.48), eyes, 20)
+		_ellipsoid(body, "EyeIris", Vector3(side * 1.69, 3.12, 1.055), Vector3(0.34, 0.45, 0.14), iris, 16)
+		_ellipsoid(body, "EyePupil", Vector3(side * 1.67, 3.12, 1.11), Vector3(0.22, 0.34, 0.08), pupil, 16)
+		_ellipsoid(body, "EyeCatchlight", Vector3(side * 1.65 - 0.05, 3.24, 1.16), Vector3(0.09, 0.11, 0.05), eyes, 16)
+		var brow: MeshInstance3D = _ellipsoid(body, "FriendlyBrow", Vector3(side * 1.68, 3.46, 0.83), Vector3(0.69, 0.16, 0.35), blue, 20)
 		brow.rotation.z = side * -0.10
 		for index in range(3):
-			var gill: MeshInstance3D = _ellipsoid(body, "Gill", Vector3(side * (1.74 - index * 0.02), 0.42 - index * 0.29, 0.30), Vector3(0.08, 0.32, 0.31), _material(Color("155178"), 0.52), 16)
+			var gill: MeshInstance3D = _ellipsoid(body, "Gill", Vector3(side * (1.92 - index * 0.02), 0.42 - index * 0.29, 0.30), Vector3(0.08, 0.32, 0.31), gills, 16)
 			gill.rotation.x = -0.22
+	_batch_static_children(body, ["ContinuousSharkSkin", "LeftPectoralFin", "RightPectoralFin", "TailFin"])
 	return {"body": body, "mouth": mouth, "jaw": jaw}
 
 
@@ -333,7 +416,8 @@ static func build_fire_ring(world: Node3D, zone: Dictionary) -> Node3D:
 	root.name = "SharkBayFireRig"
 	root.transform = Transform3D(frame, center)
 	world.add_child(root)
-	var steel: StandardMaterial3D = _material(Color("a6b2b8"), 0.39, 0.46)
+	var steel: StandardMaterial3D = _material(Color("8f9ca5"), 0.39, 0.46)
+	var joint_steel: StandardMaterial3D = _material(Color("506778"), 0.46, 0.35)
 	var dark: StandardMaterial3D = _material(NAVY, 0.42, 0.32)
 	var brass: StandardMaterial3D = _material(Color("bd8a39"), 0.39, 0.55)
 	var cyan: StandardMaterial3D = _material(CYAN, 0.34, 0.14)
@@ -353,7 +437,7 @@ static func build_fire_ring(world: Node3D, zone: Dictionary) -> Node3D:
 		var b: float = PI * float(segment + 1) / 18.0
 		var pa := Vector3(cos(a) * arch_radius, sin(a) * arch_radius, 0.0)
 		var pb := Vector3(cos(b) * arch_radius, sin(b) * arch_radius, 0.0)
-		_beam(root, "ArchPlate", pa, pb, 0.62, 0.62, steel if segment % 3 else dark)
+		_beam(root, "ArchPlate", pa, pb, 0.62, 0.62, steel if segment % 3 else joint_steel)
 		var angle: float = (a + b) * 0.5
 		if segment % 3 == 1:
 			var light := _box(root, "ArchInlay", Vector3(cos(angle) * arch_radius, sin(angle) * arch_radius, 0.34), Vector3(0.50, 0.17, 0.07), cyan)
@@ -377,6 +461,7 @@ static func build_fire_ring(world: Node3D, zone: Dictionary) -> Node3D:
 	_box(root, "LumoNameplate", Vector3(0.0, arch_radius + 0.05, 0.40), Vector3(8.9, 1.55, 0.40), dark)
 	_box(root, "NameplateLowerTrim", Vector3(0.0, arch_radius - 0.77, 0.63), Vector3(8.5, 0.10, 0.12), cyan)
 	_label(root, "LUMO KART", Vector3(0.0, arch_radius + 0.10, 0.64), 0.026)
+	_batch_static_children(root, ["SharkBayFireRing", "RingRearCollar", "SharkBayVisibleFlames"])
 	return root
 
 

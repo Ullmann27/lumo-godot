@@ -121,6 +121,7 @@ func _run() -> void:
 	var manifest := FileAccess.open(directory.path_join("render_manifest.json"), FileAccess.WRITE)
 	manifest.store_string(JSON.stringify({"scope": "component visual review only",
 		"engine": Engine.get_version_info(), "renderer": RenderingServer.get_current_rendering_method(),
+		"lighting": {"kind": "neutral component rig v2", "ambient": 0.30, "sun": 0.75, "fill": 0.18},
 		"head_sha": OS.get_environment("GITHUB_SHA"), "resolution": [1280, 720],
 		"frames": records, "device_performance": "NOT_MEASURED"}, "\t"))
 	manifest.close()
@@ -163,20 +164,20 @@ func _setup_environment(parent: Node3D) -> void:
 	environment.background_color = Color("7ab5d4")
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color("d2dfdf")
-	environment.ambient_light_energy = 0.52
+	environment.ambient_light_energy = 0.30
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	world_environment.environment = environment
 	parent.add_child(world_environment)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-38.0, -26.0, 0.0)
 	sun.light_color = Color("fff0d6")
-	sun.light_energy = 1.0
+	sun.light_energy = 0.75
 	sun.shadow_enabled = true
 	parent.add_child(sun)
 	var fill := DirectionalLight3D.new()
 	fill.rotation_degrees = Vector3(-22.0, 138.0, 0.0)
 	fill.light_color = Color("bedff6")
-	fill.light_energy = 0.35
+	fill.light_energy = 0.18
 	parent.add_child(fill)
 	var floor_mesh := PlaneMesh.new()
 	floor_mesh.size = Vector2(120.0, 100.0)
@@ -185,7 +186,7 @@ func _setup_environment(parent: Node3D) -> void:
 	floor_node.mesh = floor_mesh
 	floor_node.position.y = -4.5
 	var material := StandardMaterial3D.new()
-	material.albedo_color = Color("329db0")
+	material.albedo_color = Color("21545e")
 	material.roughness = 0.46
 	floor_node.material_override = material
 	parent.add_child(floor_node)
