@@ -2,6 +2,7 @@ extends SceneTree
 ## Diagnostic only: reports the actual Godot-baked r3 road at multiple scales.
 ## It neither relaxes the contract nor changes the course or controller.
 const COURSES = preload("res://scripts/games/kart_reference_courses.gd")
+const METRICS = preload("res://scripts/tests/kart_curve_review_metrics.gd")
 func _initialize() -> void:
 	var data: Dictionary = COURSES.plan("tiefenrausch")
 	var curve: Curve3D = data.curve
@@ -30,6 +31,6 @@ func _initialize() -> void:
 			rows.append({"cubic":cubic,"span_m":span,"minimum_samples":worst.slice(0,5)})
 	var report: Dictionary = {"engine":Engine.get_version_info(),"revision":data.revision,
 		"scope":"actual Curve3D diagnostic; no driving or gate relaxation",
-		"start":begin,"end":end,"length":data.length,"rows":rows}
+		"start":begin,"end":end,"length":data.length,"rows":rows,"stable_metrics":METRICS.measure(curve,begin,end)}
 	print("MINE_RHYTHM_CURVATURE " + JSON.stringify(report))
 	quit()

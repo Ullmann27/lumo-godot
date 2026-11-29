@@ -6,15 +6,15 @@ Stand: 29.11.2026. Dieses Dokument beschreibt den tatsächlichen Prüf- und Inte
 
 | Bestandteil | Tatsächlich gelesener oder geprüfter Stand |
 | --- | --- |
-| Integrierter Godot-Kandidat | `eeecdc98c296a49179db259e8b8ec3f3ed176db4`; [Run 46299415541](https://github.com/Ullmann27/lumo-godot/actions/runs/46299415541) |
+| Integrierter Godot-Zwischenstand | Vollrennen/21 Zustände auf `4ce5a11c18e406ce9aa830e2c1240ba230ae04e9`, [Run 46306611283](https://github.com/Ullmann27/lumo-godot/actions/runs/46306611283); gezielte Integrationskorrekturen auf `0eb7ebda7e499f4fc2d7e9f7a2783968cd25b4c6`, [Run 46309284975](https://github.com/Ullmann27/lumo-godot/actions/runs/46309284975) |
 | Zugehörige Engine | Godot `4.6.3.stable.official.7d41c59c4` |
 | Offizielles Linux-x86_64-Enginearchiv | SHA256 `d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3` |
-| Eigener Flutter-Integrationszweig | `feature/apex-tiefenrausch-android-qa-20261129`, Dokumentationsstand `b6e8dfe0abc0c47d06fa084da718307f32da1873` |
+| Eigener Flutter-Integrationszweig | `feature/apex-tiefenrausch-android-qa-20261129`, Paketvertragsstand `f45ed26c74d4d450b7e81dac15625f6e94750af3` |
 | Tatsächlich geprüfter Flutter-Quellstand | `8505ad23103e44896a3db0d34f7039f70e96c848`; [Run 46299102265](https://github.com/Ullmann27/lumo-lernen/actions/runs/46299102265) |
 | Flutter-Pin, bisher unverändert | Godot `a67345d72a5c055d56fa4447c964a02deddc564e`, Engine `4.6.3` |
 | Noch unveränderte Paketversion | `0.15.21+2104`; kein neues Kart-APK aus diesem Auftrag ausgeliefert |
-| Fremder Godot-Refresh, erneut nur gelesen um 19:46 UTC | `f53f28ce772521a67fe707e29136048897a696e9` |
-| Fremder Flutter-Refresh, erneut nur gelesen um 19:46 UTC | `f2ced55480bf893e5422dc5fd10e303be5e67ddc` |
+| Fremder Godot-Refresh, erneut nur gelesen um 20:27 UTC | `f53f28ce772521a67fe707e29136048897a696e9` |
+| Fremder Flutter-Refresh, erneut nur gelesen um 20:27 UTC | `f2ced55480bf893e5422dc5fd10e303be5e67ddc` |
 
 Der Godot-Referenzcommit `76e9da9c572ddfdb050a7e5f7da3479cf8086515` ist ein historischer Ausgangspunkt. Er wird nicht als aktueller Integrationspin oder neuer Laufzeitnachweis ausgegeben. Die aktuelle Einzelabnahme steht in [CURRENT_ACCEPTANCE.md](CURRENT_ACCEPTANCE.md); Streckenidentität und Einzelstatus stehen in [TRACK_CATALOG.md](TRACK_CATALOG.md).
 
@@ -25,7 +25,7 @@ Einen vollständigen Checkout des angegebenen Git-Commits verwenden. Assets, Sze
 ```bash
 git clone https://github.com/Ullmann27/lumo-godot.git lumo-kart-review
 cd lumo-kart-review
-git checkout --detach eeecdc98c296a49179db259e8b8ec3f3ed176db4
+git checkout --detach 0eb7ebda7e499f4fc2d7e9f7a2783968cd25b4c6
 godot --version
 godot --headless --editor --path . --import
 godot --path . --rendering-method gl_compatibility --resolution 1280x720 res://scenes/games/kart_island.tscn

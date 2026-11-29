@@ -1,33 +1,41 @@
 # Aktueller Prüfstand LUMO Kart
 
-Stand: 29.11.2026. Maßgeblicher integrierter Kandidat ist `eeecdc98c296a49179db259e8b8ec3f3ed176db4`. Beide neuen Strecken und alle 18 Bestandsstrecken sind auf diesem Stand in tatsächlichen automatischen Zweirundenrennen bestanden. Der gesamte Qualitätslauf bleibt **fehlgeschlagen**, weil die aktuelle Serienflotte den geometrischen Fahrer-/Hüllenabstandstest nicht besteht. Die visuelle Referenzabnahme, vollständige Fahrzeugfamilien, die neue Android-APK und die Fold7-Messung sind weiterhin offen.
+Stand: 29.11.2026. Der aktuelle integrierte Zwischenstand besteht aus dem vollständig gefahrenen **4ce5a11c18e406ce9aa830e2c1240ba230ae04e9** und den gezielt bestandenen Integrationskorrekturen **0eb7ebda7e499f4fc2d7e9f7a2783968cd25b4c6**. Apex-Lagune besitzt die tatsächlich gefahrene Küsten-S-Linie in Kursrevision r3; Tiefenrausch bleibt in diesem Stand r2. Beide neuen Strecken und alle 18 Bestandsstrecken haben vollständige automatische Zweirundenrennen bestanden. 21 gezielte Erfolgs-/Fehlerzustände, die aktualisierten Quellen-/Weltverträge und die getrennten Integrationsregressionen sind bestanden.
 
-Der Review-PR wird auf diesen geprüften Quellstand plus die hier verknüpften Originalnachweise gebracht. Neuere Küsten-, Wasser-, Bay- und Fahrerkandidaten laufen auf getrennten Prüfzweigen. Ihre Teilresultate werden unten mit eigenem Commit genannt und ändern frühere Ergebnisse nicht rückwirkend.
+**Der Auftrag ist weiterhin nicht vollständig abgenommen.** Die unveränderte Produktionsflotte besteht die Fahrer-/Hüllenprüfung nicht; der gesamte 4ce-Workflow ist dadurch rot. Die visuelle Referenzqualität aller Strecken, die kohärente gesamte Fahrzeugfamilie, die neue Android-APK und die Fold7-Leistung sind noch offen. Der PR bleibt ein Draft, Main und fremde Refresh-Zweige bleiben unverändert.
 
-## Versionsgebundene Ergebnisse
+## Welche Quelle welcher Nachweis prüft
 
-Alle eeec-Belege stammen aus [Run 46299415541](https://github.com/Ullmann27/lumo-godot/actions/runs/46299415541), Versuch 1.
+| Quelle | Tatsächlicher Lauf | Geltungsbereich |
+| --- | --- | --- |
+| `4ce5a11c18e406ce9aa830e2c1240ba230ae04e9` | [Run 46306611283, Versuch 1](https://github.com/Ullmann27/lumo-godot/actions/runs/46306611283) | Ganze Rennen auf allen 20 IDs, 21 Zustandsfälle, 21 Quellen-/Weltprüfer nach Vollimport, neue Abschnittszeiten und aktuelle Originalbilder. Produktionsflotten-BVH FAIL. |
+| `0eb7ebda7e499f4fc2d7e9f7a2783968cd25b4c6` | [Run 46309284975, Versuch 1](https://github.com/Ullmann27/lumo-godot/actions/runs/46309284975) | Acht eng begrenzte Integrationskorrekturen auf 4ce; Materialbesitz, Materialbatch-Lifecycle, Original-PBR-Vertrag, tatsächlicher Eingabepilot der zwei neuen Strecken, Null-Delta-Synchronisierung, Pickup-Verbrauch und deklarierte Grafikprofile. Alle gezielten Schritte PASS. |
+| Draft-PR-Konsolidierung | [PR 234](https://github.com/Ullmann27/lumo-godot/pull/234) | Übernimmt diese geprüften Quellen und die zugehörigen Originalberichte. Die verpflichtenden PR-Gates müssen den tatsächlichen Konsolidierungscommit erneut prüfen; ältere PASS-Marker ersetzen sie nicht. |
+
+Die folgenden Kandidaten sind **nicht** in diesen Produktstand übernommen: verkürzter Mine-r3-Rückweg, neue Mine-Außenlandschaft/Höhlenboden, feinere Wassertröpfchen, verkleinertes Auspuffpilotlicht und R02/R03-Fahrer-/LOD-Assets. Ihre eigenen Quell- und Teilergebnisse dürfen die oben genannten Rennen nicht rückwirkend verändern.
+
+## Aktuelle Ergebnisse im Spiel
 
 | Bereich | Originalbeleg | Ergebnis und Grenze |
 | --- | --- | --- |
-| Import und Quellen-/Weltverträge | [Original-Quellenbericht](evidence/source_acceptance_eeecdc98.json) | Vollständiger Import und 15 konkrete Vertragsprüfungen bestanden. Dies ist kein Grafik- oder Gerätepass. |
-| Apex-Lagune r2 | [Original-Rennbericht](evidence/apex_runtime_eeecdc98.json), Artefakt 15326635997 | Zwei vollständige Runden, 151,850 s, 16 Checkpoints, 0 Rücksetzungen und 0 Wandkontakte. Durchgehendes Rennvideo vorhanden. |
-| Tiefenrausch r2, normale 60-Hz-Schritte | [Original-Rennbericht](evidence/tiefenrausch_runtime_eeecdc98.json), Artefakt 15327255096 | Zwei vollständige Runden, 205,300 s, 16 Checkpoints, zwei physische Loopings, 0 Rücksetzungen und 0 Wandkontakte; tatsächlicher Faktor 4,997729977. |
-| Tiefenrausch r2, wiederkehrende 100-ms-Schritte | [Original-Hitchbericht](evidence/tiefenrausch_hitches_eeecdc98.json), Artefakt 15325767440 | Zwei Runden, 206,983 s, 16 Checkpoints, zwei Loopings, 0 Rücksetzungen und 0 Wandkontakte; tatsächlicher Faktor 4,997295691. Headless, kein Bild-/Gerätebeleg. |
-| Alle 18 bestehenden Strecken | [Original-Katalogrennen](evidence/legacy_runtime_eeecdc98.json), Artefakt 15326167884 | Jede Strecke beendet zwei vollständige Runden mit 16 Checkpoints, 0 Rücksetzungen und 0 Wandkontakten. Keine KI-Flugrettung. |
-| 16 gezielte Erfolgs-/Fehlerzustände | [Original-Zustandsbericht](evidence/reference_states_eeecdc98.json), Artefakt 15326292315 | Echte Sprung-, Hai-, Wasser-, Loop-, KI- und Hafenproben bestanden. Originalbilder und 16 kurze Clips vorhanden. Numerische Treffer-/Rettungsprüfung ersetzt keine Bewertung der sichtbaren Trefferanimation. |
-| Produktionsflotte | Dasselbe Run, Driver-Artefakt 15325289495 | 648 reale Pose-/LOD-Erfassungen vorhanden; vollständige Engine-BVH-Abnahme **FAIL**. Isolierte R02-Reviewassets sind hier noch nicht aktiviert. |
-| Visuelle Qualität aller Strecken | Original-PNGs samt Frame-Metadaten; [699-Sichtbericht aller 18 Bestandsstrecken](LEGACY_VISUAL_REVIEW_69911.md) | Keine vollständige Referenzfreigabe. Gegenüber den Konzepten bleiben deutliche Defizite. Die konkrete 699-Bildsichtung wird nicht als neue eeec-Bildsichtung ausgegeben. |
-| Flutter-/Android-Vorprüfung | [Run 46299102265](https://github.com/Ullmann27/lumo-lernen/actions/runs/46299102265), Quellstand `8505ad23103e44896a3db0d34f7039f70e96c848` | 81 Host-/UI-/Speichertests und 151 native Export-/SDK-Verträge bestanden. Noch kein neues Kart-PCK/APK und keine neue Gerätefahrt. |
+| Vollimport und 21 Quellen-/Weltprüfer | [Originalbericht 4ce](evidence/mechanics_acceptance_4ce5a11c.json) | Alle 22 berichteten Schritte PASS, darunter tatsächliche World-, Kurs-, Hafen-, Sichtbarkeits-, Warnplan-, HUD-, Fahrzeug-LOD- und Recordsverträge. Kein Grafik-/Gerätepass. |
+| Apex-Lagune r3 | [Originalrennen](evidence/apex_runtime_4ce5a11c.json), Artefakt 15328879529 | Zwei Runden, **150,900 s**, 16 Checkpoints, 0 Rücksetzungen, 0 Wandkontakte. Alle fünf Gegner je zwei räumliche Absprünge und zwei gültige Landungen, keine Flugrettung. |
+| Tiefenrausch r2, gewöhnliche 60-Hz-Schritte | [Originalrennen 4ce](evidence/mine_runtime_4ce5a11c.json), Artefakt 15328864578 | Zwei Runden, **205,300 s**, 16 Checkpoints, zwei Loops, 0 Rücksetzungen und 0 Wandkontakte. Alle fünf Gegner je zwei tatsächliche Absprünge, gültige Landungen und Loops, keine Flugrettung. Gemessener Faktor **4,99772997651584**. |
+| Tiefenrausch r2, 100 ms bei jedem 17. Schritt | [Original-Hitchbericht](evidence/mine_hitches_4ce5a11c.json), Artefakt 15328111959 | Zwei Runden, **206,983333 s**, 16 Checkpoints, zwei Loops, 0 Rücksetzungen und 0 Wandkontakte. Tatsächlicher Faktor **4,99729569102946**. Headless-Fahrnachweis, keine Bild-/Gerätemessung. |
+| Alle 18 vorhandenen Strecken | [Original-Katalogrennen](evidence/legacy_runtime_4ce5a11c.json), Artefakt 15329171822 | Jede Strecke beendet zwei Runden mit 16 Checkpoints, 0 Rücksetzungen, 0 Wandkontakten und ohne KI-Flugrettung. Zwei tatsächliche Erstpassage-Ansichten pro Strecke kommen zu Start/Ziel hinzu. |
+| 21 Erfolgs-/Fehlerzustände | [Original-Zustandsbericht](evidence/runtime_states_4ce5a11c.json), Artefakt 15328594328 | Alle gezielten Produktionszustände PASS; 21 kurze echte Clips erzeugt. Die numerische Prüfung und das bloße Vorhandensein von Bildern ergeben keine pauschale visuelle Abnahme. |
+| Produktionsflotte | Driver-Artefakt 15328019052 desselben Runs | Alte Serienhüllen weiterhin BVH FAIL. Die isoliert bearbeiteten Comet-/LOD-Kandidaten sind hier nicht aktiviert. |
+| Visueller Katalog | 72 Original-PNGs und jeweilige Frame-JSONs aus 4ce | Je Strecke Start/Ziel sowie echte Mechanik-/Landmarken-Erstpassage vorhanden. Einzelbildsichtung läuft; kein behaupteter Gesamt-Grafikpass. |
+| Android-Vorprüfung | [Run 46299102265](https://github.com/Ullmann27/lumo-lernen/actions/runs/46299102265), Source `8505ad23103e44896a3db0d34f7039f70e96c848` | 81 Host-/UI-/Speichertests und 151 native Export-/SDK-Verträge PASS. Kein neues Kart-PCK/APK und keine Gerätefahrt. |
 
 ## Vollständige Fahrten des bestehenden Katalogs
 
-Die Zahlen kommen aus dem unveränderten eeec-Originalbericht. Der Produktionscontroller erhielt deterministische Eingaben; ein Positionsskript ersetzte keine Runde. Zeitangaben sind simulierte Rennsekunden, keine gemessene Renderleistung.
+Die Zahlen stammen aus dem unveränderten 4ce-Originalbericht, nicht aus dem älteren eeec-Bericht. Der Produktionscontroller erhält deterministische Eingaben. Zeitangaben sind simulierte Rennsekunden, keine Renderleistung oder menschlichen Fahrzeiten.
 
-| Strecken-ID | Zeit für 2 Runden [s] | Checkpoints | Rücksetzungen | Wandkontakte | KI-Flugrettungen gesamt |
+| Strecken-ID | Zeit für 2 Runden [s] | Checkpoints | Rücksetzungen | Wandkontakte | KI-Flugrettungen |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `sonnenhafen` | 77.050 | 16 | 0 | 0 | 0 |
-| `zauberwald` | 81.733 | 16 | 0 | 0 | 0 |
+| `zauberwald` | 82.283 | 16 | 0 | 0 | 0 |
 | `bergwelt` | 84.233 | 16 | 0 | 0 | 0 |
 | `holo_city` | 80.767 | 16 | 0 | 0 | 0 |
 | `crystal_canyon` | 79.467 | 16 | 0 | 0 | 0 |
@@ -45,75 +53,103 @@ Die Zahlen kommen aus dem unveränderten eeec-Originalbericht. Der Produktionsco
 | `wolkensturm_3300` | 138.783 | 16 | 0 | 0 | 0 |
 | `kristallflut_2800` | 116.950 | 16 | 0 | 0 | 0 |
 
-Der [Streckenkatalog](TRACK_CATALOG.md) dokumentiert die 20 IDs, deren individuelle Themen, tatsächliche Änderungen und offene Prüfungen. Ein automatischer Zieleinlauf belegt weder gleichwertigen Spielspaß noch faire absichtliche Fehlerfälle jeder Themenmechanik.
+Der [Streckenkatalog](TRACK_CATALOG.md) enthält individuelle Themen, tatsächlich überarbeitete Bereiche und verbleibende Aufgaben. Eine automatische vollständige Runde belegt nicht die Ausgewogenheit jeder bewusst falschen Entscheidung. Die neue Schneespur-/Eisentscheidung, Themen-Tore, Wind-/Zug-/Gezeitenereignisse benötigen ihre eigenen Erfolgs-/Fehlversuche und die entsprechende Bildbewertung.
 
-## Die beiden vollständigen Referenzrennen und Videos
+## Neues Apex-r3-Video und Abschnittszeiten
 
-Apex-Lagune r2 erfasste über 9.111 Produktionsschritte **7.151,9262455 m tatsächlichen dreidimensionalen Weg**, ohne Rettungsversetzungen einzurechnen. Alle fünf Gegner hatten je zwei räumlich erkannte Absprünge und zwei gültige Landungen ohne Flugrettung. Das Zweirundenrennen nutzte die unveränderte Produktions-Rennkamera.
+Das 4ce-Apex-Rennen hat **9.054 Produktionsschritte**, 7.151,6321274 m tatsächlichen dreidimensionalen Weg ohne Rettungsversetzungen und zwei abgeschlossene Runden. Die neue Küsten-S-Linie ist in diesem Video enthalten. Die Aufnahme verwendet die unveränderte Produktions-Rennkamera.
 
-Tiefenrausch r2 erfasste über 12.318 normale Schritte **13.749,5813499 m tatsächlichen dreidimensionalen Weg**, einschließlich der vollständig gefahrenen zwingenden Looproute. Die Hauptkoordinate von 6.181,0063 m bildet allein nicht die ganze räumliche Loopstrecke ab. Alle fünf Gegner hatten je zwei gültige Sprunglandungen und zwei vollständige Loops ohne Flugrettung.
-
-| Video | Unveränderte Dateigröße / SHA256 | Bildfolge |
+| Aktuelle Datei | Bytes / SHA256 | Tatsächliche Medienparameter |
 | --- | --- | --- |
-| `apex_lagune.mp4` | 128.057.770 Bytes; `884a1f891a4ad19e9a98b6aae2a6c956bb78bfea2edc177224fe25b0a64bc8f2` | 2.277 echte Frames, 1280×720, 15 Bilder je simulierter Sekunde, 151,8 s |
-| `tiefenrausch.mp4` | 125.700.056 Bytes; `d2faf821c4478f784b03f2b6631b016d69b070627a52adebb0112259d507e292` | 3.079 echte Frames, 1280×720, 15 Bilder je simulierter Sekunde, 205,2667 s |
+| Apex r3, `apex_lagune.mp4`, Quelle 4ce | 138.303.579 Bytes; `483fa4eca8213986f6c7cf8f40e945966e15e65ecf50b0f8e20945a34a1020e9` | 2.263 Frames, H.264, 1280×720, 15 Bilder pro simulierter Sekunde, 150,866667 s, **ohne Ton**. |
+| Apex-Originalbericht | 56.056 Bytes; `88ee5bd8e3e39e265cf4cdd4f95801bd81ee4d510b356d4878e54bebfd7483f9` | Unverändertes JSON mit vollständigen Renn-/Gegner-/Abschnittsdaten. |
+| Apex-Encodingbericht | 348.047 Bytes; `a66e4903041ff74bc551efaa6bf468c6079fba8233e104cb58fa3b4603213a0f` | [Originalframe- und Encoderprüfungen](evidence/apex_video_encoding_4ce5a11c.json). |
 
-Die [vollständige Medienprovenienz](evidence/fullrace_media_eeecdc98.json) enthält beide ZIP-Digests, alle extrahierten Bild-/Frame-Hashes und die exakten Rohberichte. Die unveränderten [Apex-Encodingdaten](evidence/apex_video_encoding_eeecdc98.json) und [Mine-Encodingdaten](evidence/tiefenrausch_video_encoding_eeecdc98.json) erhalten die einzelnen Originalframe-Prüfsummen und Encoderprüfung. Die Abweichung von Videolänge und Rennzeit folgt dem festen 15-Hz-Abtastintervall. **Die Videobildrate ist keine gemessene Gerätebildrate.**
+Der ursprüngliche ZIP-Digest des 4ce-Apex-Artefakts ist `cac66f1cb525f507239ba533024cc26af77315f0596f67ff85406ebad08ea23a`. Das vollständig geprüfte MP4 wurde dauerhaft bereitgestellt. Die fehlgeschlagene spätere lokale Metadatenmarkierung während des Executor-Ausfalls ändert dessen bereits bestätigte Speicherung nicht.
 
-Apex r2 enthielt im als Küsten-S bezeichneten Abschnitt noch eine lange Gerade mit anschließendem Bogen. Der später geometrisch verbesserte r3-Kurs besitzt eine echte wechselnde S-Linie; das vollständige r2-Video wird nicht als r3-Fahrt ausgegeben.
+Der passive Abschnittsbeobachter liest ausschließlich tatsächliche Fortschritte und die Spieluhr. Er setzt keine Position und verändert keine Steuerung. Er erfasst beide Runden einschließlich mehrerer Grenzübertritte in einem schnellen Schritt; eine Rücksetzung kennzeichnet einen Durchgang als unterbrochen.
 
-## Faktor fünf: dieselbe tatsächliche Weg-/Zeitmessung für beide Werte
+| Apex-Abschnitt | Runde 1 [s] | Runde 2 [s] |
+| --- | ---: | ---: |
+| Start / erste Haarnadel | 5,887 | 4,878 |
+| Doppelkehre | 8,661 | 8,255 |
+| Küsten-S | 4,647 | 4,624 |
+| Brückenkurve | 7,684 | 7,662 |
+| Wasserfenster | 3,256 | 3,391 |
+| Haibucht | 5,034 | 4,846 |
+| Hafen | 13,958 | 14,394 |
+| Wasserfall-Tunnel | 12,050 | 12,146 |
+| Stadion | 11,716 | 11,727 |
+| Zielpassage | 3,039 | 3,039 |
 
-Der Messvertrag `qualified_world_path_250ms_v2` summiert echte dreidimensionale Positionswege in vollständigen 250-ms-Fenstern und dividiert durch die tatsächlich aufsummierte Simulationszeit. Vor jedem gültigen Fenster liegen mindestens 250 ms qualifizierte stabile Fahrt. Die normale Referenz verwendet dasselbe Kart/Profil und schließt Boost, Aufhol-/Item-/Sondertempo, Kontakt, Drift, Bremsen, Landungsübergang, Flug und Rettungsversetzung aus.
+Alle 20 Abschnittsdurchgänge sind vollständig, ohne Unterbrechung. Der Mine-r2-Hitchlauf zeigte dagegen für die Heimkehr **41,82576 / 41,79722 s**; das sind rund 40 % der jeweiligen Runde. Dieser konkrete Rhythmusbefund begründet den getrennten Mine-r3-Entwurf. Dessen neue Geometrie und Fahrzeiten sind noch nicht als Produktabnahme übernommen.
 
-| Tatsächlicher Lauf | Normale Referenz m/s | Höchstfenster m/s | Quotient | Simulierte Rennzeit |
-| --- | ---: | ---: | ---: | ---: |
-| eeec, normale 60-Hz-Schritte | 47,9714224338532 | 239,748215913772 | 4,99772997651584 | 205,300000000042 s |
-| eeec, 100 ms bei jedem 17. Schritt | 47,9702179431915 | 239,721363425255 | 4,99729569102946 | 206,983333333376 s |
+Der aktuelle normale 4ce-Minebericht wurde nach dem Executor-Ausfall über einen ausschließlich lesenden Originaldatei-Relay übertragen: 44.547 Bytes, SHA256 `71f07338ddbeba5bee624fc9974e9241199e74f33f2608f90082b8e5fcab77d8`. ZIP-Digest `692bd7a2cec0e7f34e6be25f25bda105e876a30d18ae82563824ac8ea9737d32`, Quellrun/Attempt/Commit und jeder Byteblock wurden geprüft. Die normale Fahrt erfasste 13.749,5813499 m tatsächlichen Weg; ihre Heimkehr dauerte 41,8929274 / 41,7939552 s. Diese gewöhnlichen 60-Hz-Zeiten bleiben von den daneben dokumentierten 100-ms-Fahrten getrennt. Das neue Mine-MP4 wird ohne tatsächlich gelesenen Dateihash noch nicht als erneut ausgelieferte Datei angegeben.
 
-Im Hitchlauf sind die konkreten gleich langen Fenster **11,9925544857979 m / 0,25 s** und **59,9303408563137 m / 0,25 s**. Er umfasst 9.597 tatsächliche Simulationsschritte, zwei vollständige Runden, 16 Checkpoints und zwei Loops ohne Rücksetzung/Wandkontakt. Beide Messsituationen bleiben getrennt.
+## Historische r2-Videos bleiben eigene Belege
 
-Der alte unqualifizierte Normalpeak 49,8446559906006 m/s enthielt den tatsächlichen Gameplayfaktor 1,06351496729029. Er war daher keine unveränderte normale Referenz. Dieser rohe Momentanpunkt bleibt mit Delta, Skalar, Positionsbewegung und Multiplikatoren im Bericht erhalten. Die Messkorrektur änderte keine Fahrzeugbewegung und kappte keinen Messwert; der strikte Bereich bleibt **4,97 bis 5,03**. 29 reine Messregressionen und die echten Rennen bestanden. Dies belegt das verwendete Comet-/Flott-Profil, keine pauschale Abnahme aller Fahrzeugkonfigurationen.
+Die bereits bereitgestellten eeec-Videos gehören weiter zum exakten Source `eeecdc98c296a49179db259e8b8ec3f3ed176db4`, [Run 46299415541](https://github.com/Ullmann27/lumo-godot/actions/runs/46299415541).
 
-Der frühere 699-Hitch-/Mine-FAIL mit dem alten Nenner bleibt historisch FAIL. Der erfolgreiche Nachfolgelauf überschreibt ihn nicht.
-
-## Hindernisse und bewusste Fehlerfälle
-
-Die 16 eeec-Zustandsfälle verwenden die echten Produktionszustände. Der Präzisionssprung umfasst gültige mittige und seitlich versetzte Landungen sowie bewusst zu kurze, zu lange und seitlich verfehlte Anfahrten. Die drei ungültigen Fälle lösen jeweils eine tatsächliche Rücksetzung aus. Der Looping enthält eine erfolgreiche vollständige Durchfahrt mit 100-ms-Schritt und den definierten Fehlerfall unzureichender Einfahrt.
-
-Hai-Erfolg und Hai-Treffer liegen an derselben Passage. Der Erfolg erfasst Feuerring und räumliche Landung; der Fehlversuch erfasst echten Kontakt, Halteanimation und genau eine sichere Rücksetzung. Die neue Bilderprüfung zeigte trotzdem eine sichtbare Überschneidung von Haikörper und Kart während des Haltenachlaufs. Die Animation ist daher **noch nicht visuell freigegeben**; eine getrennte Nachkorrektur wird geprüft.
-
-Die Hafenprobe misst bei gleicher 40-m/s-Anfahrt **6,383333 s innen** und **6,783333 s außen**, jeweils ohne Wandkontakt/Rücksetzung. Eine bewusst verspätete Spuränderung trifft die tatsächliche Insel dreimal. Der Innenweg ist fahrerisch enger; diese konkrete Probe belegt einen Vorteil von 0,4 s, keine allgemeine Balance über alle Fahrniveaus.
-
-Alle fünf Gegner werden in beiden neuen Welten zusätzlich mit eigener realer Absprungvorbereitung, Flugbahn und gültiger Landung geprüft. Sie erhalten keine unsichtbare Brücke über die Lücke.
-
-## Neuere, getrennte Kandidaten
-
-Diese Änderungen sind noch nicht Teil des oben dokumentierten eeec-Vollrennstands:
-
-| Kandidat | Tatsächlich geprüft | Weiterhin offen |
+| Historische Datei | Bytes / SHA256 | Rennzeit / Videobildfolge |
 | --- | --- | --- |
-| Küsten-S / Wasser / Drift `47754d83b1c731b78614357e32c1d329ff140a2b`, [Run 46303588466](https://github.com/Ullmann27/lumo-godot/actions/runs/46303588466) | Exakte 4.6.3: 3.994 allgemeine, 1.087 Kurs-, 172 Gegner-, 324 Records-/Resume- und 1.057 Hafenchecks sowie alle 20 Track-Verträge bestanden. Vier echte Wasser-/Driftfixtures und Clips bestanden. Neue S-Linie mit mindestens 53,54 m Radius und vier wechselnden Lenkrichtungen; Apex r3, Mine unverändert r2. | Vollständige r3-Runde, aktualisierte Referenzbilder und noch unzureichende Wasserform. Ein schmaler Quell-/Zustandspass ersetzt keine Ganzrundenabnahme. |
-| Bay-Kamera/Feuer `b1f11e9367a0dff78e04c4644701d9cf8e40f7a4`, [Run 46302581933](https://github.com/Ullmann27/lumo-godot/actions/runs/46302581933) | Zwei echte Bay-Fixtures numerisch bestanden; die konkrete Feuer-Naht im Originalbild beseitigt. | Sichtbare Haikörper-/Kartdurchdringung im Nachlauf. Der neue ee0-Animationsstand wird auf einem eigenen Folgezweig geprüft. |
-| Comet Arm-/Hüllenkandidat `e6e87b6195795b66c8ba2f0fdb6ed7d84cc2c904`, [Run 46298905840](https://github.com/Ullmann27/lumo-godot/actions/runs/46298905840) | 27 reale Pose-/LOD-Kombinationen geometrisch bestanden; konkrete Arm-/Schweif-/Hüllenkontakte behoben. | Tatsächliche Sitz-/Pedalauflagen waren dadurch noch nicht nachgewiesen; keine Flottenfreigabe. |
-| Comet Sitz-/Pedalkandidat `3b896b39880c821f94159859b0b6ce9673b89e0a`, [Run 46303436522](https://github.com/Ullmann27/lumo-godot/actions/runs/46303436522) | 4.6.3-Buffer-/Morph-/LOD-Erhaltung, 108 echte Ansichten, aktuelle Pose-Erfassung und beide Prüferregressionen bestanden. | Aktuelle vollständige Engine-Clearance **FAIL**; konkrete Kontaktanalyse läuft. Kohärente LODs und alle 24 Designs sind noch nicht freigegeben. |
+| Apex r2 | 128.057.770; `884a1f891a4ad19e9a98b6aae2a6c956bb78bfea2edc177224fe25b0a64bc8f2` | 151,850 s Rennzeit; 2.277 Frames / 151,8 s Video. Die spätere echte Küsten-S-Linie fehlt hier noch. |
+| Mine r2 | 125.700.056; `d2faf821c4478f784b03f2b6631b016d69b070627a52adebb0112259d507e292` | 205,300 s Rennzeit; 3.079 Frames / 205,2667 s Video; zwei vollständige Loops. |
 
-Die weitere Architektur-/Küstenform und gezielte Winter-/Waldmaterialkorrekturen sind als Quelle gesichert. Ihre tatsächlichen Welt- und Shaderbilder werden im nächsten gemeinsamen Kandidaten benötigt. Kein Komponentenrender gibt eine ganze Strecke frei.
+Beide sind H.264, 1280×720, 15 simulierte Bilder/s und **ohne Audiospur**. Die [historische Originalprovenienz](evidence/fullrace_media_eeecdc98.json) bleibt unverändert. Das neue Apex-r3-Video wird nicht mit einem älteren r2-Video oder einem noch ungeprüften Mine-r3-Kandidaten vermischt.
 
-## Grafik, Leistung und Android-Integration
+## Faktor fünf: tatsächliche Weg-/Zeitfenster
 
-Die eeec-Rendernachweise entstanden unter Godot 4.6.3-stable.official (`7d41c59c4`), Linux/X11, tatsächlich `gl_compatibility`/OpenGL3 und llvmpipe LLVM 20.1.2, Profil high, **1280×720**. `forward_plus` ist nur die Projektvoreinstellung. Die protokollierten manuell fortgeschrittenen CPU-Schrittzeiten sind keine Renderbildzeiten. Der Hitchlauf war headless. Es gibt keine neue native 4K-Abnahme, keine gemessene Fold7-60-fps-Aussage und keinen thermischen Langzeittest.
+Der Messvertrag `qualified_world_path_250ms_v2` summiert echte dreidimensionale Positionswege in vollständigen 250-ms-Fenstern und dividiert durch die tatsächlich aufsummierte Simulationszeit. Vor einem gültigen Fenster liegen mindestens 250 ms qualifizierte stabile Fahrt. Die normale Referenz verwendet dasselbe Kart/Profil und schließt Boost, Aufhol-/Item-/Sondertempo, Kontakt, Drift, Bremsen, Landungsübergang, Flug und Rettungsversetzung aus.
 
-Der eigene Flutter-Zweig `feature/apex-tiefenrausch-android-qa-20261129` enthält die vollständige 20er-Namenszuordnung und die Originale der erfolgreichen Host-/Exportvorprüfung. Dokumentationsstand ist `b6e8dfe0abc0c47d06fa084da718307f32da1873`; der tatsächlich getestete Source ist `8505ad23103e44896a3db0d34f7039f70e96c848`. Die Analyse meldete 0 Fehler, 5 Warnungen und 306 Hinweise. Der bisherige Godot-Pin `a67345d72a5c055d56fa4447c964a02deddc564e` und Paketstand `0.15.21+2104` bleiben unverändert.
+| Version und Messsituation | Normale Referenz [m/s] | Höchstfenster [m/s] | Tatsächlicher Quotient |
+| --- | ---: | ---: | ---: |
+| eeec r2, normale 60-Hz-Schritte | 47,9714224338532 | 239,748215913772 | 4,99772997651584 |
+| eeec r2, wiederkehrende 100-ms-Schritte | 47,9702179431915 | 239,721363425255 | 4,99729569102946 |
+| 4ce r2, normale 60-Hz-Schritte | 47,9714224338532 | 239,748215913772 | 4,99772997651584 |
+| 4ce r2, wiederkehrende 100-ms-Schritte | 47,9702179431915 | 239,721363425255 | 4,99729569102946 |
 
-[BUILD.md](BUILD.md) enthält exakte Start-/Exportanweisungen, Engine-/AAR-/SDK-Parameter, den vorhandenen readonly Gerätebegleitlogger und dessen Grenzen. Flutter-HWUI-Werte werden nicht als Godot-3D-FPS ausgegeben. Für eine tatsächliche APK-Auslieferung fehlen noch der kohärente freigegebene Kandidat, aktualisierter Pin/Version/Assetvertrag, vollständiger Build, installierte Android-Prüfung und erneute Verifikation der ausgelieferten Datei.
+Im aktuellen Hitchbericht sind die beiden konkreten gleich langen Fenster **11,9925544857979 m / 0,25 s** und **59,9303408563137 m / 0,25 s**. Der strikte Bereich bleibt **4,97 bis 5,03**.
 
-## Was noch zur vollständigen Abnahme fehlt
+Der frühere unqualifizierte Normalpeak von 49,8446559906006 m/s enthielt den tatsächlichen Gameplayfaktor 1,06351496729029. Er war keine unveränderte normale Referenz. Der rohe Momentanpunkt bleibt mit Zeitdelta, Bewegung und Multiplikatoren als Diagnose erhalten. Die Messkorrektur änderte keine Fahrzeugbewegung und kappte keinen Messwert. 29 konkrete Messregressionen und die tatsächlichen Fahrten bestanden. Dies ist ein Nachweis für das verwendete Comet-/Flott-Profil, keine pauschale Abnahme aller Fahrzeugkonfigurationen. Der frühere 699-FAIL bleibt historisch FAIL.
 
-- Referenztreue und Lesbarkeit der ganzen beiden neuen Strecken aus der Rennkamera, einschließlich vollständiger r3-Apex-Fahrt und neuer gezielter Bay-/Wasserbilder.
-- Je Bestandsstrecke die thematischen Entscheidungs- und Fehleransichten; 36 neue Erstpassage-Aufnahmen und ihre echte Weltmetadatenprobe sind vorbereitet.
-- Sichtbare Sitz-/Pedalauflagen, kollisionsfreie aktuelle Bewegung, kohärente LOD-Familien und tatsächliche Abnahme aller 24 verwendeten Fahrzeughüllen.
-- Unveränderte verpflichtende PR-/Integrationsgates, anschließend versionierter signierter ARM64-Build und installierte Android-Tests.
-- Messung von tatsächlichen 3D-Framezeiten, Speicher-/Thermalverlauf und Touchbedienung auf dem verfügbaren Zielgerät; menschliche Fahrproben für Rhythmus, Schwierigkeit und Routenbalance.
+## Herausforderungen: belegte Zustände und Grenzen
 
-Der produktive Main und fremde Refresh-Zweige wurden nicht verändert. Historische Protokolle bleiben als Ausgangsbelege erhalten; neue Freigaben werden nur dem jeweils tatsächlich geprüften Commit zugeordnet.
+Die 21 aktuellen Fälle umfassen fünf Präzisionsanfahrten nach Tempo/Spur, drei zusätzliche echte Anfahrtrichtungen, zwei Loopzustände, drei Wasserzustände, Driftladen/-lösen, zwei Haizustände, fünf Gegneranfahrten je neuer Welt und drei Hafenfälle. Gegenüber den 16 eeec-Fällen sind Wasser-Nachphase, echte Driftfahrt und die drei Anfahrtrichtungen neu.
+
+Die beiden geeigneten Richtungsvarianten −3°/+3° übernehmen tatsächlich laterale Startgeschwindigkeiten von etwa ±2,13344 m/s. Beide landen im Ziel ohne Rücksetzung; die Prognoseabweichung beträgt rund 0,000294 m. Die 12°-Variante verfehlt die Öffnung seitlich, hat etwa −11,67546 m laterale Abweichung und löst genau eine Rücksetzung aus; Prognoseabweichung rund 0,000391 m. Das sind tatsächliche Produktionsflüge nach der Anfahrt, keine während des Flugs gesetzten Posen.
+
+Die Wasser-Nachphase zeigt sichtbare Nässe ohne aktiven Strahl und ohne Jet-Treffer; der Grip wechselt von 0,74 auf 1,0. Der echte Küsten-Drift wird über die S-Bögen geladen und per realem Driftknopf gelöst. Der vorausgehende gezielte Originalnachweis maß Ladung 1,3300443976, Schub 0→1 und keine Wandkontakte/Rücksetzungen; der 4ce-Zustandslauf bestätigt die kombinierte aktuelle Fassung.
+
+Hai-Erfolg und Fehlversuch verwenden dieselbe Passage. Die tatsächliche Kontakt-/Rettungslogik bleibt unverändert; die neue Halteanimation hält das Kart vor der sichtbaren Maulöffnung. Die konkrete Verdeckungskorrektur wurde im getrennten [Bay-Nachweis](evidence/bay_runtime_9e964b3.json) aus echten Bildern geprüft: Erfolg ohne Rücksetzung, Fehlversuch genau ein Kontakt bei 3,288333 s und eine sichere Rücksetzung bei 4,005 s. Die Feuer-Naht ist im tatsächlichen Bild beseitigt. Diese Teilfreigabe ist kein pauschaler Grafikpass der Haibucht oder des ganzen Kurses.
+
+Die Hafenprobe misst bei gleicher 40-m/s-Anfahrt 6,383333 s innen und 6,783333 s außen ohne Wandkontakt/Rücksetzung. Der bewusst verspätete Spurwechsel trifft die echte Insel. Der konkrete 0,4-s-Vorteil ist kein allgemeiner Balancebeleg für alle Fahrniveaus. Alle fünf Gegner werden an den beiden neuen Lücken mit realer Absprungvorbereitung, Flug und gültiger Landung geprüft; keine unsichtbare Brücke ersetzt ihren Flug.
+
+## Bestätigte Integrationskorrekturen auf 0eb
+
+Der [gezielte Integrationslauf](https://github.com/Ullmann27/lumo-godot/actions/runs/46309284975) hat nach vollständigem Import diese bestehenden Pflichten tatsächlich erfüllt:
+
+- Materialbatch ohne Kurve darf keinen Streckendekopass starten; der spätere echte Weltbau bleibt aktiv.
+- Alle 14 importierten Nahhüllen behalten Originalmaterial, Originaltextur, UV-Transformationen und relevante PBR-Parameter. Nur der tatsächlich unterstützte eigene Paint-Shader ist zusätzlich zum StandardMaterial erlaubt; Materialidentität bei high/low/high bleibt verpflichtend.
+- Der Elternknoten besitzt die ShaderMaterial-Ressourcen bis zum tatsächlichen Fahrzeugabbau. Der konkrete Null-Material-Teardownfehler wird nicht durch eine ignorierte Fehlerzeile verborgen.
+- Die zwei neuen Strecken bestehen den gewöhnlichen Eingabepilot-Test mit Finish, 16 Checkpoints und 0 Rücksetzungen; der 300-s-Rahmen berücksichtigt die zuvor gemessene 205-s-Minefahrt. Die 18 alten Testpiloten sind unverändert. Die eigenen Testrennen von 152,03 / 206,72 s haben einen anderen Seed und ersetzen keine 4ce-Videolaufzeit.
+- Der echte Pickup-Verbrauch blendet sein Objekt sofort aus. Ein Null-Delta-Aufruf gleicht nur Grafik ab und bewegt keine Physik, Ereignisse oder Timer. Der unveränderte Kontinuitäts-/Speicher-/Belohnungstest besteht, einschließlich 104 Runden- und 10 Übergabechecks.
+- Der bestehende Videoprofiltest prüft das deklarierte finale Material-/Lichtprofil jedes Kurses; Kamera, Boost-FOV, Framing und Reduced-Motion-Anforderungen bleiben erhalten.
+
+Die [gezielte Laufbeschreibung](TARGETED_GATE_REVIEW.md) und der [quellenklare Ergebnisindex](evidence/integration_gate_summary_0eb7ebda.json) nennen den Originaljob und seine Grenzen. Kein ursprüngliches verpflichtendes PR-Gate wird durch die Diagnose ersetzt.
+
+## Grafik, Leistung, Android und noch offene Abnahme
+
+Die aktuellen Rendernachweise verwenden Godot 4.6.3-stable.official (`7d41c59c4`), Linux/X11, tatsächlich `gl_compatibility`/OpenGL3 und llvmpipe LLVM 20.1.2, Profil high, **1280×720**. `forward_plus` ist nur die Projektvoreinstellung. Manuell fortgeschrittene CPU-Schrittzeiten sind keine Renderbildzeiten, 15-fps-Videowiedergabe ist keine Geräteframerate und eine headless Fahrt ist kein Bildnachweis.
+
+Die aktuelle 72-Bilder-Katalogserie wird über unveränderte Original-PNGs mit SHA-/Frameprüfung gesichtet. Die [ältere vollständige 699-Start-/Zielsichtung](LEGACY_VISUAL_REVIEW_69911.md) und die [echte eeec-Referenzsichtung](REFERENCE_VISUAL_REVIEW_EEECDC98.md) bleiben historische Vergleichsquellen. Es gibt weiterhin deutliche Form-, Material-, räumliche und visuelle Lesbarkeitsmängel; kein Bericht behauptet die gewünschte Referenzqualität schon als erreicht.
+
+Der eigene Flutter-Zweig hat unter `f45ed26c74d4d450b7e81dac15625f6e94750af3` zusätzlich einen expliziten GLB-/LOD-Paketvertrag. 16 Python-Vertragsproben und der tatsächliche isolierte 997-Comet-Dateisatz bestanden diesen statischen Paketcheck. Die vollständige Flotte, tatsächliche Engine-Topologie, LOD-Formqualität und Fahrzeugbilder bleiben gesondert offen. Der Godot-Pin `a67345d72a5c055d56fa4447c964a02deddc564e` und Paketstand `0.15.21+2104` wurden dadurch noch nicht verändert. Der früher tatsächlich geprüfte Flutter-Source `8505ad23103e44896a3db0d34f7039f70e96c848` hatte 0 Analysefehler, 5 Warnungen und 306 Hinweise; dies ist keine Warnungsfreiheit.
+
+[BUILD.md](BUILD.md) nennt Start-/Exportanweisungen, genaue Engine-/AAR-/SDK-Parameter, vorhandene Gerätemesspfade und deren Grenzen. Noch erforderlich sind:
+
+- tatsächliche grafische Referenzabnahme aus normaler Rennkamera und gezielte Erfolgs-/Fehlerbilder aller eigenständigen Bestandsmechaniken;
+- kollisionsfreie Sitz-/Hand-/Fuß-/Schweifbewegung sowie kohärente geprüfte LODs für alle verwendeten Fahrzeugvarianten;
+- vollständige verpflichtende PR-Gates auf dem Konsolidierungscommit, anschließend neuer ausdrücklich gepinnter, signierter ARM64-Build und installierte Android-Prüfung;
+- tatsächliche Fold7-Framezeiten, Speicher-/Thermalverlauf, Touchbedienung und längere Rennsitzungen.
+
+Es liegen keine neue native 4K-Abnahme, keine gemessene Fold7-60-fps-Aussage und keine hörbare Audioabnahme der stummen Rennvideos vor. Die vorhandene stationäre 30-Frame-Desktopprobe und Flutter-HWUI-Daten werden nicht als fahrende native Godot-Leistung ausgegeben.
