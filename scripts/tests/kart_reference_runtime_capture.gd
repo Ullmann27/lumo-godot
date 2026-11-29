@@ -23,6 +23,7 @@ var fixture_speed: float = -1.0
 var fixture_lane: float = INF
 var fixture_ignore_shark: bool = false
 var frame_times: Array[float] = []
+var rendered_frames: Array[Dictionary] = []
 var _seen_events: int = 0
 
 
@@ -72,11 +73,11 @@ func _run() -> void:
 		"project_default_rendering_method": ProjectSettings.get_setting("rendering/renderer/rendering_method"),
 		"rendering_driver": RenderingServer.get_current_rendering_driver_name(),
 		"adapter": RenderingServer.get_video_adapter_name(), "resolution": [1280, 720],
-		"graphics_profile": "high", "capture_camera": "unmodified gameplay chase camera",
+		"graphics_profile": "high", "capture_camera": "gameplay chase; separately labelled reference and rival review views",
 		"input_source": "deterministic test driver; no human playtest",
 		"simulation_step_seconds": STEP, "video_fps": VIDEO_FPS,
 		"device_performance_measured": false, "fold7_60fps": "NOT_MEASURED",
-		"runs": reports,
+		"runs": reports, "rendered_frame_observations": rendered_frames,
 	}
 	_write(output.path_join("runtime_" + part + ".json"), report)
 	if not video.is_empty():
@@ -533,7 +534,26 @@ func _capture(name: String) -> void:
 	var picture: Image = root.get_texture().get_image()
 	_require(not picture.is_empty(), name + ": rendered framebuffer is available")
 	if not picture.is_empty():
-		picture.save_png(output.path_join(name + ".png"))
+		_require(picture.save_png(output.path_join(name + ".png")) == OK, name + ": image saved")
+		var facts: Dictionary = {
+			"image": name + ".png", "track": game.track_id,
+			"simulated_elapsed": game.elapsed, "road_distance": game.previous_road_distance,
+			"pixels": [picture.get_width(), picture.get_height()],
+			"window_pixels": [root.size.x, root.size.y],
+			"graphics_profile": game.graphics_profile, "low_detail_geometry": game.world.low_detail,
+			"renderer": RenderingServer.get_current_rendering_method(),
+			"draw_calls": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+			"primitives": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),
+			"objects": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME),
+			"static_memory_bytes": Performance.get_monitor(Performance.MEMORY_STATIC),
+			"camera_transform": game.camera.global_transform,
+			"camera_fov": game.camera.fov,
+			"camera_player_distance_m": game.camera.global_position.distance_to(game.player.global_position),
+			"player_transform": game.player.global_transform,
+			"render_cost_counters_only": true, "device_frame_time_measurement": false,
+		}
+		rendered_frames.append(facts)
+		_write(output.path_join(name + "_frame.json"), facts)
 
 
 func _video_frame() -> void:

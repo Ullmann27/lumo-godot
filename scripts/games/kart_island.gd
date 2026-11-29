@@ -41,6 +41,8 @@ const RIVAL_DRIVING = preload("res://scripts/games/kart_rival_driving.gd")
 const CHILD_ASSIST = preload("res://scripts/games/kart_child_assist.gd")
 const OPPONENT_ROSTER = preload("res://scripts/games/lumo_opponent_roster.gd")
 const VISUAL_GRADE = preload("res://scripts/games/kart_visual_grade.gd")
+const CHASE_FOLLOW = preload("res://scripts/games/kart_chase_follow.gd")
+var camera_follow = CHASE_FOLLOW.new()
 const SPEED_FX = preload("res://scripts/games/kart_speed_fx.gd")
 const DRIVE_FEEDBACK = preload("res://scripts/games/kart_drive_feedback.gd")
 ## Fahrgefühl-Effekte (Funken, Spuren, Rauch, Motor, Federung): scripts/games/kart_fx/.
@@ -60,7 +62,7 @@ var passage_hits: int = 0
 var passage_announced: Dictionary = {}
 var _passage_last_phase: Dictionary = {}
 var _passage_hit_cooldown: float = 0.0
-const MESSAGE_SECONDS: float = 6.0
+const MESSAGE_SECONDS: float = 4.5
 var _message_seen: String = ""
 var _message_age: float = 0.0
 var _traffic_player_entry: int = -1
@@ -1615,19 +1617,19 @@ func _apply_responsive_layout() -> void:
 		# grow with the short edge rather than filling the entire lower screen.
 		var deck_scale: float = minf(shortest / 760.0, available_width / 596.0)
 		deck_scale = clampf(deck_scale, 0.70, 2.65)
-		joystick.custom_minimum_size = Vector2.ONE * 248.0 * deck_scale * ui_scale
+		joystick.custom_minimum_size = Vector2.ONE * 200.0 * deck_scale * ui_scale
 		# Keep a real inset around every target, including scaled floating-point
 		# bounds when a Fold display resizes and the safe area is reapplied.
-		pedal_pad.custom_minimum_size = Vector2(328, 352) * deck_scale * ui_scale
+		pedal_pad.custom_minimum_size = Vector2(288, 304) * deck_scale * ui_scale
 		controls_row.add_theme_constant_override("separation", roundi(20.0 * deck_scale * ui_scale))
 		controls_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		controls_gap.custom_minimum_size = Vector2.ZERO
 		var fold_actions: Dictionary = {
-			"DriftAction": [Vector2(62, 62), 116.0],
-			"BoostAction": [Vector2(236, 70), 124.0],
-			"ItemAction": [Vector2(62, 180), 100.0],
-			"BrakePedal": [Vector2(62, 294), 108.0],
-			"GasPedal": [Vector2(236, 254), 176.0]
+			"DriftAction": [Vector2(54, 54), 100.0],
+			"BoostAction": [Vector2(210, 56), 104.0],
+			"ItemAction": [Vector2(54, 156), 88.0],
+			"BrakePedal": [Vector2(54, 256), 92.0],
+			"GasPedal": [Vector2(210, 222), 144.0]
 		}
 		for child in pedal_pad.get_children():
 			if child is Control:
@@ -1684,8 +1686,10 @@ func _apply_responsive_layout() -> void:
 		var size_scale: float = clampf(
 			minf(display_size.y / 720.0, available_width / 700.0), 0.64, 1.0
 		)
-		joystick.custom_minimum_size = Vector2.ONE * 200.0 * size_scale * ui_scale
-		pedal_pad.custom_minimum_size = Vector2(440.0, 300.0) * size_scale * ui_scale
+		# Keep every action available to mouse and touch, but reserve the centre
+		# and lower road for the actual kart rather than oversized idle controls.
+		joystick.custom_minimum_size = Vector2.ONE * 148.0 * size_scale * ui_scale
+		pedal_pad.custom_minimum_size = Vector2(330.0, 225.0) * size_scale * ui_scale
 		controls_row.add_theme_constant_override("separation", roundi(20.0 * size_scale * ui_scale))
 		controls_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		controls_gap.custom_minimum_size = Vector2.ZERO
@@ -1693,15 +1697,16 @@ func _apply_responsive_layout() -> void:
 			if not child is Control:
 				continue
 			var button: Control = child
-			var base_centre: Vector2 = button.get_meta("kart_base_centre")
-			var button_size: float = float(button.get_meta("kart_base_diameter")) * size_scale
+			var base_centre: Vector2 = button.get_meta("kart_base_centre") * 0.75
+			var button_size: float = maxf(48.0, float(button.get_meta("kart_base_diameter")) * size_scale * 0.75)
 			button.custom_minimum_size = Vector2.ONE * button_size * ui_scale
 			button.size = button.custom_minimum_size
 			button.position = base_centre * size_scale * ui_scale - button.size * 0.5
 	for action in pedal_pad.get_children():
 		if action.has_method("_apply_label_size"):
 			action._apply_label_size()
-	top_menu_button.visible = not compact
+	# Menü and Pause invoked the same dialog; one clear, full-sized entry is enough.
+	top_menu_button.visible = false
 	top_reset_button.visible = not compact
 	top_pause_button.visible = true
 	var top_button_size: Vector2 = Vector2(112, 56) if compact else Vector2(80, 58)
@@ -4124,6 +4129,7 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 	if not is_instance_valid(camera):
 		return
 	if result_view and finished and finish_cine_left <= 0.0:
+		camera_follow.reset()
 		_update_result_camera(delta, snap)
 		return
 	# Heinz' racing references keep the kart large in frame and put the horizon/
@@ -4133,14 +4139,17 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 			# A real chase camera follows the continuous contact frame through
 			# the complete loop. Avoid the legacy exterior cut through cave walls.
 			var loop_up: Vector3 = player.basis.y
-			var follow: Vector3 = player.position + player.basis.z * 11.5 + loop_up * 5.2
-			var focus: Vector3 = player.position - player.basis.z * 8.0 + loop_up * 1.1
+			var follow: Vector3 = player.position + player.basis.z * 7.2 + loop_up * 3.5
+			var focus: Vector3 = player.position - player.basis.z * 12.0 + loop_up * 1.1
 			var desired_basis: Basis = Basis.looking_at(focus - follow, loop_up)
 			var weight: float = 1.0 if snap else 1.0 - exp(-delta * 12.0)
-			camera.position = camera.position.lerp(follow, weight)
+			camera.position = camera_follow.position(camera.position, follow,
+				player.position, player.get_instance_id(), delta, 12.0, snap,
+				maxf(32.0, absf(speed) * delta * 2.0))
 			camera.quaternion = camera.quaternion.slerp(desired_basis.get_rotation_quaternion(), weight)
 			_update_camera_speed_effects(delta, snap, 1.0)
 			return
+		camera_follow.reset()
 		var origin: Vector3 = world.position_at(float(world.loop_layout.start), float(world.loop_layout.lane))
 		var entry_basis: Basis = world.frame(float(world.loop_layout.start))
 		var radius: float = PHYSICAL_LOOP.radius_of(world.loop_layout)
@@ -4198,12 +4207,9 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 		var slope := clampf(road_ahead.y * ahead.dot(road_ahead), -0.35, 0.35)
 		target.y += slope * VISUAL_GRADE.CAMERA_LOOK_AHEAD
 		desired.y -= slope * chase_distance
-	camera.position = (
-		desired
-		if snap
-		# Exponential damping: same path at every frame rate, no jump after a hitch.
-		else camera.position.lerp(desired, 1.0 - exp(-delta * VISUAL_GRADE.CAMERA_LERP))
-	)
+	camera.position = camera_follow.position(camera.position, desired,
+		player.position, player.get_instance_id(), delta, VISUAL_GRADE.CAMERA_LERP,
+		snap, maxf(32.0, absf(speed) * delta * 2.0))
 	if finished:
 		target = player.position + Vector3.UP * 1.25
 		camera.position = _clear_finish_camera(camera.position, target)

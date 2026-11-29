@@ -1,47 +1,34 @@
 {
-  "date_utc": "2026-11-29T15:44:58",
-  "engine": {
-    "build": "official",
-    "hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
-    "hex": 263683,
-    "major": 4,
-    "minor": 6,
-    "patch": 3,
-    "status": "stable",
-    "string": "4.6.3-stable (official)",
-    "timestamp": 0
-  },
+  "status": "BUILDER_PASSED_STRICT_ERROR_SCAN",
+  "accepted": false,
+  "builder_checks_passed": true,
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "renderer": "headless dummy; no images",
+  "visual_acceptance": false,
   "played_lap": false,
-  "renderer": "headless",
+  "device_measurement": false,
   "tracks": [
     {
-      "build_ms": 254,
+      "build_ms": 686,
       "built": true,
       "colliders": 48,
-      "decorations": 4784,
+      "decorations": 6369,
       "id": "apex_lagune",
-      "instance_batches": 458,
-      "length_m": 3558.02978515625,
-      "mesh_instances": 203
+      "instance_batches": 689,
+      "length_m": 3559.43310546875,
+      "mesh_instances": 255
     },
     {
-      "build_ms": 348,
+      "build_ms": 553,
       "built": true,
       "colliders": 79,
-      "decorations": 4405,
+      "decorations": 6993,
       "id": "tiefenrausch",
-      "instance_batches": 451,
+      "instance_batches": 550,
       "length_m": 6181.00634765625,
-      "mesh_instances": 277
+      "mesh_instances": 279
     }
   ],
-  "visual_acceptance": false,
-  "builder_checks_passed": true,
-  "accepted": false,
-  "status": "NOT_ACCEPTED_DUE_TO_IMPORT_ERRORS",
-  "observed_errors": [
-    "harbor_pavilion/*.glb imports missing at preload",
-    "cavern/mineral_kit/*.glb imports missing at preload",
-    "Dependent script compile errors emitted before builder execution"
-  ]
+  "source": "second environment pass after 40f370c visual review",
+  "strict_log": "lumo-reference-env-second-build-clean.log"
 }

@@ -296,3 +296,40 @@ Fahrzeugabstände über den gesamten Katalog, native Android-Bedienung,
 Dauerlauf-/Speicher-/Bildzeitmessungen auf dem Zielgerät und die signierte
 integrierte APK. Desktop- und Headless-Berichte dürfen nicht als Fold7-Messung
 beschriftet werden.
+# Isolierter Flutter-/Android-Buildpfad, erneut geprüft am 29.11.2026
+
+Die aktuelle Integration wurde an den tatsächlich gelesenen Quellen geprüft:
+
+| Quelle | Festgestellter Stand |
+| --- | --- |
+| Flutter `refresh/lumo-nextgen-20261129` | `89d7a4fa3b95845325698e02bbca79c10a597c13` |
+| Flutter `main` | `b24474875fe6eb02d4de01030eab9fa4a4aa6007` |
+| Godot-Pin des aktuellen Flutter-Refresh | `a67345d72a5c055d56fa4447c964a02deddc564e`, Engine `4.6.3` |
+| Godot-Pin des älteren Flutter-Main | `268c9b327a8f81ba08c55e1b4bccd3664ce12f88`, Engine `4.6.3` |
+| Flutter-Version am Refresh | `0.15.21+2104` |
+| Isolierter vorbereiteter Checkout | `/tmp/lumo-kart-quality-flutter`, lokaler Zweig `feature/apex-tiefenrausch-android-qa-20261129`, unveränderte Basis `89d7a4f` |
+
+Der fremde lokale Flutter-Checkout ist weiter auf `c44773cd65726b3493e71205dbbaac2cb5d2f695` mit eigenen Dokumentations-/Paketierungsänderungen. Er wurde nur gelesen. Kein Flutter-Pin wurde durch diesen Kart-Auftrag geändert. Vor dem späteren Kandidaten muss der Refresh-Head erneut gelesen und zwischenzeitliche Arbeit berücksichtigt werden.
+
+## Tatsächliche Paketierung
+
+Die vollständige integrierte App verwendet `scripts/build_unified_apk.sh`. Dieser Weg erzeugt aus dem exakten Godot-Pin mit `scripts/export_embedded_game.py` ein PCK über `--export-pack Android`. Er prüft den Paketheader auf Godot `4.6.3`, dokumentiert dessen SHA-256 und bindet die Datei als unkomprimierte Android-Ressource ein. `scripts/prepare_embedded_games.py` bindet ausdrücklich `org.godotengine:godot:4.6.3.stable` ein. Der Flutter-Host benötigt für diesen PCK-Weg keinen separat gebauten Godot-APK-Host.
+
+Die bestehende vollständige Pipeline `.github/workflows/lumo-intelligence-2-0.yml` verwendet Flutter `3.44.9`, Java `17`, Android-Plattform `36`, Build-Tools `36.0.0`, NDK `28.2.13676358` sowie die SHA-geprüfte Godot-Engine `4.6.3.stable.official.7d41c59c4`. Mit `LUMO_SPLIT_PER_ABI=1` baut sie getrennte ARM64- und x86_64-Pakete; die ARM64-Datei ist das Nutzerpaket, x86_64 dient der installierten Emulator-Tour. Der überprüfte Paketname bleibt `dev.ullmann.lumo.lumo_lernen.coachpreview`, minSdk `24`, targetSdk `36`; der vorhandene Testsignaturschlüssel und die installierten Daten bleiben erhalten. Der in der Pipeline geprüfte Zertifikatsfingerabdruck ist `a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702`.
+
+Die separate Godot-Pipeline `.github/workflows/build.yml` pinnt ebenfalls Engine und offizielle Exporttemplates auf `4.6.3-stable` und installiert sie unter `~/.local/share/godot/export_templates/4.6.3.stable`. Deren eigenständige Android-Konfiguration `dev.ullmann.lumo3d`, Version `0.1.0`, Code `1` ist kein Updatepaket der integrierten Flutter-App. Für die angeforderte Auslieferung ist die vollständige Flutter-Pipeline maßgeblich.
+
+## Nächster konkreter Buildschritt nach erfolgreicher Kart-Abnahme
+
+1. Den frischen Flutter-Refresh-Head in dem eigenen Android-QA-Zweig übernehmen und den tatsächlich vollständig geprüften Godot-Commit feststellen. `609ba1b` ist zum Zeitpunkt dieser Notiz ein laufender Prüfstand, kein freigegebener Pin.
+2. Nur auf dem eigenen Android-QA-Zweig `config/godot-source.json` und das Feld `godot_revision` in `config/intelligence-2-0-apk-request.json` auf diesen exakten 40-stelligen Commit setzen. `pubspec.yaml`, beide APK-Auftragsdateien und die Request-Zähler gemeinsam auf eine gegenüber dem dann aktuellen Stand höhere Version aktualisieren.
+3. In der Kopie des bestehenden Workflows auf diesem eigenen Zweig den zusätzlichen Push-Zweig und gegebenenfalls dessen vollständige Veröffentlichung nach allen Gates zulassen. Alle vorhandenen Jobs, `needs`-Abhängigkeiten und Prüfungen bleiben bestehen. Der Workflow wird ausschließlich durch eine Änderung von `config/intelligence-2-0-apk-request.json` ausgelöst; ein alleiniger Pin- oder Workflow-Push startet keinen APK-Bau.
+4. Vor dem Commit `scripts/verify_test_apk_candidate.py source` und die vorhandenen Export-/Host-Vertragstests ausführen. Für den eigentlichen CI-Bau bleibt der vorhandene Aufruf `LUMO_SPLIT_PER_ABI=1 bash scripts/build_unified_apk.sh` maßgeblich. Die Quelle muss sauber und identisch mit dem Kandidatencommit sein.
+5. Vollständige Flutter-Prüfung, native Vertragsprüfung, alle vier Godot-Gruppen, ARM64-/Emulator-Paketidentität einschließlich gleichem PCK, Signatur/16-KB-Prüfung, echte installierte Android-Tour sowie Sicherungs-/Updateprüfungen aus demselben Lauf abwarten. Ein fertiges Paket bei noch laufender oder fehlgeschlagener Tour ist keine Auslieferungsfreigabe.
+6. Erst der bestehende Veröffentlichungsjob darf nach allen erfolgreichen Abhängigkeiten ein neues unveränderliches Testrelease erzeugen. Er lädt die öffentliche APK erneut und vergleicht ihre SHA-256. Keine bestehende APK oder fremde Branch-Referenz ersetzen.
+
+Zusätzlicher kleiner Host-Abgleich: `lib/features/kart_friends/kart_friend_ghost.dart` hat derzeit nur 14 benannte Strecken und für andere IDs eine generische Anzeige. Die neuen Kursnamen und die vier bislang nicht benannten Bestandskurse sollten beim eigenen Integrationskandidaten ergänzt werden. Die Dateivalidierung prüft gültige IDs unabhängig von dieser Anzeigetabelle; der Befund ist kein Nachweis einer blockierten nativen Streckenauswahl.
+
+## Abgrenzung bereits vorhandener Android-Belege
+
+Der fremde [2104-Lauf 46280581741](https://github.com/Ullmann27/lumo-lernen/actions/runs/46280581741) hatte beim erneuten Audit die vollständige Flutter-Suite, alle vier Godot-Gruppen, native Verträge und den signierten APK-Bau bestanden. Seine Android-Tour lief noch. Er verwendet Godot `a67345d` und enthält die hier entwickelten Kart-Änderungen nicht. Dieser Lauf belegt den verfügbaren Buildweg, nicht den neuen Spielstand. Ein physisches Fold7 bleibt ungemessen.
