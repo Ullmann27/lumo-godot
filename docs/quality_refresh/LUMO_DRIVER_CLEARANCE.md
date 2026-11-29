@@ -74,7 +74,43 @@ Zum gezielten Durchlauf lassen sich `--designs=comet,glider,turbo`,
 `--designs` alle tatsächlich vorhandenen `BODY_OF`-Einträge. Die Erfassung
 meldet ihren Status getrennt von der anschließenden Geometrieprüfung.
 
-## Abnahmestatus
+## Aktueller Laufzeitbefund: Durchdringungen vorhanden
+
+Der vollständige Driver-Lauf des Commits `08e2799` im Workflow
+`46280289667`, Job `141400680434`, hat tatsächlich 648 Geometrieaufnahmen
+erzeugt: 24 ausgewählte Fahrzeughüllen, neun Zustände und drei Detailstufen.
+Die Hand-, Fuß- und Sohlenkontakte bestehen die Erfassungsgrenzen. Der
+anschließende unabhängige BVH-Lauf meldet **FAIL mit 1.201 Befunden**. Alle
+24 Fahrzeugdesigns sind betroffen. Die fehlerfreie Erfassung der Messdaten
+ist deshalb ausdrücklich keine Freigabe des Schweifs.
+
+| Aktuelle Geometrie, neutrale Sitzpose | Schweif/Hülle-Schnittpaare | Schweifvertices im geschlossenen Hüllenvolumen |
+|---|---:|---:|
+| Comet, Meshy-Nahhülle / LOD0 | 332 | 0 |
+| Comet, authored LOD1 | 533 | 545 |
+| Comet, authored LOD2 | 460 | 536 |
+
+Die 0 in der ersten Zeile ist kein Beleg für fehlende Einschließung durch die
+Meshy-Hülle: Deren Hauptkomponente ist offen und wird deshalb nicht als
+geschlossenes Volumen ausgegeben. Die 332 tatsächlichen Oberflächenkreuzungen
+reichen bereits für den negativen Befund. In sämtlichen 648 Aufnahmen wurden
+keine Kreuzungen des freien Schweifs mit Lumos eigenem Körper gefunden.
+
+Die Analyse der Comet-Dreiecke lokalisiert die Nahhüllen-Kreuzungen im breiten
+Schweifabschnitt `Tail1`/`Tail2`. In LOD1 kreuzen zusätzlich Ansatzflächen die
+Sitz- und Heckgeometrie. Die geschlossene Sitzlehne reicht dort in
+Fahrzeugkoordinaten ungefähr von 0,49 bis 0,95 m Höhe und von 0,33 bis 0,565 m
+nach hinten. Der bisherige Schweifverlauf führt durch diesen Bereich.
+
+Eine echte Rennkameraaufnahme des Folgecommits
+`40f370c43177765c317f13e2a62093428bdf0520`
+(`apex_lagune_start.png` aus dem Zustandslauf) zeigt den im blauen Heckdeck
+verschwindenden Schweif ebenfalls. Auch dessen Driver-Job `141403795069`
+meldet einen BVH-Fehlschlag. Eine Korrektur von Hüllengeometrie und freiem
+Schweifraum ist damit erforderlich; eine kleinere Animationsamplitude allein
+behebt bereits die neutrale Durchdringung nicht.
+
+## Vorhandene technische Prüfungen
 
 Am 29. November 2026 lokal tatsächlich geprüft:
 
@@ -90,8 +126,8 @@ Der lokale Produktionsimport wird auch in einer separat erzeugten kleinen
 Harness vom Arbeitsprozess mit SIGKILL beendet. Deshalb ist die vollständige
 Laufzeitprüfung gegen alle tatsächlichen Hüllen noch nicht lokal freigegeben.
 Der GitHub-Prüfablauf enthält den vollständigen Capture- und BVH-Lauf. Seine
-zukünftigen Ergebnisse müssen anhand des konkreten Commits bewertet werden;
-die bloße Einrichtung dieses Ablaufs ist kein erfolgreich durchgeführter Test.
+inzwischen vorliegenden negativen Ergebnisse sind oben dem konkreten Commit
+zugeordnet. Nach einer Geometriekorrektur ist eine neue Erfassung erforderlich.
 
 Die reine Bewegungsprüfung und ein kompilierendes Skript reichen nicht aus, um
 sichtbare Durchdringungsfreiheit oder vollständige visuelle Abnahme zu

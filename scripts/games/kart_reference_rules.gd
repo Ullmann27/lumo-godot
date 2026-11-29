@@ -5,6 +5,7 @@ extends RefCounted
 const META: StringName = &"reference_course"
 const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
 const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
+const COURSES = preload("res://scripts/games/kart_reference_courses.gd")
 const MAX_SPATIAL_STEP_M: float = 1.8
 const MAX_SIMULATION_STEP: float = 1.0 / 60.0
 const CONTACT_RADIUS: float = 0.85
@@ -93,13 +94,11 @@ static func water_grip(world: Variant, distance: float, lateral: float, seconds:
 	return minf(result, 0.74) if bool(state.wet) else result
 
 
-## Shared splitter envelope. Its 20m taper is also used by the visible mesh.
+## Shared splitter envelope, also used by the visible mesh.
 static func divider_half_width(world: Variant, distance: float) -> float:
 	var fork: Dictionary = data(world).get("fork", {})
-	if fork.is_empty():
-		return 0.0
-	var margin: float = minf(distance - float(fork.start), float(fork.end) - distance)
-	return float(fork.divider) * smoothstep(0.0, 20.0, margin) if margin > 0.0 else 0.0
+	var edges: Vector2 = COURSES.fork_island(fork, distance)
+	return (edges.y - edges.x) * 0.5
 
 
 ## Tunnel/camera collision follows the same road frame and half-ellipse as
@@ -113,12 +112,17 @@ static func constrain_motion(world: Variant, from: Vector3, desired: Vector3,
 	var position: Vector3 = desired
 	var normal: Vector3 = Vector3.ZERO
 	if splitters:
-		var divider: float = divider_half_width(world, d)
+		var fork: Dictionary = data(world).get("fork", {})
+		var edges: Vector2 = COURSES.fork_island(fork, d)
+		var previous_edges: Vector2 = COURSES.fork_island(fork, float(start.distance))
 		var lateral: float = float(road.lateral)
 		var old_lateral: float = float(start.lateral)
-		if divider > 0.02 and (absf(lateral) < divider + radius or (signf(lateral) != signf(old_lateral) and absf(old_lateral) > divider + radius)):
-			var side: float = signf(old_lateral) if absf(old_lateral) > 0.05 else 1.0
-			position += basis.x * (side * (divider + radius) - lateral)
+		var old_mid: float = (previous_edges.x + previous_edges.y) * 0.5
+		var side: float = -1.0 if old_lateral < old_mid else 1.0
+		var boundary: float = edges.x - radius if side < 0.0 else edges.y + radius
+		var crossed: bool = lateral > boundary if side < 0.0 else lateral < boundary
+		if edges.y - edges.x > 0.04 and crossed:
+			position += basis.x * (boundary - lateral)
 			normal = basis.x * side
 	for tunnel: Dictionary in data(world).get("tunnels", []):
 		if d < float(tunnel.start) or d > float(tunnel.end):

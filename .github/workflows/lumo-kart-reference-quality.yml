@@ -59,7 +59,8 @@ jobs:
             --case 'kart_track_contract.gd:[TrackContract] tiefenrausch' \
             --case 'kart_sonnenhafen_obstruction_regression.gd:[RoadObstruction] PASS' \
             --case 'kart_surface_grip_regression.gd:KART_SURFACE_GRIP_OK' \
-            --case 'kart_chase_follow_regression.gd:[KartChaseFollow]'
+            --case 'kart_chase_follow_regression.gd:[KartChaseFollow]' \
+            --case 'kart_reference_lighting_regression.gd:REFERENCE_LIGHTING_REGRESSION'
       - name: Render success and intentional failure states
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-states-user

@@ -113,6 +113,8 @@ func _start(id: String) -> void:
 	_seen_events = 0
 	frame_times.clear()
 	game._update_camera(STEP, true)
+	game._update_hud()
+	game._update_item_hud(0.0)
 	await _capture(id + "_start")
 
 

@@ -6,6 +6,7 @@ const RAMP = preload("res://scripts/games/track_pieces/kart_ramp_piece.gd")
 const ASPHALT = preload("res://assets/shaders/kart_reference_asphalt.gdshader")
 const STONE_SHADER = preload("res://assets/shaders/kart_reference_stone.gdshader")
 const FIRE_SHADER = preload("res://assets/shaders/kart_reference_fire.gdshader")
+const LIGHTING = preload("res://scripts/games/kart_reference_lighting.gd")
 const WATER = preload("res://assets/shaders/kart_water.gdshader")
 const NAVY: Color = Color("142b43")
 const CYAN: Color = Color("32dce9")
@@ -317,7 +318,9 @@ static func _lighting(world) -> void:
 	sun.rotation_degrees = Vector3(-48, -34, 0)
 	sun.light_color = Color("fff0d9")
 	sun.light_energy = 0.64 if mine else 0.88
-	sun.shadow_enabled = true
+	# Keep the established low profile within its shadow budget. Route edges,
+	# warning symbols and landing frames are geometry/emission in both profiles.
+	sun.shadow_enabled = LIGHTING.shadow_enabled(world.low_detail)
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sun.directional_shadow_max_distance = 65.0 if world.low_detail else 115.0
 	sun.shadow_bias = 0.06
@@ -331,7 +334,8 @@ static func _lighting(world) -> void:
 	fill.shadow_enabled = false
 	world.add_child(fill)
 	world.set_meta("reference_lighting_profile", {"grade": "20261129-readable-summer",
-		"shadow_distance_m": sun.directional_shadow_max_distance, "dynamic_shadow_lights": 1,
+		"shadow_distance_m": sun.directional_shadow_max_distance,
+		"dynamic_shadow_lights": 1 if sun.shadow_enabled else 0,
 		"measured_device_performance": false})
 
 
@@ -690,23 +694,27 @@ static func _fire_ring(world, zone: Dictionary) -> void:
 static func _harbor(world, data: Dictionary) -> void:
 	var start: float = float(data.fork.start)
 	var end: float = float(data.fork.end)
-	var half: float = float(data.fork.divider)
 	var divider := _new_surface()
 	var count: int = ceili((end - start) / 2.0)
 	for index in range(count):
 		var a: float = lerpf(start, end, float(index) / count)
 		var b: float = lerpf(start, end, float(index + 1) / count)
-		var wa: float = half * smoothstep(0.0, 20.0, minf(a - start, end - a))
-		var wb: float = half * smoothstep(0.0, 20.0, minf(b - start, end - b))
-		_strip(world, divider, a, b, -wa, wa, -wb, wb, 0.46)
+		var ea: Vector2 = COURSES.fork_island(data.fork, a)
+		var eb: Vector2 = COURSES.fork_island(data.fork, b)
+		_strip(world, divider, a, b, ea.x, ea.y, eb.x, eb.y, 0.46)
 		for side: float in [-1.0, 1.0]:
-			var pa: Vector3 = world.position_at(a, side * wa)
-			var pb: Vector3 = world.position_at(b, side * wb)
+			var pa: Vector3 = world.position_at(a, ea.x if side < 0.0 else ea.y)
+			var pb: Vector3 = world.position_at(b, eb.x if side < 0.0 else eb.y)
 			_quad(divider, pa, pb, pb + world.frame(b).y * 0.46,
 				pa + world.frame(a).y * 0.46, world.frame(a).x * side)
-	# Same authored splitter as the lane restriction. Only this island gets
-	# physical geometry; both driving lanes remain parts of the shared deck.
+	# A real planted island separates the narrow inner and broad outer route.
+	# Their geometry and contact limits use exactly the same authored edges.
 	_mesh(world, "HarborLaneDivider", divider, _material(STONE, 0.78), true)
+	for offset: float in [45.0, 85.0, 125.0, 165.0, 205.0]:
+		var d: float = start + offset
+		var at: Vector3 = world.position_at(d, float(data.fork.island_center))
+		world._prop("ball", at + Vector3.UP * 0.58,
+			Vector3(1.25, 0.38, 1.8), Color("448348"))
 	for offset: float in [32.0, 92.0, 152.0, 212.0]:
 		var d: float = start + offset
 		for lane: float in [float(data.fork.fast_lane), float(data.fork.safe_lane)]:
@@ -729,7 +737,7 @@ static func _harbor(world, data: Dictionary) -> void:
 	_beam(world, crane, crane + Vector3.UP * 28.0, 1.3, GOLD)
 	_beam(world, crane + Vector3.UP * 27.0 - world.frame(start).x * 12.0,
 		crane + Vector3.UP * 27.0 + world.frame(start).x * 18.0, 1.0, GOLD)
-	_gate(world, start - 30.0, "HAFEN · INNEN SCHNELL / AUSSEN WEIT", CYAN, 9.0)
+	_gate(world, start - 52.0, "HAFEN · INNEN SCHMAL / AUSSEN BREIT", CYAN, 9.0)
 
 
 static func _tunnel(world, zone: Dictionary, mine: bool) -> void:

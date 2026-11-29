@@ -128,8 +128,9 @@ static func _plan_harbor_route(game: Variant, opponent: int, local: float,
 	# approach cannot make an AI drive laterally through the stone divider.
 	if local >= float(fork.start) and local <= float(fork.end):
 		var current: float = float(game.opponent_lanes[opponent])
-		if absf(current) > float(fork.get("divider", 0.8)):
-			choice.lane = float(fork.safe_lane) if current > 0.0 else float(fork.fast_lane)
+		var edges: Vector2 = RULES.COURSES.fork_island(fork, local)
+		if current < edges.x or current > edges.y:
+			choice.lane = float(fork.safe_lane) if current > edges.y else float(fork.fast_lane)
 	rival.set_meta(FORK_KEY, choice)
 	plan.lane = float(choice.lane)
 	plan.look_ahead = 16.0

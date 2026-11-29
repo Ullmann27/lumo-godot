@@ -57,7 +57,8 @@ func _read(world) -> Dictionary:
 		"length_m": world.length, "action": action, "passages": passages,
 		"thrills": thrills, "spectacle_actions": spectacle.get("actions", []),
 		"track_pieces": pieces, "adventure_tunnel": world.adventure_tunnel,
-		"surface_review": {}, "loop": {}}
+		"production_tunnel": world.production_tunnel_layout,
+		"surface_review": {}, "jump": world.jump.duplicate(true), "loop": {}}
 	for key: String in ["start", "radius", "lane", "mandatory", "route_advance"]:
 		if world.loop_layout.has(key):
 			data.loop[key] = world.loop_layout[key]
@@ -69,17 +70,17 @@ func _read(world) -> Dictionary:
 	if str(world.track_id) == "winter_sprint":
 		var worst_grade: float = 0.0
 		var worst_turn: float = 0.0
-		for distance in range(240, 421, 2):
+		for distance in range(820, 1001, 2):
 			var a: Vector3 = world.position_at(float(distance))
 			var b: Vector3 = world.position_at(float(distance + 2))
 			var movement: Vector3 = b - a
 			worst_grade = maxf(worst_grade, absf(movement.y) / maxf(Vector2(movement.x, movement.z).length(), 0.001))
 			worst_turn = maxf(worst_turn, rad_to_deg(world.forward(float(distance)).angle_to(world.forward(float(distance + 10)))))
 		data.surface_review = {"authored_markers": SURFACES.authored_markers(world),
-			"ice_grip": SURFACES.get_surface_grip(world, 380.0, -2.65),
-			"dry_grip": SURFACES.get_surface_grip(world, 380.0, 2.5),
+			"ice_grip": SURFACES.get_surface_grip(world, 960.0, -2.65),
+			"dry_grip": SURFACES.get_surface_grip(world, 960.0, 2.5),
 			"warning_and_ice_max_grade": worst_grade, "max_turn_degrees_per_10m": worst_turn,
-			"ice_mesh_present": world.get_node_or_null("HazardZone_ice_360") != null}
+			"ice_mesh_present": world.get_node_or_null("HazardZone_ice_940") != null}
 	return data
 
 
