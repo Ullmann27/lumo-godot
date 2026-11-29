@@ -1,0 +1,73 @@
+name: LUMO bounded water and exhaust finish review
+on:
+  push:
+    branches: [review/lumo-kart-water-finish-20261129]
+permissions:
+  contents: read
+concurrency:
+  group: lumo-water-finish-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+jobs:
+  water-and-drift:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare exact Godot 4.6.3 and software display
+        run: bash tools/quality_refresh/setup_ci.sh
+      - name: Import once and preserve the complete existing vehicle LOD contract
+        run: |
+          python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
+            --output quality-proof/source --import-project --timeout 900 \
+            --case 'kart_vehicle_regression.gd:[KartVehicle] Geometry/colours, shadows, animations, effects, LOD and hysteresis passed'
+      - name: Render actual clear active recovery and coastal drift states
+        id: states
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-water-finish-user
+        run: |
+          mkdir -p quality-proof/states
+          python3 tools/run_godot_probe.py --timeout 1200 --required '[ReferenceRuntime] PASS' \
+            --log quality-proof/states.log -- \
+            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene --resolution 1280x720 \
+            --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+            --part=water_and_drift "--capture=$GITHUB_WORKSPACE/quality-proof/states"
+      - name: Encode available original clips while retaining the real source result
+        if: always()
+        env:
+          LUMO_STATE_OUTCOME: ${{ steps.states.outcome }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          failures = []
+          metadata_files = sorted(Path('quality-proof/states/clips').glob('*/video.json'))
+          for metadata in metadata_files:
+              frames = metadata.parent
+              output = frames.parent / (frames.name + '.mp4')
+              result = subprocess.run([
+                  sys.executable, 'tools/quality_refresh/encode_capture_video.py',
+                  '--frames', str(frames), '--output', str(output), '--remove-frames',
+                  '--source-acceptance', os.environ['LUMO_STATE_OUTCOME'],
+              ])
+              if result.returncode:
+                  failures.append(frames.name)
+          print({'clips': len(metadata_files), 'encoding_failures': failures,
+                 'device_fps_measured': False, 'audio_track': False})
+          raise SystemExit(1 if failures else 0)
+          PY
+      - name: Preserve unchanged original frames reports clips and failure logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-WATER-FINISH-${{ github.run_id }}-${{ github.run_attempt }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error

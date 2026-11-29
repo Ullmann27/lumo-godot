@@ -1,0 +1,5 @@
+# Bound water and exhaust candidate
+
+This separate review is based on the verified PR intermediate source `7f6c33517f842bb45875c7f04bf6cbf0a6208744`. It changes exactly three product files: the reference water-stream mesh, its shader, and the normal exhaust pilot-light sizing/material lookup in kart_vehicle.gd. It keeps existing hazard state, contact, grip, clock and actual boost behaviour. Production shader-material ownership remains `ba9d57032007d395d41be111bd30d541c27c2dd5`.
+
+The measured source mesh has 2,340 vertices / 3,780 triangles; GPU compilation and the unchanged existing vehicle/LOD contract remain pending at publication. One exact Godot4.6.3 import precedes the existing vehicle contract and the actual water-clear, active, recovery and coastal-drift fixtures. Original gameplay-camera frames, failed or passed assertions, and available silent 15-simulated-fps clips are retained. No complete fleet/BVH or other-course race is run for these effects. No new mine-r3, exterior or R02 assets are included. A renderer PASS remains distinct from visual acceptance and physical-device performance.
