@@ -1,0 +1,65 @@
+{
+  "name": "Sternenretter",
+  "stage": "authored pilot; not released in the fleet",
+  "source_note": "Reconstructed source after workspace reset; outputs require fresh validation.",
+  "blender": "4.3.2",
+  "units": "metres",
+  "materials": "opaque constant PBR with UV layouts; no baked AO or normal textures claimed",
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 22790,
+      "mesh_objects": 5,
+      "material_slots": 26,
+      "has_uv": true,
+      "driver_anchor_blender_xyz": [
+        0,
+        0.18,
+        0.79
+      ],
+      "wheel_radius_m": 0.32,
+      "file": "sternenretter_lod0.glb",
+      "bytes": 1270160,
+      "sha256": "4efe650d574757a8e5571737d06b7d5979279fc5b58cbf2b4640a51e3a4f5a80"
+    },
+    {
+      "lod": 1,
+      "triangles": 10918,
+      "mesh_objects": 5,
+      "material_slots": 26,
+      "has_uv": true,
+      "driver_anchor_blender_xyz": [
+        0,
+        0.18,
+        0.79
+      ],
+      "wheel_radius_m": 0.32,
+      "file": "sternenretter_lod1.glb",
+      "bytes": 583164,
+      "sha256": "7fe3b6b513228c20ab49c982685adf56b7c0e84c38635015eab16cb7d99e0ce4"
+    },
+    {
+      "lod": 2,
+      "triangles": 3974,
+      "mesh_objects": 5,
+      "material_slots": 22,
+      "has_uv": true,
+      "driver_anchor_blender_xyz": [
+        0,
+        0.18,
+        0.79
+      ],
+      "wheel_radius_m": 0.32,
+      "file": "sternenretter_lod2.glb",
+      "bytes": 205536,
+      "sha256": "ce2cb99f90fd8438711ce965cf9fbbd8e3209b7bf0ca31938d3485c786731bb5"
+    }
+  ],
+  "integration_required": [
+    "fit chassis/driver",
+    "choose wheel ownership",
+    "validate collision",
+    "garage/race/LOD transition tests",
+    "Android performance"
+  ]
+}

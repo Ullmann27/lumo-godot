@@ -32,6 +32,7 @@ def empty(name: str, point: tuple, parent=None):
     obj.location = point
     obj.parent = parent
     obj.empty_display_size = .15
+    obj['role'] = name
     return obj
 
 def finish(obj, name: str, mat, parent, bevel: float = 0, quality: int = 2, smooth: bool = False):
@@ -79,6 +80,7 @@ def join(objects: list, name: str, origin: tuple):
     bpy.ops.object.join()
     obj = bpy.context.object
     obj.name = name
+    obj['role'] = name
     bpy.ops.object.mode_set(mode='EDIT')
     bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.025)
@@ -202,9 +204,16 @@ def build_lod(level: int, palette: dict):
 
 def activate(root,roots: list):
     bpy.ops.object.select_all(action='DESELECT')
+    # Blender names are globally unique, while each exported LOD needs the
+    # same exact anchors. Park other LOD names before restoring canonical roles.
+    for index, candidate in enumerate(roots):
+        for obj in [candidate,*candidate.children_recursive]:
+            obj.name = f"StoredLOD{index}__{obj.get('role', obj.name)}"
     for candidate in roots:
         active=candidate==root
         for obj in [candidate,*candidate.children_recursive]:
+            if active:
+                obj.name = str(obj.get('role', obj.name))
             obj.hide_render=not active
             obj.hide_set(not active)
             obj.select_set(active)
@@ -289,3 +298,4 @@ def main():
 
 if __name__=='__main__':
     main()
+
