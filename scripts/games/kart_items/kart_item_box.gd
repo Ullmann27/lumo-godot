@@ -36,7 +36,7 @@ func _ready() -> void:
 		star.name = "SurpriseStar"
 		star.text = "★"
 		star.font_size = 120
-		star.pixel_size = 0.008
+		star.pixel_size = 0.0058
 		# Sternenkern: goldener Stern mit violettem Rand, mitten im Prisma.
 		star.modulate = Color("fff1a8")
 		star.outline_modulate = Color("8a5cff")

@@ -18,6 +18,8 @@ var game: Variant
 var failures: Array[String] = []
 var reports: Array[Dictionary] = []
 var part: String = "states"
+var selected_legacy_tracks: Array[String] = []
+var legacy_filter_supplied: bool = false
 var output: String = "user://reference_runtime"
 var video: String = ""
 var video_frame: int = 0
@@ -44,6 +46,11 @@ func _initialize() -> void:
 			output = argument.trim_prefix("--capture=")
 		elif argument.begins_with("--video="):
 			video = argument.trim_prefix("--video=")
+		elif argument.begins_with("--tracks="):
+			legacy_filter_supplied = true
+			for id: String in argument.trim_prefix("--tracks=").split(",", false):
+				if id not in selected_legacy_tracks:
+					selected_legacy_tracks.append(id)
 	call_deferred("_run")
 
 
@@ -63,6 +70,7 @@ func _run() -> void:
 	root.add_child(game)
 	game.set_physics_process(false)
 	await process_frame
+	_require(not legacy_filter_supplied or part == "legacy", "--tracks applies only to actual legacy races")
 	match part:
 		"apex_lagune", "tiefenrausch":
 			await _race(part)
@@ -71,9 +79,20 @@ func _run() -> void:
 			_require(video.is_empty(), "Variable-step stress runs do not claim a fixed-rate video")
 			await _race("tiefenrausch", true)
 		"legacy":
-			for id: String in TRACKS.IDS:
-				if id not in COURSES.IDS:
-					await _race(id)
+			var legacy_ids: Array[String] = []
+			if legacy_filter_supplied:
+				_require(not selected_legacy_tracks.is_empty(), "Explicit legacy selection is not empty")
+				for id: String in selected_legacy_tracks:
+					if id in TRACKS.IDS and id not in COURSES.IDS:
+						legacy_ids.append(id)
+					else:
+						_require(false, "Unknown or non-legacy selected track " + id)
+			else:
+				for id: String in TRACKS.IDS:
+					if id not in COURSES.IDS:
+						legacy_ids.append(id)
+			for id: String in legacy_ids:
+				await _race(id)
 		"states":
 			await _states()
 		"water_and_drift":
@@ -91,6 +110,7 @@ func _run() -> void:
 			_require(false, "Unknown requested part " + part)
 	var report: Dictionary = {
 		"part": part, "passed": failures.is_empty(), "failures": failures,
+		"explicit_legacy_selection": selected_legacy_tracks.duplicate() if legacy_filter_supplied else [],
 		"engine": Engine.get_version_info(), "os": OS.get_name(),
 		"rendering_method": RenderingServer.get_current_rendering_method(),
 		"project_default_rendering_method": ProjectSettings.get_setting("rendering/renderer/rendering_method"),
@@ -179,6 +199,8 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 	section_timing.begin(RULES.data(game.world).get("sections", []), float(game.track_length), float(game.distance), float(game.elapsed))
 	var catalog_plan: Dictionary = CATALOG_REVIEW.plan(game.world)
 	var catalog_views: Dictionary = {}
+	var exterior_plan: Array = game.world.get_meta(&"reference_mountain_exterior", {}).get("review_views", [])
+	var exterior_views: Dictionary = {}
 	for detail: String in catalog_plan.errors:
 		_require(false, id + ": catalog review plan: " + detail)
 	var frame: int = 0
@@ -209,6 +231,21 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 				observed["classification"] = "actual first forward passage; unchanged gameplay chase camera"
 				await _capture(str(view.screenshot_stem))
 				catalog_views[view.key] = observed
+		for view: Dictionary in exterior_plan:
+			if not exterior_views.has(view.key) and CATALOG_REVIEW.crossed(view,
+					before_progress, float(game.distance), float(game.track_length),
+					before_resets == int(game.reset_count)):
+				var observed: Dictionary = view.duplicate(true)
+				observed["actual_road_distance"] = float(game.previous_road_distance)
+				observed["actual_unwrapped_distance"] = float(game.distance)
+				observed["simulated_elapsed"] = float(game.elapsed)
+				observed["resets"] = int(game.reset_count)
+				observed["camera_transform"] = game.camera.global_transform
+				observed["screenshot"] = str(view.key) + ".png"
+				observed["framebuffer_available"] = DisplayServer.get_name() != "headless"
+				observed["classification"] = "actual first forward passage; unchanged gameplay chase camera"
+				await _capture(str(view.key))
+				exterior_views[view.key] = observed
 		if int(game.reset_count) == previous_resets:
 			path_metres += game.player.position.distance_to(previous)
 		previous_resets = int(game.reset_count)
@@ -228,6 +265,8 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 			print("[ReferenceRuntime] %s t=%.1f d=%.1f cp=%d speed=%.2f resets=%d" % [id, game.elapsed, game.distance, game.checkpoint_index, game.speed, game.reset_count])
 	if bool(catalog_plan.supported):
 		_require(catalog_views.size() == 2, id + ": both actual catalog review passages reached")
+	if not exterior_plan.is_empty():
+		_require(exterior_views.size() == exterior_plan.size(), id + ": all authored mountain exterior views reached in the actual first lap")
 	_require(game.finished, id + ": complete two-lap race")
 	_require(int(game.checkpoint_index) == 16, id + ": all sixteen ordered gates")
 	if COURSES.has(id):
@@ -244,6 +283,7 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		"loops_completed": game.loop_count, "sections": sections_seen, "rivals": [],
 		"section_timing": section_timing.report(), "track_revision": str(RULES.data(game.world).get("revision", "not_reference_course")),
 		"catalog_review_plan": catalog_plan, "catalog_views": catalog_views,
+		"mountain_exterior_review_plan": exterior_plan, "mountain_exterior_views": exterior_views,
 		"static_memory_bytes": Performance.get_monitor(Performance.MEMORY_STATIC),
 		"script_step_ms": _timing_summary(), "device_performance": "NOT_MEASURED"}
 	for index in range(game.opponents.size()):
@@ -748,6 +788,11 @@ func _capture(name: String) -> void:
 			"player_transform": game.player.global_transform,
 			"render_cost_counters_only": true, "device_frame_time_measurement": false,
 		}
+		if "--scene-inventory" in OS.get_cmdline_user_args():
+			var inventory: Dictionary = preload("res://scripts/tests/kart_scene_render_inventory.gd").capture(game, game.world, game.camera)
+			var inventory_file: String = name + "_scene.json"
+			_write(output.path_join(inventory_file), inventory)
+			facts["scene_inventory_file"] = inventory_file
 		rendered_frames.append(facts)
 		_write(output.path_join(name + "_frame.json"), facts)
 

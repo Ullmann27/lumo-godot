@@ -15,7 +15,7 @@ const COURSE_REVISIONS: Dictionary = {
 	"jungle_temple": "20261129-r2",
 	"candy_cloud": "20261129-r2",
 	"volcano_night": "20261129-r2",
-	"winter_sprint": "20261129-r2", # Authored ice footprint replaces the template gap.
+	"winter_sprint": "20261129-r3", # Ice-warning corridor is also free of item rows.
 	"galaxy_ringway": "20261129-r2",
 	"desert_drift": "20261129-r2",
 	"learning_lab": "20261129-r2",

@@ -19,6 +19,7 @@ extends RefCounted
 const ACTION = preload("res://scripts/games/kart_action_course.gd")
 const PASSAGES = preload("res://scripts/games/kart_passages.gd")
 const THRILLS = preload("res://scripts/games/kart_track_thrills.gd")
+const SURFACES = preload("res://scripts/games/kart_road_surfaces.gd")
 ## Plan der Fahrspaß-Höhepunkte (kart_track_highlights.gd META) – nur gelesen, damit dieser
 ## Planer nicht den ganzen Höhepunkte-Baukasten lädt.
 const HIGHLIGHT_META: String = "highlight_plan"
@@ -68,6 +69,11 @@ static func minimum_extra_gap(length: float) -> float:
 static func hazards(world, occupied: Array = []) -> Array[Dictionary]:
 	var length: float = float(world.length)
 	var result: Array[Dictionary] = []
+	# The authored surface owns warning, lane choice and recovery together.
+	# Winter's actual 820..1000m ice corridor must stay free of pickups;
+	# no duplicate distances or independent hazard timing are introduced here.
+	for span: Vector2 in SURFACES.reserved_ranges(world):
+		result.append({"start": span.x, "end": span.y, "kind": "authored_surface"})
 	result.append({"start": -45.0, "end": 75.0, "kind": "start_finish"})
 	for k in range(1, 8):
 		var line: float = float(k) * length / 8.0

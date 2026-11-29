@@ -1,0 +1,58 @@
+name: LUMO bounded winter pickup visibility review
+on:
+  push:
+    branches: [review/lumo-kart-winter-visibility-20261129]
+permissions:
+  contents: read
+concurrency:
+  group: lumo-winter-visibility-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+jobs:
+  winter-visibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare exact Godot 4.6.3 and software display
+        run: bash tools/quality_refresh/setup_ci.sh
+      - name: Import once and verify the read-only inventory and revision contracts
+        run: |
+          python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
+            --output quality-proof/source --import-project --timeout 900 \
+            --case 'kart_scene_render_inventory_regression.gd:[KartSceneInventory] PASS' \
+            --case 'kart_record_revision_regression.gd:[KartRecordRevisions] PASS'
+      - name: Check actual Winter pickup zones and unchanged Sonnenhafen control
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-winter-zones-user
+        run: |
+          mkdir -p quality-proof/zones
+          python3 tools/run_godot_probe.py --timeout 600 --required '[KartItemZones] PASS' \
+            --log quality-proof/zones.log -- \
+            godot --headless --path . --audio-driver Dummy --single-threaded-scene \
+            --script res://scripts/tests/kart_item_zones_contract.gd -- \
+            --tracks=winter_sprint,sonnenhafen --report=quality-proof/zones/contracts.json
+      - name: Drive the unchanged full Winter race and observe its actual first passages
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-winter-race-user
+        run: |
+          mkdir -p quality-proof/winter
+          python3 tools/run_godot_probe.py --timeout 1500 --required '[ReferenceRuntime] PASS' \
+            --log quality-proof/winter.log -- \
+            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene --resolution 1280x720 \
+            --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+            --part=legacy --tracks=winter_sprint --scene-inventory \
+            "--capture=$GITHUB_WORKSPACE/quality-proof/winter"
+      - name: Preserve original source reports frames and bounded scene inventories
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-WINTER-VISIBILITY-${{ github.run_id }}-${{ github.run_attempt }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error

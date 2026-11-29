@@ -31,6 +31,8 @@ func _initialize() -> void:
 		elif TRACKS.REFERENCES.has(id):
 			var authored_revision: String = "20261129-r3" if id == "apex_lagune" else "20261129-r2"
 			_check(definition.course_revision == authored_revision, id + ": independently versioned reference geometry retained")
+		elif id == "winter_sprint":
+			_check(definition.course_revision == "20261129-r3", "Winter item layout has a distinct course revision")
 		else:
 			_check(definition.course_revision == "20261129-r2", id + ": actual changed World plan is versioned")
 	var previous_reference_revision: String = REVISIONS.combined("20261129-r2")
@@ -41,6 +43,10 @@ func _initialize() -> void:
 	_check(REVISIONS.can_resume(previous_reference_revision, apex_definition, true), "Completed Apex r2 reward remains acknowledgeable")
 	_check(str(apex_definition.track_revision) != previous_reference_revision, "Apex r3 selects a separate record epoch")
 	_check_records("apex_lagune", previous_reference_revision)
+	var winter_definition: Dictionary = TRACKS.definition("winter_sprint")
+	_check(not REVISIONS.can_resume(previous_reference_revision, winter_definition), "Old Winter pickup indices cannot resume on the changed warning corridor")
+	_check(REVISIONS.can_resume(previous_reference_revision, winter_definition, true), "Completed Winter rewards remain acknowledgeable")
+	_check_records("winter_sprint", previous_reference_revision)
 	var source: Dictionary = {"id": "fixture", "name": "fixture", "track_revision": "older-course", "points": PackedVector3Array([Vector3(1, 2, 3)])}
 	var before: Dictionary = source.duplicate(true)
 	var annotated: Dictionary = REVISIONS.annotate(source)
@@ -82,7 +88,7 @@ func _check_records(id: String, previous_reference_revision: String = "20261129-
 	var path: String = "user://revision-fixture-%d-%d-%s.cfg" % [OS.get_process_id(), Time.get_ticks_usec(), id]
 	_check(not FileAccess.file_exists(path), id + ": isolated persistence fixture")
 	var old_suffix: String = PASSAGES.ghost_suffix(id) + ("_s2" if THRILLS.has(id) else "")
-	if TRACKS.REFERENCES.has(id):
+	if TRACKS.REFERENCES.has(id) or previous_reference_revision.begins_with("c"):
 		old_suffix += "_" + previous_reference_revision
 	var old_key: String = "%s%s_comet_flott_v3" % [id, old_suffix]
 	var old_frames: Array = [[0.0, Vector3.ZERO, Vector3.ZERO, 0.0, 20.0], [10.0, Vector3(20, 0, 0), Vector3.ZERO, 0.0, 20.0]]

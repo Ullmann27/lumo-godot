@@ -23,8 +23,9 @@ const CYAN := Color("5ff2ff")
 const GOLD := Color("ffcb58")
 const FAR_M: float = 150.0
 const RAIL_TILT: float = 0.62
-## Sichtbare Größe auf dem Handy: 1,3-fach (Prisma ~1,8 m hoch, Kart-Höhe erreichbar).
-const SIZE: float = 1.3
+## A roughly 1.1m silhouette stays readable without covering the driver or
+## lane-choice signs. Collection radius remains the existing race-owned rule.
+const SIZE: float = 0.8
 static var core_mesh: ArrayMesh
 static var edge_mesh: ArrayMesh
 static var rail_mesh: TorusMesh
@@ -81,7 +82,7 @@ static func build(parent: Node3D) -> void:
 	glow.name = "PrismBeacon"
 	glow.mesh = beacon_mesh
 	glow.material_override = beacon
-	glow.position = Vector3(0, 2.2, 0)
+	glow.position = Vector3(0, 1.25, 0)
 	glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(glow)
 	parent.set_meta("mystery_visual", "lumo_star_prism")
@@ -199,7 +200,7 @@ static func _make_shared_geometry() -> void:
 	edge_mesh = edges.commit()
 	violet = _finish(VIOLET, 0.55)
 	violet.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	violet.albedo_color = Color(VIOLET, 0.88)
+	violet.albedo_color = Color(VIOLET, 0.65)
 	gold = _finish(GOLD, 0.6)
 	inner = _finish(CYAN, 1.1)
 	inner.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -208,17 +209,17 @@ static func _make_shared_geometry() -> void:
 	rail_mesh.outer_radius = 0.86
 	rail_mesh.rings = 32
 	rail_mesh.ring_segments = 6
-	rail_cyan = _light(CYAN, 0.95, 1.0)
-	rail_gold = _light(GOLD, 0.95, 1.0)
+	rail_cyan = _light(CYAN, 0.65, 1.0)
+	rail_gold = _light(GOLD, 0.65, 1.0)
 	beacon_mesh = CylinderMesh.new()
-	beacon_mesh.top_radius = 0.04
-	beacon_mesh.bottom_radius = 0.32
-	beacon_mesh.height = 2.6
+	beacon_mesh.top_radius = 0.025
+	beacon_mesh.bottom_radius = 0.18
+	beacon_mesh.height = 1.35
 	beacon_mesh.radial_segments = 10
 	beacon_mesh.rings = 1
 	beacon_mesh.cap_top = false
 	beacon_mesh.cap_bottom = false
-	beacon = _light(Color("9a6bff"), 0.38, 1.0)
+	beacon = _light(Color("9a6bff"), 0.11, 1.0)
 	var piece := SurfaceTool.new()
 	piece.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for ring in range(4):

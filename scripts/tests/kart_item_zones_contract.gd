@@ -15,6 +15,7 @@ extends SceneTree
 const TRACKS = preload("res://scripts/games/kart_tracks.gd")
 const ZONES = preload("res://scripts/games/kart_items/kart_item_zones.gd")
 const THRILLS = preload("res://scripts/games/kart_track_thrills.gd")
+const SURFACES = preload("res://scripts/games/kart_road_surfaces.gd")
 ## Anlauf vor einem Element, in dem keine Zone liegen darf (Meter).
 const ELEMENT_LEAD_M: float = 25.0
 
@@ -151,6 +152,16 @@ func _course(track: String) -> void:
 		"Sicherer Fahrabstand zwischen zwei Überraschungen (%.0f m)" % min_gap
 	)
 	_elements(world, zones, areas, length, row)
+	for span: Vector2 in SURFACES.reserved_ranges(world):
+		_check(not ZONES.blocked_by(world, (span.x + span.y) * 0.5, areas).is_empty(),
+			"Authoritative surface warning/choice/recovery corridor is reserved")
+		for zone: Dictionary in zones:
+			var at: float = float(zone.distance)
+			_check(at < span.x or at > span.y,
+				"Prism at %.1fm stays outside authored surface corridor %.1f..%.1fm" % [at, span.x, span.y])
+	if track == "winter_sprint":
+		_check(ZONES.blocked_by(world, 901.524085659068, areas) == "authored_surface",
+			"Actual obstructed Winter review position is excluded from item-row planning")
 	row["kleinster_abstand_m"] = roundi(min_gap)
 	row["kleinste_sicht_m"] = roundi(min_sight)
 	row["kleinste_halbbreite_m"] = snappedf(min_half, 0.1)
