@@ -37,6 +37,7 @@ const MESHY_SHELL_DIRECTORY := "res://assets/kart/production/meshy/"
 const MESHY_CLOSE_MARGIN := Vector3(0.96, 0.96, 0.96)
 const MESHY_MATERIAL = preload("res://scripts/games/kart_meshy_material.gd")
 const DRIVER_FIT_BOUNDS = preload("res://scripts/games/kart_driver_fit_bounds.gd")
+const DRIVER_COCKPIT = preload("res://scripts/games/kart_driver_cockpit.gd")
 const LOD_HYSTERESIS := 2.0
 ## Lackart (matt/metallic/perlmutt), Startnummer und Fantasie-Aufkleber je Kart-Design.
 const FINISH = preload("res://scripts/games/kart_vehicle_finish.gd")
@@ -73,6 +74,7 @@ var _dressing: Array[Node3D] = []
 var _showcase_meshes: Array[MeshInstance3D] = []
 var shell_path := ""
 var meshy_shell_path := ""
+var _driver_cockpit: Node3D
 var meshy_close_mesh: MeshInstance3D
 var stock_close_mesh: MeshInstance3D
 ## Austauschbare Anbauteile (Radaufsätze, Auspuffblenden), siehe kart_tuning.gd und
@@ -489,6 +491,25 @@ func body_motion() -> Vector3:
 
 func sprung_node() -> Node3D:
 	return _sprung_body
+
+
+func install_driver_cockpit(
+	kart: Node3D, seat_top: Vector3, pedals: Array[Vector3], shoe_bounds: AABB
+) -> Node3D:
+	if is_instance_valid(_driver_cockpit):
+		return _driver_cockpit
+	if not is_instance_valid(_sprung_body):
+		return null
+	var candidate: Node3D = DRIVER_COCKPIT.new()
+	_sprung_body.add_child(candidate)
+	# Support coordinates are measured once in the real kart frame. Subsequent
+	# suspension motion is owned solely by the existing SprungBody hierarchy.
+	candidate.global_transform = kart.global_transform
+	if not candidate.build(kart, seat_top, pedals, shoe_bounds):
+		candidate.queue_free()
+		return null
+	_driver_cockpit = candidate
+	return _driver_cockpit
 
 
 func apply_motion(spin_phase: float, steer: float) -> void:

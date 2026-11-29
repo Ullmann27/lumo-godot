@@ -286,7 +286,7 @@ def run_review(args):
                             1000, "[TailFleetVisual] CAPTURE PASS")
         if images_ok:
             visual = json.loads((visual_output / "visual_index.json").read_text())
-            expected = len(designs) * 9 * 3 * 3
+            expected = len(designs) * 9 * 3 * 4
             if visual["failures"] or len(visual["samples"]) != expected or visual["expected_images"] != expected:
                 raise ValueError("The actual visual review matrix is incomplete")
             report["captured_images"] = expected
@@ -299,14 +299,17 @@ def run_review(args):
         regression_ok = execute(output, stages, "clearance_gate_regression",
                                 b + [tools / "test_tail_fleet_geometry.py"], 120,
                                 "[TailFleetGeometryGate] PASS 16")
+        support_gate_ok = execute(output, stages, "physical_support_gate_regression",
+                                  b + [tools / "test_driver_support_geometry.py"], 120,
+                                  "[DriverSupportGate] PASS 5")
         current_ok = False
-        if capture_ok and regression_ok:
+        if capture_ok and regression_ok and support_gate_ok:
             current_ok = execute(output, stages, "current_engine_body_and_tail_clearance",
                                  b + [tools / "verify_tail_fleet.py", "--", "--samples", pose_output,
-                                      "--require-body-clearance", "--output", output / "current_clearance.json"],
+                                      "--require-body-clearance", "--require-physical-support", "--output", output / "current_clearance.json"],
                                  1200, "[TailFleetBVH] PASS")
         report["engine_checked"] = capture_ok and images_ok
-        result = all((offline_ok, import_ok, images_ok, capture_ok, regression_ok, current_ok))
+        result = all((offline_ok, import_ok, images_ok, capture_ok, regression_ok, support_gate_ok, current_ok))
         report["status"] = "NUMERICAL_CANDIDATE_PASS_VISUAL_REVIEW_PENDING" if result else "FAIL"
         return result
     except Exception as error:
@@ -325,6 +328,8 @@ def run_review(args):
                 ROOT / "scripts/games/kart_production_vehicle.gd",
                 ROOT / "scripts/games/kart_production_lumo_seat.gd",
                 ROOT / "scripts/games/kart_lumo_control_fit.gd",
+                ROOT / "scripts/games/kart_lumo_sole_skin.gd",
+                ROOT / "scripts/games/kart_driver_cockpit.gd",
                 ROOT / "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
                 ROOT / "scripts/tests/kart_tail_fleet_capture.gd",
                 ROOT / "scripts/tests/helpers/kart_driver_skin_probe.gd",

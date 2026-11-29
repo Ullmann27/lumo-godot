@@ -159,6 +159,14 @@ func _control_measurements(kart: Node3D, skeleton: Skeleton3D) -> Dictionary:
 		"reach_errors_m": controls.reach_errors.duplicate() if active else []}
 
 
+func _driver_frames(kart: Node3D, skeleton: Skeleton3D) -> Dictionary:
+	var frame := kart.global_transform.affine_inverse() * skeleton.global_transform
+	var result: Dictionary = {}
+	for bone: int in range(skeleton.get_bone_count()):
+		result[skeleton.get_bone_name(bone)] = _transform_values(frame * skeleton.get_bone_global_pose(bone))
+	return result
+
+
 func _capture(kart: Node3D, design: String, phase: String, level: int) -> void:
 	kart.production_vehicle.set_lod(level)
 	var skin: Dictionary = _skin(kart)
@@ -197,8 +205,23 @@ func _capture(kart: Node3D, design: String, phase: String, level: int) -> void:
 	var sole_error: float = fit.sole_support_error() if fit.has_method("sole_support_error") else INF
 	if fit.has_method("sole_support_error") and sole_error > 0.002:
 		failures.append(key + " sole/pedal contact error: " + str(sole_error))
+	var supports: Dictionary = fit.physical_support_evidence()
+	if not bool(supports.get("active", false)):
+		failures.append(key + " visible seat/pedal support owner was not active")
+	else:
+		var skin_fit: Dictionary = supports.sole_skin
+		if not bool(skin_fit.get("active", false)) or int(skin_fit.get("changed_vertices", 0)) <= 0:
+			failures.append(key + " original visible heel weights were not fitted")
+		for foot: Dictionary in supports.feet:
+			if not bool(foot.surface_found) or absf(float(foot.distance_m) - 0.003) > 0.003:
+				failures.append(key + " missing visible pedal support: " + str(foot))
+		var seat: Dictionary = supports.seat
+		var maximum_seat_gap := 0.055 if phase == "celebrate" else 0.018
+		if not bool(seat.surface_found) or float(seat.distance_m) < 0.004 or float(seat.distance_m) > maximum_seat_gap:
+			failures.append(key + " missing visible seat contact: " + str(seat))
 	samples.append({"key": key, "design": design, "platform": PRODUCTION.body_of(design), "phase": phase,
 		"lod": level, "skin": key + "_skin.bin", "control_fit": controls,
+		"driver_frames": _driver_frames(kart, skeleton), "physical_support": supports,
 		"pieces": obstacle.pieces, "total_visible_triangles": obstacle.total_visible_triangles,
 		"shell": kart.production_vehicle.shell_path, "meshy_shell": kart.production_vehicle.meshy_shell_path,
 		"hand_error_m": hand_error, "foot_error_m": fit.maximum_foot_error, "sole_error_m": sole_error if is_finite(sole_error) else -1.0,
@@ -251,6 +274,8 @@ func _run() -> void:
 		"res://scripts/games/kart_production_lumo_seat.gd",
 		"res://scripts/games/kart_lumo_tail_motion.gd",
 		"res://scripts/games/kart_lumo_control_fit.gd",
+		"res://scripts/games/kart_lumo_sole_skin.gd",
+		"res://scripts/games/kart_driver_cockpit.gd",
 		"res://scripts/games/kart_vehicle.gd",
 		"res://scripts/games/kart_production_vehicle.gd",
 		"res://scripts/games/kart_driver_fit_bounds.gd",
