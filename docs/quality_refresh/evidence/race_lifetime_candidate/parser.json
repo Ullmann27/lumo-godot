@@ -16,6 +16,6 @@
   "runtime_executed": false,
   "source_files": {
     "scripts/games/kart_island.gd": "5cfc7d5c421c6516dbc66d45869c241f5c55b67152dfb2a3433c970d8e0317b8",
-    "scripts/tests/kart_race_world_lifetime_regression.gd": "9987c06acfab1f8bdff9934444ee1a88ca7821dc4dd5d26487dee4834d0a7e98"
+    "scripts/tests/kart_race_world_lifetime_regression.gd": "5714e70556fe5c9de3feb473f7ddce80dc72d991e859afc951f817755ef8851c"
   }
 }

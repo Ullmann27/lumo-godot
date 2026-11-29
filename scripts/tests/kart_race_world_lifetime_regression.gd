@@ -39,14 +39,19 @@ func _require(condition: bool, description: String) -> void:
 
 func _memory(label: String) -> Dictionary:
 	var native: Dictionary = {"available": false}
-	if FileAccess.file_exists("/proc/self/status"):
-		native["available"] = true
-		for line: String in FileAccess.get_file_as_string("/proc/self/status").split("\n"):
+	var status: FileAccess = FileAccess.open("/proc/self/status", FileAccess.READ)
+	if status != null:
+		# procfs reports length zero. Stream its real lines instead of relying on
+		# FileAccess.get_file_as_string(), which returned an empty string in 4.6.3.
+		while not status.eof_reached():
+			var line: String = status.get_line()
 			for key: String in ["VmRSS", "VmHWM"]:
 				if line.begins_with(key + ":"):
 					var fields: PackedStringArray = line.get_slice(":", 1).strip_edges().split(" ", false)
 					if fields.size() >= 2 and fields[1] == "kB":
 						native[key + "_bytes"] = fields[0].to_int() * 1024
+		status.close()
+		native["available"] = native.has("VmRSS_bytes") and native.has("VmHWM_bytes")
 	var sample: Dictionary = {
 		"label": label, "wall_ticks_usec": Time.get_ticks_usec(),
 		"node_count": int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
@@ -65,6 +70,35 @@ func _select_profile(profile: String) -> void:
 	quality.set_graphics_choice(profile, false)
 	game.graphics_profile = profile
 	game.lightweight = profile == "low"
+
+
+func _vector(value: Vector3) -> Array:
+	return [value.x, value.y, value.z]
+
+
+func _transform(value: Transform3D) -> Dictionary:
+	return {"origin": _vector(value.origin), "basis_columns": [_vector(value.basis.x), _vector(value.basis.y), _vector(value.basis.z)]}
+
+
+func _pose_state() -> Dictionary:
+	var pose: Dictionary = {
+		"player_local_transform": _transform(game.player.transform),
+		"player_global_transform": _transform(game.player.global_transform),
+		"distance": game.distance, "lane": game.lane, "heading": game.player_heading,
+		"speed": game.speed, "paused": game.paused, "racing": game.racing,
+		"preview_left": game.preview_left, "countdown": game.countdown,
+		"airborne": game.airborne, "loop_active": game.loop_state.active,
+		"result_id": game.result_id, "world_profile": game.graphics_profile,
+		"app_graphics_choice": quality.graphics_choice(),
+		"grid_from_count": game.grid_from.size(), "grid_to_count": game.grid_to.size(),
+	}
+	if not game.grid_to.is_empty():
+		pose["player_grid_target"] = _transform(game.grid_to[0])
+	if is_instance_valid(game.drive_fx):
+		pose["drive_fx_tilt_applied"] = game.drive_fx._tilt_applied
+		pose["drive_fx_pitch"] = game.drive_fx.pitch
+		pose["drive_fx_roll"] = game.drive_fx.roll
+	return pose
 
 
 func _child_entered(child: Node) -> void:
@@ -87,6 +121,16 @@ func _fx_exiting() -> void:
 
 
 func _transition(name: String) -> void:
+	var caller_state: Dictionary = {}
+	if name == "graphics":
+		# The real graphics button belongs to the existing pause menu. Pausing an
+		# active grid preview intentionally rolls the kart onto its actual grid
+		# spot; compare the subsequent rebuild against that real caller state.
+		caller_state["before_pause"] = _pose_state()
+		game._pause()
+		caller_state["after_pause"] = _pose_state()
+		_require(bool(game.paused), "Graphics change enters the actual pause owner first")
+		_require(is_zero_approx(float(game.preview_left)), "Actual pause ends the grid preview before comparison")
 	var old_root: Node = game.race_root
 	var saved_transform: Transform3D = game.player.transform
 	var saved_distance: float = game.distance
@@ -96,6 +140,7 @@ func _transition(name: String) -> void:
 		"old_player_id": game.player.get_instance_id(), "old_camera_id": game.camera.get_instance_id(),
 		"new_root_entry_count": 0, "fx_exit_seen": false,
 		"before": _memory(name + ":before"),
+		"caller_state": caller_state, "pose_before": _pose_state(),
 	}
 	game.drive_fx.tree_exiting.connect(_fx_exiting, CONNECT_ONE_SHOT)
 	var started: int = Time.get_ticks_usec()
@@ -106,6 +151,9 @@ func _transition(name: String) -> void:
 		game._rebuild_graphics()
 	active_transition["synchronous_wall_usec"] = Time.get_ticks_usec() - started
 	active_transition["returned_memory"] = _memory(name + ":returned")
+	active_transition["pose_after"] = _pose_state()
+	active_transition["player_origin_delta_metres"] = game.player.transform.origin.distance_to(saved_transform.origin)
+	active_transition["basis_column_delta_max"] = maxf(game.player.basis.x.distance_to(saved_transform.basis.x), maxf(game.player.basis.y.distance_to(saved_transform.basis.y), game.player.basis.z.distance_to(saved_transform.basis.z)))
 	_require(int(active_transition.new_root_entry_count) == 1, name + " enters exactly one new ActiveRace")
 	_require(not bool(active_transition.get("old_root_alive_at_new_entry", true)), name + " frees old world before new root enters tree")
 	_require(not bool(active_transition.get("old_player_alive_at_new_entry", true)), name + " releases old player before new root enters tree")

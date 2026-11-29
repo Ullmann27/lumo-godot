@@ -1,0 +1,15 @@
+{
+  "scope": "Exact 4.6.3 procfs FileAccess API diagnostic only; no game, no world import.",
+  "command": [
+    "/tmp/lumo-tools-20261129/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/tmp/lumo-race-lifetime-parse",
+    "--script",
+    "/tmp/lumo-race-lifetime-parse/proc_probe.gd"
+  ],
+  "source": "extends SceneTree\nfunc _initialize() -> void:\n\tvar whole: String = FileAccess.get_file_as_string(\"/proc/self/status\")\n\tvar f: FileAccess = FileAccess.open(\"/proc/self/status\", FileAccess.READ)\n\tvar found: Array[String] = []\n\tvar count: int = 0\n\twhile f != null and not f.eof_reached() and count < 300:\n\t\tvar line: String = f.get_line()\n\t\tcount += 1\n\t\tif line.begins_with(\"VmRSS:\") or line.begins_with(\"VmHWM:\"):\n\t\t\tfound.append(line)\n\tprint(JSON.stringify({\"whole_bytes\": whole.length(), \"lines_read\": count, \"actual_values\": found}))\n\tquit()\n",
+  "stdout": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\n\n{\"actual_values\":[\"VmHWM:\\t   94752 kB\",\"VmRSS:\\t   94752 kB\"],\"lines_read\":60,\"whole_bytes\":0}\n",
+  "stdout_sha256": "9a3bd97d9996c0bc0bd406b6f071b01c8850e433ecb81ed8944ecdc07fc4406e",
+  "exit_code": 0
+}
