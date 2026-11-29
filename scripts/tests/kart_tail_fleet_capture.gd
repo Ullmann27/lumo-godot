@@ -1,6 +1,7 @@
 extends SceneTree
 ## Captures the actual evaluated tail and the currently visible vehicle surfaces.
 ## No authored Blender source is substituted for the live selected vehicle shell.
+const VISIBLE_GEOMETRY = preload("res://scripts/games/kart_visible_geometry.gd")
 const VEHICLE = preload("res://scripts/games/kart_vehicle.gd")
 const PRODUCTION = preload("res://scripts/games/kart_production_vehicle.gd")
 const SOURCE_CAPTURE = preload("res://scripts/tests/helpers/kart_driver_skin_probe.gd")
@@ -96,7 +97,9 @@ func _capture_vehicle(kart: Node3D) -> Dictionary:
 		var resource_id: int = mesh.mesh.get_instance_id()
 		if not _mesh_keys.has(resource_id):
 			var geometry_key := "vehicle_mesh_%04d" % _mesh_keys.size()
-			var faces: PackedVector3Array = mesh.mesh.get_faces()
+			var faces: PackedVector3Array = VISIBLE_GEOMETRY.triangles(mesh.mesh)
+			if faces.is_empty():
+				failures.append("No actual render triangles: " + str(asset_root.get_path_to(mesh)))
 			_write_vectors(output_directory + "/" + geometry_key + ".bin", faces)
 			_mesh_keys[resource_id] = geometry_key
 			vehicle_geometries[geometry_key] = {"file": geometry_key + ".bin", "triangle_count": faces.size() / 3,
@@ -249,6 +252,11 @@ func _family_evidence(kart: Node3D, key: String) -> Dictionary:
 		else:
 			var expected: Array = family.expected_asset_sha256
 			for index: int in range(family.members.size()):
+				if require_coherent_lods and index > 0:
+					var budget := 10000 if index == 1 else 6000
+					var actual_triangles: int = family.members[index].triangles
+					if actual_triangles <= 0 or actual_triangles > budget:
+						failures.append(key + " actual loaded LOD exceeds its closed-mesh budget: " + str(actual_triangles))
 				var path: String = family.members[index].path
 				if not asset_hashes.has(path):
 					asset_hashes[path] = FileAccess.get_sha256(path)
@@ -299,6 +307,7 @@ func _run() -> void:
 		"res://scripts/games/kart_lumo_tail_motion.gd",
 		"res://scripts/games/kart_lumo_control_fit.gd",
 		"res://scripts/games/kart_lumo_sole_skin.gd",
+		"res://scripts/games/kart_visible_geometry.gd",
 		"res://scripts/games/kart_driver_cockpit.gd",
 		"res://scripts/games/kart_vehicle.gd",
 		"res://scripts/games/kart_production_vehicle.gd",
@@ -316,6 +325,7 @@ func _run() -> void:
 		"designs": selected_designs, "phases": selected_phases, "lods": selected_lods, "samples": samples,
 		"expected_samples": expected_samples, "code_sha256": code_hashes,
 		"topology": topology, "asset_sha256": asset_hashes, "vehicle_geometries": vehicle_geometries,
+		"vehicle_geometry_contract": "unsnapped_gpu_triangles_v1",
 		"seat_sha256": FileAccess.get_sha256("res://scripts/games/kart_production_lumo_seat.gd"),
 		"vehicle_sha256": FileAccess.get_sha256("res://scripts/games/kart_vehicle.gd")}, "\t"))
 	output.close()

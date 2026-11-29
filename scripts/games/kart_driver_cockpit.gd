@@ -3,6 +3,8 @@ extends Node3D
 ## The seat owner supplies the already fitted body/foot contacts once at bind.
 ## All parts then follow the existing sprung chassis; no second animation clock.
 
+const VISIBLE_GEOMETRY = preload("res://scripts/games/kart_visible_geometry.gd")
+
 var _kart: Node3D
 var _contact_parts: Dictionary = {}
 
@@ -59,7 +61,7 @@ func _part(
 	visual.material_override = material
 	add_child(visual)
 	if contact:
-		_contact_parts[label] = {"node": visual, "faces": visual.mesh.get_faces()}
+		_contact_parts[label] = {"node": visual, "faces": VISIBLE_GEOMETRY.triangles(visual.mesh)}
 
 
 func _finish(label: String, color: Color, roughness: float, metalness: float) -> Material:

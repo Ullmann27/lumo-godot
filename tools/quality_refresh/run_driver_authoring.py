@@ -348,6 +348,11 @@ def run_review(args):
                                "--log", output / "sole-skin-probe.log", "--"] + common + ["--headless",
                                "--script", "res://scripts/tests/kart_sole_skin_test.gd"],
                               120, "[KartSoleSkin] PASS 2")
+        render_geometry_ok = execute(output, stages, "unsnapped_render_geometry_regression",
+                                     probe + ["--timeout", "90", "--required", "[KartVisibleGeometry] PASS 4",
+                                      "--log", output / "render-geometry-probe.log", "--"] + common + ["--headless",
+                                      "--script", "res://scripts/tests/kart_visible_geometry_test.gd"],
+                                     120, "[KartVisibleGeometry] PASS 4")
         # Images precede the final geometric gate so failed candidates remain
         # inspectable; captured images alone never turn clearance into PASS.
         images_ok = execute(output, stages, "render_current_driver_views",
@@ -377,14 +382,14 @@ def run_review(args):
                                   b + [tools / "test_driver_support_geometry.py"], 120,
                                   "[DriverSupportGate] PASS 5")
         current_ok = False
-        if capture_ok and regression_ok and support_gate_ok and sole_api_ok:
+        if capture_ok and regression_ok and support_gate_ok and sole_api_ok and render_geometry_ok:
             current_ok = execute(output, stages, "current_engine_body_and_tail_clearance",
                                  b + [tools / "verify_tail_fleet.py", "--", "--samples", pose_output,
                                       "--require-body-clearance", "--require-physical-support", "--require-closed-production-hulls",
                                       "--output", output / "current_clearance.json"],
                                  geometry_timeout, "[TailFleetBVH] PASS")
         report["engine_checked"] = capture_ok and images_ok
-        result = all((lod_ok, offline_ok, import_ok, images_ok, capture_ok, regression_ok, support_gate_ok, sole_api_ok, current_ok))
+        result = all((lod_ok, offline_ok, import_ok, images_ok, capture_ok, regression_ok, support_gate_ok, sole_api_ok, render_geometry_ok, current_ok))
         report["status"] = "NUMERICAL_CANDIDATE_PASS_VISUAL_REVIEW_PENDING" if result else "FAIL"
         return result
     except Exception as error:
@@ -407,6 +412,8 @@ def run_review(args):
                 ROOT / "scripts/games/kart_lumo_control_fit.gd",
                 ROOT / "scripts/games/kart_lumo_sole_skin.gd",
                 ROOT / "scripts/tests/kart_sole_skin_test.gd",
+                ROOT / "scripts/tests/kart_visible_geometry_test.gd",
+                ROOT / "scripts/games/kart_visible_geometry.gd",
                 ROOT / "scripts/games/kart_driver_cockpit.gd",
                 ROOT / "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
                 ROOT / "scripts/tests/kart_tail_fleet_capture.gd",

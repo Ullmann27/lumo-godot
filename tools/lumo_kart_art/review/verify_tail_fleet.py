@@ -225,6 +225,8 @@ def run(samples_path: Path, output_path: Path, require_body_clearance: bool = Fa
         require_physical_support: bool = False, require_closed_hulls: bool = False) -> bool:
     capture = json.loads((samples_path / "captures.json").read_text())
     failures = list(capture["failures"])
+    if require_closed_hulls and capture.get("vehicle_geometry_contract") != "unsnapped_gpu_triangles_v1":
+        raise ValueError("Closed visible hull validation requires actual unsnapped render vertices")
     if not capture["topology"]:
         raise ValueError("The capture contains no original Lumo skin")
     topology = capture["topology"][0]
@@ -372,6 +374,7 @@ def run(samples_path: Path, output_path: Path, require_body_clearance: bool = Fa
               "full_body_clearance_checked": require_body_clearance,
               "physical_support_checked": require_physical_support,
               "closed_production_hulls_required": require_closed_hulls,
+              "vehicle_geometry_contract": capture.get("vehicle_geometry_contract", "legacy_collision_triangles"),
               "physical_support_method": "When required, evaluated skin vertices are independently matched within 1e-5 m, then ray-tested along the actual sprung-body normal against captured visible cushion and pedal triangles. All intersections remain forbidden by the separate full-body test.",
               "body_contact_rule": "When enabled, all captured body and attachment surfaces are checked against every visible vehicle piece. Only hand/wrist/finger faces may grasp the mechanical SteeringWheel mesh. This does not exempt head, torso or limbs from that wheel.",
               "engine": capture["engine"], "designs": capture["designs"], "phases": capture["phases"],
