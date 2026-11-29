@@ -6,7 +6,7 @@ const GEOMETRY = preload("res://scripts/games/kart_signature/kart_signature_geom
 const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const IDS: Array[String] = ["apex_lagune", "tiefenrausch"]
 const META: StringName = &"reference_course"
-const REVISION: String = "20261129-r1"
+const REVISION: String = "20261129-r2"
 static var _plans: Dictionary = {}
 
 
@@ -199,13 +199,32 @@ static func _apex_plan(data: Dictionary) -> void:
 	data.tunnels = [{"start": e[15] + 300.0, "end": e[16] - 30.0, "height": 12.0, "kind": "waterfall"}]
 	data.width_keys = [[0.0, 17.0], [95.0, 17.0], [125.0, 14.0], [e[10], 15.0],
 		[water_start, 16.0], [water_start + 90.0, 16.0], [lip - 25.0, 14.0],
-		[e[12] + 50.0, 14.0], [e[15] - 20.0, 22.0], [e[15] + 230.0, 22.0],
-		[e[15] + 290.0, 15.0], [e[16], 15.0], [e[18], 17.0], [data.length, 17.0]]
-	data.fork = {"start": e[15] - 20.0, "end": e[15] + 230.0, "divider": 0.8,
-		"fast_lane": -5.2, "safe_lane": 5.2, "width": 22.0}
+		[e[12] + 50.0, 14.0], [e[14] - 55.0, 22.0], [e[15] + 90.0, 22.0],
+		[e[15] + 145.0, 15.0], [e[16], 15.0], [e[18], 17.0], [data.length, 17.0]]
+	# Split before the complete 80-degree harbour turn, not after it. Both
+	# routes follow real, differently long arcs around one physical island.
+	data.fork = {"start": e[14] - 30.0, "end": e[15] + 90.0,
+		"divider": 2.6, "island_center": -2.4, "taper": 25.0,
+		"fast_lane": -8.0, "safe_lane": 5.6, "width": 22.0,
+		"inner_width": 6.0, "outer_width": 10.8,
+		"route_rule": "narrow shorter inner arc; wider longer outer arc; common physical entrance and exit"}
 	data.camera_motifs = [{"ref": "01", "distance": 22.0}, {"ref": "02", "distance": e[2] + 20.0},
 		{"ref": "04", "distance": e[8] - 55.0}, {"ref": "05", "distance": water_start - 12.0},
 		{"ref": "06", "distance": lip - 12.0}, {"ref": "07", "distance": lip + 18.0}]
+
+
+## Exact island edges for visible mesh, swept contacts and route commitment.
+## The taper closes on the same centreline, then opens the unequal road widths.
+static func fork_island(fork: Dictionary, distance: float) -> Vector2:
+	if fork.is_empty():
+		return Vector2.ZERO
+	var margin: float = minf(distance - float(fork.start), float(fork.end) - distance)
+	if margin <= 0.0:
+		return Vector2.ZERO
+	var blend: float = smoothstep(0.0, float(fork.get("taper", 20.0)), margin)
+	var centre: float = float(fork.get("island_center", 0.0)) * blend
+	var half: float = float(fork.divider) * blend
+	return Vector2(centre - half, centre + half)
 
 
 static func _mine_plan(data: Dictionary) -> void:
@@ -309,8 +328,13 @@ static func action_plan(world) -> Dictionary:
 	if str(world.track_id) == IDS[0]:
 		var e: Array = data.segment_ends
 		for d: float in [float(e[5]) + 25.0, float(e[7]) - 40.0, float(e[12]) + 35.0,
-				float(e[15]) + 40.0, float(e[15]) + 95.0, float(e[16]) + 25.0, float(data.length) - 50.0]:
-			actions.pads.append({"start": d, "end": d + 6.0, "lateral": -3.5 if d < float(e[16]) else 0.0})
+				float(e[15]) + 40.0, float(e[16]) + 25.0, float(data.length) - 50.0]:
+			var pad_lane: float = -3.5 if d < float(e[16]) else 0.0
+			if d >= float(data.fork.start) and d <= float(data.fork.end):
+				# The earned exit boost is on the narrow route, never inside its
+				# newly widened separating island or on the blind curve entry.
+				pad_lane = float(data.fork.fast_lane)
+			actions.pads.append({"start": d, "end": d + 6.0, "lateral": pad_lane})
 	else:
 		for section in data.sections:
 			if str(section.id) in ["entry", "return"]:
@@ -336,8 +360,8 @@ static func prepare(world) -> void:
 static func reserved_ranges(id: String) -> Array[Dictionary]:
 	var data: Dictionary = plan(id)
 	var result: Array[Dictionary] = []
-	for key: String in ["water_window", "shark_bay", "precision_jump", "speed_zone"]:
-		var zone: Dictionary = data[key]
+	for key: String in ["water_window", "shark_bay", "precision_jump", "speed_zone", "fork"]:
+		var zone: Dictionary = data.get(key, {})
 		if zone.is_empty():
 			continue
 		result.append({"start": float(zone.get("start", 0.0)) - 90.0,

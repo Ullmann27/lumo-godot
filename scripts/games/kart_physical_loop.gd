@@ -345,16 +345,19 @@ static func build_track(world, data: Dictionary, style: Dictionary) -> Dictionar
 			_quad(spine, a.left, b.left, b.left + inset_b + drop_b, a.left + inset_a + drop_a, -a.up, -b.up, 0, 1)
 			_quad(spine, a.right - inset_a + drop_a, b.right - inset_b + drop_b, b.right, a.right, -a.up, -b.up, 0, 1)
 	var deck_material := ShaderMaterial.new()
-	deck_material.shader = preload("res://assets/shaders/kart_stunt_loop.gdshader")
+	var reference: bool = bool(data.get("reference_loop", false))
+	deck_material.shader = preload("res://assets/shaders/kart_reference_loop.gdshader") if reference else preload("res://assets/shaders/kart_stunt_loop.gdshader")
+	if reference:
+		deck_material.set_shader_parameter("deck_width_m", half_width_of(data) * 2.0)
 	for key in ["deck_color", "chevron_color", "edge_color", "chevron_spacing"]:
 		if style.has(key):
 			deck_material.set_shader_parameter(key, style[key])
 	var wall_material := StandardMaterial3D.new()
 	wall_material.albedo_color = style.get("wall_color", Color("f4f7ef"))
-	wall_material.roughness = 0.35
+	wall_material.roughness = 0.76 if reference else 0.35
 	wall_material.emission_enabled = true
 	wall_material.emission = style.get("wall_glow", Color("ff9a2e"))
-	wall_material.emission_energy_multiplier = 0.35
+	wall_material.emission_energy_multiplier = 0.10 if reference else 0.35
 	wall_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var spine_material := StandardMaterial3D.new()
 	spine_material.albedo_color = style.get("spine_color", Color("2b3c5c"))
@@ -446,7 +449,10 @@ static func _quad(
 	var uvs: Array[Vector2] = [
 		Vector2(0, v_a), Vector2(1, v_a), Vector2(1, v_b), Vector2(0, v_a), Vector2(1, v_b), Vector2(0, v_b)
 	]
-	for i in range(6):
+	# Mesh fronts must agree with the contact normal. This changes no point,
+	# path, contact frame or arc-length integration.
+	var order: Array[int] = [0, 2, 1, 3, 5, 4] if (b - a).cross(c - a).dot(normal_a + normal_b) > 0.0 else [0, 1, 2, 3, 4, 5]
+	for i: int in order:
 		tool.set_normal(normals[i])
 		tool.set_uv(uvs[i])
 		tool.add_vertex(corners[i])

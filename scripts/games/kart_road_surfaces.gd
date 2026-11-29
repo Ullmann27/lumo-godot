@@ -46,6 +46,15 @@ const SURFACES: Dictionary = {
 }
 
 
+## After EXPANSION.prepare: Winter's authored ice choice owns the clear
+## 820..1000m approach. The expansion template's unrelated eight-metre gap
+## at 842m would put that warning in mid-air. The three snow crests, glacier
+## jump and bridge are authored separately by THRILLS/PASSAGES and remain.
+static func prepare(world) -> void:
+	if str(world.track_id) == "winter_sprint":
+		world.jump = {}
+
+
 static func has_surface(track_id: String) -> bool:
 	return SURFACES.has(track_id)
 

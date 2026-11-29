@@ -1251,6 +1251,10 @@ func _resume_saved_race() -> void:
 			message.text = "Deine Fahrt ist gespeichert. Fahre weiter, wenn du bereit bist."
 	else:
 		_begin_race()
+		var revisions = preload("res://scripts/games/kart_record_revision.gd")
+		var saved_complete: bool = bool(session_config.get_value("race", "finished", false)) or bool(session_config.get_value("race", "completed_race", false))
+		if not revisions.can_resume(str(session_config.get_value("race", "track_revision", "")), world.definition, saved_complete):
+			message.text = "Die Strecke wurde umgebaut. Dein neues Rennen beginnt an der Startlinie."
 
 
 func _forward(d: float) -> Vector3:
@@ -2928,7 +2932,10 @@ func _constrain_tunnel_motion(previous_position: Vector3) -> void:
 	if not bool(contact.collided):
 		return
 	var normal: Vector3 = contact.normal
+	var impact: float = maxf(0.0, -physical_velocity.dot(normal))
 	physical_velocity = physical_velocity.slide(normal)
+	if str(contact.get("kind", "")) == "harbor_island" and is_instance_valid(reference_runtime):
+		reference_runtime.harbor_contact(self, impact)
 	if vertical_speed > 0.0 and normal.y < -0.25:
 		vertical_speed = 0.0
 
@@ -3600,17 +3607,28 @@ func _drive_opponents(delta: float) -> void:
 			target_speed = minf(target_speed, float(passage_rule.speed))
 			target_speed = minf(target_speed, absf(rival.motion_speed) + 30.0 * delta)
 		var precision_factors: Dictionary = RIVAL_RACECRAFT.factors(rival.kart_style, i, difficulty)
+		var contact_state: Dictionary = rival.get_meta(&"surface_contact_velocity", {})
+		var has_contact_state: bool = int(contact_state.get("world", -1)) == world.get_instance_id() \
+			and elapsed - float(contact_state.get("time", -1.0)) <= delta * 2.1 \
+			and rival.position.distance_squared_to(contact_state.get("position", rival.position)) < 9.0
+		# Keep the drivetrain's scalar speed and the tyre-contact velocity apart,
+		# exactly as `speed` and `physical_velocity` are kept for the player.
+		# Feeding the grip-filtered vector back into the acceleration envelope
+		# every tick multiplied acceleration by the grip response again: a rival
+		# leaving the shark waiting line could only reach 13--16 m/s at the lip.
+		var drive_speed_before: float = float(contact_state.get("drive_speed", absf(rival.motion_speed))) if has_contact_state else absf(rival.motion_speed)
 		var precision_limit: float = STUNT.SPEED_ZONE.speed_limit(world, float(sampled.distance), precision_factors)
 		if is_finite(precision_limit):
 			var limited_target: float = minf(target_speed, precision_limit)
-			var braking_now: bool = float(rival.motion_speed) > limited_target
-			target_speed = move_toward(float(rival.motion_speed), limited_target, POWERTRAIN.acceleration(precision_factors, braking_now) * delta)
+			var braking_now: bool = drive_speed_before > limited_target
+			target_speed = move_toward(drive_speed_before, limited_target, POWERTRAIN.acceleration(precision_factors, braking_now) * delta)
 		# Speed follows the kart's own drivetrain (no instant jumps); the brake
 		# lights show where a rival brakes.
 		var paced: Vector2 = RIVAL_DRIVING.envelope(
-			absf(float(rival.motion_speed)), target_speed, precision_factors, delta
+			drive_speed_before, target_speed, precision_factors, delta
 		)
 		target_speed = paced.x
+		var drive_speed_after: float = paced.x
 		rival.set_braking(paced.y)
 		var drive_velocity: Vector3 = world.surface_velocity(sampled, forward, target_speed)
 		var surface_grip: float = ROAD_SURFACES.get_surface_grip(world, float(sampled.distance), float(sampled.lateral), i)
@@ -3620,10 +3638,7 @@ func _drive_opponents(delta: float) -> void:
 		if is_instance_valid(item_ext):
 			grip *= item_ext.grip_factor(i)
 		var prior_velocity: Vector3 = world.surface_velocity(sampled, -rival.basis.z, absf(rival.motion_speed))
-		var contact_state: Dictionary = rival.get_meta(&"surface_contact_velocity", {})
-		if int(contact_state.get("world", -1)) == world.get_instance_id() \
-				and elapsed - float(contact_state.get("time", -1.0)) <= delta * 2.1 \
-				and rival.position.distance_squared_to(contact_state.get("position", rival.position)) < 9.0:
+		if has_contact_state:
 			prior_velocity = contact_state.velocity
 		# The AI keeps its actual lateral inertia on ice and wet asphalt. The
 		# same rate and exponential integrator also govern the human vehicle.
@@ -3638,6 +3653,7 @@ func _drive_opponents(delta: float) -> void:
 			if bool(contact.collided):
 				drive_velocity = drive_velocity.slide(contact.normal)
 				target_speed *= 0.82
+				drive_speed_after *= 0.82
 		var next: Dictionary = world.sample_road(rival.position, float(sampled.distance))
 		# Store the same authoritative 3D contact coordinate that the next tick
 		# will use. Subtracting a freshly reprojected 'sampled' value instead of
@@ -3720,7 +3736,8 @@ func _drive_opponents(delta: float) -> void:
 			rival_drifting
 		)
 		rival.set_meta(&"surface_contact_velocity", {"world": world.get_instance_id(),
-			"time": elapsed, "velocity": drive_velocity, "position": rival.position})
+			"time": elapsed, "velocity": drive_velocity, "drive_speed": drive_speed_after,
+			"position": rival.position})
 
 
 func _reset_kart() -> void:
@@ -5660,8 +5677,14 @@ func _restore_session() -> bool:
 	if saved_distance < 0 or not is_finite(saved_distance):
 		return false
 	var saved_track: String = str(config.get_value("race", "track_id", ""))
-	var reference_courses = preload("res://scripts/games/kart_reference_courses.gd")
-	if reference_courses.has(saved_track) and str(config.get_value("race", "track_revision", "")) != str(reference_courses.REVISION):
+	var tracks = preload("res://scripts/games/kart_tracks.gd")
+	var revisions = preload("res://scripts/games/kart_record_revision.gd")
+	var saved_revision: String = str(config.get_value("race", "track_revision", ""))
+	var saved_complete: bool = bool(config.get_value("race", "finished", false)) or bool(config.get_value("race", "completed_race", false))
+	# A changed road cannot inherit its old position. A handling-only revision
+	# can resume the same road; ghost_valid below excludes mixed-version times.
+	# Completed results retain their original identity and outstanding reward.
+	if not revisions.can_resume(saved_revision, tracks.definition(saved_track), saved_complete):
 		return false
 	spatial_flight = {}
 	precision_kicker = {}

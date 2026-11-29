@@ -3,6 +3,7 @@ extends Node3D
 ## No independent AnimationPlayer timers or invisible attack triggers exist.
 const RULES = preload("res://scripts/games/kart_reference_rules.gd")
 const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
+const LIGHTING = preload("res://scripts/games/kart_reference_lighting.gd")
 var world: Variant
 var course: Dictionary = {}
 var shark: Node3D
@@ -38,6 +39,7 @@ func setup(race_world: Variant) -> void:
 	name = "ReferenceCourseRuntime"
 	world = race_world
 	course = RULES.data(world)
+	LIGHTING.prepare(world)
 	_build_water()
 	_build_shark()
 	_build_target()
@@ -228,6 +230,13 @@ func _ring_transform() -> Transform3D:
 func advance_race(game: Variant, delta: float) -> void:
 	if not is_instance_valid(game.player) or game.paused:
 		return
+	LIGHTING.update(world, float(game.distance), delta)
+	if is_instance_valid(game.kart_audio):
+		var selected_score: String = game.kart_audio.update_reference_course(world)
+		if not selected_score.is_empty():
+			evidence.append({"event": "course_music_transition", "actor": -1,
+				"time": game.elapsed, "distance": game.previous_road_distance, "score": selected_score,
+				"crossfade_seconds": 1.2, "audio_output_measured": false})
 	var seconds: float = float(game.elapsed)
 	_update_water_visuals(seconds)
 	if is_instance_valid(shark):
@@ -432,6 +441,23 @@ func _update_prediction(game: Variant) -> void:
 		return
 
 
+## Static island contact is reported from the actual swept road constraint.
+## One scrape cannot emit a new penalty/sound on every physics substep.
+func harbor_contact(game: Variant, impact: float) -> void:
+	var now: float = float(game.elapsed)
+	if impact < 1.0 or now < float(contact_cooldowns.get("harbor_player", -1.0)):
+		return
+	contact_cooldowns["harbor_player"] = now + 0.6
+	game.speed *= 0.82
+	game.physical_velocity *= 0.82
+	game.wall_contacts += 1
+	game.message.text = "Hafenkante! Wähle deinen Weg vor der Insel."
+	game._sound_effect("collision")
+	evidence.append({"event": "harbor_island_contact", "actor": -1, "time": now,
+		"impact_mps": impact, "speed_after": game.speed,
+		"position": game.player.position, "distance": game.previous_road_distance})
+
+
 func _measure(game: Variant, delta: float) -> void:
 	var current: Vector3 = game.player.position
 	if previous_sample_valid and delta > 0.0 and not game.airborne and not holding_player(float(game.elapsed)):
@@ -446,10 +472,11 @@ func _measure(game: Variant, delta: float) -> void:
 			var speed_zone: Dictionary = course.get("speed_zone", {})
 			var in_measuring_interval: bool = not speed_zone.is_empty() and game.previous_road_distance >= float(speed_zone.full_start) and game.previous_road_distance <= float(speed_zone.full_end)
 			if factor > 4.999 and _reference_samples >= 10 and in_measuring_interval:
-				var ratio: float = measured / maxf(0.01, measured_normal_mps)
-				if ratio > measured_peak_ratio:
-					measured_peak_ratio = ratio
-					measured_peak_mps = measured
+				measured_peak_mps = maxf(measured_peak_mps, measured)
+			# Later ordinary-road samples may improve the measured baseline.
+			# Always report the quotient of the actual stored numerator and
+			# denominator, never a ratio frozen against an earlier maximum.
+			measured_peak_ratio = measured_peak_mps / measured_normal_mps if measured_normal_mps > 0.0 else 0.0
 	previous_sample_position = current
 	previous_sample_valid = true
 

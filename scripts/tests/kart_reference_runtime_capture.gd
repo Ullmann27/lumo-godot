@@ -21,6 +21,8 @@ var video_frame: int = 0
 var capture_index: int = 0
 var fixture_speed: float = -1.0
 var fixture_lane: float = INF
+var fixture_lane_switch_time: float = INF
+var fixture_lane_after: float = INF
 var fixture_ignore_shark: bool = false
 var frame_times: Array[float] = []
 var rendered_frames: Array[Dictionary] = []
@@ -58,12 +60,19 @@ func _run() -> void:
 		"apex_lagune", "tiefenrausch":
 			await _race(part)
 			await _reference_views(part)
+		"tiefenrausch_hitches":
+			_require(video.is_empty(), "Variable-step stress runs do not claim a fixed-rate video")
+			await _race("tiefenrausch", true)
 		"legacy":
 			for id: String in TRACKS.IDS:
 				if id not in COURSES.IDS:
 					await _race(id)
 		"states":
 			await _states()
+		"harbor":
+			await _harbor_fixtures()
+		"rivals":
+			await _rival_approaches()
 		_:
 			_require(false, "Unknown requested part " + part)
 	var report: Dictionary = {
@@ -73,6 +82,7 @@ func _run() -> void:
 		"project_default_rendering_method": ProjectSettings.get_setting("rendering/renderer/rendering_method"),
 		"rendering_driver": RenderingServer.get_current_rendering_driver_name(),
 		"adapter": RenderingServer.get_video_adapter_name(), "resolution": [1280, 720],
+		"display_server": DisplayServer.get_name(), "image_capture_available": DisplayServer.get_name() != "headless",
 		"graphics_profile": "high", "capture_camera": "gameplay chase; separately labelled reference and rival review views",
 		"input_source": "deterministic test driver; no human playtest",
 		"simulation_step_seconds": STEP, "video_fps": VIDEO_FPS,
@@ -109,10 +119,14 @@ func _start(id: String) -> void:
 		rival.set_process(false)
 	fixture_speed = -1.0
 	fixture_lane = INF
+	fixture_lane_switch_time = INF
+	fixture_lane_after = INF
 	fixture_ignore_shark = false
 	_seen_events = 0
 	frame_times.clear()
 	game._update_camera(STEP, true)
+	game._update_hud()
+	game._update_item_hud(0.0)
 	await _capture(id + "_start")
 
 
@@ -192,6 +206,8 @@ func _pilot() -> void:
 		desired = fixture_speed
 	if fixture_lane < INF:
 		target_lane = fixture_lane
+	if game.elapsed >= fixture_lane_switch_time and fixture_lane_after < INF:
+		target_lane = fixture_lane_after
 	var aim: Vector3 = world.position_at(d + look, target_lane)
 	var offset: Vector3 = aim - game.player.position
 	var heading: float = atan2(-offset.x, -offset.z)
@@ -205,7 +221,7 @@ func _pilot() -> void:
 	game.drifting = false
 
 
-func _race(id: String) -> void:
+func _race(id: String, recurrent_hitches: bool = false) -> void:
 	await _start(id)
 	var frame: int = 0
 	var path_metres: float = 0.0
@@ -214,7 +230,7 @@ func _race(id: String) -> void:
 	var sections_seen: Dictionary = {}
 	var maximum_progress: float = 0.0
 	while not game.finished and frame < MAX_RACE_STEPS:
-		_tick()
+		_tick(recurrent_hitches and frame % 17 == 8)
 		frame += 1
 		if int(game.reset_count) == previous_resets:
 			path_metres += game.player.position.distance_to(previous)
@@ -235,8 +251,15 @@ func _race(id: String) -> void:
 			print("[ReferenceRuntime] %s t=%.1f d=%.1f cp=%d speed=%.2f resets=%d" % [id, game.elapsed, game.distance, game.checkpoint_index, game.speed, game.reset_count])
 	_require(game.finished, id + ": complete two-lap race")
 	_require(int(game.checkpoint_index) == 16, id + ": all sixteen ordered gates")
+	if COURSES.has(id):
+		_require(game.reset_count == 0, id + ": clean whole race without an unscheduled rescue")
 	var report: Dictionary = {"track": id, "kind": "whole_race_input_only", "finished": game.finished,
+		"kart": game.selected_kart, "driver": game.selected_driver, "difficulty": game.difficulty,
+		"vehicle_factors": game.kart_factors.duplicate(true),
 		"simulated_seconds": game.elapsed, "steps": frame, "checkpoints": game.checkpoint_index,
+		"recurrent_hitch_seconds": 0.1 if recurrent_hitches else 0.0,
+		"hitch_step_interval": 17 if recurrent_hitches else 0,
+		"physics_owner": "same production controller and bounded internal substeps",
 		"resets": game.reset_count, "wall_contacts": game.wall_contacts, "real_movement_metres_excluding_rescues": path_metres,
 		"lap_coordinate_length": game.track_length, "maximum_progress": maximum_progress,
 		"loops_completed": game.loop_count, "sections": sections_seen, "rivals": [],
@@ -253,18 +276,32 @@ func _race(id: String) -> void:
 		report.measured_reference_mps = runtime.measured_normal_mps
 		report.measured_peak_mps = runtime.measured_peak_mps
 		report.measured_peak_ratio = runtime.measured_peak_ratio
+		report.speed_measurement = {"normal_samples": runtime._reference_samples,
+			"formula": "maximum real position displacement / simulation delta; peak / measured normal maximum",
+			"reference_conditions": "same vehicle and factors; ordinary road; no boost, hit, flight or rescue; near normal top speed; straight, near-level surface",
+			"peak_zone": RULES.data(game.world).get("speed_zone", {}).duplicate(true),
+			"excluded": "rescue, restore and flight displacement"}
+		_require(absf(float(runtime.measured_peak_ratio) - float(runtime.measured_peak_mps) / maxf(0.01, float(runtime.measured_normal_mps))) < 0.000001,
+			id + ": reported speed ratio equals the final measured numerator and denominator")
 		for index in range(game.opponents.size()):
 			var attempts: int = 0
+			var valid_landings: int = 0
 			for event: Dictionary in runtime.evidence:
 				if int(event.get("actor", -1)) == index and str(event.event) == "rival_spatial_takeoff":
 					attempts += 1
-			var passed_jumps: int = maxi(0, floori((game.opponent_distances[index] - float(RULES.data(game.world).precision_jump.gap_end) - 10.0) / game.track_length) + 1)
+				if int(event.get("actor", -1)) == index and str(event.event) == "rival_spatial_landing" and str(event.get("classification", "")) == PRECISION.LANDING_ZONE:
+					valid_landings += 1
+			var jump: Dictionary = RULES.data(game.world).precision_jump
+			var cleared_landing: float = float(jump.take_off) + float(jump.landing_max) + 2.0
+			var passed_jumps: int = maxi(0, floori((game.opponent_distances[index] - cleared_landing) / game.track_length) + 1)
 			report.rivals[index]["recorded_spatial_launches"] = attempts
+			report.rivals[index]["recorded_valid_landings"] = valid_landings
 			_require(attempts >= passed_jumps, id + ": rival %d physically launches on every completed jump passage" % index)
+			_require(valid_landings >= passed_jumps, id + ": rival %d reaches the landing deck on every completed jump passage" % index)
 		if id == "tiefenrausch":
 			_require(int(game.loop_count) >= 2, "Tiefenrausch: continuous loop on both laps")
 			_require(float(runtime.measured_normal_mps) > 1.0, "Tiefenrausch: measured ordinary reference speed")
-			_require(float(runtime.measured_peak_ratio) >= 4.90 and float(runtime.measured_peak_ratio) <= 5.12,
+			_require(float(runtime.measured_peak_ratio) >= 4.97 and float(runtime.measured_peak_ratio) <= 5.03,
 				"Tiefenrausch: actual movement reaches five times measured reference")
 	reports.append(report)
 	_write(output.path_join(id + "_race.json"), report)
@@ -359,6 +396,7 @@ func _states() -> void:
 	await _water_fixtures()
 	await _shark_fixtures()
 	await _rival_approaches()
+	await _harbor_fixtures()
 
 
 func _rival_approaches() -> void:
@@ -382,15 +420,48 @@ func _rival_approaches() -> void:
 		for index in range(game.opponents.size()):
 			var launches: int = 0
 			var outcomes: int = 0
+			var valid_landings: int = 0
 			for event: Dictionary in game.reference_runtime.evidence:
 				if int(event.get("actor", -1)) != index:
 					continue
 				launches += 1 if str(event.event) == "rival_spatial_takeoff" else 0
 				outcomes += 1 if str(event.event) in ["rival_spatial_landing", "shark_contact", "rival_spatial_reset"] else 0
+				if str(event.event) == "rival_spatial_landing" and str(event.get("classification", "")) == PRECISION.LANDING_ZONE:
+					valid_landings += 1
 			_require(launches > 0 and outcomes > 0, "%s: rival %d completes a physical jump attempt" % [id, index])
+			_require(valid_landings > 0, "%s: rival %d reaches the actual landing deck through its own approach" % [id, index])
 
 
-func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int = -1) -> void:
+func _harbor_fixtures() -> void:
+	var route_results: Array[Dictionary] = []
+	for fast: bool in [true, false]:
+		await _start("apex_lagune")
+		var fork: Dictionary = RULES.data(game.world).fork
+		var route_lane: float = float(fork.fast_lane if fast else fork.safe_lane)
+		_pose(float(fork.start) - 45.0, route_lane, 40.0)
+		fixture_lane = route_lane
+		var name: String = "harbor_inner_route" if fast else "harbor_outer_route"
+		await _fixture(name, 900, false, -1, float(fork.end) + 12.0)
+		_require(game.previous_road_distance >= float(fork.end) + 12.0, name + ": actual common exit reached")
+		_require(game.reset_count == 0 and game.wall_contacts == 0, name + ": clean complete route")
+		route_results.append({"route": "inner" if fast else "outer", "seconds": game.elapsed,
+			"lane": route_lane, "resets": game.reset_count, "wall_contacts": game.wall_contacts})
+	_require(float(route_results[0].seconds) + 0.05 < float(route_results[1].seconds),
+		"Harbor: clean inner route earns a measured time advantage at the same entry speed")
+	_write(output.path_join("harbor_route_comparison.json"), {"same_vehicle": "comet", "entry_mps": 40.0,
+		"common_start_lead_m": 45.0, "common_exit_after_m": 12.0, "actual_physics": true, "routes": route_results})
+	await _start("apex_lagune")
+	var fork: Dictionary = RULES.data(game.world).fork
+	_pose(float(fork.start) + 48.0, float(fork.fast_lane), 32.0)
+	fixture_lane = float(fork.safe_lane)
+	fixture_lane_switch_time = 1.2
+	fixture_lane_after = float(fork.fast_lane)
+	await _fixture("harbor_late_lane_change_contact", 300)
+	_require(_has_event("harbor_island_contact"), "Harbor: attempting to cross the physical island has an actual consequence")
+	_require(game.reset_count == 0 and game.speed > 10.0, "Harbor: contact permits controlled recovery on the original route")
+
+
+func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int = -1, stop_distance: float = INF) -> void:
 	if follow_rival >= 0:
 		_rival_review_camera(follow_rival)
 	await _capture(name + "_before")
@@ -402,8 +473,17 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 	var loop_samples: Array[Dictionary] = []
 	var loop_views: Dictionary = {}
 	var flight_view: bool = false
+	var actual_steps: int = 0
+	var path_metres: float = 0.0
+	var previous: Vector3 = game.player.position
+	var previous_resets: int = game.reset_count
 	for tick in range(steps):
 		_tick(hitch and tick == 12)
+		actual_steps += 1
+		if game.reset_count == previous_resets:
+			path_metres += game.player.position.distance_to(previous)
+		previous = game.player.position
+		previous_resets = game.reset_count
 		if follow_rival >= 0:
 			_rival_review_camera(follow_rival)
 		if tick % 4 == 0:
@@ -424,14 +504,18 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 		var events: Array = game.reference_runtime.evidence
 		for event_index in range(captured_events, events.size()):
 			var event: Dictionary = events[event_index]
-			if int(event.get("actor", -1)) == -1 and str(event.event) in ["shark_contact", "shark_safe_reset", "ring_pass", "spatial_landing", "water_contact", "loop_entry", "loop_exit"]:
+			if int(event.get("actor", -1)) == -1 and str(event.event) in ["shark_contact", "shark_safe_reset", "ring_pass", "spatial_landing", "water_contact", "loop_entry", "loop_exit", "harbor_island_contact"]:
 				await _capture(name + "_event_%03d_" % event_index + str(event.event))
 		captured_events = events.size()
 		if tick == midpoint:
 			await _capture(name + "_during")
+		if game.previous_road_distance >= stop_distance:
+			break
 	await _capture(name + "_after")
 	var report: Dictionary = {"name": name, "kind": "explicit_approach_fixture_then_physics",
 		"resets": game.reset_count, "loop_count": game.loop_count, "distance": game.distance,
+		"wall_contacts": game.wall_contacts, "actual_steps": actual_steps,
+		"real_movement_metres_excluding_rescues": path_metres,
 		"landing": game.last_precision_landing, "events": game.reference_runtime.evidence.duplicate(true),
 		"loop_samples": loop_samples, "clip_frames": clip_frames,
 		"camera": "rival review chase camera" if follow_rival >= 0 else "normal player race camera",
@@ -441,7 +525,8 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 		"classification": "explicit approach fixture then genuine input-controlled physics",
 		"camera": "rival review chase camera" if follow_rival >= 0 else "normal player race camera",
 		"scenario": name, "hitch_seconds": 0.1 if hitch else 0.0,
-		"nominal_seconds": float(steps) * STEP, "simulated_seconds": float(steps) * STEP + (0.1 - STEP if hitch else 0.0)})
+		"nominal_seconds": float(actual_steps) * STEP,
+		"simulated_seconds": float(actual_steps) * STEP + (0.1 - STEP if hitch and actual_steps > 12 else 0.0)})
 	reports.append(report)
 	_write(output.path_join(name + ".json"), report)
 

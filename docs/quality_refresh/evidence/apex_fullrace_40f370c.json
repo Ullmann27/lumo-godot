@@ -1,0 +1,213 @@
+{
+	"checkpoints": 16,
+	"device_performance": "NOT_MEASURED",
+	"events": [
+		{
+			"actor": 2,
+			"event": "water_contact",
+			"lane": 1,
+			"time": 28.2500000000031
+		},
+		{
+			"event": "spatial_takeoff",
+			"forecast": {
+				"classification": "ziel",
+				"lateral": -0.00518798828125,
+				"longitudinal": 3.18267822265625,
+				"position": "(769.7515, 5.035, -278.6544)",
+				"reachable": true,
+				"status": "passend",
+				"time": 1.27662731605155,
+				"velocity": "(38.52105, -14.6229, -0.005272)"
+			},
+			"origin": "(720.5745, 9.035, -278.6476)",
+			"time": 31.9166666666704,
+			"velocity": "(38.52105, 8.35639, -0.005272)"
+		},
+		{
+			"actor": -1,
+			"event": "ring_pass",
+			"time": 32.4888888888924
+		},
+		{
+			"actual_position": "(769.7479, 5.035, -278.6546)",
+			"classification": "ziel",
+			"event": "spatial_landing",
+			"launch_forecast": {
+				"classification": "ziel",
+				"lateral": -0.00518798828125,
+				"longitudinal": 3.18267822265625,
+				"position": "(769.7515, 5.035, -278.6544)",
+				"reachable": true,
+				"status": "passend",
+				"time": 1.27662731605155,
+				"velocity": "(38.52105, -14.6229, -0.005272)"
+			},
+			"time": 33.1944444444476
+		},
+		{
+			"actor": -1,
+			"event": "shark_bay_success",
+			"time": 33.1944444444476
+		},
+		{
+			"actor": 3,
+			"event": "water_contact",
+			"lane": 1,
+			"time": 100.305555555573
+		},
+		{
+			"event": "spatial_takeoff",
+			"forecast": {
+				"classification": "ziel",
+				"lateral": -0.000640869082417339,
+				"longitudinal": 3.23394775390625,
+				"position": "(769.8028, 5.035001, -278.6498)",
+				"reachable": true,
+				"status": "passend",
+				"time": 1.27711092297128,
+				"velocity": "(38.54659, -14.62607, -0.000847)"
+			},
+			"origin": "(720.5745, 9.035, -278.6487)",
+			"time": 107.700000000023,
+			"velocity": "(38.54659, 8.361929, -0.000847)"
+		},
+		{
+			"actor": -1,
+			"event": "ring_pass",
+			"time": 108.272222222246
+		},
+		{
+			"actual_position": "(769.8085, 5.035, -278.6487)",
+			"classification": "ziel",
+			"event": "spatial_landing",
+			"launch_forecast": {
+				"classification": "ziel",
+				"lateral": -0.000640869082417339,
+				"longitudinal": 3.23394775390625,
+				"position": "(769.8028, 5.035001, -278.6498)",
+				"reachable": true,
+				"status": "passend",
+				"time": 1.27711092297128,
+				"velocity": "(38.54659, -14.62607, -0.000847)"
+			},
+			"time": 108.977777777802
+		},
+		{
+			"actor": -1,
+			"event": "shark_bay_success",
+			"time": 108.977777777802
+		}
+	],
+	"finished": true,
+	"kind": "whole_race_input_only",
+	"lap_coordinate_length": 3559.43310546875,
+	"loops_completed": 0,
+	"maximum_progress": 7118.90826130765,
+	"measured_peak_mps": 0.0,
+	"measured_peak_ratio": 0.0,
+	"measured_reference_mps": 49.7915518283844,
+	"real_movement_metres_excluding_rescues": 7144.1669583465,
+	"resets": 0,
+	"rivals": [
+		{
+			"distance": 6762.73773276154,
+			"kart": "glider",
+			"loops": 0
+		},
+		{
+			"distance": 7160.84165847301,
+			"kart": "nala_comet",
+			"loops": 0
+		},
+		{
+			"distance": 6768.15691729592,
+			"kart": "noa_tide",
+			"loops": 0
+		},
+		{
+			"distance": 7208.99973795936,
+			"kart": "iva_aurora",
+			"loops": 0
+		},
+		{
+			"distance": 7166.69079590566,
+			"kart": "turbo",
+			"loops": 0
+		}
+	],
+	"script_step_ms": {
+		"max": 34.347,
+		"meaning": "CPU time for manually advanced scripted physics and vehicle animation; not rendering FPS",
+		"median": 7.423,
+		"p95": 11.764,
+		"samples": 9120
+	},
+	"sections": {
+		"bridge": {
+			"camera_position": "(267.4991, 15.47352, -38.10478)",
+			"elapsed": 20.0000000000018,
+			"road_distance": 816.594783371722,
+			"screenshot": "apex_lagune_bridge.png"
+		},
+		"coast": {
+			"camera_position": "(147.2096, 10.74369, -133.3684)",
+			"elapsed": 16.0000000000012,
+			"road_distance": 650.625163397228,
+			"screenshot": "apex_lagune_coast.png"
+		},
+		"double": {
+			"camera_position": "(116.4101, 10.66771, -50.966)",
+			"elapsed": 5.99999999999998,
+			"road_distance": 205.162538251316,
+			"screenshot": "apex_lagune_double.png"
+		},
+		"falls": {
+			"camera_position": "(568.6859, 14.56817, -586.5474)",
+			"elapsed": 49.999999999995,
+			"road_distance": 2265.86529062886,
+			"screenshot": "apex_lagune_falls.png"
+		},
+		"finish": {
+			"camera_position": "(-93.44136, 10.58811, -69.04332)",
+			"elapsed": 73.9999999999962,
+			"road_distance": 3443.6692280193,
+			"screenshot": "apex_lagune_finish.png"
+		},
+		"harbor": {
+			"camera_position": "(896.0717, 8.611949, -279.6622)",
+			"elapsed": 36.0000000000018,
+			"road_distance": 1578.56731423933,
+			"screenshot": "apex_lagune_harbor.png"
+		},
+		"shark": {
+			"camera_position": "(714.0952, 11.33478, -278.6472)",
+			"elapsed": 32.0000000000037,
+			"road_distance": 1394.97959462564,
+			"screenshot": "apex_lagune_shark.png"
+		},
+		"stadium": {
+			"camera_position": "(-11.1735, 14.92362, -586.7144)",
+			"elapsed": 61.9999999999892,
+			"road_distance": 2857.29583087761,
+			"screenshot": "apex_lagune_stadium.png"
+		},
+		"start": {
+			"camera_position": "(44.81166, 10.5501, 0.00014)",
+			"elapsed": 1.99999999999999,
+			"road_distance": 55.910909628903,
+			"screenshot": "apex_lagune_start.png"
+		},
+		"water": {
+			"camera_position": "(537.9114, 7.626602, -283.9446)",
+			"elapsed": 28.0000000000031,
+			"road_distance": 1220.47236268822,
+			"screenshot": "apex_lagune_water.png"
+		}
+	},
+	"simulated_seconds": 151.988888888947,
+	"static_memory_bytes": 168793192.0,
+	"steps": 9120,
+	"track": "apex_lagune",
+	"wall_contacts": 0
+}

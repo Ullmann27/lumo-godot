@@ -84,7 +84,7 @@ static func plan(world, node_markers: Array) -> Array:
 		var piece: Dictionary = resolve(world, marker)
 		if piece.is_empty():
 			continue
-		var span := Vector2(float(piece.start) - WARNING_LEAD_M, float(piece.end))
+		var span := Vector2(float(piece.start) - warning_lead_m(piece), float(piece.end))
 		var conflict: bool = false
 		var conflicting_range := Vector2.ZERO
 		for range_value in blocked:
@@ -179,28 +179,30 @@ static func blocked_ranges(world, include_authored_surfaces: bool = true) -> Arr
 	if include_authored_surfaces:
 		blocked.append_array(SURFACES.reserved_ranges(world))
 	for kicker in world.action.get("kickers", []):
-		blocked.append(Vector2(float(kicker.start) - WARNING_LEAD_M, float(kicker.take_off) + 34.0))
+		blocked.append(Vector2(float(kicker.start) - WARNING_LEAD_M,
+			float(kicker.get("landing_road_end", float(kicker.take_off) + 75.0))))
 	for key in ["pads", "dives", "edges"]:
 		for entry in world.action.get(key, []):
 			blocked.append(Vector2(float(entry.start), float(entry.end)))
 	for gate in world.action.get("gates", []):
 		blocked.append(Vector2(float(gate.distance) - 8.0, float(gate.distance) + 8.0))
 	for piece in pieces_of(world):
-		blocked.append(Vector2(float(piece.start) - WARNING_LEAD_M, float(piece.end)))
+		blocked.append(Vector2(float(piece.start) - warning_lead_m(piece), float(piece.end)))
 	return blocked
 
 
 ## First free start at or after wish (2 m steps) for a piece of this span
 ## (warning lead included); -1 when the lap has no room. Helps marker authors.
-static func free_distance(world, wish: float, span: float, avoid: Array = []) -> float:
+static func free_distance(world, wish: float, span: float, avoid: Array = [], warning_lead: float = -1.0) -> float:
 	var blocked: Array = blocked_ranges(world)
 	blocked.append_array(avoid)
 	var length: float = float(world.length)
-	var start: float = maxf(wish, WARNING_LEAD_M + 40.0)
+	var lead: float = warning_lead_m({}) if warning_lead < 0.0 else maxf(WARNING_LEAD_M, warning_lead)
+	var start: float = maxf(wish, lead + 40.0)
 	while start + span < length - 40.0:
 		var free: bool = true
 		for range_value in blocked:
-			if start - WARNING_LEAD_M < range_value.y + CLEARANCE and start + span > range_value.x - CLEARANCE:
+			if start - lead < range_value.y + CLEARANCE and start + span > range_value.x - CLEARANCE:
 				free = false
 				break
 		if free:
@@ -270,8 +272,8 @@ static func race_tick(game, delta: float) -> String:
 
 
 ## A warning is located by time to contact at the authored approach speed.
-## 32 m remains the short physical clearance used by the placement planner;
-## the earlier road-side sign does not introduce a second obstacle.
+## The same full approach is reserved during planning. A warning must not be
+## placed in the previous jump's airborne or landing corridor.
 static func warning_lead_m(piece: Dictionary) -> float:
 	var params: Dictionary = piece.get("params", {})
 	var speed: float = maxf(20.0, float(params.get("warning_speed_mps", 55.0)))

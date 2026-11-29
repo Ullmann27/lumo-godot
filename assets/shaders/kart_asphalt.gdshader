@@ -43,15 +43,15 @@ void fragment() {
 	// UV.x spans the road in metres; UV.y follows its centre line.
 	float grain_visibility = 1.0 - smoothstep(0.012, 0.035, max(fwidth(UV.x), fwidth(UV.y)));
 	float aggregate = mix(0.5, hash21(floor(UV * 26.0)), grain_visibility);
-	float coarse = hash21(floor(UV * 1.8));
+	float coarse = value_noise(UV * 1.8);
 	float tyre_offset = (abs(UV.x) - 2.4) * 1.1;
 	float rubber = exp(-tyre_offset * tyre_offset);
 	// Two world-scale procedural aggregates: broad repairs and fine gravel.
 	// The high-frequency layer fades with pixel footprint to avoid shimmer.
 	float pebble_footprint = max(fwidth(UV.x), fwidth(UV.y)) * 14.0;
 	float pebble_lod = 1.0 - smoothstep(0.28, 0.62, pebble_footprint);
-	float pebbles = hash21(floor(UV * 14.0 + vec2(3.7, 9.1))) - 0.5;
-	float repairs = hash21(floor(UV * 0.92 + vec2(13.0, 2.1))) - 0.5;
+	float pebbles = value_noise(UV * 14.0 + vec2(3.7, 9.1)) - 0.5;
+	float repairs = value_noise(UV * vec2(0.24, 0.18) + vec2(13.0, 2.1)) - 0.5;
 	float driven_lane = rubber * (0.86 + 0.14 * sin(UV.y * 0.17));
 	float lane_wear = 0.96 - rubber * mix(0.085, 0.115, sky_island_detail);
 	float joint_coverage = fwidth(UV.y) / 13.0;
@@ -65,12 +65,14 @@ void fragment() {
 	base = mix(base, base * (0.92 + wet_band * 0.12), cinematic_grade * road_gloss * 0.45);
 	// Keep the original color identity; make coarse aggregate and wheel polish
 	// legible on the chase camera without increasing vertex or draw-call count.
-	float grit_color = pebbles * pebble_lod * 0.21 + repairs * 0.18 - driven_lane * 0.045;
+	float grit_color = pebbles * pebble_lod * 0.08 + repairs * 0.045 - driven_lane * 0.035;
 	base *= 1.0 + surface_grit * grit_color;
-	float original_roughness = mix(mix(0.90, 0.43, night_course), 0.22, cinematic_grade * road_gloss * 0.76);
-	float roughness = clamp(original_roughness + surface_grit * (pebbles * pebble_lod * 0.11 + repairs * 0.09 - driven_lane * 0.035), 0.18, 0.94);
-	float metallic = mix(night_course * 0.18, 0.26, cinematic_grade * road_gloss * 0.30);
-	float specular = mix(0.42, 0.82, cinematic_grade * road_gloss);
+	// Asphalt stays a rough dielectric. Gloss belongs to the authored damp
+	// layer below; a dry roadway must not acquire its colour from the sky.
+	float original_roughness = mix(mix(0.90, 0.70, night_course), 0.76, cinematic_grade * road_gloss * 0.30);
+	float roughness = clamp(original_roughness + surface_grit * (pebbles * pebble_lod * 0.05 + repairs * 0.03 - driven_lane * 0.025), 0.62, 0.94);
+	float metallic = 0.0;
+	float specular = mix(0.32, 0.44, night_course);
 	vec3 emission = edge_glow_color.rgb * edge_band * edge_energy * cinematic_grade;
 	if (surface_style != 0) {
 		// Themed surfaces own their colour; fine sparkle and specks follow the
@@ -96,19 +98,22 @@ void fragment() {
 			themed = mix(themed, leaf_colour, leaf * 0.75);
 			themed_roughness = 0.93;
 		} else if (surface_style == 2) {
-			// Large pavers in offset rows; a few slabs carry the course accent.
-			vec2 grid = vec2(UV.x / 1.35, UV.y / 1.9);
+			// Real metre-scale paving with narrow, quiet joints. Fade unresolved
+			// joint lines instead of turning distant roads into a dark checkerboard.
+			vec2 grid = vec2(UV.x / 0.78, UV.y / 1.12);
 			grid.x += 0.5 * mod(floor(grid.y), 2.0);
 			vec2 slab = floor(grid);
 			vec2 inside = fract(grid);
 			float tone = hash21(slab);
-			float to_joint = min(min(inside.x, 1.0 - inside.x) * 1.35, min(inside.y, 1.0 - inside.y) * 1.9);
-			float joint_width = 0.05 + max(fwidth(UV.x), fwidth(UV.y)) * 1.5;
-			float slab_joint = 1.0 - smoothstep(0.015, joint_width, to_joint);
-			themed = road_tint.rgb * (0.82 + tone * 0.26 + value_noise(UV * 2.0) * 0.08);
-			themed = mix(themed, detail_tint.rgb, smoothstep(0.90, 1.0, tone) * 0.40);
-			themed = mix(themed, road_tint.rgb * 0.40, slab_joint * 0.85) * (1.0 - rut * 0.07);
-			themed_roughness = 0.80;
+			float to_joint = min(min(inside.x, 1.0 - inside.x) * 0.78, min(inside.y, 1.0 - inside.y) * 1.12);
+			float footprint = max(fwidth(UV.x), fwidth(UV.y));
+			float joint_width = 0.010 + footprint * 0.65;
+			float joint_visibility = 1.0 - smoothstep(0.06, 0.20, footprint);
+			float slab_joint = (1.0 - smoothstep(0.003, joint_width, to_joint)) * joint_visibility;
+			themed = road_tint.rgb * (0.94 + tone * 0.10 + value_noise(UV * 4.0) * 0.04);
+			themed = mix(themed, detail_tint.rgb, smoothstep(0.94, 1.0, tone) * 0.18);
+			themed = mix(themed, road_tint.rgb * 0.78, slab_joint * 0.65) * (1.0 - rut * 0.045);
+			themed_roughness = 0.87;
 		} else if (surface_style == 3) {
 			// Wind-rippled packed sand with darker tyre tracks.
 			float ripple = 0.5 + 0.5 * sin(UV.y * 2.2 + UV.x * 0.6 + value_noise(UV * 0.35) * 4.0);
@@ -119,7 +124,7 @@ void fragment() {
 			// Packed snow, tyre grooves and glossy blue ice sheets.
 			float ice = authored_ice_only ? 0.0 : smoothstep(0.56, 0.74, value_noise(UV * 0.28 + vec2(7.3, 1.9)));
 			float groove = rut * (0.6 + 0.4 * sin(UV.x * 18.0));
-			themed = road_tint.rgb * (0.90 + broad * 0.12) * (1.0 - groove * 0.11);
+			themed = road_tint.rgb * (0.86 + broad * 0.09) * (1.0 - groove * 0.11);
 			themed = mix(themed, detail_tint.rgb, ice * 0.58);
 			float sparkle = step(0.992, hash21(floor(UV * 22.0))) * fine_detail;
 			themed_emission = vec3(0.55, 0.62, 0.70) * sparkle;
@@ -133,7 +138,7 @@ void fragment() {
 			themed = road_tint.rgb * (0.84 + value_noise(UV * 2.2) * 0.26);
 			themed = mix(themed, themed * 0.55, halo * 0.5);
 			float breathe = 0.72 + 0.28 * sin(TIME * 1.3 + UV.y * 0.21);
-			themed_emission = detail_tint.rgb * (crack * 1.5 + halo * 0.22) * breathe;
+			themed_emission = detail_tint.rgb * (crack * 0.65 + halo * 0.08) * breathe;
 			themed_roughness = 0.72;
 		} else if (surface_style == 6) {
 			// Dark glass over a drifting nebula with twinkling stars.
@@ -146,23 +151,24 @@ void fragment() {
 			float star = step(0.90, hash21(star_cell)) * star_shape * fine_detail;
 			float twinkle = 0.55 + 0.45 * sin(TIME * 3.0 + hash21(star_cell + 3.0) * 40.0);
 			float runway = 1.0 - smoothstep(0.03, 0.09, abs(fract(UV.y / 9.0 - TIME * 0.2) - 0.5));
-			themed_emission = detail_tint.rgb * (star * twinkle * 1.6 + runway * 0.30 * step(abs(UV.x), 4.9));
-			themed_roughness = 0.26;
-			themed_metallic = 0.30;
+			themed_emission = detail_tint.rgb * (star * twinkle * 0.65 + runway * 0.12 * step(abs(UV.x), 4.9));
+			themed_roughness = 0.48;
+			themed_metallic = 0.08;
 		} else {
 			// Clean laboratory tiles with one coloured guide lane per side.
-			vec2 grid = UV / 1.35;
+			vec2 grid = UV / 0.75;
 			vec2 inside = fract(grid);
 			float tone = hash21(floor(grid));
-			float to_joint = min(min(inside.x, 1.0 - inside.x), min(inside.y, 1.0 - inside.y)) * 1.35;
-			float joint_width = 0.03 + max(fwidth(UV.x), fwidth(UV.y)) * 1.5;
-			float tile_joint = 1.0 - smoothstep(0.008, joint_width, to_joint);
+			float to_joint = min(min(inside.x, 1.0 - inside.x), min(inside.y, 1.0 - inside.y)) * 0.75;
+			float footprint = max(fwidth(UV.x), fwidth(UV.y));
+			float joint_width = 0.005 + footprint * 0.6;
+			float tile_joint = (1.0 - smoothstep(0.002, joint_width, to_joint)) * (1.0 - smoothstep(0.05, 0.18, footprint));
 			themed = road_tint.rgb * (0.93 + tone * 0.08);
 			themed = mix(themed, detail_tint.rgb, smoothstep(0.93, 1.0, tone) * 0.45);
 			float guide = 1.0 - smoothstep(0.20, 0.27, abs(abs(UV.x) - 4.15));
 			themed = mix(themed, detail_tint.rgb, guide * 0.85);
-			themed = mix(themed, road_tint.rgb * 0.55, tile_joint * 0.7) * (1.0 - rut * 0.05);
-			themed_roughness = 0.50;
+			themed = mix(themed, road_tint.rgb * 0.80, tile_joint * 0.5) * (1.0 - rut * 0.05);
+			themed_roughness = 0.64;
 		}
 		base = themed;
 		roughness = themed_roughness;
@@ -182,7 +188,7 @@ void fragment() {
 		float hx = value_noise(p + vec2(e, 0.0)) * 0.6 + value_noise((p + vec2(e, 0.0)) * 2.3) * 0.4;
 		float hy = value_noise(p + vec2(0.0, e)) * 0.6 + value_noise((p + vec2(0.0, e)) * 2.3) * 0.4;
 		float relief = (surface_style == 0 ? 1.0 : 0.7) * road_detail * near_fade;
-		vec3 bump = normalize(vec3((h0 - hx) * 2.2 * relief, (h0 - hy) * 2.2 * relief, 1.0));
+		vec3 bump = normalize(vec3((h0 - hx) * 1.1 * relief, (h0 - hy) * 1.1 * relief, 1.0));
 		// Risse mit dunklem Bitumen-Verguss (nur Asphalt und Steinplatten)
 		float crack_field = abs(value_noise(UV * vec2(0.55, 0.35) + vec2(11.0, 3.0)) - 0.5);
 		float crack = (1.0 - smoothstep(0.004, 0.016 + footprint * 0.6, crack_field))

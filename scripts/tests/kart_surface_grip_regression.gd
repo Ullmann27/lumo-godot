@@ -12,10 +12,18 @@ var report: Dictionary = {"status": "PHYSICS_RULES_ONLY_NOT_A_DRIVE", "played_la
 class ContactWorld extends Node:
 	var track_id: String = "winter_sprint"
 	var low_detail: bool = false
+	var jump: Dictionary = {"take_off": 842.0, "gap_end": 850.0}
 
 
 func _initialize() -> void:
 	var world := ContactWorld.new()
+	SURFACES.prepare(world)
+	_check(world.jump.is_empty(), "winter replaces its generic template gap")
+	world.track_id = "crystal_canyon"
+	world.jump = {"take_off": 842.0, "gap_end": 850.0}
+	SURFACES.prepare(world)
+	_check(world.jump.size() == 2, "other courses retain their authored expansion gap")
+	world.track_id = "winter_sprint"
 	var markers: Array = SURFACES.authored_markers(world)
 	_check(markers.size() == 1, "winter has one authored lane decision")
 	var marker: Dictionary = markers[0]
