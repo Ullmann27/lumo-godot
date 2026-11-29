@@ -130,6 +130,8 @@ func bind_visual(vehicle: Node3D, adapter) -> bool:
 		_sprung_body = vehicle.production_vehicle.sprung_node() as Node3D
 		if is_instance_valid(_sprung_body):
 			_body_frame = kart.global_transform.affine_inverse() * _sprung_body.global_transform
+	if not adapter.bind_production_controls():
+		return false
 	return true
 
 

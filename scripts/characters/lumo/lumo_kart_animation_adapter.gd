@@ -2,6 +2,8 @@ extends Node3D
 ## VISUAL adapter driven by the vehicle's existing motion and race state.
 ## It never writes speed, steering, collision, laps, rewards, saves or physics.
 const ACTOR = preload("res://scripts/characters/lumo/lumo_rigged_actor.gd")
+const CONTROL_FIT = preload("res://scripts/games/kart_lumo_control_fit.gd")
+var control_fit: RefCounted
 const VISUAL_TICK_SECONDS := 1.0 / 30.0
 const MAX_VISUAL_STEP_SECONDS := 0.10
 const TICK_EPSILON_SECONDS := 0.000000001
@@ -72,6 +74,24 @@ func bind_visual(review_kart: Node3D) -> bool:
 	return true
 
 
+func bind_production_controls() -> bool:
+	if actor == null or not is_instance_valid(kart):
+		return false
+	# Called by the seat owner after placement and pedal fitting. The new
+	# chassis is still at its neutral steering angle, so seed one measured
+	# original seated pose before the bounded arm owner takes over.
+	var wheel: Node3D = kart.get("steering_wheel")
+	var grips: Array = kart.get("wheel_rest_grips")
+	for side: int in range(2):
+		var target: Vector3 = actor.skeleton.to_local(wheel.to_global(grips[side]))
+		_solve_authored_hand("L" if side == 0 else "R", target)
+	var candidate: RefCounted = CONTROL_FIT.new()
+	if not candidate.bind(kart, self):
+		return false
+	control_fit = candidate
+	return true
+
+
 func release_for_rebuild() -> void:
 	# The adapter itself is a lightweight owner, but the rig beneath it contains
 	# MeshInstance3D/material RIDs. Detach that render tree so the owner can be
@@ -84,6 +104,7 @@ func release_for_rebuild() -> void:
 		actor.queue_free()
 	actor = null
 	_seated_leg_rotations.clear()
+	control_fit = null
 
 
 func _behavior_finished(behavior: String) -> void:
@@ -353,6 +374,12 @@ func _curl_fingers() -> void:
 
 
 func _solve_hand(side: String, target: Vector3) -> float:
+	if control_fit != null and control_fit.is_usable():
+		return control_fit.solve(0 if side == "L" else 1, target)
+	return _solve_authored_hand(side, target)
+
+
+func _solve_authored_hand(side: String, target: Vector3) -> float:
 	var skeleton: Skeleton3D = actor.skeleton
 	var end: int = skeleton.find_bone("Hand." + side)
 	# Most poses converge early; near-full extension needs more iterations

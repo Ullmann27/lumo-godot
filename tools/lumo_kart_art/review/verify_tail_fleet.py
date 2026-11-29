@@ -177,6 +177,9 @@ def run(samples_path: Path, output_path: Path, require_body_clearance: bool = Fa
         body_bounds = point_bounds([skin[index] for index in body_vertices]) if require_body_clearance else None
         body_parts = Counter()
         body_contained = Counter()
+        body_hit_bones = {}
+        body_inside_bones = {}
+        body_contact_examples = {}
         selected_hulls = 0
         parts = Counter()
         contained = Counter()
@@ -196,11 +199,22 @@ def run(samples_path: Path, output_path: Path, require_body_clearance: bool = Fa
             obstacle = BVHTree.FromPolygons(points, faces, all_triangles=True)
             permitted_hand_contact = "/SteeringWheel/" in piece["node"]
             tested_body = wheel_body if permitted_hand_contact else complete_body
+            tested_body_faces = wheel_body_faces if permitted_hand_contact else complete_body_faces
             tested_body_vertices = wheel_body_vertices if permitted_hand_contact else body_vertices
             if check_body:
                 body_hits = obstacle.overlap(tested_body)
                 if body_hits:
                     body_parts[piece["node"]] += len(body_hits)
+                    hit_face_ids = {pair[1] for pair in body_hits}
+                    body_hit_bones[piece["node"]] = dict(Counter(
+                        weights[index]["dominant_bone"] for face in hit_face_ids
+                        for index in tested_body_faces[face]))
+                    body_contact_examples[piece["node"]] = [
+                        {"driver_indices": list(tested_body_faces[b]),
+                         "driver_positions": [list(skin[index]) for index in tested_body_faces[b]],
+                         "driver_bones": [weights[index]["dominant_bone"] for index in tested_body_faces[b]],
+                         "vehicle_positions": [list(points[index]) for index in faces[a]]}
+                        for a, b in body_hits[:6]]
             hits = obstacle.overlap(tail)
             if hits:
                 parts[piece["node"]] += len(hits)
@@ -222,9 +236,12 @@ def run(samples_path: Path, output_path: Path, require_body_clearance: bool = Fa
                 inside = sum(strictly_inside(skin[index], solid, shell_bounds) for index in candidates)
                 if inside:
                     contained[piece["node"]] += inside
-                body_inside = sum(strictly_inside(skin[index], solid, shell_bounds) for index in body_candidates)
-                if body_inside:
-                    body_contained[piece["node"]] += body_inside
+                body_inside_ids = [index for index in body_candidates if strictly_inside(skin[index], solid, shell_bounds)]
+                if body_inside_ids:
+                    body_contained[piece["node"]] += len(body_inside_ids)
+                    counter = Counter(body_inside_bones.get(piece["node"], {}))
+                    counter.update(weights[index]["dominant_bone"] for index in body_inside_ids)
+                    body_inside_bones[piece["node"]] = dict(counter)
         free_hits = [(a, b) for a, b in body.overlap(tail) if b in free_tail_faces]
         if require_body_clearance and selected_hulls == 0:
             failures.append(sample["key"] + ": no actual selected production hull was captured")
@@ -244,7 +261,9 @@ def run(samples_path: Path, output_path: Path, require_body_clearance: bool = Fa
                   "free_tail_body_intersections": len(free_hits), "minimum_sampled_vertex_gap_m": minimum_gap,
                   "full_body_clearance_checked": require_body_clearance, "body_vehicle_intersections": sum(body_parts.values()),
                   "body_vehicle_parts": dict(body_parts), "contained_body_vertices": sum(body_contained.values()),
-                  "containing_body_parts": dict(body_contained), "selected_production_hulls": selected_hulls}
+                  "containing_body_parts": dict(body_contained), "selected_production_hulls": selected_hulls,
+                  "body_hit_bones": body_hit_bones, "body_inside_bones": body_inside_bones,
+                  "body_contact_examples": body_contact_examples}
         results.append(result)
         print(json.dumps({"key": sample["key"], "vehicle_intersections": sum(parts.values()),
                           "contained_vertices": sum(contained.values()), "free_tail_body": len(free_hits),
