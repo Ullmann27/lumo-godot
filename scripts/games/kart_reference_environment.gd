@@ -341,6 +341,8 @@ static func _water(world, center: Vector3, size: Vector2, label: String) -> void
 	material.shader = WATER
 	material.set_shader_parameter("deep_water", Color("07577f"))
 	material.set_shader_parameter("shallow_water", Color("13a5bb"))
+	material.set_shader_parameter("open_sea", str(world.track_id) == "apex_lagune")
+	node.set_meta("reference_water_surface", "open_sea" if str(world.track_id) == "apex_lagune" else "quiet_mine_water")
 	node.material_override = material
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	world.add_child(node)

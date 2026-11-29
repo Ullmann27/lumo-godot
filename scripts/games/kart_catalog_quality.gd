@@ -2,6 +2,7 @@ extends RefCounted
 ## Individual roadside art pass for the eighteen pre-existing catalogue worlds.
 ## Runs once immediately before World flushes its instance batches. It never
 ## changes physics, hidden event timing, saved IDs, hazards or a route's identity.
+const GROUNDING = preload("res://scripts/games/kart_catalog_pavilion_grounding.gd")
 const META: StringName = &"catalog_quality_pass"
 const REVISION: String = "20261129-art1"
 const PROFILES: Dictionary = {
@@ -29,6 +30,10 @@ const PROFILES: Dictionary = {
 static func decorate(world) -> void:
 	if world.has_meta(META) or not PROFILES.has(str(world.track_id)):
 		return
+	# Material-only instance flushes are valid before World builds its route.
+	# Do not mark this pass complete: a later real build still needs its sites.
+	if world.curve == null or world.curve.get_point_count() < 2 or float(world.length) <= 0.0:
+		return
 	var profile: Dictionary = PROFILES[str(world.track_id)]
 	var report: Dictionary = {"revision": REVISION, "name": profile.name, "theme": profile.theme,
 		"sites": [], "skipped": [], "physics_changed": false, "runtime_acceptance": "offen"}
@@ -36,6 +41,14 @@ static func decorate(world) -> void:
 	if bool(world._only_geometry):
 		report.geometry_only = true
 		return
+	var grounding: Dictionary = {}
+	if str(world.track_id) == "sonnenhafen":
+		grounding = GROUNDING.prepare(world)
+		if grounding.has("error"):
+			push_error(str(grounding.error))
+			return
+		report["grounding_revision"] = GROUNDING.REVISION
+		report["existing_architecture_checked"] = grounding.existing_architecture
 	var before: int = int(world.decoration_count)
 	for index in range(profile.sites.size()):
 		var d: float = float(profile.sites[index]) * float(world.length)
@@ -49,8 +62,17 @@ static func decorate(world) -> void:
 					continue
 				var basis: Basis = world.frame(along)
 				basis = Basis.looking_at(Vector3(-basis.z.x, 0, -basis.z.z).normalized(), Vector3.UP)
-				_install(world, at, basis, profile, index)
-				report.sites.append({"distance": along, "position": at, "side": side})
+				var support: Dictionary = {}
+				if not grounding.is_empty():
+					support = GROUNDING.placement(world, grounding, at, basis)
+					if not bool(support.valid):
+						continue
+					at = support.at
+				_install(world, at, basis, profile, index, support)
+				var site: Dictionary = {"distance": along, "position": at, "side": side}
+				if not support.is_empty():
+					site["grounding"] = support
+				report.sites.append(site)
 				placed = true
 				break
 			if placed:
@@ -97,15 +119,19 @@ static func _beam(world, origin: Vector3, basis: Basis, a: Vector3, b: Vector3, 
 	world._beam(origin + basis * a, origin + basis * b, width, color)
 
 
-static func _install(world, at: Vector3, basis: Basis, profile: Dictionary, index: int) -> void:
+static func _install(world, at: Vector3, basis: Basis, profile: Dictionary, index: int,
+		grounding: Dictionary = {}) -> void:
 	var main: Color = profile.color
 	var accent: Color = profile.accent
 	var theme: String = str(profile.theme)
 	match theme:
 		"harbor":
+			if not grounding.is_empty():
+				GROUNDING.build_supports(world, grounding)
 			_put(world, "box", at, basis, Vector3(0, -0.5, 0), Vector3(14, 1, 12), main)
-			for x in [-5.0, 5.0]:
-				_put(world, "cylinder", at, basis, Vector3(x, 3.0, 0), Vector3(0.18, 6, 0.18), Color("ddd9c8"))
+			for x: float in [-5.5, 5.5]:
+				for z: float in [-4.5, 4.5]:
+					_put(world, "cylinder", at, basis, Vector3(x, 3.0, z), Vector3(0.28, 6, 0.28), Color("ddd9c8"))
 			_put(world, "roof", at, basis, Vector3(0, 6.5, 0), Vector3(14, 2, 10), accent)
 			for i in range(4):
 				_put(world, "box", at, basis, Vector3(-4.5 + i * 3.0, 1.2, 0), Vector3(2, 0.25, 2), Color("e8dbb9"))

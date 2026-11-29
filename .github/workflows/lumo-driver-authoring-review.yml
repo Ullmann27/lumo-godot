@@ -41,12 +41,16 @@ jobs:
         run: |
           python3 -m py_compile \
             tools/quality_refresh/run_driver_authoring.py \
+            tools/quality_refresh/assemble_driver_fleet.py \
+            tools/quality_refresh/test_driver_fleet_handoff.py \
             tools/lumo_kart_art/review/build_driver_clearance_spec.py \
             tools/lumo_kart_art/review/build_tail_passage.py \
             tools/lumo_kart_art/review/build_driver_lod_family.py \
             tools/lumo_kart_art/review/gltf_mesh_geometry.py \
             tools/lumo_kart_art/review/verify_tail_passage_export.py \
             tools/lumo_kart_art/review/verify_tail_fleet.py \
+            tools/lumo_kart_art/review/verify_imported_driver_surfaces.py \
+            tools/lumo_kart_art/review/test_imported_driver_surfaces.py \
             tools/lumo_kart_art/review/test_tail_fleet_geometry.py \
             tools/lumo_kart_art/review/test_driver_support_geometry.py \
             tools/lumo_kart_art/review/test_driver_operand_union.py
@@ -85,6 +89,11 @@ jobs:
           python3 tools/quality_refresh/run_driver_authoring.py "${donor_args[@]}" \
             --designs="$DRIVER_DESIGNS" --repository Ullmann27/lumo-godot \
             --output "$GITHUB_WORKSPACE/quality-proof/driver-authoring"
+      - name: Check complete actual platform handoffs and rejection of corrupt inputs
+        if: env.DRIVER_CURRENT_OPERANDS == '1'
+        run: |
+          python3 tools/quality_refresh/test_driver_fleet_handoff.py \
+            --group "$GITHUB_WORKSPACE/quality-proof/driver-authoring"
       - name: Preserve source provenance, candidates, failures and actual views
         if: always()
         uses: actions/upload-artifact@v4
