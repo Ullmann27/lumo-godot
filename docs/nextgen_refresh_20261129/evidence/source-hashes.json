@@ -1,0 +1,63 @@
+{
+  "base_commit": "76e9da9c572ddfdb050a7e5f7da3479cf8086515",
+  "date": "2026-11-29",
+  "engine_tested": "4.6.3.stable.official.7d41c59c4",
+  "scope": "Working tree candidate and audit evidence. No GPU/Godot render acceptance; no APK acceptance.",
+  "files": [
+    {
+      "path": "scripts/games/kart_meshy_material.gd",
+      "bytes": 2156,
+      "sha256": "a418afee73eb3b2ffedd8ae2c75faec34c6a6de5f18ea2f7fbd61e37afdb4d12"
+    },
+    {
+      "path": "scripts/games/kart_production_vehicle.gd",
+      "bytes": 28116,
+      "sha256": "3b8495b3f08a393e081201585ec663ddc72a5a486f484dea753102cec9e5d9a6"
+    },
+    {
+      "path": "assets/shaders/kart_meshy_paint.gdshader",
+      "bytes": 2111,
+      "sha256": "ac6a787b825f8dd552d65922b7e2d7d8ec540b96f415e036cc3aba72a57ee0e3"
+    },
+    {
+      "path": "scripts/tests/kart_meshy_material_regression.gd",
+      "bytes": 6036,
+      "sha256": "8491fb6e88ada795a81a3939103e65fa9bbeb0259983c7a3cb9e9e194134c84f"
+    },
+    {
+      "path": "scripts/tests/kart_meshy_material_capture.gd",
+      "bytes": 6654,
+      "sha256": "e4192acfd3adeb35754608566730b91a30cc6ab3c1cb2879868e1f35f48c9368"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/KART_GAMES_PRODUCTION.md",
+      "bytes": 54536,
+      "sha256": "e19669048a8d6a0012cd13e0f3db39cd77f9d7b5c0de2be84e3711325c52598f"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/meshy-source-audit.json",
+      "bytes": 1788,
+      "sha256": "26ce66895c714cf0d40d3f3922386ac60f642751fd3c68c640947593ec1c92c4"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/material-regression-godot-4.6.3.log",
+      "bytes": 157,
+      "sha256": "02f3c6a9cfbeb37f7e25f7b32053362fd3a858dfa4b8e7ab922f454ca4d29c5f"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/renderer-status.md",
+      "bytes": 2948,
+      "sha256": "986b5dbbacaf81f2ba19dae73d3aeb565c022d4d429a9edfcc2a7064ad76a8b1"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/comet-original-blender-cpu.png",
+      "bytes": 1283921,
+      "sha256": "252c093765da1e6402365018e0b954f80a17f55218da3450472f2bc40ac1d168"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/comet-original-blender-cpu.py",
+      "bytes": 3683,
+      "sha256": "6750dc89a0e3f46427b1a5304cb8a16a432090831794de765a80a0bb1b952195"
+    }
+  ]
+}

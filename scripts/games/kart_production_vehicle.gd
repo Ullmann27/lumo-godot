@@ -35,7 +35,7 @@ const MODEL_DIRECTORY := "res://assets/kart/production/karts/"
 const SHELL_DIRECTORY := "res://assets/kart/production/fleet/"
 const MESHY_SHELL_DIRECTORY := "res://assets/kart/production/meshy/"
 const MESHY_CLOSE_MARGIN := Vector3(0.96, 0.96, 0.96)
-const MESHY_PAINT = preload("res://assets/shaders/kart_meshy_paint.gdshader")
+const MESHY_MATERIAL = preload("res://scripts/games/kart_meshy_material.gd")
 const LOD_HYSTERESIS := 2.0
 ## Lackart (matt/metallic/perlmutt), Startnummer und Fantasie-Aufkleber je Kart-Design.
 const FINISH = preload("res://scripts/games/kart_vehicle_finish.gd")
@@ -355,21 +355,13 @@ func _install_meshy_close_shell(shell: Node3D, target_mesh: MeshInstance3D) -> b
 func _apply_meshy_paint(look: Dictionary, stock: Dictionary) -> void:
 	var factory: Color = stock.get("paint", Color.WHITE)
 	var selected: Color = look.get("paint", factory)
-	if selected.is_equal_approx(factory):
-		return
-	# The imported body carries its details in one baked texture. An instance
-	# override keeps the original GLB and leaves other karts' materials alone.
+	# Apply the same restrained finish to factory and custom paint. The original
+	# factory albedo stays exact; rich PBR materials are retained by the adapter.
 	for surface in range(meshy_close_mesh.mesh.get_surface_count()):
 		var original := meshy_close_mesh.mesh.surface_get_material(surface) as StandardMaterial3D
-		if original == null or original.albedo_texture == null:
-			continue
-		var paint := ShaderMaterial.new()
-		paint.shader = MESHY_PAINT
-		paint.set_shader_parameter("original_albedo", original.albedo_texture)
-		paint.set_shader_parameter("factory_paint", factory)
-		paint.set_shader_parameter("selected_paint", selected)
-		paint.set_shader_parameter("factory_roughness", original.roughness)
-		meshy_close_mesh.set_surface_override_material(surface, paint)
+		var paint: Material = MESHY_MATERIAL.create(original, factory, selected)
+		if paint != null:
+			meshy_close_mesh.set_surface_override_material(surface, paint)
 
 
 static func _relative_transform(node: Node3D, parent: Node3D) -> Transform3D:
