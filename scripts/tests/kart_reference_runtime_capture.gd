@@ -179,6 +179,8 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 	section_timing.begin(RULES.data(game.world).get("sections", []), float(game.track_length), float(game.distance), float(game.elapsed))
 	var catalog_plan: Dictionary = CATALOG_REVIEW.plan(game.world)
 	var catalog_views: Dictionary = {}
+	var exterior_plan: Array = game.world.get_meta(&"reference_mountain_exterior", {}).get("review_views", [])
+	var exterior_views: Dictionary = {}
 	for detail: String in catalog_plan.errors:
 		_require(false, id + ": catalog review plan: " + detail)
 	var frame: int = 0
@@ -209,6 +211,21 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 				observed["classification"] = "actual first forward passage; unchanged gameplay chase camera"
 				await _capture(str(view.screenshot_stem))
 				catalog_views[view.key] = observed
+		for view: Dictionary in exterior_plan:
+			if not exterior_views.has(view.key) and CATALOG_REVIEW.crossed(view,
+					before_progress, float(game.distance), float(game.track_length),
+					before_resets == int(game.reset_count)):
+				var observed: Dictionary = view.duplicate(true)
+				observed["actual_road_distance"] = float(game.previous_road_distance)
+				observed["actual_unwrapped_distance"] = float(game.distance)
+				observed["simulated_elapsed"] = float(game.elapsed)
+				observed["resets"] = int(game.reset_count)
+				observed["camera_transform"] = game.camera.global_transform
+				observed["screenshot"] = str(view.key) + ".png"
+				observed["framebuffer_available"] = DisplayServer.get_name() != "headless"
+				observed["classification"] = "actual first forward passage; unchanged gameplay chase camera"
+				await _capture(str(view.key))
+				exterior_views[view.key] = observed
 		if int(game.reset_count) == previous_resets:
 			path_metres += game.player.position.distance_to(previous)
 		previous_resets = int(game.reset_count)
@@ -228,6 +245,8 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 			print("[ReferenceRuntime] %s t=%.1f d=%.1f cp=%d speed=%.2f resets=%d" % [id, game.elapsed, game.distance, game.checkpoint_index, game.speed, game.reset_count])
 	if bool(catalog_plan.supported):
 		_require(catalog_views.size() == 2, id + ": both actual catalog review passages reached")
+	if not exterior_plan.is_empty():
+		_require(exterior_views.size() == exterior_plan.size(), id + ": all authored mountain exterior views reached in the actual first lap")
 	_require(game.finished, id + ": complete two-lap race")
 	_require(int(game.checkpoint_index) == 16, id + ": all sixteen ordered gates")
 	if COURSES.has(id):
@@ -244,6 +263,7 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		"loops_completed": game.loop_count, "sections": sections_seen, "rivals": [],
 		"section_timing": section_timing.report(), "track_revision": str(RULES.data(game.world).get("revision", "not_reference_course")),
 		"catalog_review_plan": catalog_plan, "catalog_views": catalog_views,
+		"mountain_exterior_review_plan": exterior_plan, "mountain_exterior_views": exterior_views,
 		"static_memory_bytes": Performance.get_monitor(Performance.MEMORY_STATIC),
 		"script_step_ms": _timing_summary(), "device_performance": "NOT_MEASURED"}
 	for index in range(game.opponents.size()):

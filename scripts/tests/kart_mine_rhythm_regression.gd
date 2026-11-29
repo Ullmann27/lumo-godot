@@ -3,6 +3,7 @@ extends SceneTree
 const COURSES = preload("res://scripts/games/kart_reference_courses.gd")
 const WORLD = preload("res://scripts/games/kart_world.gd")
 const LOOP = preload("res://scripts/games/kart_physical_loop.gd")
+const METRICS = preload("res://scripts/tests/kart_curve_review_metrics.gd")
 const BASELINE = "res://docs/quality_refresh/evidence/mine_r2_geometry_baseline.json"
 var checks: int = 0
 var failures: Array[String] = []
@@ -62,7 +63,12 @@ func _initialize() -> void:
 			if yaw > 0.000001:
 				runout_radius = minf(runout_radius, 2.0 / yaw)
 	_check(steepest <= 0.18, "No new return gradient exceeds eighteen percent")
-	_check(runout_radius >= 410.0, "Wide braking bend keeps the x5-compatible radius")
+	# The original 2m Float32/cubic sample gave a false minimum near400m.
+	# Independent 4/8/16m sampling converged to450m; a separate short-sample
+	# displacement bound prevents a genuine tight wiggle from being averaged away.
+	var stable_metrics: Dictionary = METRICS.measure(curve, float(runout.start), float(runout.end))
+	_check(float(stable_metrics.minimum_radius_m) >= 410.0, "Wide braking bend keeps the x5-compatible radius")
+	_check(float(stable_metrics.maximum_local_deviation_m) <= 0.01, "No hidden local ripple exceeds one centimetre")
 	for index in range(31):
 		_check(absf(curve.sample_baked(float(ends[7]) + index * 2.0, true).y + 78.0) < 0.002,
 			"Loop exit remains level through its 60m contact corridor")
@@ -90,7 +96,8 @@ func _initialize() -> void:
 	_check(smallest_margin > 0.0, "New braking/return road keeps conservative clearance from the actual 3D loop")
 	var facts: Dictionary = {"length_m": data.length, "runout_m": runout_metres,
 		"return_m": return_metres, "maximum_return_grade": steepest,
-		"minimum_runout_radius_m": runout_radius, "baseline_maximum_error_m": largest_baseline_error,
+		"minimum_runout_radius_m": stable_metrics.minimum_radius_m, "raw_2m_minimum_runout_radius_m": runout_radius,
+		"stable_curvature_measurement": stable_metrics, "baseline_maximum_error_m": largest_baseline_error,
 		"loop_clearance_margin_m": smallest_margin, "nearest_road_m": nearest_road_m,
 		"nearest_loop_u": nearest_loop_u, "road_sample_step_m": 6.0, "loop_sample_intervals": 256,
 		"loop_clearance_extra_margin_m": 6.0, "vertical_separation_filter_m": 12.0}
@@ -102,7 +109,7 @@ func _check(condition: bool, message: String) -> void:
 	checks += 1
 	if not condition:
 		failures.append(message)
-		push_error(message)
+		print("[MineRhythm] CHECK_FAIL: " + message)
 
 
 func _finish(facts: Dictionary) -> void:

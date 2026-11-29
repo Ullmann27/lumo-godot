@@ -44,6 +44,28 @@ jobs:
             godot --headless --path . --audio-driver Dummy --single-threaded-scene \
             --script res://scripts/tests/kart_mine_rhythm_regression.gd -- \
             "--report=$GITHUB_WORKSPACE/quality-proof/mine-rhythm.json"
+      - name: Verify actual mountain geometry and gameplay camera clearance
+        id: exterior_contract
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-mine-exterior-geometry-user
+        run: |
+          set -euo pipefail
+          mkdir -p quality-proof/mountain
+          python3 tools/run_godot_probe.py --timeout 600 --required 'REFERENCE_MOUNTAIN_GEOMETRY_OK' \
+            --log quality-proof/mountain/source.log -- \
+            godot --headless --path . --audio-driver Dummy --single-threaded-scene \
+            --script res://scripts/tests/kart_reference_mountain_geometry.gd -- \
+            "--output=$GITHUB_WORKSPACE/quality-proof/mountain/source.json"
+          python3 tools/run_godot_probe.py --timeout 600 --required 'REFERENCE_MOUNTAIN_WORLD_OK' \
+            --log quality-proof/mountain/world.log -- \
+            godot --headless --path . --audio-driver Dummy --single-threaded-scene \
+            --script res://scripts/tests/kart_reference_mountain_world_survey.gd -- \
+            "--output=$GITHUB_WORKSPACE/quality-proof/mountain/world.json"
+          python3 tools/run_godot_probe.py --timeout 600 --required 'REFERENCE_VISIBILITY_REGRESSION' \
+            --log quality-proof/mountain/visibility.log -- \
+            godot --headless --path . --audio-driver Dummy --single-threaded-scene \
+            --script res://scripts/tests/kart_reference_visibility_regression.gd -- \
+            "--report=$GITHUB_WORKSPACE/quality-proof/mountain/visibility.json"
       - name: Drive two mine laps with recurrent 100 ms simulation hitches
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-mine-rhythm-hitches-user
@@ -62,12 +84,13 @@ jobs:
           path: |
             quality-proof/source/
             quality-proof/mine-rhythm*
+            quality-proof/mountain/
             quality-proof/mine-hitches*
           retention-days: 30
           if-no-files-found: warn
       - name: Record the complete ordinary-input mine race in the gameplay camera
         id: race_capture
-        if: ${{ !cancelled() && steps.source_contract.outcome == 'success' && steps.geometry_contract.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.source_contract.outcome == 'success' && steps.geometry_contract.outcome == 'success' && steps.exterior_contract.outcome == 'success' }}
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-mine-rhythm-race-user
         run: |
