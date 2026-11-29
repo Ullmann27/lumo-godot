@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "execution_observation_date_utc": "2026-11-29",
+  "native_head": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+  "scope": "Actual CI execution of the exact three-workflow verification runner; historical UNEXECUTED preparation status is superseded for this bounded runner by these observations.",
+  "results": [
+    {
+      "event": "push",
+      "workflow_run": 46312252434,
+      "job_id": 141501072336,
+      "head_sha": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+      "job_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46312252434/job/141501072336",
+      "runner_blob": "77feca343a30addb9f333eadb60efb6d0604fad0",
+      "observed_result": {
+        "result": "PASS",
+        "shell_blocks": 15,
+        "fixtures": 33,
+        "sources": [
+          {
+            "path": ".github/workflows/kart-video-visual-grade.yml",
+            "before": {
+              "bytes": 5147,
+              "sha256": "ea6790a6e51d76fbc5b47115a6b4305e17b212a2b98b05d769f30800f7d0ecac",
+              "git_blob": "1538bd99deadecd93f81ffcff045e5f68f117a4c"
+            },
+            "after": {
+              "bytes": 5171,
+              "sha256": "e06dba194829b9f1f16e15a325f0eadbe06964d36dd7e3cc671cb94625d52e48",
+              "git_blob": "8eecd466fe35109c09eda306d5cbadbaa9fe6042"
+            },
+            "job_timeout_minutes": 34,
+            "import_timeout_seconds": 600,
+            "unchanged_runtime_steps": 6,
+            "all_other_yaml_nodes_unchanged": true
+          },
+          {
+            "path": ".github/workflows/lumo-sonnenhafen-2003-aerial-qa.yml",
+            "before": {
+              "bytes": 3480,
+              "sha256": "fd65a646c15a5d46b1bf8c241df5e2c2a46b994ef38fce5b6cdbc619fe878bc7",
+              "git_blob": "992b0240b1ac97b5e9c6b767e4c1c7880a0c8039"
+            },
+            "after": {
+              "bytes": 3504,
+              "sha256": "8948548b819f96c3adb369c4387b6d709cda31c2721d9e28684d4fac58338f68",
+              "git_blob": "123c53a9c2d0b7f4c7a649566e3a3d678f640036"
+            },
+            "job_timeout_minutes": 25,
+            "import_timeout_seconds": 600,
+            "unchanged_runtime_steps": 5,
+            "all_other_yaml_nodes_unchanged": true
+          },
+          {
+            "path": ".github/workflows/kart-rival-feedback.yml",
+            "before": {
+              "bytes": 5226,
+              "sha256": "36f9e849d878bed67c74df3fde163a3c9e941b7a588149cefb3cb13122f0af53",
+              "git_blob": "8ced976ee680915d5ea784041da72aa0a2a1c394"
+            },
+            "after": {
+              "bytes": 5276,
+              "sha256": "8bc7c22c89103f4f3530fdac976e1b2482f557195eb5f46869c14ab9c47d5be2",
+              "git_blob": "6c83d91ca091b2fe453ab97a6bc3667b828ec8fe"
+            },
+            "job_timeout_minutes": 30,
+            "import_timeout_seconds": 600,
+            "unchanged_runtime_steps": 7,
+            "all_other_yaml_nodes_unchanged": true
+          }
+        ]
+      },
+      "observation_kind": "Actual successful CI step and original decoded job-log output",
+      "limitations": [
+        "This is the scoped YAML/Bash/synthetic log-fixture result, not product-runtime acceptance.",
+        "The later separate Cinema suite failed; no overall Runtime-QA success is claimed."
+      ]
+    },
+    {
+      "event": "pull_request",
+      "workflow_run": 46312257788,
+      "job_id": 141501091217,
+      "head_sha": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+      "job_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46312257788/job/141501091217",
+      "runner_blob": "77feca343a30addb9f333eadb60efb6d0604fad0",
+      "observed_result": {
+        "result": "PASS",
+        "shell_blocks": 15,
+        "fixtures": 33,
+        "sources": [
+          {
+            "path": ".github/workflows/kart-video-visual-grade.yml",
+            "before": {
+              "bytes": 5147,
+              "sha256": "ea6790a6e51d76fbc5b47115a6b4305e17b212a2b98b05d769f30800f7d0ecac",
+              "git_blob": "1538bd99deadecd93f81ffcff045e5f68f117a4c"
+            },
+            "after": {
+              "bytes": 5171,
+              "sha256": "e06dba194829b9f1f16e15a325f0eadbe06964d36dd7e3cc671cb94625d52e48",
+              "git_blob": "8eecd466fe35109c09eda306d5cbadbaa9fe6042"
+            },
+            "job_timeout_minutes": 34,
+            "import_timeout_seconds": 600,
+            "unchanged_runtime_steps": 6,
+            "all_other_yaml_nodes_unchanged": true
+          },
+          {
+            "path": ".github/workflows/lumo-sonnenhafen-2003-aerial-qa.yml",
+            "before": {
+              "bytes": 3480,
+              "sha256": "fd65a646c15a5d46b1bf8c241df5e2c2a46b994ef38fce5b6cdbc619fe878bc7",
+              "git_blob": "992b0240b1ac97b5e9c6b767e4c1c7880a0c8039"
+            },
+            "after": {
+              "bytes": 3504,
+              "sha256": "8948548b819f96c3adb369c4387b6d709cda31c2721d9e28684d4fac58338f68",
+              "git_blob": "123c53a9c2d0b7f4c7a649566e3a3d678f640036"
+            },
+            "job_timeout_minutes": 25,
+            "import_timeout_seconds": 600,
+            "unchanged_runtime_steps": 5,
+            "all_other_yaml_nodes_unchanged": true
+          },
+          {
+            "path": ".github/workflows/kart-rival-feedback.yml",
+            "before": {
+              "bytes": 5226,
+              "sha256": "36f9e849d878bed67c74df3fde163a3c9e941b7a588149cefb3cb13122f0af53",
+              "git_blob": "8ced976ee680915d5ea784041da72aa0a2a1c394"
+            },
+            "after": {
+              "bytes": 5276,
+              "sha256": "8bc7c22c89103f4f3530fdac976e1b2482f557195eb5f46869c14ab9c47d5be2",
+              "git_blob": "6c83d91ca091b2fe453ab97a6bc3667b828ec8fe"
+            },
+            "job_timeout_minutes": 30,
+            "import_timeout_seconds": 600,
+            "unchanged_runtime_steps": 7,
+            "all_other_yaml_nodes_unchanged": true
+          }
+        ]
+      },
+      "observation_kind": "Actual successful CI step and original decoded job-log output",
+      "limitations": [
+        "This is the scoped YAML/Bash/synthetic log-fixture result, not product-runtime acceptance.",
+        "The later separate Cinema suite failed; no overall Runtime-QA success is claimed."
+      ]
+    }
+  ]
+}

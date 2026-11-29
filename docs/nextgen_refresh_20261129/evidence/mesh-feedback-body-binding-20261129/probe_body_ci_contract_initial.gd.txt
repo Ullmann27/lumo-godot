@@ -1,0 +1,121 @@
+extends SceneTree
+const FEEDBACK = preload("res://scripts/games/kart_meshy_feedback.gd")
+var failures: Array[String] = []
+
+
+func digest(value: PackedByteArray) -> String:
+	var context: HashingContext = HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	if not value.is_empty():
+		context.update(value)
+	return context.finish().hex_encode()
+
+
+func check(value: bool, label: String) -> void:
+	if not value:
+		failures.append(label)
+		print("[MeshyBodyCI] FAIL: ", label)
+
+
+func _initialize() -> void:
+	var artifact: String = ""
+	var output: String = ""
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--artifact="):
+			artifact = argument.trim_prefix("--artifact=")
+		elif argument.begins_with("--output="):
+			output = argument.trim_prefix("--output=")
+	if artifact.is_empty() or output.is_empty():
+		print("[MeshyBodyCI] FAIL: artifact and output required")
+		quit(1)
+		return
+	var rows: Array[Dictionary] = []
+	for design: String in ["comet", "glider"]:
+		var directory: String = artifact + "/feedback-fingerprints/gl_compatibility/" + design
+		var report_path: String = directory + "/report.json"
+		var report: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(report_path))
+		for level: int in range(3):
+			var path: String = "res://assets/kart/production/meshy/%s.glb" % design if level == 0 else "res://assets/kart/production/meshy_lods/%s_lod%d.glb" % [design, level]
+			var scene: Node = (ResourceLoader.load(path, "PackedScene") as PackedScene).instantiate()
+			var body: ArrayMesh = (scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh as ArrayMesh
+			var prepared_path: String = "res://assets/kart/production/meshy_feedback/%s_lod%d.res" % [design, level]
+			var prepared: ArrayMesh = ResourceLoader.load(prepared_path, "ArrayMesh") as ArrayMesh
+			var expected: String = str(prepared.get_meta("feedback_body_fingerprint", ""))
+			var reference: Dictionary = FEEDBACK.body_reference(body)
+			var original: Dictionary = RenderingServer.mesh_get_surface(body.get_rid(), 0)
+			var recorded: Dictionary = report.observations.levels[level].body
+			var surface: Dictionary = recorded.surfaces[0]
+			var reconstructed: Dictionary = original.duplicate(true)
+			for field: String in ["primitive", "format", "vertex_count", "index_count"]:
+				reconstructed[field] = int(surface[field])
+			var box: Array = surface.aabb
+			reconstructed.aabb = AABB(Vector3(float(box[0]), float(box[1]), float(box[2])),
+				Vector3(float(box[3]), float(box[4]), float(box[5])))
+			check(digest(var_to_bytes(reconstructed.aabb)) == str(surface.aabb_variant_sha256),
+				design + " LOD%d exact CI AABB" % level)
+			check(digest(var_to_bytes(reconstructed.uv_scale)) == str(surface.uv_scale_variant_sha256),
+				design + " LOD%d exact CI UV scale" % level)
+			var input_hashes: Dictionary = {}
+			for channel: String in ["vertex_data", "attribute_data", "skin_data", "index_data"]:
+				var filename: String = "body%d_surface0_%s.bin" % [level, channel]
+				var bytes: PackedByteArray = FileAccess.get_file_as_bytes(directory + "/" + filename)
+				var actual_hash: String = digest(bytes)
+				check(actual_hash == str(surface.raw_buffers[channel].sha256)
+					and bytes.size() == int(surface.raw_buffers[channel].bytes),
+					design + " LOD%d exact original CI " % level + channel)
+				reconstructed[channel] = bytes
+				input_hashes[filename] = actual_hash
+			var ci_body: ArrayMesh = ArrayMesh.new()
+			ci_body.set("_surfaces", [reconstructed])
+			var actual: String = FEEDBACK.fingerprint(ci_body)
+			check(actual == str(recorded.fingerprint), design + " LOD%d reproduces whole original CI body" % level)
+			check(FEEDBACK.fingerprint(body) == expected, design + " LOD%d local body matches original bake" % level)
+			check(actual != expected, design + " LOD%d preserves the observed legacy RED" % level)
+			var accepted: bool = FEEDBACK.body_matches(ci_body, expected, reference)
+			check(accepted, design + " LOD%d bounded body contract accepts actual CI buffer" % level)
+			var count: int = int(reference.vertex_count)
+			var local_bytes: PackedByteArray = original.vertex_data
+			var ci_bytes: PackedByteArray = reconstructed.vertex_data
+			var changes: Array[Dictionary] = []
+			var exact_positions: bool = true
+			var exact_axes: bool = local_bytes.slice(count * 8) == ci_bytes.slice(count * 8)
+			for vertex: int in range(count):
+				if local_bytes.slice(vertex * 8, vertex * 8 + 6) != ci_bytes.slice(vertex * 8, vertex * 8 + 6):
+					exact_positions = false
+				var local_angle: int = local_bytes.decode_u16(vertex * 8 + 6)
+				var ci_angle: int = ci_bytes.decode_u16(vertex * 8 + 6)
+				if local_angle != ci_angle:
+					changes.append({"vertex": vertex, "local_angle": local_angle, "ci_angle": ci_angle,
+						"absolute_delta": absi(local_angle - ci_angle),
+						"same_handedness": (local_angle & 32768) == (ci_angle & 32768)})
+			check(exact_positions and exact_axes, design + " LOD%d exact position and TBN-axis lanes" % level)
+			var ref_file: String = output.get_base_dir() + "/%s_lod%d_tbn_reference.bin" % [design, level]
+			var ref_stream: FileAccess = FileAccess.open(ref_file, FileAccess.WRITE)
+			if ref_stream == null:
+				failures.append("could not preserve angle reference")
+			else:
+				ref_stream.store_buffer(reference.angles)
+				ref_stream.close()
+			rows.append({"design": design, "lod": level, "legacy_accepts_ci": actual == expected,
+				"bounded_contract_accepts_ci": accepted, "local_full_fingerprint": expected,
+				"ci_full_fingerprint": actual, "source_sha256": FileAccess.get_sha256(path),
+				"import_sha256": FileAccess.get_sha256(path + ".import"),
+				"ci_report_sha256": FileAccess.get_sha256(report_path),
+				"ci_raw_file_sha256": input_hashes, "reference_sha256": digest(reference.angles),
+				"reference_file": ref_file.get_file(), "position_lane_equal": exact_positions,
+				"axis_lane_equal": exact_axes, "angle_changes": changes})
+			scene.free()
+	var summary: Dictionary = {"engine": Engine.get_version_info(),
+		"helper_sha256": FileAccess.get_sha256("res://scripts/games/kart_meshy_feedback.gd"),
+		"probe_sha256": FileAccess.get_sha256(get_script().resource_path),
+		"records": rows, "failures": failures}
+	var file: FileAccess = FileAccess.open(output, FileAccess.WRITE)
+	if file == null:
+		print("[MeshyBodyCI] FAIL: output could not be written")
+		quit(1)
+		return
+	file.store_string(JSON.stringify(summary, "\t") + "\n")
+	file.close()
+	print("[MeshyBodyCI] RECORD ", JSON.stringify(summary))
+	print("[MeshyBodyCI] PASS: 6 original CI bodies accepted with exact non-angle bytes" if failures.is_empty() and rows.size() == 6 else "[MeshyBodyCI] FAIL")
+	quit(0 if failures.is_empty() and rows.size() == 6 else 1)

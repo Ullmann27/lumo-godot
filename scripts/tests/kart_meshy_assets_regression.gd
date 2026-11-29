@@ -317,6 +317,154 @@ func _family_visibility(kart: PRODUCTION, id: String, selected: int) -> void:
 				id + " exactly one original-derived exterior at selected LOD%d" % selected)
 
 
+
+func _raw_body(surfaces: Array) -> ArrayMesh:
+	var mesh: ArrayMesh = ArrayMesh.new()
+	mesh.set("_surfaces", surfaces)
+	return mesh
+
+
+func _body_contract_case(data: Dictionary, expected: String, reference: Variant,
+		accepted: bool, label: String) -> void:
+	var mesh: ArrayMesh = _raw_body([data])
+	_check(FEEDBACK.body_matches(mesh, expected, reference) == accepted, label)
+
+
+func _feedback_body_contract() -> void:
+	var scene: Node = (ResourceLoader.load(PRODUCTION.MESHY_SHELL_DIRECTORY + "comet.glb", "PackedScene") as PackedScene).instantiate()
+	var instance: MeshInstance3D = scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	var body: ArrayMesh = instance.mesh as ArrayMesh
+	var expected: String = FEEDBACK.fingerprint(body)
+	var reference: Dictionary = FEEDBACK.body_reference(body)
+	var data: Dictionary = RenderingServer.mesh_get_surface(body.get_rid(), 0)
+	_check(str(reference.get("kind", "")) == FEEDBACK.BODY_BINDING_KIND,
+		"real Comet body exercises the known compressed TBN-angle contract")
+	_check(FEEDBACK.body_matches(body, expected, reference), "exact original body is accepted")
+	_check(FEEDBACK.body_matches(body, expected, {"kind": "raw_exact_v1"}),
+		"exact raw fallback remains exact")
+	var angles: PackedByteArray = reference.angles
+	var vertex: int = 0
+	while vertex < int(reference.vertex_count):
+		var value: int = angles.decode_u16(vertex * 2)
+		if value > 2 and value < 32764 or value > 32770 and value < 65533:
+			break
+		vertex += 1
+	_check(vertex < int(reference.vertex_count), "known body has a non-boundary angle for negative fixtures")
+	if vertex >= int(reference.vertex_count):
+		scene.free()
+		return
+	var offset: int = vertex * 8 + 6
+	var original_angle: int = angles.decode_u16(vertex * 2)
+	for step: int in [-2, -1, 1, 2]:
+		var changed: Dictionary = data.duplicate(true)
+		var bytes: PackedByteArray = changed.vertex_data
+		bytes.encode_u16(offset, original_angle + step)
+		changed.vertex_data = bytes
+		_body_contract_case(changed, expected, reference, absi(step) == 1,
+			"TBN delta %d respects the measured one-step limit" % step)
+		if step == 1:
+			_body_contract_case(changed, expected, {"kind": "raw_exact_v1"}, false,
+				"exact fallback never admits a quantized difference")
+			var altered_reference: Dictionary = reference.duplicate(true)
+			var altered_angles: PackedByteArray = altered_reference.angles
+			altered_angles.encode_u16(vertex * 2, original_angle + 1)
+			altered_reference.angles = altered_angles
+			_body_contract_case(changed, expected, altered_reference, false,
+				"changed body plus changed reference cannot bypass the original full hash")
+			var changed_mesh: ArrayMesh = _raw_body([changed])
+			var before: String = FEEDBACK.fingerprint(changed_mesh)
+			_check(FEEDBACK.body_matches(changed_mesh, expected, reference),
+				"one-step difference is accepted beside the raw fingerprint cache")
+			_check(FEEDBACK.fingerprint(changed_mesh) == before and before != expected,
+				"bounded matching does not overwrite the exact raw fingerprint cache")
+	var faults: Array[String] = ["position", "tbn_axis", "uv", "index", "aabb", "uv_scale"]
+	for fault: String in faults:
+		var changed: Dictionary = data.duplicate(true)
+		var bytes: PackedByteArray = changed.vertex_data
+		bytes.encode_u16(offset, original_angle + 1)
+		if fault == "position":
+			bytes[0] ^= 1
+		elif fault == "tbn_axis":
+			bytes[int(reference.vertex_count) * 8] ^= 1
+		changed.vertex_data = bytes
+		if fault == "uv":
+			var attributes: PackedByteArray = changed.attribute_data
+			attributes[0] ^= 1
+			changed.attribute_data = attributes
+		elif fault == "index":
+			var indices: PackedByteArray = changed.index_data
+			var first: int = indices.decode_u16(0)
+			indices.encode_u16(0, indices.decode_u16(2))
+			indices.encode_u16(2, first)
+			changed.index_data = indices
+		elif fault == "aabb":
+			var box: AABB = changed.aabb
+			box.position.x += 0.001
+			changed.aabb = box
+		elif fault == "uv_scale":
+			var scale: Vector4 = changed.uv_scale
+			scale.x += 0.001
+			changed.uv_scale = scale
+		_body_contract_case(changed, expected, reference, false,
+			"one-step TBN allowance still rejects changed " + fault)
+	for value: Variant in [null, [], "wrong", {"kind": "unknown"}, {"kind": FEEDBACK.BODY_BINDING_KIND}]:
+		_check(not FEEDBACK.body_matches(body, expected, value),
+			"missing or malformed body reference fails closed")
+	for fault: String in ["short", "long", "type", "count", "format"]:
+		var changed: Dictionary = reference.duplicate(true)
+		if fault == "short":
+			changed.angles = angles.slice(0, angles.size() - 2)
+		elif fault == "long":
+			var extended: PackedByteArray = angles.duplicate()
+			extended.append_array(PackedByteArray([0, 0]))
+			changed.angles = extended
+		elif fault == "type":
+			changed.angles = []
+		elif fault == "count":
+			changed.vertex_count = int(reference.vertex_count) + 1
+		else:
+			changed.format = int(reference.format) ^ 1
+		_check(not FEEDBACK.body_matches(body, expected, changed),
+			"body reference rejects wrong " + fault)
+	for pair: Vector2i in [Vector2i(0, 1), Vector2i(65535, 65534),
+			Vector2i(32765, 32766), Vector2i(32768, 32769), Vector2i(0, 65535),
+			Vector2i(65535, 0), Vector2i(32766, 32767), Vector2i(32767, 32768),
+			Vector2i(32768, 32767)]:
+		var first: Dictionary = data.duplicate(true)
+		var first_bytes: PackedByteArray = first.vertex_data
+		first_bytes.encode_u16(offset, pair.x)
+		first.vertex_data = first_bytes
+		var first_mesh: ArrayMesh = _raw_body([first])
+		var first_hash: String = FEEDBACK.fingerprint(first_mesh)
+		var first_reference: Dictionary = FEEDBACK.body_reference(first_mesh)
+		var second: Dictionary = first.duplicate(true)
+		var second_bytes: PackedByteArray = second.vertex_data
+		second_bytes.encode_u16(offset, pair.y)
+		second.vertex_data = second_bytes
+		var allowed: bool = pair.x != 32767 and pair.y != 32767 and (pair.x & 32768) == (pair.y & 32768) and absi(pair.x - pair.y) <= 1
+		_body_contract_case(second, first_hash, first_reference, allowed,
+			"TBN boundary %d to %d preserves sign and forbids wraparound" % [pair.x, pair.y])
+	var multiple: ArrayMesh = _raw_body([data.duplicate(true), data.duplicate(true)])
+	_check(not FEEDBACK.body_matches(multiple, expected, reference),
+		"multi-surface bodies cannot enter the bounded single-surface path")
+	var arrays: Array = body.surface_get_arrays(0)
+	var uncompressed: ArrayMesh = ArrayMesh.new()
+	uncompressed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	_check(not FEEDBACK.body_matches(uncompressed, expected, reference),
+		"uncompressed format cannot enter the bounded path")
+	_check(FEEDBACK.body_matches(uncompressed, FEEDBACK.fingerprint(uncompressed), FEEDBACK.body_reference(uncompressed)),
+		"uncompressed bodies retain an exact raw fallback")
+	var colors: PackedColorArray = PackedColorArray()
+	colors.resize(body.surface_get_array_len(0))
+	colors.fill(Color.WHITE)
+	arrays[Mesh.ARRAY_COLOR] = colors
+	var extra_attribute: ArrayMesh = ArrayMesh.new()
+	extra_attribute.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
+	_check(not FEEDBACK.body_matches(extra_attribute, expected, reference),
+		"an added attribute format cannot enter the bounded path")
+	scene.free()
+
+
 func _feedback_manifest() -> void:
 	var path: String = FEEDBACK.DIRECTORY + "manifest.json"
 	_check(FileAccess.file_exists(path), "prepared feedback manifest exists")
@@ -330,6 +478,14 @@ func _feedback_manifest() -> void:
 	_check(int(manifest.get("schema_version", 0)) == FEEDBACK.SCHEMA_VERSION
 		and bool(manifest.get("complete", false)) and (manifest.get("failures", []) as Array).is_empty(),
 		"prepared feedback records a complete successful generation")
+	var contract: Dictionary = (manifest.get("contract", {}) as Dictionary).get("body_binding", {})
+	_check(str(contract.get("kind", "")) == FEEDBACK.BODY_BINDING_KIND
+		and int(contract.get("known_surface_format", 0)) == FEEDBACK.BODY_BINDING_FORMAT
+		and int(contract.get("maximum_tbn_angle_u16_delta", -1)) == FEEDBACK.BODY_TBN_MAX_STEP
+		and bool(contract.get("same_tangent_handedness", false))
+		and bool(contract.get("all_other_raw_bytes_exact", false))
+		and str(contract.get("unknown_formats", "")) == "exact_raw_fingerprint",
+		"prepared manifest declares only the measured bounded TBN-angle contract")
 	var sources: Dictionary = manifest.get("generator_sources", {})
 	_check(sources.size() == 3, "feedback binds generator, geometry helper and production fit code")
 	for relative: String in sources:
@@ -759,6 +915,7 @@ func _run() -> void:
 	_check(FLEET.ids().size() == 24, "24 selectable Karts")
 	_source_manifest()
 	_feedback_manifest()
+	_feedback_body_contract()
 	for id in MESHY_FLEET:
 		_check(FLEET.has(id), id + " remains in the selectable fleet")
 		await _vehicle(id)

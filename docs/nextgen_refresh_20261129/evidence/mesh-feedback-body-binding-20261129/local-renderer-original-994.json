@@ -1,0 +1,603 @@
+{
+  "arguments": [
+    "--script",
+    "/tmp/lumo-renderer-fingerprint-probe.gd"
+  ],
+  "built": true,
+  "configured_renderer": "gl_compatibility",
+  "engine": {
+    "build": "official",
+    "hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+    "hex": 263683,
+    "major": 4,
+    "minor": 6,
+    "patch": 3,
+    "status": "stable",
+    "string": "4.6.3-stable (official)",
+    "timestamp": 0
+  },
+  "fallback_reason": "",
+  "meshy_lod_count": 3,
+  "observations": {
+    "levels": [
+      {
+        "body": {
+          "fingerprint": "1b914f740c0c11e07ba9e03cf1de039b9eb861ec765334d9c11aae20a7bd4705",
+          "surfaces": [
+            {
+              "aabb": "[P: (-0.477295, -0.110107, -0.222412), S: (0.952637, 0.221191, 0.444824)]",
+              "decoded_arrays_bytes": 989900,
+              "decoded_arrays_file": "body0_surface0.arrays",
+              "decoded_arrays_sha256": "2843f6da95fa5238542814673def90254e38aeb43b788758f3f62d4c94813c2a",
+              "format": 34896613399,
+              "index_count": 57159,
+              "primitive": 3,
+              "raw_buffers": {
+                "attribute_data": {
+                  "bytes": 63432,
+                  "sha256": "5e35f1473022567c0cf26a4e3d847d8c25cf2bcaed1310e11fe5eeee4dba89d8"
+                },
+                "index_data": {
+                  "bytes": 114318,
+                  "sha256": "aaa97c72258689932ff328e3343f3d0f2da3ef39012c12054d949363e538d1f8"
+                },
+                "skin_data": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "vertex_data": {
+                  "bytes": 190296,
+                  "sha256": "5235a4d07b1f4548e74bafe5b4b76f4cc85b0294b814fc6e4cb3d825ce0aa027"
+                }
+              },
+              "surface": 0,
+              "uv_scale": "(0.0, 0.0, 0.0, 0.0)",
+              "vertex_count": 15858
+            }
+          ]
+        },
+        "body_fingerprint_matches": true,
+        "body_frame_matches": true,
+        "expected_body_fingerprint": "1b914f740c0c11e07ba9e03cf1de039b9eb861ec765334d9c11aae20a7bd4705",
+        "expected_prepared_fingerprint": "409af2e1b16bd65ee1c4daac2ade6b6dc904bd76d89cc0a8a511b422efe2f4d9",
+        "expected_source_fingerprint": "0e9fa712b3a2e7ad3ed4194d9f865c8f365a6f0330b7c14cdab2dffdd9854d5f",
+        "lod": 0,
+        "prepared": {
+          "fingerprint": "409af2e1b16bd65ee1c4daac2ade6b6dc904bd76d89cc0a8a511b422efe2f4d9",
+          "surfaces": [
+            {
+              "aabb": "[P: (-0.246694, 0.569959, 1.023925), S: (0.573417, 0.026004, 0.024026)]",
+              "decoded_arrays_bytes": 14900,
+              "decoded_arrays_file": "prepared0_surface0.arrays",
+              "decoded_arrays_sha256": "ddb7cd9fa5b02d2884e6b420d04da552fb94aedaf72908c501fbe4ae61f55589",
+              "format": 34359742487,
+              "index_count": 285,
+              "primitive": 3,
+              "raw_buffers": {
+                "attribute_data": {
+                  "bytes": 2280,
+                  "sha256": "27b6b8fbc6a2c3f66e5c2fb45e652cae86b8412b07bfb170c577016faad409ee"
+                },
+                "index_data": {
+                  "bytes": 570,
+                  "sha256": "c85aaec570b5b5900dec850961d8d6baead31fec590870358617e38e9059dbff"
+                },
+                "skin_data": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "vertex_data": {
+                  "bytes": 5700,
+                  "sha256": "b911932b017bfe06c6bbec847ffe7ec9d69761d3349632bf14343c2c7f6db85e"
+                }
+              },
+              "surface": 0,
+              "uv_scale": "(0.0, 0.0, 0.0, 0.0)",
+              "vertex_count": 285
+            },
+            {
+              "aabb": "[P: (-0.18026, 0.39474, -1.153083), S: (0.36052, 0.07052, 0.077252)]",
+              "decoded_arrays_bytes": 14432,
+              "decoded_arrays_file": "prepared0_surface1.arrays",
+              "decoded_arrays_sha256": "4640b200b2a4459e0b01c4d6f3a3b40d86055d78b9c728798442fad03d707d4c",
+              "format": 34359742487,
+              "index_count": 276,
+              "primitive": 3,
+              "raw_buffers": {
+                "attribute_data": {
+                  "bytes": 2208,
+                  "sha256": "2a9a23a0a9d3aea4fa3a517dad98b34ef88f1e3b9077933754dc448ebe0dcb69"
+                },
+                "index_data": {
+                  "bytes": 552,
+                  "sha256": "b4e338bf183b6cd614c799fd9d17a21b44209a085d240647cc12fd4de86197df"
+                },
+                "skin_data": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "vertex_data": {
+                  "bytes": 5520,
+                  "sha256": "70d94ca84387e606b8423f46ad8463353939d0e28e2acdb581dcafcb639a4020"
+                }
+              },
+              "surface": 1,
+              "uv_scale": "(0.0, 0.0, 0.0, 0.0)",
+              "vertex_count": 276
+            }
+          ]
+        },
+        "prepared_fingerprint_matches": true,
+        "source_fingerprint_matches": true,
+        "source_frame_matches": true
+      },
+      {
+        "body": {
+          "fingerprint": "6449cc0b7cd9e7874308b2d7f1728bedbb1987716ca4ee8e10e0df586e3d9bb0",
+          "surfaces": [
+            {
+              "aabb": "[P: (-0.477295, -0.110107, -0.222412), S: (0.952637, 0.221191, 0.444824)]",
+              "decoded_arrays_bytes": 890756,
+              "decoded_arrays_file": "body1_surface0.arrays",
+              "decoded_arrays_sha256": "344416c89346207446c2a33902d76d74b95752ab1cfac3185686bfb55c7ab2df",
+              "format": 34896613399,
+              "index_count": 40737,
+              "primitive": 3,
+              "raw_buffers": {
+                "attribute_data": {
+                  "bytes": 60644,
+                  "sha256": "d638290833b0b78236d508ad0b1bf9276e2f2917552302aa9702fe3872946017"
+                },
+                "index_data": {
+                  "bytes": 81474,
+                  "sha256": "31b1e90ed07c176fab39f67a1cc702fd63a939fb6f1f3c052a1f72e132153957"
+                },
+                "skin_data": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "vertex_data": {
+                  "bytes": 181932,
+                  "sha256": "f648d0fecf2fec4157ecc1d302539c11fa67238c4f3d8744248aa0528c0d4bdf"
+                }
+              },
+              "surface": 0,
+              "uv_scale": "(0.0, 0.0, 0.0, 0.0)",
+              "vertex_count": 15161
+            }
+          ]
+        },
+        "body_fingerprint_matches": true,
+        "body_frame_matches": true,
+        "expected_body_fingerprint": "6449cc0b7cd9e7874308b2d7f1728bedbb1987716ca4ee8e10e0df586e3d9bb0",
+        "expected_prepared_fingerprint": "e05110030ba02ad26100074d3c3e434b3f24e7672bbbe5f34c0b4235c00db4a6",
+        "expected_source_fingerprint": "0e9fa712b3a2e7ad3ed4194d9f865c8f365a6f0330b7c14cdab2dffdd9854d5f",
+        "lod": 1,
+        "prepared": {
+          "fingerprint": "e05110030ba02ad26100074d3c3e434b3f24e7672bbbe5f34c0b4235c00db4a6",
+          "surfaces": [
+            {
+              "aabb": "[P: (-0.246611, 0.569959, 1.023925), S: (0.573575, 0.025585, 0.023929)]",
+              "decoded_arrays_bytes": 12872,
+              "decoded_arrays_file": "prepared1_surface0.arrays",
+              "decoded_arrays_sha256": "4f6084186a023045bd9427201f02d382ae7f38c19d692e7d70a1ccab27aa8b64",
+              "format": 34359742487,
+              "index_count": 246,
+              "primitive": 3,
+              "raw_buffers": {
+                "attribute_data": {
+                  "bytes": 1968,
+                  "sha256": "e401cff3291ac7d7a1da84262983211eb7bb56df5ebe3f7da7f90f2fc4dd350c"
+                },
+                "index_data": {
+                  "bytes": 492,
+                  "sha256": "98f4830bad272d78d205751a1cbc22fc2e960c4860a5c4645f20488bd32422d8"
+                },
+                "skin_data": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "vertex_data": {
+                  "bytes": 4920,
+                  "sha256": "88f7e7478cdf3acfe995c369778ed3970a18319f953bd37fd01d3fcdd3e00205"
+                }
+              },
+              "surface": 0,
+              "uv_scale": "(0.0, 0.0, 0.0, 0.0)",
+              "vertex_count": 246
+            },
+            {
+              "aabb": "[P: (-0.18026, 0.39474, -1.153268), S: (0.36052, 0.07052, 0.077807)]",
+              "decoded_arrays_bytes": 12404,
+              "decoded_arrays_file": "prepared1_surface1.arrays",
+              "decoded_arrays_sha256": "d9e3de9d724113189b1818328afbf224edefd80e2d724ad8fa0484c60555ddf3",
+              "format": 34359742487,
+              "index_count": 237,
+              "primitive": 3,
+              "raw_buffers": {
+                "attribute_data": {
+                  "bytes": 1896,
+                  "sha256": "f86253c9357dcf7227b17d0c614eae1a3ad5b6ac5d53796787837c344d701eaf"
+                },
+                "index_data": {
+                  "bytes": 474,
+                  "sha256": "d12492d25d61ef9e729d24368b50c4b0dad637494289689fa60d60982942419b"
+                },
+                "skin_data": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "vertex_data": {
+                  "bytes": 4740,
+                  "sha256": "b3557e13d3f5b816b71979545166652a3a468f588ce6d3666ea7e9c96419088f"
+                }
+              },
+              "surface": 1,
+              "uv_scale": "(0.0, 0.0, 0.0, 0.0)",
+              "vertex_count": 237
+            }
+          ]
+        },
+        "prepared_fingerprint_matches": true,
+        "source_fingerprint_matches": true,
+        "source_frame_matches": true
+      },
+      {
+        "body": {
+          "fingerprint": "e3dc3cf5a29a2e065c1909af93e5d28727276ea35a2bedb70eba6033b9e8f805",
+          "surfaces": [
+            {
+              "aabb": "[P: (-0.477295, -0.110107, -0.222412), S: (0.952637, 0.221191, 0.444824)]",
+              "decoded_arrays_bytes": 768788,
+              "decoded_arrays_file": "body2_surface0.arrays",
+              "decoded_arrays_sha256": "bf19487ac193c8e049eb1593e609b808a27f9c9ef891c4331d5218259179f6ae",
+              "format": 34896613399,
+              "index_count": 32325,
+              "primitive": 3,
+              "raw_buffers": {
+                "attribute_data": {
+                  "bytes": 53284,
+                  "sha256": "80124acdc2cb6591f33d27804754273dce0124193d1c3a8f1fbc5c406d800740"
+                },
+                "index_data": {
+                  "bytes": 64650,
+                  "sha256": "08a3d541d740f71badbe2d1692e98a526764521eff365dfe7155c3d9ff862e14"
+                },
+                "skin_data": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "vertex_data": {
+                  "bytes": 159852,
+                  "sha256": "f1df819f70408229b9bc4f329b9085d1bf55734e0accc14fea485d12fca29083"
+                }
+              },
+              "surface": 0,
+              "uv_scale": "(0.0, 0.0, 0.0, 0.0)",
+              "vertex_count": 13321
+            }
+          ]
+        },
+        "body_fingerprint_matches": true,
+        "body_frame_matches": true,
+        "expected_body_fingerprint": "e3dc3cf5a29a2e065c1909af93e5d28727276ea35a2bedb70eba6033b9e8f805",
+        "expected_prepared_fingerprint": "25a76eb63a1db8c5ae9c71f69c5c8606b8f75ccd41c65cf0b2a41d273e74f88f",
+        "expected_source_fingerprint": "0e9fa712b3a2e7ad3ed4194d9f865c8f365a6f0330b7c14cdab2dffdd9854d5f",
+        "lod": 2,
+        "prepared": {
+          "fingerprint": "25a76eb63a1db8c5ae9c71f69c5c8606b8f75ccd41c65cf0b2a41d273e74f88f",
+          "surfaces": [
+            {
+              "aabb": "[P: (-0.246611, 0.569442, 1.021702), S: (0.573183, 0.026059, 0.026189)]",
+              "decoded_arrays_bytes": 11624,
+              "decoded_arrays_file": "prepared2_surface0.arrays",
+              "decoded_arrays_sha256": "dad4ba072e6d6bb710cd2f649e5b60a53ad34ad7ca7631d8ee0437b16f462b1c",
+              "format": 34359742487,
+              "index_count": 222,
+              "primitive": 3,
+              "raw_buffers": {
+                "attribute_data": {
+                  "bytes": 1776,
+                  "sha256": "b3806ae34defed734416e86d737dc96cbe0406879b2bebe1b9021893bd071ad4"
+                },
+                "index_data": {
+                  "bytes": 444,
+                  "sha256": "16daf31dfeb408ec138d167589601cbf3096ac67323b2365a02a891bb36f20a0"
+                },
+                "skin_data": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "vertex_data": {
+                  "bytes": 4440,
+                  "sha256": "a2a171be83b1b01b031ba9bc2ebbac642e6891ac3cea955825db6e223d947e24"
+                }
+              },
+              "surface": 0,
+              "uv_scale": "(0.0, 0.0, 0.0, 0.0)",
+              "vertex_count": 222
+            },
+            {
+              "aabb": "[P: (-0.18026, 0.39474, -1.153268), S: (0.36052, 0.07052, 0.078052)]",
+              "decoded_arrays_bytes": 12404,
+              "decoded_arrays_file": "prepared2_surface1.arrays",
+              "decoded_arrays_sha256": "4cf87856d97f1e1f68683dab21fb70f72bc5c530f9527455f583b7ffb0a48a3d",
+              "format": 34359742487,
+              "index_count": 237,
+              "primitive": 3,
+              "raw_buffers": {
+                "attribute_data": {
+                  "bytes": 1896,
+                  "sha256": "d8280ac628af9e342a950d03cd289fe487d2c47995070cc11d2a473bfb73b440"
+                },
+                "index_data": {
+                  "bytes": 474,
+                  "sha256": "d12492d25d61ef9e729d24368b50c4b0dad637494289689fa60d60982942419b"
+                },
+                "skin_data": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "vertex_data": {
+                  "bytes": 4740,
+                  "sha256": "18ee4b8218c7744c500d04357a35c31772630f4d87bc73186b7a69a4fc2b42e8"
+                }
+              },
+              "surface": 1,
+              "uv_scale": "(0.0, 0.0, 0.0, 0.0)",
+              "vertex_count": 237
+            }
+          ]
+        },
+        "prepared_fingerprint_matches": true,
+        "source_fingerprint_matches": true,
+        "source_frame_matches": true
+      }
+    ],
+    "source": {
+      "fingerprint": "0e9fa712b3a2e7ad3ed4194d9f865c8f365a6f0330b7c14cdab2dffdd9854d5f",
+      "surfaces": [
+        {
+          "aabb": "[P: (-0.295, -0.387, -2.072), S: (0.83, 0.868, 2.0795)]",
+          "decoded_arrays_bytes": 80816,
+          "decoded_arrays_file": "source_surface0.arrays",
+          "decoded_arrays_sha256": "df40dbbab953bcfad0ecf16e0880f09e7d30a6700538a8790011f22b67cad7f8",
+          "format": 34896613399,
+          "index_count": 6120,
+          "primitive": 3,
+          "raw_buffers": {
+            "attribute_data": {
+              "bytes": 4688,
+              "sha256": "0bf2bc7c114a393d7bf97edc96874147d3d6a12676d24273c87da48460427a4e"
+            },
+            "index_data": {
+              "bytes": 12240,
+              "sha256": "ca85d642b346a5243d2fc2dc4f3891d7fa2aac84fd67c727e8ba68bfe1752628"
+            },
+            "skin_data": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "vertex_data": {
+              "bytes": 14064,
+              "sha256": "f855b19850db609da126775f5bf90f0a401f70cdf1d76778683ea25d0e8eff36"
+            }
+          },
+          "surface": 0,
+          "uv_scale": "(1.916667, 8.741754, 0.0, 0.0)",
+          "vertex_count": 1172
+        },
+        {
+          "aabb": "[P: (-0.14, -0.245, -1.152), S: (0.52, 0.726, 0.543255)]",
+          "decoded_arrays_bytes": 44336,
+          "decoded_arrays_file": "source_surface1.arrays",
+          "decoded_arrays_sha256": "f2780ce4697e7962131d483ba68fa1abc99dd7c40d09981e5982167b78127e57",
+          "format": 34896613399,
+          "index_count": 3444,
+          "primitive": 3,
+          "raw_buffers": {
+            "attribute_data": {
+              "bytes": 2540,
+              "sha256": "10d0c389ad67af62661194fe2be5ea6453b8366de0f58a81455bb67792e0665a"
+            },
+            "index_data": {
+              "bytes": 6888,
+              "sha256": "6ad68691d7c68b982f677a098f29f4939c136312424884ebb0fb3f2f4059dcdc"
+            },
+            "skin_data": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "vertex_data": {
+              "bytes": 7620,
+              "sha256": "47f056dfe4c28800ba6c021675b2141b7033af975f366e633bed992659f84b33"
+            }
+          },
+          "surface": 1,
+          "uv_scale": "(0.0, 0.0, 0.0, 0.0)",
+          "vertex_count": 635
+        },
+        {
+          "aabb": "[P: (-0.268461, -0.2765, -2.24995), S: (0.776921, 0.574583, 2.262574)]",
+          "decoded_arrays_bytes": 101840,
+          "decoded_arrays_file": "source_surface2.arrays",
+          "decoded_arrays_sha256": "b325a3acf4d92345975104be437f6cf6315d6b53009ff2a30452c9220f22b281",
+          "format": 34896613399,
+          "index_count": 7104,
+          "primitive": 3,
+          "raw_buffers": {
+            "attribute_data": {
+              "bytes": 6112,
+              "sha256": "28f1c2e82042fe9e9839de4f23aa05ecb5a6a60923a905da087d029cab9fd3ca"
+            },
+            "index_data": {
+              "bytes": 14208,
+              "sha256": "ec6f954e3b9a90ecbd7e150c09f030dab4e2f821117e3775c19410d9dc175ec5"
+            },
+            "skin_data": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "vertex_data": {
+              "bytes": 18336,
+              "sha256": "8338203cabf7ac40634562aa7a3b350b2b8c0e0504fddc2dce2e4bc0301f010a"
+            }
+          },
+          "surface": 2,
+          "uv_scale": "(2.0, 2.0, 0.0, 0.0)",
+          "vertex_count": 1528
+        },
+        {
+          "aabb": "[P: (-0.812, -0.278, -2.397), S: (1.864, 0.729108, 1.771614)]",
+          "decoded_arrays_bytes": 22640,
+          "decoded_arrays_file": "source_surface3.arrays",
+          "decoded_arrays_sha256": "af741c548e562c784eb241419b1c5772e34464839859839cfdd6fb4d36a878b6",
+          "format": 34896613399,
+          "index_count": 1584,
+          "primitive": 3,
+          "raw_buffers": {
+            "attribute_data": {
+              "bytes": 1352,
+              "sha256": "bf14591ddee27a1fc2ca0870bcaa77b6da299aa5981d9a64b80137c4c4f22d14"
+            },
+            "index_data": {
+              "bytes": 3168,
+              "sha256": "2d78637ce0eec29cef61c4a4c744832ad8f29d866ad063265dd7deef92c7614e"
+            },
+            "skin_data": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "vertex_data": {
+              "bytes": 4056,
+              "sha256": "5b11e436d86cc788f7ae196128001493b3bbee745b7e6597580ccd8192021ec2"
+            }
+          },
+          "surface": 3,
+          "uv_scale": "(1.8, 4.01018, 0.0, 0.0)",
+          "vertex_count": 338
+        },
+        {
+          "aabb": "[P: (-0.203, 0.1935, -0.072), S: (0.646, 0.045, 0.028)]",
+          "decoded_arrays_bytes": 17168,
+          "decoded_arrays_file": "source_surface4.arrays",
+          "decoded_arrays_sha256": "1ce2bed3a3882ea5b905d239995c761061393414d8dc3849d55c45193412b38b",
+          "format": 34896613399,
+          "index_count": 1128,
+          "primitive": 3,
+          "raw_buffers": {
+            "attribute_data": {
+              "bytes": 1048,
+              "sha256": "2bf2cd1b779f0029b80a1e9581b7b766b39d6fa051867fe369f983a6701f9941"
+            },
+            "index_data": {
+              "bytes": 2256,
+              "sha256": "f47a39deb98e135a56ebed8f61af2707a6e885f25b70c2cfe4aeeaf09742e4fb"
+            },
+            "skin_data": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "vertex_data": {
+              "bytes": 3144,
+              "sha256": "684bd31268e2a8cea91d4abf1f634695d3c8c8949cef2fd83a2e7039f7cf32bd"
+            }
+          },
+          "surface": 4,
+          "uv_scale": "(0.0, 0.0, 0.0, 0.0)",
+          "vertex_count": 262
+        },
+        {
+          "aabb": "[P: (-0.79, -0.278006, -2.422), S: (1.82, 0.626696, 2.46)]",
+          "decoded_arrays_bytes": 134144,
+          "decoded_arrays_file": "source_surface5.arrays",
+          "decoded_arrays_sha256": "afd85c1ced55687ae76fbd4767c3974ff8fd6ea2666ed01887430ebcd1fc61d5",
+          "format": 34896613399,
+          "index_count": 9036,
+          "primitive": 3,
+          "raw_buffers": {
+            "attribute_data": {
+              "bytes": 8160,
+              "sha256": "6c5cd3b3f59522b8bce738e5e253948f69be7f8efa88b10191aa744adb3be098"
+            },
+            "index_data": {
+              "bytes": 18072,
+              "sha256": "87786bedbff9b53ff8104454917c2c55d5687b14a03b7bfe5bbfb5e0e8daba34"
+            },
+            "skin_data": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "vertex_data": {
+              "bytes": 24480,
+              "sha256": "660ec8dfef48907fd478e8f63fc265098abe07aa5b5b843c65223c99e5cac3fe"
+            }
+          },
+          "surface": 5,
+          "uv_scale": "(2.0, 2.0, 0.0, 0.0)",
+          "vertex_count": 2040
+        },
+        {
+          "aabb": "[P: (-0.77, -0.230081, -2.40465), S: (1.78, 0.436551, 0.963166)]",
+          "decoded_arrays_bytes": 6560,
+          "decoded_arrays_file": "source_surface6.arrays",
+          "decoded_arrays_sha256": "95d4ed474e491bedd8db38fee9bee95a4984b2d2bc0cfd248e9cc49a9cdb4493",
+          "format": 34359742487,
+          "index_count": 516,
+          "primitive": 3,
+          "raw_buffers": {
+            "attribute_data": {
+              "bytes": 736,
+              "sha256": "b72899f632b81911e01068ee4900033179cd047ce64bf85c078a3239fb69c241"
+            },
+            "index_data": {
+              "bytes": 1032,
+              "sha256": "ccf74fdfed1ee2bae7c3b9fe6e39dba6099dcd0e49883831ef61b7deaffac677"
+            },
+            "skin_data": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "vertex_data": {
+              "bytes": 1840,
+              "sha256": "a2d0a05e8acb94c2f4d02a4cc9523d81ae39de59c1da80f72333d07075b00783"
+            }
+          },
+          "surface": 6,
+          "uv_scale": "(0.0, 0.0, 0.0, 0.0)",
+          "vertex_count": 92
+        },
+        {
+          "aabb": "[P: (-0.06026, -0.07226, -2.25726), S: (0.36052, 0.07052, 0.03354)]",
+          "decoded_arrays_bytes": 43760,
+          "decoded_arrays_file": "source_surface7.arrays",
+          "decoded_arrays_sha256": "ea1b6ffc4b5ff7077f21cb1ca60c619d9a9bfc96335098e3c7a80cf7a4315a5c",
+          "format": 34896613399,
+          "index_count": 3168,
+          "primitive": 3,
+          "raw_buffers": {
+            "attribute_data": {
+              "bytes": 2584,
+              "sha256": "080342206f2fec4c7150e4753a23ec0e0d15948334da967d2901a181a442f83b"
+            },
+            "index_data": {
+              "bytes": 6336,
+              "sha256": "31e1528219c7d5856dddc673389dc8f810f3ea79aece8e0762a567d8e58892d6"
+            },
+            "skin_data": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "vertex_data": {
+              "bytes": 7752,
+              "sha256": "2328d50d38d70f1b1c84cce5086f3bcc7b38c337c688debea8920a9e9a1b7ca6"
+            }
+          },
+          "surface": 7,
+          "uv_scale": "(0.0, 0.0, 0.0, 0.0)",
+          "vertex_count": 646
+        }
+      ]
+    }
+  }
+}

@@ -7,13 +7,29 @@ const SKIN_OFFSET: float = 0.002
 const MIN_AREA_SQUARED: float = 1.0e-14
 const MATERIALS: Array[String] = ["RearBrakeLens", "InsetCyanLens"]
 const DIRECTORY: String = "res://assets/kart/production/meshy_feedback/"
-const SCHEMA_VERSION: int = 1
+const SCHEMA_VERSION: int = 2
+const BODY_BINDING_KIND: String = "raw_tbn_angle_u16_v1"
+const BODY_BINDING_FORMAT: int = 34896613399
+const BODY_TBN_MAX_STEP: int = 1
 static var _fingerprints: Dictionary = {}
 static var _loaded: Dictionary = {}
+static var _body_checks: Dictionary = {}
 
 
-## Fingerprint imported buffers, which remain available in exported PCKs.
-## The immutable imported resources are shared; each is hashed only once.
+## Exact stored-buffer binding for source and prepared resources in exported PCKs.
+## Independently importing the same GLB on another CPU can quantize a TBN angle
+## one uint16 step differently. Body matching handles only that measured case;
+## it never changes this exact digest or caches a reconstructed value as raw data.
+static func _update_surface_fingerprint(context: HashingContext, data: Dictionary) -> void:
+	context.update(var_to_bytes([data.get("primitive"), data.get("format"),
+		data.get("vertex_count"), data.get("index_count"), data.get("aabb"), data.get("uv_scale")]))
+	for channel: String in ["vertex_data", "attribute_data", "skin_data", "index_data"]:
+		var buffer: PackedByteArray = data.get(channel, PackedByteArray())
+		context.update(var_to_bytes([channel, buffer.size()]))
+		if not buffer.is_empty():
+			context.update(buffer)
+
+
 static func fingerprint(mesh: ArrayMesh) -> String:
 	if _fingerprints.has(mesh):
 		return str(_fingerprints[mesh])
@@ -21,19 +37,104 @@ static func fingerprint(mesh: ArrayMesh) -> String:
 	context.start(HashingContext.HASH_SHA256)
 	context.update(var_to_bytes(mesh.get_surface_count()))
 	for surface: int in range(mesh.get_surface_count()):
-		# Hash stored buffers, not CPU-normalized decoded normal vectors. Their
-		# serialized bytes remain the same when an exported pack uses another CPU.
-		var data: Dictionary = RenderingServer.mesh_get_surface(mesh.get_rid(), surface)
-		context.update(var_to_bytes([data.get("primitive"), data.get("format"),
-			data.get("vertex_count"), data.get("index_count"), data.get("aabb"), data.get("uv_scale")]))
-		for channel: String in ["vertex_data", "attribute_data", "skin_data", "index_data"]:
-			var buffer: PackedByteArray = data.get(channel, PackedByteArray())
-			context.update(var_to_bytes([channel, buffer.size()]))
-			if not buffer.is_empty():
-				context.update(buffer)
+		_update_surface_fingerprint(context, RenderingServer.mesh_get_surface(mesh.get_rid(), surface))
 	var digest: String = context.finish().hex_encode()
 	_fingerprints[mesh] = digest
 	return digest
+
+
+static func _known_body_surface(mesh: ArrayMesh) -> Dictionary:
+	if mesh == null or mesh.get_surface_count() != 1 or mesh.get_blend_shape_count() != 0:
+		return {}
+	var data: Dictionary = RenderingServer.mesh_get_surface(mesh.get_rid(), 0)
+	var count: int = int(data.get("vertex_count", 0))
+	var vertices: PackedByteArray = data.get("vertex_data", PackedByteArray())
+	if (int(data.get("format", 0)) != BODY_BINDING_FORMAT
+		or int(data.get("primitive", -1)) != Mesh.PRIMITIVE_TRIANGLES
+		or count <= 0 or vertices.size() != count * 12):
+		return {}
+	return data
+
+
+## Preparation only. Keep the exact original angle codes as a bounded reference.
+## This known layout stores 8*N XYZ/angle bytes followed by 4*N TBN-axis bytes.
+## Unknown, uncompressed, 2D and multi-surface bodies retain exact raw matching.
+static func body_reference(mesh: ArrayMesh) -> Dictionary:
+	var data: Dictionary = _known_body_surface(mesh)
+	if data.is_empty():
+		return {"kind": "raw_exact_v1"}
+	var count: int = int(data.vertex_count)
+	var vertices: PackedByteArray = data.vertex_data
+	var angles: PackedByteArray = PackedByteArray()
+	angles.resize(count * 2)
+	for vertex: int in range(count):
+		var angle: int = vertices.decode_u16(vertex * 8 + 6)
+		# The encoder leaves this boundary code unused between handedness bands.
+		if angle == 32767:
+			return {"kind": "raw_exact_v1"}
+		angles.encode_u16(vertex * 2, angle)
+	return {"kind": BODY_BINDING_KIND, "format": BODY_BINDING_FORMAT,
+		"vertex_count": count, "angles": angles}
+
+
+## Bind the whole original raw surface while admitting only the observed TBN
+## angle quantization. Position, axis, UV, index, skin and header bytes stay exact.
+## Replacing the bounded angle lane must reproduce the full original SHA256.
+static func body_matches(mesh: ArrayMesh, expected: String, reference: Variant) -> bool:
+	if mesh == null or expected.length() != 64 or not reference is Dictionary:
+		return false
+	var contract: Dictionary = reference
+	var kind: Variant = contract.get("kind", null)
+	if not kind is String:
+		return false
+	if kind == "raw_exact_v1":
+		return fingerprint(mesh) == expected
+	if kind != BODY_BINDING_KIND:
+		return false
+	var data: Dictionary = _known_body_surface(mesh)
+	if data.is_empty():
+		return false
+	var count_value: Variant = contract.get("vertex_count", null)
+	var format_value: Variant = contract.get("format", null)
+	var angles_value: Variant = contract.get("angles", null)
+	if (not count_value is int or not format_value is int or not angles_value is PackedByteArray
+		or int(count_value) != int(data.vertex_count) or int(format_value) != BODY_BINDING_FORMAT):
+		return false
+	var count: int = int(count_value)
+	var angles: PackedByteArray = angles_value
+	if angles.size() != count * 2:
+		return false
+	var original: PackedByteArray = data.vertex_data
+	var reconstructed: PackedByteArray = original.duplicate()
+	for vertex: int in range(count):
+		var offset: int = vertex * 8 + 6
+		var actual: int = original.decode_u16(offset)
+		var stored: int = angles.decode_u16(vertex * 2)
+		if (actual == 32767 or stored == 32767
+			or (actual & 32768) != (stored & 32768)
+			or absi(actual - stored) > BODY_TBN_MAX_STEP):
+			return false
+		if actual != stored:
+			reconstructed.encode_u16(offset, stored)
+	data["vertex_data"] = reconstructed
+	var context: HashingContext = HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	context.update(var_to_bytes(1))
+	_update_surface_fingerprint(context, data)
+	return context.finish().hex_encode() == expected
+
+
+static func _prepared_body_matches(prepared: ArrayMesh, body: ArrayMesh) -> bool:
+	# Imported bodies and prepared resources are immutable and shared. Validate
+	# each pair only on its first construction, never in the driving update.
+	var key: Array = [prepared, body]
+	if _body_checks.has(key):
+		return bool(_body_checks[key])
+	var accepted: bool = body_matches(body,
+		str(prepared.get_meta("feedback_body_fingerprint", "")),
+		prepared.get_meta("feedback_body_reference", null))
+	_body_checks[key] = accepted
+	return accepted
 
 
 ## Fast production path: accept all three prepared lights together or no lights.
@@ -78,7 +179,7 @@ static func load_family(design: String, paths: Array[String], source: ArrayMesh,
 			or str(prepared.get_meta("feedback_design", "")) != design
 			or int(prepared.get_meta("feedback_lod", -1)) != level
 			or str(prepared.get_meta("feedback_source_fingerprint", "")) != source_digest
-			or str(prepared.get_meta("feedback_body_fingerprint", "")) != fingerprint(bodies[level])
+			or not _prepared_body_matches(prepared, bodies[level])
 			or str(prepared.get_meta("feedback_geometry_fingerprint", "")) != fingerprint(prepared)
 			or not source_frame.is_equal_approx(source_transform)
 			or not body_frame.is_equal_approx(body_transforms[level])

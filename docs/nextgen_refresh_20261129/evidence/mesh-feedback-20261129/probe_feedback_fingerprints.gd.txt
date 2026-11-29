@@ -178,6 +178,19 @@ class DiagnosticVehicle:
 					coverage.append({"type": type_string(typeof(stored)), "stored": str(stored),
 						"minimum": 0.90, "maximum": 1.01, "matches": valid})
 			var material_count_matches: bool = names_value is PackedStringArray and names_value.size() == materials.size() and names_value.size() == prepared.get_surface_count()
+			row["body_fingerprint_scope"] = "Historical exact raw-storage comparison; production acceptance uses body_binding_matches."
+			var body_reference_value: Variant = prepared.get_meta("feedback_body_reference", null)
+			row["body_binding_matches"] = MESHY_FEEDBACK.body_matches(body,
+				str(prepared.get_meta("feedback_body_fingerprint", "")), body_reference_value)
+			var reference_summary: Dictionary = {"type": type_string(typeof(body_reference_value))}
+			if body_reference_value is Dictionary:
+				reference_summary["kind"] = str(body_reference_value.get("kind", ""))
+				reference_summary["format"] = body_reference_value.get("format", null)
+				reference_summary["vertex_count"] = body_reference_value.get("vertex_count", null)
+				var angle_value: Variant = body_reference_value.get("angles", null)
+				reference_summary["angle_type"] = type_string(typeof(angle_value))
+				reference_summary["angle_bytes"] = angle_value.size() if angle_value is PackedByteArray else 0
+			row["body_binding_reference_summary"] = reference_summary
 			row["body"] = body_record
 			row["prepared"] = prepared_record
 			row["criteria"] = {

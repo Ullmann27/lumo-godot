@@ -1,0 +1,140 @@
+extends SceneTree
+var failures: Array[String] = []
+var checks: int = 0
+const IDS: Array[String] = ["comet", "gecko_velo", "boru_rally", "glider", "nala_comet", "noa_tide", "iva_aurora", "turbo", "zuri_volt", "blitz", "terra", "koloss", "phantom", "stella"]
+const CHANGED_META: Array[String] = ["feedback_schema", "feedback_body_reference", "feedback_generator_sha256"]
+const CODE: Array[String] = ["tools/art/build_meshy_feedback.gd", "scripts/games/kart_meshy_feedback.gd", "scripts/games/kart_production_vehicle.gd"]
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _check(condition: bool, label: String) -> void:
+	checks += 1
+	if not condition:
+		failures.append(label)
+		push_error("[FeedbackIdentity] " + label)
+
+func _digest(value: Variant) -> String:
+	var context := HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	context.update(var_to_bytes(value))
+	return context.finish().hex_encode()
+
+func _fingerprint(mesh: ArrayMesh) -> String:
+	var context := HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	context.update(var_to_bytes(mesh.get_surface_count()))
+	for surface in range(mesh.get_surface_count()):
+		var data: Dictionary = RenderingServer.mesh_get_surface(mesh.get_rid(), surface)
+		context.update(var_to_bytes([data.get("primitive"), data.get("format"), data.get("vertex_count"), data.get("index_count"), data.get("aabb"), data.get("uv_scale")]))
+		for channel in ["vertex_data", "attribute_data", "skin_data", "index_data"]:
+			var buffer: PackedByteArray = data.get(channel, PackedByteArray())
+			context.update(var_to_bytes([channel, buffer.size()]))
+			if not buffer.is_empty():
+				context.update(buffer)
+	return context.finish().hex_encode()
+
+func _compare(old_path: String, new_path: String, identity: String) -> Dictionary:
+	var old: ArrayMesh = ResourceLoader.load(old_path, "ArrayMesh", ResourceLoader.CACHE_MODE_IGNORE) as ArrayMesh
+	var fresh: ArrayMesh = ResourceLoader.load(new_path, "ArrayMesh", ResourceLoader.CACHE_MODE_IGNORE) as ArrayMesh
+	_check(old != null and fresh != null, identity + ": both actual resources load")
+	if old == null or fresh == null:
+		return {"identity": identity, "load_failed": true}
+	var row: Dictionary = {"identity": identity, "old_file_sha256": FileAccess.get_sha256(old_path),
+		"new_file_sha256": FileAccess.get_sha256(new_path), "surface_data": [], "metadata": {}}
+	_check(old != fresh, identity + ": old/new resources are independently loaded")
+	_check(old.get_surface_count() == fresh.get_surface_count(), identity + ": surface count")
+	_check(old.get_blend_shape_count() == fresh.get_blend_shape_count(), identity + ": blend shape count")
+	_check(old.get_blend_shape_mode() == fresh.get_blend_shape_mode(), identity + ": blend shape mode")
+	_check(old.resource_name == fresh.resource_name, identity + ": resource name")
+	_check(var_to_bytes(old.get_aabb()) == var_to_bytes(fresh.get_aabb()), identity + ": mesh AABB")
+	_check(var_to_bytes(old.custom_aabb) == var_to_bytes(fresh.custom_aabb), identity + ": custom AABB")
+	_check(old.lightmap_size_hint == fresh.lightmap_size_hint, identity + ": lightmap size")
+	_check(old.shadow_mesh == null and fresh.shadow_mesh == null, identity + ": no replacement shadow geometry")
+	for surface in range(mini(old.get_surface_count(), fresh.get_surface_count())):
+		var first: Dictionary = RenderingServer.mesh_get_surface(old.get_rid(), surface)
+		var second: Dictionary = RenderingServer.mesh_get_surface(fresh.get_rid(), surface)
+		var first_keys: Array = first.keys()
+		var second_keys: Array = second.keys()
+		first_keys.sort()
+		second_keys.sort()
+		_check(first_keys == second_keys, identity + ": surface dictionary keys")
+		var surface_row: Dictionary = {"surface": surface, "fields": {}}
+		for key: Variant in first_keys:
+			var same: bool = second.has(key) and var_to_bytes(first[key]) == var_to_bytes(second[key])
+			_check(same, identity + ": actual stored surface field " + str(key))
+			surface_row.fields[str(key)] = {"equal": same, "old_variant_sha256": _digest(first[key]), "new_variant_sha256": _digest(second.get(key))}
+		_check(old.surface_get_name(surface) == fresh.surface_get_name(surface), identity + ": surface name")
+		_check(old.surface_get_material(surface) == null and fresh.surface_get_material(surface) == null, identity + ": original material sharing remains external")
+		_check(var_to_bytes(old.surface_get_arrays(surface)) == var_to_bytes(fresh.surface_get_arrays(surface)), identity + ": actual decoded arrays")
+		row.surface_data.append(surface_row)
+	var first_fingerprint: String = _fingerprint(old)
+	var second_fingerprint: String = _fingerprint(fresh)
+	row.old_geometry_fingerprint = first_fingerprint
+	row.new_geometry_fingerprint = second_fingerprint
+	_check(first_fingerprint == second_fingerprint, identity + ": independently recomputed exact geometry fingerprint")
+	_check(first_fingerprint == str(old.get_meta("feedback_geometry_fingerprint", "")), identity + ": original stored geometry fingerprint")
+	_check(second_fingerprint == str(fresh.get_meta("feedback_geometry_fingerprint", "")), identity + ": new stored geometry fingerprint")
+	var metadata_keys: Array[String] = []
+	for key: StringName in old.get_meta_list():
+		metadata_keys.append(str(key))
+	for key: StringName in fresh.get_meta_list():
+		if not metadata_keys.has(str(key)):
+			metadata_keys.append(str(key))
+	metadata_keys.sort()
+	for key in metadata_keys:
+		if CHANGED_META.has(key):
+			continue
+		var same: bool = old.has_meta(key) and fresh.has_meta(key) and var_to_bytes(old.get_meta(key)) == var_to_bytes(fresh.get_meta(key))
+		_check(same, identity + ": immutable metadata " + key)
+		row.metadata[key] = {"equal": same, "old_variant_sha256": _digest(old.get_meta(key, null)), "new_variant_sha256": _digest(fresh.get_meta(key, null))}
+	_check(int(old.get_meta("feedback_schema", 0)) == 1 and int(fresh.get_meta("feedback_schema", 0)) == 2, identity + ": only declared schema upgrade")
+	_check(not old.has_meta("feedback_body_reference") and fresh.get_meta("feedback_body_reference", null) is Dictionary, identity + ": new typed body-reference metadata")
+	var reference: Dictionary = fresh.get_meta("feedback_body_reference", {})
+	row.body_reference_kind = reference.get("kind", "")
+	row.body_reference_variant_sha256 = _digest(reference)
+	_check(row.body_reference_kind in ["raw_tbn_angle_u16_v1", "raw_exact_v1"], identity + ": only explicit body reference kinds")
+	var old_code: Dictionary = old.get_meta("feedback_generator_sha256", {})
+	var new_code: Dictionary = fresh.get_meta("feedback_generator_sha256", {})
+	var keys_a: Array = old_code.keys()
+	var keys_b: Array = new_code.keys()
+	keys_a.sort()
+	keys_b.sort()
+	var expected_keys: Array[String] = CODE.duplicate()
+	expected_keys.sort()
+	_check(keys_a == expected_keys and keys_b == expected_keys, identity + ": unchanged generator source paths")
+	for path in CODE:
+		_check(new_code.get(path, "") == FileAccess.get_sha256("res://" + path), identity + ": actual new generator provenance " + path)
+		if path == "scripts/games/kart_production_vehicle.gd":
+			_check(old_code.get(path, "") == new_code.get(path, ""), identity + ": unchanged production builder")
+	row.old_generator_sources = old_code
+	row.new_generator_sources = new_code
+	return row
+
+func _run() -> void:
+	var arguments: PackedStringArray = OS.get_cmdline_user_args()
+	if arguments.size() != 3:
+		push_error("[FeedbackIdentity] Need old directory, new directory, report path")
+		quit(2)
+		return
+	var rows: Array[Dictionary] = []
+	for identity in IDS:
+		for level in range(3):
+			var filename: String = "%s_lod%d.res" % [identity, level]
+			rows.append(_compare(arguments[0].path_join(filename), arguments[1].path_join(filename), "%s_lod%d" % [identity, level]))
+	_check(rows.size() == 42, "all 42 resources inspected")
+	var report: Dictionary = {"schema": "lumo-feedback-schema1-schema2-identity-v1", "engine": Engine.get_version_info(),
+		"old_directory": arguments[0], "new_directory": arguments[1], "checks": checks,
+		"resource_count": rows.size(), "failures": failures, "resources": rows,
+		"only_permitted_resource_metadata_changes": CHANGED_META}
+	var file := FileAccess.open(arguments[2], FileAccess.WRITE)
+	if file == null:
+		push_error("[FeedbackIdentity] Could not save actual report")
+		quit(2)
+		return
+	file.store_string(JSON.stringify(report, "\t") + "\n")
+	file.close()
+	print("[FeedbackIdentity] checks=", checks, " resources=", rows.size(), " failures=", failures.size())
+	if failures.is_empty():
+		print("[FeedbackIdentity] PASS: all 42 original light buffers, geometry, mounts, transforms and source references unchanged")
+	quit(0 if failures.is_empty() else 1)

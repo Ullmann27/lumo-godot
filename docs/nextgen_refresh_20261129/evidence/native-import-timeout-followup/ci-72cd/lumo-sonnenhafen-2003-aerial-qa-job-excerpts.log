@@ -1,0 +1,148 @@
+# Original job-log excerpts; command, end of successful import, and all subsequent runtime steps.
+# Omitted import progress is identified explicitly. The complete log remains available at the recorded GitHub job URL.
+2026-11-29T21:28:08.3310303Z ##[group]Run set -euo pipefail
+2026-11-29T21:28:08.3310582Z [36;1mset -euo pipefail[0m
+2026-11-29T21:28:08.3311046Z [36;1mtimeout 600s Godot_v4.6.3-stable_linux.x86_64 --headless --single-threaded-scene --path . --editor --import --quit > import.log 2>&1[0m
+2026-11-29T21:28:08.3312113Z [36;1mif grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' import.log; then[0m
+2026-11-29T21:28:08.3312692Z [36;1m  cat import.log[0m
+2026-11-29T21:28:08.3312895Z [36;1m  exit 1[0m
+2026-11-29T21:28:08.3313060Z [36;1mfi[0m
+2026-11-29T21:28:08.3349369Z shell: /usr/bin/bash -e {0}
+2026-11-29T21:28:08.3349593Z ##[endgroup]
+# ... earlier successful import progress omitted ...
+# All job-log output after import:
+2026-11-29T21:31:59.4284138Z ##[group]Run set -euo pipefail
+2026-11-29T21:31:59.4284404Z [36;1mset -euo pipefail[0m
+2026-11-29T21:31:59.4284625Z [36;1mxvfb-run -a -s '-screen 0 1280x720x24' \[0m
+2026-11-29T21:31:59.4284920Z [36;1m  python3 tools/run_godot_probe.py --timeout 180 \[0m
+2026-11-29T21:31:59.4285287Z [36;1m    --log flight.log --required '[KartSonnenhafenFlight]' \[0m
+2026-11-29T21:31:59.4285635Z [36;1m    -- Godot_v4.6.3-stable_linux.x86_64 --audio-driver Dummy \[0m
+2026-11-29T21:31:59.4285957Z [36;1m    --rendering-method gl_compatibility --path . \[0m
+2026-11-29T21:31:59.4286294Z [36;1m    --script res://scripts/tests/kart_action_course_regression.gd[0m
+2026-11-29T21:31:59.4286629Z [36;1mgrep -F '[KartActionCourse] PASS:' flight.log[0m
+2026-11-29T21:31:59.4316725Z shell: /usr/bin/bash -e {0}
+2026-11-29T21:31:59.4316939Z ##[endgroup]
+2026-11-29T21:31:59.9753123Z Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+2026-11-29T21:32:03.2241996Z WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+2026-11-29T21:32:03.2242517Z      at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+2026-11-29T21:32:03.6227420Z OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+2026-11-29T21:32:03.6227990Z 
+2026-11-29T21:32:04.8776491Z WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer.
+2026-11-29T21:32:04.8777229Z      at: viewport_set_screen_space_aa (servers/rendering/renderer_viewport.cpp:1400)
+2026-11-29T21:32:04.9536816Z [EventBus] online - signals registered
+2026-11-29T21:32:04.9537253Z [Settings] no settings.cfg yet, defaults used
+2026-11-29T21:32:04.9537610Z [Perf] platform_detected:Linux
+2026-11-29T21:32:04.9537829Z [Perf] quality_profile:medium
+2026-11-29T21:32:04.9541705Z [Mobile] runtime ready screen:(720, 1280) safe-area:[P: (0.0, 32.0), S: (0.0, 48.0)]
+2026-11-29T21:32:04.9546741Z [AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+2026-11-29T21:32:04.9547681Z [Audio] manager ready (muted:false)
+2026-11-29T21:32:04.9549372Z [Soundscape] ready
+2026-11-29T21:32:04.9549774Z [Progress] no save file (first run) - starting fresh
+2026-11-29T21:32:06.1312261Z [KartActionCourse] sonnenhafen: 4 Felder, 0 Tore, 5 Schanze, 0 Tauchstrecke, 0 offene Kante
+2026-11-29T21:32:07.4732975Z [KartActionCourse] zauberwald: 9 Felder, 4 Tore, 5 Schanze, 1 Tauchstrecke, 0 offene Kante
+2026-11-29T21:32:08.4888480Z [KartActionCourse] bergwelt: 9 Felder, 4 Tore, 5 Schanze, 0 Tauchstrecke, 0 offene Kante
+2026-11-29T21:32:09.3735055Z [KartActionCourse] holo_city: 12 Felder, 4 Tore, 5 Schanze, 0 Tauchstrecke, 0 offene Kante
+2026-11-29T21:32:10.1734344Z [KartActionCourse] crystal_canyon: 12 Felder, 4 Tore, 4 Schanze, 0 Tauchstrecke, 1 offene Kante
+2026-11-29T21:32:10.9157035Z [KartActionCourse] jungle_temple: 13 Felder, 4 Tore, 5 Schanze, 1 Tauchstrecke, 0 offene Kante
+2026-11-29T21:32:11.6987950Z [KartActionCourse] candy_cloud: 12 Felder, 4 Tore, 3 Schanze, 0 Tauchstrecke, 1 offene Kante
+2026-11-29T21:32:12.4798988Z [KartActionCourse] volcano_night: 12 Felder, 4 Tore, 4 Schanze, 0 Tauchstrecke, 1 offene Kante
+2026-11-29T21:32:13.1962445Z [KartActionCourse] winter_sprint: 10 Felder, 4 Tore, 4 Schanze, 1 Tauchstrecke, 0 offene Kante
+2026-11-29T21:32:13.9972972Z [KartActionCourse] galaxy_ringway: 13 Felder, 4 Tore, 4 Schanze, 0 Tauchstrecke, 1 offene Kante
+2026-11-29T21:32:14.8128949Z [KartActionCourse] desert_drift: 12 Felder, 4 Tore, 5 Schanze, 1 Tauchstrecke, 0 offene Kante
+2026-11-29T21:32:15.5560786Z [KartActionCourse] learning_lab: 14 Felder, 4 Tore, 4 Schanze, 0 Tauchstrecke, 1 offene Kante
+2026-11-29T21:32:17.8390474Z [Perf] quality_profile:medium
+2026-11-29T21:32:18.4594911Z [Kart] Holographic garage ready: 6 modes, 18 worlds, free steering
+2026-11-29T21:32:31.3629524Z [Kart] race_world_ready: zauberwald mode=training
+2026-11-29T21:32:31.4246172Z [KartDetail] zauberwald low {"facade":0,"life":8,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":16,"props":5468},"wear":8} 37 ms
+2026-11-29T21:32:50.2796427Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:32:50.2867633Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:32:56.2843771Z [KartSonnenhafenFlight] 90.1m flown, 7.3m high, 1.87s airborne, no reset
+2026-11-29T21:32:57.3422143Z [Kart] race_world_ready: candy_cloud mode=training
+2026-11-29T21:32:57.3513220Z [KartDetail] candy_cloud low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 5 ms
+2026-11-29T21:33:00.0165245Z [KartOpenEdge] 1.47 s to cloud rescue; beyond-edge height -3.15 m; no rail lift
+2026-11-29T21:33:01.4402795Z [KartActionCourse] PASS: 12 Strecken ohne Überlagerung, Turbo-Feld, Slalom mit Hütchen, Sprungschanze mit Landung, Unterwasser-Tunnel, offene Kante mit fairer Rettung
+2026-11-29T21:33:01.9117418Z [KartActionCourse] PASS: 12 Strecken ohne Überlagerung, Turbo-Feld, Slalom mit Hütchen, Sprungschanze mit Landung, Unterwasser-Tunnel, offene Kante mit fairer Rettung
+2026-11-29T21:33:01.9178065Z ##[group]Run set -euo pipefail
+2026-11-29T21:33:01.9178338Z [36;1mset -euo pipefail[0m
+2026-11-29T21:33:01.9178546Z [36;1mmkdir -p "$LUMO_CAPTURE_DIR"[0m
+2026-11-29T21:33:01.9178790Z [36;1mxvfb-run -a -s '-screen 0 1280x720x24' \[0m
+2026-11-29T21:33:01.9179108Z [36;1m  python3 tools/run_godot_probe.py --timeout 180 \[0m
+2026-11-29T21:33:01.9179444Z [36;1m    --log capture.log --required '[SonnenhafenAerial] PASS:' \[0m
+2026-11-29T21:33:01.9179788Z [36;1m    -- Godot_v4.6.3-stable_linux.x86_64 --audio-driver Dummy \[0m
+2026-11-29T21:33:01.9180135Z [36;1m    --rendering-method gl_compatibility --path . \[0m
+2026-11-29T21:33:01.9180507Z [36;1m    --script res://scripts/tests/kart_sonnenhafen_aerial_flight_capture.gd[0m
+2026-11-29T21:33:01.9180908Z [36;1mtest -s "$LUMO_CAPTURE_DIR/01_sonnenhafen_full_track_bird_eye.png"[0m
+2026-11-29T21:33:01.9181696Z [36;1mtest -s "$LUMO_CAPTURE_DIR/02_sonnenhafen_ramp_bird_eye.png"[0m
+2026-11-29T21:33:01.9182134Z [36;1mtest -s "$LUMO_CAPTURE_DIR/03_sonnenhafen_actual_flight_bird_eye.png"[0m
+2026-11-29T21:33:01.9182493Z [36;1mtest -s "$LUMO_CAPTURE_DIR/04_sonnenhafen_landing_bird_eye.png"[0m
+2026-11-29T21:33:01.9211941Z shell: /usr/bin/bash -e {0}
+2026-11-29T21:33:01.9212155Z env:
+2026-11-29T21:33:01.9212453Z   LUMO_CAPTURE_DIR: /home/runner/work/lumo-godot/lumo-godot/artifacts/sonnenhafen-flight
+2026-11-29T21:33:01.9212803Z ##[endgroup]
+2026-11-29T21:33:02.0091844Z Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+2026-11-29T21:33:02.1507648Z WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+2026-11-29T21:33:02.1508429Z      at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+2026-11-29T21:33:02.1833901Z OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+2026-11-29T21:33:02.1834489Z 
+2026-11-29T21:33:02.2575838Z WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer.
+2026-11-29T21:33:02.2576346Z      at: viewport_set_screen_space_aa (servers/rendering/renderer_viewport.cpp:1400)
+2026-11-29T21:33:02.3268955Z [EventBus] online - signals registered
+2026-11-29T21:33:02.3269371Z [Settings] no settings.cfg yet, defaults used
+2026-11-29T21:33:02.3269767Z [Perf] platform_detected:Linux
+2026-11-29T21:33:02.3270922Z [Perf] quality_profile:medium
+2026-11-29T21:33:02.3273374Z [Mobile] runtime ready screen:(720, 1280) safe-area:[P: (0.0, 32.0), S: (0.0, 48.0)]
+2026-11-29T21:33:02.3279003Z [AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+2026-11-29T21:33:02.3280009Z [Audio] manager ready (muted:false)
+2026-11-29T21:33:02.3281118Z [Soundscape] ready
+2026-11-29T21:33:02.3281950Z [Progress] no save file (first run) - starting fresh
+2026-11-29T21:33:04.4167342Z [Perf] quality_profile:medium
+2026-11-29T21:33:05.0676640Z [Kart] Holographic garage ready: 6 modes, 18 worlds, free steering
+2026-11-29T21:33:08.3330987Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:33:08.4511139Z [KartDetail] sonnenhafen medium {"facade":0,"facade_skips":{"boxes":10245,"dark":0,"distance":130,"size":10113,"tilt":2},"life":70,"light":44,"props":66,"scenery_skips":25,"stage":20,"triangles":{"banner":20,"decal":356,"glow":1516,"props":82812},"wear":178} 96 ms
+2026-11-29T21:33:46.5877434Z [SonnenhafenAerial] PASS: full aerial course + takeoff + real flight + landing; no resets; peak 7.33m
+2026-11-29T21:33:46.6431736Z [SonnenhafenAerial] teardown tracked=1 scene_released=true audio_released=true elapsed_ms=52
+2026-11-29T21:33:47.0208368Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T21:33:47.0208612Z with:
+2026-11-29T21:33:47.0208811Z   name: lumo-sonnenhafen-aerial-46312257720
+2026-11-29T21:33:47.0209147Z   path: import.log
+flight.log
+capture.log
+artifacts/sonnenhafen-flight/
+
+2026-11-29T21:33:47.0209503Z   retention-days: 30
+2026-11-29T21:33:47.0209697Z   if-no-files-found: warn
+2026-11-29T21:33:47.0209890Z   compression-level: 6
+2026-11-29T21:33:47.0210073Z   overwrite: false
+2026-11-29T21:33:47.0210254Z   include-hidden-files: false
+2026-11-29T21:33:47.0210454Z ##[endgroup]
+2026-11-29T21:33:47.1656908Z (node:3624) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T21:33:47.1657474Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T21:33:47.1718610Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-29T21:33:47.1721047Z The least common ancestor is /home/runner/work/lumo-godot/lumo-godot. This will be the root directory of the artifact
+2026-11-29T21:33:47.1721987Z With the provided path, there will be 7 files uploaded
+2026-11-29T21:33:47.1725599Z Artifact name is valid!
+2026-11-29T21:33:47.1726348Z Root directory input is valid!
+2026-11-29T21:33:47.5435220Z Beginning upload of artifact content to blob storage
+2026-11-29T21:33:47.6833831Z (node:3624) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T21:33:48.2869383Z Uploaded bytes 3958487
+2026-11-29T21:33:48.3442307Z Finished uploading artifact content to blob storage!
+2026-11-29T21:33:48.3443045Z SHA256 digest of uploaded artifact zip is 95b3a68eded7d2f0d323f89cbd799abe63978d05c1ab6b8b86050582b13c3927
+2026-11-29T21:33:48.3443979Z Finalizing artifact upload
+2026-11-29T21:33:48.6843166Z Artifact lumo-sonnenhafen-aerial-46312257720.zip successfully finalized. Artifact ID 15330861257
+2026-11-29T21:33:48.6843918Z Artifact lumo-sonnenhafen-aerial-46312257720 has been successfully uploaded! Final size is 3958487 bytes. Artifact ID is 15330861257
+2026-11-29T21:33:48.6849830Z Artifact download URL: https://github.com/Ullmann27/lumo-godot/actions/runs/46312257720/artifacts/15330861257
+2026-11-29T21:33:48.7060944Z Post job cleanup.
+2026-11-29T21:33:48.7792722Z [command]/usr/bin/git version
+2026-11-29T21:33:48.7829113Z git version 2.56.1
+2026-11-29T21:33:48.7858914Z Temporarily overriding HOME='/home/runner/work/_temp/0e62b0bd-f8f4-4c83-a2a1-3f0b3e6562fe' before making global git config changes
+2026-11-29T21:33:48.7859957Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T21:33:48.7864064Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lumo-godot/lumo-godot
+2026-11-29T21:33:48.7901862Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T21:33:48.7935320Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T21:33:48.8196868Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T21:33:48.8229572Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T21:33:48.8486428Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T21:33:48.8517304Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T21:33:48.9464261Z Cleaning up orphan processes
+2026-11-29T21:33:48.9787651Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

@@ -1,0 +1,1471 @@
+{
+  "files": 283,
+  "changed_paths": [
+    "assets/kart/production/meshy_feedback/blitz_lod0.res",
+    "assets/kart/production/meshy_feedback/blitz_lod1.res",
+    "assets/kart/production/meshy_feedback/blitz_lod2.res",
+    "assets/kart/production/meshy_feedback/boru_rally_lod0.res",
+    "assets/kart/production/meshy_feedback/boru_rally_lod1.res",
+    "assets/kart/production/meshy_feedback/boru_rally_lod2.res",
+    "assets/kart/production/meshy_feedback/comet_lod0.res",
+    "assets/kart/production/meshy_feedback/comet_lod1.res",
+    "assets/kart/production/meshy_feedback/comet_lod2.res",
+    "assets/kart/production/meshy_feedback/gecko_velo_lod0.res",
+    "assets/kart/production/meshy_feedback/gecko_velo_lod1.res",
+    "assets/kart/production/meshy_feedback/gecko_velo_lod2.res",
+    "assets/kart/production/meshy_feedback/glider_lod0.res",
+    "assets/kart/production/meshy_feedback/glider_lod1.res",
+    "assets/kart/production/meshy_feedback/glider_lod2.res",
+    "assets/kart/production/meshy_feedback/iva_aurora_lod0.res",
+    "assets/kart/production/meshy_feedback/iva_aurora_lod1.res",
+    "assets/kart/production/meshy_feedback/iva_aurora_lod2.res",
+    "assets/kart/production/meshy_feedback/koloss_lod0.res",
+    "assets/kart/production/meshy_feedback/koloss_lod1.res",
+    "assets/kart/production/meshy_feedback/koloss_lod2.res",
+    "assets/kart/production/meshy_feedback/manifest.json",
+    "assets/kart/production/meshy_feedback/nala_comet_lod0.res",
+    "assets/kart/production/meshy_feedback/nala_comet_lod1.res",
+    "assets/kart/production/meshy_feedback/nala_comet_lod2.res",
+    "assets/kart/production/meshy_feedback/noa_tide_lod0.res",
+    "assets/kart/production/meshy_feedback/noa_tide_lod1.res",
+    "assets/kart/production/meshy_feedback/noa_tide_lod2.res",
+    "assets/kart/production/meshy_feedback/phantom_lod0.res",
+    "assets/kart/production/meshy_feedback/phantom_lod1.res",
+    "assets/kart/production/meshy_feedback/phantom_lod2.res",
+    "assets/kart/production/meshy_feedback/stella_lod0.res",
+    "assets/kart/production/meshy_feedback/stella_lod1.res",
+    "assets/kart/production/meshy_feedback/stella_lod2.res",
+    "assets/kart/production/meshy_feedback/terra_lod0.res",
+    "assets/kart/production/meshy_feedback/terra_lod1.res",
+    "assets/kart/production/meshy_feedback/terra_lod2.res",
+    "assets/kart/production/meshy_feedback/turbo_lod0.res",
+    "assets/kart/production/meshy_feedback/turbo_lod1.res",
+    "assets/kart/production/meshy_feedback/turbo_lod2.res",
+    "assets/kart/production/meshy_feedback/zuri_volt_lod0.res",
+    "assets/kart/production/meshy_feedback/zuri_volt_lod1.res",
+    "assets/kart/production/meshy_feedback/zuri_volt_lod2.res",
+    "scripts/games/kart_meshy_feedback.gd",
+    "scripts/tests/kart_meshy_assets_regression.gd",
+    "tools/art/build_meshy_feedback.gd"
+  ],
+  "unexpected_changes": [],
+  "missing_expected_changes": [],
+  "geometry_bake_code_byte_identical": true,
+  "source_files": {
+    "api_probe.gd": {
+      "bytes": 209,
+      "sha256": "243544ec130d6b7104d166af0194e9fb0f0ddf1c995692c412728e506b9209cc",
+      "git_blob": "4e183914b3d2804d8a31c09a68e038471bc00ece"
+    },
+    "api_probe.gd.uid": {
+      "bytes": 20,
+      "sha256": "d9750af08d110c41727acf711557de9e7b87ad04ef5f840080c74c52bf91f31e",
+      "git_blob": "737968fe7c93e602d4f9fcf92f665d2d5881007a"
+    },
+    "assets/fonts/Nunito-Black.ttf": {
+      "bytes": 39260,
+      "sha256": "3a373c4d17cffecdc9f3c351e2ce9ec83edb0622925a59d802be24fd442346f8",
+      "git_blob": "9e7743ebb7efc2bda51e99eda079cb9b2061f566"
+    },
+    "assets/fonts/Nunito-Black.ttf.import": {
+      "bytes": 774,
+      "sha256": "5028c37830487003b14a87d725ad8fd8ef0b13632f7dd11d19bccdaf47090ddc",
+      "git_blob": "905bd6b194a6f8c03946ac944d506263675f8181"
+    },
+    "assets/kart/production/details/kart_flake_normal.png": {
+      "bytes": 48249,
+      "sha256": "f14d9fe987a1c2ecacbc07705ef8d8170ecd9529a38ef8be1c3ccc2400d46a71",
+      "git_blob": "bb045f29f4bed9a4f00850ecf87cb5a40c7f8418"
+    },
+    "assets/kart/production/details/kart_flake_normal.png.import": {
+      "bytes": 986,
+      "sha256": "fd48d2de2bbe00117b871a1923509547acc813da865d21491717377da117b0a4",
+      "git_blob": "66c2ef5e7708af330be2658eb59e746ebc5cbafe"
+    },
+    "assets/kart/production/details/kart_sticker_atlas.png": {
+      "bytes": 87882,
+      "sha256": "1c260ca2c969da602b2cd43241f90b077e250f10d03803aa29656a3a2bea0ae0",
+      "git_blob": "ee6b5a4ed37ff2830612ea00f1743f2f1b6613ea"
+    },
+    "assets/kart/production/details/kart_sticker_atlas.png.import": {
+      "bytes": 988,
+      "sha256": "008c395f4202c3832f9736fc59fcf6848b0a7bc0abe80a2c0534685a6943cb1d",
+      "git_blob": "b0677089f0f3aab54cc32024e25376061d90d273"
+    },
+    "assets/kart/production/fleet/blitz.glb": {
+      "bytes": 484296,
+      "sha256": "66d8037ca7f909fa3e1c4ed72a48fd4d60e923f260323e7038cd0c80e3950b25",
+      "git_blob": "49c5de3aeb05c4aba4bfff2240a0e152e120667e"
+    },
+    "assets/kart/production/fleet/blitz.glb.import": {
+      "bytes": 1051,
+      "sha256": "b9d0d1635d3fae84e3c9b4598142d3748b12f86fef7b7fb0df9c6a4876d6d4ee",
+      "git_blob": "89d493050fe8b8e05fe75a58f3ec9f169dc4cd20"
+    },
+    "assets/kart/production/fleet/boru_rally.glb": {
+      "bytes": 815784,
+      "sha256": "54061fe3996e21b58db8751f88d95615306ea366b66d21cb312fd6c8a8e9a725",
+      "git_blob": "1adb10581a35ef89523c519c4144f407e071c4dc"
+    },
+    "assets/kart/production/fleet/boru_rally.glb.import": {
+      "bytes": 1067,
+      "sha256": "988c3835853480c815507ae6c32398e79491ef8b19b2312938ff69f35f93815f",
+      "git_blob": "389b0d35d5f0283702107bde2ff3b0d111b68993"
+    },
+    "assets/kart/production/fleet/comet.glb": {
+      "bytes": 501876,
+      "sha256": "897d9642f05fc42f689ac334a6890d34c21fede82af02dc66b184443c9889517",
+      "git_blob": "fe238629de4c6a5667d0d2cc6cfcdb7c7c67732f"
+    },
+    "assets/kart/production/fleet/comet.glb.import": {
+      "bytes": 1052,
+      "sha256": "0724bdcb256cf82ae7c888779ee3b7779cfe07ebba1064a660b19f92d61b4ec7",
+      "git_blob": "a3480cd5e894e3ba6788683118017d93052729e1"
+    },
+    "assets/kart/production/fleet/gecko_velo.glb": {
+      "bytes": 531972,
+      "sha256": "fb7c4e3c37b46fea2c5267785c9ca62deae33840b131b2e862ff239eeb3864cf",
+      "git_blob": "0a29a8202a55ef10306bd64856add5420d3da75c"
+    },
+    "assets/kart/production/fleet/gecko_velo.glb.import": {
+      "bytes": 1067,
+      "sha256": "24a14373f5ee0aac8b9d781f6273b905a362f3063a0a7bd8b721898ad4ace246",
+      "git_blob": "bf982a58620ccf592da76e82a71d4368b7cc8c80"
+    },
+    "assets/kart/production/fleet/glider.glb": {
+      "bytes": 377236,
+      "sha256": "79e5649ba3744ce23a32b8f2bcaeee6913e6fee282080f16d8a93bb036230308",
+      "git_blob": "3d288e99ec32689efa4888f008af28d19a49ab75"
+    },
+    "assets/kart/production/fleet/glider.glb.import": {
+      "bytes": 1054,
+      "sha256": "dda3680f3bece920488d731e7c0824962d447fa1e477dd5f896027508321062d",
+      "git_blob": "cb99bd9bf7a058a53983dd47e09a18d0e309ad30"
+    },
+    "assets/kart/production/fleet/iva_aurora.glb": {
+      "bytes": 426092,
+      "sha256": "8de52cfb12699e76d9ed739a12602d8b4659f9819e5f543ffe31cb7ff246ab60",
+      "git_blob": "ae35cf41a1d04676e8195fb5e57025b8d6caf5dc"
+    },
+    "assets/kart/production/fleet/iva_aurora.glb.import": {
+      "bytes": 1067,
+      "sha256": "50eb5d451c6f74b8f39b36119e21aa0443bc459b374d89278f137d6eebd00a23",
+      "git_blob": "724a8e41d4049e5784c575da07cbef254de34a0c"
+    },
+    "assets/kart/production/fleet/koloss.glb": {
+      "bytes": 1076224,
+      "sha256": "13550e8c904cc346068d82c39c02036bb8cdf93d4c388f4611dafff7c9f891ce",
+      "git_blob": "ffe25449d00eb13c8442729a9ef37a7258483490"
+    },
+    "assets/kart/production/fleet/koloss.glb.import": {
+      "bytes": 1055,
+      "sha256": "b62eb351cda700428ad13f0b9ce997ddcc6cd3a92c461e128f03db74a68a44f9",
+      "git_blob": "6d537d85b46210a60ac80e5fb018b4c3cf3ded76"
+    },
+    "assets/kart/production/fleet/nala_comet.glb": {
+      "bytes": 641440,
+      "sha256": "949f5d0f6eeb2464a352b6363ebb6195412229fb512f8cb61def9dbce483a36d",
+      "git_blob": "4aa3ea24b885d122c0ef32b9e616d67096e970f5"
+    },
+    "assets/kart/production/fleet/nala_comet.glb.import": {
+      "bytes": 1067,
+      "sha256": "85aee059cd8850c35b866d26ea9c45b5ebe667e4b1a672528a706233214945d0",
+      "git_blob": "3250ff7a9fe2f45322e9787dcdfb0cef7409f4fc"
+    },
+    "assets/kart/production/fleet/noa_tide.glb": {
+      "bytes": 484564,
+      "sha256": "64a77775ab6398f9505034ea03d8afbf295b8c9b91fb15ae0484cbd45969b341",
+      "git_blob": "1243490cec0217e1d6113688ba8e3c38171cc294"
+    },
+    "assets/kart/production/fleet/noa_tide.glb.import": {
+      "bytes": 1061,
+      "sha256": "e28b715c4cd2f96e2ae5ddb445f0ceb5f5dd6a1c5ed40d5f07bc7a8f76f52c31",
+      "git_blob": "0214bcfa852637e50fb06718e1f4fc8f672c5bfa"
+    },
+    "assets/kart/production/fleet/phantom.glb": {
+      "bytes": 460056,
+      "sha256": "f92f154b9c78ac6d175c6e7fd97049244e1fc609bb28565212af05683efa7f17",
+      "git_blob": "b999e0ccdefe23cde02eb8dbaaad473dff70b13b"
+    },
+    "assets/kart/production/fleet/phantom.glb.import": {
+      "bytes": 1058,
+      "sha256": "3b192fea4430cfcb2d2824587bc79ef52c5db11d5fd31c06df27b42355350073",
+      "git_blob": "a59a8134ae59db0f6900dc50d1cbbf067775d886"
+    },
+    "assets/kart/production/fleet/stella.glb": {
+      "bytes": 514404,
+      "sha256": "aff95ce948a095bfcf587bcdcb15e677c93d23f75638b5f35290fa96705e4daa",
+      "git_blob": "6e2c1463c943c01aa82d1162093b1c4c6f7c99de"
+    },
+    "assets/kart/production/fleet/stella.glb.import": {
+      "bytes": 1055,
+      "sha256": "ceaabc4a0a3b2d304f7f455724c1314580a13821029b661462ddee1a13c37d30",
+      "git_blob": "28fba29aa01e92d2603582274b51ec208e7347b6"
+    },
+    "assets/kart/production/fleet/terra.glb": {
+      "bytes": 753112,
+      "sha256": "94cf325347427d33ed07b51c2f6442dcb0764c58703f286148e8c9112b128c10",
+      "git_blob": "8fc85d3c806e8fcea03d7e387edc53000b5d5c29"
+    },
+    "assets/kart/production/fleet/terra.glb.import": {
+      "bytes": 1052,
+      "sha256": "4aa6d1797d6eab0051f8511fa21fbed3764f7750f85f03f1e530238655cbe80b",
+      "git_blob": "84d5a84ab4eae0774ab3e64582ed91c5979ce81a"
+    },
+    "assets/kart/production/fleet/turbo.glb": {
+      "bytes": 553744,
+      "sha256": "87580a13cc85ed5320570561388f1cbdec8919fbe21f905eab66a0cddd0c4103",
+      "git_blob": "2e5a4614e1db9c071d0ea2f68c0402aab39b3b1a"
+    },
+    "assets/kart/production/fleet/turbo.glb.import": {
+      "bytes": 1051,
+      "sha256": "cc5f2b4e2f2be0ff1fc1a8b176b58937c4cec556d4e646d2b0efa66b2831a05d",
+      "git_blob": "707d4b61c13242109d2d13231d6dacf5ec2247c9"
+    },
+    "assets/kart/production/fleet/zuri_volt.glb": {
+      "bytes": 589932,
+      "sha256": "2a9c3861ee3ae14941cb68c8ba214c03272b89a181fe3e468284d8b3891e5f74",
+      "git_blob": "67f2ef657526573cef0299588d134f693ac926ab"
+    },
+    "assets/kart/production/fleet/zuri_volt.glb.import": {
+      "bytes": 1064,
+      "sha256": "d550a70e269ce7e5d8deca6a7482074f84e326c3b8487c3c615dc614f2a1b47a",
+      "git_blob": "d279a87592401904c225c238329c8dbb324419ec"
+    },
+    "assets/kart/production/garage/meshy_tool_workbench.glb": {
+      "bytes": 3481100,
+      "sha256": "1e72824dfd63c15236c9da29561540c610513c52d6bba710a09568936f59b1eb",
+      "git_blob": "df5ff0901009d96dee8f6d94e5410f3641157328"
+    },
+    "assets/kart/production/garage/meshy_tool_workbench.glb.import": {
+      "bytes": 1096,
+      "sha256": "6b880b65d0f8ac44acdc9b422d68dd87d7857c8c09bc511ebdb182696a9ba5f9",
+      "git_blob": "a692bcf7c06afc2285d1e115d7b4b9185efabb63"
+    },
+    "assets/kart/production/garage/meshy_tool_workbench_0.png": {
+      "bytes": 3057832,
+      "sha256": "22220f6ef940abeea5a9b722c24b646f5abb77ede00104bbb91ae9605e4d22fe",
+      "git_blob": "e3c285f6598546195bc0f01b7251a9b3d5399cb7"
+    },
+    "assets/kart/production/garage/meshy_tool_workbench_0.png.import": {
+      "bytes": 1066,
+      "sha256": "d3661ef5ac5e6637a4b74d91df063b27010aad0bb3eca8efe9aaa6fb613b5aec",
+      "git_blob": "cb9f1ca5d12c68b096aed7ebaf69b224c20caa8e"
+    },
+    "assets/kart/production/garage/meshy_turntable.glb": {
+      "bytes": 2659248,
+      "sha256": "01084ade55885e9936f1de3a4369d540f0325a16fda130b2db7c389fff9f7edb",
+      "git_blob": "3b30a281a8aa7340831d56dbcf836d54d96054d6"
+    },
+    "assets/kart/production/garage/meshy_turntable.glb.import": {
+      "bytes": 1080,
+      "sha256": "c755ff62475c51bf6afb89ff7391de98b5e409946f66d5563996a7477c8c6adb",
+      "git_blob": "e1a909d2e9d93da3ab2cb51ef01727175558cb3e"
+    },
+    "assets/kart/production/garage/meshy_turntable_0.png": {
+      "bytes": 2391060,
+      "sha256": "e7dfd0919d5627666d6481bd79ee732bd3ec8dc24d28ea5ac4a01cb238e66d91",
+      "git_blob": "50c082657fa8304b55923eb49bb47a1f1e98e4f0"
+    },
+    "assets/kart/production/garage/meshy_turntable_0.png.import": {
+      "bytes": 1051,
+      "sha256": "5b28a15bd3ab282204533211f220c2bb4c2ef4c5c461acbf9d4895344535bd36",
+      "git_blob": "270e923c7dfb530528f4ad4dd45df9dfd232491a"
+    },
+    "assets/kart/production/karts/aurora_comet.glb": {
+      "bytes": 2072640,
+      "sha256": "cd938b0680b0532906e3b99517c29cc61a69ba919a4d061253ffa79ce3d4c213",
+      "git_blob": "e15e2fec58aeca13013ebd9472c70b03659035a0"
+    },
+    "assets/kart/production/karts/aurora_comet.glb.import": {
+      "bytes": 1071,
+      "sha256": "8bd29f4ac3d8247f97dfea17bc5a58d90cc2dc6a2e37fb63ce4117e4697de5a3",
+      "git_blob": "bf4855e17f9f2e1d3a9771d79687851e001cc2d4"
+    },
+    "assets/kart/production/karts/aurora_comet_lod1.glb": {
+      "bytes": 1016808,
+      "sha256": "01a8ef9dc0d12a257df2a18ce0d6933cf6b372139112dc0e56368b95995e095b",
+      "git_blob": "4709e65019fee88ed68ee17605954feed18fdb60"
+    },
+    "assets/kart/production/karts/aurora_comet_lod1.glb.import": {
+      "bytes": 1087,
+      "sha256": "c784a57225e926348a6c95c3c30566dc57edcd03f3ccf6918676342af54329dc",
+      "git_blob": "708892158d40e764e240a0ded98daae401f7a2e2"
+    },
+    "assets/kart/production/karts/aurora_comet_lod2.glb": {
+      "bytes": 740716,
+      "sha256": "43f08e3c3330d5b92645d446aa959b36ee9b964eddcce5c3effe155671b8803a",
+      "git_blob": "c3dab84fab775182305d4bd82a3d444aac0b457a"
+    },
+    "assets/kart/production/karts/aurora_comet_lod2.glb.import": {
+      "bytes": 1087,
+      "sha256": "e01869352d33a536135e11376f2ac8b9a31b68fe5bffb39133905bb93b578716",
+      "git_blob": "c461961a4a8acb7afe198885c924c9e4d053c39c"
+    },
+    "assets/kart/production/karts/aurora_glider.glb": {
+      "bytes": 2101384,
+      "sha256": "fdaee62eae925122595e506d2d8ff119bb1fe01106955781222a63e043634fd6",
+      "git_blob": "6c40afbe62e40b8abd076dc3588c3411fb81f29d"
+    },
+    "assets/kart/production/karts/aurora_glider.glb.import": {
+      "bytes": 1075,
+      "sha256": "824c464b6364c8dd8de608c611d5745529bc3a421252d9c45b9d131f1a8a155a",
+      "git_blob": "0c78e4863ae6feb19526f5b15b3a7c77cd51fd97"
+    },
+    "assets/kart/production/karts/aurora_glider_lod1.glb": {
+      "bytes": 1033044,
+      "sha256": "586ceb3baf05a4a0e360d2a2d3fed857426df8dd2bb61d78d65209b8700aa268",
+      "git_blob": "a179c4b8c57fd02b45097da4cc88924056179d6f"
+    },
+    "assets/kart/production/karts/aurora_glider_lod1.glb.import": {
+      "bytes": 1090,
+      "sha256": "7319c2b9ca4c14abc2a6359afe68b4c9bc2e2bea91688a35256d6a3791249afa",
+      "git_blob": "6f7941c8e88b00c260a6a0d0944bc68c4741993c"
+    },
+    "assets/kart/production/karts/aurora_glider_lod2.glb": {
+      "bytes": 750780,
+      "sha256": "98e015b1c54e09f11eb5128fd241d7ac808d14360d4bfcc194099fca25879d9f",
+      "git_blob": "9937997ba42efffce95a28ba8eb72d6c09fe6186"
+    },
+    "assets/kart/production/karts/aurora_glider_lod2.glb.import": {
+      "bytes": 1088,
+      "sha256": "2b8d0cb3c4e52a6800bb2d6a11e1443bfcb4b1d1e09f29664f14fd350a19f241",
+      "git_blob": "f8f79f9d902cd42c6289ceb5c78c8c6e25da5f45"
+    },
+    "assets/kart/production/karts/aurora_turbo.glb": {
+      "bytes": 2094320,
+      "sha256": "8460482a2da24f96d26844c952f90406a15e856b366ea010eed30805b888ca07",
+      "git_blob": "1c00cbb12303548848a8a5168e33c1aab0694508"
+    },
+    "assets/kart/production/karts/aurora_turbo.glb.import": {
+      "bytes": 1072,
+      "sha256": "5949050bcc023d6159bb94566a3822d13874a396bfd7e97a08ca164f9bd012a6",
+      "git_blob": "c44d2a3c57932efea5e193f7cfb0719ede3f26ad"
+    },
+    "assets/kart/production/karts/aurora_turbo_lod1.glb": {
+      "bytes": 1026304,
+      "sha256": "b48914572d12393feff94a5f953663bd79f7f74b0305a01e6ad17fcc2df63625",
+      "git_blob": "64b931b5a9249e435b966c7a1d8c16487a62a205"
+    },
+    "assets/kart/production/karts/aurora_turbo_lod1.glb.import": {
+      "bytes": 1086,
+      "sha256": "05d947062d9960845c1236cf49f4e4a3ce3a4658a6bbcf42d32307aab309095a",
+      "git_blob": "1463866f0754d3def2411a34a32f04fc1b59d1b5"
+    },
+    "assets/kart/production/karts/aurora_turbo_lod2.glb": {
+      "bytes": 745828,
+      "sha256": "ceace31bbb285d63b2b919f9cc1a7b1911fa5d4ca58c8aac85fc6a2eb4bfba3b",
+      "git_blob": "3a3021f50ac09d354e28be35d22c968dd6ad2fe7"
+    },
+    "assets/kart/production/karts/aurora_turbo_lod2.glb.import": {
+      "bytes": 1087,
+      "sha256": "cc0b11aecb1435a254e2cca4fc9146745cff9fcff31396e089a49e0e8276c79b",
+      "git_blob": "fc85251fc904b630a553188ad8ec3b25ed34db6b"
+    },
+    "assets/kart/production/meshy/blitz.glb": {
+      "bytes": 3771340,
+      "sha256": "90bb0b38c788c32b5ec7169df12a08d898eb09c09dd8a0cb5bfe7165a025860f",
+      "git_blob": "1c3cf662a7f6e151315f94d810918386271abaee"
+    },
+    "assets/kart/production/meshy/blitz.glb.import": {
+      "bytes": 1051,
+      "sha256": "af276bd8d654f46a0eec623e660c150077559196487fbcfbe979b7f27b56485f",
+      "git_blob": "26fbce37e77336f4dc2078869776285ceb725a99"
+    },
+    "assets/kart/production/meshy/blitz_0.png": {
+      "bytes": 3033672,
+      "sha256": "64b5409c0d68f25ce2ceb7f53bc7bb607fd3a6c5fee8dc044fe8f9008d059820",
+      "git_blob": "adc463c75ee41300967eaed5309e6e573a96a123"
+    },
+    "assets/kart/production/meshy/blitz_0.png.import": {
+      "bytes": 1020,
+      "sha256": "7d85513065f26dcc65190ea548a6e0a0c8a17009712de3f6e08e3daf04871e7f",
+      "git_blob": "c422f9f27b0ba03986162d1d676aa7c40e88a381"
+    },
+    "assets/kart/production/meshy/boru_rally.glb": {
+      "bytes": 4128408,
+      "sha256": "f5bffd23d3a95dbe002fccca5c1f0a591f2efb28d0957e48201661273a0bb107",
+      "git_blob": "f76de1f3a5041f9249d3181920c0fcccb2586d20"
+    },
+    "assets/kart/production/meshy/boru_rally.glb.import": {
+      "bytes": 1066,
+      "sha256": "48ed93f9476f47ba3850e0b0d35a08833ba77746afc63ec7b84ae58f543b5f0a",
+      "git_blob": "98ec60918349731ddc72ee0b513476ef03fafe25"
+    },
+    "assets/kart/production/meshy/boru_rally_0.png": {
+      "bytes": 3348388,
+      "sha256": "62778c28a7208c01781b97d7cf013d40b597f2db2dab880267a652b702eee1fc",
+      "git_blob": "661c147a5943c27dd29924fa613e6e40f41b04c0"
+    },
+    "assets/kart/production/meshy/boru_rally_0.png.import": {
+      "bytes": 1035,
+      "sha256": "1ccb20f1ed72a9c3886dffadd788a473c21a66e8cd373876c93632b035dea6c8",
+      "git_blob": "9f282c3f4779fba3aa0d357e97c4b8f8cb55faaf"
+    },
+    "assets/kart/production/meshy/comet.glb": {
+      "bytes": 4038768,
+      "sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+      "git_blob": "f82dc389b0d3f6498e0b5331b8e26c45c4b1fc60"
+    },
+    "assets/kart/production/meshy/comet.glb.import": {
+      "bytes": 1050,
+      "sha256": "c32395e22d86cfcd58b23a72ffe6a8c2054cd9586607fec16d48ffe3d19bf53b",
+      "git_blob": "9ac57741e8dd9dbf05d47a1454c2d3aabb9d1f3f"
+    },
+    "assets/kart/production/meshy/comet_0.png": {
+      "bytes": 3301176,
+      "sha256": "a935390c5197e92790198f00fe3e18633c20e921ee83476a4643310ed237e06b",
+      "git_blob": "8e27a5d80856b2591655908e9a7892a74a28e2d3"
+    },
+    "assets/kart/production/meshy/comet_0.png.import": {
+      "bytes": 1020,
+      "sha256": "56aae809697763a2ecb819264309b138fe93f4ed1e84f31d2624a7ec28e06a2b",
+      "git_blob": "5f995d912df840695c0d4517f02202dc1039e423"
+    },
+    "assets/kart/production/meshy/gecko_velo.glb": {
+      "bytes": 4162172,
+      "sha256": "a939ce258d2a4774f1337c5050df291e616abce5eae4521b363e8bde028fbc13",
+      "git_blob": "f79e9008bd8d06d925cc4be4e04292852df3e120"
+    },
+    "assets/kart/production/meshy/gecko_velo.glb.import": {
+      "bytes": 1066,
+      "sha256": "713cc25f95676a0644dff60b569eb00c1c850b0065891d697ffa42e97e5117d3",
+      "git_blob": "bcc7b3188990bf83233458a6a2bb9aa0429e06b1"
+    },
+    "assets/kart/production/meshy/gecko_velo_0.png": {
+      "bytes": 3438084,
+      "sha256": "cee9827c50d440c7a8c3f06c058a88882a3c8c8aa1ddf28d909c6d7fa09c9b2c",
+      "git_blob": "061a08cc76543c97972454b5542434d43d149f4b"
+    },
+    "assets/kart/production/meshy/gecko_velo_0.png.import": {
+      "bytes": 1035,
+      "sha256": "f04983444ca4d9f9f356178454477e958643a888fe1cae2cb138d7d71cac8b04",
+      "git_blob": "b557f98a3afc48c6b1627a4f3d0a20b0f0e86864"
+    },
+    "assets/kart/production/meshy/glider.glb": {
+      "bytes": 3220640,
+      "sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+      "git_blob": "047fc3bee255496d61ced5824b3d798d384b267e"
+    },
+    "assets/kart/production/meshy/glider.glb.import": {
+      "bytes": 1054,
+      "sha256": "aac049cf6a83793ee87f9e7dc403bad780607b28a3faee4a99a5029dc058f116",
+      "git_blob": "df3d1d4bb5fa00a280306ef882f535c85031c5e3"
+    },
+    "assets/kart/production/meshy/glider_0.png": {
+      "bytes": 2548532,
+      "sha256": "dc72adb4d36897ea3cd8df4eaddeaeaceb401b3b76caf2ccde3c0cbcc4957df1",
+      "git_blob": "d8d561be18f737407c55cef6d254d99715a6f402"
+    },
+    "assets/kart/production/meshy/glider_0.png.import": {
+      "bytes": 1022,
+      "sha256": "5d0b6433165f2603d51661d4a4d23cdba5f48b56b5575b5b95e39087393dcd5b",
+      "git_blob": "44773f3798089dfcafac38511343569a7f173174"
+    },
+    "assets/kart/production/meshy/iva_aurora.glb": {
+      "bytes": 4446488,
+      "sha256": "adf80a9760556277ce334ebe7e210926fef0cc9576eba6a8ba3b54a21c57451c",
+      "git_blob": "02c2b24e2a0d593c504f4cc5ffe14cbd447b8cba"
+    },
+    "assets/kart/production/meshy/iva_aurora.glb.import": {
+      "bytes": 1066,
+      "sha256": "370ecbed3db6be8ff954bbca6ab8a859176c66c9ed19a5d13a13c8fb70032c96",
+      "git_blob": "040875b4f8699630adfe7856d68ba6568bac8f0b"
+    },
+    "assets/kart/production/meshy/iva_aurora_0.png": {
+      "bytes": 3704344,
+      "sha256": "2db0bee7705aaeb16b0443b85333fce14e37f9cc029e3175d5b5659cd0c95b7a",
+      "git_blob": "0c9d40a222318639e83295ddf17f9a48e4c65e3e"
+    },
+    "assets/kart/production/meshy/iva_aurora_0.png.import": {
+      "bytes": 1035,
+      "sha256": "f9f3ec692b8e4507d2f65ffabf1934ee1b6851d3052b77180f825af63f6c12a9",
+      "git_blob": "b8345adb87096b0301f9d822fcac26435ed45f8e"
+    },
+    "assets/kart/production/meshy/koloss.glb": {
+      "bytes": 4659856,
+      "sha256": "9f2a475faed1f2dbac01254508ae5f6ed6c9c373828341caa72cc79cefbdae1a",
+      "git_blob": "25d287cdeffd06e5c417a744c02b4b12de0313ca"
+    },
+    "assets/kart/production/meshy/koloss.glb.import": {
+      "bytes": 1054,
+      "sha256": "2c5cbf93cd9cb376c4939976b390586097e84d608ac01312544c9c6f900cf1c6",
+      "git_blob": "7ab65ffa45f8e6accd683959c236f0d1fdf38553"
+    },
+    "assets/kart/production/meshy/koloss_0.png": {
+      "bytes": 3935316,
+      "sha256": "e36697a1200b81123f6ee12ef99a2355ce645a037b8b379b07f9dad158b432f0",
+      "git_blob": "311d7d8099beec51ec4384353f84999fdff9a7e3"
+    },
+    "assets/kart/production/meshy/koloss_0.png.import": {
+      "bytes": 1022,
+      "sha256": "d1cea56c8ee82a241fb112c2110b0c213705e81475b22d3c0ccc7415aab52289",
+      "git_blob": "aac44b3bb1c57566987ea8ffa33e569017b0bd8b"
+    },
+    "assets/kart/production/meshy/manifest.json": {
+      "bytes": 3493,
+      "sha256": "763df5822780b995ceff8b87d927341374141fb3aa8b3a3d6dda4add49c25f31",
+      "git_blob": "b336e35a861228dc73297dcb0ac98c1ae31460fd"
+    },
+    "assets/kart/production/meshy/nala_comet.glb": {
+      "bytes": 3704176,
+      "sha256": "bf1891545681b6ae1ce368de2f4a2837fe0145f511fdf4bdcdd6c2192779f99f",
+      "git_blob": "ae90f5188cfbe81724316e7020199dc83dee6a7b"
+    },
+    "assets/kart/production/meshy/nala_comet.glb.import": {
+      "bytes": 1066,
+      "sha256": "276ea36fa7aa198dedaebf2c2356992a0ec01e4d494285472b66fe5ebf0bcb5c",
+      "git_blob": "f637ad76b2f0eed49ab888438f8e225759039d7e"
+    },
+    "assets/kart/production/meshy/nala_comet_0.png": {
+      "bytes": 2977596,
+      "sha256": "0fb914462c622c14691fa585e2c9b23e02fc6715d0c2882b86e7e5497d755a40",
+      "git_blob": "c38ff5a633390b797b395638eb99b04883765f75"
+    },
+    "assets/kart/production/meshy/nala_comet_0.png.import": {
+      "bytes": 1034,
+      "sha256": "a716ab3982904e75a728640c2e7321d30e7ab03cfa72c2aa324fc4afbcaf247b",
+      "git_blob": "a00e58ce52de516535c28e4f43d458bf88efae21"
+    },
+    "assets/kart/production/meshy/noa_tide.glb": {
+      "bytes": 3278228,
+      "sha256": "06bb5b26551146fc82b4decb47cee26948765e4a43d2ca8004255209a1126d1d",
+      "git_blob": "24c1a015b5b278e9445cbfae31b3dd165c2209b0"
+    },
+    "assets/kart/production/meshy/noa_tide.glb.import": {
+      "bytes": 1059,
+      "sha256": "88000798e189f2259f53608d9bbadb59268935ffd9713f4214e7db45959715ef",
+      "git_blob": "0b4bb66ad287adf2b18aaef5f73d2af2c26146ec"
+    },
+    "assets/kart/production/meshy/noa_tide_0.png": {
+      "bytes": 2554732,
+      "sha256": "b2555642ee8cf8d9493ed321eec8b0c94931cf0914b73e053448880324d4a028",
+      "git_blob": "c42a34635463146516294cb70865fbf24d4931ae"
+    },
+    "assets/kart/production/meshy/noa_tide_0.png.import": {
+      "bytes": 1029,
+      "sha256": "78829e2a094930d3ed5c1aaddf4252c5521382e586102ca221eceb770ab374de",
+      "git_blob": "e8ea71113ba5f4847b0cbbece19f074d1331a831"
+    },
+    "assets/kart/production/meshy/phantom.glb": {
+      "bytes": 4623304,
+      "sha256": "6b1bdb9e2d9348719ebb30a866bb8f40daeba8f2f4a89ca9f3fb73cd1b8f6a8d",
+      "git_blob": "7e5b03f7cbeee5cdc1463ce87b9e5d317c7532a4"
+    },
+    "assets/kart/production/meshy/phantom.glb.import": {
+      "bytes": 1057,
+      "sha256": "967d2e5b3e55e365d0ebcd3e111217db48d632702ede3afb0f181a0ebea5caf5",
+      "git_blob": "5ce810c8fc95e4726c5de594de9b26026306c87c"
+    },
+    "assets/kart/production/meshy/phantom_0.png": {
+      "bytes": 3896392,
+      "sha256": "4316a16cb5f8995b01486276d909d8d877dffd182fa89c6ed57506200dc9e243",
+      "git_blob": "d78470e76350f6a248f614adeb931346e6b203a4"
+    },
+    "assets/kart/production/meshy/phantom_0.png.import": {
+      "bytes": 1026,
+      "sha256": "86abacf557ea7c7aa427f98e5024f0ff8ce723cb8a70787cc42ea2998b14ad20",
+      "git_blob": "bb1bb08f54118f5dd7c9029dc1d72a5f0037c952"
+    },
+    "assets/kart/production/meshy/stella.glb": {
+      "bytes": 3541772,
+      "sha256": "ea9cd38d226a3d8394fb7156b9bf980d5d64585adf112e7dd067ed14c92d2ab0",
+      "git_blob": "c7dba330a186bcf1d02059cdf57845904c975787"
+    },
+    "assets/kart/production/meshy/stella.glb.import": {
+      "bytes": 1054,
+      "sha256": "5fa2a6f25b37fc42076bc74c24302cc3943270f9ce2aa7970530416b601b697f",
+      "git_blob": "68beb66b9177630841180454a72431a93ffe1e34"
+    },
+    "assets/kart/production/meshy/stella_0.png": {
+      "bytes": 2829380,
+      "sha256": "e3f97f7b5a2e8db2817182fb5bceb7fe8afbc4443ca4fc146fbec5366d086022",
+      "git_blob": "a00c54a661d3351a4d285a842f45cee423f31e0a"
+    },
+    "assets/kart/production/meshy/stella_0.png.import": {
+      "bytes": 1023,
+      "sha256": "b2d50f3ff4cff0cfbeaa0278f3b2d22e145c8ce2869451fd69d1a41917167ca5",
+      "git_blob": "5e436887180194b540caeeeff60b10fac90faad7"
+    },
+    "assets/kart/production/meshy/terra.glb": {
+      "bytes": 3986076,
+      "sha256": "4ba213e5cb6a57f4eb7ccfc19f35f9a5a17053c80bee6fe9aabb424064edef28",
+      "git_blob": "84fde7bdfb5f3e1ffe31c7e01d52e0eec48d51d0"
+    },
+    "assets/kart/production/meshy/terra.glb.import": {
+      "bytes": 1051,
+      "sha256": "c659a12cdde05a0ece9cfed351560adb3be5d56a14b5182fb0389d61b5787e5b",
+      "git_blob": "edc80c30c89e0b9f7831b10d367f827b23b8dfb7"
+    },
+    "assets/kart/production/meshy/terra_0.png": {
+      "bytes": 3279124,
+      "sha256": "ab05da8ecd94773e0a845898434756d155dcc0fd722f249d174c2a92dbd3795a",
+      "git_blob": "49caf4a1d83dc77ff23ef006c09f0cb527e2c79d"
+    },
+    "assets/kart/production/meshy/terra_0.png.import": {
+      "bytes": 1018,
+      "sha256": "2477807308347e2f0298e0b34479e5671b5068ce6635c6f3fba984c769d1c812",
+      "git_blob": "be075e6decfbebb400e3ebaeacacff988b8775b6"
+    },
+    "assets/kart/production/meshy/turbo.glb": {
+      "bytes": 4205864,
+      "sha256": "67ab2519fab0fdc080af68efcb269d50332bb0398a233e06fab48e2f44ce0f13",
+      "git_blob": "1bea05a7cfabef4fad4c88b109957a247a4fc2c1"
+    },
+    "assets/kart/production/meshy/turbo.glb.import": {
+      "bytes": 1051,
+      "sha256": "418eb1dc1484e66c00e4370ef920dc1b78682d870ddf7b0460a391d9deb107f4",
+      "git_blob": "d62a06113bffd07db3c509d982cc808a32b075c8"
+    },
+    "assets/kart/production/meshy/turbo_0.png": {
+      "bytes": 3514348,
+      "sha256": "7d10653c8b3c90b5871f9a77fb51e5961f07905ebe9e633fdaccb6ddc0795b4c",
+      "git_blob": "1d0ae35cbb3dbb0b09e001dedbeb9b29045f1881"
+    },
+    "assets/kart/production/meshy/turbo_0.png.import": {
+      "bytes": 1020,
+      "sha256": "2ce292452b4cc88d66f4be7bb0a7c8dd3b01969935e1b51587f079841437929e",
+      "git_blob": "60fae71676e8c5d507017629bc7b6d205f4546bf"
+    },
+    "assets/kart/production/meshy/zuri_volt.glb": {
+      "bytes": 3712420,
+      "sha256": "5a26928fa92938b38a6081251331e31f8700fbd235995d2e197a69ed0b7fe2c6",
+      "git_blob": "62c8c5ca2bf9bbe4e358e8cf18cfbd39ff64c92c"
+    },
+    "assets/kart/production/meshy/zuri_volt.glb.import": {
+      "bytes": 1062,
+      "sha256": "96f0343ac7faf2007be786db88f95194c0c91bd3b8956ef4e471692dc97192dc",
+      "git_blob": "1c9bced3b603ff65860b11320cfb74f5c4f83361"
+    },
+    "assets/kart/production/meshy/zuri_volt_0.png": {
+      "bytes": 3007616,
+      "sha256": "d207c45300745f753599d087f2c982ae02d503bef96696dcfc4f6a965a7ae743",
+      "git_blob": "a04f7e9f4d6000253e04693bf3cdf0788d05968c"
+    },
+    "assets/kart/production/meshy/zuri_volt_0.png.import": {
+      "bytes": 1032,
+      "sha256": "ba885a443e6c1c0cd661e2ac1b700af0cff1b051a48d1e4cf9aadca073ce4df1",
+      "git_blob": "98f2cdeb29be73440116597063b7202b3bbe60a0"
+    },
+    "assets/kart/production/meshy_feedback/blitz_lod0.res": {
+      "bytes": 35201,
+      "sha256": "5bcb8b889ce8eedd7ad552f665c600be7e57c1f8f8f2e0b267dee0e0bb25821f",
+      "git_blob": "0abb81ecb03b783ba1db97caf328a94377f7316a"
+    },
+    "assets/kart/production/meshy_feedback/blitz_lod1.res": {
+      "bytes": 31414,
+      "sha256": "6d7fe275ec0b3226866de4d63b280dc9952bedb6f67c81353297fcc117399280",
+      "git_blob": "3430c7d56d6b2b5c3f18fce75a599854934a1aca"
+    },
+    "assets/kart/production/meshy_feedback/blitz_lod2.res": {
+      "bytes": 31003,
+      "sha256": "72c1290332d10679c900a199f55e084ac9844cf61470131a3060111669d7548f",
+      "git_blob": "ec199b3526bee2bf412dab74b0993d1fe3f86cfc"
+    },
+    "assets/kart/production/meshy_feedback/boru_rally_lod0.res": {
+      "bytes": 49600,
+      "sha256": "0b2ec31cc2fa6714321e2124cfeb850ecb40cf34f563cf8e6315c7d12c899352",
+      "git_blob": "cef6e708eaea0c0fb0fc64fc62d468069cb7bf56"
+    },
+    "assets/kart/production/meshy_feedback/boru_rally_lod1.res": {
+      "bytes": 45224,
+      "sha256": "0288e5edc045c8c76fffb8abab869b74a23f04e5274f2bf134722b1b509474f2",
+      "git_blob": "0cf2ab24e4f281f90e91aae32959cdfc7f7aaa1b"
+    },
+    "assets/kart/production/meshy_feedback/boru_rally_lod2.res": {
+      "bytes": 44845,
+      "sha256": "596286d1b80ab8b2d96cd441363ce988e899a2b28738edf31ecbad0c4ae47807",
+      "git_blob": "76f00d8c8928d1640b8b71fcab82056227307b6f"
+    },
+    "assets/kart/production/meshy_feedback/comet_lod0.res": {
+      "bytes": 41105,
+      "sha256": "b6520c027bfa0283748fe5c26d9922631c2a6e4718f9d924941ac6e452ceddfe",
+      "git_blob": "1290929cb6c99af7c0f5e1020e29b0cedb55fd41"
+    },
+    "assets/kart/production/meshy_feedback/comet_lod1.res": {
+      "bytes": 38199,
+      "sha256": "4e32b5eff2519069f71a9273054eef8ae85649759c03b7ed96a0f57cc702cf6b",
+      "git_blob": "703e5a6ff7ac7a8a153bbe164d92fc508d9cb428"
+    },
+    "assets/kart/production/meshy_feedback/comet_lod2.res": {
+      "bytes": 34170,
+      "sha256": "dafe29571b22c8d87635b0933d13705194a80c5e8e8792a295698ed1bc3bb7c7",
+      "git_blob": "9f7fd479c58ab4225441541c846cd2f56f6a8ef6"
+    },
+    "assets/kart/production/meshy_feedback/gecko_velo_lod0.res": {
+      "bytes": 6788,
+      "sha256": "f8a2dc354de9988d6e50a5638d82d908154c3ec1f6f15a6e94d991265304ecc4",
+      "git_blob": "438af6645a79cefcbfbd12190f199637b51cf3fc"
+    },
+    "assets/kart/production/meshy_feedback/gecko_velo_lod1.res": {
+      "bytes": 33135,
+      "sha256": "7269ab0acc9607631e31f2567c837f71a390000dd13bf5db1764b213ac1a9ada",
+      "git_blob": "23ecc575fae7daf07317c822e36c5bf69ccdf8ec"
+    },
+    "assets/kart/production/meshy_feedback/gecko_velo_lod2.res": {
+      "bytes": 32511,
+      "sha256": "7bec6b6061cd5d29e116f55e45991ece0fb268b98170f6a0f11ff09ad0aad125",
+      "git_blob": "4bafdc9d3eb5ca305c6975a3c2c59cb513278be6"
+    },
+    "assets/kart/production/meshy_feedback/glider_lod0.res": {
+      "bytes": 32210,
+      "sha256": "3b178438cecb953660434ba619b50568bd8e8e98c18a4f71f5d87921008288c5",
+      "git_blob": "0e0cff0c27d73912c3e6a8f62c64e27d17e9015f"
+    },
+    "assets/kart/production/meshy_feedback/glider_lod1.res": {
+      "bytes": 29083,
+      "sha256": "8fe1a274c3f1a1fb45134b696b69652e4eab41daf9922197018aab6c43f2ea5a",
+      "git_blob": "1473cd147a7cc61df0af17c0721a593361485a93"
+    },
+    "assets/kart/production/meshy_feedback/glider_lod2.res": {
+      "bytes": 24700,
+      "sha256": "ca33d4e90730140f7f56759bd5cc1285aa0bb30cc4281503034269837046ff40",
+      "git_blob": "8f4106bd5b61f36ecf9ec6838ad19f6b62286bd1"
+    },
+    "assets/kart/production/meshy_feedback/iva_aurora_lod0.res": {
+      "bytes": 36949,
+      "sha256": "53f6bd0bcdd0443910510eb9467ee63ee81a12160c76ea26f3e26bd98651cf78",
+      "git_blob": "2f7f1a5150d3ba8ae2bcc376c3335802782a9dcf"
+    },
+    "assets/kart/production/meshy_feedback/iva_aurora_lod1.res": {
+      "bytes": 32353,
+      "sha256": "ee7b50967a359187a0c24ca63c4329fbf8eb3c82e2a844cbaf1357ad7d15b64c",
+      "git_blob": "bb374d9a4ddb29283b3c81b613b4a7f53038c1f7"
+    },
+    "assets/kart/production/meshy_feedback/iva_aurora_lod2.res": {
+      "bytes": 31959,
+      "sha256": "3a936cf8a83af806e87f92638423a8aa8e92922618ef2e5237ccfd235bd53134",
+      "git_blob": "519a99037bc877bbf8c0375c6aa023a127901a97"
+    },
+    "assets/kart/production/meshy_feedback/koloss_lod0.res": {
+      "bytes": 37868,
+      "sha256": "db33f46468f12e41c732844473c081e351cdfe95af897de136090cdf47b98be2",
+      "git_blob": "b6b7befa04b1af9830cf8c1d13535c5882fb8569"
+    },
+    "assets/kart/production/meshy_feedback/koloss_lod1.res": {
+      "bytes": 33706,
+      "sha256": "8c3ae05123ee88a7ab9f8a2f522ab67ca43b686d94c7c1809d22bd6be3904504",
+      "git_blob": "d5c8c935ce99860177d6fe02566ebd18bc9b1b43"
+    },
+    "assets/kart/production/meshy_feedback/koloss_lod2.res": {
+      "bytes": 33039,
+      "sha256": "8ff59d6b94ebadfc1246933e8f3f26fd854c6cf19ed097bb282eb0f713146854",
+      "git_blob": "09033a014e24f6debf651f6b3f3e76ded651343b"
+    },
+    "assets/kart/production/meshy_feedback/manifest.json": {
+      "bytes": 23661,
+      "sha256": "9219a5892eb6b5c4e41efe42dff4284de245319616ad318bf5d77f3bc86b30c0",
+      "git_blob": "85fd6fb16516bdc50f2b374249db72f977c23d95"
+    },
+    "assets/kart/production/meshy_feedback/nala_comet_lod0.res": {
+      "bytes": 45210,
+      "sha256": "86fe5587977f42f39e8fb2ec5a01d95fbecdf2f22c9dc7f5e1a61891920aac96",
+      "git_blob": "43046d0aa57cc8d8e4239561a8ff2f6d318446e9"
+    },
+    "assets/kart/production/meshy_feedback/nala_comet_lod1.res": {
+      "bytes": 41874,
+      "sha256": "c8992301f9336b37ad92f703d5e0cf57472f01e1b7ab0438aab6ef90ef12c4c6",
+      "git_blob": "dd57c6b7e969a36a1276a6ca604baabbc334d484"
+    },
+    "assets/kart/production/meshy_feedback/nala_comet_lod2.res": {
+      "bytes": 41535,
+      "sha256": "f0dbe2366f9944d58e7877466f6748ffdbc1afe37e9e249955a7be976dfedc96",
+      "git_blob": "e96a08c3863ccb1e942efb1db3c505f506a550c8"
+    },
+    "assets/kart/production/meshy_feedback/noa_tide_lod0.res": {
+      "bytes": 37994,
+      "sha256": "6f32bae20d2a2a1991b9cb9245296e1f1e67a318e982e00809950aa909237b03",
+      "git_blob": "81fc50dc6f22c6fee6140ac62fba814ee9454440"
+    },
+    "assets/kart/production/meshy_feedback/noa_tide_lod1.res": {
+      "bytes": 35260,
+      "sha256": "d9736142f1d29b8fb810095b81eb413f9409d14b9731aafae83fb273429284a8",
+      "git_blob": "dbc6160d276164bb80291bc2db042f26ae37fddc"
+    },
+    "assets/kart/production/meshy_feedback/noa_tide_lod2.res": {
+      "bytes": 34647,
+      "sha256": "c3beda17372dd9a3de64975c7d43fffd2e2f4cf8f72593007638ac9a1bc342e2",
+      "git_blob": "19d34237c5084818dca693fc34b00b99b4bba80d"
+    },
+    "assets/kart/production/meshy_feedback/phantom_lod0.res": {
+      "bytes": 84395,
+      "sha256": "32bc2a8c19ecefc37e6ccf736c3028ef6a21a9db6871e30b248bccfb5f9429cc",
+      "git_blob": "810bfbb060137ab89cd6e3f8925eda07dbfe7537"
+    },
+    "assets/kart/production/meshy_feedback/phantom_lod1.res": {
+      "bytes": 76568,
+      "sha256": "8cc2cb54f9bdc31c822ea509487d3d386a97dea5d5fe5c8123abe06baaed9a94",
+      "git_blob": "92f0450e686fc93cfe0c831e53ed1b9fe0c59c07"
+    },
+    "assets/kart/production/meshy_feedback/phantom_lod2.res": {
+      "bytes": 70206,
+      "sha256": "600747fcb226be9db38bdcfadd7298d9c1c60f8c6482f31e9d8f5ebab104d483",
+      "git_blob": "03882c141e8dc9cf50861cd4a98ed243f2cedddb"
+    },
+    "assets/kart/production/meshy_feedback/stella_lod0.res": {
+      "bytes": 41959,
+      "sha256": "d62b41b3d03d4d4c85b913e3d2178b99534728e98d8649eceae604a41808adc4",
+      "git_blob": "11e5104fa40779a6962d95bd9ddf93aefd46d18e"
+    },
+    "assets/kart/production/meshy_feedback/stella_lod1.res": {
+      "bytes": 38714,
+      "sha256": "f212f4f18ee46f8724b82c7538865b01a94ccbf6be28f1147d85e8204534e03f",
+      "git_blob": "1d86d63bf2ca7fc05ddf7d2d0e9bad8d9472fe61"
+    },
+    "assets/kart/production/meshy_feedback/stella_lod2.res": {
+      "bytes": 33703,
+      "sha256": "658af981051cefa43504703b2eeb8d138934a5d41889554a2a897dd335fd3d06",
+      "git_blob": "eb777df55316fefbcec220463d61ca5172bf6229"
+    },
+    "assets/kart/production/meshy_feedback/terra_lod0.res": {
+      "bytes": 7983,
+      "sha256": "0e488536ea702dfcd021b7870f344d690d9e6f7c848b328efade55feddac6143",
+      "git_blob": "9a91990581dea5adaae813617ad11df9cf3018c5"
+    },
+    "assets/kart/production/meshy_feedback/terra_lod1.res": {
+      "bytes": 34248,
+      "sha256": "dd434b421224d07eee9f10f284d47737dec49fffdf2e848d3785ea000ca77e5e",
+      "git_blob": "78675af2f178a0aa98fc8819431ae2d6618f9a1b"
+    },
+    "assets/kart/production/meshy_feedback/terra_lod2.res": {
+      "bytes": 33425,
+      "sha256": "221daf94e9f5e981a79dac349adce00720c95c76963d61932d417798816123d5",
+      "git_blob": "af92a3a5b6e2f3ed5295b7ea963cc46c0f27c250"
+    },
+    "assets/kart/production/meshy_feedback/turbo_lod0.res": {
+      "bytes": 57321,
+      "sha256": "bc4ecd34419abcc4fa0346e73c3138d28d4683b6fcb8da589714770178e8fe11",
+      "git_blob": "94d7c9c1ee5b2aa089493d3e31a8f5c03869b0c3"
+    },
+    "assets/kart/production/meshy_feedback/turbo_lod1.res": {
+      "bytes": 47742,
+      "sha256": "c16e04c8aaba0a75c5ee08a0f36af5f497bd3956cadf3984e89cf43351c36eaf",
+      "git_blob": "fc0e92604ef9a11b308362c57fceb2cb90f16075"
+    },
+    "assets/kart/production/meshy_feedback/turbo_lod2.res": {
+      "bytes": 40317,
+      "sha256": "2b1786c415b1a9ea55c459254edd3dce07af3993ff3898c2b9ee7a7b09e4d39e",
+      "git_blob": "b1b34b0aaf8a036db0b9663be6b1c618482e34ef"
+    },
+    "assets/kart/production/meshy_feedback/zuri_volt_lod0.res": {
+      "bytes": 39401,
+      "sha256": "b6ed3fb0ccaff8e985481f1f40d4056b672876a7fe6ef56d5916bcfb03a4448f",
+      "git_blob": "be23e03e008ba6d580ef1954711b6acf52e6d7cf"
+    },
+    "assets/kart/production/meshy_feedback/zuri_volt_lod1.res": {
+      "bytes": 35957,
+      "sha256": "6bd555c46ad7e7913d0880306277dbafe7ba75817c2472f7ecabade2d12f3635",
+      "git_blob": "20ac7e77d4f1fcf7d91aae04e925991333e0d5b0"
+    },
+    "assets/kart/production/meshy_feedback/zuri_volt_lod2.res": {
+      "bytes": 35745,
+      "sha256": "29d865c0cf5d5f634acb721ebf1107e385c87f86c25c6543cd5c238fa35a7649",
+      "git_blob": "7a8735ea2e57e42eb5cd3a91e94a96061f54a3b4"
+    },
+    "assets/kart/production/meshy_lods/blitz_lod1.glb": {
+      "bytes": 519068,
+      "sha256": "5495bfde99043c20635794c057f89029693ff626b97b8519a528b67cf52d73e4",
+      "git_blob": "99bf2b32ae5bd6f8a1307bfd639371b153478d3f"
+    },
+    "assets/kart/production/meshy_lods/blitz_lod1.glb.import": {
+      "bytes": 1072,
+      "sha256": "438205f3d9c6a925fd582990c6722ffa88db9a51b0366f508d8d930db79abbe5",
+      "git_blob": "91fffab283aa6754ca66344fb5c05e2dd623991e"
+    },
+    "assets/kart/production/meshy_lods/blitz_lod2.glb": {
+      "bytes": 511160,
+      "sha256": "134a67786b4419b990b883ec0bc1a66009b67821e0f987679b7a60f1724149a3",
+      "git_blob": "4ed7f49f903165a5404ff5dee9186b130c4346e8"
+    },
+    "assets/kart/production/meshy_lods/blitz_lod2.glb.import": {
+      "bytes": 1072,
+      "sha256": "e17362e3054bb215386b2da1f362655cf5b8c20da2b0d15f4fdaca1961ded7bd",
+      "git_blob": "d40033676a7a76150117b42469e239a066e303e9"
+    },
+    "assets/kart/production/meshy_lods/boru_rally_lod1.glb": {
+      "bytes": 578956,
+      "sha256": "30da9d4495907e7d864772be48bf29f1b70aaf51f7eef9939ab67294bb623b6b",
+      "git_blob": "1fc4bd6151e1582b8da9b5453168cb0c50886e74"
+    },
+    "assets/kart/production/meshy_lods/boru_rally_lod1.glb.import": {
+      "bytes": 1087,
+      "sha256": "f866f2e80c2419c9dae5e249b48126d162f4522804a210fbc933662cd5eec0e9",
+      "git_blob": "fd1953b958d1fba18ef0faa08ae4f55a1427840f"
+    },
+    "assets/kart/production/meshy_lods/boru_rally_lod2.glb": {
+      "bytes": 569948,
+      "sha256": "d6e1908fdc59fb25221ed9636b6cdcb4e39c01ef9716a22f20dbcb1bb61192e7",
+      "git_blob": "0f3e4ea1bbb7cdbdb9fef45220ac8a55586ce09b"
+    },
+    "assets/kart/production/meshy_lods/boru_rally_lod2.glb.import": {
+      "bytes": 1086,
+      "sha256": "b7a88bf5c4ddb4afc2c4016d1d629df19c6f5796608586c86239a4a7195a7a72",
+      "git_blob": "1cfe9f5c07df9a12933ea19bd6976107c33d068f"
+    },
+    "assets/kart/production/meshy_lods/comet_lod1.glb": {
+      "bytes": 567744,
+      "sha256": "f175c380107b2475eba44c680eed4d178e8ce1571c73b99fe8a84091b42bed2d",
+      "git_blob": "dda7f71c51995017ffb94d380ca3d8a3e5c7c261"
+    },
+    "assets/kart/production/meshy_lods/comet_lod1.glb.import": {
+      "bytes": 1070,
+      "sha256": "dad41c53152da8be6bcb850b9532a4b8663bb58b1153f3452facbd78034ae88f",
+      "git_blob": "58a4b73f54245fe37a213537aa028305ad4606bd"
+    },
+    "assets/kart/production/meshy_lods/comet_lod2.glb": {
+      "bytes": 492040,
+      "sha256": "62521fdff48c01488ed47c6179f3b8845a9fe61bb19be76732ee00f90468f6c2",
+      "git_blob": "0d5a1b08be29253f5e636cd8447057da3cf4b0b5"
+    },
+    "assets/kart/production/meshy_lods/comet_lod2.glb.import": {
+      "bytes": 1072,
+      "sha256": "027bca3e5abc5242993e602ee8b3fbdd57bb5ff3c6f2154972d6f5c9581df3b1",
+      "git_blob": "75a2b602859e5c4d30d641db6cd575d13d271e66"
+    },
+    "assets/kart/production/meshy_lods/gecko_velo_lod1.glb": {
+      "bytes": 512760,
+      "sha256": "e718e581075b5db218c35426ce4ffb5907839f582f4fd6dc10b7fdac9142c265",
+      "git_blob": "046b0c301e643391f77dc704f72934ec633f831e"
+    },
+    "assets/kart/production/meshy_lods/gecko_velo_lod1.glb.import": {
+      "bytes": 1087,
+      "sha256": "978dd57f182585f4d422a0c0ab351c6684f646fbd4f40a96758fe9979894ff0a",
+      "git_blob": "db00d8a8073874eb9ed7193bf8b9e5a19d09cf1e"
+    },
+    "assets/kart/production/meshy_lods/gecko_velo_lod2.glb": {
+      "bytes": 502684,
+      "sha256": "b6a8b152a7907ce603d8e820d9897d544f2755303919df4cd4a77c80ea99ac10",
+      "git_blob": "acf640cfc40540b4f16abae4e633f7c93ca8b905"
+    },
+    "assets/kart/production/meshy_lods/gecko_velo_lod2.glb.import": {
+      "bytes": 1087,
+      "sha256": "6e6867877c53d9947945d203efcd053243c7b462af73619a6008d91bf4026648",
+      "git_blob": "90b0aec21e932a0b6d3a90d24a195c3d8c00734d"
+    },
+    "assets/kart/production/meshy_lods/glider_lod1.glb": {
+      "bytes": 474512,
+      "sha256": "052fb769c66d709c2c1ecc6aa8a429ac919fb54471dd7df35b6b332dbbef78d5",
+      "git_blob": "83b7555058296587751938b08581f0b6636c0505"
+    },
+    "assets/kart/production/meshy_lods/glider_lod1.glb.import": {
+      "bytes": 1075,
+      "sha256": "17ff3c78d4e66110c459577187945a103fd9acde1c8ade9a167fc8e14cfc5865",
+      "git_blob": "138257ae096b3b0a4fa3ec9917a7b59b002d5f1e"
+    },
+    "assets/kart/production/meshy_lods/glider_lod2.glb": {
+      "bytes": 391340,
+      "sha256": "ef6bf0d5c79ad6f14b1248e7bb5ee6900002fddf41b519afbf8bca1b5f29d77f",
+      "git_blob": "814d37fde98b39917ec74e5d549ca00979323bc7"
+    },
+    "assets/kart/production/meshy_lods/glider_lod2.glb.import": {
+      "bytes": 1074,
+      "sha256": "2c604bf3ff11f28bcd821dedff84698de4a4ea80103b770d859e8906952f4c92",
+      "git_blob": "7fe451fb0731935fc8a1384003dc1a58e1805f21"
+    },
+    "assets/kart/production/meshy_lods/iva_aurora_lod1.glb": {
+      "bytes": 525324,
+      "sha256": "eb6c90b52f8c9543de6958925ed97faf4950894f31107973f75d6f803b05ca0f",
+      "git_blob": "eeb87d5396d90bd76e0b00bdc295842bfb5606df"
+    },
+    "assets/kart/production/meshy_lods/iva_aurora_lod1.glb.import": {
+      "bytes": 1087,
+      "sha256": "6fe0946348a03a28113c1bff136e2fa75fdaed25e42f1c7d9ba3185c19ba2d1b",
+      "git_blob": "02d29b933bf70e8394d14ebc408763edcb79e842"
+    },
+    "assets/kart/production/meshy_lods/iva_aurora_lod2.glb": {
+      "bytes": 518412,
+      "sha256": "d8a77c530d3812c548a02a4eab689a73ab77d5111621b4c19d2e493cbe1a274c",
+      "git_blob": "388421d9178f4d54513a77b588f859a497b91866"
+    },
+    "assets/kart/production/meshy_lods/iva_aurora_lod2.glb.import": {
+      "bytes": 1086,
+      "sha256": "2272b4695069adbe7d23ee4e2bcf87ed198865c32f13cb977cc1b222ed98f0d4",
+      "git_blob": "4c819cce97a700e3647080b8bcf45841c7a7238c"
+    },
+    "assets/kart/production/meshy_lods/koloss_lod1.glb": {
+      "bytes": 517780,
+      "sha256": "152a9d5ffb00d535d96ff0fd34a86e1863775ccd7d7b0111b17e4ece25e15da9",
+      "git_blob": "85eec28b1e60d94f10aad66e1debff764e060b1b"
+    },
+    "assets/kart/production/meshy_lods/koloss_lod1.glb.import": {
+      "bytes": 1075,
+      "sha256": "f7aed49364ef424bd371badde3f8c537f6683e7a2b146009ecf6f0f105f41931",
+      "git_blob": "8ce0f06c7801255a484e7fffe9ae7f5e48530ad5"
+    },
+    "assets/kart/production/meshy_lods/koloss_lod2.glb": {
+      "bytes": 505400,
+      "sha256": "54baf9ad16594947febe776be3814a68a057bc06adda62134cd7cb4d58df1fbd",
+      "git_blob": "3b8997e29da8e00aaba699987e90b943fcd6bb2b"
+    },
+    "assets/kart/production/meshy_lods/koloss_lod2.glb.import": {
+      "bytes": 1075,
+      "sha256": "b3aae4ec49a5b180f562f5ba70c5aa891762098a18ca12e7e65b8b5636bd4dc6",
+      "git_blob": "0682933e8b88e845a1b59aa55c9d531c8f8cad98"
+    },
+    "assets/kart/production/meshy_lods/manifest.json": {
+      "bytes": 147650,
+      "sha256": "2cd522fcab5a298e7524fc67a97ffab13ff7a9f42bd4c29a6b7236b6a221cdd3",
+      "git_blob": "fdfec437fd73181994f1663c3ddf924b7e6bc0eb"
+    },
+    "assets/kart/production/meshy_lods/nala_comet_lod1.glb": {
+      "bytes": 553900,
+      "sha256": "1cf6dd6b51bc41edaeb67cebb6842d01235211c6bcf9a778729fd0c6130dd735",
+      "git_blob": "087f50bdee321ce3f671a37fefb6cfab37504b06"
+    },
+    "assets/kart/production/meshy_lods/nala_comet_lod1.glb.import": {
+      "bytes": 1086,
+      "sha256": "8b1e5fa580f5d932f034a51d6bdbdee902b7fffdd137070bc1e659e755b4d554",
+      "git_blob": "6ee2c8632a1461e57a7321ce28b3219cb37f8e45"
+    },
+    "assets/kart/production/meshy_lods/nala_comet_lod2.glb": {
+      "bytes": 542700,
+      "sha256": "49c9117880e8bbdb61aa452e1480484a857ef8af80e3b9896d75a7e2d560a6da",
+      "git_blob": "443d0d930cbab76671a887417698f910bad230f0"
+    },
+    "assets/kart/production/meshy_lods/nala_comet_lod2.glb.import": {
+      "bytes": 1087,
+      "sha256": "22043774f72b2c23ff805b5104d0e2aa92206792e24882c96663d938fe2fa839",
+      "git_blob": "cf113a7e9184ed9f1347d34abc39e1c6170e153a"
+    },
+    "assets/kart/production/meshy_lods/noa_tide_lod1.glb": {
+      "bytes": 535984,
+      "sha256": "c248e59db1e1536aa72b76dfadc369db196ec3c12ce121f70e87ca9ae3ea1fa5",
+      "git_blob": "8defbeb23aafd000b781856e9bb5032e00d3ec6e"
+    },
+    "assets/kart/production/meshy_lods/noa_tide_lod1.glb.import": {
+      "bytes": 1079,
+      "sha256": "b18bdc328c61db69d537964160504d262f283bb2b92c10dc5db814ba5455d42b",
+      "git_blob": "347a46dad16f220560278bb45453937107b4a215"
+    },
+    "assets/kart/production/meshy_lods/noa_tide_lod2.glb": {
+      "bytes": 526580,
+      "sha256": "b1b7556e579ac1b2bb3819d8f7f3f1dd7b9e4efced1a1134ccc0488b35156f93",
+      "git_blob": "59fcf59225a6c5a6a32b6456492c0f2a2e30fce4"
+    },
+    "assets/kart/production/meshy_lods/noa_tide_lod2.glb.import": {
+      "bytes": 1080,
+      "sha256": "1d1fd2a6513bff6795407cc707a2ff496129286051d6ead43a1f93ac67c1128a",
+      "git_blob": "b749aaa0141fd928bb13c33729bbbf1c0566f79c"
+    },
+    "assets/kart/production/meshy_lods/phantom_lod1.glb": {
+      "bytes": 548504,
+      "sha256": "fa21c02df9751df1471770a8568d50b21b3a665c12461fe1c57c55fef7bf5e3d",
+      "git_blob": "5b8595e605df9d9eff304cf20430826ac2b78f14"
+    },
+    "assets/kart/production/meshy_lods/phantom_lod1.glb.import": {
+      "bytes": 1078,
+      "sha256": "ebd35da36ccce452838e29247b47a5f2fda308987c4efdd0da97e464398ba65c",
+      "git_blob": "6ac123016a9358605a764851f86f009a4ad53f35"
+    },
+    "assets/kart/production/meshy_lods/phantom_lod2.glb": {
+      "bytes": 475428,
+      "sha256": "e916be7a3d93e359b6452bebdcfd1413b4bcc65615035a8c1abffee3521591da",
+      "git_blob": "2d1d134879323ccb3a12883852fd2e09513c2b34"
+    },
+    "assets/kart/production/meshy_lods/phantom_lod2.glb.import": {
+      "bytes": 1077,
+      "sha256": "94f665bfc09b685e1ab6be7db70185231cb354a73253a99d052cc4d77f5f5643",
+      "git_blob": "9723c4a26850d2e6c33604c0815fa4d5aa7e0e35"
+    },
+    "assets/kart/production/meshy_lods/stella_lod1.glb": {
+      "bytes": 542644,
+      "sha256": "5e205a79dd64363cd0824ce80d1ae537d1cd54672fbda1e9b5be88cc7ddab5dc",
+      "git_blob": "d2cb08d9d8938f6889ee851c637a7dc3551e8800"
+    },
+    "assets/kart/production/meshy_lods/stella_lod1.glb.import": {
+      "bytes": 1075,
+      "sha256": "893e572b56496d71fe4887e400b70df7c734c8941441830fda58091ae4615b05",
+      "git_blob": "43fc1776140994d114e762770d4145095b4e62dd"
+    },
+    "assets/kart/production/meshy_lods/stella_lod2.glb": {
+      "bytes": 452264,
+      "sha256": "da49c49ebd116cbfaf94a5617e7c9d5169892dc6eab5195bbb484fd806709334",
+      "git_blob": "4f7186fbf79674343201f724d722cc04a76c2d2f"
+    },
+    "assets/kart/production/meshy_lods/stella_lod2.glb.import": {
+      "bytes": 1075,
+      "sha256": "40f3bf3a10516b357a102c02abb84d0d72b0c6f112d65fe9c1b854948310f9ec",
+      "git_blob": "b6ff1732526eb3e31fecdc24b528bfc64fc48245"
+    },
+    "assets/kart/production/meshy_lods/terra_lod1.glb": {
+      "bytes": 511144,
+      "sha256": "342784b8b886b024e97dfe06e414463bd7f2f74ac52b0916afc1cfb0222e6315",
+      "git_blob": "cb01812ca2cd641ea6e7ab7052a4bbbaeb9bf256"
+    },
+    "assets/kart/production/meshy_lods/terra_lod1.glb.import": {
+      "bytes": 1072,
+      "sha256": "0efd787d4db61376f3cb86c831c7677fa0cc3c127bd1e4e3594dc2b0e5ce82fd",
+      "git_blob": "84ef9e8e0368369f11908779047e4c1518ea5cf7"
+    },
+    "assets/kart/production/meshy_lods/terra_lod2.glb": {
+      "bytes": 498656,
+      "sha256": "2013cee442d8f6e0477c71566b92c9e216cfe09faf598459571e7cc7779dabe2",
+      "git_blob": "d8c8f343c29f6aa7587e053811995d20b10e93eb"
+    },
+    "assets/kart/production/meshy_lods/terra_lod2.glb.import": {
+      "bytes": 1072,
+      "sha256": "b3e660fa12321b848c7dbbc695660d9b466c0e3dc8a99470525ee880a03fa64b",
+      "git_blob": "ae7fc8e939e4dea30b85706f0ef390fa4305d019"
+    },
+    "assets/kart/production/meshy_lods/turbo_lod1.glb": {
+      "bytes": 467688,
+      "sha256": "792e169fe6d4835f159ad1674b929064571b541ed04924ed03847f7d3a468c6e",
+      "git_blob": "21084e7c915b10e0aa5c5bba32332576b410704b"
+    },
+    "assets/kart/production/meshy_lods/turbo_lod1.glb.import": {
+      "bytes": 1072,
+      "sha256": "dfa03fbc6ebb702cbe80ccb0d75c241056638204716897f3143b113d91ec33cb",
+      "git_blob": "5492f0a97fac55ae03e35f3efab5b04badb28f8b"
+    },
+    "assets/kart/production/meshy_lods/turbo_lod2.glb": {
+      "bytes": 399676,
+      "sha256": "3b9d51ab2eb0e9213221a375019a0be14c0efb0e0a86eba574fe3f180b4af79b",
+      "git_blob": "5dee517ecc7bb16ea9ce168762b85558fff7b782"
+    },
+    "assets/kart/production/meshy_lods/turbo_lod2.glb.import": {
+      "bytes": 1071,
+      "sha256": "f7b231ca2e65535bf0d52ad7e248cbc89a08bfd450ed9e6ba38818912e02f2b4",
+      "git_blob": "2b81d927496c2940e829a8329b27ccef4a40441e"
+    },
+    "assets/kart/production/meshy_lods/zuri_volt_lod1.glb": {
+      "bytes": 541796,
+      "sha256": "11628d461229eec4ec6e98ac40b10c1b13d452c4b9958f3fdf2f9ffe2901ff6d",
+      "git_blob": "5dc8e39d3cfd8fa65bb96877343b4ac56eb4045b"
+    },
+    "assets/kart/production/meshy_lods/zuri_volt_lod1.glb.import": {
+      "bytes": 1084,
+      "sha256": "fdcd41dcbcbf37295f1b596a46e70ee2965bccba36f858eef5d5d6ba16dacf50",
+      "git_blob": "77da23d6dd1726fa5b21cd89c7ed3f540e4f0405"
+    },
+    "assets/kart/production/meshy_lods/zuri_volt_lod2.glb": {
+      "bytes": 533032,
+      "sha256": "e34003441e35e4353ecd7af24f4810d6e89d4925deb6fe6302ca6bca00154bab",
+      "git_blob": "32d894414d3e35b6df92127b13bf5f3d1a0371d1"
+    },
+    "assets/kart/production/meshy_lods/zuri_volt_lod2.glb.import": {
+      "bytes": 1084,
+      "sha256": "f4cefe970afc0750e17ea5522b0958916ade47ce5ce13703e759984705759009",
+      "git_blob": "c6bfd4a8c03318763761732734c28453037f39d3"
+    },
+    "assets/shaders/kart_meshy_paint.gdshader": {
+      "bytes": 2111,
+      "sha256": "ac6a787b825f8dd552d65922b7e2d7d8ec540b96f415e036cc3aba72a57ee0e3",
+      "git_blob": "7c3ceb7dc75f1629038248d8ea982d077473f6e5"
+    },
+    "assets/shaders/kart_meshy_paint.gdshader.uid": {
+      "bytes": 20,
+      "sha256": "404a60851c6338c0f7a3c878c851c3d724a2ac044091d1787544697d833c2d18",
+      "git_blob": "7549af24bb14608b23dfffbe9c84e15f605cbbf8"
+    },
+    "mount-report.json": {
+      "bytes": 78373,
+      "sha256": "667294508f2bde412be068262e1d337a30ee602b3ad7300c06e42192725dbf0e",
+      "git_blob": "9bb80a6854ffea8098b1ecec374db116e8012738"
+    },
+    "probe_light_materials.gd": {
+      "bytes": 1087,
+      "sha256": "947a9cfeff1aac7829353572df998d2a1232828e53548a7115c41b129f3849bd",
+      "git_blob": "42292a4ef82750c25caa96434dd6ed7b22d57382"
+    },
+    "probe_light_materials.gd.uid": {
+      "bytes": 20,
+      "sha256": "62eeaba8e355df2afa91c9cc051da15d5a80e694e5e8d9d91e59c29334e99de2",
+      "git_blob": "f05b7e90fe77aee46c567b63d9a4a21de9000db7"
+    },
+    "probe_load_feedback.gd": {
+      "bytes": 2686,
+      "sha256": "7853a59d847cd675970734a7eb52b960c14d9e10f3f5eebb5e896eaffb13a0fa",
+      "git_blob": "dc4ffb4ea4f24f54e425438fa6862d76419b69a2"
+    },
+    "probe_load_feedback.gd.uid": {
+      "bytes": 19,
+      "sha256": "61bcfcc99cb843d1e1592fabfd497c8e4bb5d685e911eaa3ba21588d9dea6460",
+      "git_blob": "609690ba27aad1d4b5e884ebf2266222de6c8f2f"
+    },
+    "probe_mount.gd": {
+      "bytes": 4826,
+      "sha256": "5f27b6b78cc352e2198576dd7caafdcec260e60cdf5e71276695d03ea7f90ca7",
+      "git_blob": "61de5c93e412d072790c4c0e66f55c5a7c4c1e56"
+    },
+    "probe_mount.gd.uid": {
+      "bytes": 20,
+      "sha256": "8e83dedca34269d6f09cd632ff93fd921e1f2fb8c71ba0960f5c9111ece2a923",
+      "git_blob": "c293f43116e5fe3d9a66155f48d9d0899d72047c"
+    },
+    "probe_no_auto_lod.gd": {
+      "bytes": 2261,
+      "sha256": "14b68cfd1867911b037da18f9515e12d342d77204d136d522c2a422da5fdf832",
+      "git_blob": "e3a87c0655b85f0dcdfc4336fa7fc7f09e4ce62d"
+    },
+    "probe_no_auto_lod.gd.uid": {
+      "bytes": 19,
+      "sha256": "6dd63aa8f25ab4173d684fee8175d7deac0904fe9d0aa2ea8f26cfb707800808",
+      "git_blob": "dd22b8e0375b3e97ef3cd93aece7198bd9731935"
+    },
+    "probe_prepared_geometry.gd": {
+      "bytes": 435,
+      "sha256": "809ab4a6db3d5c0d6e5724049cf94385ad05bb94b90d7fe358aa36af3295079c",
+      "git_blob": "e91a0c7948b627cffea7c0cbb91fdd361357d76c"
+    },
+    "probe_prepared_geometry.gd.uid": {
+      "bytes": 20,
+      "sha256": "de11774686fff91875e99e843039f7b26a98ef09e91021216c3b7c67644066e3",
+      "git_blob": "6d11395176c6241cb81c4c3bdacfeceb25fb92e2"
+    },
+    "probe_raw_mesh.gd": {
+      "bytes": 731,
+      "sha256": "9ff330fb4c2fe09e4a1e08c9cd0553397855837bcf4a97b84b2b93e276d95a34",
+      "git_blob": "7c8d83e5212babff921aaffc46145d27915a6b3c"
+    },
+    "probe_raw_mesh.gd.uid": {
+      "bytes": 19,
+      "sha256": "36ab251ee3aa29ec4b24beffc8a99a7a2ce6c03aa9eb2e97ee16d00bb0732c0a",
+      "git_blob": "b1a027ad1f6210fc7b3cce2f4620c8e781299351"
+    },
+    "project.godot": {
+      "bytes": 206,
+      "sha256": "8a118c18aef48ca7b9b5d87c350707da449ec990976f602fc7fe3bd2da003ed0",
+      "git_blob": "3a724aa82796036b1983fd22fe26f7ca7b4b03eb"
+    },
+    "scripts/games/kart_adventure_routes.gd": {
+      "bytes": 13453,
+      "sha256": "b42e4e1adb1b2382a21d20150fa7fc4cfe0a885ee6d96f1319e502244ebec171",
+      "git_blob": "df05f9020bc5d466271d6230645a6e7df6257ce5"
+    },
+    "scripts/games/kart_adventure_routes.gd.uid": {
+      "bytes": 20,
+      "sha256": "55d1a626eb32a2acb208380ea344b49c8ecf479d2115342a600e9f68dce5a8f3",
+      "git_blob": "d9e3c85bc09627aec6ff3195d6565c339e8f31fc"
+    },
+    "scripts/games/kart_catalog.gd": {
+      "bytes": 5840,
+      "sha256": "0bfd6d69fd085ac251e990e7d55d439b8ea61b36d855da81f46fa2c6adb712ad",
+      "git_blob": "5fde1a9301522b8e8bf0b010429bef286269a53c"
+    },
+    "scripts/games/kart_catalog.gd.uid": {
+      "bytes": 20,
+      "sha256": "c09b67d64ba46a030572a3334d7735ef9861767a6b61209ac62d9dc9feff6ee0",
+      "git_blob": "83f87bb6f116f10e4ffda0028b12c09a7a29a950"
+    },
+    "scripts/games/kart_evolution_geometry.gd": {
+      "bytes": 12482,
+      "sha256": "8bad0055d564686a15c709f7563a288496d6954e2f83525923ef5aa7902f6da5",
+      "git_blob": "d84631b45eeb7a1f14b5237efb20cf37a5803dfd"
+    },
+    "scripts/games/kart_evolution_geometry.gd.uid": {
+      "bytes": 20,
+      "sha256": "d32621cb121ba6939315ea38259345cece9b172326d539ac174630a81f4f1e3a",
+      "git_blob": "da0b9398bdb8d68632bcc1b4a2958016979bbdc3"
+    },
+    "scripts/games/kart_expansion_tracks.gd": {
+      "bytes": 6162,
+      "sha256": "fa5091461ba8c33603950898d0140d11e7cfedf0fd7044fb7bcf25785fd60514",
+      "git_blob": "93310e5488ae23a5e6d4d463bca5b5be2393de41"
+    },
+    "scripts/games/kart_expansion_tracks.gd.uid": {
+      "bytes": 20,
+      "sha256": "c778949bc59eb653517c5e3743aaf159cf00d2bd3cdf89ea0c55077b80dc8686",
+      "git_blob": "39fff86ef2481ad470118c3e5ac82d541e4de857"
+    },
+    "scripts/games/kart_fine_tuning.gd": {
+      "bytes": 4388,
+      "sha256": "b061dc4f467b51a174fa121b5a8fd3080067538a43675755cf5b60725d9cc680",
+      "git_blob": "deafe4759223f21b151b066915d1e836f421f612"
+    },
+    "scripts/games/kart_fine_tuning.gd.uid": {
+      "bytes": 20,
+      "sha256": "5b083e705c4387665807d8225afe7d3457913b57a10fcefab039fc4d41847fbb",
+      "git_blob": "5b738b4fb80d2d82e1c19ae29fcb39f177242366"
+    },
+    "scripts/games/kart_fleet.gd": {
+      "bytes": 20966,
+      "sha256": "b2700294c1aa870d13e3a9dda6ff7b4c99fcf1f1a64626a421e2ca44cfc955b0",
+      "git_blob": "aea8088b26b1cb4fa3098f5f210d6d3822356bd4"
+    },
+    "scripts/games/kart_fleet.gd.uid": {
+      "bytes": 19,
+      "sha256": "d2bffa1850d898898beeeab6ddbd5c5b0092be665c2c757eb48d977ffebe46d4",
+      "git_blob": "1ff0d4e3295014a31171cffa3a1fe2e77df4b3f5"
+    },
+    "scripts/games/kart_garage_interior.gd": {
+      "bytes": 16360,
+      "sha256": "041e3bc4c5523d85ba518ab9acef4f6ef3af9f5dc5760e2cc282adf149213a2e",
+      "git_blob": "bf694c3f20116869a26117fef0a913c24e865479"
+    },
+    "scripts/games/kart_garage_interior.gd.uid": {
+      "bytes": 20,
+      "sha256": "5d5e361a9face467ba0e7940ec5e13311ca83bc88ff2406ce28d9e22a1de579b",
+      "git_blob": "1679e67dabb1a21ddc25f75b767d9a405959413f"
+    },
+    "scripts/games/kart_garage_showroom.gd": {
+      "bytes": 28795,
+      "sha256": "f437bb3b9d638f8fdef026a5b4674e515a3387be74104bb76e5ba63a6a7583a0",
+      "git_blob": "5122dbb4acc42ad1172d937518db7f7ca669d8c1"
+    },
+    "scripts/games/kart_garage_showroom.gd.uid": {
+      "bytes": 20,
+      "sha256": "cb5421a22c482f4a757e2f54bc2ad9e189767fd7920a28037d5e6a55b8332218",
+      "git_blob": "eab1bacf8365d318ef6ae3b2e2d7e43e8c174fcd"
+    },
+    "scripts/games/kart_meshy_feedback.gd": {
+      "bytes": 30375,
+      "sha256": "b4435e9f9cbe64fc6f4f2f49c10112993db33c1b65026ba2b6c3da1eb58fcdd5",
+      "git_blob": "c6905e0ee458e3b5db65f6d8f09ba60e56b556a2"
+    },
+    "scripts/games/kart_meshy_feedback.gd.uid": {
+      "bytes": 19,
+      "sha256": "2ad959168f6bf48038f273492033bf0678c0d94ef58e6bce136f041130d6d164",
+      "git_blob": "246f8791204d92fb73decfde91a86c4d415d0d24"
+    },
+    "scripts/games/kart_meshy_material.gd": {
+      "bytes": 2156,
+      "sha256": "a418afee73eb3b2ffedd8ae2c75faec34c6a6de5f18ea2f7fbd61e37afdb4d12",
+      "git_blob": "52ee560c3e88f6d2c1c2d4aabe0ced65b8455bfa"
+    },
+    "scripts/games/kart_meshy_material.gd.uid": {
+      "bytes": 20,
+      "sha256": "59d7856ea3f8848fd4bdd02f4e9f25453b447c5cfacb4e539e4771f0b6057d87",
+      "git_blob": "a28637d258b23d77688d174c58c46f9e4d20e57b"
+    },
+    "scripts/games/kart_part_catalog.gd": {
+      "bytes": 25995,
+      "sha256": "7ac70fe3f0211e012625704827a697acd8af0f76b35fc237363e3fb25bc31456",
+      "git_blob": "7fb2e43716cd21ed6c562b729fba72a76eda14f6"
+    },
+    "scripts/games/kart_part_catalog.gd.uid": {
+      "bytes": 19,
+      "sha256": "ddef26a8f60c868dbac99760f178e195d9e5ee8dc1dbfa8433e7ae3cc713e237",
+      "git_blob": "421933858b9ca1cc5c4ad0068906f10b5d0151af"
+    },
+    "scripts/games/kart_powertrain.gd": {
+      "bytes": 4790,
+      "sha256": "6cfa8f404f46d36933761cc45da6ce4ae4968ccc57e90d9912a5a5d619bb8824",
+      "git_blob": "1984a96154c3d128b2e74d2d3fbbc3feaac124fc"
+    },
+    "scripts/games/kart_powertrain.gd.uid": {
+      "bytes": 19,
+      "sha256": "a753c7555383348fb581a73b8947ab36596fa8c80b15efde5c85d0ad494bc6bf",
+      "git_blob": "4852ac4668a12468a1d0aef9924df70c9b63d3e7"
+    },
+    "scripts/games/kart_production_vehicle.gd": {
+      "bytes": 36014,
+      "sha256": "ea6d24d8875c354facdebb8898c836834a43cc79b882ca2edb9c618faa49d4d7",
+      "git_blob": "87e20491f33834d831304ed25439cead37355f47"
+    },
+    "scripts/games/kart_production_vehicle.gd.uid": {
+      "bytes": 20,
+      "sha256": "3852051926cffd6249c045f35db6fc6afa7e4fa6011e861adc27ca4b77728dbb",
+      "git_blob": "f64019aaa321233842549cdb4d4a7d823c98706c"
+    },
+    "scripts/games/kart_signature/kart_signature_geometry.gd": {
+      "bytes": 9905,
+      "sha256": "8e8787ab8cea424a695c2e8bc5874c4098a055e02bd195c5864a2e6609740aaa",
+      "git_blob": "71488db6d2e332fcd8d28a974c52ae63e23972e9"
+    },
+    "scripts/games/kart_signature/kart_signature_geometry.gd.uid": {
+      "bytes": 20,
+      "sha256": "93be56ede7f7c26efa9c0a6af025149eb0f3455ec70857e5274b55d9535166e0",
+      "git_blob": "9e7bfa237fe166dd1eb45ffc9fcfc3af88e0c804"
+    },
+    "scripts/games/kart_signature/kart_signature_tracks.gd": {
+      "bytes": 4691,
+      "sha256": "68a9302bd43194898183d2380663d689ec12b8e559848f0443ae342eab08df91",
+      "git_blob": "423b47e20716e8589d0dcd2f190388c7af24a273"
+    },
+    "scripts/games/kart_signature/kart_signature_tracks.gd.uid": {
+      "bytes": 20,
+      "sha256": "61c5215dae123ab9ec53030b546798106ea8a9e352da152f8f7e618fcf9532cd",
+      "git_blob": "0459be8c2234b3ffcd418f77ab2cd3954612366f"
+    },
+    "scripts/games/kart_tuning.gd": {
+      "bytes": 29525,
+      "sha256": "bb996a1f2ab05aedaaefbfb80342106bff776273df00430f0367415a1daaa2cb",
+      "git_blob": "eb388e164c2a16486b3aef0fe51601c3c87f7681"
+    },
+    "scripts/games/kart_tuning.gd.uid": {
+      "bytes": 20,
+      "sha256": "967c62eab749b760826b47fe66e526bad041f14b859b2d86363f444903198bd3",
+      "git_blob": "21781ee5d549c489b8c6a5a48fa9d382af30b5df"
+    },
+    "scripts/games/kart_vehicle_finish.gd": {
+      "bytes": 12706,
+      "sha256": "6e338a4405a5435903cd076f91808e7dcc40deefcb4fb1b3b77470905312ed40",
+      "git_blob": "1a471b4c88b64f9f30e0a6f4af0ef14e2ee00fd7"
+    },
+    "scripts/games/kart_vehicle_finish.gd.uid": {
+      "bytes": 19,
+      "sha256": "61919bb7b0565e046f7b04fb60eec9c18e7f4d331089d2fbd0da239f6c984d21",
+      "git_blob": "3ec9cddd435142798d5a9396c5a29edaef21a066"
+    },
+    "scripts/games/kristallflut/flut_course.gd": {
+      "bytes": 8706,
+      "sha256": "c158d83078a459cdc617825886136edc1a2e3cefa1a8743ce982e35775c400b7",
+      "git_blob": "2218398f79c35448ad51a680a8fff4ff5e255b4c"
+    },
+    "scripts/games/kristallflut/flut_course.gd.uid": {
+      "bytes": 20,
+      "sha256": "6c48b7396b300511629e4f769717b255456914aa9122e2977803d2733a7e0916",
+      "git_blob": "ecdd03adcdf3db0e8ac96194741519cd5ddd1d27"
+    },
+    "scripts/games/vulkanexpress/vulkan_course.gd": {
+      "bytes": 10593,
+      "sha256": "fadb5927c4648d39d8fcc9a4b7d99b152f468e3a1e087f579a8a187ca5589b6b",
+      "git_blob": "02716de15a2431d92aadbfca1eec3f3e362fea8b"
+    },
+    "scripts/games/vulkanexpress/vulkan_course.gd.uid": {
+      "bytes": 20,
+      "sha256": "0c121965dd3f7b062c9ab3c1e05f48c7e609904911221e623e3cca798dee8900",
+      "git_blob": "e47c1c92b8ddbd229ccac58a63bffa99b07cc5c2"
+    },
+    "scripts/games/wolkensturm/wolken_course.gd": {
+      "bytes": 9761,
+      "sha256": "002356c9c4b3ac414b0cd03863300793e448754e044609fe4958d131e62a1010",
+      "git_blob": "6f1eb190b7e77a47d9b005f185c46e512ba0d08e"
+    },
+    "scripts/games/wolkensturm/wolken_course.gd.uid": {
+      "bytes": 19,
+      "sha256": "c9b33bb2c1a4f0d4e92a08cb488c88896d137c19eefe8e3389d1ee45ddfeca1f",
+      "git_blob": "578df958cd5f7605404a4b08f64c688eac75dcf8"
+    },
+    "scripts/systems/particle_quad.gd": {
+      "bytes": 1167,
+      "sha256": "447b3400426144a3975d75d924a81477ae1f1dd66b39bd150063c6b404fced36",
+      "git_blob": "5938234de4e45cf489bd06e1816f83d6501da398"
+    },
+    "scripts/systems/particle_quad.gd.uid": {
+      "bytes": 19,
+      "sha256": "c531acef71c64025a5b890fed5652e975224d0078a92b6188d66813f2ff55a8a",
+      "git_blob": "29bf1ecfa48b05396dc67a5eedd940fc483917ba"
+    },
+    "scripts/tests/helpers/kart_scene_teardown.gd": {
+      "bytes": 2790,
+      "sha256": "1a9cb03b9b0ffd0548aa88a5efba87fce84007be501a301b6522fc652b4e94e3",
+      "git_blob": "5065bf569e4be02ed1a1db20909d1ede426cf0bb"
+    },
+    "scripts/tests/helpers/kart_scene_teardown.gd.uid": {
+      "bytes": 20,
+      "sha256": "e07f3cc15af4bb38c849d7f7ac600cbaecfda107cdebd84e6db95a558f20128c",
+      "git_blob": "afcd6c516d749483d9ee0206bcec1a4c3db84583"
+    },
+    "scripts/tests/kart_meshy_assets_regression.gd": {
+      "bytes": 46350,
+      "sha256": "e912cbda1060256ff6858b3ef4154972f5c5131ccd79621603e46ee3a81870df",
+      "git_blob": "a6fbddb2a704152efd92e3cdafda393571fffbcc"
+    },
+    "scripts/tests/kart_meshy_assets_regression.gd.uid": {
+      "bytes": 20,
+      "sha256": "04482c6477f07dd4674368fbd6c26e70d54afc807de5d373b6005c50aa662ffe",
+      "git_blob": "c2cdb0d85b1c33525f22e96c31382af5b2341b13"
+    },
+    "tools/art/build_meshy_feedback.gd": {
+      "bytes": 8012,
+      "sha256": "affa67f302ee2ed459e123a0444e2422d34f546f32b6641287c89c5277822163",
+      "git_blob": "a786b48aff550e22dee9b3e59ab611f3f888fd7f"
+    },
+    "tools/art/build_meshy_feedback.gd.uid": {
+      "bytes": 19,
+      "sha256": "433f56c07c802a61f5f5ad6deb652e3aad8687510aa4ee027f34d2366c82af12",
+      "git_blob": "639de78060d3268433d14370c037b3a50d69de06"
+    }
+  }
+}

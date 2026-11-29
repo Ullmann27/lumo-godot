@@ -1,0 +1,100 @@
+extends SceneTree
+const FLEET = preload("res://scripts/games/kart_fleet.gd")
+const LEGACY = preload("legacy_feedback_helper.gd")
+
+
+class TimedVehicle:
+	extends "res://scripts/games/kart_production_vehicle.gd"
+	var feedback_usec: int = 0
+	func _prepare_feedback_family(shell: Node3D, source: MeshInstance3D,
+			family: Array[Dictionary], common_fit: Transform3D) -> Array[ArrayMesh]:
+		var started: int = Time.get_ticks_usec()
+		var result: Array[ArrayMesh] = super._prepare_feedback_family(shell, source, family, common_fit)
+		feedback_usec = Time.get_ticks_usec() - started
+		return result
+
+
+class LegacyVehicle:
+	extends TimedVehicle
+	var legacy_directory: String = ""
+	func _feedback_source_paths() -> Array[String]:
+		var paths: Array[String] = []
+		for level: int in range(3):
+			paths.append(legacy_directory + "/%s_lod%d.res" % [design, level])
+		return paths
+	func _prepare_feedback_family(shell: Node3D, source: MeshInstance3D,
+			family: Array[Dictionary], common_fit: Transform3D) -> Array[ArrayMesh]:
+		var started: int = Time.get_ticks_usec()
+		var bodies: Array[ArrayMesh] = []
+		var transforms: Array[Transform3D] = []
+		for item: Dictionary in family:
+			bodies.append(item.mesh as ArrayMesh)
+			transforms.append(common_fit * (item.transform as Transform3D))
+		var loaded: Dictionary = LEGACY.load_family(design, _feedback_source_paths(),
+			source.mesh as ArrayMesh, _relative_transform(source, shell), bodies, transforms)
+		feedback_usec = Time.get_ticks_usec() - started
+		if not loaded.has("meshes"):
+			meshy_fallback_reason = str(loaded.get("reason", "invalid_feedback_family"))
+			return []
+		return loaded.meshes as Array[ArrayMesh]
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	var design: String = ""
+	var mode: String = ""
+	var legacy_directory: String = ""
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--design="):
+			design = argument.trim_prefix("--design=")
+		elif argument.begins_with("--mode="):
+			mode = argument.trim_prefix("--mode=")
+		elif argument.begins_with("--legacy-directory="):
+			legacy_directory = argument.trim_prefix("--legacy-directory=")
+	if not FLEET.has(design) or not mode in ["legacy", "bounded"] or legacy_directory.is_empty():
+		print("[MeshyBindingTiming] FAIL: design/mode/legacy-directory required")
+		quit(1)
+		return
+	var records: Array[Dictionary] = []
+	var vehicles: Array[TimedVehicle] = []
+	var failures: Array[String] = []
+	for pass_index: int in range(2):
+		var kart: TimedVehicle = TimedVehicle.new() if mode == "bounded" else LegacyVehicle.new()
+		if kart is LegacyVehicle:
+			(kart as LegacyVehicle).legacy_directory = legacy_directory
+		root.add_child(kart)
+		var look: Dictionary = FLEET.entry(design).look
+		var started: int = Time.get_ticks_usec()
+		var built: bool = kart.build(design, look, look)
+		var elapsed: int = Time.get_ticks_usec() - started
+		if not built or kart.meshy_lod_meshes.size() != 3 or kart._prepared_feedback.size() != 3:
+			failures.append("incomplete family: " + kart.meshy_fallback_reason)
+		var hashes: Array[String] = []
+		for mesh: ArrayMesh in kart._prepared_feedback:
+			hashes.append(str(mesh.get_meta("feedback_geometry_fingerprint", "")))
+		records.append({"pass": pass_index, "full_build_usec": elapsed,
+			"feedback_load_usec": kart.feedback_usec, "prepared_lods": kart._prepared_feedback.size(),
+			"geometry_fingerprints": hashes})
+		vehicles.append(kart)
+	if vehicles.size() == 2 and vehicles[0]._brake_finish != null and vehicles[1]._brake_finish != null:
+		vehicles[0].set_braking(1.0)
+		vehicles[1].set_braking(0.0)
+		if (vehicles[0]._brake_finish == vehicles[1]._brake_finish
+			or not is_equal_approx(vehicles[0]._brake_finish.emission_energy_multiplier, 2.6)
+			or not is_equal_approx(vehicles[1]._brake_finish.emission_energy_multiplier, 0.35)):
+			failures.append("shared brake material state")
+	else:
+		failures.append("missing actual brake material")
+	var result: Dictionary = {"design": design, "mode": mode, "engine": Engine.get_version_info(),
+		"processor": OS.get_processor_name(), "records": records, "failures": failures,
+		"production_sha256": FileAccess.get_sha256("res://scripts/games/kart_production_vehicle.gd"),
+		"active_helper_sha256": FileAccess.get_sha256(get_script().resource_path.get_base_dir() + "/legacy_feedback_helper.gd") if mode == "legacy" else FileAccess.get_sha256("res://scripts/games/kart_meshy_feedback.gd"),
+		"probe_sha256": FileAccess.get_sha256(get_script().resource_path)}
+	for kart: TimedVehicle in vehicles:
+		kart.free()
+	print("[MeshyBindingTiming] RECORD ", JSON.stringify(result))
+	print("[MeshyBindingTiming] PASS" if failures.is_empty() else "[MeshyBindingTiming] FAIL")
+	quit(0 if failures.is_empty() else 1)

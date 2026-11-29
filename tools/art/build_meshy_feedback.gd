@@ -40,6 +40,7 @@ class BakingVehicle:
 			mesh.set_meta("feedback_body_transform", transforms[level])
 			mesh.set_meta("feedback_source_fingerprint", MESHY_FEEDBACK.fingerprint(source.mesh as ArrayMesh))
 			mesh.set_meta("feedback_body_fingerprint", MESHY_FEEDBACK.fingerprint(bodies[level]))
+			mesh.set_meta("feedback_body_reference", MESHY_FEEDBACK.body_reference(bodies[level]))
 			var names: PackedStringArray = PackedStringArray()
 			for surface: int in range(mesh.get_surface_count()):
 				names.append(mesh.surface_get_material(surface).resource_name)
@@ -83,7 +84,12 @@ func _run() -> void:
 		"generator_sources": {}, "vehicles": [],
 		"contract": {"skin_offset_m": FEEDBACK.SKIN_OFFSET,
 			"shared_plan_across_lods": true, "maximum_decorative_length_m": 0.36,
-			"minimum_covered_footprint": 0.90, "original_glbs_changed": false},
+			"minimum_covered_footprint": 0.90, "original_glbs_changed": false,
+			"body_binding": {"kind": FEEDBACK.BODY_BINDING_KIND,
+				"known_surface_format": FEEDBACK.BODY_BINDING_FORMAT,
+				"maximum_tbn_angle_u16_delta": FEEDBACK.BODY_TBN_MAX_STEP,
+				"same_tangent_handedness": true, "all_other_raw_bytes_exact": true,
+				"unknown_formats": "exact_raw_fingerprint"}},
 	}
 	for path: String in CODE:
 		var digest: String = FileAccess.get_sha256(path)

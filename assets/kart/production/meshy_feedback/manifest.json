@@ -1,6 +1,14 @@
 {
 	"complete": true,
 	"contract": {
+		"body_binding": {
+			"all_other_raw_bytes_exact": true,
+			"kind": "raw_tbn_angle_u16_v1",
+			"known_surface_format": 34896613399,
+			"maximum_tbn_angle_u16_delta": 1,
+			"same_tangent_handedness": true,
+			"unknown_formats": "exact_raw_fingerprint"
+		},
 		"maximum_decorative_length_m": 0.36,
 		"minimum_covered_footprint": 0.9,
 		"original_glbs_changed": false,
@@ -20,11 +28,11 @@
 	},
 	"failures": [],
 	"generator_sources": {
-		"scripts/games/kart_meshy_feedback.gd": "14d30e71b979fd8e8e1673b96e4896e40ae8ac3df335190cac5e6e914aa5922f",
+		"scripts/games/kart_meshy_feedback.gd": "b4435e9f9cbe64fc6f4f2f49c10112993db33c1b65026ba2b6c3da1eb58fcdd5",
 		"scripts/games/kart_production_vehicle.gd": "ea6d24d8875c354facdebb8898c836834a43cc79b882ca2edb9c618faa49d4d7",
-		"tools/art/build_meshy_feedback.gd": "c60ad92f6679ef4819a3e9c04f8b069d49aa553abbbfa2aa75eec1287e3c53e5"
+		"tools/art/build_meshy_feedback.gd": "affa67f302ee2ed459e123a0444e2422d34f546f32b6641287c89c5277822163"
 	},
-	"schema_version": 1,
+	"schema_version": 2,
 	"vehicles": [
 		{
 			"id": "comet",
@@ -33,21 +41,21 @@
 					"lod": 0,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/comet_lod0.res",
-					"sha256": "21cd4f5a6e3ed1c46f58aa27899d29d465a0b688b5f45ec3b180fa87b0da6c40",
+					"sha256": "b6520c027bfa0283748fe5c26d9922631c2a6e4718f9d924941ac6e452ceddfe",
 					"triangles": 187
 				},
 				{
 					"lod": 1,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/comet_lod1.res",
-					"sha256": "750b16a22ae962a1d3558b2bbc5e51e3f627da7a0c9d306158cc0ca6e76690ef",
+					"sha256": "4e32b5eff2519069f71a9273054eef8ae85649759c03b7ed96a0f57cc702cf6b",
 					"triangles": 161
 				},
 				{
 					"lod": 2,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/comet_lod2.res",
-					"sha256": "09d4e509bc93082603e872b7a620b1f70247814303849312d0f15d83ad980f84",
+					"sha256": "dafe29571b22c8d87635b0933d13705194a80c5e8e8792a295698ed1bc3bb7c7",
 					"triangles": 153
 				}
 			],
@@ -68,21 +76,21 @@
 					"lod": 0,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/gecko_velo_lod0.res",
-					"sha256": "4059d8b4586a19e6fc8a7a2b2b2bf76e42048f13da5adde5296afc023901433b",
+					"sha256": "f8a2dc354de9988d6e50a5638d82d908154c3ec1f6f15a6e94d991265304ecc4",
 					"triangles": 121
 				},
 				{
 					"lod": 1,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/gecko_velo_lod1.res",
-					"sha256": "14047b9a8c84e9ce7e971216de88465bb01b6bc9f6814bf55ecc9b8baba2cec3",
+					"sha256": "7269ab0acc9607631e31f2567c837f71a390000dd13bf5db1764b213ac1a9ada",
 					"triangles": 99
 				},
 				{
 					"lod": 2,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/gecko_velo_lod2.res",
-					"sha256": "ce57e83162cd01adf9c9ef1ba3d17b5aaab7b7038673cc5c1663bfc7c5d2844d",
+					"sha256": "7bec6b6061cd5d29e116f55e45991ece0fb268b98170f6a0f11ff09ad0aad125",
 					"triangles": 96
 				}
 			],
@@ -103,21 +111,21 @@
 					"lod": 0,
 					"mount_count": 8,
 					"path": "assets/kart/production/meshy_feedback/boru_rally_lod0.res",
-					"sha256": "a6fc9a80652a8a6baf3453653bd0bae315633ed50b44a3d5d8520e3f18d451a9",
+					"sha256": "0b2ec31cc2fa6714321e2124cfeb850ecb40cf34f563cf8e6315c7d12c899352",
 					"triangles": 332
 				},
 				{
 					"lod": 1,
 					"mount_count": 8,
 					"path": "assets/kart/production/meshy_feedback/boru_rally_lod1.res",
-					"sha256": "e85dc1f872cb1cd38c4668829bc0e8a6ca46a10feaca0200f0870a66ee31c20d",
+					"sha256": "0288e5edc045c8c76fffb8abab869b74a23f04e5274f2bf134722b1b509474f2",
 					"triangles": 320
 				},
 				{
 					"lod": 2,
 					"mount_count": 8,
 					"path": "assets/kart/production/meshy_feedback/boru_rally_lod2.res",
-					"sha256": "5453cfd0694d888b09f967429aab8748d5d05c37e80065f0d7f42c12ade7410f",
+					"sha256": "596286d1b80ab8b2d96cd441363ce988e899a2b28738edf31ecbad0c4ae47807",
 					"triangles": 320
 				}
 			],
@@ -138,21 +146,21 @@
 					"lod": 0,
 					"mount_count": 2,
 					"path": "assets/kart/production/meshy_feedback/glider_lod0.res",
-					"sha256": "8cafeb12851be5eb209655b6b8bc791c2af01422d4c3629348aaf9d24bccefad",
+					"sha256": "3b178438cecb953660434ba619b50568bd8e8e98c18a4f71f5d87921008288c5",
 					"triangles": 63
 				},
 				{
 					"lod": 1,
 					"mount_count": 2,
 					"path": "assets/kart/production/meshy_feedback/glider_lod1.res",
-					"sha256": "f44566e3520777b69b33ee1a867576945a4861d875b22ec7b7db6f3e0fc3b958",
+					"sha256": "8fe1a274c3f1a1fb45134b696b69652e4eab41daf9922197018aab6c43f2ea5a",
 					"triangles": 64
 				},
 				{
 					"lod": 2,
 					"mount_count": 2,
 					"path": "assets/kart/production/meshy_feedback/glider_lod2.res",
-					"sha256": "dcf604461ca726acc3053bf0813d91822f2be3c139c00bdff5f206913b096bb9",
+					"sha256": "ca33d4e90730140f7f56759bd5cc1285aa0bb30cc4281503034269837046ff40",
 					"triangles": 53
 				}
 			],
@@ -173,21 +181,21 @@
 					"lod": 0,
 					"mount_count": 6,
 					"path": "assets/kart/production/meshy_feedback/nala_comet_lod0.res",
-					"sha256": "512505e91fa2ee93d1f7b860cf8b48bc1a3c406d53b70e74a4c590205940a228",
+					"sha256": "86fe5587977f42f39e8fb2ec5a01d95fbecdf2f22c9dc7f5e1a61891920aac96",
 					"triangles": 292
 				},
 				{
 					"lod": 1,
 					"mount_count": 6,
 					"path": "assets/kart/production/meshy_feedback/nala_comet_lod1.res",
-					"sha256": "406db7f7e8ad4f2c20bb3116e678d789b014f8c974a0cd79d0786a51059cac6f",
+					"sha256": "c8992301f9336b37ad92f703d5e0cf57472f01e1b7ab0438aab6ef90ef12c4c6",
 					"triangles": 249
 				},
 				{
 					"lod": 2,
 					"mount_count": 6,
 					"path": "assets/kart/production/meshy_feedback/nala_comet_lod2.res",
-					"sha256": "d8bf8b57314d66eb8070f130898a32a673d6bca5d22d6d5f9633ea16587338a0",
+					"sha256": "f0dbe2366f9944d58e7877466f6748ffdbc1afe37e9e249955a7be976dfedc96",
 					"triangles": 252
 				}
 			],
@@ -208,21 +216,21 @@
 					"lod": 0,
 					"mount_count": 3,
 					"path": "assets/kart/production/meshy_feedback/noa_tide_lod0.res",
-					"sha256": "a0572c3255800151f1682589ff38a92583ba6d528bdd26deca42b19548bfb7da",
+					"sha256": "6f32bae20d2a2a1991b9cb9245296e1f1e67a318e982e00809950aa909237b03",
 					"triangles": 132
 				},
 				{
 					"lod": 1,
 					"mount_count": 3,
 					"path": "assets/kart/production/meshy_feedback/noa_tide_lod1.res",
-					"sha256": "f374215409f3c0a281cc9e51a4eb6b88254b74c38e6d81e2214f510de31ba555",
+					"sha256": "d9736142f1d29b8fb810095b81eb413f9409d14b9731aafae83fb273429284a8",
 					"triangles": 113
 				},
 				{
 					"lod": 2,
 					"mount_count": 3,
 					"path": "assets/kart/production/meshy_feedback/noa_tide_lod2.res",
-					"sha256": "d08ad8053c288f46974ffe58e93c5b0195a84df00b960d92c0e07f2c5dbc9842",
+					"sha256": "c3beda17372dd9a3de64975c7d43fffd2e2f4cf8f72593007638ac9a1bc342e2",
 					"triangles": 112
 				}
 			],
@@ -243,21 +251,21 @@
 					"lod": 0,
 					"mount_count": 2,
 					"path": "assets/kart/production/meshy_feedback/iva_aurora_lod0.res",
-					"sha256": "f4bd83326bbd689f72c1c600cf244e54ecc9d50879062804a86ad1b8cbbf4555",
+					"sha256": "53f6bd0bcdd0443910510eb9467ee63ee81a12160c76ea26f3e26bd98651cf78",
 					"triangles": 79
 				},
 				{
 					"lod": 1,
 					"mount_count": 2,
 					"path": "assets/kart/production/meshy_feedback/iva_aurora_lod1.res",
-					"sha256": "153bf1e0a523910defadd79dbb26528a226fb1b85b42c1e05569a2d4a435680c",
+					"sha256": "ee7b50967a359187a0c24ca63c4329fbf8eb3c82e2a844cbaf1357ad7d15b64c",
 					"triangles": 64
 				},
 				{
 					"lod": 2,
 					"mount_count": 2,
 					"path": "assets/kart/production/meshy_feedback/iva_aurora_lod2.res",
-					"sha256": "9f995669d8d2f68bfd5ed887f9c808c344fe0fb26056010f6bbc24af606e3e31",
+					"sha256": "3a936cf8a83af806e87f92638423a8aa8e92922618ef2e5237ccfd235bd53134",
 					"triangles": 59
 				}
 			],
@@ -278,21 +286,21 @@
 					"lod": 0,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/turbo_lod0.res",
-					"sha256": "7a11ac76537b4d24c4ab13bea85f0e61ac84b80e39ee833492e614d5dac0d123",
+					"sha256": "bc4ecd34419abcc4fa0346e73c3138d28d4683b6fcb8da589714770178e8fe11",
 					"triangles": 724
 				},
 				{
 					"lod": 1,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/turbo_lod1.res",
-					"sha256": "f45141b97c199605bcb7251d99411fefd09fd41e4d124594ffcfe33babe218ce",
+					"sha256": "c16e04c8aaba0a75c5ee08a0f36af5f497bd3956cadf3984e89cf43351c36eaf",
 					"triangles": 574
 				},
 				{
 					"lod": 2,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/turbo_lod2.res",
-					"sha256": "b21affe52ac6568f992ee89600a74b284f72d73d2b5fceb08f3ce09107d485aa",
+					"sha256": "2b1786c415b1a9ea55c459254edd3dce07af3993ff3898c2b9ee7a7b09e4d39e",
 					"triangles": 463
 				}
 			],
@@ -313,21 +321,21 @@
 					"lod": 0,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/zuri_volt_lod0.res",
-					"sha256": "32e1764d4105ea2ebe5a111eeada7fb6a14e87068ddcaa8dc67a0a52c0d07aea",
+					"sha256": "b6ed3fb0ccaff8e985481f1f40d4056b672876a7fe6ef56d5916bcfb03a4448f",
 					"triangles": 164
 				},
 				{
 					"lod": 1,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/zuri_volt_lod1.res",
-					"sha256": "7285736ef4348a8af0ba5d0cdc700784ea18f3b61c5bfb7b416cb06080fe3eca",
+					"sha256": "6bd555c46ad7e7913d0880306277dbafe7ba75817c2472f7ecabade2d12f3635",
 					"triangles": 133
 				},
 				{
 					"lod": 2,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/zuri_volt_lod2.res",
-					"sha256": "08736a1f9986536f98f8f51ed7c152ec6ed44eca825b50ee5f02a3e260faade3",
+					"sha256": "29d865c0cf5d5f634acb721ebf1107e385c87f86c25c6543cd5c238fa35a7649",
 					"triangles": 135
 				}
 			],
@@ -348,21 +356,21 @@
 					"lod": 0,
 					"mount_count": 2,
 					"path": "assets/kart/production/meshy_feedback/blitz_lod0.res",
-					"sha256": "bae173629c894b2135e8e365e35b207976b7c42fd559ab762c753303fb06944a",
+					"sha256": "5bcb8b889ce8eedd7ad552f665c600be7e57c1f8f8f2e0b267dee0e0bb25821f",
 					"triangles": 49
 				},
 				{
 					"lod": 1,
 					"mount_count": 2,
 					"path": "assets/kart/production/meshy_feedback/blitz_lod1.res",
-					"sha256": "52d7dda07230ae705128cea6fc9540fc570bfcbf99dda295039d6a3643706cfd",
+					"sha256": "6d7fe275ec0b3226866de4d63b280dc9952bedb6f67c81353297fcc117399280",
 					"triangles": 48
 				},
 				{
 					"lod": 2,
 					"mount_count": 2,
 					"path": "assets/kart/production/meshy_feedback/blitz_lod2.res",
-					"sha256": "4f490abf9b06aaa3b21ee300d9885d296fc2f2dcef2f2cf39baedd5643329209",
+					"sha256": "72c1290332d10679c900a199f55e084ac9844cf61470131a3060111669d7548f",
 					"triangles": 48
 				}
 			],
@@ -383,21 +391,21 @@
 					"lod": 0,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/terra_lod0.res",
-					"sha256": "eb48216eb9acf307bb6d5717b8a31ebcf9a54662eb0095f8fbe33ef04c024095",
+					"sha256": "0e488536ea702dfcd021b7870f344d690d9e6f7c848b328efade55feddac6143",
 					"triangles": 151
 				},
 				{
 					"lod": 1,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/terra_lod1.res",
-					"sha256": "5ff9ebc3f83ca85f157d0f5d4ca5db3c6b22af6c49fd69a4d97d03c844a8dd40",
+					"sha256": "dd434b421224d07eee9f10f284d47737dec49fffdf2e848d3785ea000ca77e5e",
 					"triangles": 132
 				},
 				{
 					"lod": 2,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/terra_lod2.res",
-					"sha256": "bcc7c7afeb5c9b1f2f4b1dadbcbb887383f5acec7cfb163874529de51746bfb1",
+					"sha256": "221daf94e9f5e981a79dac349adce00720c95c76963d61932d417798816123d5",
 					"triangles": 128
 				}
 			],
@@ -418,21 +426,21 @@
 					"lod": 0,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/koloss_lod0.res",
-					"sha256": "2fdaa618846c1b6d01d207a35581660f4532cf78121cc2ed5280d8f07550b50a",
+					"sha256": "db33f46468f12e41c732844473c081e351cdfe95af897de136090cdf47b98be2",
 					"triangles": 128
 				},
 				{
 					"lod": 1,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/koloss_lod1.res",
-					"sha256": "f61bce4fc742e5fd3ee5628207818b52cbd239897b5d5a624d9b0f73dccf5407",
+					"sha256": "8c3ae05123ee88a7ab9f8a2f522ab67ca43b686d94c7c1809d22bd6be3904504",
 					"triangles": 112
 				},
 				{
 					"lod": 2,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/koloss_lod2.res",
-					"sha256": "1c412e5110db9562001dadeeab180786ea8d9c007c2864a92d788de3bf051575",
+					"sha256": "8ff59d6b94ebadfc1246933e8f3f26fd854c6cf19ed097bb282eb0f713146854",
 					"triangles": 106
 				}
 			],
@@ -453,21 +461,21 @@
 					"lod": 0,
 					"mount_count": 6,
 					"path": "assets/kart/production/meshy_feedback/phantom_lod0.res",
-					"sha256": "a6faf3bdcbef571d441a7f5a3d525d2f0e216d8e990393f81cb726a60cf6bb29",
+					"sha256": "32bc2a8c19ecefc37e6ccf736c3028ef6a21a9db6871e30b248bccfb5f9429cc",
 					"triangles": 1490
 				},
 				{
 					"lod": 1,
 					"mount_count": 6,
 					"path": "assets/kart/production/meshy_feedback/phantom_lod1.res",
-					"sha256": "16f7cfc36ceeb2f37e1592783d9e8a1e51709e671af08e9c58291a0ced24bb5f",
+					"sha256": "8cc2cb54f9bdc31c822ea509487d3d386a97dea5d5fe5c8123abe06baaed9a94",
 					"triangles": 1293
 				},
 				{
 					"lod": 2,
 					"mount_count": 6,
 					"path": "assets/kart/production/meshy_feedback/phantom_lod2.res",
-					"sha256": "b78087955138067ab84f547453d902f0598d57a513f8c0bd5b2013c7ecd71828",
+					"sha256": "600747fcb226be9db38bdcfadd7298d9c1c60f8c6482f31e9d8f5ebab104d483",
 					"triangles": 1215
 				}
 			],
@@ -488,21 +496,21 @@
 					"lod": 0,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/stella_lod0.res",
-					"sha256": "4008737d7b95e576ccb5b0127a423c76ed0a347ec4ed70dca5f32f85199bb723",
+					"sha256": "d62b41b3d03d4d4c85b913e3d2178b99534728e98d8649eceae604a41808adc4",
 					"triangles": 229
 				},
 				{
 					"lod": 1,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/stella_lod1.res",
-					"sha256": "dfaaa7dfb55844af2d2017647ca85cdfb8b92977fed6f126fd633179e8f50821",
+					"sha256": "f212f4f18ee46f8724b82c7538865b01a94ccbf6be28f1147d85e8204534e03f",
 					"triangles": 197
 				},
 				{
 					"lod": 2,
 					"mount_count": 4,
 					"path": "assets/kart/production/meshy_feedback/stella_lod2.res",
-					"sha256": "204c94d60c655f3f9d80a8aee192721ac5169d7ee000702cae540dc7c1b0f85c",
+					"sha256": "658af981051cefa43504703b2eeb8d138934a5d41889554a2a897dd335fd3d06",
 					"triangles": 178
 				}
 			],
