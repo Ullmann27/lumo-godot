@@ -1,0 +1,247 @@
+name: LUMO Kart Apex and Tiefenrausch source acceptance
+
+on:
+  push:
+    branches: [feature/apex-tiefenrausch-20261129, feature/apex-tiefenrausch-qa-20261129]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lumo-kart-reference-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  driver-scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.scope.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Determine whether the exact driver fixture changed
+        id: scope
+        run: python3 tools/quality_refresh/driver_change_scope.py
+      - name: Preserve scheduling provenance without claiming driver acceptance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-REFERENCE-DRIVER-SCOPE-${{ github.run_id }}
+          path: quality-proof/driver-scope.json
+          retention-days: 30
+          if-no-files-found: error
+
+  mechanics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare pinned engine
+        run: bash tools/quality_refresh/setup_ci.sh
+      - name: Import complete source and verify reference mechanics
+        run: |
+          python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
+            --output quality-proof/mechanics --import-project --timeout 900 \
+            --case 'kart_reference_quality_regression.gd:[ReferenceQuality] PASS' \
+            --case 'kart_reference_course_contract.gd:REFERENCE_COURSE_CONTRACT' \
+            --case 'kart_reference_rival_regression.gd:[ReferenceRivals] PASS' \
+            --case 'kart_lumo_tail_motion_regression.gd:[LumoTailMotion] PASS' \
+            --case 'kart_track_contract.gd:[TrackContract] tiefenrausch' \
+            --case 'kart_sonnenhafen_obstruction_regression.gd:[RoadObstruction] PASS' \
+            --case 'kart_surface_grip_regression.gd:KART_SURFACE_GRIP_OK' \
+            --case 'kart_chase_follow_regression.gd:[KartChaseFollow]' \
+            --case 'kart_reference_lighting_regression.gd:REFERENCE_LIGHTING_REGRESSION' \
+            --case 'kart_record_revision_regression.gd:[KartRecordRevisions] PASS' \
+            --case 'kart_harbor_route_regression.gd:[KartHarborRoutes]'
+      - name: Verify full mine race with repeated adverse frame times
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-hitches-user
+        run: |
+          set -euo pipefail
+          mkdir -p quality-proof/mine-hitches
+          python3 tools/run_godot_probe.py --timeout 900 --required '[ReferenceRuntime] PASS' \
+            --log quality-proof/mine-hitches.log -- \
+            godot --headless --path . --audio-driver Dummy --single-threaded-scene \
+            --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+            --part=tiefenrausch_hitches "--capture=$GITHUB_WORKSPACE/quality-proof/mine-hitches"
+      - name: Render success and intentional failure states
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-states-user
+        run: |
+          set -euo pipefail
+          mkdir -p quality-proof/states
+          python3 tools/run_godot_probe.py --timeout 1500 --required '[ReferenceRuntime] PASS' \
+            --log quality-proof/states.log -- \
+            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene --resolution 1280x720 \
+            --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+            --part=states "--capture=$GITHUB_WORKSPACE/quality-proof/states"
+      - name: Encode available state clips even when a gameplay assertion failed
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          import sys
+          failures = []
+          metadata_files = sorted(Path('quality-proof/states/clips').glob('*/video.json'))
+          for metadata in metadata_files:
+              frames = metadata.parent
+              output = frames.parent / (frames.name + '.mp4')
+              completed = subprocess.run([
+                  sys.executable, 'tools/quality_refresh/encode_capture_video.py',
+                  '--frames', str(frames), '--output', str(output), '--remove-frames',
+              ])
+              if completed.returncode:
+                  failures.append(frames.name)
+          print({'state_clips_found': len(metadata_files), 'encoding_failures': failures,
+                 'scope': 'Actual deterministic 15 fps capture, not device FPS or gameplay acceptance'})
+          raise SystemExit(1 if failures else 0)
+          PY
+      - name: Preserve exact mechanical evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-REFERENCE-MECHANICS-${{ github.run_id }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error
+
+  newcourses:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        course: [apex_lagune, tiefenrausch]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare pinned engine and software display
+        run: bash tools/quality_refresh/setup_ci.sh
+      - name: Import exact candidate
+        run: |
+          python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
+            --output quality-proof/import --import-project --timeout 900
+      - name: Drive complete reference course with real renderer
+        env:
+          LUMO_COURSE: ${{ matrix.course }}
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-race-user
+        run: |
+          set -euo pipefail
+          mkdir -p quality-proof/captures quality-proof/video
+          python3 tools/run_godot_probe.py --timeout 2400 --required '[ReferenceRuntime] PASS' \
+            --log quality-proof/race.log -- \
+            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene --resolution 1280x720 \
+            --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+            "--part=$LUMO_COURSE" "--capture=$GITHUB_WORKSPACE/quality-proof/captures" \
+            "--video=$GITHUB_WORKSPACE/quality-proof/video"
+          test -n "$(find quality-proof/captures -type f -name '*.png' -print -quit)"
+      - name: Encode continuous runtime captures and verify video provenance
+        env:
+          LUMO_COURSE: ${{ matrix.course }}
+        run: |
+          python3 tools/quality_refresh/encode_capture_video.py \
+            --frames quality-proof/video \
+            --output "quality-proof/$LUMO_COURSE.mp4" --remove-frames
+      - name: Preserve complete race and frame evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-REFERENCE-${{ matrix.course }}-${{ github.run_id }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error
+
+  legacy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare pinned engine and software display
+        run: bash tools/quality_refresh/setup_ci.sh
+      - name: Import exact candidate
+        run: |
+          python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
+            --output quality-proof/import --import-project --timeout 900
+      - name: Verify each existing track through actual runtime
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-legacy-user
+        run: |
+          set -euo pipefail
+          mkdir -p quality-proof/legacy
+          python3 tools/run_godot_probe.py --timeout 2400 --required '[ReferenceRuntime] PASS' \
+            --log quality-proof/legacy.log -- \
+            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene --resolution 1280x720 \
+            --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
+            --part=legacy "--capture=$GITHUB_WORKSPACE/quality-proof/legacy"
+      - name: Preserve per-track legacy evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-REFERENCE-LEGACY-${{ github.run_id }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error
+
+  driver:
+    needs: driver-scope
+    if: needs.driver-scope.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LUMO_INSTALL_BLENDER: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare pinned engine and geometric analysis
+        run: bash tools/quality_refresh/setup_ci.sh
+      - name: Import exact candidate
+        run: |
+          python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
+            --output quality-proof/import --import-project --timeout 900
+      - name: Capture evaluated Lumo skin across actual fleet and poses
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-driver-user
+        run: |
+          python3 tools/run_godot_probe.py --timeout 1500 --required '[TailFleet] CAPTURE PASS' \
+            --log quality-proof/tail-capture.log -- \
+            godot --headless --single-threaded-scene --path . \
+            --script res://scripts/tests/kart_tail_fleet_capture.gd -- \
+            "--output=$GITHUB_WORKSPACE/quality-proof/tail"
+      - name: Check actual visible surfaces with Blender BVH
+        run: |
+          set -euo pipefail
+          blender -b -t 1 --python-exit-code 1 \
+            --python tools/lumo_kart_art/review/test_tail_fleet_geometry.py \
+            > quality-proof/tail-bvh-selftest.log 2>&1
+          blender -b -t 1 --python-exit-code 1 \
+            --python tools/lumo_kart_art/review/verify_tail_fleet.py -- \
+            --samples "$GITHUB_WORKSPACE/quality-proof/tail" \
+            --output "$GITHUB_WORKSPACE/quality-proof/tail/report.json" \
+            > quality-proof/tail-bvh.log 2>&1
+      - name: Preserve complete fleet evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-REFERENCE-DRIVER-${{ github.run_id }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error

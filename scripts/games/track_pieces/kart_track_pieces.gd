@@ -19,6 +19,7 @@ extends RefCounted
 
 const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const ACTION = preload("res://scripts/games/kart_action_course.gd")
+const SURFACES = preload("res://scripts/games/kart_road_surfaces.gd")
 const MARKER_ROOT: String = "TrackPieceMarkers"
 const MARKER_PREFIX: String = "PieceMarker_"
 const META_KEY: String = "track_piece_markers"
@@ -41,8 +42,8 @@ const CLEARANCE: float = 14.0
 ## Lava: speed is pulled towards this share of the entry speed (no stop).
 const LAVA_SPEED_SHARE: float = 0.62
 const LAVA_DECELERATION: float = 9.0
-## Ice: share of the new velocity direction adopted per tick (rest slides on).
-const ICE_GRIP: float = 0.18
+## Ice contact is integrated by the common vehicle step in seconds.
+const ICE_GRIP: float = SURFACES.ICE_GRIP_FACTOR
 const LAVA_COLOR: Color = Color("ff5a1f")
 const ICE_COLOR: Color = Color("9fe8ff")
 const WARN_YELLOW: Color = Color("ffd23a")
@@ -76,19 +77,23 @@ static func plan(world, node_markers: Array) -> Array:
 	var markers: Array = node_markers.duplicate()
 	markers.append_array(world.definition.get("track_pieces", []))
 	markers.append_array(world.get_meta(META_KEY, []))
+	markers.append_array(SURFACES.authored_markers(world))
 	var pieces: Array = []
-	var blocked: Array = blocked_ranges(world)
+	var blocked: Array = blocked_ranges(world, false)
 	for marker in markers:
 		var piece: Dictionary = resolve(world, marker)
 		if piece.is_empty():
 			continue
-		var span := Vector2(float(piece.start) - WARNING_LEAD_M, float(piece.end))
+		var span := Vector2(float(piece.start) - warning_lead_m(piece), float(piece.end))
 		var conflict: bool = false
+		var conflicting_range := Vector2.ZERO
 		for range_value in blocked:
 			if span.x < range_value.y and span.y > range_value.x:
 				conflict = true
+				conflicting_range = range_value
+				break
 		if conflict:
-			push_warning("[TrackPieces] %s at %.0f m overlaps another element; skipped" % [piece.type, piece.start])
+			push_warning("[TrackPieces] %s at %.0f m overlaps reserved %.0f–%.0f m; skipped" % [piece.type, piece.start, conflicting_range.x, conflicting_range.y])
 			continue
 		blocked.append(span)
 		pieces.append(piece)
@@ -121,11 +126,20 @@ static func resolve(world, marker: Dictionary) -> Dictionary:
 			params.open_width = maxf(MIN_OPEN_WIDTH, float(params.open_width))
 			piece.end = start + float(params.length)
 		"hazard_zone":
-			var limit: float = float(world.road_width) * MAX_ZONE_WIDTH_SHARE
-			params.width = minf(float(params.width), limit)
+			var limit: float = minf(float(world.road_width) * MAX_ZONE_WIDTH_SHARE,
+				float(world.road_width) - MIN_OPEN_WIDTH)
+			if limit <= 0.0:
+				push_warning("[TrackPieces] hazard zone has no safe passing lane; skipped")
+				return {}
+			params.width = clampf(float(params.width), 0.2, limit)
 			var half_road: float = float(world.road_width) * 0.5
 			var half: float = float(params.width) * 0.5
 			piece.lane = clampf(piece.lane, -half_road + half, half_road - half)
+			# One contiguous lane, rather than two unusably thin strips.
+			var left_open: float = float(piece.lane) - half + half_road
+			var right_open: float = half_road - float(piece.lane) - half
+			if maxf(left_open, right_open) < MIN_OPEN_WIDTH:
+				piece.lane = (1.0 if float(piece.lane) >= 0.0 else -1.0) * (half_road - half)
 			piece.end = start + float(params.length)
 	return piece
 
@@ -160,31 +174,35 @@ static func _gap_kicker(world, start: float, params: Dictionary) -> Dictionary:
 
 ## Every range a new piece must avoid (start/finish, tunnel, jump, loop,
 ## action-course elements and already planned pieces incl. warning lead).
-static func blocked_ranges(world) -> Array:
+static func blocked_ranges(world, include_authored_surfaces: bool = true) -> Array:
 	var blocked: Array = ACTION._blocked_ranges(world, float(world.length))
+	if include_authored_surfaces:
+		blocked.append_array(SURFACES.reserved_ranges(world))
 	for kicker in world.action.get("kickers", []):
-		blocked.append(Vector2(float(kicker.start) - WARNING_LEAD_M, float(kicker.take_off) + 34.0))
+		blocked.append(Vector2(float(kicker.start) - WARNING_LEAD_M,
+			float(kicker.get("landing_road_end", float(kicker.take_off) + 75.0))))
 	for key in ["pads", "dives", "edges"]:
 		for entry in world.action.get(key, []):
 			blocked.append(Vector2(float(entry.start), float(entry.end)))
 	for gate in world.action.get("gates", []):
 		blocked.append(Vector2(float(gate.distance) - 8.0, float(gate.distance) + 8.0))
 	for piece in pieces_of(world):
-		blocked.append(Vector2(float(piece.start) - WARNING_LEAD_M, float(piece.end)))
+		blocked.append(Vector2(float(piece.start) - warning_lead_m(piece), float(piece.end)))
 	return blocked
 
 
 ## First free start at or after wish (2 m steps) for a piece of this span
 ## (warning lead included); -1 when the lap has no room. Helps marker authors.
-static func free_distance(world, wish: float, span: float, avoid: Array = []) -> float:
+static func free_distance(world, wish: float, span: float, avoid: Array = [], warning_lead: float = -1.0) -> float:
 	var blocked: Array = blocked_ranges(world)
 	blocked.append_array(avoid)
 	var length: float = float(world.length)
-	var start: float = maxf(wish, WARNING_LEAD_M + 40.0)
+	var lead: float = warning_lead_m({}) if warning_lead < 0.0 else maxf(WARNING_LEAD_M, warning_lead)
+	var start: float = maxf(wish, lead + 40.0)
 	while start + span < length - 40.0:
 		var free: bool = true
 		for range_value in blocked:
-			if start - WARNING_LEAD_M < range_value.y + CLEARANCE and start + span > range_value.x - CLEARANCE:
+			if start - lead < range_value.y + CLEARANCE and start + span > range_value.x - CLEARANCE:
 				free = false
 				break
 		if free:
@@ -226,7 +244,7 @@ static func zone_at(world, distance: float, lateral: float) -> Dictionary:
 	return {}
 
 
-## Player effect per physics step; called by the race after its own events.
+## Player feedback per physics step; ice physics is shared through SURFACES.
 ## Returns the active zone kind ("" outside zones) for HUD/tests.
 static func race_tick(game, delta: float) -> String:
 	if not is_instance_valid(game.world) or game.airborne:
@@ -234,7 +252,6 @@ static func race_tick(game, delta: float) -> String:
 	var at: float = fposmod(game.previous_road_distance, game.track_length)
 	var zone: Dictionary = zone_at(game.world, at, game.lane)
 	var kind: String = str(zone.get("params", {}).get("kind", "")) if not zone.is_empty() else ""
-	var previous: Vector3 = game.get_meta(&"track_piece_velocity", game.physical_velocity)
 	match kind:
 		"lava":
 			if game.shield_time <= 0.0:
@@ -247,14 +264,20 @@ static func race_tick(game, delta: float) -> String:
 				game.speed = minf(game.speed, limit)
 				game.message.text = "Heiße Lava! Fahr auf den hellen Weg."
 		"ice":
-			var target: Vector3 = game.physical_velocity
-			game.physical_velocity = previous.lerp(target, ICE_GRIP).limit_length(target.length())
 			game.message.text = "Rutschiges Eis! Sanft lenken."
 	if kind != "lava":
 		game.set_meta(&"track_piece_entry_speed", game.speed)
 		game.set_meta(&"track_piece_lava_limit", game.speed)
-	game.set_meta(&"track_piece_velocity", game.physical_velocity)
 	return kind
+
+
+## A warning is located by time to contact at the authored approach speed.
+## The same full approach is reserved during planning. A warning must not be
+## placed in the previous jump's airborne or landing corridor.
+static func warning_lead_m(piece: Dictionary) -> float:
+	var params: Dictionary = piece.get("params", {})
+	var speed: float = maxf(20.0, float(params.get("warning_speed_mps", 55.0)))
+	return maxf(WARNING_LEAD_M, float(params.get("warning_lead_m", speed * 1.6)))
 
 
 ## Geometry and warning signals for every planned piece.
@@ -262,7 +285,7 @@ static func build(world) -> void:
 	for piece in pieces_of(world):
 		match piece.type:
 			"gap_ramp":
-				_warning_sign(world, float(piece.start) - WARNING_LEAD_M, "SPRUNG!\nTempo halten", Color("41dcff"))
+				_warning_sign(world, float(piece.start) - warning_lead_m(piece), "SPRUNG!\nTempo halten", Color("41dcff"))
 			"narrow":
 				_build_narrow(world, piece)
 			"hazard_zone":
@@ -294,7 +317,7 @@ static func _build_narrow(world, piece: Dictionary) -> void:
 		for side in [-1.0, 1.0]:
 			var tilted: Basis = basis.rotated(basis.y, -side * 0.6)
 			world._prop("box", world.position_at(d, side * 3.6) + basis.y * 0.03, Vector3(0.32, 0.03, 1.6), WARN_YELLOW, tilted, true)
-	_warning_sign(world, start - WARNING_LEAD_M, "ENGSTELLE\nMitte halten", WARN_YELLOW)
+	_warning_sign(world, start - warning_lead_m(piece), "ENGSTELLE\nMitte halten", WARN_YELLOW)
 
 
 static func _build_zone(world, piece: Dictionary) -> void:
@@ -341,7 +364,18 @@ static func _build_zone(world, piece: Dictionary) -> void:
 			world._prop("box", world.position_at(along, lane + side * (half + 0.12)) + basis.y * 0.04, Vector3(0.24, 0.06, 1.0), stripe, basis, true)
 		along += 1.0
 		index += 1
-	_warning_sign(world, float(piece.start) - WARNING_LEAD_M, "LAVA!\nAusweichen" if lava else "EIS!\nSanft lenken", color)
+	var warning: String = str(piece.params.get("warning_text", "LAVA!\nAusweichen" if lava else "EIS!\nSanft lenken"))
+	_warning_sign(world, float(piece.start) - warning_lead_m(piece), warning, color)
+	if bool(piece.params.get("authored_surface", false)):
+		_warning_sign(world, float(piece.start) - WARNING_LEAD_M, warning, color)
+		# Repeated cyan road arrows mark the broad dry route before the ice.
+		for arrow_index in range(4):
+			var d: float = float(piece.start) - 44.0 + float(arrow_index) * 10.0
+			var basis: Basis = world.frame(d)
+			var safe: float = float(piece.params.safe_lane)
+			for side in [-1.0, 1.0]:
+				world._prop("box", world.position_at(d, safe + side * 0.35) + basis.y * 0.04,
+					Vector3(0.16, 0.035, 1.1), Color("39dfe9"), basis.rotated(basis.y, -side * 0.7), true)
 
 
 static func _warning_sign(world, distance: float, text: String, color: Color) -> void:

@@ -17,8 +17,14 @@ const TOE_LIFT := 0.25
 const SOLE_CLEARANCE := 0.003
 const SEAT_CLEARANCE := 0.008
 const MAX_SEAT_CORRECTION := 0.18
+const TAIL_MOTION = preload("res://scripts/games/kart_lumo_tail_motion.gd")
 var kart: Node3D
 var skeleton: Skeleton3D
+var tail_motion: RefCounted = TAIL_MOTION.new()
+var _adapter: Node3D
+var _sprung_body: Node3D
+var _body_frame := Transform3D.IDENTITY
+var _pedal_up := Vector3.UP
 var maximum_foot_error := 0.0
 var seat_contact_error := INF
 var seat_contact_verified := false
@@ -43,6 +49,7 @@ func bind_visual(vehicle: Node3D, adapter) -> bool:
 	if not is_instance_valid(vehicle.get("production_vehicle")) or adapter == null:
 		return false
 	kart = vehicle
+	_adapter = adapter
 	skeleton = adapter.actor.skeleton
 	if skeleton == null or skeleton.get_bone_count() != 65:
 		return false
@@ -119,6 +126,10 @@ func bind_visual(vehicle: Node3D, adapter) -> bool:
 		foot_targets.append(support + Vector3.UP * SOLE_CLEARANCE - contact)
 	_fit_sole_height()
 	_capture_sole_contacts()
+	if vehicle.production_vehicle.has_method("sprung_node"):
+		_sprung_body = vehicle.production_vehicle.sprung_node() as Node3D
+		if is_instance_valid(_sprung_body):
+			_body_frame = kart.global_transform.affine_inverse() * _sprung_body.global_transform
 	return true
 
 
@@ -202,10 +213,10 @@ func _fit_sole_height() -> void:
 			var points := _foot_vertices("L" if side == 0 else "R", Transform3D.IDENTITY)
 			var lowest := INF
 			for point in points:
-				lowest = minf(lowest, point.y)
-			var correction := support_points[side].y + SOLE_CLEARANCE - lowest
+				lowest = minf(lowest, point.dot(_pedal_up))
+			var correction := support_points[side].dot(_pedal_up) + SOLE_CLEARANCE - lowest
 			error = maxf(error, absf(correction))
-			foot_targets[side].y += correction
+			foot_targets[side] += _pedal_up * correction
 		if error < 0.00005:
 			break
 	advance_tick()
@@ -314,7 +325,7 @@ func _sole_height(side: int) -> float:
 	var to_kart := kart.global_transform.affine_inverse() * skeleton.global_transform
 	var lowest := INF
 	for record in _sole_samples[side]:
-		lowest = minf(lowest, (to_kart * _skin_point(record)).y)
+		lowest = minf(lowest, (to_kart * _skin_point(record)).dot(_pedal_up))
 	return lowest
 
 
@@ -322,9 +333,13 @@ func is_usable() -> bool:
 	return is_instance_valid(skeleton) and _legs.size() == 2 and foot_targets.size() == 2
 
 
-func advance_tick() -> void:
+func advance_tick(delta: float = 0.0) -> void:
 	if not is_usable():
 		return
+	if delta > 0.0 and is_instance_valid(_adapter):
+		tail_motion.advance(delta, float(kart.get("motion_speed")), float(kart.get("motion_steer")),
+			bool(kart.get("motion_drift")), bool(kart.get("motion_boost")), bool(kart.get("driver_airborne")),
+			float(_adapter.get("landing_amount")), float(_adapter.get("hit_amount")), bool(kart.get("reduced_motion")))
 	_solve_pose()
 	_apply_tail_clearance()
 	if _sole_samples[0].is_empty() or _sole_samples[1].is_empty():
@@ -336,39 +351,72 @@ func advance_tick() -> void:
 		_read_skin_poses()
 		var largest_error := 0.0
 		for side in range(2):
-			var correction := support_points[side].y + SOLE_CLEARANCE - _sole_height(side)
+			var correction := support_points[side].dot(_pedal_up) + SOLE_CLEARANCE - _sole_height(side)
 			largest_error = maxf(largest_error, absf(correction))
-			foot_targets[side].y += correction
+			foot_targets[side] += _pedal_up * correction
 		if largest_error < 0.00005:
 			break
 		_solve_pose()
 
 
 func prepare_animation_frame() -> void:
-	if not _tail_applied or not is_instance_valid(skeleton):
+	if not is_instance_valid(skeleton):
 		return
 	# Remove only our previous correction before the source clip is sampled.
 	# An external clip change may already have replaced this bone; preserve it.
-	for index in range(_tail_bones.size()):
-		var current := skeleton.get_bone_pose_rotation(_tail_bones[index])
-		if current.is_equal_approx(_applied_tail_rotations[index]):
-			skeleton.set_bone_pose_rotation(_tail_bones[index], _sampled_tail_rotations[index])
+	if _tail_applied:
+		for index in range(_tail_bones.size()):
+			var current := skeleton.get_bone_pose_rotation(_tail_bones[index])
+			if current.is_equal_approx(_applied_tail_rotations[index]):
+				skeleton.set_bone_pose_rotation(_tail_bones[index], _sampled_tail_rotations[index])
 	skeleton.force_update_all_bone_transforms()
 	_tail_applied = false
+	_follow_sprung_seat()
+
+
+func _follow_sprung_seat() -> void:
+	if not is_instance_valid(_sprung_body) or not is_instance_valid(_adapter):
+		return
+	var current: Transform3D = kart.global_transform.affine_inverse() * _sprung_body.global_transform
+	var change: Transform3D = current * _body_frame.affine_inverse()
+	_body_frame = current
+	if change.is_equal_approx(Transform3D.IDENTITY):
+		return
+	# Follow the real sprung seat and pedals, including shell roll and heave.
+	# The unchanged animation adapter then solves hands against the live wheel.
+	_adapter.transform = change * _adapter.transform
+	var rotation: Basis = change.basis.orthonormalized()
+	_pedal_up = (rotation * _pedal_up).normalized()
+	for side: int in range(2):
+		support_points[side] = change * support_points[side]
+		foot_targets[side] = change * foot_targets[side]
+		_knee_poles[side] = change * _knee_poles[side]
+		_foot_bases[side] = rotation * _foot_bases[side]
+
+
+func sole_support_error() -> float:
+	if not is_usable() or _sole_samples[0].is_empty() or _sole_samples[1].is_empty():
+		return INF
+	_read_skin_poses()
+	return maxf(absf(_sole_height(0) - support_points[0].dot(_pedal_up) - SOLE_CLEARANCE),
+		absf(_sole_height(1) - support_points[1].dot(_pedal_up) - SOLE_CLEARANCE))
 
 
 func _apply_tail_clearance() -> void:
 	if _tail_applied or _tail_bones.is_empty():
 		return
 	var skeleton_frame := skeleton.global_basis.get_rotation_quaternion()
-	var kart_frame := kart.global_basis.get_rotation_quaternion()
+	var kart_frame := _adapter.global_basis.get_rotation_quaternion() if is_instance_valid(_adapter) else kart.global_basis.get_rotation_quaternion()
 	# Keep the first section behind the rump, then lift the next section over
 	# the seat. Original lengths, downstream joints and live clip motion stay.
 	for index in range(_tail_bones.size()):
 		var bone := _tail_bones[index]
 		_sampled_tail_rotations[index] = skeleton.get_bone_pose_rotation(bone)
 		var original := skeleton.get_bone_global_pose(bone).basis.get_rotation_quaternion()
-		var tilt := Quaternion(Vector3.UP, deg_to_rad(TAIL_YAWS[index])) * Quaternion(Vector3.RIGHT, deg_to_rad(TAIL_PITCHES[index]))
+		# Keep the anatomically attached root fixed; bounded secondary response
+		# begins at the next joint, above the physical gap behind the seat.
+		var secondary: Vector2 = tail_motion.angles if index == 1 else Vector2.ZERO
+		var tilt := Quaternion(Vector3.UP, deg_to_rad(TAIL_YAWS[index]) + secondary.x) * Quaternion(Vector3.RIGHT, deg_to_rad(TAIL_PITCHES[index]) + secondary.y)
 		var delta := skeleton_frame.inverse() * kart_frame * tilt * kart_frame.inverse() * skeleton_frame
 		_set_global_rotation(bone, (delta * original).normalized())
 		_applied_tail_rotations[index] = skeleton.get_bone_pose_rotation(bone)

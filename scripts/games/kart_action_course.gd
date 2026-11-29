@@ -238,7 +238,7 @@ static func kicker_pitch(course: Dictionary, distance: float) -> float:
 
 ## Die Schanze, deren Absprungkante zwischen zwei Fahrschritten überquert wurde.
 static func kicker_crossed(course: Dictionary, previous: float, current: float) -> Dictionary:
-	if current <= previous or current - previous > MAX_CROSSING_STEP:
+	if current <= previous or current - previous > float(course.get("max_crossing_step", MAX_CROSSING_STEP)):
 		return {}
 	for kicker in course.get("kickers", []):
 		var edge: float = float(kicker.take_off)
@@ -271,7 +271,7 @@ static func pad_at(course: Dictionary, distance: float, lateral: float) -> int:
 ## Tore, deren Linie zwischen zwei Fahrschritten vorwärts überquert wurde.
 static func gates_crossed(course: Dictionary, previous: float, current: float) -> Array:
 	var crossed: Array = []
-	if current <= previous or current - previous > MAX_CROSSING_STEP:
+	if current <= previous or current - previous > float(course.get("max_crossing_step", MAX_CROSSING_STEP)):
 		return crossed
 	for gate in course.get("gates", []):
 		var line: float = float(gate.distance)

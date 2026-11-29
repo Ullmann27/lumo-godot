@@ -1,0 +1,14 @@
+{
+  "checks": 3993,
+  "device_measured": false,
+  "engine": "4.6.3-stable (official)",
+  "failures": [],
+  "passed": true,
+  "scope": "Pinned Godot source-only mathematical regression, including swept loop entry. Does not prove actual scene traversal or graphical quality.",
+  "source_sha256": {
+    "scripts/tests/kart_reference_quality_regression.gd": "a99abcb24997f362b167e9b9cd10556b9a2f2cc078e3fd46c1c3e321c83876cf",
+    "scripts/games/kart_physical_loop.gd": "04cf85c58b8a7a5727fc87bb56ede74e154ab74e9fcce0e822772426c5b63059",
+    "scripts/games/kart_reference_rules.gd": "2f58b95c1df8ec7082d2411348c4d05bb59db6e1e3b89fce698077853953cb7d",
+    "scripts/games/kart_reference_courses.gd": "bc8a6d689cc0d9f6d5a989fc955170b2a1e4d8e610548874283c6c94fd12cd48"
+  }
+}

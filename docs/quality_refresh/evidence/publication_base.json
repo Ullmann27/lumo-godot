@@ -1,0 +1,65 @@
+{
+  "observed_utc": "2026-11-29T15:42:55.634062+00:00",
+  "remote_base_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+  "remote_base_tree": "25248a2aeb13c469e42b98d0c37c4d013743e49b",
+  "source_baseline_equivalent_remote": "49ac78572c8003128d06ebe9efff12071dbef453",
+  "modified_tracked_files_checked": [
+    {
+      "path": "scripts/games/kart_action_course.gd",
+      "baseline_blob": "a9bc26f9d63e6814d9d613089c9f8adae9f99c9e",
+      "remote_blob": "a9bc26f9d63e6814d9d613089c9f8adae9f99c9e"
+    },
+    {
+      "path": "scripts/games/kart_catalog.gd",
+      "baseline_blob": "5fde1a9301522b8e8bf0b010429bef286269a53c",
+      "remote_blob": "5fde1a9301522b8e8bf0b010429bef286269a53c"
+    },
+    {
+      "path": "scripts/games/kart_island.gd",
+      "baseline_blob": "10019877cac85f58faa9c4d7d3b76a0e5c476288",
+      "remote_blob": "10019877cac85f58faa9c4d7d3b76a0e5c476288"
+    },
+    {
+      "path": "scripts/games/kart_physical_loop.gd",
+      "baseline_blob": "4df67e79c70975e63d82bade33dc26c468a9a7de",
+      "remote_blob": "4df67e79c70975e63d82bade33dc26c468a9a7de"
+    },
+    {
+      "path": "scripts/games/kart_precision_jump.gd",
+      "baseline_blob": "a0581b5a08657cff4a1ddabd7d14ed81bcad3d32",
+      "remote_blob": "a0581b5a08657cff4a1ddabd7d14ed81bcad3d32"
+    },
+    {
+      "path": "scripts/games/kart_production_lumo_seat.gd",
+      "baseline_blob": "14f8f7c8e049befb32c78f261b63158a5f265447",
+      "remote_blob": "14f8f7c8e049befb32c78f261b63158a5f265447"
+    },
+    {
+      "path": "scripts/games/kart_records.gd",
+      "baseline_blob": "f47115f818c39edb444ac11a6f375d96f7f32945",
+      "remote_blob": "f47115f818c39edb444ac11a6f375d96f7f32945"
+    },
+    {
+      "path": "scripts/games/kart_tracks.gd",
+      "baseline_blob": "0b62b392867498023c8b16066c3275a305f6a8ed",
+      "remote_blob": "0b62b392867498023c8b16066c3275a305f6a8ed"
+    },
+    {
+      "path": "scripts/games/kart_vehicle.gd",
+      "baseline_blob": "3124a164bd59871e6c43e4e6a7b30cab2fe60257",
+      "remote_blob": "3124a164bd59871e6c43e4e6a7b30cab2fe60257"
+    },
+    {
+      "path": "scripts/games/kart_world.gd",
+      "baseline_blob": "265255f3c1fd5e16e82616614364abac1492d440",
+      "remote_blob": "265255f3c1fd5e16e82616614364abac1492d440"
+    },
+    {
+      "path": "scripts/games/visual/kart_jump_speed_hint.gd",
+      "baseline_blob": "50e80f5bb9a8a3935222af8842262b5ff3082dc8",
+      "remote_blob": "50e80f5bb9a8a3935222af8842262b5ff3082dc8"
+    }
+  ],
+  "concurrent_modified_file_conflicts": 0,
+  "scope": "First development checkpoint. CI may expose failures; not accepted playable delivery."
+}
