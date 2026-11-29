@@ -988,7 +988,8 @@ static func _mine(world, data: Dictionary) -> void:
 		_beam(world, p - basis.x * (half + 2.8) - basis.y * 0.7,
 			p + basis.x * (half + 2.8) - basis.y * 0.7, 0.8, WOOD)
 		if index % 5 == 0:
-			var hut: Vector3 = p + basis.x * (half + 32.0)
+			var hut_lane: float = _mine_hut_lane(world, d, half)
+			var hut: Vector3 = p + basis.x * hut_lane
 			_mining_hut(world, hut, basis)
 	_loop_supports(world, data.loop)
 	MOUNTAIN.build(world, data)
@@ -1199,6 +1200,27 @@ static func _spiral_chamber(world, begin: float, end: float) -> void:
 		"floor": floor_y, "wall_top": wall_y, "roof": roof_y, "source_begin": begin, "source_end": end})
 
 
+static func _mine_hut_lane(world, distance: float, road_half: float) -> float:
+	var desired: float = road_half + 32.0
+	var course: Dictionary = world.get_meta(COURSES.META)
+	if distance <= float(course.segment_ends[4]) + 82.0:
+		return desired
+	var envelope: Dictionary = world.get_meta("reference_loop_cavern_envelope")
+	# Fit the existing twelve-metre platform and its roof inside the smallest
+	# neighbouring mantle section. Include the full seven-metre rock relief
+	# and bank/slope height, rather than merely keeping the hut's origin clear.
+	for offset: float in [-6.0, 0.0, 6.0]:
+		var d: float = distance + offset
+		var weight: float = _cavern_loop_weight(envelope, d)
+		var width: float = lerpf(46.0, float(envelope.half), weight) - 7.0
+		var height: float = lerpf(96.0, float(envelope.height), weight)
+		var frame: Basis = world.frame(d)
+		var top: float = 35.0 + 8.5 + 5.0 + absf(frame.x.y) * (desired + 6.0) + absf(frame.z.y) * 5.5
+		var allowed: float = width * sqrt(maxf(0.0, 1.0 - pow(top / height, 2.0))) - 6.0
+		desired = minf(desired, allowed)
+	return desired
+
+
 static func _mining_hut(world, at: Vector3, basis: Basis) -> void:
 	world._prop("box", at + basis.y * 3.0, Vector3(8, 6, 7), WOOD, basis)
 	world._prop("roof", at + basis.y * 7.1, Vector3(9.5, 2.8, 8.5), Color("4b5057"), basis)
@@ -1207,7 +1229,8 @@ static func _mining_hut(world, at: Vector3, basis: Basis) -> void:
 	world._prop("box", at - basis.y * 0.5, Vector3(12, 0.8, 11), Color("695144"), basis)
 	_lantern(world, at + basis.y * 5.0 + basis.z * 4.0, basis)
 	for x in [-3.5, 3.5]:
-		_beam(world, at + basis.x * x - Vector3.UP * 15.0, at + basis.x * x, 0.7, WOOD)
+		var edge: Vector3 = at + basis.x * x
+		_beam(world, Vector3(edge.x, -128.0, edge.z), edge, 0.7, WOOD)
 
 
 static func _loop_supports(world, data: Dictionary) -> void:

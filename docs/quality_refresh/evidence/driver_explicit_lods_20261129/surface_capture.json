@@ -1,0 +1,235 @@
+{
+	"assets": [
+		{
+			"import_configuration_sha256": "0bba6d111c08dfa2755398abc733d69cb9f1a48626510efeb5828c7e4373aad0",
+			"import_options": {
+				"_subresources": {
+
+				},
+				"animation/fps": 30,
+				"animation/import": true,
+				"animation/import_rest_as_RESET": false,
+				"animation/remove_immutable_tracks": true,
+				"animation/trimming": false,
+				"gltf/embedded_image_handling": 1,
+				"gltf/naming_version": 2,
+				"import_script/path": "",
+				"materials/extract": 0,
+				"materials/extract_format": 0,
+				"materials/extract_path": "",
+				"meshes/create_shadow_meshes": true,
+				"meshes/ensure_tangents": true,
+				"meshes/force_disable_compression": true,
+				"meshes/generate_lods": false,
+				"meshes/light_baking": 1,
+				"meshes/lightmap_texel_size": 0.2,
+				"nodes/apply_root_scale": true,
+				"nodes/import_as_skeleton_bones": false,
+				"nodes/root_name": "",
+				"nodes/root_scale": 1.0,
+				"nodes/root_type": "",
+				"nodes/use_name_suffixes": true,
+				"nodes/use_node_type_suffixes": true,
+				"skins/use_named_skins": true
+			},
+			"meshes": [
+				{
+					"node": "geometry_0",
+					"source_node_name": "geometry_0",
+					"surfaces": [
+						{
+							"compressed_attributes": false,
+							"format": 34359742487,
+							"generated_lod_entries": 0,
+							"index_file": "asset00_mesh00_surface00.indices.bin",
+							"index_sha256": "aadec235de08fab80e6e09d15a3ff39c504b675ec89f4defce36d424d7dfe926",
+							"indices": 55257,
+							"material": "material_0",
+							"primitive": 3,
+							"render_buffer_bytes": 1635086,
+							"surface": 0,
+							"triangle_surface": true,
+							"vertex_file": "asset00_mesh00_surface00.vertices.bin",
+							"vertex_sha256": "f765de346f3319494b19127338b050676adbbdc10542936fa0a96b293c53e36d",
+							"vertices": 54449
+						},
+						{
+							"compressed_attributes": false,
+							"format": 34359742487,
+							"generated_lod_entries": 0,
+							"index_file": "asset00_mesh00_surface01.indices.bin",
+							"index_sha256": "257d876770800c031fa2edb713ce07161d17d02bb48fc513e24b3aac0100d330",
+							"indices": 60093,
+							"material": "TailPassageInterior",
+							"primitive": 3,
+							"render_buffer_bytes": 582438,
+							"surface": 1,
+							"triangle_surface": true,
+							"vertex_file": "asset00_mesh00_surface01.vertices.bin",
+							"vertex_sha256": "5685a5c0a24eeb8d06f72cd9a27d9695aa15c7d5abe34d24f936d1c74fe0397f",
+							"vertices": 16509
+						}
+					]
+				}
+			],
+			"path": "res://assets/kart/production/meshy/comet.glb",
+			"source_sha256": "d4cddf2d37620c34bec36f0f68a541f3be0fb6b6945d0db2ee29e8464e1e99f1"
+		},
+		{
+			"import_configuration_sha256": "5c924c38c89930263d99f1a4c9ac87f4935ce39d36ca23b9144bda55228e5798",
+			"import_options": {
+				"_subresources": {
+
+				},
+				"animation/fps": 30,
+				"animation/import": true,
+				"animation/import_rest_as_RESET": false,
+				"animation/remove_immutable_tracks": true,
+				"animation/trimming": false,
+				"gltf/embedded_image_handling": 1,
+				"gltf/naming_version": 2,
+				"import_script/path": "",
+				"materials/extract": 0,
+				"materials/extract_format": 0,
+				"materials/extract_path": "",
+				"meshes/create_shadow_meshes": true,
+				"meshes/ensure_tangents": true,
+				"meshes/force_disable_compression": true,
+				"meshes/generate_lods": false,
+				"meshes/light_baking": 1,
+				"meshes/lightmap_texel_size": 0.2,
+				"nodes/apply_root_scale": true,
+				"nodes/import_as_skeleton_bones": false,
+				"nodes/root_name": "",
+				"nodes/root_scale": 1.0,
+				"nodes/root_type": "",
+				"nodes/use_name_suffixes": true,
+				"nodes/use_node_type_suffixes": true,
+				"skins/use_named_skins": true
+			},
+			"meshes": [
+				{
+					"node": "OpenedHullLOD",
+					"source_node_name": "OpenedHullLOD",
+					"surfaces": [
+						{
+							"compressed_attributes": false,
+							"format": 34359742487,
+							"generated_lod_entries": 0,
+							"index_file": "asset01_mesh00_surface00.indices.bin",
+							"index_sha256": "09649c27e61241dd30971d8441331abf26fc2141d53632d32bca1a42ce155192",
+							"indices": 12513,
+							"material": "Material_0",
+							"primitive": 3,
+							"render_buffer_bytes": 211870,
+							"surface": 0,
+							"triangle_surface": true,
+							"vertex_file": "asset01_mesh00_surface00.vertices.bin",
+							"vertex_sha256": "0031e2987d952ba067a98d4003ff63e064e04aa9075c260a990a37228be66d58",
+							"vertices": 6673
+						},
+						{
+							"compressed_attributes": false,
+							"format": 34359742487,
+							"generated_lod_entries": 0,
+							"index_file": "asset01_mesh00_surface01.indices.bin",
+							"index_sha256": "1b783e42d502a3315a4a37a0765558c7fd524e7728e34ea003f232349530a2f2",
+							"indices": 17415,
+							"material": "TailPassageInterior",
+							"primitive": 3,
+							"render_buffer_bytes": 206834,
+							"surface": 1,
+							"triangle_surface": true,
+							"vertex_file": "asset01_mesh00_surface01.vertices.bin",
+							"vertex_sha256": "dac87062a6074e61d3740eb02d3663e17b7dab8f202ce617b8e6c8300e253b63",
+							"vertices": 6143
+						}
+					]
+				}
+			],
+			"path": "res://assets/kart/production/tail_passage/lods/comet_lod1.glb",
+			"source_sha256": "e15eb26856ad9e7594d345a18003b9d12ad06dbe5fc05cbaec4cfbb1dff78856"
+		},
+		{
+			"import_configuration_sha256": "67bbd65d7dc2c71ad66dd6676c8aad602db83f26346400bfb5eda6716501f1cd",
+			"import_options": {
+				"_subresources": {
+
+				},
+				"animation/fps": 30,
+				"animation/import": true,
+				"animation/import_rest_as_RESET": false,
+				"animation/remove_immutable_tracks": true,
+				"animation/trimming": false,
+				"gltf/embedded_image_handling": 1,
+				"gltf/naming_version": 2,
+				"import_script/path": "",
+				"materials/extract": 0,
+				"materials/extract_format": 0,
+				"materials/extract_path": "",
+				"meshes/create_shadow_meshes": true,
+				"meshes/ensure_tangents": true,
+				"meshes/force_disable_compression": true,
+				"meshes/generate_lods": false,
+				"meshes/light_baking": 1,
+				"meshes/lightmap_texel_size": 0.2,
+				"nodes/apply_root_scale": true,
+				"nodes/import_as_skeleton_bones": false,
+				"nodes/root_name": "",
+				"nodes/root_scale": 1.0,
+				"nodes/root_type": "",
+				"nodes/use_name_suffixes": true,
+				"nodes/use_node_type_suffixes": true,
+				"skins/use_named_skins": true
+			},
+			"meshes": [
+				{
+					"node": "OpenedHullLOD",
+					"source_node_name": "OpenedHullLOD",
+					"surfaces": [
+						{
+							"compressed_attributes": false,
+							"format": 34359742487,
+							"generated_lod_entries": 0,
+							"index_file": "asset02_mesh00_surface00.indices.bin",
+							"index_sha256": "9228454e705e45827040884e168ab63097d4e3271e6397f90c6af57041a4b45d",
+							"indices": 6063,
+							"material": "Material_0",
+							"primitive": 3,
+							"render_buffer_bytes": 132106,
+							"surface": 0,
+							"triangle_surface": true,
+							"vertex_file": "asset02_mesh00_surface00.vertices.bin",
+							"vertex_sha256": "89befd571f2a869ee4509e7240fdcc0c6ee7b334f1f1496bf214cfd6b440088c",
+							"vertices": 4285
+						},
+						{
+							"compressed_attributes": false,
+							"format": 34359742487,
+							"generated_lod_entries": 0,
+							"index_file": "asset02_mesh00_surface01.indices.bin",
+							"index_sha256": "344100e70be85535d2d85edef5760015effda30c2d65f7a31f37b1d1bdc99c30",
+							"indices": 10965,
+							"material": "TailPassageInterior",
+							"primitive": 3,
+							"render_buffer_bytes": 128750,
+							"surface": 1,
+							"triangle_surface": true,
+							"vertex_file": "asset02_mesh00_surface01.vertices.bin",
+							"vertex_sha256": "fd9f642b01b9ab2ceda58dd6d41a000d0c0dcf48d0967d2ccedb04258b277c95",
+							"vertices": 3815
+						}
+					]
+				}
+			],
+			"path": "res://assets/kart/production/tail_passage/lods/comet_lod2.glb",
+			"source_sha256": "8263c7394aac54d4261adae9110aca207b5f4be2a24404d14e547aa884360af3"
+		}
+	],
+	"device_measurement": false,
+	"engine": "4.6.3-stable (official)",
+	"failures": [],
+	"gameplay_acceptance": false,
+	"mode": "original_imported_render_surfaces",
+	"status": "PASS"
+}

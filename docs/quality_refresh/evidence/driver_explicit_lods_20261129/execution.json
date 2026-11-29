@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "scope": "Comet only: exact Godot 4.6.3 import, 27 current visible-skin states and three explicit authored hull LODs.",
+  "device_performance_measured": false,
+  "visual_acceptance": false,
+  "stages": {
+    "explicit_lod_option.json": {
+      "stage": "explicit_lod_option",
+      "command": [
+        "/tmp/lumo-tools-20261129/Godot_v4.6.3-stable_linux.x86_64",
+        "--path",
+        "/tmp/lumo-driver-df1-harness",
+        "--single-threaded-scene",
+        "--headless",
+        "--script",
+        "res://scripts/tests/kart_import_surface_probe.gd",
+        "--",
+        "--assets=res://assets/kart/production/meshy/comet.glb,res://assets/kart/production/tail_passage/lods/comet_lod1.glb,res://assets/kart/production/tail_passage/lods/comet_lod2.glb",
+        "--disable-generated-lods",
+        "--output=/tmp/lumo-driver-explicit-lod-review/option"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.3014959659994929,
+      "peak_rss_kib": 97508,
+      "engine_errors": [],
+      "log": "/tmp/lumo-driver-explicit-lod-review/explicit_lod_option.log",
+      "scope": "Local actual process; no target-device performance claim."
+    },
+    "explicit_lod_import.json": {
+      "stage": "explicit_lod_import",
+      "command": [
+        "/tmp/lumo-tools-20261129/Godot_v4.6.3-stable_linux.x86_64",
+        "--path",
+        "/tmp/lumo-driver-df1-harness",
+        "--single-threaded-scene",
+        "--headless",
+        "--editor",
+        "--import",
+        "--quit"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 31.488590855999064,
+      "peak_rss_kib": 891684,
+      "engine_errors": [],
+      "log": "/tmp/lumo-driver-explicit-lod-review/explicit_lod_import.log",
+      "scope": "Local actual process; no target-device performance claim."
+    },
+    "explicit_lod_surfaces.json": {
+      "stage": "explicit_lod_surfaces",
+      "command": [
+        "/tmp/lumo-tools-20261129/Godot_v4.6.3-stable_linux.x86_64",
+        "--path",
+        "/tmp/lumo-driver-df1-harness",
+        "--single-threaded-scene",
+        "--headless",
+        "--script",
+        "res://scripts/tests/kart_import_surface_probe.gd",
+        "--",
+        "--assets=res://assets/kart/production/meshy/comet.glb,res://assets/kart/production/tail_passage/lods/comet_lod1.glb,res://assets/kart/production/tail_passage/lods/comet_lod2.glb",
+        "--output=/tmp/lumo-driver-explicit-lod-review/surfaces"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.6218919969978742,
+      "peak_rss_kib": 128468,
+      "engine_errors": [],
+      "log": "/tmp/lumo-driver-explicit-lod-review/explicit_lod_surfaces.log",
+      "scope": "Local actual process; no target-device performance claim."
+    },
+    "explicit_lod_compare.json": {
+      "stage": "explicit_lod_compare",
+      "command": [
+        "/usr/bin/blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/lumo-driver-owner-sources/tools/lumo_kart_art/review/verify_explicit_driver_lods.py",
+        "--",
+        "--before-capture",
+        "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after",
+        "--capture",
+        "/tmp/lumo-driver-explicit-lod-review/surfaces",
+        "--compression-report",
+        "/tmp/lumo-quality-evidence-df1ba481/driver-authoring/import_surface_after.json",
+        "--source-root",
+        "/tmp/lumo-driver-df1-harness",
+        "--output",
+        "/tmp/lumo-driver-explicit-lod-review/explicit_lod_owner.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 5.015252427998348,
+      "peak_rss_kib": 300468,
+      "engine_errors": [],
+      "log": "/tmp/lumo-driver-explicit-lod-review/explicit_lod_compare.log",
+      "scope": "Local actual process; no target-device performance claim."
+    },
+    "explicit_lod_driver_capture.json": {
+      "stage": "explicit_lod_driver_capture",
+      "command": [
+        "/tmp/lumo-tools-20261129/Godot_v4.6.3-stable_linux.x86_64",
+        "--path",
+        "/tmp/lumo-driver-df1-harness",
+        "--single-threaded-scene",
+        "--headless",
+        "--script",
+        "res://scripts/tests/kart_tail_fleet_capture.gd",
+        "--",
+        "--designs=comet",
+        "--lods=0,1,2",
+        "--require-coherent-lods",
+        "--output=/tmp/lumo-driver-explicit-lod-review/current_engine_skin"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 5.2152541399991605,
+      "peak_rss_kib": 273728,
+      "engine_errors": [
+        "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token",
+        "ERROR: Invalid Lumo opponent roster schema."
+      ],
+      "log": "/tmp/lumo-driver-explicit-lod-review/explicit_lod_driver_capture.log",
+      "scope": "Local actual process; no target-device performance claim."
+    },
+    "explicit_lod_driver_capture_complete.json": {
+      "stage": "explicit_lod_driver_capture_complete",
+      "command": [
+        "/tmp/lumo-tools-20261129/Godot_v4.6.3-stable_linux.x86_64",
+        "--path",
+        "/tmp/lumo-driver-df1-harness",
+        "--single-threaded-scene",
+        "--headless",
+        "--script",
+        "res://scripts/tests/kart_tail_fleet_capture.gd",
+        "--",
+        "--designs=comet",
+        "--lods=0,1,2",
+        "--require-coherent-lods",
+        "--output=/tmp/lumo-driver-explicit-lod-review/current_engine_skin"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 5.820725533998484,
+      "peak_rss_kib": 266264,
+      "engine_errors": [],
+      "log": "/tmp/lumo-driver-explicit-lod-review/explicit_lod_driver_capture_complete.log",
+      "scope": "Local actual process; no target-device performance claim."
+    },
+    "explicit_lod_driver_clearance.json": {
+      "stage": "explicit_lod_driver_clearance",
+      "command": [
+        "/usr/bin/blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/lumo-driver-owner-sources/tools/lumo_kart_art/review/verify_tail_fleet.py",
+        "--",
+        "--samples",
+        "/tmp/lumo-driver-explicit-lod-review/current_engine_skin",
+        "--output",
+        "/tmp/lumo-driver-explicit-lod-review/current_clearance.json",
+        "--require-body-clearance",
+        "--require-physical-support",
+        "--require-closed-production-hulls"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 25.780805194001005,
+      "peak_rss_kib": 301732,
+      "engine_errors": [],
+      "log": "/tmp/lumo-driver-explicit-lod-review/explicit_lod_driver_clearance.log",
+      "scope": "Local actual process; no target-device performance claim."
+    }
+  },
+  "large_original_reports": [
+    {
+      "path": "docs/quality_refresh/evidence/driver_explicit_lods_20261129/current_clearance.json.gz",
+      "sha": "7267f52d8aa8c7e6cca963e031f56121c2f3c36d",
+      "original_bytes": 1299039,
+      "original_sha256": "ff826bed2cdcc9a3f87555d002564fd2ee365f50503465b68cdd8dd10b87a873"
+    },
+    {
+      "path": "docs/quality_refresh/evidence/driver_explicit_lods_20261129/current_engine_skin_captures.json.gz",
+      "sha": "5fa5ec2be0b88e19ea513cb45228f9e372f5cef5",
+      "original_bytes": 5731388,
+      "original_sha256": "beed527fad4e81489c079c954c7fdcf035f8703ba1c068cd26bf22a2c2c35bd4"
+    }
+  ],
+  "limitations": "The first skin capture had a missing dynamically loaded roster JSON in the isolated harness and is retained as a failed attempt despite its zero process exit. Only the second clean capture is used by the final clearance. Capture JSON references raw local mesh buffers; these JSON files do not themselves contain every triangle buffer."
+}

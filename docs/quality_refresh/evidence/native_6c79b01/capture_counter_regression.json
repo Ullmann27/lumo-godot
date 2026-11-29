@@ -1,0 +1,15 @@
+{
+  "source_original_summary_sha256": "07ac0367332daf9ab3d8f465b192308fd46e5c17b69164724294663807278c54",
+  "original_summary_unmodified": true,
+  "original_exit_code": -9,
+  "original_final_report_written": false,
+  "original_report_count_field": 0,
+  "actual_retained_capture_file_counts": {
+    "saved_capture_png_count": 11,
+    "saved_capture_jpeg_count": 72,
+    "saved_capture_frame_metadata_count": 11
+  },
+  "scope": "Read-only replay of counter against original partial-output index; no engine rerun and no acceptance change",
+  "new_wrapper_sha256": "198d9d680166568e8eb529d4ffc4335dcc8319638a0f0893a9a90fe86dbdeac8",
+  "checks_passed": 3
+}

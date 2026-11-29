@@ -26,7 +26,7 @@ func _run() -> void:
 		_check(false, "Recorded camera fixture must parse")
 		_finish(report)
 		return
-	_check(fixture.cameras.size() == 4, "Four original camera transforms are present")
+	_check(fixture.cameras.size() == 6, "Six original camera transforms are present")
 	var world := WORLD.new()
 	root.add_child(world)
 	await world.build(false, "tiefenrausch", false, false)
@@ -55,7 +55,10 @@ func _run() -> void:
 	report.closure = closure
 	var shells: Array = []
 	for node: Node in world.find_children("*", "MeshInstance3D", true, false):
-		if str(node.name) not in ["GreatMineCavern", "SharedSpiralChamberWalls", "SharedSpiralChamberRoof"] and not str(node.name).begins_with("MineTunnel"):
+		# Include the real opaque driving deck. Rays through a jump's gap can
+		# be hidden by its rising ramp before reaching distant rock; ignoring
+		# that ramp would incorrectly classify occupied pixels as sky.
+		if str(node.name) not in ["GreatMineCavern", "SharedSpiralChamberWalls", "SharedSpiralChamberRoof", "Asphalt", "LoopDeck"] and not str(node.name).begins_with("MineTunnel") and not str(node.name).begins_with("TrackRamp_"):
 			continue
 		var item := node as MeshInstance3D
 		var triangles: PackedVector3Array = item.mesh.get_faces()
@@ -71,8 +74,8 @@ func _run() -> void:
 	for camera: Dictionary in fixture.cameras:
 		var row: Dictionary = _camera_rays(camera, shells, profile_far)
 		report.cameras.append(row)
-		_check(int(row.open_rays) == 0, str(camera.name) + ": every sampled view reaches real enclosing rock")
-		_check(int(row.clipped.high) == 0, str(camera.name) + ": enclosing rock is inside the actual high-profile far plane")
+		_check(int(row.open_rays) == 0, str(camera.name) + ": every sampled view reaches real rock or opaque road")
+		_check(int(row.clipped.high) == 0, str(camera.name) + ": opaque scene geometry is inside the actual high-profile far plane")
 		remaining_reduced_profile_rays += int(row.clipped.low) + int(row.clipped.medium)
 	report.reduced_profile_enclosure_complete = remaining_reduced_profile_rays == 0
 	report.reduced_profile_remaining_rays = remaining_reduced_profile_rays
@@ -107,7 +110,7 @@ func _camera_rays(camera: Dictionary, shells: Array, profile_far: Dictionary) ->
 				if depth > float(profile_far[profile]):
 					clipped[profile] += 1
 	return {"name": camera.name, "rays": 527, "open_rays": open,
-		"clipped": clipped, "maximum_rock_depth_m": maximum_depth}
+		"clipped": clipped, "maximum_opaque_depth_m": maximum_depth}
 
 
 func _nearest(a: Vector3, b: Vector3, shells: Array) -> Variant:

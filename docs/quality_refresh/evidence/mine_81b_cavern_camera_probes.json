@@ -35,8 +35,8 @@
         -122.0299
       ],
       "original_frame_sha256": "577d93b2ab1041bfb7135771158fd73eb274e04edf813dc74a356b978bf121f5",
-      "original_png_sha256": "19d113ed726c3d9073933b409576ebef44a94e80175046c1d39cf0781ca8496b",
       "original_frame_path": "captures/tiefenrausch_speed_frame.json",
+      "original_png_sha256": "19d113ed726c3d9073933b409576ebef44a94e80175046c1d39cf0781ca8496b",
       "original_png_path": "captures/tiefenrausch_speed.png"
     },
     {
@@ -64,8 +64,8 @@
         -126.0658
       ],
       "original_frame_sha256": "3f8ccc4c73df3e5c8858306188ec939403716c545d868bafc9a0d6cf23a0f68f",
-      "original_png_sha256": "7248eef951714e187de8524aad34848c1e208f79ef18297eff532c903b6de2b9",
       "original_frame_path": "captures/reference_H04_race_camera_frame.json",
+      "original_png_sha256": "7248eef951714e187de8524aad34848c1e208f79ef18297eff532c903b6de2b9",
       "original_png_path": "captures/reference_H04_race_camera.png"
     },
     {
@@ -93,8 +93,8 @@
         -795.7878
       ],
       "original_frame_sha256": "d0a84fcce18c52993e81ced4904a514e6d87de2614b4eac55d46834900236ea3",
-      "original_png_sha256": "955eb64a7ca300f096c6ff32c3a5c4b0c1cd16e331b84da37552cc912894bfdb",
       "original_frame_path": "captures/reference_H05_race_camera_frame.json",
+      "original_png_sha256": "955eb64a7ca300f096c6ff32c3a5c4b0c1cd16e331b84da37552cc912894bfdb",
       "original_png_path": "captures/reference_H05_race_camera.png"
     },
     {
@@ -122,9 +122,67 @@
         -1017.459
       ],
       "original_frame_sha256": "863265c2d7d943177f8abe48ff0d1d0bfd05b83418591d51c5c8422dfde5c2ab",
-      "original_png_sha256": "daa6b730aefa2c832d47c0ead8edb4886e4eef8373f93131bd45dfa8437c340f",
       "original_frame_path": "captures/tiefenrausch_loop_frame.json",
+      "original_png_sha256": "daa6b730aefa2c832d47c0ead8edb4886e4eef8373f93131bd45dfa8437c340f",
       "original_png_path": "captures/tiefenrausch_loop.png"
+    },
+    {
+      "name": "tiefenrausch_precision",
+      "distance": 1323.11285091913,
+      "fov": 60.0,
+      "right": [
+        -0.000508,
+        -8.3e-05,
+        1.0
+      ],
+      "up": [
+        0.160008,
+        0.987116,
+        0.000163
+      ],
+      "back": [
+        -0.987116,
+        0.160008,
+        -0.000489
+      ],
+      "origin": [
+        464.87,
+        -24.30418,
+        -121.8573
+      ],
+      "original_frame_sha256": "aea8d0819042c6b98b455bf976e73db5721c7a094fcfee0d1940655c7dd63ef9",
+      "original_frame_path": "captures/tiefenrausch_precision_frame.json",
+      "original_png_sha256": "0d155062cc08cea978af1a99b370f75c2fcc92d3bb8405700e352812cebb7e69",
+      "original_png_path": "captures/tiefenrausch_precision.png"
+    },
+    {
+      "name": "tiefenrausch_runout",
+      "distance": 3177.60320170693,
+      "fov": 67.5788497924805,
+      "right": [
+        0.336267,
+        0.013967,
+        -0.941663
+      ],
+      "up": [
+        -0.110417,
+        0.993579,
+        -0.024693
+      ],
+      "back": [
+        0.935271,
+        0.112279,
+        0.33565
+      ],
+      "origin": [
+        601.8387,
+        -65.62762,
+        -1363.792
+      ],
+      "original_frame_sha256": "a98fab2930746eea1d2e2b91522eb06af59764b6e3fa7f85d218e4b9abaaa06f",
+      "original_frame_path": "captures/tiefenrausch_runout_frame.json",
+      "original_png_sha256": "90526152ffb9d62fe26974d0846c2acbba3bd5337a9cf71f4d6cc0db2dfcd7c3",
+      "original_png_path": "captures/tiefenrausch_runout.png"
     }
   ]
 }

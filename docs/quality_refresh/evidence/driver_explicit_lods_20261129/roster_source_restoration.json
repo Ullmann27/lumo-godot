@@ -1,0 +1,8 @@
+{
+  "path": "assets/characters/rivals/roster.json",
+  "source_commit": "df1ba481b298169b84b33748a157dc068e1c6f28",
+  "source_path": "/tmp/lumo-driver-df1-source-remote/assets/characters/rivals/roster.json",
+  "bytes": 5737,
+  "sha256": "abc87c7a18891b439e3adecb13739e86d737513a94f6d076c1fbd4d47ce2dc76",
+  "reason": "Exact original runtime data omitted by initial isolated harness dependency selection; no product code change."
+}

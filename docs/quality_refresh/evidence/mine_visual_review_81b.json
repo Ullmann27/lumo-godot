@@ -1,0 +1,446 @@
+{
+  "status": "TWELVE_ORIGINAL_IMAGES_VIEWED_VISUAL_ACCEPTANCE_OPEN",
+  "source_commit": "81b2e07b358907cdc49e6b7c10e982d9545bcc76",
+  "source_run_id": 46313698864,
+  "source_artifact_id": 15331602917,
+  "original_archive_sha256": "275d0f0eeba8e3581fc97a44a84356a06012da08b3828ecf94438d1a3ba7f863",
+  "images": [
+    {
+      "image": "captures/tiefenrausch_entry.png",
+      "frame": "captures/tiefenrausch_entry_frame.json",
+      "png_sha256": "6917e7a343a047b3f4c3ccc11592c1e4b56e2c70bd9f1d78c2e9a4bd2f0d4241",
+      "frame_sha256": "5c40733dff1c0e2eb84a0d24c6bdb098e90429a1b5385fc8493a7a48f45feca5",
+      "actually_viewed": true,
+      "finding": "Der Bergwerkseingang ist durch Balken und dunkle Einfahrt erkennbar, wirkt jedoch räumlich vom glatten Bergkörper getrennt. Links liegt eine einfache grüne Fläche, rechts ein weitgehend leerer Horizont; ein dünner äußerer Bogen fällt als Konstruktionsrest auf.",
+      "next_art_step": "Portal und tatsächlich vorhandenen Berghang zusammenführen; Fahrkorridor als echte Öffnung in einem gemeinsamen Felskörper erhalten.",
+      "metadata": {
+        "camera_fov": 60.0810317993164,
+        "camera_player_distance_m": 5.3777756690979,
+        "camera_transform": "[X: (0.000016, -0.000003, 1.0), Y: (0.159781, 0.987153, 0.0), Z: (-0.987153, 0.159781, 0.000017), O: (51.53569, 94.54766, -0.000181)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 513,
+        "graphics_profile": "high",
+        "image": "tiefenrausch_entry.png",
+        "low_detail_geometry": false,
+        "objects": 797,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (56.29038, 92.035, -0.000365)]",
+        "primitives": 560001,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 56.2903779109474,
+        "simulated_elapsed": 2.0,
+        "static_memory_bytes": 173986255.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "image": "captures/tiefenrausch_spiral.png",
+      "frame": "captures/tiefenrausch_spiral_frame.json",
+      "png_sha256": "dbf30c458b6d2f2124a90453ee703841de2e8edf3da0c95e9d7f78c979ab3ced",
+      "frame_sha256": "786e3849567472888a9bbeccee1251eb520ca75d310fa859f8a5c83b79255ef4",
+      "actually_viewed": true,
+      "finding": "Die Kurve und Fahrbahnkanten sind klar. Kristalle sind sehr groß und hellcyan; Felsen und kleine Bergwerkshäuser bestehen aus einfachen, flächigen Formen. Die dunkle Wand besitzt wenig räumliche Gliederung.",
+      "next_art_step": "Begrenzte größere Felsformen und glaubwürdige Bergwerksstützen; vorhandene dekorative Kristalle in Größe und Material überprüfen, Warnfarben erhalten.",
+      "metadata": {
+        "camera_fov": 60.0,
+        "camera_player_distance_m": 5.62027597427368,
+        "camera_transform": "[X: (0.009194, 0.001587, 0.999956), Y: (0.230312, 0.97311, -0.003662), Z: (-0.973073, 0.230336, 0.008581), O: (404.4041, 74.24512, -122.1071)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 757,
+        "graphics_profile": "high",
+        "image": "tiefenrausch_spiral.png",
+        "low_detail_geometry": false,
+        "objects": 1098,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.007822, -0.013761, 0.999875), Y: (0.096267, 0.995271, 0.012944), Z: (-0.995325, 0.096153, 0.009109), O: (409.202, 71.31833, -122.1554)]",
+        "primitives": 700838,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 439.962588052964,
+        "simulated_elapsed": 10.0000000000001,
+        "static_memory_bytes": 180342742.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "image": "captures/tiefenrausch_precision.png",
+      "frame": "captures/tiefenrausch_precision_frame.json",
+      "png_sha256": "0d155062cc08cea978af1a99b370f75c2fcc92d3bb8405700e352812cebb7e69",
+      "frame_sha256": "aea8d0819042c6b98b455bf976e73db5721c7a094fcfee0d1940655c7dd63ef9",
+      "actually_viewed": true,
+      "finding": "Rampe, Tunnelziel und Fahrbahn sind erkennbar. Hinter dem Portal bleibt ein großer hellblauer Hintergrundbereich; Wand und Rampenmaterial zeigen starke flächige Wiederholung.",
+      "next_art_step": "Echten Höhlenabschluss prüfen; Zielöffnung und Flugraum freihalten. Erst danach den nahen Gesteins- und Rampenmaßstab in der Rennkamera beurteilen.",
+      "metadata": {
+        "camera_fov": 60.0,
+        "camera_player_distance_m": 5.42477703094482,
+        "camera_transform": "[X: (-0.000508, -0.000083, 1.0), Y: (0.160008, 0.987116, 0.000163), Z: (-0.987116, 0.160008, -0.000489), O: (464.87, -24.30418, -121.8573)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 849,
+        "graphics_profile": "high",
+        "image": "tiefenrausch_precision.png",
+        "low_detail_geometry": false,
+        "objects": 1161,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (-0.001351, -0.0, 0.999999), Y: (-0.219512, 0.97561, -0.000297), Z: (-0.975609, -0.219512, -0.001318), O: (469.6724, -26.8271, -121.8601)]",
+        "primitives": 780869,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 1323.11285091913,
+        "simulated_elapsed": 29.9999999999996,
+        "static_memory_bytes": 181330481.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "image": "captures/tiefenrausch_speed.png",
+      "frame": "captures/tiefenrausch_speed_frame.json",
+      "png_sha256": "19d113ed726c3d9073933b409576ebef44a94e80175046c1d39cf0781ca8496b",
+      "frame_sha256": "577d93b2ab1041bfb7135771158fd73eb274e04edf813dc74a356b978bf121f5",
+      "actually_viewed": true,
+      "finding": "Ein großer blauer Horizont liegt zwischen der vorderen Galerie und dem entfernten Fels. Die offenen Deckenränder widersprechen einer unterirdischen Fahrt.",
+      "next_art_step": "Begrenzte echte Felsabschlüsse innerhalb der Sichtweite, mit ausgeschnittenem Fahrkorridor; keine Nebelmaske.",
+      "metadata": {
+        "camera_fov": 60.6268730163574,
+        "camera_player_distance_m": 5.58218145370483,
+        "camera_transform": "[X: (0.019709, 0.000741, 0.999806), Y: (0.194954, 0.980802, -0.00457), Z: (-0.980614, 0.195007, 0.019186), O: (641.6589, -27.04581, -122.0299)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 657,
+        "graphics_profile": "high",
+        "image": "tiefenrausch_speed.png",
+        "low_detail_geometry": false,
+        "objects": 988,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.022521, -0.004097, 0.999738), Y: (0.049161, 0.998786, 0.002985), Z: (-0.998537, 0.049081, 0.022695), O: (646.5001, -29.82391, -122.1062)]",
+        "primitives": 616380,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 1499.97746398027,
+        "simulated_elapsed": 33.9999999999994,
+        "static_memory_bytes": 181397548.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "image": "captures/reference_H04_race_camera.png",
+      "frame": "captures/reference_H04_race_camera_frame.json",
+      "png_sha256": "7248eef951714e187de8524aad34848c1e208f79ef18297eff532c903b6de2b9",
+      "frame_sha256": "3f8ccc4c73df3e5c8858306188ec939403716c545d868bafc9a0d6cf23a0f68f",
+      "actually_viewed": true,
+      "finding": "Der normale Kamerawinkel zeigt denselben offenen blauen Hintergrund. Einzelne Hütten und leuchtende Kristalle ersetzen keine zusammenhängende Höhle.",
+      "next_art_step": "Den neuen Abschluss aus dieser festen Vergleichskamera und zusätzlich bei tatsächlicher Durchfahrt prüfen.",
+      "metadata": {
+        "camera_fov": 55.0,
+        "camera_player_distance_m": 5.13740539550781,
+        "camera_transform": "[X: (0.138513, -0.00058, 0.99036), Y: (0.243633, 0.969289, -0.033507), Z: (-0.959926, 0.245926, 0.134401), O: (704.0032, -30.13836, -126.0658)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 499,
+        "graphics_profile": "high",
+        "image": "reference_H04_race_camera.png",
+        "low_detail_geometry": false,
+        "objects": 570,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.138291, -0.007484, 0.990363), Y: (0.049635, 0.998767, 0.000617), Z: (-0.989147, 0.049071, 0.138492), O: (708.3112, -32.87157, -126.669)]",
+        "primitives": 643481,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 1562.06754553002,
+        "simulated_elapsed": 0.6,
+        "static_memory_bytes": 183957383.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "image": "captures/reference_H05_race_camera.png",
+      "frame": "captures/reference_H05_race_camera_frame.json",
+      "png_sha256": "955eb64a7ca300f096c6ff32c3a5c4b0c1cd16e331b84da37552cc912894bfdb",
+      "frame_sha256": "d0a84fcce18c52993e81ced4904a514e6d87de2614b4eac55d46834900236ea3",
+      "actually_viewed": true,
+      "finding": "Die Loopeinfahrt liegt vor einem deutlich sichtbaren blauen Horizont. Die Loopform ist vorhanden, der Raum wirkt jedoch nicht als Bergwerk.",
+      "next_art_step": "Räumlich begrenzte hintere Felsrippen und Fahröffnungen. Sämtliche 39 bestehenden Loopblickprüfungen beibehalten.",
+      "metadata": {
+        "camera_fov": 55.0,
+        "camera_player_distance_m": 5.13744831085205,
+        "camera_transform": "[X: (0.875012, -0.000263, -0.484102), Y: (-0.118842, 0.969283, -0.215332), Z: (0.469288, 0.24595, 0.848102), O: (1037.044, -73.50742, -795.7878)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 377,
+        "graphics_profile": "high",
+        "image": "reference_H05_race_camera.png",
+        "low_detail_geometry": false,
+        "objects": 448,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.87505, -0.003391, -0.48402), Y: (-0.020801, 0.998788, -0.044602), Z: (0.483585, 0.049097, 0.873919), O: (1034.938, -76.24073, -799.594)]",
+        "primitives": 487071,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 2445.75244100861,
+        "simulated_elapsed": 0.6,
+        "static_memory_bytes": 183959703.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "image": "captures/tiefenrausch_loop.png",
+      "frame": "captures/tiefenrausch_loop_frame.json",
+      "png_sha256": "daa6b730aefa2c832d47c0ead8edb4886e4eef8373f93131bd45dfa8437c340f",
+      "frame_sha256": "863265c2d7d943177f8abe48ff0d1d0bfd05b83418591d51c5c8422dfde5c2ab",
+      "actually_viewed": true,
+      "finding": "Im tatsächlich gefahrenen Überkopfzustand füllt der neue Boden den Hintergrund. Die Fahrbahn ist lesbar. Dieser bessere Einzelblick behebt die offenen Ein- und Ausfahrtsansichten nicht.",
+      "next_art_step": "Den Boden erhalten; alle Loophaltungen und Übergänge zusammen beurteilen. Fahrzeughelligkeit liegt bei Root/Driver.",
+      "metadata": {
+        "camera_fov": 60.0,
+        "camera_player_distance_m": 7.84699153900146,
+        "camera_transform": "[X: (0.832005, -0.034788, -0.553676), Y: (0.306791, -0.802684, 0.511446), Z: (-0.462219, -0.595389, -0.657165), O: (1022.859, 110.9517, -1017.459)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 359,
+        "graphics_profile": "high",
+        "image": "tiefenrausch_loop.png",
+        "low_detail_geometry": false,
+        "objects": 658,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.82724, -0.023144, -0.561371), Y: (0.152866, -0.952187, 0.264521), Z: (-0.540653, -0.304637, -0.78415), O: (1025.532, 117.3965, -1013.868)]",
+        "primitives": 591585,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 2606.17896939935,
+        "simulated_elapsed": 41.9999999999972,
+        "static_memory_bytes": 182034043.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "image": "captures/tiefenrausch_runout.png",
+      "frame": "captures/tiefenrausch_runout_frame.json",
+      "png_sha256": "90526152ffb9d62fe26974d0846c2acbba3bd5337a9cf71f4d6cc0db2dfcd7c3",
+      "frame_sha256": "a98fab2930746eea1d2e2b91522eb06af59764b6e3fa7f85d218e4b9abaaa06f",
+      "actually_viewed": true,
+      "finding": "Links erscheint erneut eine große hellblaue Öffnung; die rechte Wand endet als große glatte Fläche. Geschwindigkeitsstreifen dominieren den Bildrand.",
+      "next_art_step": "Den Auslauf in denselben echten Felsabschluss einbeziehen. VFX separat durch Root prüfen.",
+      "metadata": {
+        "camera_fov": 67.5788497924805,
+        "camera_player_distance_m": 8.52169322967529,
+        "camera_transform": "[X: (0.336267, 0.013967, -0.941663), Y: (-0.110417, 0.993579, -0.024693), Z: (0.935271, 0.112279, 0.33565), O: (601.8387, -65.62762, -1363.792)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 623,
+        "graphics_profile": "high",
+        "image": "tiefenrausch_runout.png",
+        "low_detail_geometry": false,
+        "objects": 974,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.321468, -0.005739, -0.946903), Y: (0.05165, 0.998599, 0.011483), Z: (0.945511, -0.052599, 0.321314), O: (595.0367, -69.90196, -1366.635)]",
+        "primitives": 491271,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 3177.60320170693,
+        "simulated_elapsed": 45.9999999999953,
+        "static_memory_bytes": 182169883.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "image": "captures/mine_daylight_reveal.png",
+      "frame": "captures/mine_daylight_reveal_frame.json",
+      "png_sha256": "f26ff340b53dd3b9e696487a1814f9f9d9b79288fe1e75d49b3a6848d916fa14",
+      "frame_sha256": "aa966b99450b2aef12e5c3b862fffcd14ebec21e4402ef662da0a755a7a3798e",
+      "actually_viewed": true,
+      "finding": "Die neue Talstaffelung ist vorhanden, aber große Bergflächen bleiben glatt. Sehr dünne Nadelbaumformen und helle kleine Blattflächen wirken unruhig; der Himmel ist weitgehend leer.",
+      "next_art_step": "Wenige klarere nahe Vegetationsformen und stimmigere Felsstaffelung; konkrete Materialien/LOD anhand Szeneninventar prüfen.",
+      "metadata": {
+        "camera_fov": 60.469165802002,
+        "camera_player_distance_m": 5.21906852722168,
+        "camera_transform": "[X: (-0.707079, -0.000002, -0.707134), Y: (-0.038518, 0.998516, 0.038511), Z: (0.706085, 0.054468, -0.70603), O: (-135.4776, -8.323695, -861.9686)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 861,
+        "graphics_profile": "high",
+        "image": "mine_daylight_reveal.png",
+        "low_detail_geometry": false,
+        "objects": 1196,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (-0.707072, -0.000063, -0.707141), Y: (0.094649, 0.990993, -0.094728), Z: (0.700778, -0.13391, -0.700698), O: (-138.9046, -10.26029, -858.5417)]",
+        "primitives": 750606,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 4181.90382117502,
+        "simulated_elapsed": 59.1499999999935,
+        "static_memory_bytes": 182406449.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "image": "captures/mine_return_hamlet.png",
+      "frame": "captures/mine_return_hamlet_frame.json",
+      "png_sha256": "3db7759bffefdca3dac79628f646314bae88bc34ed79b53f821bc728de920a33",
+      "frame_sha256": "165655cc99b6aaabf08ce616a27cff86f7abb40794f7e7e01b4002427cd40fdb",
+      "actually_viewed": true,
+      "finding": "Ein texturiertes Haus steht sichtbar fahrnah und stärkt den Ort. Sein großer glatter Fundamentblock dominiert jedoch die Basis; weitere Gebäude liegen weiter entfernt.",
+      "next_art_step": "Fundament an den realen Hang anschließen und in wenige konstruktive Stufen auflösen; vorhandene Hausressourcen erhalten.",
+      "metadata": {
+        "camera_fov": 60.0,
+        "camera_player_distance_m": 5.11590719223022,
+        "camera_transform": "[X: (-0.99005, 0.004507, -0.140641), Y: (0.000601, 0.999613, 0.027805), Z: (0.140712, 0.027444, -0.98967), O: (-337.1103, 28.09933, -626.7819)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 1027,
+        "graphics_profile": "high",
+        "image": "mine_return_hamlet.png",
+        "low_detail_geometry": false,
+        "objects": 1392,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (-0.992867, -0.023024, -0.116981), Y: (-0.003232, 0.986014, -0.166632), Z: (0.119181, -0.165065, -0.979055), O: (-337.9279, 26.34979, -622.0444)]",
+        "primitives": 960673,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 4498.06112939588,
+        "simulated_elapsed": 65.4333333333264,
+        "static_memory_bytes": 182577319.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "image": "captures/mine_valley_viaduct.png",
+      "frame": "captures/mine_valley_viaduct_frame.json",
+      "png_sha256": "20199f889c008ffa0e0d9a6dff42526fb02459a76c393b8fbd09b1ec32e67b13",
+      "frame_sha256": "9018492fc259dd9739a39afc841d52d16b10fbe86d28620055d7dc8e7b96d1ec",
+      "actually_viewed": true,
+      "finding": "Die Kurve ist klar, ein Haus führt den Blick. Der große glatte Geländeschnitt dominiert; der Viadukt ist aus diesem Anfahrtsbild als eigenes Bauwerk kaum erkennbar.",
+      "next_art_step": "Brückenauflager und Talstaffelung aus tatsächlicher Anfahrt sichtbar machen, ohne zusätzliche entfernte Objektmengen.",
+      "metadata": {
+        "camera_fov": 60.434886932373,
+        "camera_player_distance_m": 5.17774724960327,
+        "camera_transform": "[X: (-0.912727, 0.007373, 0.408504), Y: (0.02436, 0.999041, 0.036395), Z: (-0.407844, 0.04317, -0.91203), O: (-276.0035, 49.78318, -405.5519)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 665,
+        "graphics_profile": "high",
+        "image": "mine_valley_viaduct.png",
+        "low_detail_geometry": false,
+        "objects": 996,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (-0.898959, -0.038489, 0.436338), Y: (-0.098809, 0.988276, -0.116395), Z: (-0.426743, -0.147749, -0.892223), O: (-274.2086, 47.92141, -401.0663)]",
+        "primitives": 606756,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 4731.41032821409,
+        "simulated_elapsed": 70.1833333333262,
+        "static_memory_bytes": 182601957.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "image": "captures/mine_home_ridge.png",
+      "frame": "captures/mine_home_ridge_frame.json",
+      "png_sha256": "34e77b3d3562d5eac6dada13ca260ac29d0a928756ac6d45ff1f308fe5971495",
+      "frame_sha256": "9b9042760d373ea2521829fb0ccbc64d49ec3668f05d394f7ec39d0ff1a5a5dd",
+      "actually_viewed": true,
+      "finding": "Ein größeres texturiertes Haus ist links gut sichtbar. Glatter Sockel, runde Hintergrundberge und leerer Horizont schwächen die räumliche Tiefe.",
+      "next_art_step": "Sockel/Hang-Verbindung und wenige getrennte Bergsilhouetten verbessern; Abschlusssicht auf die Startanlage im Rennen prüfen.",
+      "metadata": {
+        "camera_fov": 60.7446556091309,
+        "camera_player_distance_m": 5.38633060455322,
+        "camera_transform": "[X: (-0.924479, 0.000186, 0.381233), Y: (0.048621, 0.991891, 0.117421), Z: (-0.37812, 0.12709, -0.916992), O: (-149.2522, 93.92988, -120.1357)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 667,
+        "graphics_profile": "high",
+        "image": "mine_home_ridge.png",
+        "low_detail_geometry": false,
+        "objects": 966,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (-0.924186, -0.000043, 0.381944), Y: (-0.01325, 0.999402, -0.031948), Z: (-0.381714, -0.034587, -0.923633), O: (-147.4095, 91.57817, -115.6539)]",
+        "primitives": 607312,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 5058.31732851736,
+        "simulated_elapsed": 76.7166666666591,
+        "static_memory_bytes": 182620281.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    }
+  ],
+  "not_claimed": [
+    "New candidate rendered",
+    "Fold7 measured",
+    "Reference-level visual acceptance"
+  ]
+}

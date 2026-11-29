@@ -1,0 +1,672 @@
+{
+  "stage": "water_and_drift",
+  "source_commit": "6c79b01a9f38a3d9e04113eb49e016e91565f50b",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "command": [
+    "/tmp/lumo-native-tools/Godot_v4.6.3-stable_linux.x86_64",
+    "--path",
+    "/tmp/lumo-native-review",
+    "--rendering-method",
+    "gl_compatibility",
+    "--audio-driver",
+    "Dummy",
+    "--resolution",
+    "1280x720",
+    "--position",
+    "0,0",
+    "--script",
+    "res://scripts/tests/kart_reference_runtime_capture.gd",
+    "--",
+    "--part=water_and_drift",
+    "--capture=/tmp/lumo-native-evidence/water_6c79b01/captures",
+    "--scene-inventory"
+  ],
+  "tracked_changes_before": "",
+  "mem_available_before_bytes": 3068465152,
+  "device_fps_measured": false,
+  "fold7_tested": false,
+  "input": "scripted fixture or deterministic controller; no human playtest",
+  "state": "completed",
+  "exit_code": -9,
+  "wall_seconds": 48.12590472699958,
+  "process_peak_rss_linux_kib": 1790260,
+  "mem_available_after_bytes": 2783277056,
+  "engine_error_count": 0,
+  "engine_error_lines": [],
+  "tracked_changes_after": "",
+  "log": "/tmp/lumo-native-evidence/water_6c79b01/engine.log",
+  "log_sha256": "75a6c6229a91a60e679f833dd08127dd92bad48de04c940ddb270da4fa71a307",
+  "output_files": [
+    {
+      "path": "captures/apex_lagune_start.png",
+      "bytes": 769920
+    },
+    {
+      "path": "captures/apex_lagune_start_frame.json",
+      "bytes": 936
+    },
+    {
+      "path": "captures/apex_lagune_start_scene.json",
+      "bytes": 61651
+    },
+    {
+      "path": "captures/clips/water_active/frame_000001.jpg",
+      "bytes": 229601
+    },
+    {
+      "path": "captures/clips/water_active/frame_000002.jpg",
+      "bytes": 230438
+    },
+    {
+      "path": "captures/clips/water_active/frame_000003.jpg",
+      "bytes": 227388
+    },
+    {
+      "path": "captures/clips/water_active/frame_000004.jpg",
+      "bytes": 219596
+    },
+    {
+      "path": "captures/clips/water_active/frame_000005.jpg",
+      "bytes": 218501
+    },
+    {
+      "path": "captures/clips/water_active/frame_000006.jpg",
+      "bytes": 221921
+    },
+    {
+      "path": "captures/clips/water_active/frame_000007.jpg",
+      "bytes": 222917
+    },
+    {
+      "path": "captures/clips/water_active/frame_000008.jpg",
+      "bytes": 225693
+    },
+    {
+      "path": "captures/clips/water_active/frame_000009.jpg",
+      "bytes": 220922
+    },
+    {
+      "path": "captures/clips/water_active/frame_000010.jpg",
+      "bytes": 218170
+    },
+    {
+      "path": "captures/clips/water_active/frame_000011.jpg",
+      "bytes": 212459
+    },
+    {
+      "path": "captures/clips/water_active/frame_000012.jpg",
+      "bytes": 214491
+    },
+    {
+      "path": "captures/clips/water_active/frame_000013.jpg",
+      "bytes": 216083
+    },
+    {
+      "path": "captures/clips/water_active/frame_000014.jpg",
+      "bytes": 213826
+    },
+    {
+      "path": "captures/clips/water_active/frame_000015.jpg",
+      "bytes": 215733
+    },
+    {
+      "path": "captures/clips/water_active/frame_000016.jpg",
+      "bytes": 214976
+    },
+    {
+      "path": "captures/clips/water_active/frame_000017.jpg",
+      "bytes": 211002
+    },
+    {
+      "path": "captures/clips/water_active/frame_000018.jpg",
+      "bytes": 212362
+    },
+    {
+      "path": "captures/clips/water_active/frame_000019.jpg",
+      "bytes": 218934
+    },
+    {
+      "path": "captures/clips/water_active/frame_000020.jpg",
+      "bytes": 218902
+    },
+    {
+      "path": "captures/clips/water_active/frame_000021.jpg",
+      "bytes": 217288
+    },
+    {
+      "path": "captures/clips/water_active/frame_000022.jpg",
+      "bytes": 220255
+    },
+    {
+      "path": "captures/clips/water_active/frame_000023.jpg",
+      "bytes": 223379
+    },
+    {
+      "path": "captures/clips/water_active/frame_000024.jpg",
+      "bytes": 225109
+    },
+    {
+      "path": "captures/clips/water_active/frame_000025.jpg",
+      "bytes": 223937
+    },
+    {
+      "path": "captures/clips/water_active/frame_000026.jpg",
+      "bytes": 226702
+    },
+    {
+      "path": "captures/clips/water_active/frame_000027.jpg",
+      "bytes": 228097
+    },
+    {
+      "path": "captures/clips/water_active/frame_000028.jpg",
+      "bytes": 224947
+    },
+    {
+      "path": "captures/clips/water_active/frame_000029.jpg",
+      "bytes": 220866
+    },
+    {
+      "path": "captures/clips/water_active/frame_000030.jpg",
+      "bytes": 221393
+    },
+    {
+      "path": "captures/clips/water_active/video.json",
+      "bytes": 361
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000001.jpg",
+      "bytes": 224786
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000002.jpg",
+      "bytes": 219909
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000003.jpg",
+      "bytes": 218372
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000004.jpg",
+      "bytes": 228775
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000005.jpg",
+      "bytes": 228871
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000006.jpg",
+      "bytes": 224130
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000007.jpg",
+      "bytes": 221620
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000008.jpg",
+      "bytes": 218754
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000009.jpg",
+      "bytes": 219501
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000010.jpg",
+      "bytes": 216929
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000011.jpg",
+      "bytes": 221129
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000012.jpg",
+      "bytes": 219611
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000013.jpg",
+      "bytes": 217914
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000014.jpg",
+      "bytes": 213012
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000015.jpg",
+      "bytes": 215566
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000016.jpg",
+      "bytes": 221000
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000017.jpg",
+      "bytes": 216880
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000018.jpg",
+      "bytes": 220273
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000019.jpg",
+      "bytes": 224244
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000020.jpg",
+      "bytes": 225899
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000021.jpg",
+      "bytes": 224801
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000022.jpg",
+      "bytes": 228361
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000023.jpg",
+      "bytes": 231643
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000024.jpg",
+      "bytes": 232043
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000025.jpg",
+      "bytes": 227437
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000026.jpg",
+      "bytes": 228457
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000027.jpg",
+      "bytes": 227108
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000028.jpg",
+      "bytes": 229859
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000029.jpg",
+      "bytes": 227799
+    },
+    {
+      "path": "captures/clips/water_clear/frame_000030.jpg",
+      "bytes": 232206
+    },
+    {
+      "path": "captures/clips/water_clear/video.json",
+      "bytes": 360
+    },
+    {
+      "path": "captures/clips/water_recovery_surface/frame_000001.jpg",
+      "bytes": 233857
+    },
+    {
+      "path": "captures/clips/water_recovery_surface/frame_000002.jpg",
+      "bytes": 227065
+    },
+    {
+      "path": "captures/clips/water_recovery_surface/frame_000003.jpg",
+      "bytes": 226170
+    },
+    {
+      "path": "captures/clips/water_recovery_surface/frame_000004.jpg",
+      "bytes": 224198
+    },
+    {
+      "path": "captures/clips/water_recovery_surface/frame_000005.jpg",
+      "bytes": 221622
+    },
+    {
+      "path": "captures/clips/water_recovery_surface/frame_000006.jpg",
+      "bytes": 221645
+    },
+    {
+      "path": "captures/clips/water_recovery_surface/frame_000007.jpg",
+      "bytes": 221270
+    },
+    {
+      "path": "captures/clips/water_recovery_surface/frame_000008.jpg",
+      "bytes": 222634
+    },
+    {
+      "path": "captures/clips/water_recovery_surface/frame_000009.jpg",
+      "bytes": 221455
+    },
+    {
+      "path": "captures/clips/water_recovery_surface/frame_000010.jpg",
+      "bytes": 222594
+    },
+    {
+      "path": "captures/clips/water_recovery_surface/frame_000011.jpg",
+      "bytes": 227670
+    },
+    {
+      "path": "captures/clips/water_recovery_surface/frame_000012.jpg",
+      "bytes": 221467
+    },
+    {
+      "path": "captures/review_water_active_approach.png",
+      "bytes": 935079
+    },
+    {
+      "path": "captures/review_water_active_approach_frame.json",
+      "bytes": 946
+    },
+    {
+      "path": "captures/review_water_active_approach_scene.json",
+      "bytes": 61228
+    },
+    {
+      "path": "captures/review_water_clear_approach.png",
+      "bytes": 928341
+    },
+    {
+      "path": "captures/review_water_clear_approach_frame.json",
+      "bytes": 943
+    },
+    {
+      "path": "captures/review_water_clear_approach_scene.json",
+      "bytes": 61177
+    },
+    {
+      "path": "captures/water_active.json",
+      "bytes": 568
+    },
+    {
+      "path": "captures/water_active_after.png",
+      "bytes": 838743
+    },
+    {
+      "path": "captures/water_active_after_frame.json",
+      "bytes": 924
+    },
+    {
+      "path": "captures/water_active_after_scene.json",
+      "bytes": 61218
+    },
+    {
+      "path": "captures/water_active_before.png",
+      "bytes": 909827
+    },
+    {
+      "path": "captures/water_active_before_frame.json",
+      "bytes": 887
+    },
+    {
+      "path": "captures/water_active_before_scene.json",
+      "bytes": 61277
+    },
+    {
+      "path": "captures/water_active_during.png",
+      "bytes": 842483
+    },
+    {
+      "path": "captures/water_active_during_frame.json",
+      "bytes": 942
+    },
+    {
+      "path": "captures/water_active_during_scene.json",
+      "bytes": 61127
+    },
+    {
+      "path": "captures/water_active_event_000_water_contact.png",
+      "bytes": 925073
+    },
+    {
+      "path": "captures/water_active_event_000_water_contact_frame.json",
+      "bytes": 949
+    },
+    {
+      "path": "captures/water_active_event_000_water_contact_scene.json",
+      "bytes": 61228
+    },
+    {
+      "path": "captures/water_clear.json",
+      "bytes": 465
+    },
+    {
+      "path": "captures/water_clear_after.png",
+      "bytes": 851353
+    },
+    {
+      "path": "captures/water_clear_after_frame.json",
+      "bytes": 911
+    },
+    {
+      "path": "captures/water_clear_after_scene.json",
+      "bytes": 61185
+    },
+    {
+      "path": "captures/water_clear_before.png",
+      "bytes": 843378
+    },
+    {
+      "path": "captures/water_clear_before_frame.json",
+      "bytes": 885
+    },
+    {
+      "path": "captures/water_clear_before_scene.json",
+      "bytes": 61219
+    },
+    {
+      "path": "captures/water_clear_during.png",
+      "bytes": 820492
+    },
+    {
+      "path": "captures/water_clear_during_frame.json",
+      "bytes": 925
+    },
+    {
+      "path": "captures/water_clear_during_scene.json",
+      "bytes": 61070
+    },
+    {
+      "path": "captures/water_recovery_surface_before.png",
+      "bytes": 879319
+    },
+    {
+      "path": "captures/water_recovery_surface_before_frame.json",
+      "bytes": 920
+    },
+    {
+      "path": "captures/water_recovery_surface_before_scene.json",
+      "bytes": 61296
+    },
+    {
+      "path": "engine.log",
+      "bytes": 1194
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/kart_holographic_records.cfg",
+      "bytes": 112
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/kart_preferences.cfg",
+      "bytes": 254
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/kart_sonnenhafen_session.cfg",
+      "bytes": 2416
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/kart_workshop_standalone.cfg",
+      "bytes": 107
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/logs/godot.log",
+      "bytes": 1190
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/CanvasShaderGLES3/16f1396f2f5ac39d277138cd33a6d284e2d97309f2a547816c220d0ef0318826/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 39551
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/CopyShaderGLES3/e360dbabe48fbad4409fd02e3794a652b8c7d7778b2d408785702371b1c962c6/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 55106
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/CubemapFilterShaderGLES3/017276394727d66a84d83b8b9d67287226d828c938b0adde3d2f699f78cf1582/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 31558
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/FeedShaderGLES3/9c5f15371d9ed62661ff3bb3ecc28f82cb15be9a4be89518b1f6fd8d372fbe4b/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 3837
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/PostShaderGLES3/a31034a68aa96e1495d69b387fe1f9198e7da7c39aaca2ae4881120445f14d7a/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 9397
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/016b69f39b47659de6e6a0f57a2327b856ee1bb9.cache",
+      "bytes": 710428
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/088819977836c5b6564ab06a33c4f259d49cd606.cache",
+      "bytes": 530954
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/0af61abf0f1644ae09322d780110fff5913e33f2.cache",
+      "bytes": 603253
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/0d6b9cc5e9ffd99bf0ae2927dbd0509f1b896684.cache",
+      "bytes": 737884
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/2115c615c01c3a0177be29c6ddcef01907dcf654.cache",
+      "bytes": 514713
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/21de1df33e3b89b02c67b5d08264060ccf834e63.cache",
+      "bytes": 680522
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/2a6c6e79bfb61c1cec2f5666a0bcf58284a47abc.cache",
+      "bytes": 609610
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/34c2a5e259e3a4e858e3fa56317c18ca02785954.cache",
+      "bytes": 625326
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/35d0e8fda4d8ab34e500fb219fa5e8bbf2d47770.cache",
+      "bytes": 626046
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/3bc2b45d7db132a4e8bf7fe13cb46276fd0ba109.cache",
+      "bytes": 590858
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/42dd65a667e8189c4b51ee47cc9b9f54aa1200c0.cache",
+      "bytes": 540950
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/43d45783219c79fd1cbd0eab4ac6d6e1b3efad92.cache",
+      "bytes": 636470
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/46256a5e5dd61baf8b9c471f97388e1b26f8f4d7.cache",
+      "bytes": 508705
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/4f0e14e32639545d3a044b9b4db87af07bbb13b6.cache",
+      "bytes": 619378
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/54e1153c49c5c78633a6c119bb29e862f99afbab.cache",
+      "bytes": 601870
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 520008
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/6c6b6820b4fba4f76c5ec92d0d37d87bf3d38765.cache",
+      "bytes": 510409
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/75dbda390b4d6b8d1bba67e8943ace8a4f64f756.cache",
+      "bytes": 618202
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/7610c7e24170c9ff2ef8d8f3a542d89520b2e49f.cache",
+      "bytes": 623410
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/77047cd41f429f33ceff24e890e174f5465e755e.cache",
+      "bytes": 517550
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/7b0606ca573c4619080b2a789e9af0a5d049d9ce.cache",
+      "bytes": 537290
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/80173753ed037c565142392a6d1273537f22394f.cache",
+      "bytes": 588857
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/84366ed46520476083c6b869fefb772ed1a067ee.cache",
+      "bytes": 627866
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/a55fb8cc06ab1385712e640d53fe74b8b9cde3eb.cache",
+      "bytes": 744900
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/ac01fbb81eae8c57fa52bb0fabc50620e15313fb.cache",
+      "bytes": 621814
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/aec18b880698fcdcabd9a327c49b50b2d99c31ce.cache",
+      "bytes": 661559
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/af589c99b7facbebfba6792d149fb75f5d563be3.cache",
+      "bytes": 630750
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/bdea330e1841f75bbc66184d42d79912229f2b71.cache",
+      "bytes": 493421
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/c339720ceae506c28d964c742aad1c9703fffb1b.cache",
+      "bytes": 626470
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/cf999139374656bb5de265cc5f26e7782e70a4e4.cache",
+      "bytes": 498873
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/dd5bdb9945f82508f6306c93363c41087914bb08.cache",
+      "bytes": 627942
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/f2e328ac8a780a17a0c65e242b0c8bc4fc063f03.cache",
+      "bytes": 743044
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/ff4ccdcf48aee80b1993f8fa21fde9e6c2460932.cache",
+      "bytes": 573277
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SceneShaderGLES3/6d63bbf4b53e4a6a75547f4788484cc8b6c054bccd3c1331ef7b8b504184effa/ff9c6151af09a0e5763aff254f80ae7482be7004.cache",
+      "bytes": 510409
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SkeletonShaderGLES3/e42116215ed2a92dea7085176e3b3f1089edcb71a3405ab67073ce8e77114587/6bb7c9a2fd1c4a8fa77cb96555b9b4a720209981.cache",
+      "bytes": 33141
+    },
+    {
+      "path": "isolated_userdata/godot/app_userdata/Lumo 3D/shader_cache/SkyShaderGLES3/9ed6b1ef29b56a1ac888c4de409d9caf637e7cb9b41ab33a7c5391c352788c40/2c82eb5fea9b549e20c9f41e308abf9a4fc5d76f.cache",
+      "bytes": 58082
+    }
+  ],
+  "runtime_report_passed": null,
+  "rendered_frame_count": 0,
+  "adapter": null,
+  "renderer": null,
+  "passed": false
+}

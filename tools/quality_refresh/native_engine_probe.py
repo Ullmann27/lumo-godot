@@ -20,7 +20,8 @@ import time
 
 
 ENGINE_SHA256 = "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
-PARTS = ("water_and_drift", "tiefenrausch", "apex_lagune", "bay", "states")
+PARTS = ("water_and_drift", "water_active", "water_clear", "water_recovery", "coast_drift",
+         "tiefenrausch", "apex_lagune", "bay", "states")
 
 
 def digest(path: Path) -> str:
@@ -39,6 +40,20 @@ def memory_available() -> int | None:
         if line.startswith("MemAvailable:"):
             return int(line.split()[1]) * 1024
     return None
+
+
+def capture_file_counts(files: list[dict]) -> dict[str, int]:
+    """Count retained capture files independently of the final runtime report.
+
+    These are file counts, not a gameplay, image-quality or device-FPS verdict.
+    A terminated process may have written valid partial evidence already.
+    """
+    paths = [row["path"] for row in files if row["path"].startswith("captures/")]
+    return {
+        "saved_capture_png_count": sum(path.endswith(".png") for path in paths),
+        "saved_capture_jpeg_count": sum(path.endswith((".jpg", ".jpeg")) for path in paths),
+        "saved_capture_frame_metadata_count": sum(path.endswith("_frame.json") for path in paths),
+    }
 
 
 def main() -> int:
@@ -103,6 +118,8 @@ def main() -> int:
     errors = [line for line in log_text.splitlines()
               if re.search(r"(?:SCRIPT ERROR|ERROR:|Assertion failed)", line)]
     report = json.loads(report_path.read_text()) if report_path and report_path.exists() else None
+    output_files = [{"path": str(p.relative_to(output)), "bytes": p.stat().st_size}
+                    for p in sorted(output.rglob("*")) if p.is_file()]
     facts.update({
         "state": "completed", "exit_code": exit_code,
         "wall_seconds": time.monotonic() - start,
@@ -111,23 +128,26 @@ def main() -> int:
         "engine_error_count": len(errors), "engine_error_lines": errors[:30],
         "tracked_changes_after": git(project, "status", "--porcelain", "--untracked-files=no"),
         "log": str(log_path), "log_sha256": digest(log_path),
-        "output_files": [{"path": str(p.relative_to(output)), "bytes": p.stat().st_size}
-                         for p in sorted(output.rglob("*")) if p.is_file()],
+        "output_files": output_files,
+        "probe_sha256": digest(Path(__file__)),
+        "runtime_report_available": report is not None,
         "runtime_report_passed": report.get("passed") if report else None,
-        "rendered_frame_count": len(report.get("rendered_frame_observations", [])) if report else 0,
+        "report_rendered_frame_count": len(report.get("rendered_frame_observations", [])) if report else None,
         "adapter": report.get("adapter") if report else None,
         "renderer": report.get("rendering_method") if report else None,
     })
+    facts.update(capture_file_counts(output_files))
     facts["passed"] = exit_code == 0 and not errors and not facts["tracked_changes_after"]
     if args.stage == "boost_owner":
         facts["passed"] &= "[KartDriveFxOwner] PASS" in log_text
     elif report_path is not None:
         facts["passed"] &= bool(report and report.get("passed") and
-                                report.get("image_capture_available") and facts["rendered_frame_count"])
+                                report.get("image_capture_available") and facts["report_rendered_frame_count"])
     summary.write_text(json.dumps(facts, indent=2) + "\n")
     shutil.copy2(summary, output / "run_summary.json")
     print(json.dumps({key: facts[key] for key in ("stage", "source_commit", "exit_code", "passed",
-                     "engine_error_count", "rendered_frame_count", "adapter")}, indent=2))
+                     "engine_error_count", "report_rendered_frame_count", "saved_capture_png_count",
+                     "saved_capture_jpeg_count", "saved_capture_frame_metadata_count", "adapter")}, indent=2))
     return 0 if facts["passed"] else 1
 
 

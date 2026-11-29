@@ -1,0 +1,1644 @@
+{
+  "schema": 1,
+  "source_commit": "df1ba481b298169b84b33748a157dc068e1c6f28",
+  "scope": "Exact df1 product dependencies and original candidate artifact registries, with the explicitly identified later import-owner probe; independent project/import cache, no autoloads or substituted assets.",
+  "source_root": "/tmp/lumo-driver-df1-source-remote",
+  "entry_scripts": [
+    "scripts/tests/kart_tail_fleet_capture.gd",
+    "scripts/tests/kart_tail_fleet_visual_capture.gd",
+    "scripts/tests/kart_import_surface_probe.gd",
+    "scripts/tests/kart_visible_geometry_test.gd",
+    "scripts/tests/kart_sole_skin_test.gd"
+  ],
+  "selected_files_before_import": [
+    {
+      "path": "assets/characters/lumo_animated/ATTRIBUTION.md",
+      "sha256": "aebbc082bd8737234cddeb6d1ddc4202b807aafb1509a294f4a080615c62baca",
+      "bytes": 1640
+    },
+    {
+      "path": "assets/characters/lumo_animated/Lumo-Animated-Mobile.glb",
+      "sha256": "3559f700784bc1006905ee3aae01e8bcfbffb95b4f621f7430ce771ba0e3efd5",
+      "bytes": 5156596
+    },
+    {
+      "path": "assets/characters/lumo_animated/Lumo-Animated-Mobile.glb.import",
+      "sha256": "fc146ea239d84439eba0c6c31810d9da031d10daf6e2302b7395dc3826deab2a",
+      "bytes": 1098
+    },
+    {
+      "path": "assets/characters/lumo_animated/lumo_studio_clips.gd",
+      "sha256": "c0b4be7f094b4f69942d92ad25d54c8c45f01b6cb8471c00e7d5a0513ee8df18",
+      "bytes": 196296
+    },
+    {
+      "path": "assets/characters/lumo_facial/ATTRIBUTION.md",
+      "sha256": "4bf37300273f8edc20b1557f7284da30d235ed1dc4f1999af4947bbb0056aa85",
+      "bytes": 2626
+    },
+    {
+      "path": "assets/characters/lumo_facial/Lumo-Facial-Mobile.glb",
+      "sha256": "e14aea79eb9918f5184c8ded64e8c1343bf71f553772a4f59298ada6862d9524",
+      "bytes": 8408740
+    },
+    {
+      "path": "assets/characters/lumo_facial/Lumo-Facial-Mobile.glb.import",
+      "sha256": "ea8637187b5af2f1315958c27117d05d594873c61727f6bdf0e2d910581dfb5a",
+      "bytes": 1341
+    },
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb",
+      "sha256": "48801da4e10e297902d493c7d9dab6e2fac2800dd3ee6779d3f98ba6d17ffada",
+      "bytes": 6012864
+    },
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+      "sha256": "b65cc6c7fd1ae782c4cf3e0e49106734c4656a6fb6a0974eb6f9bea95ebe73d6",
+      "bytes": 1083
+    },
+    {
+      "path": "assets/characters/rivals/roster.json",
+      "sha256": "abc87c7a18891b439e3adecb13739e86d737513a94f6d076c1fbd4d47ce2dc76",
+      "bytes": 5737
+    },
+    {
+      "path": "assets/fonts/Nunito-Black.ttf",
+      "sha256": "3a373c4d17cffecdc9f3c351e2ce9ec83edb0622925a59d802be24fd442346f8",
+      "bytes": 39260
+    },
+    {
+      "path": "assets/kart/production/details/kart_dust_film.png",
+      "sha256": "0522b98e39bc13c45ff6534cb4757283ff7a3a0e1ec109234a358e13ea738182",
+      "bytes": 5786
+    },
+    {
+      "path": "assets/kart/production/details/kart_flake_normal.png",
+      "sha256": "f14d9fe987a1c2ecacbc07705ef8d8170ecd9529a38ef8be1c3ccc2400d46a71",
+      "bytes": 48249
+    },
+    {
+      "path": "assets/kart/production/details/kart_sticker_atlas.png",
+      "sha256": "1c260ca2c969da602b2cd43241f90b077e250f10d03803aa29656a3a2bea0ae0",
+      "bytes": 87882
+    },
+    {
+      "path": "assets/kart/production/fleet/blitz.glb",
+      "sha256": "66d8037ca7f909fa3e1c4ed72a48fd4d60e923f260323e7038cd0c80e3950b25",
+      "bytes": 484296
+    },
+    {
+      "path": "assets/kart/production/fleet/blitz.glb.import",
+      "sha256": "b9d0d1635d3fae84e3c9b4598142d3748b12f86fef7b7fb0df9c6a4876d6d4ee",
+      "bytes": 1051
+    },
+    {
+      "path": "assets/kart/production/fleet/boru_rally.glb",
+      "sha256": "54061fe3996e21b58db8751f88d95615306ea366b66d21cb312fd6c8a8e9a725",
+      "bytes": 815784
+    },
+    {
+      "path": "assets/kart/production/fleet/boru_rally.glb.import",
+      "sha256": "988c3835853480c815507ae6c32398e79491ef8b19b2312938ff69f35f93815f",
+      "bytes": 1067
+    },
+    {
+      "path": "assets/kart/production/fleet/comet.glb",
+      "sha256": "5d3e0cf9909fefe5d10e7a648a164b6e3e5d0c2ba8a7ba9877655db0fc76df89",
+      "bytes": 1981764
+    },
+    {
+      "path": "assets/kart/production/fleet/comet.glb.import",
+      "sha256": "50cfd56caead37380b6c01d3cbc5263a7f24868b5eab48c80b59ab98befebe96",
+      "bytes": 1091
+    },
+    {
+      "path": "assets/kart/production/fleet/duenenspur.glb",
+      "sha256": "fd05fecada9a222b510e93c37474c0c1fb39ac77d1bab88755e8e695a94d3777",
+      "bytes": 618908
+    },
+    {
+      "path": "assets/kart/production/fleet/duenenspur.glb.import",
+      "sha256": "1673d0d103295e73cfd0d11e05ac18266a1b7e374f5743235456817b5b1b5006",
+      "bytes": 1066
+    },
+    {
+      "path": "assets/kart/production/fleet/gecko_velo.glb",
+      "sha256": "fb7c4e3c37b46fea2c5267785c9ca62deae33840b131b2e862ff239eeb3864cf",
+      "bytes": 531972
+    },
+    {
+      "path": "assets/kart/production/fleet/gecko_velo.glb.import",
+      "sha256": "24a14373f5ee0aac8b9d781f6273b905a362f3063a0a7bd8b721898ad4ace246",
+      "bytes": 1067
+    },
+    {
+      "path": "assets/kart/production/fleet/glider.glb",
+      "sha256": "79e5649ba3744ce23a32b8f2bcaeee6913e6fee282080f16d8a93bb036230308",
+      "bytes": 377236
+    },
+    {
+      "path": "assets/kart/production/fleet/glider.glb.import",
+      "sha256": "dda3680f3bece920488d731e7c0824962d447fa1e477dd5f896027508321062d",
+      "bytes": 1054
+    },
+    {
+      "path": "assets/kart/production/fleet/glutstrom.glb",
+      "sha256": "bf5c7c12540af7ebb8bd64e5cf4baa46174b98d7a3a1714c8e07833bac4ac524",
+      "bytes": 533244
+    },
+    {
+      "path": "assets/kart/production/fleet/glutstrom.glb.import",
+      "sha256": "32718bc7a14ff24fac9b4eb107c46d94f677ab98e477a282ad08724dfcf0aa4a",
+      "bytes": 1064
+    },
+    {
+      "path": "assets/kart/production/fleet/hafenflitzer.glb",
+      "sha256": "dd255a3fbdbb447875d87b71fe5eec99ce143337aad0db1f11e8579db9a2f3a7",
+      "bytes": 530156
+    },
+    {
+      "path": "assets/kart/production/fleet/hafenflitzer.glb.import",
+      "sha256": "74223aad53f4562bcbbbe551950a7435e7ed7951a45ae25f11d0cd4e035aac6a",
+      "bytes": 1073
+    },
+    {
+      "path": "assets/kart/production/fleet/iva_aurora.glb",
+      "sha256": "8de52cfb12699e76d9ed739a12602d8b4659f9819e5f543ffe31cb7ff246ab60",
+      "bytes": 426092
+    },
+    {
+      "path": "assets/kart/production/fleet/iva_aurora.glb.import",
+      "sha256": "50eb5d451c6f74b8f39b36119e21aa0443bc459b374d89278f137d6eebd00a23",
+      "bytes": 1067
+    },
+    {
+      "path": "assets/kart/production/fleet/koloss.glb",
+      "sha256": "13550e8c904cc346068d82c39c02036bb8cdf93d4c388f4611dafff7c9f891ce",
+      "bytes": 1076224
+    },
+    {
+      "path": "assets/kart/production/fleet/koloss.glb.import",
+      "sha256": "b62eb351cda700428ad13f0b9ce997ddcc6cd3a92c461e128f03db74a68a44f9",
+      "bytes": 1055
+    },
+    {
+      "path": "assets/kart/production/fleet/kristallfalter.glb",
+      "sha256": "6ad7d3756a2bd252713eed78572cc9e3b25e47364212af81e9632defd5d43e25",
+      "bytes": 403772
+    },
+    {
+      "path": "assets/kart/production/fleet/kristallfalter.glb.import",
+      "sha256": "76b5600d41a4ab525ddbfe7994ecadc9c4793f4e2aefccc3e7218bee8c92bbf5",
+      "bytes": 1079
+    },
+    {
+      "path": "assets/kart/production/fleet/kupferpfeil.glb",
+      "sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+      "bytes": 644596
+    },
+    {
+      "path": "assets/kart/production/fleet/kupferpfeil.glb.import",
+      "sha256": "68751bf27a0afc2f792648b45af199a4747168e19cd18a8ad9b1db6ccc4684a8",
+      "bytes": 1070
+    },
+    {
+      "path": "assets/kart/production/fleet/mondsprint.glb",
+      "sha256": "2d1b67f8c5a6b25b22ae2a3f20cbf3103114e11f0667862d3a8f7dbf081446ef",
+      "bytes": 441144
+    },
+    {
+      "path": "assets/kart/production/fleet/mondsprint.glb.import",
+      "sha256": "a030ec96fda3571a0ca71a048015e20830225f28b39af6908a801b4da448929c",
+      "bytes": 1066
+    },
+    {
+      "path": "assets/kart/production/fleet/mooslaeufer.glb",
+      "sha256": "87a36a45a0e7ecff72aa2d122b8a8afdd8d05c4b8bb8546918c9cb188593392b",
+      "bytes": 588692
+    },
+    {
+      "path": "assets/kart/production/fleet/mooslaeufer.glb.import",
+      "sha256": "7e91ec07a58cfdd7f3f128825d25530fc6fb9fe39babccf297ab5824aab286fc",
+      "bytes": 1070
+    },
+    {
+      "path": "assets/kart/production/fleet/nala_comet.glb",
+      "sha256": "949f5d0f6eeb2464a352b6363ebb6195412229fb512f8cb61def9dbce483a36d",
+      "bytes": 641440
+    },
+    {
+      "path": "assets/kart/production/fleet/nala_comet.glb.import",
+      "sha256": "85aee059cd8850c35b866d26ea9c45b5ebe667e4b1a672528a706233214945d0",
+      "bytes": 1067
+    },
+    {
+      "path": "assets/kart/production/fleet/noa_tide.glb",
+      "sha256": "64a77775ab6398f9505034ea03d8afbf295b8c9b91fb15ae0484cbd45969b341",
+      "bytes": 484564
+    },
+    {
+      "path": "assets/kart/production/fleet/noa_tide.glb.import",
+      "sha256": "e28b715c4cd2f96e2ae5ddb445f0ceb5f5dd6a1c5ed40d5f07bc7a8f76f52c31",
+      "bytes": 1061
+    },
+    {
+      "path": "assets/kart/production/fleet/phantom.glb",
+      "sha256": "f92f154b9c78ac6d175c6e7fd97049244e1fc609bb28565212af05683efa7f17",
+      "bytes": 460056
+    },
+    {
+      "path": "assets/kart/production/fleet/phantom.glb.import",
+      "sha256": "3b192fea4430cfcb2d2824587bc79ef52c5db11d5fd31c06df27b42355350073",
+      "bytes": 1058
+    },
+    {
+      "path": "assets/kart/production/fleet/schneewacht.glb",
+      "sha256": "4f218d8b26a1b2d64c3fc201ea7d28f78c2d9eec02867edd9c2b4ce1a458bab1",
+      "bytes": 658676
+    },
+    {
+      "path": "assets/kart/production/fleet/schneewacht.glb.import",
+      "sha256": "4a7d5f9b6a0ab11ce1b82fa889851a5106cb9d990a23986904421fa390bfba82",
+      "bytes": 1070
+    },
+    {
+      "path": "assets/kart/production/fleet/stella.glb",
+      "sha256": "aff95ce948a095bfcf587bcdcb15e677c93d23f75638b5f35290fa96705e4daa",
+      "bytes": 514404
+    },
+    {
+      "path": "assets/kart/production/fleet/stella.glb.import",
+      "sha256": "ceaabc4a0a3b2d304f7f455724c1314580a13821029b661462ddee1a13c37d30",
+      "bytes": 1055
+    },
+    {
+      "path": "assets/kart/production/fleet/terra.glb",
+      "sha256": "94cf325347427d33ed07b51c2f6442dcb0764c58703f286148e8c9112b128c10",
+      "bytes": 753112
+    },
+    {
+      "path": "assets/kart/production/fleet/terra.glb.import",
+      "sha256": "4aa6d1797d6eab0051f8511fa21fbed3764f7750f85f03f1e530238655cbe80b",
+      "bytes": 1052
+    },
+    {
+      "path": "assets/kart/production/fleet/turbo.glb",
+      "sha256": "87580a13cc85ed5320570561388f1cbdec8919fbe21f905eab66a0cddd0c4103",
+      "bytes": 553744
+    },
+    {
+      "path": "assets/kart/production/fleet/turbo.glb.import",
+      "sha256": "cc5f2b4e2f2be0ff1fc1a8b176b58937c4cec556d4e646d2b0efa66b2831a05d",
+      "bytes": 1051
+    },
+    {
+      "path": "assets/kart/production/fleet/werkmeister.glb",
+      "sha256": "54ff5341829bde746ed0a257f8c3a47753ec675621f06207d9fb131b05051c59",
+      "bytes": 686100
+    },
+    {
+      "path": "assets/kart/production/fleet/werkmeister.glb.import",
+      "sha256": "8c1d94ee1d6823a130f5ce505b02194556a2ce4c209d06acb49f684395263186",
+      "bytes": 1069
+    },
+    {
+      "path": "assets/kart/production/fleet/wolkenkurier.glb",
+      "sha256": "b62ffd4eecc59988b8d0eef1cbe0dbcb7770fd0e72efe1a7b11f650e7f1cbeac",
+      "bytes": 473972
+    },
+    {
+      "path": "assets/kart/production/fleet/wolkenkurier.glb.import",
+      "sha256": "5ab533775c01e43cf67243dbc40450448a5ea9ff4c1e0eaafa53daab0ccf874d",
+      "bytes": 1072
+    },
+    {
+      "path": "assets/kart/production/fleet/zuri_volt.glb",
+      "sha256": "2a9c3861ee3ae14941cb68c8ba214c03272b89a181fe3e468284d8b3891e5f74",
+      "bytes": 589932
+    },
+    {
+      "path": "assets/kart/production/fleet/zuri_volt.glb.import",
+      "sha256": "d550a70e269ce7e5d8deca6a7482074f84e326c3b8487c3c615dc614f2a1b47a",
+      "bytes": 1064
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_comet.glb",
+      "sha256": "cd938b0680b0532906e3b99517c29cc61a69ba919a4d061253ffa79ce3d4c213",
+      "bytes": 2072640
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_comet.glb.import",
+      "sha256": "8bd29f4ac3d8247f97dfea17bc5a58d90cc2dc6a2e37fb63ce4117e4697de5a3",
+      "bytes": 1071
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_comet_lod1.glb",
+      "sha256": "01a8ef9dc0d12a257df2a18ce0d6933cf6b372139112dc0e56368b95995e095b",
+      "bytes": 1016808
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_comet_lod1.glb.import",
+      "sha256": "c784a57225e926348a6c95c3c30566dc57edcd03f3ccf6918676342af54329dc",
+      "bytes": 1087
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_comet_lod2.glb",
+      "sha256": "43f08e3c3330d5b92645d446aa959b36ee9b964eddcce5c3effe155671b8803a",
+      "bytes": 740716
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_comet_lod2.glb.import",
+      "sha256": "e01869352d33a536135e11376f2ac8b9a31b68fe5bffb39133905bb93b578716",
+      "bytes": 1087
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_comet_showcase.glb",
+      "sha256": "9e2c1d7eb044feb0d2ebdcc2542d60abf47455980d63cccfdcfb01ea245db2f2",
+      "bytes": 134416
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_comet_showcase.glb.import",
+      "sha256": "bada7bb77be4cd1c959ce807f303968e0f9e802855bf707a452fa90abe20a4f5",
+      "bytes": 1098
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_glider.glb",
+      "sha256": "fdaee62eae925122595e506d2d8ff119bb1fe01106955781222a63e043634fd6",
+      "bytes": 2101384
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_glider.glb.import",
+      "sha256": "824c464b6364c8dd8de608c611d5745529bc3a421252d9c45b9d131f1a8a155a",
+      "bytes": 1075
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_glider_lod1.glb",
+      "sha256": "586ceb3baf05a4a0e360d2a2d3fed857426df8dd2bb61d78d65209b8700aa268",
+      "bytes": 1033044
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_glider_lod1.glb.import",
+      "sha256": "7319c2b9ca4c14abc2a6359afe68b4c9bc2e2bea91688a35256d6a3791249afa",
+      "bytes": 1090
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_glider_lod2.glb",
+      "sha256": "98e015b1c54e09f11eb5128fd241d7ac808d14360d4bfcc194099fca25879d9f",
+      "bytes": 750780
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_glider_lod2.glb.import",
+      "sha256": "2b8d0cb3c4e52a6800bb2d6a11e1443bfcb4b1d1e09f29664f14fd350a19f241",
+      "bytes": 1088
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_turbo.glb",
+      "sha256": "8460482a2da24f96d26844c952f90406a15e856b366ea010eed30805b888ca07",
+      "bytes": 2094320
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_turbo.glb.import",
+      "sha256": "5949050bcc023d6159bb94566a3822d13874a396bfd7e97a08ca164f9bd012a6",
+      "bytes": 1072
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_turbo_lod1.glb",
+      "sha256": "b48914572d12393feff94a5f953663bd79f7f74b0305a01e6ad17fcc2df63625",
+      "bytes": 1026304
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_turbo_lod1.glb.import",
+      "sha256": "05d947062d9960845c1236cf49f4e4a3ce3a4658a6bbcf42d32307aab309095a",
+      "bytes": 1086
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_turbo_lod2.glb",
+      "sha256": "ceace31bbb285d63b2b919f9cc1a7b1911fa5d4ca58c8aac85fc6a2eb4bfba3b",
+      "bytes": 745828
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_turbo_lod2.glb.import",
+      "sha256": "cc0b11aecb1435a254e2cca4fc9146745cff9fcff31396e089a49e0e8276c79b",
+      "bytes": 1087
+    },
+    {
+      "path": "assets/kart/production/meshy/blitz.glb",
+      "sha256": "90bb0b38c788c32b5ec7169df12a08d898eb09c09dd8a0cb5bfe7165a025860f",
+      "bytes": 3771340
+    },
+    {
+      "path": "assets/kart/production/meshy/boru_rally.glb",
+      "sha256": "f5bffd23d3a95dbe002fccca5c1f0a591f2efb28d0957e48201661273a0bb107",
+      "bytes": 4128408
+    },
+    {
+      "path": "assets/kart/production/meshy/comet.glb",
+      "sha256": "d4cddf2d37620c34bec36f0f68a541f3be0fb6b6945d0db2ee29e8464e1e99f1",
+      "bytes": 7172216
+    },
+    {
+      "path": "assets/kart/production/meshy/comet.glb.import",
+      "sha256": "cc51bc64221ff85e4ee52fee5f37136fb25cdf1347ceb528757348924436339a",
+      "bytes": 1047
+    },
+    {
+      "path": "assets/kart/production/meshy/comet_0.png",
+      "sha256": "a935390c5197e92790198f00fe3e18633c20e921ee83476a4643310ed237e06b",
+      "bytes": 3301176
+    },
+    {
+      "path": "assets/kart/production/meshy/comet_0.png.import",
+      "sha256": "6dfae3460b7c01b79141be8d3a13aebf13bac2ead6a8cb92a822f553d35aeb0c",
+      "bytes": 1061
+    },
+    {
+      "path": "assets/kart/production/meshy/gecko_velo.glb",
+      "sha256": "a939ce258d2a4774f1337c5050df291e616abce5eae4521b363e8bde028fbc13",
+      "bytes": 4162172
+    },
+    {
+      "path": "assets/kart/production/meshy/glider.glb",
+      "sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+      "bytes": 3220640
+    },
+    {
+      "path": "assets/kart/production/meshy/iva_aurora.glb",
+      "sha256": "adf80a9760556277ce334ebe7e210926fef0cc9576eba6a8ba3b54a21c57451c",
+      "bytes": 4446488
+    },
+    {
+      "path": "assets/kart/production/meshy/koloss.glb",
+      "sha256": "9f2a475faed1f2dbac01254508ae5f6ed6c9c373828341caa72cc79cefbdae1a",
+      "bytes": 4659856
+    },
+    {
+      "path": "assets/kart/production/meshy/manifest.json",
+      "sha256": "4b7eb9ab99d3d22db21d9c5958ed727559b6ba0fe0c0e4e1e16df79c22b6571f",
+      "bytes": 3493
+    },
+    {
+      "path": "assets/kart/production/meshy/nala_comet.glb",
+      "sha256": "bf1891545681b6ae1ce368de2f4a2837fe0145f511fdf4bdcdd6c2192779f99f",
+      "bytes": 3704176
+    },
+    {
+      "path": "assets/kart/production/meshy/noa_tide.glb",
+      "sha256": "06bb5b26551146fc82b4decb47cee26948765e4a43d2ca8004255209a1126d1d",
+      "bytes": 3278228
+    },
+    {
+      "path": "assets/kart/production/meshy/phantom.glb",
+      "sha256": "6b1bdb9e2d9348719ebb30a866bb8f40daeba8f2f4a89ca9f3fb73cd1b8f6a8d",
+      "bytes": 4623304
+    },
+    {
+      "path": "assets/kart/production/meshy/stella.glb",
+      "sha256": "ea9cd38d226a3d8394fb7156b9bf980d5d64585adf112e7dd067ed14c92d2ab0",
+      "bytes": 3541772
+    },
+    {
+      "path": "assets/kart/production/meshy/terra.glb",
+      "sha256": "4ba213e5cb6a57f4eb7ccfc19f35f9a5a17053c80bee6fe9aabb424064edef28",
+      "bytes": 3986076
+    },
+    {
+      "path": "assets/kart/production/meshy/turbo.glb",
+      "sha256": "67ab2519fab0fdc080af68efcb269d50332bb0398a233e06fab48e2f44ce0f13",
+      "bytes": 4205864
+    },
+    {
+      "path": "assets/kart/production/meshy/zuri_volt.glb",
+      "sha256": "5a26928fa92938b38a6081251331e31f8700fbd235995d2e197a69ed0b7fe2c6",
+      "bytes": 3712420
+    },
+    {
+      "path": "assets/kart/production/parts/kart_parts.glb",
+      "sha256": "bbeff2aecb10ccfb11c1d143e2f1a8b31bc7782ec8f2ce2c4401e5063c06de1d",
+      "bytes": 569504
+    },
+    {
+      "path": "assets/kart/production/parts/kart_parts.glb.import",
+      "sha256": "1e9407c8642216a217a732a4ebb7a9876bfea4c9a6f9ccf2b753983b5260fabd",
+      "bytes": 1065
+    },
+    {
+      "path": "assets/kart/production/parts/parts_ballast.glb",
+      "sha256": "5504cd572b6d0299c0178c291b036a63ddf0eb35f0d5746fdeb77489665f4811",
+      "bytes": 135220
+    },
+    {
+      "path": "assets/kart/production/parts/parts_ballast.glb.import",
+      "sha256": "491d3475e67eac915d319a33281c6e73380dd8ec95e5ec6516adf7360ba8c175",
+      "bytes": 1073
+    },
+    {
+      "path": "assets/kart/production/parts/parts_booster.glb",
+      "sha256": "9ab082efb660530b2141294a4a5cfa70c6f6e484f95ad763509f17c46cefca48",
+      "bytes": 92892
+    },
+    {
+      "path": "assets/kart/production/parts/parts_booster.glb.import",
+      "sha256": "32f750a22c23b56d8afe6d0385cda6b7541d186ead552cfbec880de253ac8ab1",
+      "bytes": 1074
+    },
+    {
+      "path": "assets/kart/production/parts/parts_brakes.glb",
+      "sha256": "4eaf8f09480ad08911d4ae9822d5883086d7b46c48af15a6b210b999244727d5",
+      "bytes": 158000
+    },
+    {
+      "path": "assets/kart/production/parts/parts_brakes.glb.import",
+      "sha256": "0425fb93fbcab1d0ab3f34259b7182b84ca216ebfa89b8f9340216495ac792de",
+      "bytes": 1071
+    },
+    {
+      "path": "assets/kart/production/parts/parts_engine.glb",
+      "sha256": "b00f911725c6a3bf78a7dfbfe2d80b99329e0321d0e45527a30c3ee918b537b6",
+      "bytes": 117724
+    },
+    {
+      "path": "assets/kart/production/parts/parts_engine.glb.import",
+      "sha256": "db9f9f9973e9c48aebf164e4b090f5ca26d4e4cdd8b5788a4edf6243a1e4c284",
+      "bytes": 1071
+    },
+    {
+      "path": "assets/kart/production/parts/parts_evolution.tscn",
+      "sha256": "35109062b40c5640ad40a61d86750cdd897a2edf3d239430dca469e19a6327d5",
+      "bytes": 198
+    },
+    {
+      "path": "assets/kart/production/parts/parts_gearbox.glb",
+      "sha256": "f398f773ba40970bc9bdd71389efb6efffb59cdf1e2dc2305d2e4c694dc99585",
+      "bytes": 425280
+    },
+    {
+      "path": "assets/kart/production/parts/parts_gearbox.glb.import",
+      "sha256": "05806e1e531c9e7fbdd41b89a19cd1b71e4a7292afaebe94d3d42fa794c9359d",
+      "bytes": 1074
+    },
+    {
+      "path": "assets/kart/production/parts/parts_steering.glb",
+      "sha256": "16ced7d8fe51de52fac18be58655f1deab72f8e52d7af09401c0c23faad809a1",
+      "bytes": 161820
+    },
+    {
+      "path": "assets/kart/production/parts/parts_steering.glb.import",
+      "sha256": "428531069256cd539fabe14ea8d47884b17b6b02359a4bc0765884dbe9979b70",
+      "bytes": 1077
+    },
+    {
+      "path": "assets/kart/production/parts/parts_suspension.glb",
+      "sha256": "d519c8e9818dd4490aa69d6ef021ec8769601f1362e829e7ad81c425a1d252b4",
+      "bytes": 59668
+    },
+    {
+      "path": "assets/kart/production/parts/parts_suspension.glb.import",
+      "sha256": "b3c9a71a4370557e742b37320bbab10c265a0632021a0c4f7f190fc611a5547a",
+      "bytes": 1082
+    },
+    {
+      "path": "assets/kart/production/parts/parts_tires.glb",
+      "sha256": "f5fbaadea63da2f80c8956b9c92727e5e68a82f4ac95ad497d14ab7477cc01fe",
+      "bytes": 182052
+    },
+    {
+      "path": "assets/kart/production/parts/parts_tires.glb.import",
+      "sha256": "6e78d0092b89c27ca526ae0a928a9493499a19851afb9222956b03b28a9f3534",
+      "bytes": 1068
+    },
+    {
+      "path": "assets/kart/production/parts/parts_wing.glb",
+      "sha256": "fb2fd36436c46fd9f0ec8bdbf29a26a4f4402acb11e6335545e6ad2da42c5a6d",
+      "bytes": 55212
+    },
+    {
+      "path": "assets/kart/production/parts/parts_wing.glb.import",
+      "sha256": "542c3d40f0e7a9ecaa187356c33bc8ee82820b9cf464ee84d601f7932eadb237",
+      "bytes": 1065
+    },
+    {
+      "path": "assets/kart/production/parts/parts_workshop.glb",
+      "sha256": "4c74dafad34e0eee0b87f6f029ff33d0ea99ae0819784befe25d4c6d12438fca",
+      "bytes": 317840
+    },
+    {
+      "path": "assets/kart/production/parts/parts_workshop.glb.import",
+      "sha256": "33bc205e85cde2585139364b8d352be86e958398407879766918fe753e0feb3b",
+      "bytes": 1077
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Ballast_Front.png",
+      "sha256": "4a6d1cc78d44c5399f06fbdaf390111f6aacd25996cdf1fbcc6d4f33467390cf",
+      "bytes": 102402
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Ballast_Heavy.png",
+      "sha256": "fe4f702c19f4e6e4f2b3a2f05fec3aea4012d4db8e14e860abf97a363c76ad20",
+      "bytes": 103698
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Ballast_Light.png",
+      "sha256": "9a54f7b7f48c98e8b394085acd477d2f2bbf2a8d5378cb83dbcabe501729d256",
+      "bytes": 103996
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Ballast_Low.png",
+      "sha256": "1529ab242d453636accad28a6b67f4e88520866de12ea003bfc09f99bdc9b2ef",
+      "bytes": 103957
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Ballast_Rear.png",
+      "sha256": "07d2c1726198abf5e8e38a0f0888822e26505fe0c091f8fa45e644feef858ec7",
+      "bytes": 102083
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Booster_Cool.png",
+      "sha256": "162e0ce910cef078837449d190f3580436c43f8095a71b7bf171850e59c97921",
+      "bytes": 47873
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Booster_Igniter.png",
+      "sha256": "ae946e38576bd88bac2127f135d522020603fc41c2882a3c24040a2a06e2ce73",
+      "bytes": 50214
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Booster_Long.png",
+      "sha256": "344ceb9824fd000d6b1b93db34c07eae69783e700a56bd1adc1d8c00463a69bb",
+      "bytes": 40786
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Booster_Short.png",
+      "sha256": "2ead09c1aa923b03841061a4edf0edbc830c50658e6816ed6b611d3f5c72ea76",
+      "bytes": 31290
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Booster_Twin.png",
+      "sha256": "e13243cd7a35abb9555dbc83b1c7a343685dd82a2bcb1a515dcead898a40a2d7",
+      "bytes": 54580
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Brake_Abs.png",
+      "sha256": "4c83926eccf6ad8d9406943712fbb5964b45f5b255abdddc253bb55a3525a5c7",
+      "bytes": 60214
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Brake_Drift.png",
+      "sha256": "ffafaadb85e3856e8cb028e67fef78ca6dcb7a642488912136942b15f7e785df",
+      "bytes": 73476
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Brake_Light.png",
+      "sha256": "a8b8577d3b1ab8c29102bacbb51a82e3780a5d2f0b7e1b78012a04b2e719675d",
+      "bytes": 63302
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Brake_Regen.png",
+      "sha256": "316fc57b3000867a65dbc2c6986d97bf6830c706c2b6493a8a6f78b6228ff801",
+      "bytes": 79147
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Brake_Sport.png",
+      "sha256": "69b93a321ce527db0e8b260351b39b37e83293e4d4478c58fb4a8846f4b11091",
+      "bytes": 74477
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Damper_Air.png",
+      "sha256": "4e62ef3d1b28528af6493ab362c6335261e86d387777d793be7a4963e0a96556",
+      "bytes": 47393
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Damper_Heavy.png",
+      "sha256": "329be9b9704d1beccedd68bb027ffed342900894e2a3bfe2ba34e4c60e10af49",
+      "bytes": 44670
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Damper_Offroad.png",
+      "sha256": "cc208a4c87d2ae1619f769732e023db51003d1b0d4bc665a9a08206bc9aea25f",
+      "bytes": 55101
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Damper_Sport.png",
+      "sha256": "49ae123a25ed8f3146c55fe735919de2b9f3b41e181388a9a03bda6128829a4f",
+      "bytes": 33050
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Damper_Spring.png",
+      "sha256": "8e05a4c7d9e7ddae1acf01998541fcbc4345615b4fdcbfb477676b4b15b5e1ed",
+      "bytes": 38064
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Engine_Charger.png",
+      "sha256": "e69e88398431899d0b68e85ccd2e3e2ac7f09a214b4df2c6906cc105c42c5bb5",
+      "bytes": 79495
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Engine_Hybrid.png",
+      "sha256": "48b14055d144e75f008dc4588b3fbef03d9b9696b2da40d46788a4540423c7f0",
+      "bytes": 76923
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Engine_Light.png",
+      "sha256": "666863823fe37bc74e69e38521c7b7574225266fd16997a5cdb5adcab8914d6e",
+      "bytes": 69655
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Engine_Long.png",
+      "sha256": "894b5486c8c47c8bed413854831fe77598f7123c1d78f269f612e134a4736e92",
+      "bytes": 57273
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Engine_Sprint.png",
+      "sha256": "cfd4c14f1a96dbe5a367dd8c19e3656045805d427f44336fddc8610481f3e6f1",
+      "bytes": 53993
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Engine_Torque.png",
+      "sha256": "21d58bf07a38f48f2908df784847f8561901b9ab971395b6499bbad3c5476c62",
+      "bytes": 78390
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/ExhaustTip_Copper.png",
+      "sha256": "549cc2ad99989d8a4a414f53570a579d782851a723cfb4019f41e14aa912f93c",
+      "bytes": 57836
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/ExhaustTip_Rally.png",
+      "sha256": "c658b739c4928b7f346848795a988454f6d1cbe392075677e53a84eee071783e",
+      "bytes": 58679
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/ExhaustTip_Rocket.png",
+      "sha256": "3a70fa2d99dc03450783a50b71a0a9ea43c604dae59b90f847cc4cd54c4b6a83",
+      "bytes": 44696
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/ExhaustTip_Slash.png",
+      "sha256": "47642c3bb71fec5a36d917799414765cde7f4817680cf4b1631319e4420b6f26",
+      "bytes": 53481
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/ExhaustTip_Slate.png",
+      "sha256": "f93ac67c50b70f9136fde978e396b22c091758db69f0a7cf54cf1b0e82a571bc",
+      "bytes": 53859
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/ExhaustTip_Twin.png",
+      "sha256": "79208c0937d5eb1a7ce0785af8e5834392230c5e7ecbc48d2a1b3804116243f7",
+      "bytes": 35004
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/ExhaustTip_Vent.png",
+      "sha256": "6afcb015ed840f889e55ad336cfa95f64d9cd786a1dfc6ec32e258d75c19790f",
+      "bytes": 57979
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Gear_Crawler.png",
+      "sha256": "c4698863bd5d0e12eca9300e002305b0d86ae71f04b2d5272804254dd8842ffd",
+      "bytes": 120188
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Gear_Locker.png",
+      "sha256": "d0cb9295161cc4441ccae1263f01648afe6d914fc64692dc3e084d9362433a09",
+      "bytes": 117867
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Gear_Long.png",
+      "sha256": "8b477a616cc80569f15646dd673d30186cf2953f770835f7292587a1203b7c69",
+      "bytes": 117527
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Gear_Overdrive.png",
+      "sha256": "9c5e52a1b56c4672a0a2896ac714c596e2285db86823a6e6825ef986515b9191",
+      "bytes": 118557
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Gear_Short.png",
+      "sha256": "5dd361ede08cfb8cf4f0602dd140061f8b3b34e7136cc0e10616054b9bee6f38",
+      "bytes": 118200
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Serie_ballast.png",
+      "sha256": "518a6753b7196fbbbf0bc4dbf72bde06fddcde03c2de832c919f2e73011fc7ed",
+      "bytes": 102048
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Serie_booster.png",
+      "sha256": "2e3b2db49a46b043f9f1b868c8ffe65da19a78e1767d1a54e8e9c2ccc2429531",
+      "bytes": 92050
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Serie_brakes.png",
+      "sha256": "21961aadc2895682c762703ec9841c833cba3d9f8cbbb83946ca2d50b7e11bf7",
+      "bytes": 127576
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Serie_engine.png",
+      "sha256": "c67a5a5786486347f5bf725f8e5721e89cc585370aca1b4c54ba4eae1b628ea6",
+      "bytes": 91109
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Serie_exhaust.png",
+      "sha256": "49285aade9bead8f2b43cce5c0ebbc5d9a50cd0f67310545958b4eadb154240c",
+      "bytes": 96552
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Serie_gearbox.png",
+      "sha256": "f186dfcb279d927cfbe66e362aac6654f379c5357e439e5e0934981bb06b8c2d",
+      "bytes": 117165
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Serie_steering.png",
+      "sha256": "10d840fca37cde3a00f8fe09c44e4493b9291517c095e6c3f767a2ab583ce88e",
+      "bytes": 131284
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Serie_suspension.png",
+      "sha256": "be8baf2a42f509b825af830dcef190012df97e7b0614dd619e28bbfeefc6bf2f",
+      "bytes": 96091
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Serie_tires.png",
+      "sha256": "677defec121925ad3afdf0e428d8d9a88077b131fd02795f307f2a18253b989c",
+      "bytes": 101124
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Serie_wheel_cover.png",
+      "sha256": "77a1771a45a0438268f626a1f620d31e53641034539eaf4fca1b6d0c4defa234",
+      "bytes": 110340
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Serie_wing.png",
+      "sha256": "e729715b7cd05db0e6815a768db8f86eb52ea1ad4026198207d873e8eb92fc44",
+      "bytes": 93041
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Steer_Air.png",
+      "sha256": "167a0bd90bd195290d23cd2193a294fd7d56dbf283037144b8c8d6a41dba48fc",
+      "bytes": 132537
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Steer_Calm.png",
+      "sha256": "740c361efe5ec26ecc693d91424f358c78a9d23069230cf25e7deb52746cc946",
+      "bytes": 131798
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Steer_Direct.png",
+      "sha256": "eb02bfc04d8f61abbd3b51848618fb49541d96c1e3c6d8d3682c42207523a498",
+      "bytes": 131788
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Steer_Servo.png",
+      "sha256": "27486a6be302ebe4d5fe8bf05cd35ccac980aad813ad8b4818296489509c596d",
+      "bytes": 131256
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Steer_Track.png",
+      "sha256": "af6c191793d6bab418e6a052430234196f680e1be79e796c6dedb9ecd22ccbfd",
+      "bytes": 131926
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Tire_Drift.png",
+      "sha256": "da3a8af3d1c307bed056cbb05b5965ffd0725b5f687df9091fa0202a44f62c6f",
+      "bytes": 92894
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Tire_Gravel.png",
+      "sha256": "6212815d78b80eff2e22080004ab48dc17a520659138e45f803ee2a0569183b1",
+      "bytes": 107219
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Tire_Grip.png",
+      "sha256": "96e088912bc687b412ed62664084305a1749289f64c4c114af9cc561d9a45e1c",
+      "bytes": 90511
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Tire_Knobby.png",
+      "sha256": "a7d6c4e613c7bb33680d8a068d2a74f621aa892d248f2cb9a2ce869169b12d6c",
+      "bytes": 98680
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Tire_Rain.png",
+      "sha256": "d1b61e2c7bc8408a3164dc35d441fb611b1b610262bb65a8385bdcec6cd8e0de",
+      "bytes": 94365
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Tire_Sand.png",
+      "sha256": "ce8fc653ba41e5d8096cf30d7f7581ccfeafc28ba082911ef16d0b0c74aae3cb",
+      "bytes": 108525
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Tire_Slick.png",
+      "sha256": "fd8ade587458887385f8b0e89a7e28737dba13ed20f9042e8cb93f247c1dd4d8",
+      "bytes": 91722
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Tire_Soft.png",
+      "sha256": "2d68f347d7d744e19644172869ed2ee40284649d2ea5855e4cea8bce108a029f",
+      "bytes": 92461
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Tire_Touring.png",
+      "sha256": "23eba69cce3ef84772e716362aea1f91c9a782490fd0170eb57e99fd799e9358",
+      "bytes": 104562
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Tire_Winter.png",
+      "sha256": "fd22dd99f612e41d72bc820a66851a9507ad130542dbc64df9daf13c5af1498b",
+      "bytes": 109708
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/WheelCover_Star.png",
+      "sha256": "85bf06e1a9d8c0bd29f27003ceddfaf9c843932061ea8d09d6f61ba6690c3c46",
+      "bytes": 61130
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/WheelCover_Turbine.png",
+      "sha256": "04d6d81777139dfdaba2459498a0a55a6b299914209c719ddecdd37ed7344981",
+      "bytes": 63648
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Wing_Big.png",
+      "sha256": "f3ea55cfcc97573849382e60cbbadbbed1644850031cc6493e987901a3b0655b",
+      "bytes": 40084
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Wing_Fin.png",
+      "sha256": "ea320ca540877815e57dd11b2bbeacd3b07bd7dca8a16a81971984c8a39d9724",
+      "bytes": 46985
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Wing_Flap.png",
+      "sha256": "b89da1f66b367fedb5220f98fadbfe838c598cd8be4dd9fb3c2800463a40e598",
+      "bytes": 55971
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Wing_Flat.png",
+      "sha256": "60c0fee8c08da8fc82b71743bf4848f361c2fe0b4ffb40b96fecd7a5c059cb66",
+      "bytes": 26278
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Wing_Glide.png",
+      "sha256": "ca2b96485d30314902be4a34ee30a4b47b3a2324b904d3696171d917fdbf05a4",
+      "bytes": 32222
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Wing_Jump.png",
+      "sha256": "4e023b93761b13b6c0497e50e16a0794cdb2d110d6e922ff0b1fc11a3c9abff3",
+      "bytes": 46885
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Wing_Tail.png",
+      "sha256": "5ac3c9cb34011fdfe63e44e7ed39d5071c6c9076191cf0a17e6c77f243c37a24",
+      "bytes": 44297
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/Wing_Tandem.png",
+      "sha256": "d7cbc415779cfff27294acb5f0db0f88d20974301dcc07a6386d31e8697500d7",
+      "bytes": 45603
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/evolution_ballast.svg",
+      "sha256": "297f418e556ad880fa669d9abf9dcf2777a6b61ae806ff7e4bc44bd2a67b1751",
+      "bytes": 779
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/evolution_booster.svg",
+      "sha256": "705e1dbf6145274faa64b8159c412197ac240d0a473104d399e57a7cbcbb7302",
+      "bytes": 811
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/evolution_brakes.svg",
+      "sha256": "bd7267ab70c335860d8a80a3aff52762815d09590d462b5fd2251ebb4663565a",
+      "bytes": 793
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/evolution_engine.svg",
+      "sha256": "255421d5f64523f4d0807f0f4d9858424afda708b16e5cd51d23a0e238dbe92b",
+      "bytes": 865
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/evolution_gearbox.svg",
+      "sha256": "94de7f6f1bfff8dc014651ece754f66fcf63bc0392abb296dab986f4aca17277",
+      "bytes": 794
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/evolution_steering.svg",
+      "sha256": "64fd2154119078d9968d4675406182855c9ce54e201d195374b6f760b4b48073",
+      "bytes": 796
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/evolution_suspension.svg",
+      "sha256": "f29dbf3a816839f90ce721b8db8fb090b6c5e612ce184300745bad3c7d2af96f",
+      "bytes": 875
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/evolution_tires.svg",
+      "sha256": "e76b0a65b061ed0412840b8f46ea60ab10c30b6a4a6ed1704c3c09f091465c51",
+      "bytes": 744
+    },
+    {
+      "path": "assets/kart/production/parts/thumbs/evolution_wing.svg",
+      "sha256": "b1768012bfa71bc59fb818ce6762ecda05c9ef7489883b106f33d259029e2b1e",
+      "bytes": 763
+    },
+    {
+      "path": "assets/kart/production/tail_passage/lod_families.json",
+      "sha256": "f6254ab7086047e8582cb4f9e610b509388eef342089c9ac566e519961dfd982",
+      "bytes": 19604
+    },
+    {
+      "path": "assets/kart/production/tail_passage/lods/comet_lod1.glb",
+      "sha256": "e15eb26856ad9e7594d345a18003b9d12ad06dbe5fc05cbaec4cfbb1dff78856",
+      "bytes": 738516
+    },
+    {
+      "path": "assets/kart/production/tail_passage/lods/comet_lod1.glb.import",
+      "sha256": "1a953dab61451ff440662f6a499b2bcb4ea3742bcf2a76bd15d6b62b632508b7",
+      "bytes": 1076
+    },
+    {
+      "path": "assets/kart/production/tail_passage/lods/comet_lod2.glb",
+      "sha256": "8263c7394aac54d4261adae9110aca207b5f4be2a24404d14e547aa884360af3",
+      "bytes": 460544
+    },
+    {
+      "path": "assets/kart/production/tail_passage/lods/comet_lod2.glb.import",
+      "sha256": "24eadd8d5929db3aed9e6200573b444b25420e8e14a5d1de79e8b6721e4b06ae",
+      "bytes": 1076
+    },
+    {
+      "path": "assets/kart/production/tail_passage/r02_driver_clearance.json",
+      "sha256": "f804da5b54189a3399f402a88903e75cac38b011cc347415831df73e0213f3af",
+      "bytes": 220203
+    },
+    {
+      "path": "assets/kart/production/tail_passage/runtime_fit.json",
+      "sha256": "f0af6bfd766e3ad70923e1579a73dfe18ec4b8aae11998af77255a159d1437ee",
+      "bytes": 925
+    },
+    {
+      "path": "assets/kart/production/tail_passage/surface_imports.json",
+      "sha256": "3f606d0af96a8904bf79c4c3a40a68061d8994f98a6a8f20f0cac29c4afdcc4f",
+      "bytes": 1975
+    },
+    {
+      "path": "assets/kart/stunt/lumo_balloon_emblem.png",
+      "sha256": "7ec4f4ab0c1fc2a667c54f204eecf2e243b1bb254df23b3db40448d0a0f6eec0",
+      "bytes": 94898
+    },
+    {
+      "path": "assets/shaders/kart_balloon.gdshader",
+      "sha256": "bf5945947c53b8cd4521de4bf75b48c951fa17cd3f134e7c435e2857fa3b5437",
+      "bytes": 905
+    },
+    {
+      "path": "assets/shaders/kart_lumo_cinema_high.gdshader",
+      "sha256": "85881b8a48a4b4f48e772d4518f846b4e3934eeaf418d52a9db33e37104c49f4",
+      "bytes": 3921
+    },
+    {
+      "path": "assets/shaders/kart_lumo_cinema_mobile.gdshader",
+      "sha256": "928e51083968d94e4361f6aa75f84c60a7c21141f3130a3901fc445c58582536",
+      "bytes": 2254
+    },
+    {
+      "path": "assets/shaders/kart_meshy_paint.gdshader",
+      "sha256": "ac6a787b825f8dd552d65922b7e2d7d8ec540b96f415e036cc3aba72a57ee0e3",
+      "bytes": 2111
+    },
+    {
+      "path": "assets/shaders/kart_ramp_surface.gdshader",
+      "sha256": "4b0f9595d7069f0fedd2f343a0a93d3c9b7b546d8b57fba38155932992e145b2",
+      "bytes": 2057
+    },
+    {
+      "path": "assets/shaders/kart_reference_asphalt.gdshader",
+      "sha256": "859ba2309495cdb4c61792c1c7581d3298637d109a522e60bd1ea3288e94e518",
+      "bytes": 1482
+    },
+    {
+      "path": "assets/shaders/kart_reference_fire.gdshader",
+      "sha256": "d46f786694eb1cee703fdac44834ee98e13d25cf219695e3a640cff2b9e921f0",
+      "bytes": 674
+    },
+    {
+      "path": "assets/shaders/kart_reference_loop.gdshader",
+      "sha256": "89a9116019458eb1d9930d70924a2f3858e6dac76ae6addcca791aae3a6e6519",
+      "bytes": 1775
+    },
+    {
+      "path": "assets/shaders/kart_reference_stone.gdshader",
+      "sha256": "a6da1bac01cdb8f8a2d1e1a62c26723ae1cc3b2de7a4b96660656f492ef40d69",
+      "bytes": 1644
+    },
+    {
+      "path": "assets/shaders/kart_spectacle_flow.gdshader",
+      "sha256": "ea62178345549cf4dc94fe3934fb7e4cf4bd0ad2220b40c7c8a4aaedc2df2f79",
+      "bytes": 1017
+    },
+    {
+      "path": "assets/shaders/kart_stunt_loop.gdshader",
+      "sha256": "907e99178de9aeede99c7c221db284bf84d51ae59546ee4b80314086fee88836",
+      "bytes": 1250
+    },
+    {
+      "path": "assets/shaders/kart_water.gdshader",
+      "sha256": "c9a0c0a616f9db96b2e47fa3d5c6e973894ca98647b0fa9cee86da12d8b53e74",
+      "bytes": 1959
+    },
+    {
+      "path": "assets/shaders/signature/kart_signature_road.gdshader",
+      "sha256": "42d113978285b5ff063140ed208a2ad9fb543697eb8440550ccecd31b4e5f6f0",
+      "bytes": 4741
+    },
+    {
+      "path": "assets/shaders/signature/signature_cloud_sea.gdshader",
+      "sha256": "9b11527dd05e043465871d83bd87740dccee68d9def73fe2be5fc5fcd3ac83ab",
+      "bytes": 1378
+    },
+    {
+      "path": "assets/shaders/signature/signature_fish.gdshader",
+      "sha256": "64178750887e325e46e572589e3990731983afe9cec079abbc5cbd09b393a237",
+      "bytes": 1116
+    },
+    {
+      "path": "assets/shaders/signature/signature_lava_flow.gdshader",
+      "sha256": "5a609436f2cd776016cf6b1b2dfcbce7f793ee866373d389dba09344a93a96ba",
+      "bytes": 1593
+    },
+    {
+      "path": "assets/shaders/signature/signature_puff.gdshaderinc",
+      "sha256": "ba6072932d8d9d8a6e04a6f0d61a68f80ec062add2716ef9bf90bc90f6395fa7",
+      "bytes": 1451
+    },
+    {
+      "path": "assets/shaders/signature/signature_puff_add.gdshader",
+      "sha256": "c00985ec1cc324a7fc907ee3dd1652417f1c570338f39d85d52929b7d3bf7f59",
+      "bytes": 418
+    },
+    {
+      "path": "assets/shaders/signature/signature_puff_mix.gdshader",
+      "sha256": "0de7b92af747c6a669f347242b3d3af6a52c8d4209d1a1a4a16ad8e085d4343c",
+      "bytes": 495
+    },
+    {
+      "path": "assets/shaders/signature/signature_streaks.gdshader",
+      "sha256": "47ff94422e7e111f6a4a9c9874f3a6a0b3c68c14305f90eea3bc52947baf5f73",
+      "bytes": 1010
+    },
+    {
+      "path": "assets/shaders/signature/signature_water.gdshader",
+      "sha256": "0904ca34b03a5f935cdfec829dd7c05f64ebc8713cd55a6e8ca74948db540722",
+      "bytes": 1928
+    },
+    {
+      "path": "assets/shaders/signature/signature_waterfall.gdshader",
+      "sha256": "bae4fffd9a6c543de27f2c3953ae43e2e0a36dfa3b89c3efc556e397431843bc",
+      "bytes": 1460
+    },
+    {
+      "path": "assets/shaders/signature/signature_windows.gdshader",
+      "sha256": "a111f79f07b29f663656ae437f7de1c6bf1a4701e18c4f913081ef53fc5a9dfe",
+      "bytes": 1396
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_body_space_pose.gd",
+      "sha256": "043d9eb3cbd1d56f2be4ad62aff71b99753540b524f3d4b69c030fc9217dcd9e",
+      "bytes": 2902
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_facial_pose.gd",
+      "sha256": "2d89319ccb622cad1b54c36113bda8594706c024d77f2a0605ec057d51a0f6ef",
+      "bytes": 6120
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+      "sha256": "3db3538431d1db987fd1d71618a9d604e372d425e4e7eedacccf2bacdf6bffd1",
+      "bytes": 15746
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_platform_pose.gd",
+      "sha256": "6cffe97d947067806e8d25589e159870f6b83da4e155f0ffa4030e31a76bae69",
+      "bytes": 6362
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_rigged_actor.gd",
+      "sha256": "cd135879284d8ac7fd7a23889e6f8aff719c4a4d7fe4e0d5e6fd46434e547f47",
+      "bytes": 16484
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_teacher_pose.gd",
+      "sha256": "202750b1b59c1c07f94024f100549b2cc3968eabba8a1cc8ba04ceaa4719a340",
+      "bytes": 5611
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_walk_locomotion.gd",
+      "sha256": "95366a2716a557b27383757771923ec73971a385651749c78da8f2cc14a24ec2",
+      "bytes": 2736
+    },
+    {
+      "path": "scripts/games/kart_action_course.gd",
+      "sha256": "53674769faa055d1acd50aa45b89ccff94f746b63ca66ed1e692dd2efcf4c534",
+      "bytes": 22650
+    },
+    {
+      "path": "scripts/games/kart_adventure_routes.gd",
+      "sha256": "b42e4e1adb1b2382a21d20150fa7fc4cfe0a885ee6d96f1319e502244ebec171",
+      "bytes": 13453
+    },
+    {
+      "path": "scripts/games/kart_catalog.gd",
+      "sha256": "bb2b3e7686918095b7fac2394cdbe999a390498b4af396e2a0f821c9e6d617d3",
+      "bytes": 5959
+    },
+    {
+      "path": "scripts/games/kart_character_finish.gd",
+      "sha256": "42182df326361dcce398f1a8e3210bce53c760db467cb4b64ed59df4b5da16ef",
+      "bytes": 9469
+    },
+    {
+      "path": "scripts/games/kart_coachwork_finish.gd",
+      "sha256": "80d0e9fe300c43743d528098a7548a1ff7abb011db456d282439ed13efbeee09",
+      "bytes": 5518
+    },
+    {
+      "path": "scripts/games/kart_course_spectacle.gd",
+      "sha256": "82aa9af798287d177fa91a9cf873efb62cd592f1ec23efed804540ce1094c162",
+      "bytes": 20485
+    },
+    {
+      "path": "scripts/games/kart_driver_cockpit.gd",
+      "sha256": "a5e42fe4204fd7a1b9ea122b8b6f66b1bcfd35a7aa2c02002bd08462af5c14a2",
+      "bytes": 5652
+    },
+    {
+      "path": "scripts/games/kart_driver_fit_bounds.gd",
+      "sha256": "05caf287f6d79ae1f7ffb4bd728b30d15e0c4cde1e4715a8d29f61891c791a92",
+      "bytes": 1272
+    },
+    {
+      "path": "scripts/games/kart_driver_lod_family.gd",
+      "sha256": "48f60fc1b13138ab3451684aaa48247b0f334030337b240238cc5b1069aaee4c",
+      "bytes": 827
+    },
+    {
+      "path": "scripts/games/kart_evolution_geometry.gd",
+      "sha256": "8bad0055d564686a15c709f7563a288496d6954e2f83525923ef5aa7902f6da5",
+      "bytes": 12482
+    },
+    {
+      "path": "scripts/games/kart_evolution_part_library.gd",
+      "sha256": "95c33b8624f5d47cff2a2b69d2dfd2a00189736a9489f5c258b7bf937c47562a",
+      "bytes": 205
+    },
+    {
+      "path": "scripts/games/kart_expansion_tracks.gd",
+      "sha256": "fa5091461ba8c33603950898d0140d11e7cfedf0fd7044fb7bcf25785fd60514",
+      "bytes": 6162
+    },
+    {
+      "path": "scripts/games/kart_fine_tuning.gd",
+      "sha256": "b061dc4f467b51a174fa121b5a8fd3080067538a43675755cf5b60725d9cc680",
+      "bytes": 4388
+    },
+    {
+      "path": "scripts/games/kart_fleet.gd",
+      "sha256": "b2700294c1aa870d13e3a9dda6ff7b4c99fcf1f1a64626a421e2ca44cfc955b0",
+      "bytes": 20966
+    },
+    {
+      "path": "scripts/games/kart_fur_geometry.gd",
+      "sha256": "eaee8cabfe93e5c7f39d16a371f87d2c20fa3bc78bc5b99c955e9e0e20491eba",
+      "bytes": 3477
+    },
+    {
+      "path": "scripts/games/kart_items/kart_race_rules.gd",
+      "sha256": "a7f70a2250328e95003b434f0c8e74534b7657c2a4a4350e23255eb5aa302ef7",
+      "bytes": 5120
+    },
+    {
+      "path": "scripts/games/kart_lumo_control_fit.gd",
+      "sha256": "5844435aff62fdfc1be209b8f0944891fb0df035b2f55d408b60a095bc7b714f",
+      "bytes": 7283
+    },
+    {
+      "path": "scripts/games/kart_lumo_sole_skin.gd",
+      "sha256": "24827298d01f9a5e8cc8b194366dbd7fe4f8b9fe0a4ca7016881856a737e9daa",
+      "bytes": 9166
+    },
+    {
+      "path": "scripts/games/kart_lumo_tail_motion.gd",
+      "sha256": "938bfc10b4fb6a2a9bf8e563d2781b010cd362ff7bf65f6b1a5f023557ca2d61",
+      "bytes": 2409
+    },
+    {
+      "path": "scripts/games/kart_meshy_material.gd",
+      "sha256": "a418afee73eb3b2ffedd8ae2c75faec34c6a6de5f18ea2f7fbd61e37afdb4d12",
+      "bytes": 2156
+    },
+    {
+      "path": "scripts/games/kart_modular_aero_kit.gd",
+      "sha256": "de42e297af639a9a4a39e6be0d80dbdbcef4459c5307608f05e6a3fcdbac6529",
+      "bytes": 4296
+    },
+    {
+      "path": "scripts/games/kart_part_catalog.gd",
+      "sha256": "7ac70fe3f0211e012625704827a697acd8af0f76b35fc237363e3fb25bc31456",
+      "bytes": 25995
+    },
+    {
+      "path": "scripts/games/kart_passage_art.gd",
+      "sha256": "fc09412e0a8aa95c4a7bac7a350917d68cb97ceb9d753ffaa0bfe662a021b200",
+      "bytes": 24178
+    },
+    {
+      "path": "scripts/games/kart_passage_gate_art.gd",
+      "sha256": "23491332aa17bc830c3ad2dc5164890297ff3de4e291eb9dd1793e72fab2864f",
+      "bytes": 12060
+    },
+    {
+      "path": "scripts/games/kart_passage_mesh.gd",
+      "sha256": "6f065c1e1886efe273a0a0f944c018946be1854da99b84f6ff10ca62160387e3",
+      "bytes": 3236
+    },
+    {
+      "path": "scripts/games/kart_passage_specs.gd",
+      "sha256": "e6fb417d57005aa051428b938ba7364568eb5b8b158cd0feda43021d8f1182fc",
+      "bytes": 10424
+    },
+    {
+      "path": "scripts/games/kart_passages.gd",
+      "sha256": "ab93c0550ed00aa28120ec12fcf89d86dbf846bb2b45fe2b225a049a2b99ebb8",
+      "bytes": 23542
+    },
+    {
+      "path": "scripts/games/kart_physical_loop.gd",
+      "sha256": "eb7a73105c3abf7121d7c5eec14943dfb179bfff63eefedbc572734d986ed8ee",
+      "bytes": 20807
+    },
+    {
+      "path": "scripts/games/kart_powertrain.gd",
+      "sha256": "085736bd5ba5e89eb3b84a672b8e85e11a68fbe6f93b33c47a6cb323fafb9d9a",
+      "bytes": 5036
+    },
+    {
+      "path": "scripts/games/kart_precision_jump.gd",
+      "sha256": "8202a46643409f24d2e22e1bb7d08d1dd223c602d2084e423d31e8c8a1278e84",
+      "bytes": 7828
+    },
+    {
+      "path": "scripts/games/kart_production_driver.gd",
+      "sha256": "043a524b102d3e6c48987344e54d60ca723101bd643a5ffbde82d95762649401",
+      "bytes": 15260
+    },
+    {
+      "path": "scripts/games/kart_production_lumo_seat.gd",
+      "sha256": "f09e624e6a52fd24d84f18e398c883d65f2c0395c6dbfc70f7759f723b96a723",
+      "bytes": 28139
+    },
+    {
+      "path": "scripts/games/kart_production_tunnel_layout.gd",
+      "sha256": "7227dd664203fac9638c0c97b4c68cc3d446d30f208ae2e4b53ba085fd7c5ea4",
+      "bytes": 6535
+    },
+    {
+      "path": "scripts/games/kart_production_vehicle.gd",
+      "sha256": "706613ca0f63e95ac017011390a80b61c3844d5216207589cbfbb08904ab7d44",
+      "bytes": 34797
+    },
+    {
+      "path": "scripts/games/kart_reference_courses.gd",
+      "sha256": "d3ccfa607ffa275e736bd7c377d6666effe1ed6d7826abcb65f82a0229882c1a",
+      "bytes": 23337
+    },
+    {
+      "path": "scripts/games/kart_reference_environment.gd",
+      "sha256": "cc83a5fbba41ddcb69f9a0e34fabc8954e0e555f48dc1f39ffeadcb0d5ec1ce6",
+      "bytes": 56367
+    },
+    {
+      "path": "scripts/games/kart_reference_lighting.gd",
+      "sha256": "0f91027df1f3a5252d0c2da12052f1a2b0d402db043e3626542717a2a3ce7231",
+      "bytes": 4797
+    },
+    {
+      "path": "scripts/games/kart_rival_character_finish.gd",
+      "sha256": "00acdcd5787af3054786a3d669083a8884ebf3888abb8fd275affdc53b95616d",
+      "bytes": 8627
+    },
+    {
+      "path": "scripts/games/kart_rival_model_contract.gd",
+      "sha256": "9f649cc2575590f0b36fdb41e7267623b24cd1e3c5ba211d2ff2fb711282a3a2",
+      "bytes": 6362
+    },
+    {
+      "path": "scripts/games/kart_rival_visual_adapter.gd",
+      "sha256": "8e6425e7f450acd5602a8c9837e8f33acda2cf143238654658b2a91cf0a0f1be",
+      "bytes": 3779
+    },
+    {
+      "path": "scripts/games/kart_road_surfaces.gd",
+      "sha256": "97f12963f05a8862a10b5be431eacc2c63c546cb54edda53cf8c6303c5aa079f",
+      "bytes": 8678
+    },
+    {
+      "path": "scripts/games/kart_signature/kart_signature_audio.gd",
+      "sha256": "dc4d570f6e09fe4744cb0b078070b2159aeb5d1ee6b365772b286f949cea091e",
+      "bytes": 4207
+    },
+    {
+      "path": "scripts/games/kart_signature/kart_signature_environment.gd",
+      "sha256": "3c97f8655c02689dc78143b880184a385e30b43d2ac6b1a15918ad701883de1a",
+      "bytes": 21115
+    },
+    {
+      "path": "scripts/games/kart_signature/kart_signature_geometry.gd",
+      "sha256": "8e8787ab8cea424a695c2e8bc5874c4098a055e02bd195c5864a2e6609740aaa",
+      "bytes": 9905
+    },
+    {
+      "path": "scripts/games/kart_signature/kart_signature_tracks.gd",
+      "sha256": "68a9302bd43194898183d2380663d689ec12b8e559848f0443ae342eab08df91",
+      "bytes": 4691
+    },
+    {
+      "path": "scripts/games/kart_signature/kart_signature_world.gd",
+      "sha256": "2e6d690393f3d9b992c99d00cdf03ec77c6c094cfe37ace827472843c1c5a018",
+      "bytes": 6614
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_stunt_sequence.gd",
+      "sha256": "85c979dfd7a3d240d5a2cc9083d20080d718c915e742c6114203cf70d378c618",
+      "bytes": 29444
+    },
+    {
+      "path": "scripts/games/kart_stunt_speed_zone.gd",
+      "sha256": "77881bd13ed9c2eccce1a71ebab254135d5fb68d28d1f7eefdc1419acaf1d9fa",
+      "bytes": 6668
+    },
+    {
+      "path": "scripts/games/kart_track_thrill_art.gd",
+      "sha256": "b4bca4d47125b17f9fd46209db38fee949d45831412a446b3e55c04a1dcac0d7",
+      "bytes": 12769
+    },
+    {
+      "path": "scripts/games/kart_track_thrills.gd",
+      "sha256": "55e9c653be730ea9150e22a02ea7eae9e10b2f3272e9ad0c14171692ec92f2db",
+      "bytes": 32746
+    },
+    {
+      "path": "scripts/games/kart_tuning.gd",
+      "sha256": "bb996a1f2ab05aedaaefbfb80342106bff776273df00430f0367415a1daaa2cb",
+      "bytes": 29525
+    },
+    {
+      "path": "scripts/games/kart_vehicle.gd",
+      "sha256": "fce023f3d44e7c1838fcbb0d1a61a36b0e460f0037d3ee011870a3f3de36b2e9",
+      "bytes": 136100
+    },
+    {
+      "path": "scripts/games/kart_vehicle_finish.gd",
+      "sha256": "6e338a4405a5435903cd076f91808e7dcc40deefcb4fb1b3b77470905312ed40",
+      "bytes": 12706
+    },
+    {
+      "path": "scripts/games/kart_visible_geometry.gd",
+      "sha256": "cc2047617de7077802bb84a65e4fea0aaaf6112540cc01c6c5266884eb1842c3",
+      "bytes": 2990
+    },
+    {
+      "path": "scripts/games/kart_world_meshes.gd",
+      "sha256": "151d53221a24cf5a4d79de946273144f30c01bc52cd995bf1a6f7ab473c4c416",
+      "bytes": 7894
+    },
+    {
+      "path": "scripts/games/kristallflut/flut_course.gd",
+      "sha256": "c158d83078a459cdc617825886136edc1a2e3cefa1a8743ce982e35775c400b7",
+      "bytes": 8706
+    },
+    {
+      "path": "scripts/games/kristallflut/flut_environment.gd",
+      "sha256": "2b99383671818a4ae6cc142b53e38d2c11541ecfd151a08edca2a70b72ff1429",
+      "bytes": 6757
+    },
+    {
+      "path": "scripts/games/kristallflut/flut_landmarks.gd",
+      "sha256": "e98dca6cf6e9a3c38db13c8a46e867f758600bc124e2bb792b4853fde28070b7",
+      "bytes": 22177
+    },
+    {
+      "path": "scripts/games/kristallflut/flut_passages.gd",
+      "sha256": "8546d90e532faadb6530b267d9c9507857c40558bf4aafab09e79f61df1ad619",
+      "bytes": 2255
+    },
+    {
+      "path": "scripts/games/lumo_opponent_roster.gd",
+      "sha256": "2325f73413f75ba818bc0b40e6df20ca2305dde957c86391e32fb2a43bb4978a",
+      "bytes": 4756
+    },
+    {
+      "path": "scripts/games/track_pieces/kart_ramp_piece.gd",
+      "sha256": "9fb9f7e08406747254bcae469ea90889cf7edc78bae6968f1899ca85d350a4da",
+      "bytes": 3462
+    },
+    {
+      "path": "scripts/games/track_pieces/kart_track_pieces.gd",
+      "sha256": "fdfac3d387a07bf7e8e485326fce72f37d4ec4923b6561fd2fc7dcf10862ebcb",
+      "bytes": 17203
+    },
+    {
+      "path": "scripts/games/visual/kart_cinema_materials.gd",
+      "sha256": "69fc8def6197e5173104f015d82daf7a6b7c8574e0e6b158ae3e2a083ba0df15",
+      "bytes": 2016
+    },
+    {
+      "path": "scripts/games/vulkanexpress/vulkan_course.gd",
+      "sha256": "fadb5927c4648d39d8fcc9a4b7d99b152f468e3a1e087f579a8a187ca5589b6b",
+      "bytes": 10593
+    },
+    {
+      "path": "scripts/games/vulkanexpress/vulkan_environment.gd",
+      "sha256": "c398590af0b83c663451d1a0d780431c3838912bf88e01a3bbcbf4013613f051",
+      "bytes": 23974
+    },
+    {
+      "path": "scripts/games/vulkanexpress/vulkan_landmarks.gd",
+      "sha256": "c64f26cbd70bcb4ec2eaaab02c0f9421d801b7fdd482bb8001446993dbd1b6ba",
+      "bytes": 11527
+    },
+    {
+      "path": "scripts/games/vulkanexpress/vulkan_passages.gd",
+      "sha256": "bb86ef10c92cd856a804fe7f460ea9d92044102176202aaf349df658ef9ce799",
+      "bytes": 2385
+    },
+    {
+      "path": "scripts/games/wolkensturm/wolken_course.gd",
+      "sha256": "002356c9c4b3ac414b0cd03863300793e448754e044609fe4958d131e62a1010",
+      "bytes": 9761
+    },
+    {
+      "path": "scripts/games/wolkensturm/wolken_environment.gd",
+      "sha256": "41c8cd0e139efb5f77e99011cfb7fab73b2ed2aec5ac1300f4ac01fb99d2d5e4",
+      "bytes": 10033
+    },
+    {
+      "path": "scripts/games/wolkensturm/wolken_landmarks.gd",
+      "sha256": "491a21d91ce9fba8276cdcbdfe9e5ee59fdd8db1939c164fcdbf4f840fd7f281",
+      "bytes": 14594
+    },
+    {
+      "path": "scripts/games/wolkensturm/wolken_passages.gd",
+      "sha256": "4634a538136355a5bf7a12d17bb8e0c93d94ef5a13f08ee598c7789b223191b7",
+      "bytes": 1739
+    },
+    {
+      "path": "scripts/tests/helpers/kart_driver_skin_probe.gd",
+      "sha256": "f301b1bcec183ce72d2794c0c3f3878c146792e2e1fe9e72623717a685fab010",
+      "bytes": 4167
+    },
+    {
+      "path": "scripts/tests/kart_import_surface_probe.gd",
+      "sha256": "e0057629366ef637bdfa5a878c1845783140ee3d1f19d4e69d5659155def3784",
+      "bytes": 7849
+    },
+    {
+      "path": "scripts/tests/kart_sole_skin_test.gd",
+      "sha256": "c9d6cf24875abbac69e4c769699c9a50a3d1d84044cec7b8d2dd6b900056a62f",
+      "bytes": 4242
+    },
+    {
+      "path": "scripts/tests/kart_tail_fleet_capture.gd",
+      "sha256": "4ae512bdf2c9886358149e0aec004aac2c12e7fe5f20c111b4d65f120905b4a3",
+      "bytes": 17443
+    },
+    {
+      "path": "scripts/tests/kart_tail_fleet_visual_capture.gd",
+      "sha256": "1a83030120cdb9046f3bdd378de3b271eaf973bb29797fe677a7ae85600e16b7",
+      "bytes": 6660
+    },
+    {
+      "path": "scripts/tests/kart_visible_geometry_test.gd",
+      "sha256": "8893148660083f08b8a2c82b99732727626c8598a9bb85fa87b2ef9b340879e9",
+      "bytes": 1679
+    }
+  ],
+  "dynamic_asset": {
+    "path": "assets/characters/rivals/roster.json",
+    "git_blob": "a3d256160fbf835dce8aab384109ab97de1a9a01",
+    "sha256": "abc87c7a18891b439e3adecb13739e86d737513a94f6d076c1fbd4d47ce2dc76",
+    "bytes": 5737
+  },
+  "rebuild_method": "Run tools/quality_refresh/prepare_minimal_harness.py against the exact restored df1 source and a fresh output directory. Supply each entry_scripts item as --entry and each selected_files_before_import path as --asset. This explicitly includes assets/characters/rivals/roster.json; the helper follows no mock resources.",
+  "existing_harness_modified_by_this_manifest": false,
+  "initial_missing_roster_capture_accepted": false,
+  "post_import_configuration_scope": "The subsequent explicit-LOD review changes only the three named hull import configurations in its own harness; retain its separate before/after report.",
+  "source_overlays": {
+    "scripts/tests/kart_import_surface_probe.gd": "33fdd20d61b96a749ebd6422ea23a9b67f7fc44a"
+  },
+  "source_artifact": {
+    "id": 15331881328,
+    "bytes": 73578321,
+    "sha256": "3e70dc6a3e168d7267a2695d5ba9cbec1c11f712b24e50058218158fa010fecd",
+    "generated_registry_and_assets": "Only exact members from the separately recorded candidate_extraction_index.json"
+  }
+}
