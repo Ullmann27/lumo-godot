@@ -4,11 +4,14 @@ on:
     branches: [asset/lumo-meshy-intake-20261123, fix/lumo-2077-driver-lod-qa-20261124]
     paths:
       - assets/kart/production/meshy/**
+      - assets/kart/production/meshy_lods/**
+      - tools/art/build_meshy_lods.py
       - assets/kart/production/garage/meshy_*.glb
       - scripts/games/kart_production_vehicle.gd
       - scripts/games/kart_garage_interior.gd
       - scripts/tests/kart_meshy_assets_regression.gd
       - scripts/tests/kart_production_vehicle_regression.gd
+      - scripts/tests/kart_fleet_regression.gd
       - scripts/games/kart_meshy_material.gd
       - assets/shaders/kart_meshy_paint.gdshader
       - config/kart-action-qa.json
@@ -18,6 +21,8 @@ on:
       - assets/kart/production/drivers/**
       - assets/characters/rivals/roster.json
       - assets/kart/production/meshy/**
+      - assets/kart/production/meshy_lods/**
+      - tools/art/build_meshy_lods.py
       - assets/kart/production/garage/meshy_*.glb
       - scripts/games/kart_catalog.gd
       - scripts/games/kart_island.gd
@@ -31,6 +36,7 @@ on:
       - scripts/tests/kart_extra_drivers_regression.gd
       - scripts/tests/kart_meshy_assets_regression.gd
       - scripts/tests/kart_production_vehicle_regression.gd
+      - scripts/tests/kart_fleet_regression.gd
       - scripts/games/kart_meshy_material.gd
       - assets/shaders/kart_meshy_paint.gdshader
       - config/kart-action-qa.json
@@ -67,6 +73,7 @@ jobs:
         run: |
           set -euo pipefail
           godot --headless --single-threaded-scene --path . --editor --import --quit > meshy-proof/import.log 2>&1
+          ! grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' meshy-proof/import.log
           python3 tools/validate_project.py | tee meshy-proof/validator.log
       - name: Verify complete driver roster and all 27 imported LOD source files
         shell: bash
@@ -135,6 +142,7 @@ jobs:
           probes=(
             kart_meshy_assets_regression
             kart_production_vehicle_regression
+            kart_fleet_regression
             kart_vehicle_regression
             kart_dyno_parts_regression
             kart_extra_drivers_regression
@@ -151,6 +159,8 @@ jobs:
           done
           grep -E '^EXTRA_DRIVERS_PASS checks=[1-9][0-9]* failures=0$' meshy-proof/kart_extra_drivers_regression.log
           grep -F '[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props' meshy-proof/kart_meshy_assets_regression.log
+          grep -F '[ProductionKart] PASS:' meshy-proof/kart_production_vehicle_regression.log
+          grep -F '[KartFleet] PASS:' meshy-proof/kart_fleet_regression.log
       - name: Verify immutable production asset manifest
         shell: bash
         run: |

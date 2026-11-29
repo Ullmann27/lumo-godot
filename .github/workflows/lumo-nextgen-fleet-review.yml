@@ -2,10 +2,25 @@ name: Lumo NextGen actual 24-design fleet review
 
 on:
   push:
-    branches: [refresh/lumo-nextgen-20261129]
+    branches: [refresh/lumo-nextgen-20261129, integration/lumo-fleet-audio-20261129]
     paths:
       - .github/workflows/lumo-nextgen-fleet-review.yml
+      - assets/kart/production/meshy_lods/**
+      - scripts/games/kart_production_vehicle.gd
+      - scripts/tests/kart_meshy_assets_regression.gd
+      - scripts/tests/kart_production_vehicle_regression.gd
+      - scripts/tests/kart_fleet_regression.gd
       - scripts/tests/kart_nextgen_fleet_capture.gd
+      - tools/art/build_meshy_lods.py
+      - tools/art/validate_meshy_lods.py
+  pull_request:
+    paths:
+      - .github/workflows/lumo-nextgen-fleet-review.yml
+      - assets/kart/production/meshy_lods/**
+      - scripts/games/kart_production_vehicle.gd
+      - scripts/tests/kart_nextgen_fleet_capture.gd
+      - tools/art/build_meshy_lods.py
+      - tools/art/validate_meshy_lods.py
 
 permissions:
   contents: read
@@ -20,21 +35,22 @@ jobs:
     timeout-minutes: 25
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
-      PRODUCT_REVISION: a67345d72a5c055d56fa4447c964a02deddc564e
+      PRODUCT_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Check out only the separate capture harness
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: harness
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /scripts/tests/kart_nextgen_fleet_capture.gd
             /.github/workflows/lumo-nextgen-fleet-review.yml
-      - name: Check out the exact unchanged production source
+      - name: Check out the exact candidate production source
         uses: actions/checkout@v4
         with:
-          ref: a67345d72a5c055d56fa4447c964a02deddc564e
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: production
           persist-credentials: false
       - name: Install exact engine and actual software GL renderer
@@ -48,7 +64,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/fleet-engine.zip" -d "$RUNNER_TEMP/fleet-engine"
           ln -s "$RUNNER_TEMP/fleet-engine/Godot_v4.6.3-stable_linux.x86_64" "$RUNNER_TEMP/fleet-engine/godot"
           echo "$RUNNER_TEMP/fleet-engine" >> "$GITHUB_PATH"
-      - name: Import the exact product before adding the test harness
+      - name: Verify derived assets and import the exact product
         shell: bash
         run: |
           set -euo pipefail
@@ -59,12 +75,23 @@ jobs:
           git -C harness rev-parse HEAD > "$RUNNER_TEMP/fleet-proof/HARNESS-COMMIT.txt"
           godot --version > "$RUNNER_TEMP/fleet-proof/ENGINE.txt"
           test "$(godot --version)" = 4.6.3.stable.official.7d41c59c4
+          python3 production/tools/art/validate_meshy_lods.py --repo "$GITHUB_WORKSPACE/production" --report "$RUNNER_TEMP/fleet-proof/binary-validation.json"
           timeout 600s godot --headless --single-threaded-scene --path "$GITHUB_WORKSPACE/production" --editor --import --quit > "$RUNNER_TEMP/fleet-proof/import.log" 2>&1
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed' "$RUNNER_TEMP/fleet-proof/import.log"
           cp harness/scripts/tests/kart_nextgen_fleet_capture.gd production/scripts/tests/kart_nextgen_fleet_capture.gd
           sha256sum production/scripts/tests/kart_nextgen_fleet_capture.gd > "$RUNNER_TEMP/fleet-proof/HARNESS-SHA256.txt"
           timeout 90s godot --headless --path "$GITHUB_WORKSPACE/production" --check-only --script res://scripts/tests/kart_nextgen_fleet_capture.gd > "$RUNNER_TEMP/fleet-proof/parse.log" 2>&1
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|ERROR:' "$RUNNER_TEMP/fleet-proof/parse.log"
+      - name: Check actual LOD families, material ownership and production mechanics
+        shell: bash
+        run: |
+          set -euo pipefail
+          for probe in kart_meshy_assets_regression kart_production_vehicle_regression kart_fleet_regression; do
+            timeout 600s godot --headless --single-threaded-scene --path "$GITHUB_WORKSPACE/production" --script "res://scripts/tests/$probe.gd" > "$RUNNER_TEMP/fleet-proof/$probe.log" 2>&1
+            ! grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/fleet-proof/$probe.log"
+            grep -E '\[(MeshyKart|ProductionKart|KartFleet)\] PASS' "$RUNNER_TEMP/fleet-proof/$probe.log"
+          done
+          cp production/evidence/lumo_kart_runtime/karts/runtime_contract.json "$RUNNER_TEMP/fleet-proof/runtime_contract.json"
       - name: Render the 24 stock production designs with frozen Original Lumo
         shell: bash
         run: |
@@ -93,6 +120,7 @@ jobs:
           report = json.loads((captures / 'fleet-capture.json').read_text())
           pin = os.environ['PRODUCT_REVISION']
           harness = (proof / 'HARNESS-COMMIT.txt').read_text().strip()
+          assert report['schema_version'] == 2
           assert report['result'] == 'PASS'
           assert report['product_source_commit'] == pin
           assert report['harness_source_commit'] == harness
@@ -126,6 +154,7 @@ jobs:
               expected_files.add(filename)
           assert set(backgrounds) == {'front_three_quarter', 'side', 'rear_three_quarter'}
           measured = []
+          exteriors = collections.defaultdict(dict)
           for entry in report['captures']:
               design = designs[entry['design_id']]
               view = entry['camera']['view']
@@ -141,6 +170,22 @@ jobs:
               assert abs(design['vehicle_animation_time_s'] - 0.6) < 0.000001
               assert design['stock_look'] and set(design['mounted_parts'].values()) == {'serie'}
               assert entry['geometry']['visible_meshes'] > 0 and entry['geometry']['base_surface_triangles'] > 0
+              exterior = entry['exterior']
+              assert exterior['source'] in design['sources']
+              assert exterior['base_surface_triangles'] > 0 and exterior['surface_count'] > 0
+              if design['meshy_source']:
+                  expected_sources = [design['meshy_source']] + [f"res://assets/kart/production/meshy_lods/{design['design_id']}_lod{level}.glb" for level in (1, 2)]
+                  assert design['meshy_lod_sources'] == expected_sources
+                  assert exterior['kind'] == 'original_meshy_family'
+                  assert exterior['source'] == expected_sources[entry['lod']]
+                  assert exterior['family_source'] == design['meshy_source']
+                  assert exterior['surface_count'] == 1 and exterior['material_types'] == ['ShaderMaterial']
+              else:
+                  assert design['meshy_lod_sources'] == []
+                  assert exterior['kind'] == 'authored_fleet_family' and exterior['source'] == design['shell_source']
+              previous = exteriors[entry['design_id']].get(entry['lod'])
+              assert previous is None or previous == exterior
+              exteriors[entry['design_id']][entry['lod']] = exterior
               filename = entry['file']
               assert Path(filename).name == filename and filename not in expected_files
               path = captures / filename
@@ -159,6 +204,31 @@ jobs:
               expected_files.add(filename)
           assert set(seen) == expected_ids and all(views == expected_views for views in seen.values())
           assert {path.name for path in captures.glob('*.png')} == expected_files
+          lod_manifest = json.loads((product / 'assets/kart/production/meshy_lods/manifest.json').read_text())
+          assert lod_manifest['source_revision'] == 'a67345d72a5c055d56fa4447c964a02deddc564e'
+          derived_designs = {entry['id']: entry for entry in lod_manifest['vehicles']}
+          assert len(derived_designs) == 14
+          assert set(derived_designs) == {key for key, design in designs.items() if design['meshy_source']}
+          for design_id, levels in exteriors.items():
+              assert set(levels) == {0, 1, 2}
+              if design_id not in derived_designs:
+                  continue
+              close = levels[0]
+              original = derived_designs[design_id]['source']
+              assert close['source'] == 'res://' + original['path']
+              assert hashlib.sha256((product / original['path']).read_bytes()).hexdigest() == original['sha256']
+              previous_triangles = close['base_surface_triangles']
+              for level in (1, 2):
+                  exterior = levels[level]
+                  source = derived_designs[design_id]['lods'][level - 1]
+                  assert source['level'] == level and exterior['source'] == 'res://' + source['path']
+                  assert exterior['base_surface_triangles'] == source['triangles']
+                  assert 0 < exterior['base_surface_triangles'] < previous_triangles
+                  assert exterior['base_surface_triangles'] <= {1: 8000, 2: 3000}[level]
+                  assert exterior['material_instance_ids'] == close['material_instance_ids']
+                  assert exterior['transform'] == close['transform']
+                  assert hashlib.sha256((product / source['path']).read_bytes()).hexdigest() == source['sha256']
+                  previous_triangles = exterior['base_surface_triangles']
           for resource, details in report['source_files'].items():
               assert resource.startswith('res://')
               relative = resource.removeprefix('res://')
@@ -171,8 +241,8 @@ jobs:
           for design in designs.values():
               assert all(path in report['source_files'] for path in design['sources'])
               assert design['driver_model'] in design['sources'] and design['shell_source'] in design['sources']
-          subprocess.run(['git', '-C', str(product), 'diff', '--exit-code', '--', 'scripts', 'scenes', 'config', 'project.godot', 'assets/kart/production', 'assets/characters/lumo_facial', 'assets/characters/lumo_animated', 'assets/shaders'], check=True)
-          validation = {'result': 'PASS', 'product_source_commit': pin, 'harness_source_commit': harness, 'designs': 24, 'lod0_views': 72, 'lod_diagnostic_views': 48, 'empty_stage_references': 3, 'source_blobs_verified': len(report['source_files']), 'scope': 'Software GL renderer inspection; no hardware-GPU, Android or FPS acceptance.', 'rasters': measured}
+          subprocess.run(['git', '-C', str(product), 'diff', '--exit-code', '--', 'scripts', 'scenes', 'config', 'project.godot', 'assets/kart/production', 'assets/characters/lumo_facial', 'assets/characters/lumo_animated', 'assets/shaders', ':(exclude)scripts/tests/kart_nextgen_fleet_capture.gd'], check=True)
+          validation = {'result': 'PASS', 'product_source_commit': pin, 'harness_source_commit': harness, 'designs': 24, 'lod0_views': 72, 'lod_diagnostic_views': 48, 'empty_stage_references': 3, 'source_blobs_verified': len(report['source_files']), 'matching_meshy_lod_families': len(derived_designs), 'scope': 'Software GL renderer inspection; no hardware-GPU, Android or FPS acceptance. Source triangle inventory is not a performance claim.', 'rasters': measured}
           (proof / 'validation.json').write_text(json.dumps(validation, indent=2) + '\n')
           overview = proof / 'overview'
           overview.mkdir()

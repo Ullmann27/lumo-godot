@@ -7,6 +7,10 @@ const FLEET = preload("res://scripts/games/kart_fleet.gd")
 const PRODUCTION = preload("res://scripts/games/kart_production_vehicle.gd")
 const GARAGE = "res://scripts/games/kart_garage_menu.gd"
 const WORLD = preload("res://scripts/games/kart_world.gd")
+const MESHY_DESIGNS: Array[String] = [
+	"comet", "gecko_velo", "boru_rally", "glider", "nala_comet", "noa_tide", "iva_aurora",
+	"turbo", "zuri_volt", "blitz", "terra", "koloss", "phantom", "stella",
+]
 
 
 func _initialize() -> void:
@@ -44,6 +48,7 @@ func _run() -> void:
 	for entry in CATALOG.KARTS:
 		assert(not seen.has(entry.id), "Garage IDs must be unique")
 		seen[entry.id] = true
+		var has_meshy: bool = MESHY_DESIGNS.has(str(entry.id))
 		var kart = VEHICLE.new()
 		kart.configure("fox", Color("76d9ff"), str(entry.id))
 		kart.set_animated_lumo_enabled(true)
@@ -59,12 +64,15 @@ func _run() -> void:
 		if is_instance_valid(kart.production_vehicle):
 			var sources: Array[String] = kart.production_vehicle.source_paths
 			var platform := PRODUCTION.body_of(str(entry.id))
-			assert(sources.size() == (4 if seen.size() <= 14 else 3), "All three mechanical LOD sources and every existing Meshy model")
+			assert(sources.size() == (7 if has_meshy else 4), "Three mechanical LODs, authored fallback and every active same-body exterior")
 			for level in range(3):
 				var suffix := "" if level == 0 else "_lod%d" % level
 				assert(sources[level] == PRODUCTION.MODEL_DIRECTORY + "aurora_" + platform + suffix + ".glb")
-			if seen.size() <= 14:
-				assert(sources[3] == PRODUCTION.MESHY_SHELL_DIRECTORY + str(entry.id) + ".glb")
+			assert(sources[3] == PRODUCTION.SHELL_DIRECTORY + str(entry.id) + ".glb")
+			if has_meshy:
+				assert(sources[4] == PRODUCTION.MESHY_SHELL_DIRECTORY + str(entry.id) + ".glb")
+				for level: int in [1, 2]:
+					assert(sources[4 + level] == PRODUCTION.MESHY_LOD_DIRECTORY + str(entry.id) + "_lod%d.glb" % level)
 			assert(kart.production_vehicle.visible_surface_count() <= 39)
 			assert(kart.far_mesh.mesh == null, "The animated imported chassis needs no rigid proxy")
 		else:
@@ -78,7 +86,6 @@ func _run() -> void:
 		var production = kart.production_vehicle
 		assert(production.get_meta("fleet_design") == entry.id)
 		assert(production.shell_path.ends_with("/%s.glb" % entry.id))
-		var has_meshy: bool = seen.size() <= 14
 		var close: MeshInstance3D = production.meshy_close_mesh if has_meshy else production.stock_close_mesh
 		assert(is_instance_valid(close) and close.is_visible_in_tree(), "Authored shell is drawn at LOD0")
 		var close_surfaces: Array[int] = []
@@ -88,11 +95,29 @@ func _run() -> void:
 		assert(not close_geometry.has(close_signature), "Selectable close shells must have distinct geometry")
 		close_geometry[close_signature] = entry.id
 		var shell_vertices := 0
+		var visible_shell_vertices: int = 0
 		for level in range(3):
 			production.set_lod(level)
 			var shell := production.asset_root.find_child("LOD%d" % level, true, false) as MeshInstance3D
-			assert(shell != null and shell.is_visible_in_tree() == (level > 0 or not has_meshy))
+			assert(shell != null and shell.is_visible_in_tree() == (not has_meshy),
+				"A matching Meshy family never displays a different authored exterior")
 			assert(close.is_visible_in_tree() == (level == 0), "Close and distant shells never overlap")
+			var visible_shell: MeshInstance3D = production.meshy_lod_meshes[level] if has_meshy else shell
+			assert(visible_shell.is_visible_in_tree(), "The selected exterior is actually drawn")
+			var active_vertices: int = 0
+			for surface: int in range(visible_shell.mesh.get_surface_count()):
+				active_vertices += visible_shell.mesh.surface_get_array_len(surface)
+			if level > 0:
+				assert(active_vertices < visible_shell_vertices, "Every active exterior LOD reduces geometry")
+			visible_shell_vertices = active_vertices
+			if has_meshy:
+				assert(visible_shell.get_meta("lod_family_source") == production.meshy_shell_path,
+					"All active LODs derive from the selected original exterior")
+				assert(visible_shell.get_active_material(0) == close.get_active_material(0),
+					"The selected original material and texture survive every LOD")
+				for other: int in range(3):
+					assert(production.meshy_lod_meshes[other].is_visible_in_tree() == (other == level),
+						"Exactly one matching exterior is visible")
 			var vertices := 0
 			var outlines: Array[int] = []
 			for surface in range(shell.mesh.get_surface_count()):

@@ -10,9 +10,18 @@ var results: Array[Dictionary] = []
 var failures: Array[String] = []
 var assertion_count := 0
 var camera: Camera3D
+var evidence_directory: String = "res://evidence/lumo_kart_runtime/karts"
 
 
 func _initialize() -> void:
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--output-dir="):
+			var requested: String = argument.trim_prefix("--output-dir=")
+			if not requested.is_absolute_path() or requested.begins_with("res://"):
+				push_error("[ProductionKart] --output-dir must be an absolute writable filesystem directory")
+				quit(2)
+				return
+			evidence_directory = requested
 	call_deferred("_run")
 
 
@@ -64,11 +73,16 @@ func _check_variant(variant: String) -> void:
 	_require(is_instance_valid(kart.lumo_animation), "Original Lumo retains his existing player adapter")
 	_require(not is_instance_valid(kart.production_driver), "Original Lumo cannot be replaced by a rival")
 	var production = kart.production_vehicle
-	_require(production.source_paths.size() == 4, "Three mechanical LOD resources and a close shell")
+	_require(production.source_paths.size() == 7, "Three mechanical LODs, authored fallback and three matching Meshy exteriors")
 	for level in range(3):
 		var suffix := "" if level == 0 else "_lod%d" % level
 		_require(production.source_paths[level] == PRODUCTION.MODEL_DIRECTORY + "aurora_" + variant + suffix + ".glb", "Exact mechanical source for LOD %d" % level)
-	_require(production.source_paths[3] == PRODUCTION.MESHY_SHELL_DIRECTORY + variant + ".glb", "Exact Meshy source for the close shell")
+	_require(production.source_paths[3] == PRODUCTION.SHELL_DIRECTORY + variant + ".glb", "Exact authored fallback and fit reference")
+	_require(production.source_paths[4] == PRODUCTION.MESHY_SHELL_DIRECTORY + variant + ".glb", "Exact unchanged Meshy source for the close shell")
+	for level: int in [1, 2]:
+		_require(production.source_paths[4 + level] == PRODUCTION.MESHY_LOD_DIRECTORY + variant + "_lod%d.glb" % level,
+			"Exact same-body derived source for LOD %d" % level)
+	_require(production.meshy_lod_meshes.size() == 3, "Complete same-body Meshy family is installed")
 	_require(production.meshy_close_mesh.visible and not production.stock_close_mesh.visible, "Factory close shell is visible without the fallback underneath")
 	_require(production.find_children("*", "AnimationPlayer", true, false).is_empty(), "Demonstration animation cannot run over physics")
 	_require(kart.wheel_pivots.size() == 4 and kart.wheel_rotors.size() == 4, "Four real mechanical assemblies")
@@ -168,7 +182,10 @@ func _check_tuning() -> void:
 	_require(not stock.get_shader_parameter("repaint_enabled") and stock.get_shader_parameter("selected_paint").is_equal_approx(factory_colour), "Tuning a second vehicle leaves the factory finish unchanged")
 	for level in [1, 2]:
 		edited.production_vehicle.set_lod(level)
-		_require(_material(edited, "_paint").albedo_color.is_equal_approx(Color("b3202a")), "Paint survives every distant LOD")
+		var distant_shell: MeshInstance3D = edited.production_vehicle.meshy_lod_meshes[level]
+		_require(distant_shell.is_visible_in_tree(), "The matching derived exterior is actually visible at distance")
+		_require(distant_shell.get_active_material(0) == finish, "The actual distant exterior retains the same vehicle-owned paint and original texture")
+		_require((distant_shell.get_active_material(0) as ShaderMaterial).get_shader_parameter("selected_paint").is_equal_approx(Color("b3202a")), "Paint survives every distant LOD")
 	edited.production_vehicle.set_lod(0)
 	_require(_close_paint(edited) == finish, "Returning to the close shell retains the selected paint")
 	results.append({"tuning_and_shared_material_isolation": true})
@@ -256,9 +273,17 @@ func _run() -> void:
 	results.append({"garage_selection_and_workshop_buttons": true, "paint_preview_without_purchase": true})
 	garage.queue_free()
 	await process_frame
-	var evidence := "res://evidence/lumo_kart_runtime/karts"
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(evidence))
-	var output := FileAccess.open(evidence + "/runtime_contract.json", FileAccess.WRITE)
+	var directory_error: Error = DirAccess.make_dir_recursive_absolute(
+		ProjectSettings.globalize_path(evidence_directory))
+	if directory_error != OK:
+		push_error("[ProductionKart] Cannot create evidence directory: " + evidence_directory)
+		quit(1)
+		return
+	var output := FileAccess.open(evidence_directory.path_join("runtime_contract.json"), FileAccess.WRITE)
+	if output == null:
+		push_error("[ProductionKart] Cannot write runtime evidence: " + evidence_directory)
+		quit(1)
+		return
 	output.store_string(JSON.stringify({"passed": failures.is_empty(), "engine": Engine.get_version_info(),
 		"assertion_count": assertion_count, "failures": failures,
 		"scope": "Actual LumoRaceKart, garage and workshop, imported PackedScenes; no APK or physical-device FPS claim", "checks": results}, "  "))

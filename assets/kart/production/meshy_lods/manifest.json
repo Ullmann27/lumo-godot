@@ -1,0 +1,3732 @@
+{
+  "schema_version": 1,
+  "source_revision": "a67345d72a5c055d56fa4447c964a02deddc564e",
+  "source_manifest": {
+    "path": "assets/kart/production/meshy/manifest.json",
+    "sha256": "763df5822780b995ceff8b87d927341374141fb3aa8b3a3d6dda4add49c25f31",
+    "bytes": 3493
+  },
+  "generator": {
+    "script_path": "tools/art/build_meshy_lods.py",
+    "script_sha256": "bbaf22fac8009047c1111459b87567f4098ac530ac6c6325f30ae2ddc34d0241",
+    "blender_version": "4.3.2",
+    "blender_build_hash": "Unknown",
+    "thread_count_requested": 1,
+    "algorithm": "Independent original -> cleanup -> Blender collapse decimate -> cleanup -> material-free GLB",
+    "draco_or_gltfpack_compression": false,
+    "optional_exporter_notice": "This installed Blender reports its absent optional Draco library; compression is disabled and every output is independently checked for absent compression extensions."
+  },
+  "contract": {
+    "single_surface": true,
+    "node_transform_identity": true,
+    "coordinates": "Original GLB scene coordinates; no recentering or scaling per LOD",
+    "materials": "No material/image/texture export; runtime shares original Surface0 material within each vehicle",
+    "uv0": "Original loop UV layer carried through collapse; no unwrap",
+    "uv_boundary_guard_maximum_texels": 0.25,
+    "normals": "Recomputed only in derivatives and checked after binary export",
+    "lod_triangle_budget_proposals": {
+      "1": 8000,
+      "2": 3000
+    },
+    "bbox_max_fraction_of_source_max_extent": 0.02,
+    "bbox_target_fraction_of_source_max_extent": 0.005,
+    "family_policy": "Runtime accepts the complete source+LOD1+LOD2 family atomically or preserves the existing authored fallback"
+  },
+  "status": "geometry_validated_renderer_comparison_pending",
+  "vehicles": [
+    {
+      "id": "blitz",
+      "source": {
+        "sha256": "90bb0b38c788c32b5ec7169df12a08d898eb09c09dd8a0cb5bfe7165a025860f",
+        "bytes": 3771340,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 18961,
+        "vertices": 15894,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.4748539924621582,
+          -0.1462399959564209,
+          -0.22387699782848358
+        ],
+        "bbox_max": [
+          0.47729501128196716,
+          0.14526399970054626,
+          0.22387699782848358
+        ],
+        "bbox_size": [
+          0.9521490037441254,
+          0.29150399565696716,
+          0.44775399565696716
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          2.099999983329326e-05,
+          4.8999998398358e-05
+        ],
+        "uv0_max": [
+          0.9980019927024841,
+          0.9999920129776001
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.0,
+        "normal_length_max": 1.0000000411579657,
+        "referenced_zero_normal_vertices": 6,
+        "referenced_nonunit_normal_vertices": 6,
+        "normals_valid": false,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.065877253309305e-13,
+        "minimum_triangle_area": 1.1596735989571741e-07,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/blitz.glb"
+      },
+      "lods": [
+        {
+          "sha256": "2d8512fd2c4803793f8c2c547e22f56e695d1fad1fb56ca4a3980f80307191cb",
+          "bytes": 340044,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 7999,
+          "vertices": 9094,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47475922107696533,
+            -0.14684687554836273,
+            -0.2239222377538681
+          ],
+          "bbox_max": [
+            0.47792211174964905,
+            0.14526399970054626,
+            0.22388076782226562
+          ],
+          "bbox_size": [
+            0.9526813328266144,
+            0.292110875248909,
+            0.44780300557613373
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            2.099999983329326e-05,
+            6.943941116333008e-05
+          ],
+          "uv0_max": [
+            0.9979640245437622,
+            0.9999920129776001
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999074889999,
+          "normal_length_max": 1.0000001391258624,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.065877253309305e-13,
+          "minimum_triangle_area": 2.4850934944426885e-07,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.0006271004676818848,
+          "bbox_delta_over_source_max_extent": 0.0006586158943778172,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/blitz_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.42191867517535997,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15894,
+            "vertices_after": 15894,
+            "faces_before": 18961,
+            "faces_after": 18961,
+            "triangles_after": 18961,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 9164,
+            "vertices_after": 9092,
+            "faces_before": 7999,
+            "faces_after": 7999,
+            "triangles_after": 7999,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 72,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "568663df8d78efbe33883dd4703a773b79435e13825c7408549e8ae219d67dc7",
+          "bytes": 149592,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 4080,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47805163264274597,
+            -0.14684687554836273,
+            -0.2247861921787262
+          ],
+          "bbox_max": [
+            0.4780404567718506,
+            0.1439490169286728,
+            0.22688648104667664
+          ],
+          "bbox_size": [
+            0.9560920894145966,
+            0.2907958924770355,
+            0.45167267322540283
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            0.0002119999990100041,
+            0.00011199712753295898
+          ],
+          "uv0_max": [
+            0.997908890247345,
+            0.9972249865531921
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999287012081,
+          "normal_length_max": 1.0000001290044536,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.065877253309305e-13,
+          "minimum_triangle_area": 2.392160524479422e-07,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.0031976401805877686,
+          "bbox_delta_over_source_max_extent": 0.003358340100145799,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/blitz_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.15821950319075997,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15894,
+            "vertices_after": 15894,
+            "faces_before": 18961,
+            "faces_after": 18961,
+            "triangles_after": 18961,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 4940,
+            "vertices_after": 4069,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 871,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    },
+    {
+      "id": "boru_rally",
+      "source": {
+        "sha256": "f5bffd23d3a95dbe002fccca5c1f0a591f2efb28d0957e48201661273a0bb107",
+        "bytes": 4128408,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 18964,
+        "vertices": 17216,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.47680699825286865,
+          -0.1940920054912567,
+          -0.2604979872703552
+        ],
+        "bbox_max": [
+          0.4782710075378418,
+          0.1940920054912567,
+          0.2604979872703552
+        ],
+        "bbox_size": [
+          0.9550780057907104,
+          0.3881840109825134,
+          0.5209959745407104
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          6.000000212225132e-06,
+          0.0005540000274777412
+        ],
+        "uv0_max": [
+          0.9999899864196777,
+          0.999987006187439
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.0,
+        "normal_length_max": 1.0000000462866019,
+        "referenced_zero_normal_vertices": 9,
+        "referenced_nonunit_normal_vertices": 9,
+        "normals_valid": false,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.121739971451604e-13,
+        "minimum_triangle_area": 1.2004600152826228e-07,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/boru_rally.glb"
+      },
+      "lods": [
+        {
+          "sha256": "88a92103c497273a1ccdfd6ede13c5e26d7b7190e3cbc0b2cfa9a68108bb8156",
+          "bytes": 375128,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 8000,
+          "vertices": 10190,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47772926092147827,
+            -0.19250237941741943,
+            -0.2588525712490082
+          ],
+          "bbox_max": [
+            0.47804683446884155,
+            0.1945362538099289,
+            0.2600550055503845
+          ],
+          "bbox_size": [
+            0.9557760953903198,
+            0.3870386332273483,
+            0.5189075767993927
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            6.000000212225132e-06,
+            0.0005540251731872559
+          ],
+          "uv0_max": [
+            0.9999899864196777,
+            0.999987006187439
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999214794336,
+          "normal_length_max": 1.0000001440144932,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.121739971451604e-13,
+          "minimum_triangle_area": 1.1396901970141982e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.001645416021347046,
+          "bbox_delta_over_source_max_extent": 0.0017228079919867944,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/boru_rally_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.42185192997257964,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 17216,
+            "vertices_after": 17216,
+            "faces_before": 18964,
+            "faces_after": 18964,
+            "triangles_after": 18964,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 10285,
+            "vertices_after": 10187,
+            "faces_before": 8000,
+            "faces_after": 8000,
+            "triangles_after": 8000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 98,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "0977e3540675ad3208e5c6be57f5aa74074fa8ccf795351f69e18e847da8d1fa",
+          "bytes": 165916,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 4590,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.4774937033653259,
+            -0.19144503772258759,
+            -0.2588465213775635
+          ],
+          "bbox_max": [
+            0.4759473204612732,
+            0.1945362538099289,
+            0.2594984173774719
+          ],
+          "bbox_size": [
+            0.9534410238265991,
+            0.3859812915325165,
+            0.5183449387550354
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            5.2999999752501026e-05,
+            0.0005540251731872559
+          ],
+          "uv0_max": [
+            0.9999656081199646,
+            0.9999369978904724
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999120568216,
+          "normal_length_max": 1.000000138454649,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.121739971451604e-13,
+          "minimum_triangle_area": 2.582802973505521e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.0026469677686691284,
+          "bbox_delta_over_source_max_extent": 0.0027714676210952006,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/boru_rally_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.15819447373971737,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 17216,
+            "vertices_after": 17216,
+            "faces_before": 18964,
+            "faces_after": 18964,
+            "triangles_after": 18964,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 5878,
+            "vertices_after": 4578,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 1300,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    },
+    {
+      "id": "comet",
+      "source": {
+        "sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+        "bytes": 4038768,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 19053,
+        "vertices": 15858,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.47729501128196716,
+          -0.11010699719190598,
+          -0.22241200506687164
+        ],
+        "bbox_max": [
+          0.4753420054912567,
+          0.1110839992761612,
+          0.22241200506687164
+        ],
+        "bbox_size": [
+          0.9526370167732239,
+          0.22119099646806717,
+          0.4448240101337433
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          3.000000106112566e-06,
+          0.0019940000493079424
+        ],
+        "uv0_max": [
+          0.9999070167541504,
+          0.9999930262565613
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.0,
+        "normal_length_max": 1.0000000441522205,
+        "referenced_zero_normal_vertices": 3,
+        "referenced_nonunit_normal_vertices": 3,
+        "normals_valid": false,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.075172857265876e-13,
+        "minimum_triangle_area": 1.6569897776980393e-07,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/comet.glb"
+      },
+      "lods": [
+        {
+          "sha256": "e60601c471e881964102ff7c3c7a9c07b9a1643d8d854ac037a716763fffdfeb",
+          "bytes": 343088,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 8000,
+          "vertices": 9189,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47683972120285034,
+            -0.1104651615023613,
+            -0.2230553925037384
+          ],
+          "bbox_max": [
+            0.4760807156562805,
+            0.11144043505191803,
+            0.22128359973430634
+          ],
+          "bbox_size": [
+            0.9529204368591309,
+            0.22190559655427933,
+            0.44433899223804474
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            3.000000106112566e-06,
+            0.001994013786315918
+          ],
+          "uv0_max": [
+            0.9999070167541504,
+            0.9999930262565613
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999098208007,
+          "normal_length_max": 1.0000001342780451,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.075172857265876e-13,
+          "minimum_triangle_area": 6.723767664160051e-07,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.0011284053325653076,
+          "bbox_delta_over_source_max_extent": 0.001184507123591992,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/comet_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.41988138350915866,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15858,
+            "vertices_after": 15858,
+            "faces_before": 19053,
+            "faces_after": 19053,
+            "triangles_after": 19053,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 2,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 9232,
+            "vertices_after": 9167,
+            "faces_before": 8000,
+            "faces_after": 8000,
+            "triangles_after": 8000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 65,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "d032b87ee96f4d423e42b9672a6513097f56c2c334251a3250fc5afc37c6deaf",
+          "bytes": 147612,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 4018,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47680699825286865,
+            -0.11147506535053253,
+            -0.2229333519935608
+          ],
+          "bbox_max": [
+            0.47677794098854065,
+            0.1110839992761612,
+            0.22047899663448334
+          ],
+          "bbox_size": [
+            0.9535849392414093,
+            0.22255906462669373,
+            0.44341234862804413
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            0.00024300000222865492,
+            0.002167999744415283
+          ],
+          "uv0_max": [
+            0.9984650015830994,
+            0.9999769926071167
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999199859775,
+          "normal_length_max": 1.0000001279872037,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.075172857265876e-13,
+          "minimum_triangle_area": 4.962162510286149e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.0019330084323883057,
+          "bbox_delta_over_source_max_extent": 0.002029113291162882,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/comet_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.1574555188159345,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15858,
+            "vertices_after": 15858,
+            "faces_before": 19053,
+            "faces_after": 19053,
+            "triangles_after": 19053,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 2,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 4797,
+            "vertices_after": 4010,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 787,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    },
+    {
+      "id": "gecko_velo",
+      "source": {
+        "sha256": "a939ce258d2a4774f1337c5050df291e616abce5eae4521b363e8bde028fbc13",
+        "bytes": 4162172,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 19129,
+        "vertices": 15408,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.47582998871803284,
+          -0.1389160007238388,
+          -0.23120099306106567
+        ],
+        "bbox_max": [
+          0.4782710075378418,
+          0.13940399885177612,
+          0.23120099306106567
+        ],
+        "bbox_size": [
+          0.9541009962558746,
+          0.27831999957561493,
+          0.46240198612213135
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          2.700000004551839e-05,
+          9.999999747378752e-06
+        ],
+        "uv0_max": [
+          0.9970070123672485,
+          0.9999769926071167
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.0,
+        "normal_length_max": 1.0000000405506357,
+        "referenced_zero_normal_vertices": 3,
+        "referenced_nonunit_normal_vertices": 3,
+        "normals_valid": false,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.103087110564525e-13,
+        "minimum_triangle_area": 1.193192364079554e-07,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/gecko_velo.glb"
+      },
+      "lods": [
+        {
+          "sha256": "43b73fd2d06f7c7c5021b2266ccd7bfdff24138b80ab8c2a81ee6f0b5f7616e1",
+          "bytes": 329140,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 8000,
+          "vertices": 8753,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.4768798053264618,
+            -0.13902771472930908,
+            -0.23086032271385193
+          ],
+          "bbox_max": [
+            0.479047566652298,
+            0.13958966732025146,
+            0.23116567730903625
+          ],
+          "bbox_size": [
+            0.9559273719787598,
+            0.27861738204956055,
+            0.4620260000228882
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            2.700000004551839e-05,
+            1.0013580322265625e-05
+          ],
+          "uv0_max": [
+            0.9970009922981262,
+            0.9999610185623169
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999138075434,
+          "normal_length_max": 1.0000001312111426,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.103087110564525e-13,
+          "minimum_triangle_area": 9.937367174622572e-07,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.001049816608428955,
+          "bbox_delta_over_source_max_extent": 0.001100320209861107,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/gecko_velo_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.41821318417063097,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15408,
+            "vertices_after": 15408,
+            "faces_before": 19129,
+            "faces_after": 19129,
+            "triangles_after": 19129,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 8763,
+            "vertices_after": 8724,
+            "faces_before": 8000,
+            "faces_after": 8000,
+            "triangles_after": 8000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 39,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "0beeafa365e2ccfbf4f38663f8af0d03a16fa3ae51df774a05e89af850256829",
+          "bytes": 148288,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 4039,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.4732348918914795,
+            -0.13757312297821045,
+            -0.23086032271385193
+          ],
+          "bbox_max": [
+            0.47848787903785706,
+            0.13752584159374237,
+            0.23641905188560486
+          ],
+          "bbox_size": [
+            0.9517227709293365,
+            0.2750989645719528,
+            0.4672793745994568
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            0.00017100000695791095,
+            4.798173904418945e-05
+          ],
+          "uv0_max": [
+            0.9969800114631653,
+            0.9992200136184692
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999109440623,
+          "normal_length_max": 1.0000001312111426,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.103087110564525e-13,
+          "minimum_triangle_area": 5.572737671887333e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.005218058824539185,
+          "bbox_delta_over_source_max_extent": 0.00546908434748116,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": false,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/gecko_velo_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.15682994406398662,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15408,
+            "vertices_after": 15408,
+            "faces_before": 19129,
+            "faces_after": 19129,
+            "triangles_after": 19129,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 4521,
+            "vertices_after": 3997,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 524,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    },
+    {
+      "id": "glider",
+      "source": {
+        "sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+        "bytes": 3220640,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 18624,
+        "vertices": 13973,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.4748539924621582,
+          -0.11840800195932388,
+          -0.20190399885177612
+        ],
+        "bbox_max": [
+          0.47729501128196716,
+          0.11743199825286865,
+          0.2048339992761612
+        ],
+        "bbox_size": [
+          0.9521490037441254,
+          0.23584000021219254,
+          0.4067379981279373
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          1.9999999949504854e-06,
+          0.004021999891847372
+        ],
+        "uv0_max": [
+          0.9999939799308777,
+          0.9999529719352722
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.9999999570225127,
+        "normal_length_max": 1.0000000407059821,
+        "referenced_zero_normal_vertices": 0,
+        "referenced_nonunit_normal_vertices": 0,
+        "normals_valid": true,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.065877253309305e-13,
+        "minimum_triangle_area": 5.9526453544123115e-08,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/glider.glb"
+      },
+      "lods": [
+        {
+          "sha256": "e3dadef29ebfe4efc78b1e723c66e005f39ef998fb60a39eaff11b35f5770417",
+          "bytes": 303660,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 8000,
+          "vertices": 7957,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.4746922552585602,
+            -0.11791999638080597,
+            -0.20123924314975739
+          ],
+          "bbox_max": [
+            0.4780898690223694,
+            0.11780589818954468,
+            0.20538118481636047
+          ],
+          "bbox_size": [
+            0.9527821242809296,
+            0.23572589457035065,
+            0.40662042796611786
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            1.9999999949504854e-06,
+            0.004022002220153809
+          ],
+          "uv0_max": [
+            0.9999939799308777,
+            0.9998980164527893
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999075115432,
+          "normal_length_max": 1.0000001337491216,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.065877253309305e-13,
+          "minimum_triangle_area": 2.1870320002926552e-07,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.0007948577404022217,
+          "bbox_delta_over_source_max_extent": 0.0008348039406401845,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/glider_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.42955326460481097,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 13973,
+            "vertices_after": 13973,
+            "faces_before": 18624,
+            "faces_after": 18624,
+            "triangles_after": 18624,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 7962,
+            "vertices_after": 7943,
+            "faces_before": 8000,
+            "faces_after": 8000,
+            "triangles_after": 8000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 19,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 2,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "0d0f8a783ab0e5fd354861b11f136bc31f8f427d28ff6c97d52c49e71dc67aae",
+          "bytes": 137340,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 3697,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47652536630630493,
+            -0.12293974310159683,
+            -0.20058773458003998
+          ],
+          "bbox_max": [
+            0.4778413474559784,
+            0.11815117299556732,
+            0.20475758612155914
+          ],
+          "bbox_size": [
+            0.9543667137622833,
+            0.24109091609716415,
+            0.4053453207015991
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            5.900000178371556e-05,
+            0.004199981689453125
+          ],
+          "uv0_max": [
+            0.9999939799308777,
+            0.9989786744117737
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999253774637,
+          "normal_length_max": 1.0000001223945127,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.065877253309305e-13,
+          "minimum_triangle_area": 3.1395331114217645e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.004531741142272949,
+          "bbox_delta_over_source_max_extent": 0.004759487353820496,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/glider_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.16108247422680413,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 13973,
+            "vertices_after": 13973,
+            "faces_before": 18624,
+            "faces_after": 18624,
+            "triangles_after": 18624,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 4018,
+            "vertices_after": 3693,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 325,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    },
+    {
+      "id": "iva_aurora",
+      "source": {
+        "sha256": "adf80a9760556277ce334ebe7e210926fef0cc9576eba6a8ba3b54a21c57451c",
+        "bytes": 4446488,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 19015,
+        "vertices": 16015,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.4782710075378418,
+          -0.12182600051164627,
+          -0.19848600029945374
+        ],
+        "bbox_max": [
+          0.4748539924621582,
+          0.12231399863958359,
+          0.19897499680519104
+        ],
+        "bbox_size": [
+          0.953125,
+          0.24413999915122986,
+          0.3974609971046448
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          9.999999974752427e-07,
+          3.7000001611886546e-05
+        ],
+        "uv0_max": [
+          0.9989809989929199,
+          0.9999949932098389
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.0,
+        "normal_length_max": 1.0000000421797437,
+        "referenced_zero_normal_vertices": 18,
+        "referenced_nonunit_normal_vertices": 18,
+        "normals_valid": false,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.08447265625e-13,
+        "minimum_triangle_area": 1.1906745056577961e-07,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/iva_aurora.glb"
+      },
+      "lods": [
+        {
+          "sha256": "6cf1253b05df7bb15745fe78248ca2d721cf54c5c3398bd8e106f795ca67edda",
+          "bytes": 346900,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 7999,
+          "vertices": 9308,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47841790318489075,
+            -0.12220337986946106,
+            -0.19907601177692413
+          ],
+          "bbox_max": [
+            0.47541019320487976,
+            0.12251497060060501,
+            0.19906587898731232
+          ],
+          "bbox_size": [
+            0.9538280963897705,
+            0.24471835047006607,
+            0.39814189076423645
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            1.4999999621068127e-05,
+            3.701448440551758e-05
+          ],
+          "uv0_max": [
+            0.998956024646759,
+            0.9999949932098389
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999173543787,
+          "normal_length_max": 1.0000001313499929,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.08447265625e-13,
+          "minimum_triangle_area": 9.75002603400411e-07,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.000590011477470398,
+          "bbox_delta_over_source_max_extent": 0.0006190284353787782,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/iva_aurora_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.4207204838285564,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 16015,
+            "vertices_after": 16015,
+            "faces_before": 19015,
+            "faces_after": 19015,
+            "triangles_after": 19015,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 9354,
+            "vertices_after": 9289,
+            "faces_before": 7999,
+            "faces_after": 7999,
+            "triangles_after": 7999,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 65,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "df96fd45b8dd36d221819e0a18cc921eae41b42a06e564d57cfcad6ab18988e2",
+          "bytes": 151264,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 4132,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47706863284111023,
+            -0.1220487728714943,
+            -0.20168471336364746
+          ],
+          "bbox_max": [
+            0.47504839301109314,
+            0.12023045122623444,
+            0.20098882913589478
+          ],
+          "bbox_size": [
+            0.9521170258522034,
+            0.24227922409772873,
+            0.40267354249954224
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            1.4999999621068127e-05,
+            0.00022804737091064453
+          ],
+          "uv0_max": [
+            0.9988830089569092,
+            0.9999949932098389
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999030475137,
+          "normal_length_max": 1.0000001364107511,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.08447265625e-13,
+          "minimum_triangle_area": 4.258752167702886e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.0031987130641937256,
+          "bbox_delta_over_source_max_extent": 0.0033560268214491546,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/iva_aurora_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.15777018143570865,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 16015,
+            "vertices_after": 16015,
+            "faces_before": 19015,
+            "faces_after": 19015,
+            "triangles_after": 19015,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 4851,
+            "vertices_after": 4128,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 723,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    },
+    {
+      "id": "koloss",
+      "source": {
+        "sha256": "9f2a475faed1f2dbac01254508ae5f6ed6c9c373828341caa72cc79cefbdae1a",
+        "bytes": 4659856,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 18899,
+        "vertices": 15508,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.4777829945087433,
+          -0.14086900651454926,
+          -0.2780759930610657
+        ],
+        "bbox_max": [
+          0.4743649959564209,
+          0.14038099348545074,
+          0.2780759930610657
+        ],
+        "bbox_size": [
+          0.9521479904651642,
+          0.28125,
+          0.5561519861221313
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          4.999999873689376e-06,
+          0.0004970000009052455
+        ],
+        "uv0_max": [
+          0.9999970197677612,
+          0.9999330043792725
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.9999999593570016,
+        "normal_length_max": 1.0000000419099662,
+        "referenced_zero_normal_vertices": 0,
+        "referenced_nonunit_normal_vertices": 0,
+        "normals_valid": true,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.065857957468503e-13,
+        "minimum_triangle_area": 3.357560897807807e-07,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/koloss.glb"
+      },
+      "lods": [
+        {
+          "sha256": "eca36d44b6b2ef28b484867daadb7d9e68ddaae52be593aaf225af208e9547ca",
+          "bytes": 334800,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 8000,
+          "vertices": 8930,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.4791993498802185,
+            -0.14043034613132477,
+            -0.28038474917411804
+          ],
+          "bbox_max": [
+            0.4741166830062866,
+            0.1384280025959015,
+            0.2781619131565094
+          ],
+          "bbox_size": [
+            0.9533160328865051,
+            0.27885834872722626,
+            0.5585466623306274
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            4.999999873689376e-06,
+            0.000496983528137207
+          ],
+          "uv0_max": [
+            0.9999970197677612,
+            0.9999330043792725
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999068535735,
+          "normal_length_max": 1.0000001416928848,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.065857957468503e-13,
+          "minimum_triangle_area": 9.240381814317805e-07,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.002308756113052368,
+          "bbox_delta_over_source_max_extent": 0.0024247870458923553,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/koloss_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.42330282025503996,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15508,
+            "vertices_after": 15508,
+            "faces_before": 18899,
+            "faces_after": 18899,
+            "triangles_after": 18899,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 8977,
+            "vertices_after": 8928,
+            "faces_before": 8000,
+            "faces_after": 8000,
+            "triangles_after": 8000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 49,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "39e6189eae43d7272869a3546bafb11e90e4f9c86239d3bb5ef1d5862f262146",
+          "bytes": 150552,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 4110,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47876977920532227,
+            -0.14217883348464966,
+            -0.28038474917411804
+          ],
+          "bbox_max": [
+            0.4720613956451416,
+            0.136912003159523,
+            0.2780759930610657
+          ],
+          "bbox_size": [
+            0.9508311748504639,
+            0.27909083664417267,
+            0.5584607422351837
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            3.199999991920777e-05,
+            0.0005750060081481934
+          ],
+          "uv0_max": [
+            0.9989240169525146,
+            0.999728262424469
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999175483113,
+          "normal_length_max": 1.0000001416928848,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.065857957468503e-13,
+          "minimum_triangle_area": 8.242689494765703e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.0034689903259277344,
+          "bbox_delta_over_source_max_extent": 0.003643331037471378,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/koloss_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.15873855759563998,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15508,
+            "vertices_after": 15508,
+            "faces_before": 18899,
+            "faces_after": 18899,
+            "triangles_after": 18899,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 4723,
+            "vertices_after": 4096,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 627,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    },
+    {
+      "id": "nala_comet",
+      "source": {
+        "sha256": "bf1891545681b6ae1ce368de2f4a2837fe0145f511fdf4bdcdd6c2192779f99f",
+        "bytes": 3704176,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 19070,
+        "vertices": 15507,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.47631800174713135,
+          -0.12133800238370895,
+          -0.23803700506687164
+        ],
+        "bbox_max": [
+          0.4753420054912567,
+          0.12182600051164627,
+          0.23803700506687164
+        ],
+        "bbox_size": [
+          0.9516600072383881,
+          0.24316400289535522,
+          0.4760740101337433
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          3.000000106112566e-06,
+          7.000000096013537e-06
+        ],
+        "uv0_max": [
+          0.9989269971847534,
+          0.9999939799308777
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.0,
+        "normal_length_max": 1.0000000483383509,
+        "referenced_zero_normal_vertices": 28,
+        "referenced_nonunit_normal_vertices": 28,
+        "normals_valid": false,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.056567693769688e-13,
+        "minimum_triangle_area": 2.3839123181046418e-07,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/nala_comet.glb"
+      },
+      "lods": [
+        {
+          "sha256": "5893d8b2fb560bdfaf93527bdfa94f60bcdf9250737071f7b92cae4917d148c5",
+          "bytes": 332532,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 8000,
+          "vertices": 8859,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47502002120018005,
+            -0.12101086974143982,
+            -0.2383691817522049
+          ],
+          "bbox_max": [
+            0.47568827867507935,
+            0.12182600051164627,
+            0.23803700506687164
+          ],
+          "bbox_size": [
+            0.9507082998752594,
+            0.2428368702530861,
+            0.47640618681907654
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            3.000000106112566e-06,
+            6.973743438720703e-06
+          ],
+          "uv0_max": [
+            0.9989269971847534,
+            0.9999939799308777
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999121847771,
+          "normal_length_max": 1.0000001363932822,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.056567693769688e-13,
+          "minimum_triangle_area": 1.0075492172638914e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.001297980546951294,
+          "bbox_delta_over_source_max_extent": 0.0013639120453510386,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/nala_comet_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.4195070791819612,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15507,
+            "vertices_after": 15507,
+            "faces_before": 19070,
+            "faces_after": 19070,
+            "triangles_after": 19070,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 8906,
+            "vertices_after": 8836,
+            "faces_before": 8000,
+            "faces_after": 8000,
+            "triangles_after": 8000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 70,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 2,
+            "maximum_component_delta": 5.066394805908203e-06,
+            "maximum_source_texel_delta": 0.0103759765625,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "5d0a68be09b2e68ad5a664194afdbee8d916aed82562cdb8905be4b5d51215a8",
+          "bytes": 147776,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 4023,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47608572244644165,
+            -0.12994222342967987,
+            -0.2382926046848297
+          ],
+          "bbox_max": [
+            0.4756714403629303,
+            0.1355111300945282,
+            0.23851560056209564
+          ],
+          "bbox_size": [
+            0.951757162809372,
+            0.26545335352420807,
+            0.47680820524692535
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            0.0002856581995729357,
+            6.973743438720703e-06
+          ],
+          "uv0_max": [
+            0.9989269971847534,
+            0.9998369812965393
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999163894541,
+          "normal_length_max": 1.0000001284280844,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.056567693769688e-13,
+          "minimum_triangle_area": 6.1586429134468394e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.013685129582881927,
+          "bbox_delta_over_source_max_extent": 0.014380271818498139,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": false,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/nala_comet_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.15731515469323545,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15507,
+            "vertices_after": 15507,
+            "faces_before": 19070,
+            "faces_after": 19070,
+            "triangles_after": 19070,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 4640,
+            "vertices_after": 4012,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 628,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 4,
+            "maximum_component_delta": 3.9637088775634766e-05,
+            "maximum_source_texel_delta": 0.0811767578125,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    },
+    {
+      "id": "noa_tide",
+      "source": {
+        "sha256": "06bb5b26551146fc82b4decb47cee26948765e4a43d2ca8004255209a1126d1d",
+        "bytes": 3278228,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 19205,
+        "vertices": 15361,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.4748539924621582,
+          -0.12231399863958359,
+          -0.20678700506687164
+        ],
+        "bbox_max": [
+          0.47582998871803284,
+          0.12280300259590149,
+          0.20678700506687164
+        ],
+        "bbox_size": [
+          0.950683981180191,
+          0.24511700123548508,
+          0.4135740101337433
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          1.1000000085914508e-05,
+          0.002532999962568283
+        ],
+        "uv0_max": [
+          0.9999979734420776,
+          1.0
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.0,
+        "normal_length_max": 1.0000000463133645,
+        "referenced_zero_normal_vertices": 17,
+        "referenced_nonunit_normal_vertices": 17,
+        "normals_valid": false,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.038000320726179e-13,
+        "minimum_triangle_area": 1.180979892767553e-07,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/noa_tide.glb"
+      },
+      "lods": [
+        {
+          "sha256": "b395e233a6523305e36f411791364e1a6527571118ce1a12376097807186c963",
+          "bytes": 326960,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 8000,
+          "vertices": 8685,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.4748539924621582,
+            -0.12389665842056274,
+            -0.2070055902004242
+          ],
+          "bbox_max": [
+            0.4766571521759033,
+            0.12276388704776764,
+            0.20682069659233093
+          ],
+          "bbox_size": [
+            0.9515111446380615,
+            0.24666054546833038,
+            0.4138262867927551
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            5.2999999752501026e-05,
+            0.0025330185890197754
+          ],
+          "uv0_max": [
+            0.9999979734420776,
+            1.0
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.999999923968596,
+          "normal_length_max": 1.0000001402956102,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.038000320726179e-13,
+          "minimum_triangle_area": 7.500217986902096e-07,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.0015826597809791565,
+          "bbox_delta_over_source_max_extent": 0.0016647590706371457,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/noa_tide_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.4165581879718823,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15361,
+            "vertices_after": 15361,
+            "faces_before": 19205,
+            "faces_after": 19205,
+            "triangles_after": 19205,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 6,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 8690,
+            "vertices_after": 8665,
+            "faces_before": 8000,
+            "faces_after": 8000,
+            "triangles_after": 8000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 25,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 1,
+            "maximum_component_delta": 3.283117848695838e-06,
+            "maximum_source_texel_delta": 0.006723825354129076,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "4ec01c248411616e62aad642686f231de9c6991638921c500bcc7b80658f5ffd",
+          "bytes": 148668,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 4051,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.4744165241718292,
+            -0.1257682591676712,
+            -0.21730053424835205
+          ],
+          "bbox_max": [
+            0.4800005555152893,
+            0.12357322126626968,
+            0.21169914305210114
+          ],
+          "bbox_size": [
+            0.9544170796871185,
+            0.2493414804339409,
+            0.4289996773004532
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            0.00011999999696854502,
+            0.002544999122619629
+          ],
+          "uv0_max": [
+            0.9963418245315552,
+            0.9999930262565613
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999222294639,
+          "normal_length_max": 1.0000001273743298,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.038000320726179e-13,
+          "minimum_triangle_area": 2.0181107298504508e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.010513529181480408,
+          "bbox_delta_over_source_max_extent": 0.011058910626040822,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": false,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/noa_tide_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.15620932048945588,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15361,
+            "vertices_after": 15361,
+            "faces_before": 19205,
+            "faces_after": 19205,
+            "triangles_after": 19205,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 6,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 4479,
+            "vertices_after": 4037,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 442,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    },
+    {
+      "id": "phantom",
+      "source": {
+        "sha256": "6b1bdb9e2d9348719ebb30a866bb8f40daeba8f2f4a89ca9f3fb73cd1b8f6a8d",
+        "bytes": 4623304,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 19123,
+        "vertices": 15498,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.4743649959564209,
+          -0.10815399885177612,
+          -0.20776399970054626
+        ],
+        "bbox_max": [
+          0.4748539924621582,
+          0.10571300238370895,
+          0.20678700506687164
+        ],
+        "bbox_size": [
+          0.9492189884185791,
+          0.21386700123548508,
+          0.4145510047674179
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          6.0999998822808266e-05,
+          3.999999989900971e-06
+        ],
+        "uv0_max": [
+          0.9994009733200073,
+          0.999966025352478
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.0,
+        "normal_length_max": 1.000000041843172,
+        "referenced_zero_normal_vertices": 3,
+        "referenced_nonunit_normal_vertices": 3,
+        "normals_valid": false,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.010166879743905e-13,
+        "minimum_triangle_area": 1.1931514509733177e-07,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/phantom.glb"
+      },
+      "lods": [
+        {
+          "sha256": "1f8ad829f3664c58f024d9bcb5a87ee590a1e7d19c6d6dde02ba4b129ffef480",
+          "bytes": 332048,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 8000,
+          "vertices": 8844,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.4749072790145874,
+            -0.10841883718967438,
+            -0.2079797089099884
+          ],
+          "bbox_max": [
+            0.4757487177848816,
+            0.10623252391815186,
+            0.20696495473384857
+          ],
+          "bbox_size": [
+            0.950655996799469,
+            0.21465136110782623,
+            0.414944663643837
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            6.0999998822808266e-05,
+            2.9027462005615234e-05
+          ],
+          "uv0_max": [
+            0.9994009733200073,
+            0.999966025352478
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999163255557,
+          "normal_length_max": 1.0000001270782732,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.010166879743905e-13,
+          "minimum_triangle_area": 2.1619556955615028e-07,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.0008947253227233887,
+          "bbox_delta_over_source_max_extent": 0.000942591049736607,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/phantom_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.41834440202897033,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15498,
+            "vertices_after": 15498,
+            "faces_before": 19123,
+            "faces_after": 19123,
+            "triangles_after": 19123,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 8890,
+            "vertices_after": 8844,
+            "faces_before": 8000,
+            "faces_after": 8000,
+            "triangles_after": 8000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 46,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 3,
+            "maximum_component_delta": 1.2037460692226887e-05,
+            "maximum_source_texel_delta": 0.024652719497680664,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "eb213313fe675346ac725c61100068c8069ec5287eb53ed8f95933e5b9ee146d",
+          "bytes": 146684,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 3989,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47506850957870483,
+            -0.10821931809186935,
+            -0.20836704969406128
+          ],
+          "bbox_max": [
+            0.4733222424983978,
+            0.1055392399430275,
+            0.2068505585193634
+          ],
+          "bbox_size": [
+            0.9483907520771027,
+            0.21375855803489685,
+            0.4152176082134247
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            6.0999998822808266e-05,
+            7.599592208862305e-05
+          ],
+          "uv0_max": [
+            0.9993399977684021,
+            0.999966025352478
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999234207049,
+          "normal_length_max": 1.0000001381950812,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.010166879743905e-13,
+          "minimum_triangle_area": 5.731005891270556e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.001531749963760376,
+          "bbox_delta_over_source_max_extent": 0.001613695029755259,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/phantom_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.1568791507608639,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15498,
+            "vertices_after": 15498,
+            "faces_before": 19123,
+            "faces_after": 19123,
+            "triangles_after": 19123,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 4444,
+            "vertices_after": 3977,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 467,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 2,
+            "maximum_component_delta": 1.2037460692226887e-05,
+            "maximum_source_texel_delta": 0.024652719497680664,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    },
+    {
+      "id": "stella",
+      "source": {
+        "sha256": "ea9cd38d226a3d8394fb7156b9bf980d5d64585adf112e7dd067ed14c92d2ab0",
+        "bytes": 3541772,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 19100,
+        "vertices": 15052,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.4782710075378418,
+          -0.11791999638080597,
+          -0.25415000319480896
+        ],
+        "bbox_max": [
+          0.4743649959564209,
+          0.11694300174713135,
+          0.25756800174713135
+        ],
+        "bbox_size": [
+          0.9526360034942627,
+          0.23486299812793732,
+          0.5117180049419403
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          3.7999998312443495e-05,
+          0.0015069999499246478
+        ],
+        "uv0_max": [
+          0.9999989867210388,
+          0.9999679923057556
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.0,
+        "normal_length_max": 1.0000000411940235,
+        "referenced_zero_normal_vertices": 6,
+        "referenced_nonunit_normal_vertices": 6,
+        "normals_valid": false,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.075153551535209e-13,
+        "minimum_triangle_area": 1.608956599878442e-07,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/stella.glb"
+      },
+      "lods": [
+        {
+          "sha256": "64ec154da78221345bfbef6569cee9f0d578f6f80845e6362a3cad3063663cd5",
+          "bytes": 326384,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 8000,
+          "vertices": 8667,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.478625625371933,
+            -0.11856880784034729,
+            -0.25437745451927185
+          ],
+          "bbox_max": [
+            0.47490233182907104,
+            0.1166575476527214,
+            0.25756800174713135
+          ],
+          "bbox_size": [
+            0.953527957201004,
+            0.2352263554930687,
+            0.5119454562664032
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            3.7999998312443495e-05,
+            0.0015069842338562012
+          ],
+          "uv0_max": [
+            0.9999989867210388,
+            0.9999679923057556
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.999999915421491,
+          "normal_length_max": 1.0000001327118726,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.075153551535209e-13,
+          "minimum_triangle_area": 4.6990961274796384e-07,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.0006488114595413208,
+          "bbox_delta_over_source_max_extent": 0.000681069639570082,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/stella_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.418848167539267,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15052,
+            "vertices_after": 15052,
+            "faces_before": 19100,
+            "faces_after": 19100,
+            "triangles_after": 19100,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 8684,
+            "vertices_after": 8666,
+            "faces_before": 8000,
+            "faces_after": 8000,
+            "triangles_after": 8000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 18,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "eb28de4fecde0832270dd83e81289919bc5705f222e1f891be7acaffe9dd1895",
+          "bytes": 151484,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 4139,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.4779110550880432,
+            -0.12433268129825592,
+            -0.2539263069629669
+          ],
+          "bbox_max": [
+            0.47200629115104675,
+            0.11689053475856781,
+            0.2557765245437622
+          ],
+          "bbox_size": [
+            0.94991734623909,
+            0.24122321605682373,
+            0.5097028315067291
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            0.0004339370643720031,
+            0.0015069842338562012
+          ],
+          "uv0_max": [
+            0.99993497133255,
+            0.9999679923057556
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999192079522,
+          "normal_length_max": 1.0000001327118726,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.075153551535209e-13,
+          "minimum_triangle_area": 3.857322325640174e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.006412684917449951,
+          "bbox_delta_over_source_max_extent": 0.006731516438522441,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": false,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/stella_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.15706806282722513,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15052,
+            "vertices_after": 15052,
+            "faces_before": 19100,
+            "faces_after": 19100,
+            "triangles_after": 19100,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 4577,
+            "vertices_after": 4134,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 443,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    },
+    {
+      "id": "terra",
+      "source": {
+        "sha256": "4ba213e5cb6a57f4eb7ccfc19f35f9a5a17053c80bee6fe9aabb424064edef28",
+        "bytes": 3986076,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 19083,
+        "vertices": 14889,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.4787600040435791,
+          -0.1940920054912567,
+          -0.3068850040435791
+        ],
+        "bbox_max": [
+          0.4782710075378418,
+          0.1936040073633194,
+          0.30542001128196716
+        ],
+        "bbox_size": [
+          0.9570310115814209,
+          0.3876960128545761,
+          0.6123050153255463
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          3.999999989900971e-06,
+          0.005499999970197678
+        ],
+        "uv0_max": [
+          0.9999889731407166,
+          0.9999759793281555
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.9999999574910836,
+        "normal_length_max": 1.0000000472304922,
+        "referenced_zero_normal_vertices": 0,
+        "referenced_nonunit_normal_vertices": 0,
+        "normals_valid": true,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.159083571285578e-13,
+        "minimum_triangle_area": 1.2060283660630944e-07,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/terra.glb"
+      },
+      "lods": [
+        {
+          "sha256": "9d93900e36b5804ed1b6ada067b256df2c68d6c5f6b74a58793dea846428bf3c",
+          "bytes": 319232,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 7998,
+          "vertices": 8444,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.4786090552806854,
+            -0.1940920054912567,
+            -0.30692413449287415
+          ],
+          "bbox_max": [
+            0.4795231819152832,
+            0.1926681101322174,
+            0.30404818058013916
+          ],
+          "bbox_size": [
+            0.9581322371959686,
+            0.3867601156234741,
+            0.6109723150730133
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            3.999999989900971e-06,
+            0.0055429935455322266
+          ],
+          "uv0_max": [
+            0.9999889731407166,
+            0.9999759793281555
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999177203203,
+          "normal_length_max": 1.000000128655367,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.159083571285578e-13,
+          "minimum_triangle_area": 1.3315201133967738e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.001371830701828003,
+          "bbox_delta_over_source_max_extent": 0.0014334234577844632,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/terra_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.41922129644185924,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 14889,
+            "vertices_after": 14889,
+            "faces_before": 19083,
+            "faces_after": 19083,
+            "triangles_after": 19083,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 8461,
+            "vertices_after": 8444,
+            "faces_before": 7998,
+            "faces_after": 7998,
+            "triangles_after": 7998,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 17,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "d8f4445d5f332c3b2187c434e8b01eadb7f3563c2e92f1116d882efb3f47f1d1",
+          "bytes": 142904,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 3871,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.480536550283432,
+            -0.19672614336013794,
+            -0.3072783350944519
+          ],
+          "bbox_max": [
+            0.48084673285484314,
+            0.19127127528190613,
+            0.3125999867916107
+          ],
+          "bbox_size": [
+            0.9613832831382751,
+            0.38799741864204407,
+            0.6198783218860626
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            0.00012599999899975955,
+            0.0055429935455322266
+          ],
+          "uv0_max": [
+            0.9999639987945557,
+            0.9999759793281555
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999251099653,
+          "normal_length_max": 1.0000001325671524,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.159083571285578e-13,
+          "minimum_triangle_area": 6.811105873431191e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.007179975509643555,
+          "bbox_delta_over_source_max_extent": 0.007502343626022308,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": false,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/terra_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.15720798616569723,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 14889,
+            "vertices_after": 14889,
+            "faces_before": 19083,
+            "faces_after": 19083,
+            "triangles_after": 19083,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 4379,
+            "vertices_after": 3859,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 520,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 1,
+            "maximum_component_delta": 0.00010545785335125402,
+            "maximum_source_texel_delta": 0.21597768366336823,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    },
+    {
+      "id": "turbo",
+      "source": {
+        "sha256": "67ab2519fab0fdc080af68efcb269d50332bb0398a233e06fab48e2f44ce0f13",
+        "bytes": 4205864,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 18976,
+        "vertices": 14447,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.4748539924621582,
+          -0.10620100051164627,
+          -0.18334999680519104
+        ],
+        "bbox_max": [
+          0.4738770127296448,
+          0.10229499638080597,
+          0.18334999680519104
+        ],
+        "bbox_size": [
+          0.948731005191803,
+          0.20849599689245224,
+          0.3666999936103821
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          4.999999873689376e-05,
+          0.0009950000094249845
+        ],
+        "uv0_max": [
+          0.9999899864196777,
+          0.9997810125350952
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.9999999574642766,
+        "normal_length_max": 1.0000000407561798,
+        "referenced_zero_normal_vertices": 0,
+        "referenced_nonunit_normal_vertices": 0,
+        "normals_valid": true,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.000905202122489e-13,
+        "minimum_triangle_area": 1.1907290436985463e-07,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/turbo.glb"
+      },
+      "lods": [
+        {
+          "sha256": "212716ba7bcf1ad1abfe7e2ab7f57d51d87c0308bf81a2208a062cea2de50102",
+          "bytes": 308876,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 8000,
+          "vertices": 8120,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47485095262527466,
+            -0.10620100051164627,
+            -0.18341054022312164
+          ],
+          "bbox_max": [
+            0.47446519136428833,
+            0.10229499638080597,
+            0.1833699345588684
+          ],
+          "bbox_size": [
+            0.949316143989563,
+            0.20849599689245224,
+            0.36678047478199005
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            4.999999873689376e-05,
+            0.0009949803352355957
+          ],
+          "uv0_max": [
+            0.9999899864196777,
+            0.9997810125350952
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999179310674,
+          "normal_length_max": 1.0000001263322522,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.000905202122489e-13,
+          "minimum_triangle_area": 3.563853673942811e-08,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.0005881786346435547,
+          "bbox_delta_over_source_max_extent": 0.0006199635422736541,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/turbo_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.42158516020236086,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 14447,
+            "vertices_after": 14447,
+            "faces_before": 18976,
+            "faces_after": 18976,
+            "triangles_after": 18976,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 8130,
+            "vertices_after": 8120,
+            "faces_before": 8000,
+            "faces_after": 8000,
+            "triangles_after": 8000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 10,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 2,
+            "maximum_component_delta": 1.1165262549184263e-05,
+            "maximum_source_texel_delta": 0.02286645770072937,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "b26a77b95ca8d1081a2999b4db0dcfb9f75b39699a17ee229e13bc65a7a08c18",
+          "bytes": 138936,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 3747,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.4758254587650299,
+            -0.10979963093996048,
+            -0.19095025956630707
+          ],
+          "bbox_max": [
+            0.4722641408443451,
+            0.10336853563785553,
+            0.1897125095129013
+          ],
+          "bbox_size": [
+            0.948089599609375,
+            0.213168166577816,
+            0.3806627690792084
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            7.166605064412579e-05,
+            0.0010758638381958008
+          ],
+          "uv0_max": [
+            0.9999790191650391,
+            0.9997810125350952
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999330758765,
+          "normal_length_max": 1.0000001268134122,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.000905202122489e-13,
+          "minimum_triangle_area": 1.1847317304907107e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.007600262761116028,
+          "bbox_delta_over_source_max_extent": 0.008010977526321593,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": false,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/turbo_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.15809443507588533,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 14447,
+            "vertices_after": 14447,
+            "faces_before": 18976,
+            "faces_after": 18976,
+            "triangles_after": 18976,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 3978,
+            "vertices_after": 3739,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 239,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 2,
+            "maximum_component_delta": 1.1165262549184263e-05,
+            "maximum_source_texel_delta": 0.02286645770072937,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    },
+    {
+      "id": "zuri_volt",
+      "source": {
+        "sha256": "5a26928fa92938b38a6081251331e31f8700fbd235995d2e197a69ed0b7fe2c6",
+        "bytes": 3712420,
+        "gltf_asset": {
+          "version": "2.0",
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "triangles": 17786,
+        "vertices": 15309,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "node_count": 1,
+        "node_transform_identity": true,
+        "bbox_min": [
+          -0.47582998871803284,
+          -0.1193849965929985,
+          -0.24975599348545074
+        ],
+        "bbox_max": [
+          0.4748539924621582,
+          0.1188960000872612,
+          0.24975599348545074
+        ],
+        "bbox_size": [
+          0.950683981180191,
+          0.2382809966802597,
+          0.4995119869709015
+        ],
+        "uv0_present": true,
+        "uv0_min": [
+          1.8000000636675395e-05,
+          5.8000001445179805e-05
+        ],
+        "uv0_max": [
+          0.9989410042762756,
+          0.9999790191650391
+        ],
+        "attributes_finite": true,
+        "normal_length_min": 0.0,
+        "normal_length_max": 1.0000000398045557,
+        "referenced_zero_normal_vertices": 18,
+        "referenced_nonunit_normal_vertices": 18,
+        "normals_valid": false,
+        "normal_tolerance": 0.001,
+        "degenerate_triangles": 0,
+        "degenerate_area_epsilon": 9.038000320726179e-13,
+        "minimum_triangle_area": 1.215099896013927e-07,
+        "unreferenced_vertices": 0,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1,
+        "path": "assets/kart/production/meshy/zuri_volt.glb"
+      },
+      "lods": [
+        {
+          "sha256": "ccdd7bca11af93584c46940dc7634509ccc7c8937d4c4ed1a29c9fee6a7803c8",
+          "bytes": 343316,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 8000,
+          "vertices": 9196,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.47582998871803284,
+            -0.11989181488752365,
+            -0.24995189905166626
+          ],
+          "bbox_max": [
+            0.4748539924621582,
+            0.11851513385772705,
+            0.2499343752861023
+          ],
+          "bbox_size": [
+            0.950683981180191,
+            0.2384069487452507,
+            0.49988627433776855
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            1.8000000636675395e-05,
+            6.002187728881836e-05
+          ],
+          "uv0_max": [
+            0.9989410042762756,
+            0.9999790191650391
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999178656995,
+          "normal_length_max": 1.0000001279602349,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.038000320726179e-13,
+          "minimum_triangle_area": 3.102397352741798e-07,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.0005068182945251465,
+          "bbox_delta_over_source_max_extent": 0.0005331091136046869,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": true,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 1,
+          "path": "assets/kart/production/meshy_lods/zuri_volt_lod1.glb",
+          "triangle_budget_proposal": 8000,
+          "decimate_ratio": 0.4497919712133138,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15309,
+            "vertices_after": 15309,
+            "faces_before": 17786,
+            "faces_after": 17786,
+            "triangles_after": 17786,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 9296,
+            "vertices_after": 9176,
+            "faces_before": 8000,
+            "faces_after": 8000,
+            "triangles_after": 8000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 120,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        },
+        {
+          "sha256": "25dd6c980f92f3af0c918412798a68948d7f8fa2f431a1807d851ebd4d49c0c0",
+          "bytes": 150944,
+          "gltf_asset": {
+            "generator": "Khronos glTF Blender I/O v4.3.47",
+            "version": "2.0"
+          },
+          "triangles": 3000,
+          "vertices": 4122,
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "node_count": 1,
+          "node_transform_identity": true,
+          "bbox_min": [
+            -0.4759570062160492,
+            -0.12486027181148529,
+            -0.25723329186439514
+          ],
+          "bbox_max": [
+            0.4721311032772064,
+            0.11826980113983154,
+            0.24960309267044067
+          ],
+          "bbox_size": [
+            0.9480881094932556,
+            0.24313007295131683,
+            0.5068363845348358
+          ],
+          "uv0_present": true,
+          "uv0_min": [
+            4.199999966658652e-05,
+            6.002187728881836e-05
+          ],
+          "uv0_max": [
+            0.9988849759101868,
+            0.999908983707428
+          ],
+          "attributes_finite": true,
+          "normal_length_min": 0.9999999232035937,
+          "normal_length_max": 1.0000001272040924,
+          "referenced_zero_normal_vertices": 0,
+          "referenced_nonunit_normal_vertices": 0,
+          "normals_valid": true,
+          "normal_tolerance": 0.001,
+          "degenerate_triangles": 0,
+          "degenerate_area_epsilon": 9.038000320726179e-13,
+          "minimum_triangle_area": 2.663819457709619e-06,
+          "unreferenced_vertices": 0,
+          "material_count": 0,
+          "texture_count": 0,
+          "image_count": 0,
+          "bbox_max_absolute_delta": 0.007477298378944397,
+          "bbox_delta_over_source_max_extent": 0.007865177626809263,
+          "bbox_within_2_percent": true,
+          "bbox_within_0_5_percent_target": false,
+          "uv_range_within_source": true,
+          "geometry_validation": "passed",
+          "visual_acceptance": "pending_actual_godot_comparison",
+          "level": 2,
+          "path": "assets/kart/production/meshy_lods/zuri_volt_lod2.glb",
+          "triangle_budget_proposal": 3000,
+          "decimate_ratio": 0.16867198920499268,
+          "decimate_attempts": 1,
+          "cleanup_before_decimate": {
+            "vertices_before": 15309,
+            "vertices_after": 15309,
+            "faces_before": 17786,
+            "faces_after": 17786,
+            "triangles_after": 17786,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 0,
+            "source_custom_normals_cleared_in_derivative": true,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "cleanup_after_decimate": {
+            "vertices_before": 5147,
+            "vertices_after": 4092,
+            "faces_before": 3000,
+            "faces_after": 3000,
+            "triangles_after": 3000,
+            "degenerate_faces_removed": 0,
+            "isolated_vertices_removed": 1055,
+            "source_custom_normals_cleared_in_derivative": false,
+            "flat_faces_for_invalid_corner_normals": 0,
+            "normal_policy": "Recalculate derived normals from retained geometry; originals are untouched",
+            "uv_policy": "Preserve imported loop UVs; no unwrap, seam welding or new texture"
+          },
+          "subpixel_uv_boundary_guard": {
+            "changed_corners": 0,
+            "maximum_component_delta": 0.0,
+            "maximum_source_texel_delta": 0.0,
+            "maximum_allowed_texel_delta": 0.25,
+            "source_image_dimensions": [
+              2048,
+              2048
+            ],
+            "policy": "Bound only newly extrapolated UVs to original loop-UV envelope; preserve every coordinate already inside it"
+          }
+        }
+      ],
+      "original_source_unchanged": true,
+      "status": "geometry_validated_renderer_comparison_pending"
+    }
+  ],
+  "limitations": [
+    "Binary geometry validation is not a visual silhouette/texture-seam acceptance.",
+    "No Android/FPS or renderer approval is implied.",
+    "The original fourteen GLBs, including their documented source-normal defects, remain unchanged.",
+    "Bounding-box agreement alone cannot prove local silhouette preservation."
+  ],
+  "determinism_check": {
+    "design_id": "comet",
+    "levels": [
+      1,
+      2
+    ],
+    "byte_identical": true,
+    "scope": "Repeated independent import/build/export in this exact Blender runtime"
+  },
+  "summary": {
+    "vehicles": 14,
+    "generated_glbs": 28,
+    "generated_bytes": 6740068,
+    "triangles_lod1": 111996,
+    "triangles_lod2": 42000,
+    "all_exported_normals_valid": true,
+    "source_referenced_zero_normals_unchanged": 111,
+    "bbox_target_met_count": 21,
+    "bbox_required_limit_met_count": 28
+  }
+}

@@ -34,6 +34,8 @@ const WHEELS: Array[String] = ["FL", "RL", "FR", "RR"]
 const MODEL_DIRECTORY := "res://assets/kart/production/karts/"
 const SHELL_DIRECTORY := "res://assets/kart/production/fleet/"
 const MESHY_SHELL_DIRECTORY := "res://assets/kart/production/meshy/"
+const MESHY_LOD_DIRECTORY: String = "res://assets/kart/production/meshy_lods/"
+const MESHY_LOD_TRIANGLE_BUDGETS: Array[int] = [0, 8000, 3000]
 const MESHY_CLOSE_MARGIN := Vector3(0.96, 0.96, 0.96)
 const MESHY_MATERIAL = preload("res://scripts/games/kart_meshy_material.gd")
 const LOD_HYSTERESIS := 2.0
@@ -73,6 +75,10 @@ var _showcase_meshes: Array[MeshInstance3D] = []
 var shell_path := ""
 var meshy_shell_path := ""
 var meshy_close_mesh: MeshInstance3D
+## One coherent exterior family; materials belong to this vehicle, not the import cache.
+var meshy_lod_meshes: Array[MeshInstance3D] = []
+var meshy_lod_paths: Array[String] = []
+var meshy_fallback_reason: String = ""
 var stock_close_mesh: MeshInstance3D
 ## Austauschbare Anbauteile (Radaufsätze, Auspuffblenden), siehe kart_tuning.gd und
 ## tools/lumo_kart_art/karts/build_parts.py. Wurzel jedes Teils = sein Montagepunkt.
@@ -249,6 +255,7 @@ func _install_shell(look: Dictionary, stock: Dictionary) -> bool:
 	stock_close_mesh = shell.find_child("LOD0", true, false) as MeshInstance3D
 	if stock_close_mesh == null:
 		return false
+	source_paths.append(shell_path)
 	var meshy_ready := _install_meshy_close_shell(shell, stock_close_mesh)
 	if meshy_ready:
 		_apply_meshy_paint(look, stock)
@@ -256,9 +263,9 @@ func _install_shell(look: Dictionary, stock: Dictionary) -> bool:
 		var mesh := shell.find_child("LOD%d" % level, true, false) as MeshInstance3D
 		if mesh == null:
 			return false
-		if level == 0 and meshy_ready:
-			# Keep the proven authored shell in the tree as an immediate fallback,
-			# but never draw it underneath the new close-range Meshy shell.
+		if meshy_ready:
+			# Keep the complete authored family as a coherent fallback, but never
+			# switch from the Meshy design to a different authored exterior at distance.
 			mesh.visible = false
 			continue
 		_lod_meshes[level].append(mesh)
@@ -270,60 +277,112 @@ func _install_shell(look: Dictionary, stock: Dictionary) -> bool:
 	return true
 
 
-func _install_meshy_close_shell(shell: Node3D, target_mesh: MeshInstance3D) -> bool:
-	meshy_shell_path = MESHY_SHELL_DIRECTORY + design + ".glb"
-	if not ResourceLoader.exists(meshy_shell_path):
-		meshy_shell_path = ""
-		return false
-	var packed := _scene(meshy_shell_path)
+func _meshy_source_paths() -> Array[String]:
+	return [
+		MESHY_SHELL_DIRECTORY + design + ".glb",
+		MESHY_LOD_DIRECTORY + design + "_lod1.glb",
+		MESHY_LOD_DIRECTORY + design + "_lod2.glb",
+	]
+
+
+func _load_meshy_source(path: String) -> Dictionary:
+	if not ResourceLoader.exists(path):
+		return {}
+	var packed: PackedScene = _scene(path)
 	if packed == null:
-		meshy_shell_path = ""
-		return false
-	var source_root := packed.instantiate() as Node3D
+		return {}
+	var instantiated: Node = packed.instantiate()
+	var source_root: Node3D = instantiated as Node3D
 	if source_root == null:
-		meshy_shell_path = ""
-		return false
-	var source_mesh := source_root as MeshInstance3D
-	if source_mesh == null:
-		var imported_meshes := source_root.find_children("*", "MeshInstance3D", true, false)
-		if not imported_meshes.is_empty():
-			source_mesh = imported_meshes[0] as MeshInstance3D
-	if source_mesh == null or source_mesh.mesh == null:
+		if is_instance_valid(instantiated):
+			instantiated.free()
+		return {}
+	var imported_meshes: Array[Node] = source_root.find_children("*", "MeshInstance3D", true, false)
+	if source_root is MeshInstance3D:
+		imported_meshes.push_front(source_root)
+	if imported_meshes.size() != 1:
 		source_root.free()
-		meshy_shell_path = ""
+		return {}
+	var source_mesh: MeshInstance3D = imported_meshes[0] as MeshInstance3D
+	var mesh: ArrayMesh = source_mesh.mesh as ArrayMesh
+	if mesh == null:
+		source_root.free()
+		return {}
+	var result: Dictionary = {
+		"mesh": mesh,
+		"transform": _relative_transform(source_mesh, null),
+		"path": path,
+	}
+	source_root.free()
+	return result
+
+
+func _valid_meshy_family(family: Array[Dictionary]) -> bool:
+	if family.size() != 3:
+		return false
+	var original_mesh: ArrayMesh = family[0].mesh as ArrayMesh
+	var original_transform: Transform3D = family[0].transform
+	var original_box: AABB = original_transform * original_mesh.get_aabb()
+	var tolerance: float = maxf(0.001, original_box.size[original_box.size.max_axis_index()] * 0.02)
+	var previous_triangles: int = 0
+	var required_format: int = Mesh.ARRAY_FORMAT_VERTEX | Mesh.ARRAY_FORMAT_NORMAL | Mesh.ARRAY_FORMAT_TEX_UV
+	for level: int in range(3):
+		var mesh: ArrayMesh = family[level].mesh as ArrayMesh
+		if mesh.get_surface_count() != 1 or mesh.surface_get_primitive_type(0) != Mesh.PRIMITIVE_TRIANGLES:
+			return false
+		if (mesh.surface_get_format(0) & required_format) != required_format:
+			return false
+		var elements: int = mesh.surface_get_array_index_len(0)
+		if elements == 0:
+			elements = mesh.surface_get_array_len(0)
+		if elements < 3 or elements % 3 != 0:
+			return false
+		var triangles: int = elements / 3
+		if level > 0 and (triangles >= previous_triangles or triangles > MESHY_LOD_TRIANGLE_BUDGETS[level]):
+			return false
+		previous_triangles = triangles
+		var source_transform: Transform3D = family[level].transform
+		var box: AABB = source_transform * mesh.get_aabb()
+		for axis: int in range(3):
+			if not is_finite(box.position[axis]) or not is_finite(box.size[axis]) or box.size[axis] <= 0.001:
+				return false
+			if absf(box.position[axis] - original_box.position[axis]) > tolerance:
+				return false
+			if absf(box.end[axis] - original_box.end[axis]) > tolerance:
+				return false
+	return true
+
+
+func _install_meshy_close_shell(shell: Node3D, target_mesh: MeshInstance3D) -> bool:
+	var paths: Array[String] = _meshy_source_paths()
+	if paths.size() != 3 or not ResourceLoader.exists(paths[0]):
+		return false
+	var family: Array[Dictionary] = []
+	for path: String in paths:
+		var source: Dictionary = _load_meshy_source(path)
+		if source.is_empty():
+			meshy_fallback_reason = "incomplete_family"
+			return false
+		family.append(source)
+	if not _valid_meshy_family(family):
+		meshy_fallback_reason = "invalid_family"
 		return false
 
-	# Copy only the imported render mesh. Mechanical nodes, wheels, steering,
-	# seat, driver anchors, collision and tuning stay on the proven chassis.
-	var visual := MeshInstance3D.new()
-	visual.name = "MeshyLOD0_" + design
-	visual.mesh = source_mesh.mesh
-	var source_transform := _relative_transform(source_mesh, null)
-	visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-	var fallback_finish := StandardMaterial3D.new()
-	fallback_finish.albedo_color = Color("9aa8b8")
-	fallback_finish.metallic = 0.28
-	fallback_finish.roughness = 0.46
-	for surface in range(visual.mesh.get_surface_count()):
-		if visual.mesh.surface_get_material(surface) == null:
-			visual.set_surface_override_material(surface, fallback_finish)
-	shell.add_child(visual)
-	source_root.free()
-
-	var target_box := target_mesh.get_aabb()
-	var source_box := source_transform * visual.get_aabb()
+	var original_mesh: ArrayMesh = family[0].mesh as ArrayMesh
+	var original_transform: Transform3D = family[0].transform
+	var target_box: AABB = target_mesh.get_aabb()
+	var source_box: AABB = original_transform * original_mesh.get_aabb()
 	if (
 		target_box.size.x <= 0.001 or target_box.size.y <= 0.001 or target_box.size.z <= 0.001
 		or source_box.size.x <= 0.001 or source_box.size.y <= 0.001 or source_box.size.z <= 0.001
 	):
-		visual.queue_free()
-		meshy_shell_path = ""
+		meshy_fallback_reason = "invalid_fit"
 		return false
 
 	# Meshy normalizes these vehicle bodies with their longitudinal axis on X.
 	# LUMO's mechanical platform drives forward on -Z. A -90° yaw therefore
 	# maps the low/nose end of the incoming body to the existing forward axis.
-	var local_scale := Vector3(
+	var local_scale: Vector3 = Vector3(
 		target_box.size.z / source_box.size.x,
 		target_box.size.y / source_box.size.y,
 		target_box.size.x / source_box.size.z
@@ -331,24 +390,39 @@ func _install_meshy_close_shell(shell: Node3D, target_mesh: MeshInstance3D) -> b
 	# Scale in the imported mesh's axes before yawing into the chassis axes.
 	# Basis.scaled() instead scales in parent axes and stretches the length a
 	# second time (Glider became 4.8 m long instead of its 2.44 m envelope).
-	var fit_basis := Basis(Vector3.UP, -PI / 2.0).scaled_local(local_scale)
-	var fitted := Transform3D(
+	var fit_basis: Basis = Basis(Vector3.UP, -PI / 2.0).scaled_local(local_scale)
+	var fitted: Transform3D = Transform3D(
 		fit_basis, target_box.get_center() - fit_basis * source_box.get_center()
 	)
 	# Fleet LOD0 meshes have authored object pivots. Their AABB is mesh-local,
 	# while this visual is a sibling: preserve the complete target transform,
 	# including the 0.467 m / 1.122 m offsets on the Comet-based shells.
-	visual.transform = _relative_transform(target_mesh, shell) * fitted * source_transform
-	visual.set_meta("meshy_visual_only", true)
-	visual.set_meta("mechanics_preserved", true)
-	visual.set_meta("fit_target_size", target_box.size)
-	visual.set_meta("fit_source_size", source_box.size)
-	visual.set_meta("fit_scale", local_scale)
-	visual.set_meta("fit_yaw", -PI / 2.0)
-	visual.set_meta("source_path", meshy_shell_path)
-	meshy_close_mesh = visual
-	_lod_meshes[0].append(visual)
-	source_paths.append(meshy_shell_path)
+	# Fit exactly once from the original shell. Decimation must not re-centre or
+	# independently stretch a far LOD, even if its extrema changed slightly.
+	var common_fit: Transform3D = _relative_transform(target_mesh, shell) * fitted
+	for level: int in range(3):
+		var visual: MeshInstance3D = MeshInstance3D.new()
+		visual.name = "MeshyLOD%d_%s" % [level, design]
+		visual.mesh = family[level].mesh as ArrayMesh
+		var source_transform: Transform3D = family[level].transform
+		visual.transform = common_fit * source_transform
+		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		visual.set_meta("meshy_visual_only", true)
+		visual.set_meta("mechanics_preserved", true)
+		visual.set_meta("fit_target_size", target_box.size)
+		visual.set_meta("fit_source_size", source_box.size)
+		visual.set_meta("fit_scale", local_scale)
+		visual.set_meta("fit_yaw", -PI / 2.0)
+		visual.set_meta("source_path", paths[level])
+		visual.set_meta("lod_family_source", paths[0])
+		visual.set_meta("lod_level", level)
+		shell.add_child(visual)
+		meshy_lod_meshes.append(visual)
+		meshy_lod_paths.append(paths[level])
+		_lod_meshes[level].append(visual)
+		source_paths.append(paths[level])
+	meshy_shell_path = paths[0]
+	meshy_close_mesh = meshy_lod_meshes[0]
 	return true
 
 
@@ -358,10 +432,22 @@ func _apply_meshy_paint(look: Dictionary, stock: Dictionary) -> void:
 	# Apply the same restrained finish to factory and custom paint. The original
 	# factory albedo stays exact; rich PBR materials are retained by the adapter.
 	for surface in range(meshy_close_mesh.mesh.get_surface_count()):
-		var original := meshy_close_mesh.mesh.surface_get_material(surface) as StandardMaterial3D
-		var paint: Material = MESHY_MATERIAL.create(original, factory, selected)
-		if paint != null:
-			meshy_close_mesh.set_surface_override_material(surface, paint)
+		var original: Material = meshy_close_mesh.mesh.surface_get_material(surface)
+		var paint: Material = MESHY_MATERIAL.create(original as StandardMaterial3D, factory, selected)
+		if paint == null and original != null:
+			paint = original
+		if paint == null:
+			var fallback_finish: StandardMaterial3D = StandardMaterial3D.new()
+			fallback_finish.albedo_color = Color("9aa8b8")
+			fallback_finish.metallic = 0.28
+			fallback_finish.roughness = 0.46
+			paint = fallback_finish
+		elif paint == original:
+			# The conservative adapter returns rich PBR sources unchanged. Give
+			# this vehicle its own material while retaining the shared textures.
+			paint = original.duplicate() as Material
+		for visual: MeshInstance3D in meshy_lod_meshes:
+			visual.set_surface_override_material(surface, paint)
 
 
 static func _relative_transform(node: Node3D, parent: Node3D) -> Transform3D:

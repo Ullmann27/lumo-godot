@@ -6,7 +6,6 @@ const VEHICLE: GDScript = preload("res://scripts/games/kart_vehicle.gd")
 const FLEET: GDScript = preload("res://scripts/games/kart_fleet.gd")
 const PRODUCTION: GDScript = preload("res://scripts/games/kart_production_vehicle.gd")
 const STAGE: GDScript = preload("res://scripts/games/kart_stage.gd")
-const PRODUCT_REVISION: String = "a67345d72a5c055d56fa4447c964a02deddc564e"
 const SIZE: Vector2i = Vector2i(1280, 960)
 const PROFILE: String = "high"
 const POSE_STEP_SECONDS: float = 1.0 / 30.0
@@ -31,6 +30,7 @@ const SOURCE_CODE: Array[String] = [
 	"res://assets/shaders/kart_meshy_paint.gdshader",
 	"res://assets/kart/production/details/kart_sticker_atlas.png",
 	"res://assets/kart/production/details/kart_flake_normal.png",
+	"res://assets/kart/production/meshy_lods/manifest.json",
 ]
 
 var output_dir: String = ""
@@ -160,6 +160,48 @@ func _visible_geometry(kart: LumoRaceKart) -> Dictionary:
 		"scope": "Visible node/source-mesh inventory; not GPU draw counts or device performance."}
 
 
+func _exterior_record(kart: LumoRaceKart) -> Dictionary:
+	var level: int = int(kart.production_vehicle.lod_level)
+	var family: Array = kart.production_vehicle.meshy_lod_meshes
+	var exterior: MeshInstance3D
+	var family_source: String = str(kart.production_vehicle.shell_path)
+	var resource: String = family_source
+	var kind: String = "authored_fleet_family"
+	if not family.is_empty():
+		if not _require(family.size() == 3, "Incomplete exterior family in renderer"):
+			return {}
+		exterior = family[level] as MeshInstance3D
+		family_source = str(kart.production_vehicle.meshy_shell_path)
+		resource = str(kart.production_vehicle.meshy_lod_paths[level])
+		kind = "original_meshy_family"
+		for index: int in range(3):
+			var matching: MeshInstance3D = family[index] as MeshInstance3D
+			var authored: MeshInstance3D = kart.production_vehicle.asset_root.find_child("LOD%d" % index, true, false) as MeshInstance3D
+			if not _require(matching.is_visible_in_tree() == (index == level)
+				and authored != null and not authored.is_visible_in_tree(),
+				"Renderer drew a different or overlapping exterior at LOD%d" % level):
+				return {}
+	else:
+		exterior = kart.production_vehicle.asset_root.find_child("LOD%d" % level, true, false) as MeshInstance3D
+	if not _require(exterior != null and exterior.is_visible_in_tree(), "No active exterior in renderer"):
+		return {}
+	var material_ids: Array[int] = []
+	var material_types: Array[String] = []
+	for surface: int in range(exterior.mesh.get_surface_count()):
+		var material: Material = exterior.get_active_material(surface)
+		if not _require(material != null, "Missing active exterior material"):
+			return {}
+		material_ids.append(material.get_instance_id())
+		material_types.append(material.get_class())
+	return {
+		"kind": kind, "source": resource, "family_source": family_source,
+		"transform": _transform(exterior.global_transform),
+		"base_surface_triangles": int(exterior.mesh.get_faces().size() / 3.0),
+		"surface_count": exterior.mesh.get_surface_count(),
+		"material_instance_ids": material_ids, "material_types": material_types,
+	}
+
+
 func _capture_view(kart: LumoRaceKart, design: String, view: Dictionary, level: int,
 		selected_distance: float, pose_signature: String, mechanics_signature: String) -> bool:
 	_set_camera(view)
@@ -174,6 +216,9 @@ func _capture_view(kart: LumoRaceKart, design: String, view: Dictionary, level: 
 	var current_lod: int = int(kart.production_vehicle.lod_level)
 	if not _require(current_lod == level, "Wrong production LOD: " + design):
 		return false
+	var exterior: Dictionary = _exterior_record(kart)
+	if exterior.is_empty():
+		return false
 	var filename: String = "%s_lod%d_%s.png" % [design, level, str(view.id)]
 	var record: Dictionary = _write_raster(filename)
 	if record.is_empty():
@@ -183,7 +228,7 @@ func _capture_view(kart: LumoRaceKart, design: String, view: Dictionary, level: 
 		"lod_selection_distance_m": selected_distance,
 		"lod_selection": "garage preview API" if level == 0 else "production _update_detail distance API; camera restored after selection",
 		"pose_sha256": pose_signature, "mechanics_sha256": mechanics_signature,
-		"geometry": _visible_geometry(kart)})
+		"geometry": _visible_geometry(kart), "exterior": exterior})
 	captures.append(record)
 	print("[NextGenFleet] CAPTURE ", filename)
 	return true
@@ -223,7 +268,10 @@ func _capture_design(design: String) -> bool:
 	if FileAccess.file_exists(expected_meshy):
 		if not _require(meshy_path == expected_meshy
 			and is_instance_valid(kart.production_vehicle.meshy_close_mesh)
-			and kart.production_vehicle.meshy_close_mesh.visible,
+			and kart.production_vehicle.meshy_close_mesh.visible
+			and kart.production_vehicle.meshy_lod_meshes.size() == 3
+			and kart.production_vehicle.meshy_lod_paths.size() == 3
+			and str(kart.production_vehicle.meshy_fallback_reason).is_empty(),
 			"Present Meshy source was silently replaced by a fallback: " + design):
 			kart.queue_free()
 			return false
@@ -257,7 +305,9 @@ func _capture_design(design: String) -> bool:
 		"driver_clip_position_s": float(kart.lumo_animation.actor.player.current_animation_position),
 		"vehicle_animation_time_s": kart.animation_time,
 		"pose_sha256": pose_signature, "mechanics_sha256": mechanics_signature,
-		"shell_source": shell_path, "meshy_source": meshy_path, "sources": sources,
+		"shell_source": shell_path, "meshy_source": meshy_path,
+		"meshy_lod_sources": kart.production_vehicle.meshy_lod_paths.duplicate(),
+		"sources": sources,
 	}
 	for view: Dictionary in VIEWS:
 		if not await _capture_view(kart, design, view, 0, 0.0, pose_signature, mechanics_signature):
@@ -318,7 +368,7 @@ func _run() -> void:
 	var version: Dictionary = Engine.get_version_info()
 	var hex_sha: RegEx = RegEx.new()
 	hex_sha.compile("^[0-9a-f]{40}$")
-	if not _require(product_sha == PRODUCT_REVISION and hex_sha.search(harness_sha) != null,
+	if not _require(hex_sha.search(product_sha) != null and hex_sha.search(harness_sha) != null,
 		"Exact product and separate harness commit IDs are required"):
 		quit(2)
 		return
@@ -370,7 +420,7 @@ func _run() -> void:
 			quit(1)
 			return
 	var report: Dictionary = {
-		"schema_version": 1, "result": "PASS", "product_source_commit": product_sha,
+		"schema_version": 2, "result": "PASS", "product_source_commit": product_sha,
 		"harness_source_commit": harness_sha, "harness_script_sha256": FileAccess.get_sha256(get_script().resource_path),
 		"engine": version, "renderer": RenderingServer.get_current_rendering_method(),
 		"adapter": RenderingServer.get_video_adapter_name(), "display_server": DisplayServer.get_name(),
