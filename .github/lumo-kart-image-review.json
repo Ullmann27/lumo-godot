@@ -6,40 +6,10 @@
   "source_head_sha": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
   "selections": [
     {
-      "motif": "legacy_winter_sprint_landmark",
-      "artifact_id": 15329171822,
-      "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/winter_sprint_catalog_landmark.png"
-    },
-    {
-      "motif": "legacy_zauberwald_mechanic",
-      "artifact_id": 15329171822,
-      "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/zauberwald_catalog_mechanic.png"
-    },
-    {
-      "motif": "legacy_learning_lab_mechanic",
-      "artifact_id": 15329171822,
-      "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/learning_lab_catalog_mechanic.png"
-    },
-    {
-      "motif": "legacy_galaxy_ringway_mechanic",
-      "artifact_id": 15329171822,
-      "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/galaxy_ringway_catalog_mechanic.png"
-    },
-    {
-      "motif": "legacy_crystal_canyon_mechanic",
-      "artifact_id": 15329171822,
-      "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/crystal_canyon_catalog_mechanic.png"
-    },
-    {
-      "motif": "legacy_desert_drift_landmark",
-      "artifact_id": 15329171822,
-      "artifact_name": "LUMO-KART-REFERENCE-LEGACY-46306611283",
-      "png": "legacy/desert_drift_catalog_landmark.png"
+      "motif": "apex_water",
+      "artifact_id": 15328879529,
+      "artifact_name": "LUMO-KART-REFERENCE-apex_lagune-46306611283",
+      "png": "captures/apex_lagune_water.png"
     }
   ]
 }
