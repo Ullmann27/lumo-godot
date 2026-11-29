@@ -1,0 +1,32 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[KartRaceLifetime] SAMPLE {"label":"before_game","node_count":23,"orphan_node_count":0,"process_memory":{"available":true},"resource_count":36,"static_memory_bytes":26769987,"static_memory_peak_bytes":37939006,"wall_ticks_usec":305218}
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Perf] quality_profile:high
+[Kart] race_world_ready: apex_lagune mode=race
+[KartRaceLifetime] SAMPLE {"label":"initial_world_settled","node_count":3369,"orphan_node_count":0,"process_memory":{"available":true},"resource_count":1631,"static_memory_bytes":404183016,"static_memory_peak_bytes":450510846,"wall_ticks_usec":6194962}
+[KartRaceLifetime] SAMPLE {"label":"restart:before","node_count":3369,"orphan_node_count":0,"process_memory":{"available":true},"resource_count":1631,"static_memory_bytes":404185112,"static_memory_peak_bytes":450510846,"wall_ticks_usec":6195027}
+[KartRaceLifetime] SAMPLE {"label":"restart:new_root_entry","node_count":103,"orphan_node_count":0,"process_memory":{"available":true},"resource_count":1630,"static_memory_bytes":360983757,"static_memory_peak_bytes":450510846,"wall_ticks_usec":6210029}
+[Kart] race_world_ready: apex_lagune mode=race
+[KartRaceLifetime] SAMPLE {"label":"restart:returned","node_count":3369,"orphan_node_count":0,"process_memory":{"available":true},"resource_count":1631,"static_memory_bytes":402929320,"static_memory_peak_bytes":450510846,"wall_ticks_usec":7548829}
+[KartRaceLifetime] SAMPLE {"label":"restart:frame_1","node_count":3369,"orphan_node_count":0,"process_memory":{"available":true},"resource_count":1631,"static_memory_bytes":404195604,"static_memory_peak_bytes":450510846,"wall_ticks_usec":7609662}
+[KartRaceLifetime] SAMPLE {"label":"restart:frame_2","node_count":3369,"orphan_node_count":0,"process_memory":{"available":true},"resource_count":1631,"static_memory_bytes":404198376,"static_memory_peak_bytes":450510846,"wall_ticks_usec":7610483}
+[KartRaceLifetime] SAMPLE {"label":"graphics:before","node_count":3369,"orphan_node_count":0,"process_memory":{"available":true},"resource_count":1631,"static_memory_bytes":404206976,"static_memory_peak_bytes":450510846,"wall_ticks_usec":7610539}
+[Perf] quality_profile:medium
+[KartRaceLifetime] SAMPLE {"label":"graphics:new_root_entry","node_count":103,"orphan_node_count":0,"process_memory":{"available":true},"resource_count":1630,"static_memory_bytes":361008513,"static_memory_peak_bytes":450510846,"wall_ticks_usec":7624878}
+[KartRaceLifetime] SAMPLE {"label":"graphics:returned","node_count":3359,"orphan_node_count":0,"process_memory":{"available":true},"resource_count":1731,"static_memory_bytes":425158048,"static_memory_peak_bytes":450510846,"wall_ticks_usec":8998751}
+[KartRaceLifetime] CHECK_FAIL Graphics rebuild preserves actual player transform
+[KartRaceLifetime] SAMPLE {"label":"graphics:frame_1","node_count":3359,"orphan_node_count":0,"process_memory":{"available":true},"resource_count":1731,"static_memory_bytes":426401684,"static_memory_peak_bytes":450510846,"wall_ticks_usec":9060273}
+[KartRaceLifetime] SAMPLE {"label":"graphics:frame_2","node_count":3359,"orphan_node_count":0,"process_memory":{"available":true},"resource_count":1731,"static_memory_bytes":426404540,"static_memory_peak_bytes":450510846,"wall_ticks_usec":9060512}
+[KartRaceLifetime] SAMPLE {"label":"after_game_release","node_count":23,"orphan_node_count":0,"process_memory":{"available":true},"resource_count":1726,"static_memory_bytes":379675549,"static_memory_peak_bytes":450510846,"wall_ticks_usec":9093617}
+[KartRaceLifetime] FAIL 1 checks

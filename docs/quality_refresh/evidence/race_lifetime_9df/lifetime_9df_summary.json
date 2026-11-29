@@ -1,0 +1,39 @@
+{
+  "state": "completed",
+  "source_commit": "9dfded2a97569be258bfdf946ec100962582d8bc",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "command": [
+    "/tmp/lumo-native-tools/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/tmp/lumo-native-review",
+    "--script",
+    "res://scripts/tests/kart_race_world_lifetime_regression.gd",
+    "--",
+    "--track=apex_lagune",
+    "--graphics-profile=high",
+    "--replacement-profile=medium",
+    "--output=/tmp/lumo-native-evidence/race_lifetime_9df/lifetime.json"
+  ],
+  "tracked_before": "",
+  "native_visual_capture": false,
+  "fold7_tested": false,
+  "source_job_sha256": "db9da8194c29e87a31aded7ea7108880447722398f96cd72ec79b1078574e20f",
+  "exit_code": 0,
+  "wall_seconds": 8.940939305000938,
+  "peak_rss_linux_kib": 622528,
+  "engine_error_count": 1,
+  "engine_error_lines": [
+    "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+  ],
+  "tracked_after": "",
+  "original_log_sha256": "7d7870c61599e5fbd52f807f04dc2b098216baef6180537a763f48b1b5e0cf9d",
+  "report_available": true,
+  "report_passed": true,
+  "report_checks": 46,
+  "passed": false
+}

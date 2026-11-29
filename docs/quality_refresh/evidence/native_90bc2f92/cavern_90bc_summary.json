@@ -1,0 +1,64 @@
+{
+  "state": "completed",
+  "source_commit": "90bc2f92a9b6ba174f78497399cf4279ee381661",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "tracked_before": "",
+  "native_visual_capture": false,
+  "fold7_tested": false,
+  "fixture_sha256": "b4554ad4e8b65d55d3473eb92805d22b444163d1d0cdf5941d18703a5c914037",
+  "checks": [
+    {
+      "name": "enclosure",
+      "command": [
+        "/tmp/lumo-native-tools/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/tmp/lumo-native-review",
+        "--script",
+        "res://scripts/tests/kart_reference_cavern_enclosure_regression.gd",
+        "--",
+        "--report=/tmp/lumo-native-evidence/cavern_90bc/enclosure/report.json"
+      ],
+      "runner_exit_code": 0,
+      "wall_seconds": 5.53282546599803,
+      "engine_error_count": 0,
+      "engine_error_lines": [],
+      "report_available": true,
+      "report_passed": true,
+      "log_sha256": "cfe3ec4a8651e12c1232790232c0f91965a0a207e87d6b1f6afde475c6eb5080",
+      "report_sha256": "ddc97b807dd32b97cc24f1a55df76804fa3981d8a1459f1bb4fba5d038a2fe58",
+      "passed": true
+    },
+    {
+      "name": "visibility",
+      "command": [
+        "/tmp/lumo-native-tools/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/tmp/lumo-native-review",
+        "--script",
+        "res://scripts/tests/kart_reference_visibility_regression.gd",
+        "--",
+        "--report=/tmp/lumo-native-evidence/cavern_90bc/visibility/report.json"
+      ],
+      "runner_exit_code": 0,
+      "wall_seconds": 4.4773358370002825,
+      "engine_error_count": 0,
+      "engine_error_lines": [],
+      "report_available": true,
+      "report_passed": true,
+      "log_sha256": "985b77600850dcb3add1077f8eebaa18e4c2166feaecbb6561a9393a1e7b79a0",
+      "report_sha256": "9fa8304510b4cf18608f2c8a0eda60b967497a968b3a49e2b8fd138d3c4504c4",
+      "passed": true
+    }
+  ],
+  "tracked_after": "",
+  "job_peak_child_rss_linux_kib": 289440,
+  "passed": true
+}

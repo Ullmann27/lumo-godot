@@ -1,0 +1,657 @@
+{
+  "schema": 1,
+  "status": "VIEWING_COMPLETE_HIGH_ENCLOSURE_CONFIRMED_VISUAL_ACCEPTANCE_OPEN",
+  "source_commit": "90bc2f92a9b6ba174f78497399cf4279ee381661",
+  "source_branch": "review/lumo-kart-cavern-enclosure-20261129",
+  "baseline_commit": "81b2e07b358907cdc49e6b7c10e982d9545bcc76",
+  "original_archive": {
+    "name": "LUMO_Kart_Tiefenrausch_90bc_Enginepruefung.zip",
+    "bytes": 13461355,
+    "sha256": "7af248611e398e03a0569da041ea67333dcbf8183fe06237f8803dbd32e54449"
+  },
+  "engine": {
+    "build": "official",
+    "hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+    "hex": 263683,
+    "major": 4,
+    "minor": 6,
+    "patch": 3,
+    "status": "stable",
+    "string": "4.6.3-stable (official)",
+    "timestamp": 0
+  },
+  "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "rendering_method": "gl_compatibility",
+  "rendering_driver": "opengl3",
+  "profile": "high",
+  "pixels": [
+    1280,
+    720
+  ],
+  "device_performance_measured": false,
+  "fold7_status": "NOT_MEASURED",
+  "human_playtest": false,
+  "viewing_scope": {
+    "original_pngs": 18,
+    "whole_race_views": 14,
+    "staged_gameplay_camera_views": 2,
+    "separate_review_camera_views": 2
+  },
+  "runtime_source": {
+    "file": "runtime_tiefenrausch.json",
+    "sha256": "5dabcb51418849e37fe842b87c868c7573597b3c5059e1f6a5e33777358238f0"
+  },
+  "race_source": {
+    "file": "tiefenrausch_race.json",
+    "sha256": "249b60df3b84ac4d757b1757cb58f32890c4706fe614bc8437a70178be64f29d"
+  },
+  "race_summary": {
+    "kind": "whole_race_input_only",
+    "finished": true,
+    "simulated_seconds": 159.033333333355,
+    "checkpoints": 16,
+    "loops_completed": 2,
+    "resets": 0,
+    "wall_contacts": 0,
+    "measured_peak_ratio": 4.99775077278356,
+    "measured_peak_mps": 239.743041276932,
+    "measured_reference_mps": 47.9701874256134,
+    "rivals": [
+      {
+        "distance": 10378.0144450792,
+        "flight_rescues": 0,
+        "kart": "duenenspur",
+        "landings": 2,
+        "loops": 2,
+        "recorded_spatial_launches": 2,
+        "recorded_valid_landings": 2
+      },
+      {
+        "distance": 10005.6659927457,
+        "flight_rescues": 0,
+        "kart": "schneewacht",
+        "landings": 2,
+        "loops": 2,
+        "recorded_spatial_launches": 2,
+        "recorded_valid_landings": 2
+      },
+      {
+        "distance": 10635.2912401579,
+        "flight_rescues": 0,
+        "kart": "kristallfalter",
+        "landings": 2,
+        "loops": 2,
+        "recorded_spatial_launches": 2,
+        "recorded_valid_landings": 2
+      },
+      {
+        "distance": 10145.8080147824,
+        "flight_rescues": 0,
+        "kart": "hafenflitzer",
+        "landings": 2,
+        "loops": 2,
+        "recorded_spatial_launches": 2,
+        "recorded_valid_landings": 2
+      },
+      {
+        "distance": 10569.2952310977,
+        "flight_rescues": 0,
+        "kart": "glutstrom",
+        "landings": 2,
+        "loops": 2,
+        "recorded_spatial_launches": 2,
+        "recorded_valid_landings": 2
+      }
+    ]
+  },
+  "recomputed_peak_ratio": 4.997750772783568,
+  "scope_exclusions": [
+    "Low/Medium rendering not captured in this package",
+    "Apex settlement/sea candidate not present",
+    "no claim of Nintendo-reference quality",
+    "no measured mobile frame time or thermal session",
+    "no new decoration or collision changes in this review"
+  ],
+  "images": [
+    {
+      "image": "tiefenrausch_start.png",
+      "png_sha256": "1a16fec3e4be837aa870a4bd67b2119673f4a5a847055cd6704ac7087f51a0d8",
+      "frame_json": "tiefenrausch_start_frame.json",
+      "frame_sha256": "e15f151ac28deceb4ce8bde65ffce5a48cdaa20babe6eba16f99c1bb90b04ed0",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 0.0,
+      "race_clock_seconds": 0.0,
+      "draw_calls": 435,
+      "primitives": 526167,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Startlinie und Bremsmarken lesbar. Portal und ansteigender Tunnel stehen optisch vor einem abgesetzten, glatten Berg; unter dem linken Bergumriss bleibt eine helle rechteckige Lücke.",
+      "comparison_to_81b": "Keine sichtbare Verbesserung des Eingangs gegenüber 81b; dieser Bereich war nicht Gegenstand des engen Höhlenpatches.",
+      "next_graphics_step": "Portalberg und Geländeanschluss aus tatsächlicher Einfahrtskurve schließen; Bremsmarken und erste Kurve frei halten.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "tiefenrausch_start.png",
+        "png_sha256": "970fc88db2fdece32e37320ed91b75bdd3002436deb3ca11cfb6384544fb4343",
+        "frame_sha256": "88492fd71b292e1ed0840d0764ded84e7a1ff72d385fc798f772763b333c0460",
+        "distance_delta_m": 0.0,
+        "draw_calls": 435,
+        "primitives": 506782
+      }
+    },
+    {
+      "image": "tiefenrausch_entry.png",
+      "png_sha256": "6c8ee85f6bc9d7604848a16cdb28193a52265db0952ff64f4403864e7f7ab5b7",
+      "frame_json": "tiefenrausch_entry_frame.json",
+      "frame_sha256": "8b9823e6ec08f80c09bc5a03db6fd7bb6fb0435dae319645af98c4db5d883ad1",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 56.2903779109474,
+      "race_clock_seconds": 2.0,
+      "draw_calls": 513,
+      "primitives": 579386,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Anfahrt, 50-m-Marke und erster Richtungswechsel klar. Der Stollen besteht aus wiederholten orangebraunen Trägern; die Bergsilhouette wirkt glatt und räumlich getrennt.",
+      "comparison_to_81b": "Eingangsproblem von 81b bleibt sichtbar.",
+      "next_graphics_step": "Fels-/Portalanschluss statt zusätzlicher unabhängiger Dekoration; eigener normaler Anfahrtsblick vor Freigabe.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "tiefenrausch_entry.png",
+        "png_sha256": "6917e7a343a047b3f4c3ccc11592c1e4b56e2c70bd9f1d78c2e9a4bd2f0d4241",
+        "frame_sha256": "5c40733dff1c0e2eb84a0d24c6bdb098e90429a1b5385fc8493a7a48f45feca5",
+        "distance_delta_m": 0.0,
+        "draw_calls": 513,
+        "primitives": 560001
+      }
+    },
+    {
+      "image": "tiefenrausch_spiral.png",
+      "png_sha256": "0be95400bf639e00aee61ef9688b75bff50ab431990b04012612c2be89cf0d81",
+      "frame_json": "tiefenrausch_spiral_frame.json",
+      "frame_sha256": "5d0bf1fa3dc86eaf1bbd43c29db38a0911d577e5c680d5c07a60ffc9ff12960c",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 439.962588052964,
+      "race_clock_seconds": 10.0000000000001,
+      "draw_calls": 757,
+      "primitives": 720103,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Kurve, Randstreifen und nächste Fahrspur gut lesbar. Sehr große gleichförmige cyanfarbene Kristalle, flache Sockel und eine einfache schräg stehende Hütte dominieren; Wandstaffelung und Bergwerkskonstruktion bleiben schwach.",
+      "comparison_to_81b": "Keine neue sichtbare Durchdringung; geschlossene Schale allein hebt die Ausarbeitung nicht auf Referenzniveau.",
+      "next_graphics_step": "Wenige vorhandene Bergwerkselemente sinnvoll staffeln und Kristallmaßstab variieren; bestehende Spur-/Schildkorridore erhalten.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "tiefenrausch_spiral.png",
+        "png_sha256": "dbf30c458b6d2f2124a90453ee703841de2e8edf3da0c95e9d7f78c979ab3ced",
+        "frame_sha256": "786e3849567472888a9bbeccee1251eb520ca75d310fa859f8a5c83b79255ef4",
+        "distance_delta_m": 0.0,
+        "draw_calls": 757,
+        "primitives": 700838
+      }
+    },
+    {
+      "image": "tiefenrausch_precision.png",
+      "png_sha256": "7c6a46acdba516ebcd031f31e4b8c612e08befdb9536a5d18c459eabcf767fb6",
+      "frame_json": "tiefenrausch_precision_frame.json",
+      "frame_sha256": "a51cf0a68a2d66de63eab72e40b32cb3c0ae2f66437aa2ce2033503d36d3b052",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 1323.11285091913,
+      "race_clock_seconds": 29.9999999999996,
+      "draw_calls": 847,
+      "primitives": 799654,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Rampenoberfläche, Zielöffnung und Flugrichtung erkennbar. Große flache blaue Felsflächen und einfache senkrechte Träger; die Statusanzeige liegt im Sichtbereich des oberen Zielrahmens.",
+      "comparison_to_81b": "Kein freier Himmel hinter der Tunnelöffnung sichtbar. Die unverändert einfache Portalform bleibt.",
+      "next_graphics_step": "Felsportal und Landekanten durch Form/Material trennen; Zielhilfe nicht durch zusätzliche Architektur verdecken.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "tiefenrausch_precision.png",
+        "png_sha256": "0d155062cc08cea978af1a99b370f75c2fcc92d3bb8405700e352812cebb7e69",
+        "frame_sha256": "aea8d0819042c6b98b455bf976e73db5721c7a094fcfee0d1940655c7dd63ef9",
+        "distance_delta_m": 0.0,
+        "draw_calls": 849,
+        "primitives": 780869
+      }
+    },
+    {
+      "image": "tiefenrausch_speed.png",
+      "png_sha256": "d0f6123a49fd20f7c01c0f22ba48180048e57a7caed2ab88f7075271deea9dfe",
+      "frame_json": "tiefenrausch_speed_frame.json",
+      "frame_sha256": "22e91a3073ec7f83e1a7ebdc9dd2158b80b7cb72b3cbd8339470055bcd1697d0",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 1499.97746398027,
+      "race_clock_seconds": 33.9999999999994,
+      "draw_calls": 662,
+      "primitives": 636193,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Durchgehende Höhlenwand und Decke schließen den zuvor großen Himmel-/Horizontausschnitt. Fahrbahn und Kurvenhinweise klar. Wiederholte Kristallpaare, kaum gegliederte Wandflächen und einfache Hütten bleiben.",
+      "comparison_to_81b": "Direkt mit 81b bei identischer Streckenposition verglichen: der frühere große Himmelausschnitt links ist geschlossen.",
+      "next_graphics_step": "Lokale Wandstaffelung und glaubwürdige Arbeitsplattformen innerhalb freier Kamerakorridore; keine weitere globale Beleuchtungsanhebung.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "tiefenrausch_speed.png",
+        "png_sha256": "19d113ed726c3d9073933b409576ebef44a94e80175046c1d39cf0781ca8496b",
+        "frame_sha256": "577d93b2ab1041bfb7135771158fd73eb274e04edf813dc74a356b978bf121f5",
+        "distance_delta_m": 0.0,
+        "draw_calls": 657,
+        "primitives": 616380
+      }
+    },
+    {
+      "image": "tiefenrausch_loop.png",
+      "png_sha256": "7eb20a1ede470b955392450f2d453135e3094f22f6437c82bdc8f31e3efc9c71",
+      "frame_json": "tiefenrausch_loop_frame.json",
+      "frame_sha256": "c58d728106d7a5c88e4202107831332096b758bed8def78c2bc96011e913e9a9",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 2606.17896939935,
+      "race_clock_seconds": 41.9999999999972,
+      "draw_calls": 359,
+      "primitives": 610970,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Überkopffahrt bleibt lesbar; Umgebung hinter der Fahrbahn vollständig felsig. Loopbahn wirkt großflächig einfarbig, Stützwerk aus einfachen geraden braunen Balken. Das Kart ist in dieser dynamischen Kamera deutlich kleiner als in der normalen Geraden.",
+      "comparison_to_81b": "Der frühere Außenhorizont im unterirdischen Loopbereich ist geschlossen.",
+      "next_graphics_step": "Loopmaterial, konstruktive Anschlüsse und gerichtete Wandformen verbessern; alle 39 Kameraposen wiederholen.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "tiefenrausch_loop.png",
+        "png_sha256": "daa6b730aefa2c832d47c0ead8edb4886e4eef8373f93131bd45dfa8437c340f",
+        "frame_sha256": "863265c2d7d943177f8abe48ff0d1d0bfd05b83418591d51c5c8422dfde5c2ab",
+        "distance_delta_m": 0.0,
+        "draw_calls": 359,
+        "primitives": 591585
+      }
+    },
+    {
+      "image": "tiefenrausch_runout.png",
+      "png_sha256": "ae972a5c406e7713686709b694b99bbd9330d45f231b8630f0c5e652cf0ff8da",
+      "frame_json": "tiefenrausch_runout_frame.json",
+      "frame_sha256": "dc83f85adc15d2905f1c58371dbed8ea8eac07c2bb0f55d10f61e4f744245cce",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 3177.60320170693,
+      "race_clock_seconds": 45.9999999999953,
+      "draw_calls": 625,
+      "primitives": 504208,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Breite Bremskurve und Pfeile klar; geschlossener Höhlenbogen statt freiem Horizont. Hütte rechts ist sichtbar, aber Kastenform und flacher Sockel fallen auf. Randnahe Geschwindigkeitsstreifen sind deutlich.",
+      "comparison_to_81b": "Geometrischer Abschluss verbessert; Ausgestaltung bleibt einfach.",
+      "next_graphics_step": "Auslauf als eigenen Abschnitt mit wenigen nachvollziehbaren Bergwerksbauteilen gestalten; Sichtweite vor dem Bogen erhalten.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "tiefenrausch_runout.png",
+        "png_sha256": "90526152ffb9d62fe26974d0846c2acbba3bd5337a9cf71f4d6cc0db2dfcd7c3",
+        "frame_sha256": "a98fab2930746eea1d2e2b91522eb06af59764b6e3fa7f85d218e4b9abaaa06f",
+        "distance_delta_m": 0.0,
+        "draw_calls": 623,
+        "primitives": 491271
+      }
+    },
+    {
+      "image": "tiefenrausch_daylight.png",
+      "png_sha256": "bd0b415992d905a94202a4af5058119b1d3b962a9f8ef2f0b4147e91c8826131",
+      "frame_json": "tiefenrausch_daylight_frame.json",
+      "frame_sha256": "5f26797adc4cd69dc103c30c0eca1b04c7c7ee61c17ea571babc538a0e52293c",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 4022.68127929143,
+      "race_clock_seconds": 55.9999999999936,
+      "draw_calls": 867,
+      "primitives": 868176,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Tunnelmund und helles Tageslicht sind als beabsichtigter Ausgang erkennbar; Straße bleibt sichtbar. Gleichförmige Träger und große Jetkerne dominieren das Bild.",
+      "comparison_to_81b": "Himmel am tatsächlichen Ausgang ist beabsichtigt und kein ungeschlossener unterirdischer Fernblick.",
+      "next_graphics_step": "Ausgang mit Felsrand und klarer räumlicher Staffelung gestalten, Tageslichtöffnung und Fahrbahn erhalten.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "tiefenrausch_daylight.png",
+        "png_sha256": "61aa650ed0271f037b15464cc134f88610114ef9d8619a726ec0f9f2286191b0",
+        "frame_sha256": "551149db7d2e775c32ecc9267a9e377c27260483b942ff9d564fec24288d46aa",
+        "distance_delta_m": 0.0,
+        "draw_calls": 826,
+        "primitives": 776887
+      }
+    },
+    {
+      "image": "tiefenrausch_return.png",
+      "png_sha256": "badcd36892649ea0fe377f3ed2785ab1f1adcb846bc5c99ae3461077c9169aa4",
+      "frame_json": "tiefenrausch_return_frame.json",
+      "frame_sha256": "aa241ed71419a6f7f4bb1c2d1626cd91165d6e8ab2278706206b8b5f9f723031",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 4426.66985883288,
+      "race_clock_seconds": 63.9999999999932,
+      "draw_calls": 894,
+      "primitives": 696383,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Rückkehrkurve, Hütte und Geländer gut erkennbar. Große glatte grüne Hänge, dünne helle Nadelbäume und wenig Tiefenstaffelung; Itemobjekte dominieren den Straßenraum.",
+      "comparison_to_81b": "Außenteil gegenüber 81b weitgehend gleich; enger Höhlenpatch beansprucht dort keine Verbesserung.",
+      "next_graphics_step": "Geländeformen, Pflanzennormalen/Material und fahrnahe räumliche Staffelung gezielt prüfen.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "tiefenrausch_return.png",
+        "png_sha256": "1bbdf1417a44c263816beed50af53c8412048277c0979c5b78d623ee8cca2f0a",
+        "frame_sha256": "9f62bdae9193c86b1451bce07ecaf02c1a4399f986c7f73e09da9f4b37fef9ea",
+        "distance_delta_m": 0.0,
+        "draw_calls": 891,
+        "primitives": 695263
+      }
+    },
+    {
+      "image": "tiefenrausch_finish.png",
+      "png_sha256": "e6cccdbf3baca95eaefbffb64ad96f96b668a3733cda0aa34b439fecf574f569",
+      "frame_json": "tiefenrausch_finish_frame.json",
+      "frame_sha256": "c766d03cb15aaf274af374c0d3659a84596c4476682711ab23157c85dc49c790",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 5253.06430746339,
+      "race_clock_seconds": 159.033333333355,
+      "draw_calls": 640,
+      "primitives": 697257,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Ziellinie klar. Dieselben sichtbaren Portal-/Berganschlussprobleme wie am Start; sehr gleichförmige Straße und Umgebung.",
+      "comparison_to_81b": "Keine gestalterische Freigabe aus dem bestandenen Zieleinlauf.",
+      "next_graphics_step": "Eingang/Start gemeinsam korrigieren und beide Blickrichtungen prüfen.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "tiefenrausch_finish.png",
+        "png_sha256": "6c40ac885a9443bf6a14a9b99cbd1c2e944629bf16a3e3a01b0338a0ea9d582c",
+        "frame_sha256": "c4c7a7fdb81d246ccfcd480aee3abbd86e40eb1f81ca003c74afae31b1ab7acb",
+        "distance_delta_m": -0.32651790975978656,
+        "draw_calls": 640,
+        "primitives": 677876
+      }
+    },
+    {
+      "image": "mine_daylight_reveal.png",
+      "png_sha256": "7f7bea1208318e337ceb96b0470da42f15d09cf63dafcf29dee1b3f8840d4af9",
+      "frame_json": "mine_daylight_reveal_frame.json",
+      "frame_sha256": "76c934d9bc9dec84262ab2faef4ec3c78564692fcc28a3858a057eee1bb24a83",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 4181.90382117502,
+      "race_clock_seconds": 59.1499999999935,
+      "draw_calls": 869,
+      "primitives": 744008,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Weite und Tageslicht gut lesbar. Wasserfall rechts nur als dünne helle vertikale Fläche am Bildrand; links glatter Hang mit sehr dünnen hellen Nadelbäumen. Keine überzeugende gestaffelte Berglandschaft.",
+      "comparison_to_81b": "Gleiche Erstpassageposition wie 81b; Außenteil nicht durch Höhlenabschluss überarbeitet.",
+      "next_graphics_step": "Wasserfall räumlich in Fels und Tal einbinden; wenige nahe Formen statt mehr ferner Objekte.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "mine_daylight_reveal.png",
+        "png_sha256": "f26ff340b53dd3b9e696487a1814f9f9d9b79288fe1e75d49b3a6848d916fa14",
+        "frame_sha256": "aa966b99450b2aef12e5c3b862fffcd14ebec21e4402ef662da0a755a7a3798e",
+        "distance_delta_m": 0.0,
+        "draw_calls": 861,
+        "primitives": 750606
+      }
+    },
+    {
+      "image": "mine_return_hamlet.png",
+      "png_sha256": "e3e2799e952665a61b7be73055e58f230457fad986a75891e4b77889a0342f00",
+      "frame_json": "mine_return_hamlet_frame.json",
+      "frame_sha256": "50d8b386f69aae936638491f896a92a5fd3efc08e23cd7e12e83e1b593c6387b",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 4498.06112939588,
+      "race_clock_seconds": 65.4333333333264,
+      "draw_calls": 1037,
+      "primitives": 993612,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Echte detailliertere Hütte links erkennbar, aber auf großem ungestaltetem grauem Fundament. Straße und Kurvenpfeil bleiben klar; Himmel nimmt einen großen Teil des Bildes ein.",
+      "comparison_to_81b": "Die fahrnahe Hütte von 81b bleibt vorhanden, ihre Einbettung ist weiter offen.",
+      "next_graphics_step": "Sockel an Terrain anpassen und Hanganschluss gestalten; keine zusätzliche Kollisionsfläche im Fahrkorridor.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "mine_return_hamlet.png",
+        "png_sha256": "3db7759bffefdca3dac79628f646314bae88bc34ed79b53f821bc728de920a33",
+        "frame_sha256": "165655cc99b6aaabf08ce616a27cff86f7abb40794f7e7e01b4002427cd40fdb",
+        "distance_delta_m": 0.0,
+        "draw_calls": 1027,
+        "primitives": 960673
+      }
+    },
+    {
+      "image": "mine_valley_viaduct.png",
+      "png_sha256": "1e200e656e81ef5af39a149da29e40b5055164a8de7ba8547b107edf1ebcd852",
+      "frame_json": "mine_valley_viaduct_frame.json",
+      "frame_sha256": "56a2ce95a60b2665e5527f565bde317648d1cf46a64f92588b4c659aa51c70a5",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 4731.41032821409,
+      "race_clock_seconds": 70.1833333333262,
+      "draw_calls": 670,
+      "primitives": 626406,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Kommende Kurve und fernere Hütte lesbar. Brückentragwerk aus dieser Rennansicht kaum erkennbar; links große glatte Bergfläche, rechts wenige große Facetten.",
+      "comparison_to_81b": "Kein belegter Fortschritt des Viaduktmotivs gegenüber 81b.",
+      "next_graphics_step": "Tragwerk/Abgrund in realer Anfahrt sichtbar machen und den Blick auf die nächste Kurve beibehalten.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "mine_valley_viaduct.png",
+        "png_sha256": "20199f889c008ffa0e0d9a6dff42526fb02459a76c393b8fbd09b1ec32e67b13",
+        "frame_sha256": "9018492fc259dd9739a39afc841d52d16b10fbe86d28620055d7dc8e7b96d1ec",
+        "distance_delta_m": 0.0,
+        "draw_calls": 665,
+        "primitives": 606756
+      }
+    },
+    {
+      "image": "mine_home_ridge.png",
+      "png_sha256": "64922156554b1b4c622e5478a0fc0f332060f7f8431fbad0f16596503f204a26",
+      "frame_json": "mine_home_ridge_frame.json",
+      "frame_sha256": "31fa20989452bfa3ca6e5da4d85f41520090624eb74fd198b99f027bf0125455",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "actual whole-race first passage/start/finish with gameplay chase camera",
+      "road_distance_m": 5058.31732851736,
+      "race_clock_seconds": 76.7166666666591,
+      "draw_calls": 672,
+      "primitives": 629657,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Fahrnahe Hütte links hat brauchbare Detailidentität. Erneut großer nackter Sockel; rundliche glatte Hänge und isolierte Vegetation schwächen die Bergwelt.",
+      "comparison_to_81b": "Bestehende Identität bleibt, Landschaftseinbettung weiterhin unzureichend.",
+      "next_graphics_step": "Hüttenfundament, Weganschluss und gestaffelte Hangformen aus tatsächlicher Straßenlage ableiten.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "mine_home_ridge.png",
+        "png_sha256": "34e77b3d3562d5eac6dada13ca260ac29d0a928756ac6d45ff1f308fe5971495",
+        "frame_sha256": "9b9042760d373ea2521829fb0ccbc64d49ec3668f05d394f7ec39d0ff1a5a5dd",
+        "distance_delta_m": 0.0,
+        "draw_calls": 667,
+        "primitives": 607312
+      }
+    },
+    {
+      "image": "reference_H04_race_camera.png",
+      "png_sha256": "a421de699e8f6cec5d84fbab7325a4865f08218d99191c6e4c65d606fce5eae7",
+      "frame_json": "reference_H04_race_camera_frame.json",
+      "frame_sha256": "9323cbc3382fa64581d2396e971845f20497d73f9422f1f83e57c59f6f03862c",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "staged reference position with gameplay chase camera",
+      "road_distance_m": 1562.06754553002,
+      "race_clock_seconds": 0.6,
+      "draw_calls": 497,
+      "primitives": 662746,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Statische Vergleichsposition mit normaler Rennkamera. Früherer Himmelausschnitt vollständig durch Fels ersetzt. Asphalt, Geländer und Linksbogen klar; massive cyanfarbene Kristalle und kleine Kastenhütten wirken gleichförmig.",
+      "comparison_to_81b": "Direkter positionsgleicher Vergleich zu 81b bestätigt den Höhlenabschluss.",
+      "next_graphics_step": "Räumliche Tiefenstaffelung und Materialmaßstab, keine zusätzliche Neon-Dekoration.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "reference_H04_race_camera.png",
+        "png_sha256": "7248eef951714e187de8524aad34848c1e208f79ef18297eff532c903b6de2b9",
+        "frame_sha256": "3f8ccc4c73df3e5c8858306188ec939403716c545d868bafc9a0d6cf23a0f68f",
+        "distance_delta_m": 0.0,
+        "draw_calls": 499,
+        "primitives": 643481
+      }
+    },
+    {
+      "image": "reference_H04_review_camera.png",
+      "png_sha256": "2e39ab04142bbee0c49d0c7804c91cc9cf98efc910140c6bab182013e59666ee",
+      "frame_json": "reference_H04_review_camera_frame.json",
+      "frame_sha256": "6c1cac7ca02ce5e669335977ff340c4c147cefc793566a1e6b87c761e3f14eee",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "separate reference review camera",
+      "road_distance_m": 1562.06754553002,
+      "race_clock_seconds": 0.6,
+      "draw_calls": 478,
+      "primitives": 586926,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Separate erhöhte Vergleichskamera zeigt die breite Bogenstraße und geschlossene Höhle. Wiederholung gleicher Sockel/Kristallpaare besonders deutlich; Kart sehr klein.",
+      "comparison_to_81b": "Abschluss auch aus dem gesonderten Blick sichtbar; keine Ersatzabnahme für normales Fahren.",
+      "next_graphics_step": "Gestaltung an der normalen Rennkamera messen; Reviewwinkel ergänzend verwenden.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "reference_H04_review_camera.png",
+        "png_sha256": "bbb53db33ce353d3c827f8ed308ef8b63f3be809eab98fcb5454bf48a5e02ae7",
+        "frame_sha256": "ed52967f00c4a7e0dfb308283dbfad550962ec95e5a7daad2952031121feaf85",
+        "distance_delta_m": 0.0,
+        "draw_calls": 479,
+        "primitives": 567653
+      }
+    },
+    {
+      "image": "reference_H05_race_camera.png",
+      "png_sha256": "5d26694e23f76b46e38fbc4d0aa79257cb39ece91001fdc46c685a865b53442a",
+      "frame_json": "reference_H05_race_camera_frame.json",
+      "frame_sha256": "17464fdad6400b9d5df7d39b4b93665707759732a3190e8790dee5f3a5df410a",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "staged reference position with gameplay chase camera",
+      "road_distance_m": 2445.75244100861,
+      "race_clock_seconds": 0.6,
+      "draw_calls": 376,
+      "primitives": 506288,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Statische Vergleichsposition mit normaler Rennkamera. Loopankündigung, Einfahrt und aufragende Bahn erkennbar, Hintergrund jetzt vollständig Fels. Einfache dünne Holzstützen und große flache Wand bleiben.",
+      "comparison_to_81b": "Positionsgleicher 81b-Vergleich: großer Himmel-/Horizontbereich hinter dem Schild ist geschlossen.",
+      "next_graphics_step": "Loop als tragfähiges Bergwerksbauwerk ausarbeiten, Schild und Anfahrt unverdeckt halten.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "reference_H05_race_camera.png",
+        "png_sha256": "955eb64a7ca300f096c6ff32c3a5c4b0c1cd16e331b84da37552cc912894bfdb",
+        "frame_sha256": "d0a84fcce18c52993e81ced4904a514e6d87de2614b4eac55d46834900236ea3",
+        "distance_delta_m": 0.0,
+        "draw_calls": 377,
+        "primitives": 487071
+      }
+    },
+    {
+      "image": "reference_H05_review_camera.png",
+      "png_sha256": "33c76d2d09270d5fbc1fed5b9d8762475ea29b94b81dab56685c32a047770098",
+      "frame_json": "reference_H05_review_camera_frame.json",
+      "frame_sha256": "ca8d3d0407c11acbf56c9baf5c2b4d9301c5d05399767dfc38fd7c388dfdb5db",
+      "pixels": [
+        1280,
+        720
+      ],
+      "actually_viewed": true,
+      "viewing_method": "unaltered original PNG displayed with view_image",
+      "capture_kind": "separate reference review camera",
+      "road_distance_m": 2445.75244100861,
+      "race_clock_seconds": 0.6,
+      "draw_calls": 341,
+      "primitives": 408268,
+      "counter_scope": "renderer counters only; not GPU cost attribution or target-device FPS",
+      "observed": "Separate erhöhte Vergleichskamera. Schale und Boden schließen die Umgebung; Linkswand zeigt große geradlinige Flächenübergänge. Loopbauwerk weiterhin einfach.",
+      "comparison_to_81b": "Der bisherige Außendurchblick ist geschlossen; Felsausarbeitung bleibt offen.",
+      "next_graphics_step": "Wandübergänge und Stützenanschlüsse gestalten, ohne Kameraraum oder Loopkörper zu schneiden.",
+      "visual_acceptance": "OPEN",
+      "baseline": {
+        "image": "reference_H05_review_camera.png",
+        "png_sha256": "9edeb82777c7924d64fffaa6b7a488476640b22c94d81b37e275e6455298ce1d",
+        "frame_sha256": "7bd11a61d03934e89dad3ad67ccd430a7020f7b155e48fe0a186c4512ec0f38e",
+        "distance_delta_m": 0.0,
+        "draw_calls": 341,
+        "primitives": 388943
+      }
+    }
+  ]
+}

@@ -1,0 +1,605 @@
+{
+  "schema_version": 1,
+  "scope": "Per-design preparation, not full-fleet acceptance. Existing failed fleet evidence remains unchanged.",
+  "original_spec_sha256": "f804da5b54189a3399f402a88903e75cac38b011cc347415831df73e0213f3af",
+  "current_spec_sha256": "838ac6c3afc67e48c8ad3e67ce8143499b92cb54454afb0680b1cef6bad1f38f",
+  "current_capture_sha256": "ce622b250f10bc793a207ae48c9acda95bab3f99be884e0a4184f4502a86aa2b",
+  "mechanical_platforms": 3,
+  "current_donor_samples": 27,
+  "designs": [
+    {
+      "design": "comet",
+      "name": "Comet",
+      "platform": "comet",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/comet.glb",
+          "bytes": 501876,
+          "sha256": "897d9642f05fc42f689ac334a6890d34c21fede82af02dc66b184443c9889517",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/comet.glb",
+          "bytes": 4038768,
+          "sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 27,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "boru_rally",
+      "name": "Boru Rally",
+      "platform": "comet",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/boru_rally.glb",
+          "bytes": 815784,
+          "sha256": "54061fe3996e21b58db8751f88d95615306ea366b66d21cb312fd6c8a8e9a725",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/boru_rally.glb",
+          "bytes": 4128408,
+          "sha256": "f5bffd23d3a95dbe002fccca5c1f0a591f2efb28d0957e48201661273a0bb107",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "nala_comet",
+      "name": "Nala Comet",
+      "platform": "comet",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/nala_comet.glb",
+          "bytes": 641440,
+          "sha256": "949f5d0f6eeb2464a352b6363ebb6195412229fb512f8cb61def9dbce483a36d",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/nala_comet.glb",
+          "bytes": 3704176,
+          "sha256": "bf1891545681b6ae1ce368de2f4a2837fe0145f511fdf4bdcdd6c2192779f99f",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "zuri_volt",
+      "name": "Zuri Volt",
+      "platform": "comet",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/zuri_volt.glb",
+          "bytes": 589932,
+          "sha256": "2a9c3861ee3ae14941cb68c8ba214c03272b89a181fe3e468284d8b3891e5f74",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/zuri_volt.glb",
+          "bytes": 3712420,
+          "sha256": "5a26928fa92938b38a6081251331e31f8700fbd235995d2e197a69ed0b7fe2c6",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "terra",
+      "name": "Terra",
+      "platform": "comet",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/terra.glb",
+          "bytes": 753112,
+          "sha256": "94cf325347427d33ed07b51c2f6442dcb0764c58703f286148e8c9112b128c10",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/terra.glb",
+          "bytes": 3986076,
+          "sha256": "4ba213e5cb6a57f4eb7ccfc19f35f9a5a17053c80bee6fe9aabb424064edef28",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "koloss",
+      "name": "Koloss",
+      "platform": "comet",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/koloss.glb",
+          "bytes": 1076224,
+          "sha256": "13550e8c904cc346068d82c39c02036bb8cdf93d4c388f4611dafff7c9f891ce",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/koloss.glb",
+          "bytes": 4659856,
+          "sha256": "9f2a475faed1f2dbac01254508ae5f6ed6c9c373828341caa72cc79cefbdae1a",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "glider",
+      "name": "Glider",
+      "platform": "glider",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/glider.glb",
+          "bytes": 377236,
+          "sha256": "79e5649ba3744ce23a32b8f2bcaeee6913e6fee282080f16d8a93bb036230308",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/glider.glb",
+          "bytes": 3220640,
+          "sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "gecko_velo",
+      "name": "Gecko Velo",
+      "platform": "glider",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/gecko_velo.glb",
+          "bytes": 531972,
+          "sha256": "fb7c4e3c37b46fea2c5267785c9ca62deae33840b131b2e862ff239eeb3864cf",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/gecko_velo.glb",
+          "bytes": 4162172,
+          "sha256": "a939ce258d2a4774f1337c5050df291e616abce5eae4521b363e8bde028fbc13",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "noa_tide",
+      "name": "Noa Tide",
+      "platform": "glider",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/noa_tide.glb",
+          "bytes": 484564,
+          "sha256": "64a77775ab6398f9505034ea03d8afbf295b8c9b91fb15ae0484cbd45969b341",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/noa_tide.glb",
+          "bytes": 3278228,
+          "sha256": "06bb5b26551146fc82b4decb47cee26948765e4a43d2ca8004255209a1126d1d",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "iva_aurora",
+      "name": "Iva Aurora",
+      "platform": "glider",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/iva_aurora.glb",
+          "bytes": 426092,
+          "sha256": "8de52cfb12699e76d9ed739a12602d8b4659f9819e5f543ffe31cb7ff246ab60",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/iva_aurora.glb",
+          "bytes": 4446488,
+          "sha256": "adf80a9760556277ce334ebe7e210926fef0cc9576eba6a8ba3b54a21c57451c",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "turbo",
+      "name": "Aurora GT",
+      "platform": "turbo",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/turbo.glb",
+          "bytes": 553744,
+          "sha256": "87580a13cc85ed5320570561388f1cbdec8919fbe21f905eab66a0cddd0c4103",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/turbo.glb",
+          "bytes": 4205864,
+          "sha256": "67ab2519fab0fdc080af68efcb269d50332bb0398a233e06fab48e2f44ce0f13",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "blitz",
+      "name": "Blitz",
+      "platform": "turbo",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/blitz.glb",
+          "bytes": 484296,
+          "sha256": "66d8037ca7f909fa3e1c4ed72a48fd4d60e923f260323e7038cd0c80e3950b25",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/blitz.glb",
+          "bytes": 3771340,
+          "sha256": "90bb0b38c788c32b5ec7169df12a08d898eb09c09dd8a0cb5bfe7165a025860f",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "phantom",
+      "name": "Phantom",
+      "platform": "turbo",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/phantom.glb",
+          "bytes": 460056,
+          "sha256": "f92f154b9c78ac6d175c6e7fd97049244e1fc609bb28565212af05683efa7f17",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/phantom.glb",
+          "bytes": 4623304,
+          "sha256": "6b1bdb9e2d9348719ebb30a866bb8f40daeba8f2f4a89ca9f3fb73cd1b8f6a8d",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "stella",
+      "name": "Stella",
+      "platform": "turbo",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/stella.glb",
+          "bytes": 514404,
+          "sha256": "aff95ce948a095bfcf587bcdcb15e677c93d23f75638b5f35290fa96705e4daa",
+          "matches_historical_source": true
+        },
+        {
+          "path": "assets/kart/production/meshy/stella.glb",
+          "bytes": 3541772,
+          "sha256": "ea9cd38d226a3d8394fb7156b9bf980d5d64585adf112e7dd067ed14c92d2ab0",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open original near + coherent derivatives LOD1/2",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "kupferpfeil",
+      "name": "Kupferpfeil",
+      "platform": "comet",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/kupferpfeil.glb",
+          "bytes": 644596,
+          "sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open all three original named fleet LODs",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "duenenspur",
+      "name": "Dünenspur",
+      "platform": "comet",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/duenenspur.glb",
+          "bytes": 618908,
+          "sha256": "fd05fecada9a222b510e93c37474c0c1fb39ac77d1bab88755e8e695a94d3777",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open all three original named fleet LODs",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "schneewacht",
+      "name": "Schneewacht",
+      "platform": "comet",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/schneewacht.glb",
+          "bytes": 658676,
+          "sha256": "4f218d8b26a1b2d64c3fc201ea7d28f78c2d9eec02867edd9c2b4ce1a458bab1",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open all three original named fleet LODs",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "kristallfalter",
+      "name": "Kristallfalter",
+      "platform": "glider",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/kristallfalter.glb",
+          "bytes": 403772,
+          "sha256": "6ad7d3756a2bd252713eed78572cc9e3b25e47364212af81e9632defd5d43e25",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open all three original named fleet LODs",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "hafenflitzer",
+      "name": "Hafenflitzer",
+      "platform": "glider",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/hafenflitzer.glb",
+          "bytes": 530156,
+          "sha256": "dd255a3fbdbb447875d87b71fe5eec99ce143337aad0db1f11e8579db9a2f3a7",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open all three original named fleet LODs",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "glutstrom",
+      "name": "Glutstrom",
+      "platform": "turbo",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/glutstrom.glb",
+          "bytes": 533244,
+          "sha256": "bf5c7c12540af7ebb8bd64e5cf4baa46174b98d7a3a1714c8e07833bac4ac524",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open all three original named fleet LODs",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "wolkenkurier",
+      "name": "Wolkenkurier",
+      "platform": "glider",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/wolkenkurier.glb",
+          "bytes": 473972,
+          "sha256": "b62ffd4eecc59988b8d0eef1cbe0dbcb7770fd0e72efe1a7b11f650e7f1cbeac",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open all three original named fleet LODs",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "mooslaeufer",
+      "name": "Moosläufer",
+      "platform": "comet",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/mooslaeufer.glb",
+          "bytes": 588692,
+          "sha256": "87a36a45a0e7ecff72aa2d122b8a8afdd8d05c4b8bb8546918c9cb188593392b",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open all three original named fleet LODs",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "mondsprint",
+      "name": "Mondsprint",
+      "platform": "turbo",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/mondsprint.glb",
+          "bytes": 441144,
+          "sha256": "2d1b67f8c5a6b25b22ae2a3f20cbf3103114e11f0667862d3a8f7dbf081446ef",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open all three original named fleet LODs",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    },
+    {
+      "design": "werkmeister",
+      "name": "Werkmeister",
+      "platform": "comet",
+      "sources": [
+        {
+          "path": "assets/kart/production/fleet/werkmeister.glb",
+          "bytes": 686100,
+          "sha256": "54ff5341829bde746ed0a257f8c3a47753ec675621f06207d9fb131b05051c59",
+          "matches_historical_source": true
+        }
+      ],
+      "hull_workflow": "open all three original named fleet LODs",
+      "current_platform_donor_poses": 9,
+      "separate_manual_pose_override": "No variant-specific override is supported by current evidence; a failing actual candidate must be diagnosed individually.",
+      "authoring_r03": "not_started",
+      "current_final_geometry_r03_samples": 0,
+      "r02_comet_geometry_samples_passed": 0,
+      "visual_acceptance": false,
+      "target_device_checked": false
+    }
+  ],
+  "next_steps": [
+    "Retain the R02 Comet candidate for its separate real racing-camera review.",
+    "Author and inspect one Glider candidate with the current Glider envelope before the remaining platform members.",
+    "Apply the measured Float32/no-auto-LOD import contract to each newly authored selected hull.",
+    "Each design must pass 9 poses by 3 explicit LODs, current body/tail/support and actual images; source compatibility alone never qualifies it."
+  ]
+}

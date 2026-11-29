@@ -1,0 +1,140 @@
+{
+  "scope": "Actual local acquisition and volume construction only, no new hull or visual acceptance.",
+  "processes": {
+    "platform_donor_import": {
+      "stage": "platform_donor_import",
+      "command": [
+        "/tmp/lumo-tools-20261129/Godot_v4.6.3-stable_linux.x86_64",
+        "--path",
+        "/tmp/lumo-driver-platform-donor-harness",
+        "--single-threaded-scene",
+        "--headless",
+        "--editor",
+        "--import",
+        "--quit"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 6.539154206999228,
+      "peak_rss_kib": 810968,
+      "engine_errors": [],
+      "log": "/tmp/lumo-driver-platform-donor-review/platform_donor_import.log",
+      "scope": "Local actual process; no target-device performance claim."
+    },
+    "platform_donor_capture": {
+      "stage": "platform_donor_capture",
+      "command": [
+        "/tmp/lumo-tools-20261129/Godot_v4.6.3-stable_linux.x86_64",
+        "--path",
+        "/tmp/lumo-driver-platform-donor-harness",
+        "--single-threaded-scene",
+        "--headless",
+        "--script",
+        "res://scripts/tests/kart_tail_fleet_capture.gd",
+        "--",
+        "--designs=comet,glider,turbo",
+        "--lods=1",
+        "--output=/tmp/lumo-driver-platform-donor-review/current_operand_donors"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 6.0275523900018015,
+      "peak_rss_kib": 322904,
+      "engine_errors": [],
+      "log": "/tmp/lumo-driver-platform-donor-review/platform_donor_capture.log",
+      "scope": "Local actual process; no target-device performance claim."
+    },
+    "current_platform_operand_union": {
+      "stage": "current_platform_operand_union",
+      "command": [
+        "/usr/bin/blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/lumo-driver-owner-sources/tools/lumo_kart_art/review/augment_driver_clearance_spec.py",
+        "--",
+        "--base-spec",
+        "/tmp/lumo-driver-df1-harness/assets/kart/production/tail_passage/r02_driver_clearance.json",
+        "--expected-base-sha256",
+        "f804da5b54189a3399f402a88903e75cac38b011cc347415831df73e0213f3af",
+        "--current-capture",
+        "/tmp/lumo-driver-platform-donor-review/current_operand_donors",
+        "--source-root",
+        "/tmp/lumo-driver-platform-donor-harness",
+        "--output",
+        "/tmp/lumo-driver-platform-donor-review/r03_driver_clearance.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 2.9102529929987213,
+      "peak_rss_kib": 245144,
+      "engine_errors": [],
+      "log": "/tmp/lumo-driver-platform-donor-review/current_platform_operand_union.log",
+      "scope": "Local actual process; no target-device performance claim."
+    }
+  },
+  "logs": {
+    "platform_donor_import": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\n\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Started Project initialization (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Scanning file structure...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Loading global class names...\u001b[39m\u001b[0m\n[  33% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Verifying GDExtensions...\u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Creating autoload scripts...\u001b[39m\u001b[0m\n[  66% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Initializing plugins...\u001b[39m\u001b[0m\n[  83% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Starting file scan...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mfirst_scan_filesystem\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | Started Registering global classes... (2 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  33% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mupdate_scripts_classes\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1m_update_scan_actions\u001b[22m | Started Scanning actions... (2 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1m_update_scan_actions\u001b[22m | comet.glb\u001b[39m\u001b[0m\n[  33% ] \u001b[90m\u001b[1m_update_scan_actions\u001b[22m | comet.glb\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1m_update_scan_actions\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | Started (Re)Importing Assets (3 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | Preparing files to reimport...\u001b[39m\u001b[0m\n[  25% ] \u001b[90m\u001b[1mreimport\u001b[22m | Preparing files to reimport...\u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mreimport\u001b[22m | Preparing files to reimport...\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | Executing pre-reimport operations...\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mpreload_reimporting_scene\u001b[22m | Started Preparing scenes for reload (1 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mpreload_reimporting_scene\u001b[22m | Analyzing scene [empty]\u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mpreload_reimporting_scene\u001b[22m | Preparation done.\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mpreload_reimporting_scene\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | comet_0.png\u001b[39m\u001b[0m\n[  25% ] \u001b[90m\u001b[1mreimport\u001b[22m | comet.glb\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mimport\u001b[22m | Started Import Scene (104 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mimport\u001b[22m | Importing Scene...\u001b[39m\u001b[0m\n[   1% ] \u001b[90m\u001b[1mimport\u001b[22m | Running Custom Script...\u001b[39m\u001b[0m\n[  99% ] \u001b[90m\u001b[1mimport\u001b[22m | Saving...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mimport\u001b[22m\n\u001b[0m\n[  50% ] \u001b[90m\u001b[1mreimport\u001b[22m | comet.glb\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mimport\u001b[22m | Started Import Scene (104 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mimport\u001b[22m | Importing Scene...\u001b[39m\u001b[0m\n[   1% ] \u001b[90m\u001b[1mimport\u001b[22m | Running Custom Script...\u001b[39m\u001b[0m\n[  99% ] \u001b[90m\u001b[1mimport\u001b[22m | Saving...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mimport\u001b[22m\n\u001b[0m\n[  75% ] \u001b[90m\u001b[1mreimport\u001b[22m | Finalizing Asset Import...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mreimport\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | Started (Re)Importing Assets (3 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | Executing post-reimport operations...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mreimport\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Started Loading editor (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading editor layout...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading docks...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mloading_editor_layout\u001b[22m\n\u001b[0m\n",
+    "platform_donor_capture": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\n\n[TailFleet] captured comet_seated_lod1 actual visible triangles 23212\n[TailFleet] captured comet_left_lod1 actual visible triangles 23212\n[TailFleet] captured comet_right_lod1 actual visible triangles 23212\n[TailFleet] captured comet_drift_lod1 actual visible triangles 23212\n[TailFleet] captured comet_boost_lod1 actual visible triangles 23212\n[TailFleet] captured comet_jump_lod1 actual visible triangles 23212\n[TailFleet] captured comet_landing_lod1 actual visible triangles 23212\n[TailFleet] captured comet_hit_lod1 actual visible triangles 23212\n[TailFleet] captured comet_celebrate_lod1 actual visible triangles 23212\n[TailFleet] captured glider_seated_lod1 actual visible triangles 22080\n[TailFleet] captured glider_left_lod1 actual visible triangles 22080\n[TailFleet] captured glider_right_lod1 actual visible triangles 22080\n[TailFleet] captured glider_drift_lod1 actual visible triangles 22080\n[TailFleet] captured glider_boost_lod1 actual visible triangles 22080\n[TailFleet] captured glider_jump_lod1 actual visible triangles 22080\n[TailFleet] captured glider_landing_lod1 actual visible triangles 22080\n[TailFleet] captured glider_hit_lod1 actual visible triangles 22080\n[TailFleet] captured glider_celebrate_lod1 actual visible triangles 22080\n[TailFleet] captured turbo_seated_lod1 actual visible triangles 24054\n[TailFleet] captured turbo_left_lod1 actual visible triangles 24054\n[TailFleet] captured turbo_right_lod1 actual visible triangles 24054\n[TailFleet] captured turbo_drift_lod1 actual visible triangles 24054\n[TailFleet] captured turbo_boost_lod1 actual visible triangles 24054\n[TailFleet] captured turbo_jump_lod1 actual visible triangles 24054\n[TailFleet] captured turbo_landing_lod1 actual visible triangles 24054\n[TailFleet] captured turbo_hit_lod1 actual visible triangles 24054\n[TailFleet] captured turbo_celebrate_lod1 actual visible triangles 24054\n[TailFleet] CAPTURE PASS samples=27\n",
+    "current_platform_operand_union": "[DriverCurrentOperands] MEASURED_ORIGINAL_AND_CURRENT_UNION 24 designs\nBlender 4.3.2\n\nBlender quit\n"
+  },
+  "source_preparation": {
+    "scope": "Current original driver acquisition on the three distinct original mechanical platforms. No candidate clearance or visual acceptance.",
+    "source_revision": "df1ba481b298169b84b33748a157dc068e1c6f28",
+    "source_harness": "/tmp/lumo-driver-df1-harness",
+    "donor_harness": "/tmp/lumo-driver-platform-donor-harness",
+    "import_performed": false,
+    "designs": [
+      "comet",
+      "glider",
+      "turbo"
+    ],
+    "phases_per_design": 9,
+    "lods": [
+      1
+    ],
+    "selection_changes": [
+      {
+        "path": "assets/kart/production/fleet/comet.glb",
+        "source": "unchanged normal product source",
+        "bytes": 501876,
+        "sha256": "897d9642f05fc42f689ac334a6890d34c21fede82af02dc66b184443c9889517"
+      },
+      {
+        "path": "assets/kart/production/fleet/comet.glb.import",
+        "source": "unchanged normal product source",
+        "bytes": 1052,
+        "sha256": "0724bdcb256cf82ae7c888779ee3b7779cfe07ebba1064a660b19f92d61b4ec7"
+      },
+      {
+        "path": "assets/kart/production/meshy/comet.glb",
+        "source": "unchanged normal product source",
+        "bytes": 4038768,
+        "sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381"
+      },
+      {
+        "path": "assets/kart/production/meshy/comet.glb.import",
+        "source": "unchanged normal product source",
+        "bytes": 1050,
+        "sha256": "77f95052556fafcddd7f4d3a019477b9145c2ce5082e60715c649120b57e2248"
+      },
+      {
+        "path": "scripts/games/kart_driver_fit_bounds.gd",
+        "source": "exact tracked df1 empty source registry",
+        "bytes": 767,
+        "sha256": "5c78a4a83a459704febe62ef201f084febb1dcdce33029443c6e11ede3074fa5"
+      },
+      {
+        "path": "scripts/games/kart_driver_lod_family.gd",
+        "source": "exact tracked df1 empty source registry",
+        "bytes": 361,
+        "sha256": "9f0aabfbec82cc317e4fc4689ea76b364d472033902ac5ae6010049b2efe9708"
+      }
+    ],
+    "independent_cache": "Copied unchanged imported resources; source and .import changes will be imported only in this donor project. No source cache is hardlinked."
+  },
+  "source_tool_git_blob": "ae8b59e4543724e4fa9b0bb4742d1d8057edc451"
+}

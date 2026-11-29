@@ -9,6 +9,10 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import shutil
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lumo_kart_art/review"))
+import build_driver_import_contract as import_contract
 
 GROUPS = {
     "comet": {"comet", "boru_rally", "nala_comet", "zuri_volt", "terra", "koloss",
@@ -141,8 +145,15 @@ def validate_group(folder):
             "Wrong original fit registry scope")
     require(lod["schema_version"] == 1 and lod["revision"] == "opened_hull_coherent_lods_r02"
             and set(lod["families"]) == designs & MESHY, "Wrong coherent LOD registry scope")
-    require(imports["schema_version"] == 1 and imports["revision"] == "closed_driver_surface_import_v1",
-            "Missing exact selected-hull import contract")
+    require(imports["schema_version"] == 2 and imports["revision"] == import_contract.REVISION,
+            "Missing explicit authored-LOD selected-hull import contract")
+    compression_report = folder / "import_surface_after.json"
+    if not compression_report.is_file():
+        compression_report = folder / "import_surface_before.json"
+    measured_imports = import_contract.build(candidate, folder / "explicit_lod_owner.json",
+        compression_report, folder / "import_surface_explicit_lods/capture.json")
+    require(imports == measured_imports,
+            "The final candidate import contract differs from the exact independent LOD-owner evidence")
     expected_imports = {path + ".import" for path in expected_glbs
                         if not ("/fleet/" in path and Path(path).stem in MESHY)}
     require(set(installed) == expected_glbs | expected_imports | GENERATED | {str(SPEC)},
@@ -222,18 +233,22 @@ def assemble(folders, output):
     require(set(near_vehicles) == MESHY, "Unexpected established near-hull catalogue")
     fit = {"revision": groups[0]["fit"]["revision"], "spec_sha256": digest(groups[0]["candidate"] / SPEC), "fits": {}}
     lod = {"schema_version": 1, "revision": "opened_hull_coherent_lods_r02", "families": {}}
-    imports = {"schema_version": 1, "revision": "closed_driver_surface_import_v1",
-               "source_contracts": [], "files": [],
-               "limits": "Merged exact selected primary-hull imports from three individually checked groups. Visual review, equipped parts, continuous animation, racing-camera integration and device performance remain separate."}
+    engines = {group["imports"]["engine"] for group in groups}
+    require(len(engines) == 1, "Selected hulls used different actual import engines")
+    imports = {"schema_version": 2, "revision": import_contract.REVISION,
+               "engine": next(iter(engines)), "source_contracts": [], "files": [],
+               "limits": "Merged exact selected primary-hull imports from three individually checked groups: uncompressed source-bound Float32 base surfaces and no internally generated index LODs. Each source contract retains its separate compression and LOD-owner comparison. Visual review, equipped parts, continuous animation, racing-camera integration and device performance remain separate."}
     copy_sources = {}
     for group, manifest in zip(groups, near_manifests):
         fit["fits"].update(group["fit"]["fits"])
         lod["families"].update(group["lod"]["families"])
         imports["files"].extend(group["imports"]["files"])
         imports["source_contracts"].append({"group": group["group"],
-            "sha256": digest(group["candidate"] / IMPORTS), "cause_status": group["imports"]["cause_status"],
-            "before_report_sha256": group["imports"]["before_report_sha256"],
-            "actual_report_sha256": group["imports"]["actual_report_sha256"]})
+            "sha256": digest(group["candidate"] / IMPORTS),
+            **{key: group["imports"][key] for key in (
+                "compression_before_report_sha256", "compression_after_report_sha256",
+                "compression_cause_status", "lod_owner_report_sha256",
+                "lod_owner_status", "capture_sha256")}})
         for vehicle in manifest["vehicles"]:
             if vehicle["id"] in GROUPS[group["group"]]:
                 near_vehicles[vehicle["id"]]["bytes"] = vehicle["bytes"]

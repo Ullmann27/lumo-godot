@@ -1,0 +1,311 @@
+{
+	"checks": 53,
+	"courses": [
+		{
+			"backwards_triangles": 0,
+			"fog_sky_affect": 0.0,
+			"id": "apex_lagune",
+			"road_triangles": 3534
+		},
+		{
+			"backwards_triangles": 0,
+			"fog_sky_affect": 0.0,
+			"id": "tiefenrausch",
+			"loop": {
+				"camera_views": [
+					{
+						"blocked_by": [],
+						"camera": "(1014.7, -74.08507, -820.0756)",
+						"lane": -7.5,
+						"ring_degrees": 0.0,
+						"u": 0.0
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1021.195, -74.0853, -823.8258)",
+						"lane": 0.0,
+						"ring_degrees": 0.0,
+						"u": 0.0
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1027.69, -74.08553, -827.576)",
+						"lane": 7.5,
+						"ring_degrees": 0.0,
+						"u": 0.0
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1015.145, -74.50834, -898.5428)",
+						"lane": -7.5,
+						"ring_degrees": 0.0,
+						"u": 0.125
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1022.316, -74.45348, -896.3451)",
+						"lane": 0.0,
+						"ring_degrees": 0.0,
+						"u": 0.125
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1029.486, -74.39863, -894.1473)",
+						"lane": 7.5,
+						"ring_degrees": 0.0,
+						"u": 0.125
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1028.336, -74.47311, -966.4397)",
+						"lane": -7.5,
+						"ring_degrees": 0.0,
+						"u": 0.25
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1034.835, -74.47299, -970.182)",
+						"lane": 0.0,
+						"ring_degrees": 0.0,
+						"u": 0.25
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1041.335, -74.47288, -973.9243)",
+						"lane": 7.5,
+						"ring_degrees": 0.0,
+						"u": 0.25
+					},
+					{
+						"blocked_by": [],
+						"camera": "(992.6091, -51.1786, -1028.772)",
+						"lane": -7.5,
+						"ring_degrees": 45.0,
+						"u": 0.3125
+					},
+					{
+						"blocked_by": [],
+						"camera": "(999.1335, -51.23674, -1032.471)",
+						"lane": 0.0,
+						"ring_degrees": 45.0,
+						"u": 0.3125
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1005.658, -51.29488, -1036.169)",
+						"lane": 7.5,
+						"ring_degrees": 45.0,
+						"u": 0.3125
+					},
+					{
+						"blocked_by": [],
+						"camera": "(976.8027, 15.24332, -1059.538)",
+						"lane": -7.5,
+						"ring_degrees": 90.0,
+						"u": 0.375
+					},
+					{
+						"blocked_by": [],
+						"camera": "(983.2991, 14.96245, -1063.276)",
+						"lane": 0.0,
+						"ring_degrees": 90.0,
+						"u": 0.375
+					},
+					{
+						"blocked_by": [],
+						"camera": "(989.7954, 14.68157, -1067.013)",
+						"lane": 7.5,
+						"ring_degrees": 90.0,
+						"u": 0.375
+					},
+					{
+						"blocked_by": [],
+						"camera": "(991.1312, 85.47411, -1042.574)",
+						"lane": -7.5,
+						"ring_degrees": 135.0,
+						"u": 0.4375
+					},
+					{
+						"blocked_by": [],
+						"camera": "(997.441, 85.12104, -1046.613)",
+						"lane": 0.0,
+						"ring_degrees": 135.0,
+						"u": 0.4375
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1003.751, 84.76797, -1050.652)",
+						"lane": 7.5,
+						"ring_degrees": 135.0,
+						"u": 0.4375
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1028.365, 118.5772, -989.3205)",
+						"lane": -7.5,
+						"ring_degrees": 180.0,
+						"u": 0.5
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1034.547, 118.5841, -993.567)",
+						"lane": 0.0,
+						"ring_degrees": 180.0,
+						"u": 0.5
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1040.729, 118.591, -997.8135)",
+						"lane": 7.5,
+						"ring_degrees": 180.0,
+						"u": 0.5
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1067.696, 95.01626, -932.7559)",
+						"lane": -7.5,
+						"ring_degrees": 225.0,
+						"u": 0.5625
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1074.0, 95.37364, -936.8024)",
+						"lane": 0.0,
+						"ring_degrees": 225.0,
+						"u": 0.5625
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1080.305, 95.73103, -940.8489)",
+						"lane": 7.5,
+						"ring_degrees": 225.0,
+						"u": 0.5625
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1087.337, 29.06702, -907.3535)",
+						"lane": -7.5,
+						"ring_degrees": 270.0,
+						"u": 0.625
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1093.834, 29.36062, -911.088)",
+						"lane": 0.0,
+						"ring_degrees": 270.0,
+						"u": 0.625
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1100.332, 29.65422, -914.8226)",
+						"lane": 7.5,
+						"ring_degrees": 270.0,
+						"u": 0.625
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1076.553, -41.17224, -930.1889)",
+						"lane": -7.5,
+						"ring_degrees": 315.0,
+						"u": 0.6875
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1083.077, -41.11328, -933.8887)",
+						"lane": 0.0,
+						"ring_degrees": 315.0,
+						"u": 0.6875
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1089.601, -41.05432, -937.5884)",
+						"lane": 7.5,
+						"ring_degrees": 315.0,
+						"u": 0.6875
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1043.181, -74.60975, -988.7583)",
+						"lane": -7.5,
+						"ring_degrees": 360.0,
+						"u": 0.75
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1049.673, -74.60962, -992.5153)",
+						"lane": 0.0,
+						"ring_degrees": 360.0,
+						"u": 0.75
+					},
+					{
+						"blocked_by": [],
+						"camera": "(1056.164, -74.60949, -996.2722)",
+						"lane": 7.5,
+						"ring_degrees": 360.0,
+						"u": 0.75
+					},
+					{
+						"blocked_by": [],
+						"camera": "(945.3441, -74.53156, -1060.475)",
+						"lane": -7.5,
+						"ring_degrees": 360.0,
+						"u": 0.875
+					},
+					{
+						"blocked_by": [],
+						"camera": "(948.4138, -74.52277, -1067.318)",
+						"lane": 0.0,
+						"ring_degrees": 360.0,
+						"u": 0.875
+					},
+					{
+						"blocked_by": [],
+						"camera": "(951.4835, -74.51398, -1074.161)",
+						"lane": 7.5,
+						"ring_degrees": 360.0,
+						"u": 0.875
+					},
+					{
+						"blocked_by": [],
+						"camera": "(834.7536, -74.49892, -1131.752)",
+						"lane": -7.5,
+						"ring_degrees": 360.0,
+						"u": 1.0
+					},
+					{
+						"blocked_by": [],
+						"camera": "(841.2486, -74.5, -1135.503)",
+						"lane": 0.0,
+						"ring_degrees": 360.0,
+						"u": 1.0
+					},
+					{
+						"blocked_by": [],
+						"camera": "(847.7436, -74.50108, -1139.253)",
+						"lane": 7.5,
+						"ring_degrees": 360.0,
+						"u": 1.0
+					}
+				],
+				"chamber": {
+					"begin": 2480.75244100861,
+					"clearance_m": 65.0,
+					"end": 2840.75244100861,
+					"half": 274.355794525147,
+					"height": 345.414942252623,
+					"max_height": 202.805725097656,
+					"max_lateral": 122.00373840332
+				},
+				"physical_shell_triangles": 7507
+			},
+			"road_triangles": 5688
+		}
+	],
+	"device_measurement": false,
+	"engine": "4.6.3-stable (official)",
+	"failures": [],
+	"passed": true,
+	"played_lap": false,
+	"status": "ACTUAL_WORLD_MESH_AND_CAMERA_GEOMETRY_ONLY",
+	"visual_acceptance": false
+}

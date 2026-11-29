@@ -1,0 +1,954 @@
+{
+	"checks": 46,
+	"device_performance_measured": false,
+	"engine": {
+		"build": "official",
+		"hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+		"hex": 263683,
+		"major": 4,
+		"minor": 6,
+		"patch": 3,
+		"status": "stable",
+		"string": "4.6.3-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"initial_profile": "high",
+	"memory_leak_fixed_proven": false,
+	"memory_reduction_proven": false,
+	"memory_samples": [
+		{
+			"label": "before_game",
+			"node_count": 23,
+			"orphan_node_count": 0,
+			"process_memory": {
+				"VmHWM_bytes": 117919744,
+				"VmRSS_bytes": 117919744,
+				"available": true
+			},
+			"resource_count": 36,
+			"static_memory_bytes": 26796545,
+			"static_memory_peak_bytes": 37964708,
+			"wall_ticks_usec": 310012
+		},
+		{
+			"label": "initial_world_settled",
+			"node_count": 3369,
+			"orphan_node_count": 0,
+			"process_memory": {
+				"VmHWM_bytes": 638881792,
+				"VmRSS_bytes": 638881792,
+				"available": true
+			},
+			"resource_count": 1631,
+			"static_memory_bytes": 404209074,
+			"static_memory_peak_bytes": 450536048,
+			"wall_ticks_usec": 6126439
+		},
+		{
+			"label": "restart:before",
+			"node_count": 3369,
+			"orphan_node_count": 0,
+			"process_memory": {
+				"VmHWM_bytes": 638881792,
+				"VmRSS_bytes": 638881792,
+				"available": true
+			},
+			"resource_count": 1631,
+			"static_memory_bytes": 404211586,
+			"static_memory_peak_bytes": 450536048,
+			"wall_ticks_usec": 6126586
+		},
+		{
+			"label": "restart:new_root_entry",
+			"node_count": 103,
+			"orphan_node_count": 0,
+			"process_memory": {
+				"VmHWM_bytes": 638885888,
+				"VmRSS_bytes": 638885888,
+				"available": true
+			},
+			"resource_count": 1630,
+			"static_memory_bytes": 361016799,
+			"static_memory_peak_bytes": 450536048,
+			"wall_ticks_usec": 6141282
+		},
+		{
+			"label": "restart:returned",
+			"node_count": 3369,
+			"orphan_node_count": 0,
+			"process_memory": {
+				"VmHWM_bytes": 638885888,
+				"VmRSS_bytes": 638885888,
+				"available": true
+			},
+			"resource_count": 1631,
+			"static_memory_bytes": 402962938,
+			"static_memory_peak_bytes": 450536048,
+			"wall_ticks_usec": 7446825
+		},
+		{
+			"label": "restart:frame_1",
+			"node_count": 3369,
+			"orphan_node_count": 0,
+			"process_memory": {
+				"VmHWM_bytes": 638885888,
+				"VmRSS_bytes": 638885888,
+				"available": true
+			},
+			"resource_count": 1631,
+			"static_memory_bytes": 404235742,
+			"static_memory_peak_bytes": 450536048,
+			"wall_ticks_usec": 7504769
+		},
+		{
+			"label": "restart:frame_2",
+			"node_count": 3369,
+			"orphan_node_count": 0,
+			"process_memory": {
+				"VmHWM_bytes": 638885888,
+				"VmRSS_bytes": 638885888,
+				"available": true
+			},
+			"resource_count": 1631,
+			"static_memory_bytes": 404238978,
+			"static_memory_peak_bytes": 450536048,
+			"wall_ticks_usec": 7505762
+		},
+		{
+			"label": "graphics:before",
+			"node_count": 3386,
+			"orphan_node_count": 0,
+			"process_memory": {
+				"VmHWM_bytes": 638885888,
+				"VmRSS_bytes": 638885888,
+				"available": true
+			},
+			"resource_count": 1631,
+			"static_memory_bytes": 405213118,
+			"static_memory_peak_bytes": 450536048,
+			"wall_ticks_usec": 7523119
+		},
+		{
+			"label": "graphics:new_root_entry",
+			"node_count": 120,
+			"orphan_node_count": 0,
+			"process_memory": {
+				"VmHWM_bytes": 638885888,
+				"VmRSS_bytes": 638885888,
+				"available": true
+			},
+			"resource_count": 1630,
+			"static_memory_bytes": 362026023,
+			"static_memory_peak_bytes": 450536048,
+			"wall_ticks_usec": 7540369
+		},
+		{
+			"label": "graphics:returned",
+			"node_count": 3359,
+			"orphan_node_count": 17,
+			"process_memory": {
+				"VmHWM_bytes": 638885888,
+				"VmRSS_bytes": 638885888,
+				"available": true
+			},
+			"resource_count": 1731,
+			"static_memory_bytes": 425592082,
+			"static_memory_peak_bytes": 450536048,
+			"wall_ticks_usec": 8956679
+		},
+		{
+			"label": "graphics:frame_1",
+			"node_count": 3359,
+			"orphan_node_count": 0,
+			"process_memory": {
+				"VmHWM_bytes": 638885888,
+				"VmRSS_bytes": 638885888,
+				"available": true
+			},
+			"resource_count": 1731,
+			"static_memory_bytes": 426467566,
+			"static_memory_peak_bytes": 450536048,
+			"wall_ticks_usec": 9061466
+		},
+		{
+			"label": "graphics:frame_2",
+			"node_count": 3359,
+			"orphan_node_count": 0,
+			"process_memory": {
+				"VmHWM_bytes": 638885888,
+				"VmRSS_bytes": 638885888,
+				"available": true
+			},
+			"resource_count": 1731,
+			"static_memory_bytes": 426470886,
+			"static_memory_peak_bytes": 450536048,
+			"wall_ticks_usec": 9062001
+		},
+		{
+			"label": "after_game_release",
+			"node_count": 23,
+			"orphan_node_count": 0,
+			"process_memory": {
+				"VmHWM_bytes": 638885888,
+				"VmRSS_bytes": 638885888,
+				"available": true
+			},
+			"resource_count": 1722,
+			"static_memory_bytes": 378121946,
+			"static_memory_peak_bytes": 450536048,
+			"wall_ticks_usec": 9094704
+		}
+	],
+	"passed": true,
+	"rendering_method": "forward_plus",
+	"replacement_profile": "medium",
+	"schema": 1,
+	"scope": "Actual production-owner initial race, synchronous restart and graphics rebuild; physics ticking disabled to isolate lifetime.",
+	"source_sha256": {
+		"project.godot": "fdc11ca39b57bf970b0ddd9d412fb42e6cca7628153054246a243ba3bf7ffced",
+		"scripts/games/kart_audio.gd": "f9246c7a9904c1a6066889f3e32b23c5a02446e840328a594cba41fca1aa2d31",
+		"scripts/games/kart_fx/kart_drive_fx.gd": "d4caffd2f63c1d1297df4dcc43718b8de818fcdc4552f88dcfc9fa2cc95b11d4",
+		"scripts/games/kart_island.gd": "5cfc7d5c421c6516dbc66d45869c241f5c55b67152dfb2a3433c970d8e0317b8",
+		"scripts/tests/kart_race_world_lifetime_regression.gd": "5714e70556fe5c9de3feb473f7ddce80dc72d991e859afc951f817755ef8851c"
+	},
+	"track": "apex_lagune",
+	"transitions": [
+		{
+			"after_first_process_frame": {
+				"label": "restart:frame_1",
+				"node_count": 3369,
+				"orphan_node_count": 0,
+				"process_memory": {
+					"VmHWM_bytes": 638885888,
+					"VmRSS_bytes": 638885888,
+					"available": true
+				},
+				"resource_count": 1631,
+				"static_memory_bytes": 404235742,
+				"static_memory_peak_bytes": 450536048,
+				"wall_ticks_usec": 7504769
+			},
+			"after_second_process_frame": {
+				"label": "restart:frame_2",
+				"node_count": 3369,
+				"orphan_node_count": 0,
+				"process_memory": {
+					"VmHWM_bytes": 638885888,
+					"VmRSS_bytes": 638885888,
+					"available": true
+				},
+				"resource_count": 1631,
+				"static_memory_bytes": 404238978,
+				"static_memory_peak_bytes": 450536048,
+				"wall_ticks_usec": 7505762
+			},
+			"audio_unbound_during_fx_exit": true,
+			"basis_column_delta_max": 0.0,
+			"before": {
+				"label": "restart:before",
+				"node_count": 3369,
+				"orphan_node_count": 0,
+				"process_memory": {
+					"VmHWM_bytes": 638881792,
+					"VmRSS_bytes": 638881792,
+					"available": true
+				},
+				"resource_count": 1631,
+				"static_memory_bytes": 404211586,
+				"static_memory_peak_bytes": 450536048,
+				"wall_ticks_usec": 6126586
+			},
+			"caller_state": {
+
+			},
+			"camera_valid_during_fx_exit": true,
+			"darkride_unbound_during_fx_exit": true,
+			"fx_exit_seen": true,
+			"hud_camera_unbound_during_fx_exit": true,
+			"name": "restart",
+			"new_root_entry_count": 1,
+			"new_root_entry_memory": {
+				"label": "restart:new_root_entry",
+				"node_count": 103,
+				"orphan_node_count": 0,
+				"process_memory": {
+					"VmHWM_bytes": 638885888,
+					"VmRSS_bytes": 638885888,
+					"available": true
+				},
+				"resource_count": 1630,
+				"static_memory_bytes": 361016799,
+				"static_memory_peak_bytes": 450536048,
+				"wall_ticks_usec": 6141282
+			},
+			"old_camera_alive_at_new_entry": false,
+			"old_camera_id": 487009036082,
+			"old_player_alive_at_new_entry": false,
+			"old_player_id": 339151428989,
+			"old_root_alive_at_new_entry": false,
+			"old_root_id": 241742906885,
+			"player_origin_delta_metres": 0.0,
+			"player_valid_during_fx_exit": true,
+			"pose_after": {
+				"airborne": false,
+				"app_graphics_choice": "high",
+				"countdown": 3.5,
+				"distance": 0.0,
+				"drive_fx_pitch": 0.0,
+				"drive_fx_roll": 0.0,
+				"drive_fx_tilt_applied": false,
+				"grid_from_count": 6,
+				"grid_to_count": 6,
+				"heading": -1.57090989044289,
+				"lane": 0.0,
+				"loop_active": false,
+				"paused": false,
+				"player_global_transform": {
+					"basis_columns": [
+						[
+							-0.0223863124847412,
+							-0.0122989770025015,
+							0.999673843383789
+						],
+						[
+							-0.000275347381830215,
+							0.99992436170578,
+							0.0122958943247795
+						],
+						[
+							-0.999749422073364,
+							0.000000000931322574615479,
+							-0.0223879814147949
+						]
+					],
+					"origin": [
+						-8.99948501586914,
+						8.06999969482422,
+						-0.0711465030908585
+					]
+				},
+				"player_grid_target": {
+					"basis_columns": [
+						[
+							-0.00011356364848325,
+							-0.0000772232815506868,
+							1.0
+						],
+						[
+							-0.00000000876975736474606,
+							1.0,
+							0.0000772232815506868
+						],
+						[
+							-1.0,
+							0.0,
+							-0.00011356364848325
+						]
+					],
+					"origin": [
+						-0.000000000306941499994551,
+						8.06999969482422,
+						0.00000270281475422962
+					]
+				},
+				"player_local_transform": {
+					"basis_columns": [
+						[
+							-0.0223863124847412,
+							-0.0122989770025015,
+							0.999673843383789
+						],
+						[
+							-0.000275347381830215,
+							0.99992436170578,
+							0.0122958943247795
+						],
+						[
+							-0.999749422073364,
+							0.000000000931322574615479,
+							-0.0223879814147949
+						]
+					],
+					"origin": [
+						-8.99948501586914,
+						8.06999969482422,
+						-0.0711465030908585
+					]
+				},
+				"preview_left": 5.0,
+				"racing": false,
+				"result_id": "standalone-1795996423708-6126925",
+				"speed": 0.0,
+				"world_profile": "high"
+			},
+			"pose_before": {
+				"airborne": false,
+				"app_graphics_choice": "high",
+				"countdown": 3.5,
+				"distance": 0.0,
+				"drive_fx_pitch": 0.0,
+				"drive_fx_roll": 0.0,
+				"drive_fx_tilt_applied": false,
+				"grid_from_count": 6,
+				"grid_to_count": 6,
+				"heading": -1.57090989044289,
+				"lane": 0.0,
+				"loop_active": false,
+				"paused": false,
+				"player_global_transform": {
+					"basis_columns": [
+						[
+							-0.0223863124847412,
+							-0.0122989770025015,
+							0.999673843383789
+						],
+						[
+							-0.000275347381830215,
+							0.99992436170578,
+							0.0122958943247795
+						],
+						[
+							-0.999749422073364,
+							0.000000000931322574615479,
+							-0.0223879814147949
+						]
+					],
+					"origin": [
+						-8.99948501586914,
+						8.06999969482422,
+						-0.0711465030908585
+					]
+				},
+				"player_grid_target": {
+					"basis_columns": [
+						[
+							-0.00011356364848325,
+							-0.0000772232815506868,
+							1.0
+						],
+						[
+							-0.00000000876975736474606,
+							1.0,
+							0.0000772232815506868
+						],
+						[
+							-1.0,
+							0.0,
+							-0.00011356364848325
+						]
+					],
+					"origin": [
+						-0.000000000306941499994551,
+						8.06999969482422,
+						0.00000270281475422962
+					]
+				},
+				"player_local_transform": {
+					"basis_columns": [
+						[
+							-0.0223863124847412,
+							-0.0122989770025015,
+							0.999673843383789
+						],
+						[
+							-0.000275347381830215,
+							0.99992436170578,
+							0.0122958943247795
+						],
+						[
+							-0.999749422073364,
+							0.000000000931322574615479,
+							-0.0223879814147949
+						]
+					],
+					"origin": [
+						-8.99948501586914,
+						8.06999969482422,
+						-0.0711465030908585
+					]
+				},
+				"preview_left": 5.0,
+				"racing": false,
+				"result_id": "standalone-1795996421068-3487090",
+				"speed": 0.0,
+				"world_profile": "high"
+			},
+			"returned_memory": {
+				"label": "restart:returned",
+				"node_count": 3369,
+				"orphan_node_count": 0,
+				"process_memory": {
+					"VmHWM_bytes": 638885888,
+					"VmRSS_bytes": 638885888,
+					"available": true
+				},
+				"resource_count": 1631,
+				"static_memory_bytes": 402962938,
+				"static_memory_peak_bytes": 450536048,
+				"wall_ticks_usec": 7446825
+			},
+			"synchronous_wall_usec": 1320038
+		},
+		{
+			"after_first_process_frame": {
+				"label": "graphics:frame_1",
+				"node_count": 3359,
+				"orphan_node_count": 0,
+				"process_memory": {
+					"VmHWM_bytes": 638885888,
+					"VmRSS_bytes": 638885888,
+					"available": true
+				},
+				"resource_count": 1731,
+				"static_memory_bytes": 426467566,
+				"static_memory_peak_bytes": 450536048,
+				"wall_ticks_usec": 9061466
+			},
+			"after_second_process_frame": {
+				"label": "graphics:frame_2",
+				"node_count": 3359,
+				"orphan_node_count": 0,
+				"process_memory": {
+					"VmHWM_bytes": 638885888,
+					"VmRSS_bytes": 638885888,
+					"available": true
+				},
+				"resource_count": 1731,
+				"static_memory_bytes": 426470886,
+				"static_memory_peak_bytes": 450536048,
+				"wall_ticks_usec": 9062001
+			},
+			"audio_unbound_during_fx_exit": true,
+			"basis_column_delta_max": 0.0,
+			"before": {
+				"label": "graphics:before",
+				"node_count": 3386,
+				"orphan_node_count": 0,
+				"process_memory": {
+					"VmHWM_bytes": 638885888,
+					"VmRSS_bytes": 638885888,
+					"available": true
+				},
+				"resource_count": 1631,
+				"static_memory_bytes": 405213118,
+				"static_memory_peak_bytes": 450536048,
+				"wall_ticks_usec": 7523119
+			},
+			"caller_state": {
+				"after_pause": {
+					"airborne": false,
+					"app_graphics_choice": "high",
+					"countdown": 3.5,
+					"distance": 0.0,
+					"drive_fx_pitch": 0.0,
+					"drive_fx_roll": 0.0,
+					"drive_fx_tilt_applied": false,
+					"grid_from_count": 0,
+					"grid_to_count": 6,
+					"heading": -1.57090989044289,
+					"lane": 0.0,
+					"loop_active": false,
+					"paused": true,
+					"player_global_transform": {
+						"basis_columns": [
+							[
+								-0.00011356364848325,
+								-0.0000772232815506868,
+								1.0
+							],
+							[
+								-0.00000000876975736474606,
+								1.0,
+								0.0000772232815506868
+							],
+							[
+								-1.0,
+								0.0,
+								-0.00011356364848325
+							]
+						],
+						"origin": [
+							-0.000000000306941499994551,
+							8.06999969482422,
+							0.00000270281475422962
+						]
+					},
+					"player_grid_target": {
+						"basis_columns": [
+							[
+								-0.00011356364848325,
+								-0.0000772232815506868,
+								1.0
+							],
+							[
+								-0.00000000876975736474606,
+								1.0,
+								0.0000772232815506868
+							],
+							[
+								-1.0,
+								0.0,
+								-0.00011356364848325
+							]
+						],
+						"origin": [
+							-0.000000000306941499994551,
+							8.06999969482422,
+							0.00000270281475422962
+						]
+					},
+					"player_local_transform": {
+						"basis_columns": [
+							[
+								-0.00011356364848325,
+								-0.0000772232815506868,
+								1.0
+							],
+							[
+								-0.00000000876975736474606,
+								1.0,
+								0.0000772232815506868
+							],
+							[
+								-1.0,
+								0.0,
+								-0.00011356364848325
+							]
+						],
+						"origin": [
+							-0.000000000306941499994551,
+							8.06999969482422,
+							0.00000270281475422962
+						]
+					},
+					"preview_left": 0.0,
+					"racing": false,
+					"result_id": "standalone-1795996423708-6126925",
+					"speed": 0.0,
+					"world_profile": "high"
+				},
+				"before_pause": {
+					"airborne": false,
+					"app_graphics_choice": "high",
+					"countdown": 3.5,
+					"distance": 0.0,
+					"drive_fx_pitch": 0.0,
+					"drive_fx_roll": 0.0,
+					"drive_fx_tilt_applied": false,
+					"grid_from_count": 6,
+					"grid_to_count": 6,
+					"heading": -1.57090989044289,
+					"lane": 0.0,
+					"loop_active": false,
+					"paused": false,
+					"player_global_transform": {
+						"basis_columns": [
+							[
+								-0.0223863124847412,
+								-0.0122989770025015,
+								0.999673843383789
+							],
+							[
+								-0.000275347381830215,
+								0.99992436170578,
+								0.0122958943247795
+							],
+							[
+								-0.999749422073364,
+								0.000000000931322574615479,
+								-0.0223879814147949
+							]
+						],
+						"origin": [
+							-8.99948501586914,
+							8.06999969482422,
+							-0.0711465030908585
+						]
+					},
+					"player_grid_target": {
+						"basis_columns": [
+							[
+								-0.00011356364848325,
+								-0.0000772232815506868,
+								1.0
+							],
+							[
+								-0.00000000876975736474606,
+								1.0,
+								0.0000772232815506868
+							],
+							[
+								-1.0,
+								0.0,
+								-0.00011356364848325
+							]
+						],
+						"origin": [
+							-0.000000000306941499994551,
+							8.06999969482422,
+							0.00000270281475422962
+						]
+					},
+					"player_local_transform": {
+						"basis_columns": [
+							[
+								-0.0223863124847412,
+								-0.0122989770025015,
+								0.999673843383789
+							],
+							[
+								-0.000275347381830215,
+								0.99992436170578,
+								0.0122958943247795
+							],
+							[
+								-0.999749422073364,
+								0.000000000931322574615479,
+								-0.0223879814147949
+							]
+						],
+						"origin": [
+							-8.99948501586914,
+							8.06999969482422,
+							-0.0711465030908585
+						]
+					},
+					"preview_left": 5.0,
+					"racing": false,
+					"result_id": "standalone-1795996423708-6126925",
+					"speed": 0.0,
+					"world_profile": "high"
+				}
+			},
+			"camera_valid_during_fx_exit": true,
+			"darkride_unbound_during_fx_exit": true,
+			"fx_exit_seen": true,
+			"hud_camera_unbound_during_fx_exit": true,
+			"name": "graphics",
+			"new_root_entry_count": 1,
+			"new_root_entry_memory": {
+				"label": "graphics:new_root_entry",
+				"node_count": 120,
+				"orphan_node_count": 0,
+				"process_memory": {
+					"VmHWM_bytes": 638885888,
+					"VmRSS_bytes": 638885888,
+					"available": true
+				},
+				"resource_count": 1630,
+				"static_memory_bytes": 362026023,
+				"static_memory_peak_bytes": 450536048,
+				"wall_ticks_usec": 7540369
+			},
+			"old_camera_alive_at_new_entry": false,
+			"old_camera_id": 705549051604,
+			"old_player_alive_at_new_entry": false,
+			"old_player_id": 582823714173,
+			"old_root_alive_at_new_entry": false,
+			"old_root_id": 503048046085,
+			"player_origin_delta_metres": 0.0,
+			"player_valid_during_fx_exit": true,
+			"pose_after": {
+				"airborne": false,
+				"app_graphics_choice": "medium",
+				"countdown": 3.5,
+				"distance": 0.0,
+				"drive_fx_pitch": 0.0,
+				"drive_fx_roll": 0.0,
+				"drive_fx_tilt_applied": false,
+				"grid_from_count": 0,
+				"grid_to_count": 6,
+				"heading": -1.57090989044289,
+				"lane": 0.0,
+				"loop_active": false,
+				"paused": true,
+				"player_global_transform": {
+					"basis_columns": [
+						[
+							-0.00011356364848325,
+							-0.0000772232815506868,
+							1.0
+						],
+						[
+							-0.00000000876975736474606,
+							1.0,
+							0.0000772232815506868
+						],
+						[
+							-1.0,
+							0.0,
+							-0.00011356364848325
+						]
+					],
+					"origin": [
+						-0.000000000306941499994551,
+						8.06999969482422,
+						0.00000270281475422962
+					]
+				},
+				"player_grid_target": {
+					"basis_columns": [
+						[
+							-0.00011356364848325,
+							-0.0000772232815506868,
+							1.0
+						],
+						[
+							-0.00000000876975736474606,
+							1.0,
+							0.0000772232815506868
+						],
+						[
+							-1.0,
+							0.0,
+							-0.00011356364848325
+						]
+					],
+					"origin": [
+						-0.000000000306941499994551,
+						8.06999969482422,
+						0.00000270281475422962
+					]
+				},
+				"player_local_transform": {
+					"basis_columns": [
+						[
+							-0.00011356364848325,
+							-0.0000772232815506868,
+							1.0
+						],
+						[
+							-0.00000000876975736474606,
+							1.0,
+							0.0000772232815506868
+						],
+						[
+							-1.0,
+							0.0,
+							-0.00011356364848325
+						]
+					],
+					"origin": [
+						-0.000000000306941499994551,
+						8.06999969482422,
+						0.00000270281475422962
+					]
+				},
+				"preview_left": 0.0,
+				"racing": false,
+				"result_id": "standalone-1795996423708-6126925",
+				"speed": 0.0,
+				"world_profile": "medium"
+			},
+			"pose_before": {
+				"airborne": false,
+				"app_graphics_choice": "high",
+				"countdown": 3.5,
+				"distance": 0.0,
+				"drive_fx_pitch": 0.0,
+				"drive_fx_roll": 0.0,
+				"drive_fx_tilt_applied": false,
+				"grid_from_count": 0,
+				"grid_to_count": 6,
+				"heading": -1.57090989044289,
+				"lane": 0.0,
+				"loop_active": false,
+				"paused": true,
+				"player_global_transform": {
+					"basis_columns": [
+						[
+							-0.00011356364848325,
+							-0.0000772232815506868,
+							1.0
+						],
+						[
+							-0.00000000876975736474606,
+							1.0,
+							0.0000772232815506868
+						],
+						[
+							-1.0,
+							0.0,
+							-0.00011356364848325
+						]
+					],
+					"origin": [
+						-0.000000000306941499994551,
+						8.06999969482422,
+						0.00000270281475422962
+					]
+				},
+				"player_grid_target": {
+					"basis_columns": [
+						[
+							-0.00011356364848325,
+							-0.0000772232815506868,
+							1.0
+						],
+						[
+							-0.00000000876975736474606,
+							1.0,
+							0.0000772232815506868
+						],
+						[
+							-1.0,
+							0.0,
+							-0.00011356364848325
+						]
+					],
+					"origin": [
+						-0.000000000306941499994551,
+						8.06999969482422,
+						0.00000270281475422962
+					]
+				},
+				"player_local_transform": {
+					"basis_columns": [
+						[
+							-0.00011356364848325,
+							-0.0000772232815506868,
+							1.0
+						],
+						[
+							-0.00000000876975736474606,
+							1.0,
+							0.0000772232815506868
+						],
+						[
+							-1.0,
+							0.0,
+							-0.00011356364848325
+						]
+					],
+					"origin": [
+						-0.000000000306941499994551,
+						8.06999969482422,
+						0.00000270281475422962
+					]
+				},
+				"preview_left": 0.0,
+				"racing": false,
+				"result_id": "standalone-1795996423708-6126925",
+				"speed": 0.0,
+				"world_profile": "high"
+			},
+			"returned_memory": {
+				"label": "graphics:returned",
+				"node_count": 3359,
+				"orphan_node_count": 17,
+				"process_memory": {
+					"VmHWM_bytes": 638885888,
+					"VmRSS_bytes": 638885888,
+					"available": true
+				},
+				"resource_count": 1731,
+				"static_memory_bytes": 425592082,
+				"static_memory_peak_bytes": 450536048,
+				"wall_ticks_usec": 8956679
+			},
+			"synchronous_wall_usec": 1433269
+		}
+	],
+	"visual_acceptance": false
+}

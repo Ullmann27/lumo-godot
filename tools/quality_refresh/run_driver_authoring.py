@@ -386,6 +386,85 @@ def inspect_surface_import_contract(args, output, stages, candidate, families, b
     return True, manifest
 
 
+
+def inspect_explicit_lod_contract(args, output, stages, candidate, compression_contract, blender_command):
+    """A separate follow-up: keep proven Float32 boundaries and only authored LODs."""
+    entries = compression_contract["files"]
+    if not entries or any(row["force_disable_compression"] is not True for row in entries):
+        raise ValueError("Every selected new hull needs its independently measured uncompressed import before LOD-owner control")
+    if any(row["generate_lods"] is not True for row in entries):
+        raise ValueError("This controlled comparison requires the unchanged automatic-LOD baseline")
+    assets = sorted("res://" + row["source_path"] for row in entries)
+    if len(set(assets)) != len(entries):
+        raise ValueError("Duplicate selected hull in the explicit LOD-owner control")
+    tools = ROOT / "tools/lumo_kart_art/review"
+    if not execute(output, stages, "explicit_lod_owner_regression",
+                   blender_command + [tools / "test_explicit_driver_lods.py"], 120):
+        return False, {}
+    if not execute(output, stages, "import_contract_transport_regression",
+                   [sys.executable, tools / "test_driver_import_contract.py"],
+                   60, "[DriverImportContractTests] PASS 8"):
+        return False, {}
+    before_dir = output / "import_surface_after"
+    compression_report = output / "import_surface_after.json"
+    if not compression_report.is_file():
+        before_dir = output / "import_surface_before"
+        compression_report = output / "import_surface_before.json"
+    probe = [sys.executable, ROOT / "tools/run_godot_probe.py"]
+    common = [args.godot, "--path", ROOT, "--single-threaded-scene", "--headless",
+              "--script", "res://scripts/tests/kart_import_surface_probe.gd", "--"]
+    if not execute(output, stages, "apply_explicit_authored_lod_ownership",
+                   probe + ["--timeout", "90", "--required", "[DriverImportSurface] PASS",
+                            "--log", output / "explicit-lod-control-probe.log", "--"] + common
+                   + ["--assets=" + ",".join(assets), "--disable-generated-lods",
+                      "--output=" + str(output / "explicit_lod_control")],
+                   120, "[DriverImportSurface] PASS"):
+        return False, {}
+    if not execute(output, stages, "reimport_only_changed_generated_lod_settings",
+                   [sys.executable, ROOT / "tools/quality_refresh/run_acceptance.py",
+                    "--godot", args.godot, "--output", output / "explicit-lod-import",
+                    "--import-project", "--timeout", "900"], 1000):
+        return False, {}
+    actual_dir = output / "import_surface_explicit_lods"
+    if not execute(output, stages, "capture_explicit_authored_lod_surfaces",
+                   probe + ["--timeout", "180", "--required", "[DriverImportSurface] PASS",
+                            "--log", output / "explicit-lod-surface-probe.log", "--"] + common
+                   + ["--assets=" + ",".join(assets), "--output=" + str(actual_dir)],
+                   210, "[DriverImportSurface] PASS"):
+        return False, {}
+    owner_report = output / "explicit_lod_owner.json"
+    if not execute(output, stages, "verify_exact_base_surfaces_without_internal_lods",
+                   blender_command + [tools / "verify_explicit_driver_lods.py", "--",
+                                      "--before-capture", before_dir, "--capture", actual_dir,
+                                      "--compression-report", compression_report,
+                                      "--source-root", ROOT, "--output", owner_report],
+                   300, "[DriverExplicitLOD] PASS"):
+        return False, {}
+    preserved = output / "compression_surface_import_contract.json"
+    json_file(preserved, compression_contract)
+    contract_path = output / "surface_import_contract.json"
+    if not execute(output, stages, "bind_exact_explicit_lod_import_contract",
+                   [sys.executable, tools / "build_driver_import_contract.py",
+                    "--source-root", ROOT, "--owner-report", owner_report,
+                    "--compression-report", compression_report,
+                    "--surface-capture", actual_dir / "capture.json", "--output", contract_path],
+                   60, "[DriverImportContract] PASS"):
+        return False, {}
+    manifest = json.loads(contract_path.read_text())
+    for row in manifest["files"]:
+        relative = Path(row["path"])
+        source = ROOT / relative
+        if sha256(source) != row["sha256"] or source.stat().st_size != row["bytes"]:
+            raise ValueError("Controlled import changed before candidate packaging")
+        target = candidate / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    relative = Path("assets/kart/production/tail_passage/surface_imports.json")
+    json_file(candidate / relative, manifest)
+    json_file(ROOT / relative, manifest)
+    return True, manifest
+
+
 def run_review(args):
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -516,8 +595,13 @@ def run_review(args):
                              "--import-project", "--timeout", "900"], 1000)
         if not import_ok:
             return False
-        surface_import_ok, surface_contract = inspect_surface_import_contract(
+        compression_ok, compression_contract = inspect_surface_import_contract(
             args, output, stages, candidate, lod_build["families"], b)
+        if not compression_ok:
+            return False
+        report["compression_only_import_contract"] = compression_contract
+        surface_import_ok, surface_contract = inspect_explicit_lod_contract(
+            args, output, stages, candidate, compression_contract, b)
         if not surface_import_ok:
             return False
         report["surface_import_contract"] = surface_contract
@@ -601,6 +685,10 @@ def run_review(args):
                 ROOT / "tools/lumo_kart_art/review/verify_tail_fleet.py",
                 ROOT / "tools/lumo_kart_art/review/verify_imported_driver_surfaces.py",
                 ROOT / "tools/lumo_kart_art/review/test_imported_driver_surfaces.py",
+                ROOT / "tools/lumo_kart_art/review/verify_explicit_driver_lods.py",
+                ROOT / "tools/lumo_kart_art/review/test_explicit_driver_lods.py",
+                ROOT / "tools/lumo_kart_art/review/build_driver_import_contract.py",
+                ROOT / "tools/lumo_kart_art/review/test_driver_import_contract.py",
                 ROOT / "scripts/tests/kart_import_surface_probe.gd",
                 ROOT / "scripts/games/kart_production_vehicle.gd",
                 ROOT / "scripts/games/kart_production_lumo_seat.gd",
