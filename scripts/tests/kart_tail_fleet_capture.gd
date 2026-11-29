@@ -204,10 +204,26 @@ func _run() -> void:
 			for level: int in selected_lods:
 				_capture(kart, design, phase, level)
 		kart.free()
+	var expected_samples: int = selected_designs.size() * selected_phases.size() * selected_lods.size()
+	if expected_samples == 0 or samples.size() != expected_samples:
+		failures.append("Incomplete pose matrix: expected %d, captured %d" % [expected_samples, samples.size()])
+	var code_hashes := {}
+	for path: String in [
+		"res://scripts/games/kart_production_lumo_seat.gd",
+		"res://scripts/games/kart_lumo_tail_motion.gd",
+		"res://scripts/games/kart_vehicle.gd",
+		"res://scripts/games/kart_production_vehicle.gd",
+		"res://scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+		"res://scripts/characters/lumo/lumo_rigged_actor.gd",
+		"res://scripts/tests/helpers/kart_driver_skin_probe.gd",
+		"res://scripts/tests/kart_tail_fleet_capture.gd"
+	]:
+		code_hashes[path] = FileAccess.get_sha256(path)
 	var output := FileAccess.open(output_directory + "/captures.json", FileAccess.WRITE)
 	output.store_string(JSON.stringify({"status": "PASS" if failures.is_empty() else "FAIL", "failures": failures,
 		"engine": Engine.get_version_info().string, "scope": "Actual current visible runtime vehicle surfaces and evaluated Original-Lumo skin; geometric validation is a separate Blender BVH stage.",
 		"designs": selected_designs, "phases": selected_phases, "lods": selected_lods, "samples": samples,
+		"expected_samples": expected_samples, "code_sha256": code_hashes,
 		"topology": topology, "asset_sha256": asset_hashes, "vehicle_geometries": vehicle_geometries,
 		"seat_sha256": FileAccess.get_sha256("res://scripts/games/kart_production_lumo_seat.gd"),
 		"vehicle_sha256": FileAccess.get_sha256("res://scripts/games/kart_vehicle.gd")}, "\t"))

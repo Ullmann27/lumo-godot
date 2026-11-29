@@ -52,7 +52,12 @@ def bounds_overlap(a, b, margin=EPSILON):
 
 
 def components(points, faces):
-    """Weld split render vertices, then classify edge-connected closed shells."""
+    """Recover shells through two-face edges, then check each shell's edges.
+
+    Render UV/normal seams are welded geometrically. Separate closed panels
+    may touch at a four-face edge; that edge must not merge their interiors.
+    An open or internally non-manifold connected shell remains rejected.
+    """
     unique = {}
     welded = []
     for point in points:
@@ -78,15 +83,15 @@ def components(points, faces):
         for a, b in zip(ids, ids[1:] + ids[:1]):
             edges[tuple(sorted((a, b)))].append(index)
     for linked in edges.values():
-        for index in linked[1:]:
-            parent[root(index)] = root(linked[0])
+        if len(linked) == 2:
+            parent[root(linked[1])] = root(linked[0])
     groups = defaultdict(list)
     for index in valid:
         groups[root(index)].append(index)
     bad_groups = set()
     for linked in edges.values():
-        if len(linked) != 2:
-            bad_groups.add(root(linked[0]))
+        local_counts = Counter(root(index) for index in linked)
+        bad_groups.update(group for group, count in local_counts.items() if count != 2)
     return [{"faces": [faces[index] for index in indices], "closed": group not in bad_groups,
              "vertices": sorted({v for index in indices for v in faces[index]})}
             for group, indices in groups.items()]

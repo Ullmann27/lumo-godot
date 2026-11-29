@@ -44,4 +44,18 @@ transformed = gate.transformed(points, [0, 2, 0, -3, 0, 0, 0, 0, 4, 8, -5, 2])
 transformed_tree = BVHTree.FromPolygons(transformed, faces, all_triangles=True)
 assert gate.strictly_inside(Vector((8, -5, 2)), transformed_tree, gate.point_bounds(transformed))
 assert not gate.strictly_inside(Vector((8, -5, 7)), transformed_tree, gate.point_bounds(transformed))
-print("[TailFleetGeometryGate] PASS 13 checks: surfaces, containment, open/nonmanifold art, split render vertices, transforms")
+
+# Closed thin panels can touch at one geometric edge without sharing volume.
+# Joining all four faces would suppress the interior test for both panels.
+touching_points = points + [point + Vector((2, 2, 0)) for point in points]
+touching_faces = faces + [tuple(index + len(points) for index in face) for face in faces]
+touching_shells = gate.components(touching_points, touching_faces)
+assert len(touching_shells) == 2 and all(shell["closed"] for shell in touching_shells)
+for center in (Vector((0, 0, 0)), Vector((2, 2, 0))):
+    containing = 0
+    for shell in touching_shells:
+        tree = BVHTree.FromPolygons(touching_points, shell["faces"], all_triangles=True)
+        shell_bounds = gate.point_bounds([touching_points[i] for i in shell["vertices"]])
+        containing += gate.strictly_inside(center, tree, shell_bounds)
+    assert containing == 1, "Each touching closed panel must retain its containment check"
+print("[TailFleetGeometryGate] PASS 16 checks: surfaces, containment, open/nonmanifold art, split render vertices, touching closed panels, transforms")

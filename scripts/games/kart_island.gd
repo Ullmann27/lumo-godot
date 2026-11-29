@@ -2928,7 +2928,10 @@ func _constrain_tunnel_motion(previous_position: Vector3) -> void:
 	if not bool(contact.collided):
 		return
 	var normal: Vector3 = contact.normal
+	var impact: float = maxf(0.0, -physical_velocity.dot(normal))
 	physical_velocity = physical_velocity.slide(normal)
+	if str(contact.get("kind", "")) == "harbor_island" and is_instance_valid(reference_runtime):
+		reference_runtime.harbor_contact(self, impact)
 	if vertical_speed > 0.0 and normal.y < -0.25:
 		vertical_speed = 0.0
 
@@ -5670,8 +5673,13 @@ func _restore_session() -> bool:
 	if saved_distance < 0 or not is_finite(saved_distance):
 		return false
 	var saved_track: String = str(config.get_value("race", "track_id", ""))
-	var reference_courses = preload("res://scripts/games/kart_reference_courses.gd")
-	if reference_courses.has(saved_track) and str(config.get_value("race", "track_revision", "")) != str(reference_courses.REVISION):
+	var tracks = preload("res://scripts/games/kart_tracks.gd")
+	var expected_revision: String = str(tracks.definition(saved_track).get("track_revision", ""))
+	var revision_changed: bool = str(config.get_value("race", "track_revision", "")) != expected_revision
+	var saved_complete: bool = bool(config.get_value("race", "finished", false)) or bool(config.get_value("race", "completed_race", false))
+	# A new road/physics revision cannot inherit a position or unfinished time
+	# from the old layout. Completed results retain their identity and reward.
+	if revision_changed and not saved_complete:
 		return false
 	spatial_flight = {}
 	precision_kicker = {}

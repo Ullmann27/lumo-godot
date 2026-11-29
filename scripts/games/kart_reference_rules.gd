@@ -111,6 +111,7 @@ static func constrain_motion(world: Variant, from: Vector3, desired: Vector3,
 	var basis: Basis = road.basis
 	var position: Vector3 = desired
 	var normal: Vector3 = Vector3.ZERO
+	var kind: String = ""
 	if splitters:
 		var fork: Dictionary = data(world).get("fork", {})
 		var edges: Vector2 = COURSES.fork_island(fork, d)
@@ -124,6 +125,7 @@ static func constrain_motion(world: Variant, from: Vector3, desired: Vector3,
 		if edges.y - edges.x > 0.04 and crossed:
 			position += basis.x * (boundary - lateral)
 			normal = basis.x * side
+			kind = "harbor_island"
 	for tunnel: Dictionary in data(world).get("tunnels", []):
 		if d < float(tunnel.start) or d > float(tunnel.end):
 			continue
@@ -137,8 +139,9 @@ static func constrain_motion(world: Variant, from: Vector3, desired: Vector3,
 			var clamped := Vector3(q.x * half, q.y * ceiling, local.z)
 			normal = (basis * (clamped - local)).normalized()
 			position = centre + basis * clamped
+			kind = "tunnel"
 		break
-	return {"position": position, "normal": normal, "collided": normal.length_squared() > 0.01}
+	return {"position": position, "normal": normal, "collided": normal.length_squared() > 0.01, "kind": kind}
 
 
 static func camera_position(world: Variant, anchor: Vector3, desired: Vector3, hint: float = -1.0) -> Vector3:

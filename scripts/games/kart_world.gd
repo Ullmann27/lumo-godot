@@ -217,6 +217,7 @@ func build(
 		_lighting()
 	if track_id in TRACKS.EXPANSION.IDS:
 		EXPANSION.prepare(self)
+		ROAD_SURFACES.prepare(self)
 		if not geometry_only:
 			EXPANSION.environment(self)
 		_road()

@@ -126,8 +126,9 @@ def create_mesh(name, polygons, material_count, uv_count):
     bm.from_mesh(mesh)
     bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-7)
     bmesh.ops.dissolve_degenerate(bm, dist=1e-8, edges=list(bm.edges))
-    # GLB normals use counter-clockwise faces. Preserve their orientation;
-    # Godot get_faces() captures use the opposite winding and are never fed here.
+    # Resolve winding at original non-manifold Meshy joins before physical
+    # thickness. The authored render normals are transferred from the source.
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
     bm.to_mesh(mesh)
     bm.free()
     return obj
@@ -139,6 +140,11 @@ def mesh_topology(obj):
     result = {"vertices": len(bm.verts), "faces": len(bm.faces),
               "boundary_edges": sum(edge.is_boundary for edge in bm.edges),
               "nonmanifold_edges": sum(not edge.is_manifold for edge in bm.edges)}
+    result["irregular_edges"] = [
+        {"points": [list(vertex.co) for vertex in edge.verts],
+         "face_count": len(edge.link_faces),
+         "face_areas": [face.calc_area() for face in edge.link_faces]}
+        for edge in bm.edges if not edge.is_manifold][:12]
     bm.free()
     return result
 
@@ -179,21 +185,26 @@ def finish_passage(obj, cutter, liner_index, thin_panel):
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     bmesh.ops.delete(bm, geom=[edge for edge in bm.edges if edge.is_wire], context="EDGES")
-    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-8)
-    bmesh.ops.dissolve_degenerate(bm, dist=1e-8, edges=list(bm.edges))
+    if not thin_panel:
+        bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-8)
+        bmesh.ops.dissolve_degenerate(bm, dist=1e-8, edges=list(bm.edges))
+    # Solidify creates independent closed panels at existing artistic joins.
+    # Welding their shared corner afterward would create a four-face edge.
+    bmesh.ops.delete(bm, geom=[edge for edge in bm.edges if edge.is_wire], context="EDGES")
     weights = bm.edges.layers.float.new("bevel_weight_edge")
     for edge in bm.edges:
         kinds = {face.material_index for face in edge.link_faces}
         edge[weights] = 1.0 if len(edge.link_faces) == 2 and liner_index in kinds and len(kinds) > 1 else 0.0
     bm.to_mesh(obj.data)
     bm.free()
-    bevel = obj.modifiers.new("Rounded tail passage lip", "BEVEL")
-    bevel.limit_method = "WEIGHT"
-    bevel.width = 0.002
-    bevel.segments = 2
-    bevel.use_clamp_overlap = True
-    bevel.material = liner_index
-    bpy.ops.object.modifier_apply(modifier=bevel.name)
+    if not thin_panel:
+        bevel = obj.modifiers.new("Rounded tail passage lip", "BEVEL")
+        bevel.limit_method = "WEIGHT"
+        bevel.width = 0.002
+        bevel.segments = 2
+        bevel.use_clamp_overlap = True
+        bevel.material = liner_index
+        bpy.ops.object.modifier_apply(modifier=bevel.name)
     obj.data.update()
     status = mesh_topology(obj)
     if status["boundary_edges"] or status["nonmanifold_edges"]:
@@ -211,6 +222,33 @@ def barycentric(point, triangle):
     v = (bb * v2.dot(v0) - ab * v2.dot(v1)) / determinant
     w = (aa * v2.dot(v1) - ab * v2.dot(v0)) / determinant
     return (1.0 - v - w, v, w)
+
+
+def tangents(positions, normals, uv, indices):
+    faces = np.asarray(indices, dtype=int).reshape(-1, 3)
+    points = positions[faces]
+    coordinates = uv[faces]
+    edge_a, edge_b = points[:, 1] - points[:, 0], points[:, 2] - points[:, 0]
+    uv_a, uv_b = coordinates[:, 1] - coordinates[:, 0], coordinates[:, 2] - coordinates[:, 0]
+    denominator = uv_a[:, 0] * uv_b[:, 1] - uv_a[:, 1] * uv_b[:, 0]
+    valid = np.abs(denominator) > 1e-12
+    divisor = np.where(valid, denominator, 1.0)
+    sdir = (edge_a * uv_b[:, 1, None] - edge_b * uv_a[:, 1, None]) / divisor[:, None]
+    tdir = (edge_b * uv_a[:, 0, None] - edge_a * uv_b[:, 0, None]) / divisor[:, None]
+    sdir[~valid], tdir[~valid] = 0.0, 0.0
+    tangent, bitangent = np.zeros_like(positions), np.zeros_like(positions)
+    for corner in range(3):
+        np.add.at(tangent, faces[:, corner], sdir)
+        np.add.at(bitangent, faces[:, corner], tdir)
+    tangent -= normals * (tangent * normals).sum(axis=1)[:, None]
+    lengths = np.linalg.norm(tangent, axis=1)
+    missing = lengths < 1e-10
+    fallback = np.zeros_like(normals)
+    fallback[np.arange(len(normals)), np.abs(normals).argmin(axis=1)] = 1.0
+    tangent[missing] = np.cross(fallback[missing], normals[missing])
+    tangent /= np.maximum(np.linalg.norm(tangent, axis=1)[:, None], 1e-12)
+    sign = np.where((np.cross(normals, tangent) * bitangent).sum(axis=1) < 0.0, -1.0, 1.0)
+    return np.column_stack((tangent, sign)).astype("<f4")
 
 
 def export_mesh(obj, original_triangles, original_normals, transform, uv_count, liner_index):
@@ -255,6 +293,8 @@ def export_mesh(obj, original_triangles, original_normals, transform, uv_count, 
         attributes = {"POSITION": rows[:, :3], "NORMAL": rows[:, 3:6]}
         for channel in range(uv_count):
             attributes["TEXCOORD_%d" % channel] = rows[:, 6 + channel * 2:8 + channel * 2]
+        attributes["TANGENT"] = tangents(attributes["POSITION"], attributes["NORMAL"],
+                                          attributes["TEXCOORD_0"], group["indices"])
         output.append({"attributes": attributes, "indices": group["indices"], "material": material})
     return output
 
@@ -322,7 +362,12 @@ def build_asset(source_root, output_root, design, category, spec, spec_sha):
         raise ValueError("No actual capture provenance for " + relative.as_posix())
     asset = StaticGLB(source)
     existing = asset.document.get("asset", {}).get("extras", {}).get("lumo_tail_passage", {})
-    if existing.get("spec_sha256") == spec_sha and existing.get("source_sha256") == expected:
+    generator_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    writer_sha = hashlib.sha256(Path(__file__).with_name("gltf_mesh_geometry.py").read_bytes()).hexdigest()
+    if (existing.get("spec_sha256") == spec_sha
+            and existing.get("source_sha256") == expected
+            and existing.get("generator_sha256") == generator_sha
+            and existing.get("geometry_writer_sha256") == writer_sha):
         return {"path": relative.as_posix(), "status": "already_authored", "sha256": asset.sha256}
     if asset.sha256 != expected:
         raise ValueError("Original asset hash mismatch: " + str(relative))
@@ -346,7 +391,10 @@ def build_asset(source_root, output_root, design, category, spec, spec_sha):
         replacements[index], report = build_mesh(asset, index, transform, spec, category == "meshy")
         meshes.append(report)
     revision = {"revision": spec["revision"], "source_sha256": asset.sha256,
-                "spec_sha256": spec_sha, "panel_thickness_m": 0.004, "rim_bevel_m": 0.002}
+                "spec_sha256": spec_sha, "panel_thickness_m": 0.004,
+                "solid_rim_bevel_m": 0.002 if category == "fleet" else 0.0,
+                "generator_sha256": generator_sha, "geometry_writer_sha256": writer_sha,
+                "authoring_engine": "Blender " + bpy.app.version_string}
     output = output_root / relative
     # Author to a sibling staging file. An interrupted or rejected export never
     # replaces a usable source asset.
@@ -365,6 +413,7 @@ def main():
     parser.add_argument("--source-root", type=Path, default=ROOT)
     parser.add_argument("--output-root", type=Path, default=ROOT)
     parser.add_argument("--only", action="append")
+    parser.add_argument("--category", action="append", choices=("fleet", "meshy"))
     parser.add_argument("--report", type=Path, default=ROOT / "evidence/quality_refresh/tail_passage_build.json")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     raw = (ROOT / SPEC_PATH).read_bytes()
@@ -373,17 +422,24 @@ def main():
     designs = args.only or spec["designs"]
     if any(design not in spec["designs"] for design in designs):
         raise ValueError("Unknown design requested")
-    results = []
+    results, failures = [], []
     for design in designs:
-        for category in ("fleet", "meshy"):
-            row = build_asset(args.source_root, args.output_root, design, category, spec, spec_sha)
-            if row is not None:
-                results.append(row)
-    report = {"status": "ASSETS_AUTHORED_NOT_RUNTIME_ACCEPTED", "revision": spec["revision"],
-              "spec_sha256": spec_sha, "blender": bpy.app.version_string, "results": results,
+        for category in args.category or ("fleet", "meshy"):
+            try:
+                row = build_asset(args.source_root, args.output_root, design, category, spec, spec_sha)
+                if row is not None:
+                    results.append(row)
+            except Exception as error:
+                failure = {"design": design, "category": category, "error": str(error)}
+                failures.append(failure)
+                print(json.dumps({"failure": failure}), flush=True)
+    report = {"status": "FAIL" if failures else "ASSETS_AUTHORED_NOT_RUNTIME_ACCEPTED", "revision": spec["revision"],
+              "spec_sha256": spec_sha, "blender": bpy.app.version_string, "results": results, "failures": failures,
               "remaining": "Re-import and capture the exported GLBs with the actual production adapter; check all tail poses, surfaces, contained volume and race-camera images."}
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2) + "\n")
+    if failures:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
