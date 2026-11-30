@@ -1,0 +1,29 @@
+# Source-standard activation only. No game, PCK, APK or release acceptance.
+include:
+  - local: .gitlab/ci/dual-platform-provenance.yml
+
+workflow:
+  rules:
+    - if: '$CI_PROJECT_ID == "89650561" && $CI_COMMIT_BRANCH == "governance/source-standard-20261130" && ($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api")'
+    - when: never
+
+stages:
+  - test
+
+# A standalone pipeline must contain a normal stage; .pre alone does not run.
+# All original resource/artifact settings remain in the unchanged include.
+dual-platform-source-provenance:
+  stage: test
+  script:
+    - python3 tools/verify_dual_platform_provenance.py check-policy --policy ci/dual-platform-policy.json
+    - python3 -m unittest discover -s tools/tests -p test_dual_platform_provenance.py -v
+    - python3 -m unittest discover -s tools/tests -p test_native_release_guard.py -v
+    - python3 -W error::ResourceWarning -m unittest discover -s tools/ci -p test_source_parity.py -v
+    - >-
+      python3 tools/ci/source_parity.py
+      --config config/dual-platform-import.json
+      --expected-sha "$CI_COMMIT_SHA"
+      --verify-github --metadata-only --provider gitlab
+      --run-id "$CI_PIPELINE_ID"
+      --run-url "$CI_PIPELINE_URL"
+      --output artifacts/source-provenance/gitlab-source.json
