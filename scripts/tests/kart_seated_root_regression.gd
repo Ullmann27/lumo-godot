@@ -102,16 +102,20 @@ func _case(name: String, fps: int, menu: bool, reduced: bool, moving: bool, dire
 	var adapter = setup.adapter
 	var skeleton: Skeleton3D = setup.skeleton
 	adapter.apply_vehicle_sample(18.0 if moving else 0.0, 0.0, false)
-	adapter.set_reduced_motion(reduced)
+	adapter.set_reduced_motion(false)
 	if menu:
 		_check(adapter.play_menu_behavior("celebrate"), name + " accepts the original menu clip")
 	else:
 		adapter.celebrate_finished_race(1)
+	if reduced:
+		adapter.set_reduced_motion(true)
 	var maximum_root_error := 0.0
 	var maximum_head_motion := 0.0
 	var maximum_supporting_hand_error := 0.0
 	var initial_root: Vector3 = skeleton.to_global(skeleton.get_bone_global_pose(int(setup.root_bone)).origin)
 	maximum_root_error = initial_root.distance_to(setup.neutral_root)
+	var held_head_rotation: Quaternion = skeleton.get_bone_pose_rotation(int(setup.head_bone))
+	var reduced_pose_unchanged := true
 	for frame: int in range(ceili(2.2 * float(fps))):
 		if direct_visual:
 			adapter.advance_visual(1.0 / float(fps))
@@ -122,13 +126,18 @@ func _case(name: String, fps: int, menu: bool, reduced: bool, moving: bool, dire
 		maximum_root_error = maxf(maximum_root_error, actual_root.distance_to(setup.neutral_root))
 		var head_rotation: Quaternion = skeleton.get_bone_pose_rotation(int(setup.head_bone))
 		maximum_head_motion = maxf(maximum_head_motion, head_rotation.angle_to(setup.neutral_head))
+		if reduced:
+			reduced_pose_unchanged = reduced_pose_unchanged and head_rotation == held_head_rotation
 		if moving or menu:
 			var hand: int = skeleton.find_bone("Hand.L")
 			var tip: Vector3 = skeleton.to_global(skeleton.get_bone_global_pose(hand).origin)
 			var grip: Vector3 = kart.steering_wheel.to_global(kart.wheel_rest_grips[0])
 			maximum_supporting_hand_error = maxf(maximum_supporting_hand_error, tip.distance_to(grip))
 	_check(maximum_root_error < 0.000001, name + " keeps the actual seated Root position through every sampled frame")
-	_check(maximum_head_motion > 0.01, name + " retains the original upper-body celebration")
+	if reduced:
+		_check(reduced_pose_unchanged, name + " respects the reduced-motion held head pose")
+	else:
+		_check(maximum_head_motion > 0.01, name + " retains the original upper-body celebration")
 	if moving or menu:
 		_check(maximum_supporting_hand_error < 0.006, name + " retains the existing supporting-hand contact")
 	adapter.clear_celebration()
@@ -140,8 +149,10 @@ func _case(name: String, fps: int, menu: bool, reduced: bool, moving: bool, dire
 	adapter.advance_tick(0.5)
 	_check(skeleton.get_bone_global_pose(int(setup.root_bone)).is_equal_approx(frozen), name + " respects pause")
 	adapter.set_suspended(false)
+	adapter.set_reduced_motion(false)
+	_check(adapter.play_menu_behavior("celebrate"), name + " accepts gesture before reduced-motion toggle")
 	adapter.set_reduced_motion(true)
-	adapter.play_menu_behavior("celebrate")
+	_check(not adapter.play_menu_behavior("greeting_wave"), name + " respects the reduced-motion gesture guard")
 	var reduced_root: Vector3 = skeleton.to_global(skeleton.get_bone_global_pose(int(setup.root_bone)).origin)
 	_check(reduced_root.distance_to(setup.neutral_root) < 0.000001, name + " constrains an immediate reduced-motion sample")
 	cases.append({"case": name, "fps": fps, "menu": menu, "reduced_motion": reduced, "moving": moving,
