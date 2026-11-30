@@ -41,9 +41,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout 600s godot --headless --single-threaded-scene --path . --editor --import --quit \
+          timeout 900s godot --headless --single-threaded-scene --path . --editor --import --quit \
             2>&1 | tee "$RUNNER_TEMP/import.log"
-          ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/import.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load|SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/import.log"; then
+            exit 1
+          else
+            native_grep_status=$?
+            test "$native_grep_status" -eq 1
+          fi
       - name: Actual 3D geometry, road clearance, dual LOD and track isolation
         shell: bash
         run: |

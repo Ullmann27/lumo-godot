@@ -1,0 +1,600 @@
+{
+	"adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+	"capture_camera": "gameplay chase; separately labelled reference and rival review views",
+	"device_performance_measured": false,
+	"display_server": "X11",
+	"engine": {
+		"build": "official",
+		"hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+		"hex": 263683,
+		"major": 4,
+		"minor": 6,
+		"patch": 3,
+		"status": "stable",
+		"string": "4.6.3-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"fold7_60fps": "NOT_MEASURED",
+	"graphics_profile": "high",
+	"image_capture_available": true,
+	"input_source": "deterministic test driver; no human playtest",
+	"os": "Linux",
+	"part": "bay",
+	"passed": true,
+	"project_default_rendering_method": "forward_plus",
+	"rendered_frame_observations": [
+		{
+			"camera_fov": 55.0,
+			"camera_player_distance_m": 5.02721643447876,
+			"camera_transform": "[X: (-0.000115, -0.000006, 1.0), Y: (0.200547, 0.979684, 0.000029), Z: (-0.979684, 0.200547, -0.000111), O: (-13.34949, 10.59, -0.071641)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 710,
+			"graphics_profile": "high",
+			"image": "apex_lagune_start.png",
+			"low_detail_geometry": false,
+			"objects": 986,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (-0.022386, -0.012299, 0.999674), Y: (-0.000275, 0.999924, 0.012296), Z: (-0.999749, 0.0, -0.022388), O: (-8.999485, 8.07, -0.071147)]",
+			"primitives": 784652,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 0.0,
+			"simulated_elapsed": 0.0,
+			"static_memory_bytes": 165444484.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 60.0,
+			"camera_player_distance_m": 5.42128086090088,
+			"camera_transform": "[X: (0.000063, 0.000003, 1.0), Y: (0.159781, 0.987153, -0.000013), Z: (-0.987153, 0.159781, 0.000062), O: (715.4151, 11.47722, -278.6488)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 623,
+			"graphics_profile": "high",
+			"image": "shark_ring_success_before.png",
+			"low_detail_geometry": false,
+			"objects": 918,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.000061, 0.000042, 1.0), Y: (-0.0, 1.0, -0.000042), Z: (-1.0, 0.0, 0.000061), O: (720.2151, 8.957222, -278.6491)]",
+			"primitives": 507214,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1392.28628634076,
+			"simulated_elapsed": 0.0,
+			"static_memory_bytes": 166589526.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 60.0,
+			"camera_player_distance_m": 5.56582117080688,
+			"camera_transform": "[X: (0.000063, 0.0, 1.0), Y: (0.18672, 0.982413, -0.000012), Z: (-0.982413, 0.18672, 0.000061), O: (732.9241, 14.0871, -278.6496)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 539,
+			"graphics_profile": "high",
+			"image": "shark_ring_success_airborne.png",
+			"low_detail_geometry": false,
+			"objects": 823,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.000059, 0.0, 1.0), Y: (-0.04401, 0.999031, 0.000003), Z: (-0.999031, -0.04401, 0.000059), O: (737.7154, 11.25475, -278.6499)]",
+			"primitives": 454740,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1409.78881318133,
+			"simulated_elapsed": 0.416666666666667,
+			"static_memory_bytes": 169347387.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 60.0,
+			"camera_player_distance_m": 5.56199312210083,
+			"camera_transform": "[X: (0.000062, 0.0, 1.0), Y: (0.186222, 0.982508, -0.000012), Z: (-0.982508, 0.186222, 0.000061), O: (737.8198, 14.15505, -278.6498)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 540,
+			"graphics_profile": "high",
+			"image": "shark_ring_success_event_001_ring_pass.png",
+			"low_detail_geometry": false,
+			"objects": 824,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.000059, 0.0, 1.0), Y: (0.008476, 0.999964, -0.000001), Z: (-0.999964, 0.008476, 0.000059), O: (742.6155, 11.3377, -278.6501)]",
+			"primitives": 454596,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1414.68950902682,
+			"simulated_elapsed": 0.533333333333333,
+			"static_memory_bytes": 169351927.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 60.0,
+			"camera_player_distance_m": 5.51488351821899,
+			"camera_transform": "[X: (0.000063, 0.000003, 1.0), Y: (0.181818, 0.983332, -0.000015), Z: (-0.983332, 0.181818, 0.000061), O: (772.166, 7.723478, -278.6481)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 503,
+			"graphics_profile": "high",
+			"image": "shark_ring_success_event_002_spatial_landing.png",
+			"low_detail_geometry": false,
+			"objects": 725,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.0, 0.000041, 1.0), Y: (0.0, 1.0, -0.000041), Z: (-1.0, 0.0, 0.0), O: (776.9812, 5.035, -278.6516)]",
+			"primitives": 442374,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1449.05944301944,
+			"simulated_elapsed": 1.36666666666667,
+			"static_memory_bytes": 169408056.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 67.333137512207,
+			"camera_player_distance_m": 5.34433174133301,
+			"camera_transform": "[X: (0.054261, 0.003268, 0.998521), Y: (0.128918, 0.991602, -0.010251), Z: (-0.99017, 0.129284, 0.053384), O: (883.4731, 8.072411, -278.8077)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 499,
+			"graphics_profile": "high",
+			"image": "shark_ring_success_during.png",
+			"low_detail_geometry": false,
+			"objects": 721,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.06811, -0.032574, 0.997146), Y: (-0.039124, 0.998611, 0.035295), Z: (-0.99691, -0.041416, 0.066741), O: (888.2691, 5.720797, -278.9808)]",
+			"primitives": 539581,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1560.3741677479,
+			"simulated_elapsed": 4.01666666666666,
+			"static_memory_bytes": 169925498.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 60.0,
+			"camera_player_distance_m": 5.40231990814209,
+			"camera_transform": "[X: (0.982782, -0.000501, -0.184769), Y: (-0.028314, 0.987778, -0.153275), Z: (0.182587, 0.155867, 0.970756), O: (965.6632, 15.36071, -395.6896)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 616,
+			"graphics_profile": "high",
+			"image": "shark_ring_success_after.png",
+			"low_detail_geometry": false,
+			"objects": 936,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.982677, 0.000256, -0.185329), Y: (-0.000084, 1.0, 0.000937), Z: (0.185329, -0.000905, 0.982676), O: (964.7789, 12.88072, -400.4069)]",
+			"primitives": 548203,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1727.32020979386,
+			"simulated_elapsed": 7.99999999999998,
+			"static_memory_bytes": 171249447.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 55.0,
+			"camera_player_distance_m": 5.02721643447876,
+			"camera_transform": "[X: (-0.000115, -0.000006, 1.0), Y: (0.200547, 0.979684, 0.000029), Z: (-0.979684, 0.200547, -0.000111), O: (-13.34949, 10.59, -0.071641)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 710,
+			"graphics_profile": "high",
+			"image": "apex_lagune_start.png",
+			"low_detail_geometry": false,
+			"objects": 986,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (-0.022386, -0.012299, 0.999674), Y: (-0.000275, 0.999924, 0.012296), Z: (-0.999749, 0.0, -0.022388), O: (-8.999485, 8.07, -0.071147)]",
+			"primitives": 784652,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 0.0,
+			"simulated_elapsed": 0.0,
+			"static_memory_bytes": 174972557.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 60.0,
+			"camera_player_distance_m": 5.42128086090088,
+			"camera_transform": "[X: (0.000063, 0.000003, 1.0), Y: (0.159781, 0.987153, -0.000013), Z: (-0.987153, 0.159781, 0.000062), O: (715.4151, 11.47722, -278.6488)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 618,
+			"graphics_profile": "high",
+			"image": "shark_hit_and_safe_recovery_before.png",
+			"low_detail_geometry": false,
+			"objects": 913,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.000061, 0.000042, 1.0), Y: (-0.0, 1.0, -0.000042), Z: (-1.0, 0.0, 0.000061), O: (720.2151, 8.957222, -278.6491)]",
+			"primitives": 507606,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1392.28628634076,
+			"simulated_elapsed": 2.48833333333333,
+			"static_memory_bytes": 175018345.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 60.0,
+			"camera_player_distance_m": 5.56582117080688,
+			"camera_transform": "[X: (0.000063, 0.0, 1.0), Y: (0.18672, 0.982413, -0.000012), Z: (-0.982413, 0.18672, 0.000061), O: (727.9238, 13.02683, -278.6496)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 552,
+			"graphics_profile": "high",
+			"image": "shark_hit_and_safe_recovery_airborne.png",
+			"low_detail_geometry": false,
+			"objects": 836,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.000059, 0.0, 1.0), Y: (0.019555, 0.999809, -0.000001), Z: (-0.999809, 0.019555, 0.000059), O: (732.7151, 10.19448, -278.6499)]",
+			"primitives": 477807,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1404.78801976163,
+			"simulated_elapsed": 2.905,
+			"static_memory_bytes": 175087515.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 60.0,
+			"camera_player_distance_m": 5.55653285980225,
+			"camera_transform": "[X: (0.000062, 0.0, 1.0), Y: (0.184796, 0.982777, -0.000012), Z: (-0.982777, 0.184796, 0.000061), O: (737.9149, 11.73256, -278.6502)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 570,
+			"graphics_profile": "high",
+			"image": "shark_hit_and_safe_recovery_event_001_ring_pass.png",
+			"low_detail_geometry": false,
+			"objects": 854,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.000059, 0.0, 1.0), Y: (0.168745, 0.98566, -0.00001), Z: (-0.98566, 0.168745, 0.000059), O: (742.7151, 8.93374, -278.6505)]",
+			"primitives": 489064,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1414.78924048354,
+			"simulated_elapsed": 3.23833333333333,
+			"static_memory_bytes": 175100347.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 59.6155815124512,
+			"camera_player_distance_m": 6.24909543991089,
+			"camera_transform": "[X: (0.368368, 0.0, 0.92968), Y: (0.316694, 0.940191, -0.125484), Z: (-0.874077, 0.340648, 0.346336), O: (739.1526, 11.6447, -276.6552)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 625,
+			"graphics_profile": "high",
+			"image": "shark_hit_and_safe_recovery_event_002_shark_contact.png",
+			"low_detail_geometry": false,
+			"objects": 853,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.000059, 0.0, 1.0), Y: (0.190878, 0.981614, -0.000011), Z: (-0.981614, 0.190878, 0.000058), O: (744.2151, 8.572129, -278.6506)]",
+			"primitives": 622385,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1416.28924048731,
+			"simulated_elapsed": 3.28833333333333,
+			"static_memory_bytes": 175121343.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 56.2833023071289,
+			"camera_player_distance_m": 11.1413726806641,
+			"camera_transform": "[X: (0.81771, 0.0, 0.57563), Y: (0.153919, 0.963588, -0.218649), Z: (-0.55467, 0.267392, 0.787936), O: (735.1732, 15.15958, -270.1422)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 602,
+			"graphics_profile": "high",
+			"image": "shark_hit_and_safe_recovery_catch_readable.png",
+			"low_detail_geometry": false,
+			"objects": 830,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.03539, 0.181698, 0.982717), Y: (0.187568, 0.964651, -0.185112), Z: (-0.981614, 0.190878, 0.000058), O: (741.1619, 11.17266, -278.6492)]",
+			"primitives": 617837,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1416.28924048731,
+			"simulated_elapsed": 3.555,
+			"static_memory_bytes": 175128339.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 55.3710098266602,
+			"camera_player_distance_m": 5.14959192276001,
+			"camera_transform": "[X: (-0.0, 0.0, 1.0), Y: (0.185446, 0.982654, 0.0), Z: (-0.982654, 0.185446, -0.0), O: (796.0664, 7.55616, -278.6186)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 477,
+			"graphics_profile": "high",
+			"image": "shark_hit_and_safe_recovery_event_003_shark_safe_reset.png",
+			"low_detail_geometry": false,
+			"objects": 706,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, 0.0), O: (800.5565, 5.035, -278.6492)]",
+			"primitives": 382270,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1472.63628634076,
+			"simulated_elapsed": 4.00499999999999,
+			"static_memory_bytes": 175162045.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 67.841194152832,
+			"camera_player_distance_m": 5.39543771743774,
+			"camera_transform": "[X: (0.000074, 0.000056, 1.0), Y: (0.148983, 0.98884, -0.000066), Z: (-0.98884, 0.148983, 0.000065), O: (864.1477, 7.61918, -278.6491)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 497,
+			"graphics_profile": "high",
+			"image": "shark_hit_and_safe_recovery_during.png",
+			"low_detail_geometry": false,
+			"objects": 729,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.000096, 0.000126, 1.0), Y: (-0.015705, 0.999877, -0.000124), Z: (-0.999877, -0.015705, 0.000098), O: (868.9473, 5.154435, -278.6492)]",
+			"primitives": 530679,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1541.03327978051,
+			"simulated_elapsed": 6.50499999999999,
+			"static_memory_bytes": 175325736.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		},
+		{
+			"camera_fov": 60.0,
+			"camera_player_distance_m": 5.31694364547729,
+			"camera_transform": "[X: (0.936524, 0.003243, 0.350589), Y: (0.039792, 0.992513, -0.115475), Z: (-0.348338, 0.122096, 0.929383), O: (962.6894, 12.72636, -330.0468)]",
+			"device_frame_time_measurement": false,
+			"draw_calls": 564,
+			"graphics_profile": "high",
+			"image": "shark_hit_and_safe_recovery_after.png",
+			"low_detail_geometry": false,
+			"objects": 884,
+			"pixels": [
+				1280,
+				720
+			],
+			"player_transform": "[X: (0.9432, -0.039209, 0.329904), Y: (0.021144, 0.998083, 0.05817), Z: (-0.331553, -0.04789, 0.94222), O: (964.4948, 10.42826, -334.4886)]",
+			"primitives": 532810,
+			"render_cost_counters_only": true,
+			"renderer": "gl_compatibility",
+			"road_distance": 1660.40800990915,
+			"simulated_elapsed": 10.4883333333334,
+			"static_memory_bytes": 175668366.0,
+			"track": "apex_lagune",
+			"window_pixels": [
+				1280,
+				720
+			]
+		}
+	],
+	"rendering_driver": "opengl3",
+	"rendering_method": "gl_compatibility",
+	"resolution": [
+		1280,
+		720
+	],
+	"runs": [
+		{
+			"actual_steps": 480,
+			"camera": "normal player race camera",
+			"clip_frames": 120,
+			"distance": 1727.32020979386,
+			"drift_button_release": {
+
+			},
+			"events": [
+				{
+					"event": "spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.003326416015625,
+						"longitudinal": 10.4208374023438,
+						"position": "(776.9801, 5.034998, -278.6525)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.3432216001253,
+						"velocity": "(42.0, -15.06691, -0.002492)"
+					},
+					"origin": "(720.5648, 9.035, -278.6491)",
+					"time": 0.0166666666666667,
+					"velocity": "(42.0, 9.111079, -0.002492)"
+				},
+				{
+					"actor": -1,
+					"event": "ring_pass",
+					"time": 0.533333333333333
+				},
+				{
+					"actual_position": "(776.9812, 5.035, -278.6516)",
+					"classification": "ziel",
+					"event": "spatial_landing",
+					"launch_forecast": {
+						"classification": "ziel",
+						"lateral": -0.003326416015625,
+						"longitudinal": 10.4208374023438,
+						"position": "(776.9801, 5.034998, -278.6525)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.3432216001253,
+						"velocity": "(42.0, -15.06691, -0.002492)"
+					},
+					"time": 1.36666666666667
+				},
+				{
+					"actor": -1,
+					"event": "shark_bay_success",
+					"time": 1.36666666666667
+				}
+			],
+			"hitch_seconds": 0.0,
+			"kind": "explicit_approach_fixture_then_physics",
+			"landing": "ziel",
+			"loop_count": 0,
+			"loop_samples": [],
+			"name": "shark_ring_success",
+			"peak_drift_charge": 0.0,
+			"real_movement_metres_excluding_rescues": 336.222371481359,
+			"resets": 0,
+			"shark_catch_review": {
+
+			},
+			"wall_contacts": 0
+		},
+		{
+			"actual_steps": 480,
+			"camera": "normal player race camera",
+			"clip_frames": 120,
+			"distance": 1660.40800990915,
+			"drift_button_release": {
+
+			},
+			"events": [
+				{
+					"event": "spatial_takeoff",
+					"forecast": {
+						"classification": "ziel",
+						"lateral": -0.001983642578125,
+						"longitudinal": -12.3960571289062,
+						"position": "(754.1632, 5.034999, -278.6512)",
+						"reachable": true,
+						"status": "passend",
+						"time": 1.11994602978782,
+						"velocity": "(30.0, -13.65111, -0.001781)"
+					},
+					"origin": "(720.5648, 9.035, -278.6492)",
+					"time": 2.505,
+					"velocity": "(30.0, 6.507914, -0.001781)"
+				},
+				{
+					"actor": -1,
+					"event": "ring_pass",
+					"time": 3.23833333333333
+				},
+				{
+					"actor": -1,
+					"event": "shark_contact",
+					"kart_position": "(744.2151, 9.372129, -278.6506)",
+					"mouth_position": "(743.2119, 8.077895, -278.6492)",
+					"phase": "active",
+					"time": 3.28833333333333
+				},
+				{
+					"actor": -1,
+					"distance": 1472.63628634076,
+					"event": "shark_safe_reset",
+					"time": 4.00499999999999
+				}
+			],
+			"hitch_seconds": 0.0,
+			"kind": "explicit_approach_fixture_then_physics",
+			"landing": "",
+			"loop_count": 0,
+			"loop_samples": [],
+			"name": "shark_hit_and_safe_recovery",
+			"peak_drift_charge": 0.0,
+			"real_movement_metres_excluding_rescues": 233.006396580487,
+			"resets": 1,
+			"shark_catch_review": {
+				"both_centres_in_frame": true,
+				"hold_remaining": 0.433333333333334,
+				"kart_screen": "(640.0, 365.9921)",
+				"mouth_screen": "(732.8235, 386.591)",
+				"occlusion_approval": "requires inspection of the actual rendered image",
+				"time": 3.555
+			},
+			"wall_contacts": 0
+		}
+	],
+	"simulation_step_seconds": 0.0166666666666667,
+	"video_fps": 15
+}

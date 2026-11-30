@@ -349,4 +349,3 @@ jobs:
           path: ${{ runner.temp }}/fleet-proof/
           retention-days: 30
           if-no-files-found: error
-

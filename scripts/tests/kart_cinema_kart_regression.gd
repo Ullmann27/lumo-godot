@@ -19,8 +19,10 @@ func _check_imported_material_binding(
 	assert(bool(mesh.get_meta("meshy_visual_only", false)), "Only installed Meshy shells use the paint adapter")
 	var source: StandardMaterial3D = production.meshy_close_mesh.mesh.surface_get_material(surface) as StandardMaterial3D
 	assert(source != null, "Every Meshy detail level binds the original material")
+	assert(production._owned_meshy_materials.has(active), "Every Meshy LOD retains its vehicle-owned material until child teardown")
 	if active is ShaderMaterial:
 		var finish := active as ShaderMaterial
+		assert(MESHY_FINISH._supports_finish(source), "Rich authored PBR must remain outside the albedo-only adapter")
 		assert(finish.shader == MESHY_FINISH.PAINT_SHADER, "Only the exact Meshy paint shader may replace an eligible shell finish")
 		assert(source.albedo_texture != null, "The Meshy paint shader retains a real original atlas")
 		assert(source.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED and source.albedo_color.a >= 1.0)
@@ -118,4 +120,3 @@ func _run() -> void:
 	PRODUCTION.fallback_only = false
 	print("[KartCinemaKart] PASS: live coachwork finish, high/mobile switches, unchanged pigments/mesh/brakes and workshop rebuild")
 	quit(0)
-

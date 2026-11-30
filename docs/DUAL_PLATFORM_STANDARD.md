@@ -39,3 +39,10 @@ python3 tools/verify_dual_platform_provenance.py verify --policy ci/dual-platfor
 Die automatischen Policy-/Provenienz-Gates und ihre Negativtests sind implementiert. Sie erzeugen selbst keine Godot-, Fahrzeug-, Strecken-, Android- oder Performancefreigabe. Der gesamte aktuelle Integrationscommit muss die Pflichtprüfungen in den echten Providerumgebungen erst ausführen und vollständige Belege liefern. Die alten Migrationsworkflows mit festen historischen Pins bleiben unverändert als historische Diagnose erhalten; sie sind kein Ersatz für die Abnahme des neuen Commits.
 
 Ein endgültiger Freigabebeleg wird ausschließlich nach bestandenem Live-Providervergleich geschrieben. Ein fehlender oder negativer Befund hält die Auslieferungsfreigabe geschlossen.
+
+
+## Technische Veröffentlichungssperre
+
+Der vorhandene `build.yml`-Ablauf ruft vor beiden Veröffentlichungen (`softprops/action-gh-release` und GitHub Pages) zwingend `tools/require_native_release.py` auf. Er lädt die originalen Belege anhand der expliziten GitHub-Run-, GitLab-Pipeline- und Projekt-ID. Nach der doppelten Abnahme müssen der tatsächlich veröffentlichte PCK und der im tatsächlichen APK enthaltene `assets/lumo3d.pck` bytegleich zu einem der akzeptierten PCKs sein. Die tatsächliche APK-Signatur wird erneut gegen das Zertifikat aus dem zuvor SHA-geprüften bestehenden Keystore geprüft. Vorhandene interne Kandidaten bleiben für Tests baubar; ohne Belege ist Veröffentlichung gesperrt.
+
+Privater GitLab-Artefaktzugriff kann einen bereits eingerichteten lesenden `LUMO_GITLAB_READ_TOKEN` erfordern. Dieser Change legt keine Tokens an und erweitert keine Kontorechte. Fehlender Zugriff blockiert die Freigabe. Das ist kein Produktfehler. Das ursprüngliche Signiermaterial bleibt an seinem bestehenden Ort.

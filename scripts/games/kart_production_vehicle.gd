@@ -63,6 +63,9 @@ var _pivot_bases: Array[Basis] = []
 var _rotor_bases: Array[Basis] = []
 var _steering_basis := Basis.IDENTITY
 var _materials: Dictionary = {}
+## Own dynamic finishes until all child mesh instances have released their RIDs.
+## Surface overrides alone are destroyed before the MeshInstance3D renderer base.
+var _owned_meshy_materials: Array[Material] = []
 var _brake_finish: StandardMaterial3D
 var _braking := -1.0
 var _near_distance := 16.0
@@ -306,10 +309,6 @@ func _install_feedback_surfaces(
 	_apply_appearance(feedback, look, stock)
 	if _brake_finish == null:
 		return false
-	# Keep the off-state red channel below clipping and the active lamp red.
-	# This material belongs to this kart; imported sources and geometry stay intact.
-	_brake_finish.albedo_color = FEEDBACK_BRAKE_LENS
-	_brake_finish.emission = FEEDBACK_BRAKE_EMISSION
 	return true
 
 
@@ -541,6 +540,7 @@ func _apply_meshy_paint(look: Dictionary, stock: Dictionary) -> void:
 			# The conservative adapter returns rich PBR sources unchanged. Give
 			# this vehicle its own material while retaining the shared textures.
 			paint = original.duplicate() as Material
+		_owned_meshy_materials.append(paint)
 		for visual: MeshInstance3D in meshy_lod_meshes:
 			visual.set_surface_override_material(surface, paint)
 
@@ -616,6 +616,10 @@ func _apply_appearance(mesh: MeshInstance3D, look: Dictionary, stock: Dictionary
 			finish.emission = finish.albedo_color
 		elif material_name == "RearBrakeLens":
 			finish = original.duplicate() as StandardMaterial3D
+			# All 24 designs share this owner, including the ten authored-only bodies.
+			# Preserve red-channel headroom without mutating imported source materials.
+			finish.albedo_color = FEEDBACK_BRAKE_LENS
+			finish.emission = FEEDBACK_BRAKE_EMISSION
 			_brake_finish = finish
 		if finish != null:
 			_materials[key] = finish

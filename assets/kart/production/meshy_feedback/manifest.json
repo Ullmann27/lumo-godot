@@ -38,7 +38,7 @@
 	"failures": [],
 	"generator_sources": {
 		"scripts/games/kart_meshy_feedback.gd": "efaadadab75ae6b80c9b57325c73ae0b9a92d8f457aa4cb8fe81b5b8d288f2d3",
-		"scripts/games/kart_production_vehicle.gd": "4c11b020c41e7e9408f9af4f475f2420202e3ec6b977a11946e4ca4e00b1279b",
+		"scripts/games/kart_production_vehicle.gd": "f1b37b83c5d9b028880d65344b98505f89fd33dccf7277b676b145d330ecf61a",
 		"tools/art/build_meshy_feedback.gd": "d1bac9d170cf1552b597c0ec98dac6352182877899f017ff0197cfa489d68ed7"
 	},
 	"metadata_refresh": {
@@ -61,21 +61,21 @@
 					"lod": 0.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/comet_lod0.res",
-					"sha256": "5871548a42d5b909e89ec93fbdac522f5aa8815a8e734a91cfb1432a33f14edc",
+					"sha256": "3748ed2b1df8ab0769ce50bd18521af90466725a162cb338814e15b8f2ac439b",
 					"triangles": 187.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/comet_lod1.res",
-					"sha256": "a249e2b358abc855c0b9a85a15d8228df4fae281414f344c24344a10f88c0660",
+					"sha256": "bd4ba97c1893e503693e61680f224a8c780ecf9cf1c1635a40b774a625a4da96",
 					"triangles": 161.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/comet_lod2.res",
-					"sha256": "265a7a5e9a0978020a42e1e1aaeedfbbde8f81659070580ef533d0091a6c0122",
+					"sha256": "0b7b438cdc16d86766646111d6796944d3ba1e2027ee228579f255f434a74e79",
 					"triangles": 153.0
 				}
 			],
@@ -96,21 +96,21 @@
 					"lod": 0.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/gecko_velo_lod0.res",
-					"sha256": "051714676b63cf21fa05dcb8e434e594c8ba789726bbd6896f59c887cba6acf9",
+					"sha256": "9101aef517aa885c1057db5cae6fa3c19433361c6e746216a50a0d1c2aa7e5ca",
 					"triangles": 121.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/gecko_velo_lod1.res",
-					"sha256": "49fcf2d2370982ea2b1836685e7c500e19c4f91601ad3b6bf8fc9e8176375935",
+					"sha256": "414d030c63b7a24db1ff8e5cb910979b445a22f9313504170e9e70437ea58bd2",
 					"triangles": 99.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/gecko_velo_lod2.res",
-					"sha256": "bb3c7821e3dc5900d25f751a065bea57df307eeebdc837bfcad986e10634fcc1",
+					"sha256": "39dd054be1eece2fcec9ec5fa112f52ee7f2a9bfaf87e306701655538183e7e5",
 					"triangles": 96.0
 				}
 			],
@@ -131,21 +131,21 @@
 					"lod": 0.0,
 					"mount_count": 8.0,
 					"path": "assets/kart/production/meshy_feedback/boru_rally_lod0.res",
-					"sha256": "b8d2fb00d4bd81d4bc52fba27fde349b0328e183250370c26271ba08e521b9e4",
+					"sha256": "0d64a1c933af51c52a2a481063ce3dc88621262fb67bdd99190d639665e30cc8",
 					"triangles": 332.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 8.0,
 					"path": "assets/kart/production/meshy_feedback/boru_rally_lod1.res",
-					"sha256": "f1cac3c8917c076a8c579cb7a4ca96c6f905b9bd7fa17fea0436e70a9483fd00",
+					"sha256": "6a5ee03090b00dfcac3d3b57485385dc2486ac0d8ca9aae266f6c151121adace",
 					"triangles": 320.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 8.0,
 					"path": "assets/kart/production/meshy_feedback/boru_rally_lod2.res",
-					"sha256": "5143761e1645c386f8c03185281bcbaedf3baad27d1c3d4cc71235c485460b62",
+					"sha256": "8c7b17e83d351cecb573b844c5817244720441e39241cfdcce078393727be55a",
 					"triangles": 320.0
 				}
 			],
@@ -166,21 +166,21 @@
 					"lod": 0.0,
 					"mount_count": 2.0,
 					"path": "assets/kart/production/meshy_feedback/glider_lod0.res",
-					"sha256": "de01b6f4485c9332540d869b9b411bdff93d621079792a3ee5339df1a484dc6d",
+					"sha256": "bda38f98133f548cebfd6cb5c2cdb8309a1b2065b746f5a0b120a2fb3d9bbcf8",
 					"triangles": 63.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 2.0,
 					"path": "assets/kart/production/meshy_feedback/glider_lod1.res",
-					"sha256": "4fe86d60fa3a5c068aadf85280b265b812629b8938636e244c68739cd0b3d9f2",
+					"sha256": "23ccb5741ad9d974107e6087d00c6c9125977bee93fcab01571cd4fe079649fb",
 					"triangles": 64.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 2.0,
 					"path": "assets/kart/production/meshy_feedback/glider_lod2.res",
-					"sha256": "efe9ebf6554727c303747b6a874e485ff0bbe4d7646cf9e3b5bcc9f347c5c6db",
+					"sha256": "3ee09abaa529a985d40fab93870bdc95a789832fdd7b67c98c9d763acfe7ae89",
 					"triangles": 53.0
 				}
 			],
@@ -201,21 +201,21 @@
 					"lod": 0.0,
 					"mount_count": 6.0,
 					"path": "assets/kart/production/meshy_feedback/nala_comet_lod0.res",
-					"sha256": "f3a324d70c2ac3999b341550abe8550877c2e43f5d040488392af2a066b948dc",
+					"sha256": "603afa2cede35d629b0cf5951819404120b0e87cbdc5b65725c3c1bd39574d9c",
 					"triangles": 292.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 6.0,
 					"path": "assets/kart/production/meshy_feedback/nala_comet_lod1.res",
-					"sha256": "e101340f107ae284b42f3420758debda44a96bcbe75f0f0bfc47de586cf058db",
+					"sha256": "74887e1aa527355871efbf2abbe04b3cb2f47f0b026d0bc43fa735b5594d28de",
 					"triangles": 249.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 6.0,
 					"path": "assets/kart/production/meshy_feedback/nala_comet_lod2.res",
-					"sha256": "73894cd1df08011778ceaeebf248a1b6ff29c8406d386625252e3a0fdca4def8",
+					"sha256": "2b21923e9fa2570dbb43fe51bcfe018eaab95e51b310141ac61e076b54119ed3",
 					"triangles": 252.0
 				}
 			],
@@ -236,21 +236,21 @@
 					"lod": 0.0,
 					"mount_count": 3.0,
 					"path": "assets/kart/production/meshy_feedback/noa_tide_lod0.res",
-					"sha256": "fef66a296b8e187ea43dd568e99f1488ef5bbffff63ac1562dfcd91112eb2965",
+					"sha256": "9f5716b7658d78f9586aad5cc9421f08d5931804da21c259be747f57d2dab5f2",
 					"triangles": 132.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 3.0,
 					"path": "assets/kart/production/meshy_feedback/noa_tide_lod1.res",
-					"sha256": "6ff23ac06709e348c887de520561904b558c8f6661a3adfeed2d580ed1c841ce",
+					"sha256": "c5774324bc84c08e31971d1cda7653de1008053350e570188f2e407e73451fe7",
 					"triangles": 113.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 3.0,
 					"path": "assets/kart/production/meshy_feedback/noa_tide_lod2.res",
-					"sha256": "c5f92e57200551f1f587fd885569290cdb726218a753b474cf909ecb03b19ee0",
+					"sha256": "386bc9178f63ca870f137714dae7b9d3e7af5f54a67169a54833c2b9c1e0ec50",
 					"triangles": 112.0
 				}
 			],
@@ -271,21 +271,21 @@
 					"lod": 0.0,
 					"mount_count": 2.0,
 					"path": "assets/kart/production/meshy_feedback/iva_aurora_lod0.res",
-					"sha256": "5ce2af30192f83ae777097caeea91509f994a54a9a6232619b382a15a067f649",
+					"sha256": "988d52bf1f02bc8007867c2e031dbbdcc8248684733a2bd49010ec03a8fae216",
 					"triangles": 79.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 2.0,
 					"path": "assets/kart/production/meshy_feedback/iva_aurora_lod1.res",
-					"sha256": "3bcaee392bf0c4d21c3fbd2640c7f3c38211c8dc3f15398b49f0817734e941df",
+					"sha256": "59f2ac6dcd015cc41f150f02791b9977e8b4f54dbaa9aaf1ee745386e54ccd75",
 					"triangles": 64.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 2.0,
 					"path": "assets/kart/production/meshy_feedback/iva_aurora_lod2.res",
-					"sha256": "886ce8357442e4e3931520968ed45e38f73f6ac5123891dea977616fc8e93927",
+					"sha256": "e95aefbf52a4cb0aae33ac7fa37d57a4690745f6bf1884d4c411fcc54443e7a5",
 					"triangles": 59.0
 				}
 			],
@@ -306,21 +306,21 @@
 					"lod": 0.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/turbo_lod0.res",
-					"sha256": "fcae44546c7888d0841c8caefdd4f659481d99d565aa762f7a02941d3fc0691e",
+					"sha256": "99bfc3e54be720851bc640f2158f097b56073ff9e40d15ca29e6e91910f92b42",
 					"triangles": 724.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/turbo_lod1.res",
-					"sha256": "e4cdce2c56aa6218f72fb41b04b713721132f91381aab09ea257ab1ab386397c",
+					"sha256": "252f234d0b64cf3ce88db16774e6027ee290b0bda159944cc7562c2e12a9286b",
 					"triangles": 574.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/turbo_lod2.res",
-					"sha256": "0af9699486eb031d260f44f62238a8a492cf9b47a33fbec4f5059a84bc29b58a",
+					"sha256": "398c58df2507688a04c0a931a0f52978336ae3ac9d6fb9b6d6b9f4d437348d39",
 					"triangles": 463.0
 				}
 			],
@@ -341,21 +341,21 @@
 					"lod": 0.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/zuri_volt_lod0.res",
-					"sha256": "2072d854893412d9b01a455dc78141b7785d6304106eba130e7c31d99b38174c",
+					"sha256": "6e81c7a1f5b234433cc31d6197dda575b2561027f6bce825f257b91bcbd283c5",
 					"triangles": 164.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/zuri_volt_lod1.res",
-					"sha256": "db5f583f38c5323ce8740d4042885e265287833825e0adefff67f9db9ed5c244",
+					"sha256": "9769e016fc07483e7e348f44293936993ebecd55aaa7b8f70a9e58753b43f033",
 					"triangles": 133.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/zuri_volt_lod2.res",
-					"sha256": "c30a30e91895050696d86febcb6f03351bb1945dc0d793dc204cc30d90775c7b",
+					"sha256": "51b2ed50f707e065df3b44444039919b99442e9bb34475b1f68f42a493eb0243",
 					"triangles": 135.0
 				}
 			],
@@ -376,21 +376,21 @@
 					"lod": 0.0,
 					"mount_count": 2.0,
 					"path": "assets/kart/production/meshy_feedback/blitz_lod0.res",
-					"sha256": "df34baaa540489c1bf33531fef6d52a39945b171d4cb386ca669dd88e5b8579b",
+					"sha256": "3cd2443a96ceef0cec5ef61b52cf7de17554702e5008aa9b37bf343f83c3edb5",
 					"triangles": 49.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 2.0,
 					"path": "assets/kart/production/meshy_feedback/blitz_lod1.res",
-					"sha256": "9cd9bb31b72d0652f6eb6f6c7eb3383074e9e2a255b4f61ad7bd6efc6e6bdfd1",
+					"sha256": "54ebe8d3db6ad3bcd4a3d76c1bb74ceac445115868134f27c6786c3c59a44ac3",
 					"triangles": 48.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 2.0,
 					"path": "assets/kart/production/meshy_feedback/blitz_lod2.res",
-					"sha256": "87724409f071919ab93103ce651c28d10de669e1bcc4adaaae3f2e6599c69f93",
+					"sha256": "3960fa8fd1fcea1bb62c4ba56191dea72442e9333dd06bac94f4d27514a77a88",
 					"triangles": 48.0
 				}
 			],
@@ -411,21 +411,21 @@
 					"lod": 0.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/terra_lod0.res",
-					"sha256": "e6859e8692b89dca9ea5d135189b1d0fefcd5e97fc81ca9454f5f14b5e69d67a",
+					"sha256": "f3c4085e0d1b0630a7529b7b6c4d3e04d3af0e8726f217d80d1476c97a403cec",
 					"triangles": 151.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/terra_lod1.res",
-					"sha256": "f6dae3bde2b8a29de647553f96d622afde38937999ad47c03e917d7c9aba7a14",
+					"sha256": "37170b75497a7cf21d5315fd7a167c6a4497f340c167c561fb53c5e9ba79fbae",
 					"triangles": 132.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/terra_lod2.res",
-					"sha256": "1bf8e6519a536b218b60ec798ec01d7139c7084a59d30171481c39d132c2ab2c",
+					"sha256": "c8e7fff5c57c582e589d845de12f3925f7cb3650cb9e2ba4721a8ebbff790fd5",
 					"triangles": 128.0
 				}
 			],
@@ -446,21 +446,21 @@
 					"lod": 0.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/koloss_lod0.res",
-					"sha256": "bfae11677c4c3e212460bd8d7390667b39a1a39707e4cf818de9612d1d4d4053",
+					"sha256": "17dddbe4698c03825ab16057853d6f0ce1d9fe00f4df7a90bf95025e9694ba16",
 					"triangles": 128.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/koloss_lod1.res",
-					"sha256": "41f08c40eed2327c7338d7fbaa2161b5fa6af3255e90c89ace872f9ed97d9231",
+					"sha256": "d88750443917a83f02f3cc78bc3fdd4f73c219b34f6a79e326508648589d990f",
 					"triangles": 112.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/koloss_lod2.res",
-					"sha256": "fb77eaf22991ec862a785ef80c28c68390ebdbe66cea7ba3866e88b8f0b7b715",
+					"sha256": "0ca677cd86a23f64219b22eefbb3d28efa780fe3e78a56f8b199d5a16fbe426b",
 					"triangles": 106.0
 				}
 			],
@@ -481,21 +481,21 @@
 					"lod": 0.0,
 					"mount_count": 6.0,
 					"path": "assets/kart/production/meshy_feedback/phantom_lod0.res",
-					"sha256": "bd2f704f37bf9e5d04a15ec50c273b8a8ea8ffb3b483944e5b58f68ef277b0df",
+					"sha256": "d9cd39fea8c95fc2fb59864be0dd6c16abc1ed1a80589c1b1b1f2c6ec74c0180",
 					"triangles": 1490.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 6.0,
 					"path": "assets/kart/production/meshy_feedback/phantom_lod1.res",
-					"sha256": "a6c5641c42837f371fecf25cd7bdd1357c230cc8360688f808a13e8220cddc5b",
+					"sha256": "22ed610eedb6c1e1e9dbd49dfdfead80edffb30a1602f81840abcf4b142350e9",
 					"triangles": 1293.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 6.0,
 					"path": "assets/kart/production/meshy_feedback/phantom_lod2.res",
-					"sha256": "9ed0ccd1bbb7855574620f5c077e6864a4521c5ae052e0b5a0e63c2d8dcfb7b3",
+					"sha256": "c331ae5c13f674708869ffdfe1bf96ba5d208621449395b8035af79e82cd8229",
 					"triangles": 1215.0
 				}
 			],
@@ -516,21 +516,21 @@
 					"lod": 0.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/stella_lod0.res",
-					"sha256": "22d1081c43dcfcfa5b1f60cca169192646c5698ee5cffec2fe87415739ae9dda",
+					"sha256": "8c3000cdc107aadc28d2717586c04815c5f5c3d45eb92307d25ec7d748dd8ac5",
 					"triangles": 229.0
 				},
 				{
 					"lod": 1.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/stella_lod1.res",
-					"sha256": "cd8d8ad01362ffa57cbd9b8ad050f886f9abce18d3591e2220f0518c229ebae6",
+					"sha256": "24d2b29c17c91e2371f88a92fd9eba2bac2289ab85b957c200aa84f8dd6a1b1e",
 					"triangles": 197.0
 				},
 				{
 					"lod": 2.0,
 					"mount_count": 4.0,
 					"path": "assets/kart/production/meshy_feedback/stella_lod2.res",
-					"sha256": "c5c4e8184ea7ebe130481fad2c172461cc532a4f45d8f6bbdb4a191503c01ca7",
+					"sha256": "6924229cda62f0d8c4567b7ec0d0c7389079ff73066a1f524a02c1d6fe41f738",
 					"triangles": 178.0
 				}
 			],

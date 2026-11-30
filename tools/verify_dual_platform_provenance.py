@@ -122,6 +122,9 @@ def collect_source(root: Path, policy: dict[str, Any]) -> tuple[dict[str, str], 
     """Hash actual checked-out bytes, including LFS resources; reject dirty sources."""
     validate_policy(policy)
     root = root.resolve()
+    import_cache = root / ".godot"
+    require(not import_cache.exists() or (import_cache.is_dir() and not any(import_cache.iterdir())),
+            "Source snapshot must precede the fresh Godot import; an existing import cache is not independent evidence")
     commit = git(root, "rev-parse", "HEAD").decode().strip()
     tree = git(root, "rev-parse", "HEAD^{tree}").decode().strip()
     require(HEX40.fullmatch(commit) is not None and HEX40.fullmatch(tree) is not None, "Invalid source revision")
@@ -525,6 +528,10 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("--policy", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == "verify":
+            # A failed repeated verification must not leave an old green output.
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps({"schema": ACCEPTANCE_SCHEMA, "status": "blocked", "reason": "verification_not_completed"}, indent=2) + "\n", encoding="utf-8")
         policy = read_json(args.policy)
         validate_policy(policy)
         if args.command == "check-policy":

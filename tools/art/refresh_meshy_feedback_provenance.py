@@ -30,7 +30,7 @@ MANIFEST = "assets/kart/production/meshy_feedback/manifest.json"
 MANIFEST_SHA = "375ffb84b3d0ad7d71de737d9d41c9e69c57ebd2bd874265c718d97a0ab4e284"
 RUNTIME = "scripts/games/kart_production_vehicle.gd"
 OLD_RUNTIME = "ea6d24d8875c354facdebb8898c836834a43cc79b882ca2edb9c618faa49d4d7"
-CANDIDATE_RUNTIME = "4c11b020c41e7e9408f9af4f475f2420202e3ec6b977a11946e4ca4e00b1279b"
+CANDIDATE_RUNTIME = "f1b37b83c5d9b028880d65344b98505f89fd33dccf7277b676b145d330ecf61a"
 SOURCE_PATHS = ("scripts/games/kart_meshy_feedback.gd", RUNTIME,
                 "tools/art/build_meshy_feedback.gd")
 

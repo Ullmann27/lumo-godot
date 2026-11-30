@@ -29,9 +29,18 @@ func _initialize() -> void:
 		if id in ["zauberwald", "riesengarten_2400"]:
 			_check(definition.course_revision == "", id + ": actual unchanged World plan keeps its course revision")
 		elif TRACKS.REFERENCES.has(id):
-			_check(definition.course_revision == TRACKS.REFERENCES.REVISION, id + ": authored reference revision retained")
+			var authored_revision: String = "20261129-r3" if id == "apex_lagune" else "20261129-r2"
+			_check(definition.course_revision == authored_revision, id + ": independently versioned reference geometry retained")
 		else:
 			_check(definition.course_revision == "20261129-r2", id + ": actual changed World plan is versioned")
+	var previous_reference_revision: String = REVISIONS.combined("20261129-r2")
+	var apex_definition: Dictionary = TRACKS.definition("apex_lagune")
+	var mine_definition: Dictionary = TRACKS.definition("tiefenrausch")
+	_check(not REVISIONS.can_resume(previous_reference_revision, apex_definition), "Apex r2 active position cannot resume on the changed coastal S")
+	_check(REVISIONS.can_resume(previous_reference_revision, mine_definition), "Unchanged Mine r2 position remains resumable")
+	_check(REVISIONS.can_resume(previous_reference_revision, apex_definition, true), "Completed Apex r2 reward remains acknowledgeable")
+	_check(str(apex_definition.track_revision) != previous_reference_revision, "Apex r3 selects a separate record epoch")
+	_check_records("apex_lagune", previous_reference_revision)
 	var source: Dictionary = {"id": "fixture", "name": "fixture", "track_revision": "older-course", "points": PackedVector3Array([Vector3(1, 2, 3)])}
 	var before: Dictionary = source.duplicate(true)
 	var annotated: Dictionary = REVISIONS.annotate(source)
@@ -67,14 +76,14 @@ func _initialize() -> void:
 	quit(0 if failures.is_empty() else 1)
 
 
-func _check_records(id: String) -> void:
+func _check_records(id: String, previous_reference_revision: String = "20261129-r1") -> void:
 	# This unique injected file uses the real save method without touching the
 	# application's records or another test's user data.
 	var path: String = "user://revision-fixture-%d-%d-%s.cfg" % [OS.get_process_id(), Time.get_ticks_usec(), id]
 	_check(not FileAccess.file_exists(path), id + ": isolated persistence fixture")
 	var old_suffix: String = PASSAGES.ghost_suffix(id) + ("_s2" if THRILLS.has(id) else "")
 	if TRACKS.REFERENCES.has(id):
-		old_suffix += "_20261129-r1"
+		old_suffix += "_" + previous_reference_revision
 	var old_key: String = "%s%s_comet_flott_v3" % [id, old_suffix]
 	var old_frames: Array = [[0.0, Vector3.ZERO, Vector3.ZERO, 0.0, 20.0], [10.0, Vector3(20, 0, 0), Vector3.ZERO, 0.0, 20.0]]
 	var saved: ConfigFile = ConfigFile.new()

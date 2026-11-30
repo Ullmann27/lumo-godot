@@ -1,19 +1,15 @@
 extends SceneTree
-## Runtime acceptance for the chase-camera / lighting direction from Heinz' video references.
-## Captures are real Godot frames, not the reference videos and not pre-rendered mockups.
+## Runtime camera framing and declared material/light-profile wiring contract.
+## Captures are real Godot frames. Numeric profile checks are not visual acceptance.
 
 const VISUAL_GRADE = preload("res://scripts/games/kart_visual_grade.gd")
+const MATERIAL_FINISH = preload("res://scripts/games/kart_catalog_material_finish.gd")
+var failures: Array[String] = []
+var grade_measurements: Array[Dictionary] = []
 
 var scene: PackedScene
 var game
 var out_dir := "res://exports/video-reference-grade"
-var failures: int = 0
-
-
-func _check(condition: bool, message: String = "Runtime visual contract failed") -> void:
-	if not condition:
-		failures += 1
-		push_error("[KartVideoGrade] " + message)
 
 
 func _initialize() -> void:
@@ -61,27 +57,63 @@ func _capture(name: String) -> void:
 	print("[KartVideoGrade] captured ", name)
 
 
+func _check(condition: bool, message: String = "Runtime visual contract failed") -> bool:
+	if not condition:
+		failures.append(message)
+		printerr("[KartVideoGrade] FAILED: " + message)
+	return condition
+
+
+func _near(actual: float, expected: float, label: String) -> void:
+	_check(is_finite(actual) and absf(actual - expected) <= 0.001,
+		"%s expected %.4f, got %.4f" % [label, expected, actual])
+
+
 func _validate_grade(track: String) -> void:
 	var visual: Dictionary = VISUAL_GRADE.environment_profile(track, false)
+	var expected: Dictionary = visual.duplicate(true)
+	var owner: String = "kart_visual_grade"
+	if MATERIAL_FINISH.applies(track):
+		var final_profile: Dictionary = MATERIAL_FINISH.PROFILES[track]
+		for key: String in ["contrast", "saturation", "exposure"]:
+			expected[key] = final_profile[key]
+		owner = "kart_catalog_material_finish"
+		var report: Dictionary = game.world.get_meta(MATERIAL_FINISH.META, {})
+		_check(str(report.get("revision", "")) == MATERIAL_FINISH.REVISION,
+			track + ": final reviewed profile was not applied")
+		_check(not report.has("error"), track + ": " + str(report.get("error", "")))
+		_check(int(report.get("environment_count", 0)) == 1,
+			track + ": finish must reuse the single world environment")
+		_check(not bool(report.get("hazard_warning_materials_changed", true)),
+			track + ": decorative edge finishing must preserve hazard signals")
+	if MATERIAL_FINISH.DECORATIVE_EDGES.has(track):
+		expected.edge_energy = MATERIAL_FINISH.DECORATIVE_EDGES[track].energy
 	var env: Environment = _environment(game.world)
-	_check(env != null, "Track needs a WorldEnvironment")
-	if env == null:
+	if not _check(env != null, track + ": needs its world environment"):
 		return
-	_check(env.tonemap_mode == Environment.TONE_MAPPER_FILMIC)
-	_check(env.glow_enabled == bool(visual.glow))
-	_check(env.adjustment_enabled)
-	_check(env.adjustment_contrast >= 1.07)
-	# Sonnenhafen intentionally uses 1.02; the unchanged authored profile
-	# must reach the real Environment instead of a universal neon threshold.
-	_check(is_equal_approx(env.adjustment_saturation, float(visual.saturation)),
-		"The rendered world must use its authored saturation for " + track)
+	_check(env.tonemap_mode == Environment.TONE_MAPPER_FILMIC,
+		track + ": unexpected legacy tonemapper")
+	_check(env.glow_enabled == bool(expected.glow), track + ": glow setting differs from the declared quality profile")
+	_check(env.adjustment_enabled, track + ": high profile adjustments disabled")
+	_near(env.adjustment_contrast, float(expected.contrast), track + ".contrast")
+	_near(env.adjustment_saturation, float(expected.saturation), track + ".saturation")
+	_near(env.tonemap_exposure, float(expected.exposure), track + ".exposure")
+	_near(env.adjustment_brightness, float(expected.brightness), track + ".brightness")
 	var road_material := game.world.road.material_override as ShaderMaterial
-	_check(road_material != null)
-	if road_material == null:
+	if not _check(road_material != null, track + ": actual road shader missing"):
 		return
-	_check(float(road_material.get_shader_parameter("cinematic_grade")) >= 0.9)
-	_check(float(road_material.get_shader_parameter("road_gloss")) >= 0.8)
-	_check(float(road_material.get_shader_parameter("edge_energy")) > 0.35)
+	var road_grade: float = float(road_material.get_shader_parameter("cinematic_grade"))
+	var road_gloss: float = float(road_material.get_shader_parameter("road_gloss"))
+	var edge_energy: float = float(road_material.get_shader_parameter("edge_energy"))
+	_near(road_grade, float(expected.road_grade), track + ".road_grade")
+	_near(road_gloss, float(expected.road_gloss), track + ".road_gloss")
+	_near(edge_energy, float(expected.edge_energy), track + ".decorative_edge_energy")
+	grade_measurements.append({"track": track, "profile_owner": owner, "expected": expected,
+		"actual": {"contrast": env.adjustment_contrast, "saturation": env.adjustment_saturation,
+			"exposure": env.tonemap_exposure, "brightness": env.adjustment_brightness,
+			"glow_enabled": env.glow_enabled, "tonemapper": env.tonemap_mode,
+			"road_grade": road_grade, "road_gloss": road_gloss, "edge_energy": edge_energy},
+		"visual_acceptance": false})
 
 
 func _kart_bounds() -> Rect2:
@@ -123,7 +155,7 @@ func _validate_complete_kart() -> void:
 			measurements.append({"surface": [display.x,display.y], "speed_mps": velocity,
 				"reduced_motion": game.reduced_motion, "viewport": [viewport.x,viewport.y],
 				"bounds": [bounds.position.x,bounds.position.y,bounds.size.x,bounds.size.y],
-				"margin_fraction": 0.03, "status": "PASS"})
+				"margin_fraction": 0.03, "status": "PASS" if safe_frame.encloses(bounds) else "FAIL"})
 			if velocity == 0.0:
 				await RenderingServer.frame_post_draw
 				var image := root.get_texture().get_image()
@@ -132,8 +164,7 @@ func _validate_complete_kart() -> void:
 	root.size = Vector2i(1280,720)
 	game.reduced_motion = false
 	await process_frame
-	if failures == 0:
-		print("[KartVideoGrade] PASS: complete rendered kart bounds at rest, speed and reduced motion on phone, cover and inner display")
+	print("[KartVideoGrade] Framing measurements saved; final result includes all collected failures.")
 
 
 func _run() -> void:
@@ -201,11 +232,17 @@ func _run() -> void:
 	root.world_3d.fallback_environment = null
 	game.queue_free()
 	await process_frame
-	if failures > 0:
-		print("[KartVideoGrade] FAIL: ", failures)
-		quit(1)
-		return
-	print("[KartVideoGrade] PASS: close chase framing, glossy emissive road, filmic glow/contrast, bounded boost FOV")
+	var report_file := FileAccess.open(out_dir + "/grade-contract.json", FileAccess.WRITE)
+	if report_file == null:
+		_check(false, "Cannot write actual profile measurements")
+	else:
+		report_file.store_string(JSON.stringify({"scope": "camera_and_declared_profile_contract",
+			"engine": Engine.get_version_info(), "measurements": grade_measurements,
+			"failures": failures, "passed": failures.is_empty(), "visual_acceptance": false}, "\t") + "\n")
+		report_file.close()
+	if failures.is_empty():
+		print("[KartVideoGrade] PASS: complete chase framing, exact declared per-track material/light profiles and bounded boost FOV")
+	else:
+		print("[KartVideoGrade] FAIL: " + JSON.stringify(failures))
 	await create_timer(0.8).timeout
-	quit(0)
-
+	quit(0 if failures.is_empty() else 1)

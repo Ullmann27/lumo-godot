@@ -1,0 +1,42 @@
+{
+  "status": "CAPTURE_PARSE_AND_VERIFIER_UNIT_PASS_RENDER_BLOCKED",
+  "schema_version": 4,
+  "expected_designs": 24,
+  "expected_feedback_images": 288,
+  "expected_pairs": 144,
+  "expected_rear_visibility_pairs": 72,
+  "godot": "4.6.3.stable.official.7d41c59c4",
+  "capture_check_only_exit": 0,
+  "python_verifier_tests": 13,
+  "python_verifier_exit": 0,
+  "render_execution": "BLOCKED_INFRASTRUCTURE",
+  "render_acceptance": false,
+  "intro_frame_acceptance": false,
+  "blocker": "AF_UNIX socket bind in own /tmp path fails PermissionError errno 1 Operation not permitted; Xvfb cannot establish listening sockets",
+  "explicit_escalation_attempts": 1,
+  "escalation_result": "Rejected before execution by Granular approval policy: sandbox_approval=false; escalated permission requests are not permitted",
+  "independent_runtime_checks": {
+    "profile_lifetime": {
+      "exit_code": 0,
+      "checks": 24,
+      "failures": 0
+    },
+    "real_vehicle_persistence_audio": {
+      "exit_code": 0,
+      "checks": 37,
+      "failures": 0
+    }
+  },
+  "source_sha256": {
+    "scripts/tests/kart_nextgen_fleet_capture.gd": "6867ad145605a95cc9a43eb474b3d0888100f4ab9e0c1b8a1b90be2651ac565a",
+    "tools/art/verify_meshy_feedback_rasters.py": "08dc5ffd4f052ee83604368358cba66d2dce55ade937f08a92812a796584f64d",
+    "tools/art/test_verify_meshy_feedback_rasters.py": "980e945466a88bfa5e366de38055f214fb99f4637a66e5f9a5b68420329a3501"
+  },
+  "synthetic_pixel_tests_are_production_renders": false,
+  "not_claimed": [
+    "actual 24-design raster pass",
+    "intro decoded frames",
+    "GitHub or GitLab complete pipeline pass",
+    "Android or full native acceptance"
+  ]
+}

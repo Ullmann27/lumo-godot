@@ -1,0 +1,19 @@
+2026-11-29T18:09:29.1651743Z [36;1m    kart_workshop_motor_voices) audio_marker='[WorkshopMotorVoices] PASS' ;;[0m
+2026-11-29T18:14:04.6608433Z {"repository": "https://github.com/Ullmann27/lumo-godot.git", "revision": "b28667005e1db285c69b4142565b11c23b86ad12", "engine": "4.6.3", "pck_sha256": "c8c18ecb3f6c60d413ee2152d2698f58129eada6a4161ebd77c3e5c1e695b52b", "bytes": 468677260}
+2026-11-29T18:19:02.9499979Z     "pck_sha256": "c8c18ecb3f6c60d413ee2152d2698f58129eada6a4161ebd77c3e5c1e695b52b",
+2026-11-29T18:19:09.5445247Z     "pck_sha256": "c8c18ecb3f6c60d413ee2152d2698f58129eada6a4161ebd77c3e5c1e695b52b",
+2026-11-29T18:19:13.3879583Z       "godot_pck_sha256": "c8c18ecb3f6c60d413ee2152d2698f58129eada6a4161ebd77c3e5c1e695b52b",
+2026-11-29T18:19:13.3885604Z       "godot_pck_sha256": "c8c18ecb3f6c60d413ee2152d2698f58129eada6a4161ebd77c3e5c1e695b52b",
+2026-11-29T18:19:13.3888521Z   "same_pck": true,
+2026-11-29T18:19:27.5582485Z [KartSampleMotor] PASS checks=302 failures=0 engine=4.6.3-stable (official)
+2026-11-29T18:19:38.2617014Z [KartMusicRefresh] PASS checks=228 courses=18 parcours=3 failures=0
+2026-11-29T18:19:39.0658327Z [WorkshopMotorVoices] PASS
+2026-11-29T18:19:40.1312422Z [KartMotorLoopBounds] PASS loops=80 valid_loops=80 pitch_runs=240 completed_pitch_runs=240 blocks=16096 frames=65929216 sampled_frames=1046240 observed_wraps=720 checks=82184 failures=0 elapsed_ms=809 mix_rate=44100
+2026-11-29T18:19:57.8390159Z package=dev.ullmann.lumo.lumo_lernen.coachpreview
+2026-11-29T18:19:57.8390906Z versionCode=2106
+2026-11-29T18:19:57.8391470Z cert_sha256=a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702
+2026-11-29T18:19:57.8392321Z apk=Lumo-Lernen-Test-0.15.23-2106.apk
+2026-11-29T18:19:57.8392891Z apk_sha256=52e804b92db0a8a1e6103d49094f2395e9380013730352120967936220efcc44
+2026-11-29T18:19:57.8393441Z apk_bytes=727915690
+2026-11-29T18:20:06.6349841Z Uploaded bytes 732657606
+2026-11-29T18:20:07.2566395Z Artifact LUMO-TEST-APK-46292922004 has been successfully uploaded! Final size is 732657606 bytes. Artifact ID is 15323303135
