@@ -1,0 +1,260 @@
+{
+  "status": "LIMITED_REED_REPAIR_PROOF_NO_FLEET_ACCEPTANCE",
+  "source_glb_sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+  "candidate_glb_sha256": "7a2b9d0343240685a0ea6bf2fef2b88be75fff5baa7e01fd70f69af2d8a95b71",
+  "native_base": "ba6fd0dc9ab1e70015a8d240246ebee80f4caf2e",
+  "files": [
+    {
+      "name": "repair-receipt.json",
+      "bytes": 6431,
+      "sha256": "df359c35b80b526edb0a35e1ee87c9ed2e5089d6ca74c18d1b4205cb0adaf960",
+      "git_blob_sha1": "fbf0abb49d922beaee5b4a6b8626834c767eb675"
+    },
+    {
+      "name": "canonical-raw-check.json",
+      "bytes": 52855,
+      "sha256": "64fde7c192a18b8c1438f9cf2e0b0e46e2e7a3d34ad6e43fdb8058ed1eabfbb2",
+      "git_blob_sha1": "483808111f2a6c0c5b9f10d1c322fa4e540c9694"
+    },
+    {
+      "name": "canonical-raw-run.json",
+      "bytes": 885,
+      "sha256": "76554b33ee3213d4f7273ecb85c5531e3ae6f404fb932aeaca0a737d70b5465a",
+      "git_blob_sha1": "a4a6e8570f6a1000f538673935fd1b9dce3d83f5"
+    },
+    {
+      "name": "canonical-raw.stdout.log",
+      "bytes": 654,
+      "sha256": "a6aafac887440e888d837c806c60db4a78c08ffee7d8b26fdb885322dcfd1461",
+      "git_blob_sha1": "5f8f569c1b831cb9ffd2cc111b73eb3a5f20b79e"
+    },
+    {
+      "name": "engine/canonical-import-check.json",
+      "bytes": 10794,
+      "sha256": "be9b912f50bff5b9d78ded61ae0e64fa6bbcc955721dda58ee253d34bf7b895d",
+      "git_blob_sha1": "ee129987b0c552cfe5006dd00987400f4be9bfb8"
+    },
+    {
+      "name": "engine/canonical-import-run.json",
+      "bytes": 884,
+      "sha256": "474e76d83a54f8d3ec0b9bcf8ce26c32b53e0ce447448b6007b091ab191865ba",
+      "git_blob_sha1": "217cc7094236d18c6052884048071dfeee555ee3"
+    },
+    {
+      "name": "engine/canonical-import.stdout.log",
+      "bytes": 1334,
+      "sha256": "1bec6c1be1fe0a0ada0081dec1620759c949350fa8b4fd5029792afd091fcb4e",
+      "git_blob_sha1": "dfd38e691e566f4b7a76651ddcb620acc065723d"
+    },
+    {
+      "name": "engine/original-import-run.json",
+      "bytes": 887,
+      "sha256": "9fa3c5e254824e75ebfb816c46deee18dad73b67149d1bf68cf1bee9227109b7",
+      "git_blob_sha1": "7f6128dc64e2de62db5bb73630a5d674ba2ac8c3"
+    },
+    {
+      "name": "engine/original-import.stdout.log",
+      "bytes": 2524,
+      "sha256": "600593007dc3b638275fbb3c8f76b445f256555d43a86cc31afe439128f038c8",
+      "git_blob_sha1": "c3d1718fdd9e5b2680b35ce0b28333625e2451d8"
+    },
+    {
+      "name": "engine/original-capture-run.json",
+      "bytes": 903,
+      "sha256": "62130172a9d2d19d06fa3adf0cb0071e5a5c3a24ba153026931f02dfeab471bf",
+      "git_blob_sha1": "7fdfa7b0c219a11a9e380ec28b525ed564327efb"
+    },
+    {
+      "name": "engine/original-capture.stdout.log",
+      "bytes": 115,
+      "sha256": "020c21da3d80b9b4881a17a2cfcd1acf2b92b91b0b2436c0540e1bcf2d606368",
+      "git_blob_sha1": "e9815eeee723c9dc285a5000d59fabb71bae300b"
+    },
+    {
+      "name": "engine/candidate-import-run.json",
+      "bytes": 887,
+      "sha256": "2ee5b8aba2229c8c04886f886900dbc651865533336c6556db339242cb436e11",
+      "git_blob_sha1": "c6f1cd7e9999cdaa95718022f0b16ab74a232d87"
+    },
+    {
+      "name": "engine/candidate-import.stdout.log",
+      "bytes": 2524,
+      "sha256": "600593007dc3b638275fbb3c8f76b445f256555d43a86cc31afe439128f038c8",
+      "git_blob_sha1": "c3d1718fdd9e5b2680b35ce0b28333625e2451d8"
+    },
+    {
+      "name": "engine/candidate-capture-run.json",
+      "bytes": 905,
+      "sha256": "207d59889125f9103194c0351ca10f549f5a93798db94f4f743bdc881084a417",
+      "git_blob_sha1": "c59c213a31be7f69f52d248e1d94331ddd3a655b"
+    },
+    {
+      "name": "engine/candidate-capture.stdout.log",
+      "bytes": 115,
+      "sha256": "020c21da3d80b9b4881a17a2cfcd1acf2b92b91b0b2436c0540e1bcf2d606368",
+      "git_blob_sha1": "e9815eeee723c9dc285a5000d59fabb71bae300b"
+    },
+    {
+      "name": "engine/preflight-source.json",
+      "bytes": 827,
+      "sha256": "aa185f1de90fe6816840e281e34673ee281e58bf556d4632fe15ba7ad1930463",
+      "git_blob_sha1": "a3d83fcb6c9ab2dc52eeca08703f259290d44eb0"
+    },
+    {
+      "name": "scripts/compare_triangle_attributes.py",
+      "bytes": 7647,
+      "sha256": "222f9cd7f2aaafa65068fccbf66f668abc7ac997d3a304b6c037390157d2468f",
+      "git_blob_sha1": "8947f899b4a59f1dc9384a7e3fd91a5cf5f8f9b2"
+    },
+    {
+      "name": "scripts/inspect_component_lods.py",
+      "bytes": 4948,
+      "sha256": "e84bc6ad02ea2401138e38749babfce3f5acf642fa22c93a8c10adc8954e51be",
+      "git_blob_sha1": "b34c480da516bbbd0148029acf0c34d2579b2dc9"
+    },
+    {
+      "name": "scripts/repair_kupferpfeil_reed_lod.py",
+      "bytes": 13173,
+      "sha256": "7eacd862db86702655e9147be4c27dd0c2566b1f90d756d81dc5e4dea567668e",
+      "git_blob_sha1": "2998b40cd1c48260c27c30324252f23d2fd68654"
+    },
+    {
+      "name": "scripts/kupferpfeil_reed_lod2_transfer.json",
+      "bytes": 7350,
+      "sha256": "b3285180ba3ca730c6a50fbdbdac4f3f203ea4c5d39a39525ec0a3eca993c44d",
+      "git_blob_sha1": "f1ab62d6c5a14d8ca27d5d28c8f4cf67083a2850"
+    },
+    {
+      "name": "scripts/test_reed_transfer_guards.py",
+      "bytes": 2948,
+      "sha256": "198e0ee3a65abd46a80c4db3a77a471be616c52027630c3987a8ccd109140d46",
+      "git_blob_sha1": "13e25ed79f4a8356294169a7abbc3cc70f98d91d"
+    },
+    {
+      "name": "scripts/reed-negative-controls.json",
+      "bytes": 1413,
+      "sha256": "5375b5f7388877aa20a5db2c9b05a6478e948ff3a63758a949b0635a4d8cdc25",
+      "git_blob_sha1": "61f56045cd48d32225ed7b61ecafe66b86e10cea"
+    },
+    {
+      "name": "scripts/check_reed_canonical.py",
+      "bytes": 6896,
+      "sha256": "ac739a5a644d8e94cfa42ed55bc04775555f25ce5442c6e1a95c2967b78b5a0e",
+      "git_blob_sha1": "9b0ba64c239c479b450ea27a2f0e87fcac8fbd89"
+    },
+    {
+      "name": "scripts/check_reed_imported.py",
+      "bytes": 4516,
+      "sha256": "6f48016dacb084cefa9d45def3dfc871e395700031fee822c395706bb9d3500d",
+      "git_blob_sha1": "3bb279450535dab87e5c47a7761b0ff22e2e0469"
+    },
+    {
+      "name": "scripts/capture_imported.gd",
+      "bytes": 5093,
+      "sha256": "6ff971cc1f1195ce15b00cad2c5ab8db437049d187df34fbc3045138d2cb8698",
+      "git_blob_sha1": "2fd0ea0bed6b5235563950c4b82a2d3c57f71694"
+    },
+    {
+      "name": "scripts/run_bounded_probe.py",
+      "bytes": 3425,
+      "sha256": "96251b5f296f49ef136b1f02015c5e2e85088f66d51fc725b4502ffad0a94228",
+      "git_blob_sha1": "09749eee23f32c6886672411c2a8f5c1aa312ce9"
+    },
+    {
+      "name": "kupferpfeil-reed-lod2-candidate.glb",
+      "bytes": 665324,
+      "sha256": "7a2b9d0343240685a0ea6bf2fef2b88be75fff5baa7e01fd70f69af2d8a95b71",
+      "git_blob_sha1": "f1c6b5ce8841e9eb121317f02445855af5343d6b"
+    },
+    {
+      "name": "original/resource-loader-capture.json",
+      "bytes": 61277,
+      "sha256": "e5962a1a784de3cf58e4094960a51b603a26f71285fe80a4b5306e71b7eb854b",
+      "git_blob_sha1": "b10fc38c405465ff19f240a9d5fad49fbe2f43de"
+    },
+    {
+      "name": "original/project.godot",
+      "bytes": 665,
+      "sha256": "44ae482da120c9d13122680d4ff4e79379a8a3c40412bc4066472da2b47c9793",
+      "git_blob_sha1": "9de2614000e78604f49c2993677a34279b7bd1c7"
+    },
+    {
+      "name": "original/assets/kart/production/fleet/kupferpfeil.glb.import",
+      "bytes": 1070,
+      "sha256": "68751bf27a0afc2f792648b45af199a4747168e19cd18a8ad9b1db6ccc4684a8",
+      "git_blob_sha1": "08a8b82cfe64175fcec5a66d536e7249dc01634f"
+    },
+    {
+      "name": "original/LOD0.faces.bin.gz",
+      "bytes": 97865,
+      "sha256": "4277499b95c4ab94a7d4a514f0ef8ccab95e82709f7891c5dde9a268e303cb4e",
+      "git_blob_sha1": "cb46b88a74399770e476a1c4abe2b34895502dc5"
+    },
+    {
+      "name": "original/LOD1.faces.bin.gz",
+      "bytes": 51298,
+      "sha256": "832812a423437ad7d81b33f485565061d2d189426c8e2946926a5e6e38db3775",
+      "git_blob_sha1": "55899bc856b727a17a70f727d2bbea38ad945aeb"
+    },
+    {
+      "name": "original/LOD2.faces.bin.gz",
+      "bytes": 22599,
+      "sha256": "3b45c4faabcfb081a63e9ee59d82a2ecabe31e1c25720c59126b00b9af109628",
+      "git_blob_sha1": "0a1616b852d588d3ae9966fb54bb1e00e5a5dead"
+    },
+    {
+      "name": "original/ShowroomDetail.faces.bin.gz",
+      "bytes": 6466,
+      "sha256": "0f2e70c65b5d34d10d6f256127a877b9ca2baa138c54dff643da4c4892921d80",
+      "git_blob_sha1": "5cef9e3d9f9210dfc4db212635f2c0b987c6cdfb"
+    },
+    {
+      "name": "candidate/resource-loader-capture.json",
+      "bytes": 61277,
+      "sha256": "df297ad26eec3aae3483cb06158bccfaab2eaf5881bda83c4e5c3f2c6ac3875c",
+      "git_blob_sha1": "e758a1a9b7d4c67d18fabd647d9b022ca114d473"
+    },
+    {
+      "name": "candidate/project.godot",
+      "bytes": 665,
+      "sha256": "44ae482da120c9d13122680d4ff4e79379a8a3c40412bc4066472da2b47c9793",
+      "git_blob_sha1": "9de2614000e78604f49c2993677a34279b7bd1c7"
+    },
+    {
+      "name": "candidate/assets/kart/production/fleet/kupferpfeil.glb.import",
+      "bytes": 1070,
+      "sha256": "68751bf27a0afc2f792648b45af199a4747168e19cd18a8ad9b1db6ccc4684a8",
+      "git_blob_sha1": "08a8b82cfe64175fcec5a66d536e7249dc01634f"
+    },
+    {
+      "name": "candidate/LOD0.faces.bin.gz",
+      "bytes": 97865,
+      "sha256": "4277499b95c4ab94a7d4a514f0ef8ccab95e82709f7891c5dde9a268e303cb4e",
+      "git_blob_sha1": "cb46b88a74399770e476a1c4abe2b34895502dc5"
+    },
+    {
+      "name": "candidate/LOD1.faces.bin.gz",
+      "bytes": 51298,
+      "sha256": "832812a423437ad7d81b33f485565061d2d189426c8e2946926a5e6e38db3775",
+      "git_blob_sha1": "55899bc856b727a17a70f727d2bbea38ad945aeb"
+    },
+    {
+      "name": "candidate/LOD2.faces.bin.gz",
+      "bytes": 23061,
+      "sha256": "47bbbfb826a1c383dc8d28cf70faea47ec7dcec1612e35792c7ab624349fb015",
+      "git_blob_sha1": "c13539bb5dad5a8390cc0d1ded9b9f60cb369ea1"
+    },
+    {
+      "name": "candidate/ShowroomDetail.faces.bin.gz",
+      "bytes": 6466,
+      "sha256": "0f2e70c65b5d34d10d6f256127a877b9ca2baa138c54dff643da4c4892921d80",
+      "git_blob_sha1": "5cef9e3d9f9210dfc4db212635f2c0b987c6cdfb"
+    },
+    {
+      "name": "component-attribution.json.gz",
+      "bytes": 174186,
+      "sha256": "f809585b6bbedde5b8f9a4d69aef9c3655cd39756e7cc1a45a5e9256ace46f43",
+      "git_blob_sha1": "91ede6a86742b05cff2531a15ab63b3c1bdf365f"
+    }
+  ]
+}

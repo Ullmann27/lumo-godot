@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "check_count": 6,
+  "checks": [
+    {
+      "name": "modified source bytes rejected before output",
+      "status": "PASS",
+      "rejection": "Source GLB hash does not match the immutable original"
+    },
+    {
+      "name": "changed triangle selection rejected before output",
+      "status": "PASS",
+      "rejection": "Transfer selection is not the verified seven-part specification"
+    },
+    {
+      "name": "existing candidate root preserved",
+      "status": "PASS",
+      "rejection": "Candidate output root must be new"
+    },
+    {
+      "name": "symlink parent rejected",
+      "status": "PASS",
+      "rejection": "Candidate output may not traverse symlinks"
+    },
+    {
+      "name": "source directory rejected",
+      "status": "PASS",
+      "rejection": "Candidate output overlaps source model directory or repository"
+    },
+    {
+      "name": "other native repository subdirectory rejected",
+      "status": "PASS",
+      "rejection": "Candidate output overlaps source model directory or repository"
+    }
+  ],
+  "scope": "Authoring input and output guards only; no geometry, engine or product acceptance.",
+  "source_sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+  "script_sha256": "7eacd862db86702655e9147be4c27dd0c2566b1f90d756d81dc5e4dea567668e",
+  "test_sha256": "198e0ee3a65abd46a80c4db3a77a471be616c52027630c3987a8ccd109140d46"
+}

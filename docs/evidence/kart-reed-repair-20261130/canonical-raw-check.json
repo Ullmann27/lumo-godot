@@ -1,0 +1,1337 @@
+{
+  "status": "PASS",
+  "scope": "Canonical raw GLB component and preservation test only; no full skin BVH or engine import acceptance",
+  "verifier_sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c",
+  "models": {
+    "original": {
+      "sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+      "bytes": 644596,
+      "materials": [
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "GraphiteComposite",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.009134058840572834,
+              0.016807375475764275,
+              0.026241222396492958,
+              1
+            ],
+            "metallicFactor": 0.18000000715255737,
+            "roughnessFactor": 0.44999998807907104
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "WovenSeatUpholstery",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.022173885256052017,
+              0.05612849071621895,
+              0.1119324266910553,
+              1
+            ],
+            "metallicFactor": 0.019999999552965164,
+            "roughnessFactor": 0.800000011920929
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "BrushedAluminium",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.48514994978904724,
+              0.5840784311294556,
+              0.6104955673217773,
+              1
+            ],
+            "metallicFactor": 0.800000011920929,
+            "roughnessFactor": 0.25999999046325684
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "SatinAccent",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.14702726900577545,
+              0.021219009533524513,
+              0.012983032502233982,
+              1
+            ],
+            "metallicFactor": 0.550000011920929,
+            "roughnessFactor": 0.30000001192092896
+          }
+        },
+        {
+          "doubleSided": true,
+          "emissiveFactor": [
+            0.34199705633516686,
+            0.03208792853486431,
+            0.03208792853486431
+          ],
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "RearBrakeLens",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.8549926280975342,
+              0.0802198201417923,
+              0.0802198201417923,
+              1
+            ],
+            "metallicFactor": 0.11999999731779099,
+            "roughnessFactor": 0.23999999463558197
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatFactor": 0.5,
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "Fleet_kupferpfeil_paint",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.5088813304901123,
+              0.10224173218011856,
+              0.052860647439956665,
+              1
+            ],
+            "metallicFactor": 0.3400000035762787,
+            "roughnessFactor": 0.25
+          }
+        },
+        {
+          "doubleSided": true,
+          "emissiveFactor": [
+            0.6000000238418579,
+            0.34267492463886384,
+            0.10673305816384371
+          ],
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "InsetCyanLens",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              1,
+              0.5711248517036438,
+              0.177888423204422,
+              1
+            ],
+            "metallicFactor": 0.15000000596046448,
+            "roughnessFactor": 0.2199999988079071
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatFactor": 0.30000001192092896,
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "CeramicPearl",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              1,
+              0.8713670969009399,
+              0.577580451965332,
+              1
+            ],
+            "metallicFactor": 0.2800000011920929,
+            "roughnessFactor": 0.2800000011920929
+          }
+        },
+        {
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "LampGlass",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.8148465752601624,
+              0.9046611785888672,
+              0.9734452962875366,
+              0.3100000023841858
+            ],
+            "metallicFactor": 0.03999999910593033,
+            "roughnessFactor": 0.07000000029802322
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "Titanium_bbb29d",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.4969329833984375,
+              0.44520118832588196,
+              0.33716362714767456,
+              1
+            ],
+            "metallicFactor": 0.7799999713897705,
+            "roughnessFactor": 0.25
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "Titanium_847199",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.23074005544185638,
+              0.16513219475746155,
+              0.31854677200317383,
+              1
+            ],
+            "metallicFactor": 0.7799999713897705,
+            "roughnessFactor": 0.25
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "Titanium_697998",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.14126329123973846,
+              0.19120168685913086,
+              0.31398871541023254,
+              1
+            ],
+            "metallicFactor": 0.7799999713897705,
+            "roughnessFactor": 0.25
+          }
+        }
+      ],
+      "images": [],
+      "extensionsUsed": [
+        "KHR_materials_clearcoat"
+      ],
+      "meshes": {
+        "LOD0": {
+          "triangles": 15112,
+          "vertices": 8702,
+          "components": 45,
+          "closed_components": 45,
+          "open_components": 0,
+          "surfaces": [
+            {
+              "material": "GraphiteComposite",
+              "triangles": 2568,
+              "vertices": 1495,
+              "attribute_sha256": {
+                "POSITION": "845160a8dd39f3ac8e9f6357034dcc7bc408925fe9d779410bf8d3dbd7214082",
+                "NORMAL": "95f5319a21b3ea7752ee770a628e6672b57d5d97f955eee5adb13b3417b5af8e",
+                "TEXCOORD_0": "973d9e89ecf65046380fe0d5062360225e5ba649dfdfaffe058a520ede56c646"
+              },
+              "index_sha256": "48414fe7d503fac7cf87ecdf0edd6a242b93657c22c00c479ebd39c74df45b6e"
+            },
+            {
+              "material": "WovenSeatUpholstery",
+              "triangles": 1148,
+              "vertices": 635,
+              "attribute_sha256": {
+                "POSITION": "8b74b9fc6985fd8f6d3753da1eabed63c661137668d89bddc5dca5713b29f9ae",
+                "NORMAL": "7358edd594189dbde76869fd154fb9420d13612a9233f3ec7e0f569d7674a39d",
+                "TEXCOORD_0": "ac37156ed10bffa1cfd7c88dbffa7833985331bd855477927fcb30feb880cdd7"
+              },
+              "index_sha256": "35027e4922a270091567822e76481c0b9418829e0e621348c18aa511b32f5c30"
+            },
+            {
+              "material": "BrushedAluminium",
+              "triangles": 4292,
+              "vertices": 2808,
+              "attribute_sha256": {
+                "POSITION": "54950377f89157749286cb7c8f19ea7e2bf388cc645b1d6b23a80cb6de2cc6bf",
+                "NORMAL": "0121f2a893a95d09b65502ca37a5524edf88a1dfd4331881c47cfa174363d0b0",
+                "TEXCOORD_0": "1942350a4944e6f8afb9bb9a2fd6a13fc7b48e773f65401df48f94e6cb83a8d9"
+              },
+              "index_sha256": "e34bee25cd61ebc28e7d9358733493b10f62b109e489d6131a318759c5aeb194"
+            },
+            {
+              "material": "SatinAccent",
+              "triangles": 1968,
+              "vertices": 992,
+              "attribute_sha256": {
+                "POSITION": "483078e4b900e09164e98728273269d540a0c61a61411789dc7dd72b8654a31c",
+                "NORMAL": "01c98dbe1c58bf8b505089c23601cfb25292c39d2d62643be089c7d8b9f938ff",
+                "TEXCOORD_0": "8e9ea7ec9fe1380e48d56c51e9d38b9fd9e013942f5b83ae91ffc6dbaa517f53"
+              },
+              "index_sha256": "37f8861d749c747d5584609f69cefa4e2467ccafed79f79fe844bf8737ace282"
+            },
+            {
+              "material": "RearBrakeLens",
+              "triangles": 376,
+              "vertices": 262,
+              "attribute_sha256": {
+                "POSITION": "cc8c8b9d79436d17856f1179574febb2b2fb5e10e5ad01401b193eef976344c3",
+                "NORMAL": "d3bfb301e6722a9bce38dbd2b29e719627dd81c287993196dc405dda1db80d3d",
+                "TEXCOORD_0": "f625d16dacde7e65ed193f60e647b357c355ebffa07abe890f408ac40733f678"
+              },
+              "index_sha256": "44ba94386fd2c4b86f682d6f165caf7418c63132d948e370966f1909cdb01752"
+            },
+            {
+              "material": "Fleet_kupferpfeil_paint",
+              "triangles": 3676,
+              "vertices": 1848,
+              "attribute_sha256": {
+                "POSITION": "431ab759b4f00f53097ae2b8214f2e588fe8bf74f757609fd6ddf5459405ff20",
+                "NORMAL": "d695486c93ecf901a1863f837b3e41476b3e0e684111780b3147d894a103789c",
+                "TEXCOORD_0": "5ce654f672352a8aeb20a538eba7a202e2b9b927df2d23cd8a63b131e222902f"
+              },
+              "index_sha256": "eda7b4e9465d86c163e53b43bf1156b5aa4cdcbe87711cc0e10918ae911c0d08"
+            },
+            {
+              "material": "InsetCyanLens",
+              "triangles": 1056,
+              "vertices": 646,
+              "attribute_sha256": {
+                "POSITION": "dee1633d1f6ab0296e7d2dc1f662178488d7f3ae0892ccd7bf95b4fcba7b8a80",
+                "NORMAL": "21f0218c0d79bdcc97e6911f5fa624d846f5d0fbeeab86e7b4d37110f5438205",
+                "TEXCOORD_0": "2121b4d1b261362a3fcaed8ddeb5cccee03109d76aee2976dbf630c9612c6719"
+              },
+              "index_sha256": "e47a8a4373b5c0c32c0af45083d6dabe6cff423779fe7736436d5e7bbcf84e8b"
+            },
+            {
+              "material": "CeramicPearl",
+              "triangles": 28,
+              "vertices": 16,
+              "attribute_sha256": {
+                "POSITION": "287b943bf52adbd68815cd0cf4465c663856e8ea9a908c5aa8a3d4121f674c2e",
+                "NORMAL": "9beb9b77c03366d0450ffb6cc217494d1a2ddc4e6c8f38dcf30b412f4aeb28cd",
+                "TEXCOORD_0": "02dae4a89a5045291d69721ae1c4d98df61a4a3a69ee148abec06d315ebd5bf5"
+              },
+              "index_sha256": "f199389480babdc4812694edc30dc1a5cfb26dc4d9d96ebcd6667f126d9f1e3c"
+            }
+          ],
+          "node_transform": {
+            "translation": [
+              0,
+              0.47999998927116394,
+              -1.25
+            ]
+          }
+        },
+        "LOD1": {
+          "triangles": 6498,
+          "vertices": 3743,
+          "components": 45,
+          "closed_components": 45,
+          "open_components": 0,
+          "surfaces": [
+            {
+              "material": "GraphiteComposite",
+              "triangles": 1328,
+              "vertices": 778,
+              "attribute_sha256": {
+                "POSITION": "f6e0699a3da88e36102a7e3a18ace12724a7889977bd3e4b1cabe132872d1023",
+                "NORMAL": "b2ac1b83990c00e08ba001e435236561666e7fcb61010cd5a2efc1a5260d2571",
+                "TEXCOORD_0": "fee809005de7321fc4e6021b5614e58b312956b8c75fa547ac83763f30078b39"
+              },
+              "index_sha256": "e6c1f726a637cb19a8e848a37c9c3a4dd99f33f2b7c2bf7c73eecdade00a573f"
+            },
+            {
+              "material": "WovenSeatUpholstery",
+              "triangles": 516,
+              "vertices": 277,
+              "attribute_sha256": {
+                "POSITION": "43065935496fa4813a31603d23fe9d86350677fe7b924c4450c8a2cb09c3ae46",
+                "NORMAL": "0ea127cf5d26a5636c44933b78dc2dfacbd51aecd6a5e11600cf512bea0c847b",
+                "TEXCOORD_0": "e2c0dcee53b1cffff9c147f23c6cc3ee6f49d944a04250712054857d40a1ade8"
+              },
+              "index_sha256": "409946087b7820a29e67a1f2197e8e2dc580b43b4f64bc9b9fdda9b9c69952e0"
+            },
+            {
+              "material": "BrushedAluminium",
+              "triangles": 1386,
+              "vertices": 958,
+              "attribute_sha256": {
+                "POSITION": "9bb4e0ab4beb548614b47f152f3916216c4db1ca87fc5aa40a997adadcf682ea",
+                "NORMAL": "abaf7c0ec710bbbec1bdb49f59b00653621cca2ecba1a345800857fde72c304d",
+                "TEXCOORD_0": "3a2152fcc27ea61fb863fe58054474eba935cabd8d28f0ced02e6e0905302f26"
+              },
+              "index_sha256": "488b05c0308875a02259fe92794f0d048e98063f856a150a7f37d2e5479b2322"
+            },
+            {
+              "material": "SatinAccent",
+              "triangles": 1024,
+              "vertices": 520,
+              "attribute_sha256": {
+                "POSITION": "b6f2daf41c72d473b723cf11e52cca8f222536b05a081c8c67f9356f79503410",
+                "NORMAL": "bfefa31260214f602245db63b983add4b2117b29204934534fe3a549a58bdd6c",
+                "TEXCOORD_0": "1e5562d4cd5aa26f2ed7e8ebf88d5f69e1f3f26983194f0a29b0b8807a5fc6bd"
+              },
+              "index_sha256": "1a91d56615f696756984481dde4e1e7c28002624378297521adbea16e28563fe"
+            },
+            {
+              "material": "RearBrakeLens",
+              "triangles": 88,
+              "vertices": 82,
+              "attribute_sha256": {
+                "POSITION": "7ee34b937ff2577ad048c4d6bdf06e835db14a32d0a538487ef06717734d245f",
+                "NORMAL": "1712da250ceb5ed88f9e5ecbcc710c9be17c017bced3f75f98bea0d0c94643cc",
+                "TEXCOORD_0": "f27204f955548f3fbbe59b5180b3bfd868e878e8298f604869da68c067a1f321"
+              },
+              "index_sha256": "6a849e66496b4bc82d7697b00bc3c4419e76e33a087023b16e86c2b2aa222dd3"
+            },
+            {
+              "material": "Fleet_kupferpfeil_paint",
+              "triangles": 1812,
+              "vertices": 916,
+              "attribute_sha256": {
+                "POSITION": "02d1db5010e20f11f5f2a92b8273d33a7b87c97f43a99a420b75c03e415654fc",
+                "NORMAL": "4e5752f7ca4c4c8340ae3d59a5804a5ed6d5b27545db877f2c0b3ce81e26f4e3",
+                "TEXCOORD_0": "2c13c1bd972e42f8e1bc39a8bd46fbe9112c7a7e763b4ea2f522cb2601904be9"
+              },
+              "index_sha256": "4aa9c1c9f529b74e9cff2060540e3029c58482df1ef81981ead26fa70a50f5ab"
+            },
+            {
+              "material": "InsetCyanLens",
+              "triangles": 320,
+              "vertices": 198,
+              "attribute_sha256": {
+                "POSITION": "1d5a109e306aa78e44b8de5e77da472972b2177d4937070ca8967aec1be94cce",
+                "NORMAL": "58eb30da659a784e3d2e965e6fb3ba0ddf66090f241268cf1b5df93ac302face",
+                "TEXCOORD_0": "1c3406de7bf5763bcf945fc48ea32d753d21c5ff35e52b694f8e849a9806ac18"
+              },
+              "index_sha256": "e48e9feb83b6dfcc3c04191aceb7f1552097d46dbe51f093aac62a70c16bc592"
+            },
+            {
+              "material": "CeramicPearl",
+              "triangles": 24,
+              "vertices": 14,
+              "attribute_sha256": {
+                "POSITION": "2b96219a4bfa31fdafd7c7af2131731ebcd49d80c446ee8154affcd915fb7499",
+                "NORMAL": "29ff1bd00d9000afbb5e549663659f6f2ff871de86da992bee16a5111640aefd",
+                "TEXCOORD_0": "8aeb7c43d2d79d5382aa32f6c077de1045f2dbd82882f796e136f04dae043077"
+              },
+              "index_sha256": "bbb0d2393ed7ea9d2d24a9cc5c1a0f5dd9d2c78082166802c08ee7da578f41a6"
+            }
+          ],
+          "node_transform": {
+            "translation": [
+              0,
+              0.47999998927116394,
+              -1.25
+            ]
+          }
+        },
+        "LOD2": {
+          "triangles": 2554,
+          "vertices": 1571,
+          "components": 47,
+          "closed_components": 40,
+          "open_components": 7,
+          "surfaces": [
+            {
+              "material": "GraphiteComposite",
+              "triangles": 510,
+              "vertices": 333,
+              "attribute_sha256": {
+                "POSITION": "011856d44e63e9db9b14e1c41e1f338f0bf4256f2ba049d821db97204035ec6e",
+                "NORMAL": "57643ac0d7e415a0901451a3657eabdc8bb483fff5cfb943b3b2c00bbd3f09fe",
+                "TEXCOORD_0": "817dc0a36f3b93cf5984718187452f488ebffc9ad5e9c43f1e701c4d14738f39"
+              },
+              "index_sha256": "ac23507508e17f0b7fd70f66585c8289e901009787e0de829d8c145cb9f9dd8b"
+            },
+            {
+              "material": "WovenSeatUpholstery",
+              "triangles": 196,
+              "vertices": 112,
+              "attribute_sha256": {
+                "POSITION": "d91a3c6ba429ab25500d3778e3f53f92357e879c719d6fb7aef15f49fd4bb3b2",
+                "NORMAL": "d6af59e81fc3b6aa33dd90a3233afcbb2c7b9f4b6c83d6f3b1dc607b9a3141a0",
+                "TEXCOORD_0": "fda6157eb4a007340bd0d8320a72ad527294b81f9dfd6b60fc748f145d597210"
+              },
+              "index_sha256": "f07f198558a78caa9f58ab36d56bb1444d084451de141a30402e2a5919e3b32a"
+            },
+            {
+              "material": "BrushedAluminium",
+              "triangles": 516,
+              "vertices": 395,
+              "attribute_sha256": {
+                "POSITION": "c452284d7c29587178b7d8c5d1ce21e676768592e38719b265dd9c829ffb8cb9",
+                "NORMAL": "ae1c3d08affc99df04d828d363f2c881fd398e57251f532b61bdc26455f9f421",
+                "TEXCOORD_0": "02398e0fa16915eb9c3400b92347face546ed5c9ebc6481b627808a32f38a1cb"
+              },
+              "index_sha256": "6a6bc593038b6f45d605baa2e0182d01510628ce9d9a9dfefcfdf9939da45bbd"
+            },
+            {
+              "material": "SatinAccent",
+              "triangles": 412,
+              "vertices": 214,
+              "attribute_sha256": {
+                "POSITION": "3c96f02ca88a9181d856ee547a89043fff374a031dcf2c3646ebbb26a3e27a01",
+                "NORMAL": "988a411e88e8a7a12412fba4086d92595dda33c14b677a8f799fd128bc9240ea",
+                "TEXCOORD_0": "1a99dd5ea5ce7d34930116677beeec5efe4d8d94e1aca35d57673172fd948638"
+              },
+              "index_sha256": "e72a51a261495e91de69941827d96908936f5788799dac6c58fd8f2ebbcb545d"
+            },
+            {
+              "material": "RearBrakeLens",
+              "triangles": 24,
+              "vertices": 32,
+              "attribute_sha256": {
+                "POSITION": "7e9070e794a34b5493c99ccea5541dbf82661632b49df76063f246d4cffb7fc9",
+                "NORMAL": "1644bab55cc3beb30a7ac5de737ee5bde7de37d98037bfc9f00038e91f1c218a",
+                "TEXCOORD_0": "88395c67861c4dc857c6407d89f9938de6cb0ac8a7ef7c2dce97d194b80a0418"
+              },
+              "index_sha256": "f88c4e275843f82ad2d745cb447891d83b044c55d8234f7681108a816f02d1af"
+            },
+            {
+              "material": "Fleet_kupferpfeil_paint",
+              "triangles": 768,
+              "vertices": 394,
+              "attribute_sha256": {
+                "POSITION": "b7b839a25b30608f84dd45af27b2f9dd987a23b44ec022dc7c6ed2f3e2f1b952",
+                "NORMAL": "8a9d0247f5fbff1fe7a0ee3d4e9413c642b44deb000e48d8cc5431c753862d06",
+                "TEXCOORD_0": "c713db46d43fef107ac303b3652c6c2fe6c3bf9b5b815fb24b981cae2ecbe4d1"
+              },
+              "index_sha256": "ff5909af1c3d84f238322dba547152a38bf4f6e3fd18e5a78dd1dda55bf649c8"
+            },
+            {
+              "material": "InsetCyanLens",
+              "triangles": 118,
+              "vertices": 84,
+              "attribute_sha256": {
+                "POSITION": "9a49fa0f565211f0528b82ffa1f214d3a0c41aaee15827a7619b8cf08428d58d",
+                "NORMAL": "10ee3295f14400d7d2ab2c3f46df98e6819963fd2e160a9156cf48228d217ec8",
+                "TEXCOORD_0": "778fd45f4b81a0690f35c62dca288839ce50d8a50ac31e99b45e8818cc84342f"
+              },
+              "index_sha256": "f49a5e13076a6ef0a0a33165463a992a3f2fdfd51f41152be9f96b22f9d63433"
+            },
+            {
+              "material": "CeramicPearl",
+              "triangles": 10,
+              "vertices": 7,
+              "attribute_sha256": {
+                "POSITION": "ca1366578dc38cf480e41c93c614338c21cc9350e8b5f7018b4d96f4db535d93",
+                "NORMAL": "593e4a7cb50b32deddb5a84dc7c508400e8ba20545a549758acfb58d5766d2e3",
+                "TEXCOORD_0": "17577a69706191c485d2e550b9e4df6a9643deeaeb3bf8994d7fcfb69611a104"
+              },
+              "index_sha256": "71bc1bb59f3f78c59407759836c798bc46d5915ac2ea58c56e2b1e7ec49e85bf"
+            }
+          ],
+          "node_transform": {
+            "translation": [
+              0,
+              0.47999998927116394,
+              -1.25
+            ]
+          }
+        },
+        "ShowroomDetail": {
+          "triangles": 960,
+          "vertices": 594,
+          "components": 22,
+          "closed_components": 22,
+          "open_components": 0,
+          "surfaces": [
+            {
+              "material": "LampGlass",
+              "triangles": 376,
+              "vertices": 262,
+              "attribute_sha256": {
+                "POSITION": "fabc536380df5bb0f8a96a5ece4cbfdb12555dd94f99564a6db87c3ab93d085f",
+                "NORMAL": "de65fb4d886a5ba0d9739261f2d0015ee1803b0fa2b32d722ce8119facd2182d",
+                "TEXCOORD_0": "a374e4f0fe797f557fe815eefa738d564ca298d32d7458a777928d70d636319b"
+              },
+              "index_sha256": "04f414cdbd57d8f2a52a467c86894618932ff037e92654f55ea6140bc0b305a0"
+            },
+            {
+              "material": "Titanium_bbb29d",
+              "triangles": 120,
+              "vertices": 64,
+              "attribute_sha256": {
+                "POSITION": "f2d04dd83d45f97baa1f49cb5829376dfb7e5ad4ba10d4912f5ca9950e6a0a85",
+                "NORMAL": "7282059d7f646af9ed3022ae380903d919030facda1b94a9773f77bb0a5cea25",
+                "TEXCOORD_0": "7d9d576370aa9c5a2a0067379fdaaad47071579074864116192e24df68d6d10b"
+              },
+              "index_sha256": "8341e65893b5d5966455517d999a208880cbd23ad15deaf5d364451c62fc8d02"
+            },
+            {
+              "material": "Titanium_847199",
+              "triangles": 120,
+              "vertices": 64,
+              "attribute_sha256": {
+                "POSITION": "2b2aacaed7edd43b533bc26c3bcac6037116aaca434cecf5541eab1d2a5025b7",
+                "NORMAL": "7282059d7f646af9ed3022ae380903d919030facda1b94a9773f77bb0a5cea25",
+                "TEXCOORD_0": "5f63314a7f343b3317014542f6053b3856f9561c4cc3e225be23d4324a1d1784"
+              },
+              "index_sha256": "8341e65893b5d5966455517d999a208880cbd23ad15deaf5d364451c62fc8d02"
+            },
+            {
+              "material": "Titanium_697998",
+              "triangles": 120,
+              "vertices": 64,
+              "attribute_sha256": {
+                "POSITION": "e053a83d208ddc05916665db0024ddb5b75f9413d74c15095780fec2391f9874",
+                "NORMAL": "7282059d7f646af9ed3022ae380903d919030facda1b94a9773f77bb0a5cea25",
+                "TEXCOORD_0": "5f63314a7f343b3317014542f6053b3856f9561c4cc3e225be23d4324a1d1784"
+              },
+              "index_sha256": "8341e65893b5d5966455517d999a208880cbd23ad15deaf5d364451c62fc8d02"
+            },
+            {
+              "material": "SatinAccent",
+              "triangles": 224,
+              "vertices": 140,
+              "attribute_sha256": {
+                "POSITION": "124c86d631b6a9210e903285aadbd4c2871fffbcb302824b5f474826e2e65fc6",
+                "NORMAL": "275efdc788d1fe8b0aaee5c098fa1fdcc530586075d7f071bf6d78547e33e1a9",
+                "TEXCOORD_0": "482df6d5da569486307b2cdbd96be788a6c156a545a4ea3624ba23220618faab"
+              },
+              "index_sha256": "002f9c21055f0448f3af080a7f2ebc142a556082f0b4cde7969a34d41eb58794"
+            }
+          ],
+          "node_transform": {
+            "translation": [
+              -0.24199999868869781,
+              0.6830000281333923,
+              1.0820000171661377
+            ]
+          }
+        }
+      }
+    },
+    "candidate": {
+      "sha256": "7a2b9d0343240685a0ea6bf2fef2b88be75fff5baa7e01fd70f69af2d8a95b71",
+      "bytes": 665324,
+      "materials": [
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "GraphiteComposite",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.009134058840572834,
+              0.016807375475764275,
+              0.026241222396492958,
+              1
+            ],
+            "metallicFactor": 0.18000000715255737,
+            "roughnessFactor": 0.44999998807907104
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "WovenSeatUpholstery",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.022173885256052017,
+              0.05612849071621895,
+              0.1119324266910553,
+              1
+            ],
+            "metallicFactor": 0.019999999552965164,
+            "roughnessFactor": 0.800000011920929
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "BrushedAluminium",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.48514994978904724,
+              0.5840784311294556,
+              0.6104955673217773,
+              1
+            ],
+            "metallicFactor": 0.800000011920929,
+            "roughnessFactor": 0.25999999046325684
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "SatinAccent",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.14702726900577545,
+              0.021219009533524513,
+              0.012983032502233982,
+              1
+            ],
+            "metallicFactor": 0.550000011920929,
+            "roughnessFactor": 0.30000001192092896
+          }
+        },
+        {
+          "doubleSided": true,
+          "emissiveFactor": [
+            0.34199705633516686,
+            0.03208792853486431,
+            0.03208792853486431
+          ],
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "RearBrakeLens",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.8549926280975342,
+              0.0802198201417923,
+              0.0802198201417923,
+              1
+            ],
+            "metallicFactor": 0.11999999731779099,
+            "roughnessFactor": 0.23999999463558197
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatFactor": 0.5,
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "Fleet_kupferpfeil_paint",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.5088813304901123,
+              0.10224173218011856,
+              0.052860647439956665,
+              1
+            ],
+            "metallicFactor": 0.3400000035762787,
+            "roughnessFactor": 0.25
+          }
+        },
+        {
+          "doubleSided": true,
+          "emissiveFactor": [
+            0.6000000238418579,
+            0.34267492463886384,
+            0.10673305816384371
+          ],
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "InsetCyanLens",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              1,
+              0.5711248517036438,
+              0.177888423204422,
+              1
+            ],
+            "metallicFactor": 0.15000000596046448,
+            "roughnessFactor": 0.2199999988079071
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatFactor": 0.30000001192092896,
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "CeramicPearl",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              1,
+              0.8713670969009399,
+              0.577580451965332,
+              1
+            ],
+            "metallicFactor": 0.2800000011920929,
+            "roughnessFactor": 0.2800000011920929
+          }
+        },
+        {
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "LampGlass",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.8148465752601624,
+              0.9046611785888672,
+              0.9734452962875366,
+              0.3100000023841858
+            ],
+            "metallicFactor": 0.03999999910593033,
+            "roughnessFactor": 0.07000000029802322
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "Titanium_bbb29d",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.4969329833984375,
+              0.44520118832588196,
+              0.33716362714767456,
+              1
+            ],
+            "metallicFactor": 0.7799999713897705,
+            "roughnessFactor": 0.25
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "Titanium_847199",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.23074005544185638,
+              0.16513219475746155,
+              0.31854677200317383,
+              1
+            ],
+            "metallicFactor": 0.7799999713897705,
+            "roughnessFactor": 0.25
+          }
+        },
+        {
+          "doubleSided": true,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatRoughnessFactor": 0.23000000417232513
+            }
+          },
+          "name": "Titanium_697998",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.14126329123973846,
+              0.19120168685913086,
+              0.31398871541023254,
+              1
+            ],
+            "metallicFactor": 0.7799999713897705,
+            "roughnessFactor": 0.25
+          }
+        }
+      ],
+      "images": [],
+      "extensionsUsed": [
+        "KHR_materials_clearcoat"
+      ],
+      "meshes": {
+        "LOD0": {
+          "triangles": 15112,
+          "vertices": 8702,
+          "components": 45,
+          "closed_components": 45,
+          "open_components": 0,
+          "surfaces": [
+            {
+              "material": "GraphiteComposite",
+              "triangles": 2568,
+              "vertices": 1495,
+              "attribute_sha256": {
+                "POSITION": "845160a8dd39f3ac8e9f6357034dcc7bc408925fe9d779410bf8d3dbd7214082",
+                "NORMAL": "95f5319a21b3ea7752ee770a628e6672b57d5d97f955eee5adb13b3417b5af8e",
+                "TEXCOORD_0": "973d9e89ecf65046380fe0d5062360225e5ba649dfdfaffe058a520ede56c646"
+              },
+              "index_sha256": "48414fe7d503fac7cf87ecdf0edd6a242b93657c22c00c479ebd39c74df45b6e"
+            },
+            {
+              "material": "WovenSeatUpholstery",
+              "triangles": 1148,
+              "vertices": 635,
+              "attribute_sha256": {
+                "POSITION": "8b74b9fc6985fd8f6d3753da1eabed63c661137668d89bddc5dca5713b29f9ae",
+                "NORMAL": "7358edd594189dbde76869fd154fb9420d13612a9233f3ec7e0f569d7674a39d",
+                "TEXCOORD_0": "ac37156ed10bffa1cfd7c88dbffa7833985331bd855477927fcb30feb880cdd7"
+              },
+              "index_sha256": "35027e4922a270091567822e76481c0b9418829e0e621348c18aa511b32f5c30"
+            },
+            {
+              "material": "BrushedAluminium",
+              "triangles": 4292,
+              "vertices": 2808,
+              "attribute_sha256": {
+                "POSITION": "54950377f89157749286cb7c8f19ea7e2bf388cc645b1d6b23a80cb6de2cc6bf",
+                "NORMAL": "0121f2a893a95d09b65502ca37a5524edf88a1dfd4331881c47cfa174363d0b0",
+                "TEXCOORD_0": "1942350a4944e6f8afb9bb9a2fd6a13fc7b48e773f65401df48f94e6cb83a8d9"
+              },
+              "index_sha256": "e34bee25cd61ebc28e7d9358733493b10f62b109e489d6131a318759c5aeb194"
+            },
+            {
+              "material": "SatinAccent",
+              "triangles": 1968,
+              "vertices": 992,
+              "attribute_sha256": {
+                "POSITION": "483078e4b900e09164e98728273269d540a0c61a61411789dc7dd72b8654a31c",
+                "NORMAL": "01c98dbe1c58bf8b505089c23601cfb25292c39d2d62643be089c7d8b9f938ff",
+                "TEXCOORD_0": "8e9ea7ec9fe1380e48d56c51e9d38b9fd9e013942f5b83ae91ffc6dbaa517f53"
+              },
+              "index_sha256": "37f8861d749c747d5584609f69cefa4e2467ccafed79f79fe844bf8737ace282"
+            },
+            {
+              "material": "RearBrakeLens",
+              "triangles": 376,
+              "vertices": 262,
+              "attribute_sha256": {
+                "POSITION": "cc8c8b9d79436d17856f1179574febb2b2fb5e10e5ad01401b193eef976344c3",
+                "NORMAL": "d3bfb301e6722a9bce38dbd2b29e719627dd81c287993196dc405dda1db80d3d",
+                "TEXCOORD_0": "f625d16dacde7e65ed193f60e647b357c355ebffa07abe890f408ac40733f678"
+              },
+              "index_sha256": "44ba94386fd2c4b86f682d6f165caf7418c63132d948e370966f1909cdb01752"
+            },
+            {
+              "material": "Fleet_kupferpfeil_paint",
+              "triangles": 3676,
+              "vertices": 1848,
+              "attribute_sha256": {
+                "POSITION": "431ab759b4f00f53097ae2b8214f2e588fe8bf74f757609fd6ddf5459405ff20",
+                "NORMAL": "d695486c93ecf901a1863f837b3e41476b3e0e684111780b3147d894a103789c",
+                "TEXCOORD_0": "5ce654f672352a8aeb20a538eba7a202e2b9b927df2d23cd8a63b131e222902f"
+              },
+              "index_sha256": "eda7b4e9465d86c163e53b43bf1156b5aa4cdcbe87711cc0e10918ae911c0d08"
+            },
+            {
+              "material": "InsetCyanLens",
+              "triangles": 1056,
+              "vertices": 646,
+              "attribute_sha256": {
+                "POSITION": "dee1633d1f6ab0296e7d2dc1f662178488d7f3ae0892ccd7bf95b4fcba7b8a80",
+                "NORMAL": "21f0218c0d79bdcc97e6911f5fa624d846f5d0fbeeab86e7b4d37110f5438205",
+                "TEXCOORD_0": "2121b4d1b261362a3fcaed8ddeb5cccee03109d76aee2976dbf630c9612c6719"
+              },
+              "index_sha256": "e47a8a4373b5c0c32c0af45083d6dabe6cff423779fe7736436d5e7bbcf84e8b"
+            },
+            {
+              "material": "CeramicPearl",
+              "triangles": 28,
+              "vertices": 16,
+              "attribute_sha256": {
+                "POSITION": "287b943bf52adbd68815cd0cf4465c663856e8ea9a908c5aa8a3d4121f674c2e",
+                "NORMAL": "9beb9b77c03366d0450ffb6cc217494d1a2ddc4e6c8f38dcf30b412f4aeb28cd",
+                "TEXCOORD_0": "02dae4a89a5045291d69721ae1c4d98df61a4a3a69ee148abec06d315ebd5bf5"
+              },
+              "index_sha256": "f199389480babdc4812694edc30dc1a5cfb26dc4d9d96ebcd6667f126d9f1e3c"
+            }
+          ],
+          "node_transform": {
+            "translation": [
+              0,
+              0.47999998927116394,
+              -1.25
+            ]
+          }
+        },
+        "LOD1": {
+          "triangles": 6498,
+          "vertices": 3743,
+          "components": 45,
+          "closed_components": 45,
+          "open_components": 0,
+          "surfaces": [
+            {
+              "material": "GraphiteComposite",
+              "triangles": 1328,
+              "vertices": 778,
+              "attribute_sha256": {
+                "POSITION": "f6e0699a3da88e36102a7e3a18ace12724a7889977bd3e4b1cabe132872d1023",
+                "NORMAL": "b2ac1b83990c00e08ba001e435236561666e7fcb61010cd5a2efc1a5260d2571",
+                "TEXCOORD_0": "fee809005de7321fc4e6021b5614e58b312956b8c75fa547ac83763f30078b39"
+              },
+              "index_sha256": "e6c1f726a637cb19a8e848a37c9c3a4dd99f33f2b7c2bf7c73eecdade00a573f"
+            },
+            {
+              "material": "WovenSeatUpholstery",
+              "triangles": 516,
+              "vertices": 277,
+              "attribute_sha256": {
+                "POSITION": "43065935496fa4813a31603d23fe9d86350677fe7b924c4450c8a2cb09c3ae46",
+                "NORMAL": "0ea127cf5d26a5636c44933b78dc2dfacbd51aecd6a5e11600cf512bea0c847b",
+                "TEXCOORD_0": "e2c0dcee53b1cffff9c147f23c6cc3ee6f49d944a04250712054857d40a1ade8"
+              },
+              "index_sha256": "409946087b7820a29e67a1f2197e8e2dc580b43b4f64bc9b9fdda9b9c69952e0"
+            },
+            {
+              "material": "BrushedAluminium",
+              "triangles": 1386,
+              "vertices": 958,
+              "attribute_sha256": {
+                "POSITION": "9bb4e0ab4beb548614b47f152f3916216c4db1ca87fc5aa40a997adadcf682ea",
+                "NORMAL": "abaf7c0ec710bbbec1bdb49f59b00653621cca2ecba1a345800857fde72c304d",
+                "TEXCOORD_0": "3a2152fcc27ea61fb863fe58054474eba935cabd8d28f0ced02e6e0905302f26"
+              },
+              "index_sha256": "488b05c0308875a02259fe92794f0d048e98063f856a150a7f37d2e5479b2322"
+            },
+            {
+              "material": "SatinAccent",
+              "triangles": 1024,
+              "vertices": 520,
+              "attribute_sha256": {
+                "POSITION": "b6f2daf41c72d473b723cf11e52cca8f222536b05a081c8c67f9356f79503410",
+                "NORMAL": "bfefa31260214f602245db63b983add4b2117b29204934534fe3a549a58bdd6c",
+                "TEXCOORD_0": "1e5562d4cd5aa26f2ed7e8ebf88d5f69e1f3f26983194f0a29b0b8807a5fc6bd"
+              },
+              "index_sha256": "1a91d56615f696756984481dde4e1e7c28002624378297521adbea16e28563fe"
+            },
+            {
+              "material": "RearBrakeLens",
+              "triangles": 88,
+              "vertices": 82,
+              "attribute_sha256": {
+                "POSITION": "7ee34b937ff2577ad048c4d6bdf06e835db14a32d0a538487ef06717734d245f",
+                "NORMAL": "1712da250ceb5ed88f9e5ecbcc710c9be17c017bced3f75f98bea0d0c94643cc",
+                "TEXCOORD_0": "f27204f955548f3fbbe59b5180b3bfd868e878e8298f604869da68c067a1f321"
+              },
+              "index_sha256": "6a849e66496b4bc82d7697b00bc3c4419e76e33a087023b16e86c2b2aa222dd3"
+            },
+            {
+              "material": "Fleet_kupferpfeil_paint",
+              "triangles": 1812,
+              "vertices": 916,
+              "attribute_sha256": {
+                "POSITION": "02d1db5010e20f11f5f2a92b8273d33a7b87c97f43a99a420b75c03e415654fc",
+                "NORMAL": "4e5752f7ca4c4c8340ae3d59a5804a5ed6d5b27545db877f2c0b3ce81e26f4e3",
+                "TEXCOORD_0": "2c13c1bd972e42f8e1bc39a8bd46fbe9112c7a7e763b4ea2f522cb2601904be9"
+              },
+              "index_sha256": "4aa9c1c9f529b74e9cff2060540e3029c58482df1ef81981ead26fa70a50f5ab"
+            },
+            {
+              "material": "InsetCyanLens",
+              "triangles": 320,
+              "vertices": 198,
+              "attribute_sha256": {
+                "POSITION": "1d5a109e306aa78e44b8de5e77da472972b2177d4937070ca8967aec1be94cce",
+                "NORMAL": "58eb30da659a784e3d2e965e6fb3ba0ddf66090f241268cf1b5df93ac302face",
+                "TEXCOORD_0": "1c3406de7bf5763bcf945fc48ea32d753d21c5ff35e52b694f8e849a9806ac18"
+              },
+              "index_sha256": "e48e9feb83b6dfcc3c04191aceb7f1552097d46dbe51f093aac62a70c16bc592"
+            },
+            {
+              "material": "CeramicPearl",
+              "triangles": 24,
+              "vertices": 14,
+              "attribute_sha256": {
+                "POSITION": "2b96219a4bfa31fdafd7c7af2131731ebcd49d80c446ee8154affcd915fb7499",
+                "NORMAL": "29ff1bd00d9000afbb5e549663659f6f2ff871de86da992bee16a5111640aefd",
+                "TEXCOORD_0": "8aeb7c43d2d79d5382aa32f6c077de1045f2dbd82882f796e136f04dae043077"
+              },
+              "index_sha256": "bbb0d2393ed7ea9d2d24a9cc5c1a0f5dd9d2c78082166802c08ee7da578f41a6"
+            }
+          ],
+          "node_transform": {
+            "translation": [
+              0,
+              0.47999998927116394,
+              -1.25
+            ]
+          }
+        },
+        "LOD2": {
+          "triangles": 2624,
+          "vertices": 1693,
+          "components": 47,
+          "closed_components": 47,
+          "open_components": 0,
+          "surfaces": [
+            {
+              "material": "GraphiteComposite",
+              "triangles": 510,
+              "vertices": 333,
+              "attribute_sha256": {
+                "POSITION": "011856d44e63e9db9b14e1c41e1f338f0bf4256f2ba049d821db97204035ec6e",
+                "NORMAL": "57643ac0d7e415a0901451a3657eabdc8bb483fff5cfb943b3b2c00bbd3f09fe",
+                "TEXCOORD_0": "817dc0a36f3b93cf5984718187452f488ebffc9ad5e9c43f1e701c4d14738f39"
+              },
+              "index_sha256": "ac23507508e17f0b7fd70f66585c8289e901009787e0de829d8c145cb9f9dd8b"
+            },
+            {
+              "material": "WovenSeatUpholstery",
+              "triangles": 196,
+              "vertices": 112,
+              "attribute_sha256": {
+                "POSITION": "d91a3c6ba429ab25500d3778e3f53f92357e879c719d6fb7aef15f49fd4bb3b2",
+                "NORMAL": "d6af59e81fc3b6aa33dd90a3233afcbb2c7b9f4b6c83d6f3b1dc607b9a3141a0",
+                "TEXCOORD_0": "fda6157eb4a007340bd0d8320a72ad527294b81f9dfd6b60fc748f145d597210"
+              },
+              "index_sha256": "f07f198558a78caa9f58ab36d56bb1444d084451de141a30402e2a5919e3b32a"
+            },
+            {
+              "material": "BrushedAluminium",
+              "triangles": 586,
+              "vertices": 517,
+              "attribute_sha256": {
+                "POSITION": "fbb1adc71703aac691ccd95900523246d804cf0acc7f5da6ff5b54d2df4a5e70",
+                "NORMAL": "a1d5194fba5afba018af51cf5a7c691c87737ad2d422ff858bc0c2a886796782",
+                "TEXCOORD_0": "5d020056089153f2e4e84216c98287852e190d7e33d7409af2fb21f047e5ae1b"
+              },
+              "index_sha256": "7d44a42239aaee9d4cafe6f211a6e0d945e8545aeb454010a69afcb538688240"
+            },
+            {
+              "material": "SatinAccent",
+              "triangles": 412,
+              "vertices": 214,
+              "attribute_sha256": {
+                "POSITION": "3c96f02ca88a9181d856ee547a89043fff374a031dcf2c3646ebbb26a3e27a01",
+                "NORMAL": "988a411e88e8a7a12412fba4086d92595dda33c14b677a8f799fd128bc9240ea",
+                "TEXCOORD_0": "1a99dd5ea5ce7d34930116677beeec5efe4d8d94e1aca35d57673172fd948638"
+              },
+              "index_sha256": "e72a51a261495e91de69941827d96908936f5788799dac6c58fd8f2ebbcb545d"
+            },
+            {
+              "material": "RearBrakeLens",
+              "triangles": 24,
+              "vertices": 32,
+              "attribute_sha256": {
+                "POSITION": "7e9070e794a34b5493c99ccea5541dbf82661632b49df76063f246d4cffb7fc9",
+                "NORMAL": "1644bab55cc3beb30a7ac5de737ee5bde7de37d98037bfc9f00038e91f1c218a",
+                "TEXCOORD_0": "88395c67861c4dc857c6407d89f9938de6cb0ac8a7ef7c2dce97d194b80a0418"
+              },
+              "index_sha256": "f88c4e275843f82ad2d745cb447891d83b044c55d8234f7681108a816f02d1af"
+            },
+            {
+              "material": "Fleet_kupferpfeil_paint",
+              "triangles": 768,
+              "vertices": 394,
+              "attribute_sha256": {
+                "POSITION": "b7b839a25b30608f84dd45af27b2f9dd987a23b44ec022dc7c6ed2f3e2f1b952",
+                "NORMAL": "8a9d0247f5fbff1fe7a0ee3d4e9413c642b44deb000e48d8cc5431c753862d06",
+                "TEXCOORD_0": "c713db46d43fef107ac303b3652c6c2fe6c3bf9b5b815fb24b981cae2ecbe4d1"
+              },
+              "index_sha256": "ff5909af1c3d84f238322dba547152a38bf4f6e3fd18e5a78dd1dda55bf649c8"
+            },
+            {
+              "material": "InsetCyanLens",
+              "triangles": 118,
+              "vertices": 84,
+              "attribute_sha256": {
+                "POSITION": "9a49fa0f565211f0528b82ffa1f214d3a0c41aaee15827a7619b8cf08428d58d",
+                "NORMAL": "10ee3295f14400d7d2ab2c3f46df98e6819963fd2e160a9156cf48228d217ec8",
+                "TEXCOORD_0": "778fd45f4b81a0690f35c62dca288839ce50d8a50ac31e99b45e8818cc84342f"
+              },
+              "index_sha256": "f49a5e13076a6ef0a0a33165463a992a3f2fdfd51f41152be9f96b22f9d63433"
+            },
+            {
+              "material": "CeramicPearl",
+              "triangles": 10,
+              "vertices": 7,
+              "attribute_sha256": {
+                "POSITION": "ca1366578dc38cf480e41c93c614338c21cc9350e8b5f7018b4d96f4db535d93",
+                "NORMAL": "593e4a7cb50b32deddb5a84dc7c508400e8ba20545a549758acfb58d5766d2e3",
+                "TEXCOORD_0": "17577a69706191c485d2e550b9e4df6a9643deeaeb3bf8994d7fcfb69611a104"
+              },
+              "index_sha256": "71bc1bb59f3f78c59407759836c798bc46d5915ac2ea58c56e2b1e7ec49e85bf"
+            }
+          ],
+          "node_transform": {
+            "translation": [
+              0,
+              0.47999998927116394,
+              -1.25
+            ]
+          }
+        },
+        "ShowroomDetail": {
+          "triangles": 960,
+          "vertices": 594,
+          "components": 22,
+          "closed_components": 22,
+          "open_components": 0,
+          "surfaces": [
+            {
+              "material": "LampGlass",
+              "triangles": 376,
+              "vertices": 262,
+              "attribute_sha256": {
+                "POSITION": "fabc536380df5bb0f8a96a5ece4cbfdb12555dd94f99564a6db87c3ab93d085f",
+                "NORMAL": "de65fb4d886a5ba0d9739261f2d0015ee1803b0fa2b32d722ce8119facd2182d",
+                "TEXCOORD_0": "a374e4f0fe797f557fe815eefa738d564ca298d32d7458a777928d70d636319b"
+              },
+              "index_sha256": "04f414cdbd57d8f2a52a467c86894618932ff037e92654f55ea6140bc0b305a0"
+            },
+            {
+              "material": "Titanium_bbb29d",
+              "triangles": 120,
+              "vertices": 64,
+              "attribute_sha256": {
+                "POSITION": "f2d04dd83d45f97baa1f49cb5829376dfb7e5ad4ba10d4912f5ca9950e6a0a85",
+                "NORMAL": "7282059d7f646af9ed3022ae380903d919030facda1b94a9773f77bb0a5cea25",
+                "TEXCOORD_0": "7d9d576370aa9c5a2a0067379fdaaad47071579074864116192e24df68d6d10b"
+              },
+              "index_sha256": "8341e65893b5d5966455517d999a208880cbd23ad15deaf5d364451c62fc8d02"
+            },
+            {
+              "material": "Titanium_847199",
+              "triangles": 120,
+              "vertices": 64,
+              "attribute_sha256": {
+                "POSITION": "2b2aacaed7edd43b533bc26c3bcac6037116aaca434cecf5541eab1d2a5025b7",
+                "NORMAL": "7282059d7f646af9ed3022ae380903d919030facda1b94a9773f77bb0a5cea25",
+                "TEXCOORD_0": "5f63314a7f343b3317014542f6053b3856f9561c4cc3e225be23d4324a1d1784"
+              },
+              "index_sha256": "8341e65893b5d5966455517d999a208880cbd23ad15deaf5d364451c62fc8d02"
+            },
+            {
+              "material": "Titanium_697998",
+              "triangles": 120,
+              "vertices": 64,
+              "attribute_sha256": {
+                "POSITION": "e053a83d208ddc05916665db0024ddb5b75f9413d74c15095780fec2391f9874",
+                "NORMAL": "7282059d7f646af9ed3022ae380903d919030facda1b94a9773f77bb0a5cea25",
+                "TEXCOORD_0": "5f63314a7f343b3317014542f6053b3856f9561c4cc3e225be23d4324a1d1784"
+              },
+              "index_sha256": "8341e65893b5d5966455517d999a208880cbd23ad15deaf5d364451c62fc8d02"
+            },
+            {
+              "material": "SatinAccent",
+              "triangles": 224,
+              "vertices": 140,
+              "attribute_sha256": {
+                "POSITION": "124c86d631b6a9210e903285aadbd4c2871fffbcb302824b5f474826e2e65fc6",
+                "NORMAL": "275efdc788d1fe8b0aaee5c098fa1fdcc530586075d7f071bf6d78547e33e1a9",
+                "TEXCOORD_0": "482df6d5da569486307b2cdbd96be788a6c156a545a4ea3624ba23220618faab"
+              },
+              "index_sha256": "002f9c21055f0448f3af080a7f2ebc142a556082f0b4cde7969a34d41eb58794"
+            }
+          ],
+          "node_transform": {
+            "translation": [
+              -0.24199999868869781,
+              0.6830000281333923,
+              1.0820000171661377
+            ]
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "condition": "Original RED has exactly seven open LOD2 components",
+      "passed": true
+    },
+    {
+      "condition": "Candidate GREEN has zero open components in all original meshes",
+      "passed": true
+    },
+    {
+      "condition": "All material and image definitions unchanged",
+      "passed": true
+    },
+    {
+      "condition": "LOD0 node transform unchanged",
+      "passed": true
+    },
+    {
+      "condition": "LOD0 all original vertex and index attributes unchanged",
+      "passed": true
+    },
+    {
+      "condition": "LOD1 node transform unchanged",
+      "passed": true
+    },
+    {
+      "condition": "LOD1 all original vertex and index attributes unchanged",
+      "passed": true
+    },
+    {
+      "condition": "LOD2 node transform unchanged",
+      "passed": true
+    },
+    {
+      "condition": "All original LOD2 material surfaces retained",
+      "passed": true
+    },
+    {
+      "condition": "Seven untouched LOD2 material surfaces byte-exact",
+      "passed": true
+    },
+    {
+      "condition": "Only the explicit +70 triangle repair budget delta",
+      "passed": true
+    },
+    {
+      "condition": "ShowroomDetail node transform unchanged",
+      "passed": true
+    },
+    {
+      "condition": "ShowroomDetail all original vertex and index attributes unchanged",
+      "passed": true
+    }
+  ],
+  "script_sha256": "ac739a5a644d8e94cfa42ed55bc04775555f25ce5442c6e1a95c2967b78b5a0e",
+  "godot_import_executed": false,
+  "complete_skin_bvh_executed": false,
+  "production_registered": false
+}

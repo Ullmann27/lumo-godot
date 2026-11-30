@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-11-30T10:43:41.754145+00:00",
+  "command": [
+    "/workspace/scratch/a419059a55eb/native-tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/run/lumo-kupferpfeil-reed-engine-20261130/candidate",
+    "--script",
+    "res://capture_imported.gd"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.7743528159999187,
+  "peak_rss_bytes": 102387712,
+  "minimum_available_memory_bytes": 5746249728,
+  "available_before_bytes": 5775790080,
+  "disk_free_before_bytes": 4725403648,
+  "configured_worker_threads": 2,
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "actual_os_thread_peak": 6,
+  "abort": null,
+  "executable_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "log_sha256": "020c21da3d80b9b4881a17a2cfcd1acf2b92b91b0b2436c0540e1bcf2d606368",
+  "monitor_sha256": "96251b5f296f49ef136b1f02015c5e2e85088f66d51fc725b4502ffad0a94228"
+}

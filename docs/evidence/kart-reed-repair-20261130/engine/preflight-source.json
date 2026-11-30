@@ -1,0 +1,13 @@
+{
+  "native_source": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "empty_caches_before_first_run": true,
+  "source_project_sha256": "fdc11ca39b57bf970b0ddd9d412fb42e6cca7628153054246a243ba3bf7ffced",
+  "minimal_project_sha256": "44ae482da120c9d13122680d4ff4e79379a8a3c40412bc4066472da2b47c9793",
+  "import_profile_sha256": "68751bf27a0afc2f792648b45af199a4747168e19cd18a8ad9b1db6ccc4684a8",
+  "model_sha256": {
+    "original": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+    "candidate": "7a2b9d0343240685a0ea6bf2fef2b88be75fff5baa7e01fd70f69af2d8a95b71"
+  },
+  "scope": "Original editor and rendering sections; no gameplay autoloads. Same original import profile and resource paths in independent projects. Worker pool limited to two for this isolated import proof.",
+  "worker_pool_max_threads": 2
+}

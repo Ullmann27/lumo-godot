@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-30T10:39:57.869443+00:00",
+  "command": [
+    "/usr/bin/blender",
+    "-b",
+    "--factory-startup",
+    "-t",
+    "2",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "/run/lumo-kupferpfeil-profile-v1-review-20261130/check_reed_canonical.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 2.0135933490000752,
+  "peak_rss_bytes": 242237440,
+  "minimum_available_memory_bytes": 3205001216,
+  "available_before_bytes": 3404091392,
+  "disk_free_before_bytes": 4730482688,
+  "configured_worker_threads": 2,
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "actual_os_thread_peak": 12,
+  "abort": null,
+  "executable_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "log_sha256": "a6aafac887440e888d837c806c60db4a78c08ffee7d8b26fdb885322dcfd1461",
+  "monitor_sha256": "96251b5f296f49ef136b1f02015c5e2e85088f66d51fc725b4502ffad0a94228"
+}

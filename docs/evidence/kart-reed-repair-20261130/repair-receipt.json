@@ -1,0 +1,218 @@
+{
+  "status": "AUTHORED_REED_CANDIDATE_CANONICAL_AND_ENGINE_QA_PENDING",
+  "source_sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+  "source_spec_sha256": "b3285180ba3ca730c6a50fbdbdac4f3f203ea4c5d39a39525ec0a3eca993c44d",
+  "candidate_sha256": "7a2b9d0343240685a0ea6bf2fef2b88be75fff5baa7e01fd70f69af2d8a95b71",
+  "candidate_bytes": 665324,
+  "script_sha256": "7eacd862db86702655e9147be4c27dd0c2566b1f90d756d81dc5e4dea567668e",
+  "source_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "removed_target_triangles": 14,
+  "copied_original_donor_triangles": 84,
+  "lod2_triangle_delta": 70,
+  "original_binary_prefix_unchanged": true,
+  "materials_and_nodes_unchanged": true,
+  "preservation": [
+    {
+      "node": "LOD0",
+      "material": "GraphiteComposite",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD0",
+      "material": "WovenSeatUpholstery",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD0",
+      "material": "BrushedAluminium",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD0",
+      "material": "SatinAccent",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD0",
+      "material": "RearBrakeLens",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD0",
+      "material": "Fleet_kupferpfeil_paint",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD0",
+      "material": "InsetCyanLens",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD0",
+      "material": "CeramicPearl",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD1",
+      "material": "GraphiteComposite",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD1",
+      "material": "WovenSeatUpholstery",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD1",
+      "material": "BrushedAluminium",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD1",
+      "material": "SatinAccent",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD1",
+      "material": "RearBrakeLens",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD1",
+      "material": "Fleet_kupferpfeil_paint",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD1",
+      "material": "InsetCyanLens",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD1",
+      "material": "CeramicPearl",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD2",
+      "material": "GraphiteComposite",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD2",
+      "material": "WovenSeatUpholstery",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD2",
+      "material": "BrushedAluminium",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": false
+    },
+    {
+      "node": "LOD2",
+      "material": "SatinAccent",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD2",
+      "material": "RearBrakeLens",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD2",
+      "material": "Fleet_kupferpfeil_paint",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD2",
+      "material": "InsetCyanLens",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "LOD2",
+      "material": "CeramicPearl",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "ShowroomDetail",
+      "material": "LampGlass",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "ShowroomDetail",
+      "material": "Titanium_bbb29d",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "ShowroomDetail",
+      "material": "Titanium_847199",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "ShowroomDetail",
+      "material": "Titanium_697998",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    },
+    {
+      "node": "ShowroomDetail",
+      "material": "SatinAccent",
+      "exact_triangle_attributes_match_expected": true,
+      "original_surface_unchanged": true
+    }
+  ],
+  "scalar_component_diagnostic": {
+    "LOD0": {
+      "triangles": 15112,
+      "open_components": 0,
+      "components": 45
+    },
+    "LOD1": {
+      "triangles": 6498,
+      "open_components": 0,
+      "components": 45
+    },
+    "LOD2": {
+      "triangles": 2624,
+      "open_components": 0,
+      "components": 47
+    },
+    "ShowroomDetail": {
+      "triangles": 960,
+      "open_components": 0,
+      "components": 22
+    }
+  },
+  "budget_scope": "Authored counts reported explicitly; no inherited Meshy budget or threshold is introduced or changed.",
+  "canonical_verifier_executed": false,
+  "godot_import_executed": false,
+  "complete_skin_bvh_executed": false,
+  "seat_geometry_repaired": false,
+  "production_registered": false
+}

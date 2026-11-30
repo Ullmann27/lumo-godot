@@ -1,0 +1,4 @@
+[ReedCanonical] PASS 13 {"original": {"LOD0": {"triangles": 15112, "components": 45, "open_components": 0}, "LOD1": {"triangles": 6498, "components": 45, "open_components": 0}, "LOD2": {"triangles": 2554, "components": 47, "open_components": 7}, "ShowroomDetail": {"triangles": 960, "components": 22, "open_components": 0}}, "candidate": {"LOD0": {"triangles": 15112, "components": 45, "open_components": 0}, "LOD1": {"triangles": 6498, "components": 45, "open_components": 0}, "LOD2": {"triangles": 2624, "components": 47, "open_components": 0}, "ShowroomDetail": {"triangles": 960, "components": 22, "open_components": 0}}}
+Blender 4.3.2
+
+Blender quit

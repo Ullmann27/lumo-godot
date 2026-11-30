@@ -1,0 +1,2890 @@
+{
+	"capture_script_sha256": "6ff971cc1f1195ce15b00cad2c5ab8db437049d187df34fbc3045138d2cb8698",
+	"complete_skin_bvh_executed": false,
+	"engine": {
+		"build": "official",
+		"hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+		"hex": 263683,
+		"major": 4,
+		"minor": 6,
+		"patch": 3,
+		"status": "stable",
+		"string": "4.6.3-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"helper_sha256": "48d1ac5b9a33beb6254f893912dab971497621666204ec13700f182de219307b",
+	"meshes": [
+		{
+			"faces_file": "res://evidence/LOD0.faces.bin",
+			"faces_sha256": "132015ae6c1f7ce1e12e269672d96babfe21486a21d2867f912f859933da6d46",
+			"name": "LOD0",
+			"path": "Shell_kupferpfeil/LOD0",
+			"surfaces": [
+				{
+					"attributes": [
+						{
+							"sha256": "d81148a4c3048ea7635f74590a1e8176e3137664d4a7bf48f841c32ffd52b1fb",
+							"size": 1495,
+							"type": 36
+						},
+						{
+							"sha256": "5cc3f972571561d77db4ca8f27b8ae3dc81c1c42f24060e7db8fb2cb347ba83f",
+							"size": 1495,
+							"type": 36
+						},
+						{
+							"sha256": "61cee980d856002780aae2a502a323ca670cb022915abda832c0d9afe6799bdd",
+							"size": 5980,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "6fe384a866b0840c6b08851d3647bfcdaf2d38ad35a785135eb2314323df5a48",
+							"size": 1495,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "41ec242ee5960b820f765498b6a0c500fbfe05145003f41487a09b1b0e688b32",
+							"size": 7704,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.0941, 0.1373, 0.1765, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.18000000715256",
+						"name": "GraphiteComposite",
+						"roughness": "0.44999998807907",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 7704,
+						"source_vertex_count": 1495,
+						"surface": 0,
+						"triangle_count": 2568
+					},
+					"surface": 0
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "26fe6244de38d6c1abcf32f0856d8d30ada4b154ae76cd19bb5ef61f811e68e0",
+							"size": 635,
+							"type": 36
+						},
+						{
+							"sha256": "b4c2fca8c5864008baf6193fbe7879db61afbfc97dd7e7ec58cdedc01205fe4a",
+							"size": 635,
+							"type": 36
+						},
+						{
+							"sha256": "64880db97849ebc2f49afe94abda71e3540877fdcd82c69871171a14b44633a9",
+							"size": 2540,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "ee335607f430e33261c30655356ec6fcadd887449eab27fcee1de1887478ce7a",
+							"size": 635,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "aea210a0db77c86681e7f8e326f98f9743bdd3c90732417c879d19d7a6cfe89d",
+							"size": 3444,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.1608, 0.2627, 0.3686, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.01999999955297",
+						"name": "WovenSeatUpholstery",
+						"roughness": "0.80000001192093",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 3444,
+						"source_vertex_count": 635,
+						"surface": 1,
+						"triangle_count": 1148
+					},
+					"surface": 1
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "53270c6b7ca0b978f63f110bcbf0a9438c4a4768276ac1ab29764b2cc0c43be4",
+							"size": 2808,
+							"type": 36
+						},
+						{
+							"sha256": "fefa9ee140d5e79e420ed98baae181fb21ebf90e61230d24b2ba26ace914c3f7",
+							"size": 2808,
+							"type": 36
+						},
+						{
+							"sha256": "c266f5ea853b495402a8f36d749643738de5fe9e43c484818d546eecba796eb4",
+							"size": 11232,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "7352da5198aa618ce0a01fae7f38f228f2b3309339f9b658232b516a7c4dbe72",
+							"size": 2808,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "65d16074b30044bd987cce8dead6394672917bfd53e5d201961765fe2fffb08b",
+							"size": 12876,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.7255, 0.7882, 0.8039, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.80000001192093",
+						"name": "BrushedAluminium",
+						"roughness": "0.25999999046326",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 12876,
+						"source_vertex_count": 2808,
+						"surface": 2,
+						"triangle_count": 4292
+					},
+					"surface": 2
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "57e746065df22a3360a9596f12a22f2862bd3337b42c61caaf1c0f6fdb8abd8b",
+							"size": 992,
+							"type": 36
+						},
+						{
+							"sha256": "14af80a4bac08f8cc154374d4bda77eab1202d22901366fcdbe369d1010fbe20",
+							"size": 992,
+							"type": 36
+						},
+						{
+							"sha256": "ec79bffcf8b3886348cf196abe19918db08c291f7b36673a4a19827aeae446ac",
+							"size": 3968,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "a8a1004b94ad8f64ac96ec925d5a2f362d6fcefcaaf959b11359398db7a4b4de",
+							"size": 992,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "5c245dd515d8a4eb41042289ebfc2e950c20534c46573af9850ccad3a7c62414",
+							"size": 5904,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.4196, 0.1569, 0.1176, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.55000001192093",
+						"name": "SatinAccent",
+						"roughness": "0.30000001192093",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 5904,
+						"source_vertex_count": 992,
+						"surface": 3,
+						"triangle_count": 1968
+					},
+					"surface": 3
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "0bd1c8d24cdebf934503e50ae3bbb29d63c916709f48a66dcf3fed4505473a3a",
+							"size": 262,
+							"type": 36
+						},
+						{
+							"sha256": "3f3cde23b3f7fb7f6997fb9c45be684d10f2e79c57fefabde70fa30ad171d553",
+							"size": 262,
+							"type": 36
+						},
+						{
+							"sha256": "b53ea2f4fd52041a03ce25772c7b6c3329f185ad0ca6826beef73eff2abe9baf",
+							"size": 1048,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "962e20cded4df825f6425f8e51e97763a384e3e0c0557074b0034622fa61ea33",
+							"size": 262,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "798a82a3b67b5ca33f67b60130fbbf7b15f660b4df906112566b5eef6aa4ce7c",
+							"size": 1128,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.9333, 0.3137, 0.3137, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.6197, 0.1967, 0.1967, 1.0)",
+						"emission_enabled": "true",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.11999999731779",
+						"name": "RearBrakeLens",
+						"roughness": "0.23999999463558",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 1128,
+						"source_vertex_count": 262,
+						"surface": 4,
+						"triangle_count": 376
+					},
+					"surface": 4
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "8a898efabb1e3b64e08d75479f39ab77bc41f7968db056b3b3e4554fd232cb31",
+							"size": 1848,
+							"type": 36
+						},
+						{
+							"sha256": "fc4d750962a5feae2c58baebbfe90729b545e4ef4a3263e365021a66b6055b2c",
+							"size": 1848,
+							"type": 36
+						},
+						{
+							"sha256": "52c133f0d9acf21ac86dfbedd2216f771f9482352cd1df2d0d2344ca9d74a8bb",
+							"size": 7392,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "a7163027099f12ff07e397c0fd91355a8a3d543b10d4f9e79c0e2395094205ac",
+							"size": 1848,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "9612a02d8c479058697239ec8679f7afa0f0765b861994d89ea19df594d262f1",
+							"size": 11028,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.7412, 0.3529, 0.2549, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.34000000357628",
+						"name": "Fleet_kupferpfeil_paint",
+						"roughness": "0.25",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 11028,
+						"source_vertex_count": 1848,
+						"surface": 5,
+						"triangle_count": 3676
+					},
+					"surface": 5
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "757548c2bf888096941fc4c74d6cad00193af4ff3ff65835d6baef888cb0792e",
+							"size": 646,
+							"type": 36
+						},
+						{
+							"sha256": "2f15495b0287aafa61c369120251dfb6c5b2e80b0f66311e26564f396ae4d003",
+							"size": 646,
+							"type": 36
+						},
+						{
+							"sha256": "109b2c53400f2c16ca23de42493b35fc330e4741b376374a57417568404d1c1f",
+							"size": 2584,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "6507696c03344e8ee9a2454285aa26731e47ceb5df0c95f3bb866245663c2ccb",
+							"size": 646,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "2c2e772722f300ec216a49b6a2cf8a4d36ef2587ddbbd4983592f27cd927b800",
+							"size": 3168,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(1.0, 0.7804, 0.4588, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.7977, 0.6202, 0.3603, 1.0)",
+						"emission_enabled": "true",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.15000000596046",
+						"name": "InsetCyanLens",
+						"roughness": "0.21999999880791",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 3168,
+						"source_vertex_count": 646,
+						"surface": 6,
+						"triangle_count": 1056
+					},
+					"surface": 6
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "3e68a4cad0778b9eaa4329591beb5e740be5f617b4bc01a8a0cf61f3c9c78aa2",
+							"size": 16,
+							"type": 36
+						},
+						{
+							"sha256": "30fcdfaa3ea0e5fda5b945a017ffcb511a2670590f5a92afd6fcecc944da5d2b",
+							"size": 16,
+							"type": 36
+						},
+						{
+							"sha256": "66a5e275c60a94bd119ad67d8ff4819d87ec861362c76c86bfefae840ee6eb0e",
+							"size": 64,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "d6429c1cf3baa0aec65903c33f805dc53c5b53269cf6e0670abad106f14c58a9",
+							"size": 16,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "fc328de587d8c35370e54db6cba880efa7e4654c4855fba1c687c674cbe6b9cf",
+							"size": 84,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(1.0, 0.9412, 0.7843, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.28000000119209",
+						"name": "CeramicPearl",
+						"roughness": "0.28000000119209",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 84,
+						"source_vertex_count": 16,
+						"surface": 7,
+						"triangle_count": 28
+					},
+					"surface": 7
+				}
+			],
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.479999989271164,
+				-1.25
+			],
+			"triangle_count": 15112
+		},
+		{
+			"faces_file": "res://evidence/LOD1.faces.bin",
+			"faces_sha256": "971b8da322a660b5eb4db7bc8cab3cf33dff613725c776372b39db03cc6853bd",
+			"name": "LOD1",
+			"path": "Shell_kupferpfeil/LOD1",
+			"surfaces": [
+				{
+					"attributes": [
+						{
+							"sha256": "f881d5abf2331282d25c09f27d27c9bda02949a71c381f0335a6d898e301e3bb",
+							"size": 778,
+							"type": 36
+						},
+						{
+							"sha256": "42fbff2927bb274e93d66a9f5f3a75bfc37e01769d0b71454769e5346dfadcdc",
+							"size": 778,
+							"type": 36
+						},
+						{
+							"sha256": "bb25f49dd53a3c746fcf0fe48d81811326a8e500fc41968427e380c823410d63",
+							"size": 3112,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "81878acdca56a0887566a0c3c408db73324295a2200116f2ff4ab0104d044006",
+							"size": 778,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "5e1c2f21fbae75ae50d52916adef38fbc149bf62833cf8be71777afdd3d920ac",
+							"size": 3984,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.0941, 0.1373, 0.1765, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.18000000715256",
+						"name": "GraphiteComposite",
+						"roughness": "0.44999998807907",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 3984,
+						"source_vertex_count": 778,
+						"surface": 0,
+						"triangle_count": 1328
+					},
+					"surface": 0
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "7670b5ff25c146bfea12cb54bf21b8534cc00bee186d8cb5068d9e2c52db1683",
+							"size": 277,
+							"type": 36
+						},
+						{
+							"sha256": "bd5b072dfa942e0686389a455f976d2148729a2f6dfac7cbffef7d884b284d28",
+							"size": 277,
+							"type": 36
+						},
+						{
+							"sha256": "5cd8b14f0fecb25ce842442e768cea644f2b4af85a8aa4c9b6c88db18b619c4f",
+							"size": 1108,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "9246a99f2278c91cb4b591de4ad0136562a2d06bbd6f8b51ace73dc0d8da8770",
+							"size": 277,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "95151ce2fcc02c60cf733fbe77f027d20355383d79a140b3f0ef11caa3c5340e",
+							"size": 1548,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.1608, 0.2627, 0.3686, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.01999999955297",
+						"name": "WovenSeatUpholstery",
+						"roughness": "0.80000001192093",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 1548,
+						"source_vertex_count": 277,
+						"surface": 1,
+						"triangle_count": 516
+					},
+					"surface": 1
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "08791be9505d43d67e2d7588d60b96bfc4d8ee2a4bf3f592231739e81a7092fd",
+							"size": 958,
+							"type": 36
+						},
+						{
+							"sha256": "7dbd79b758ac6a6aebd30d344fa854868d1e8fabf8680ed79d065814dc46857e",
+							"size": 958,
+							"type": 36
+						},
+						{
+							"sha256": "31a7dd068e9d68dc24adb2ff05d6eeef7a1002817285228702995fcab4909317",
+							"size": 3832,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "ea223ff68c52d7f5abd866936b22d57217bbf452ca4dc060cbc76b533b572ef4",
+							"size": 958,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "48c00bfa426bb18a294292714ed2bca81b6ab70bddf6af448eb75037dcf16f2c",
+							"size": 4158,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.7255, 0.7882, 0.8039, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.80000001192093",
+						"name": "BrushedAluminium",
+						"roughness": "0.25999999046326",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 4158,
+						"source_vertex_count": 958,
+						"surface": 2,
+						"triangle_count": 1386
+					},
+					"surface": 2
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "b66024e16f1dc3728515c3a28b44118c58331b7c1385a7ae92ab078cf6c68314",
+							"size": 520,
+							"type": 36
+						},
+						{
+							"sha256": "ea8bdb18fd3fb2433695fd8d23cc7c6b49430d80ea37f90ec8b5ecebb8f24a5e",
+							"size": 520,
+							"type": 36
+						},
+						{
+							"sha256": "8352c6c9c9b24ac82a84736af4fa4af62c668ba3cabfa5375ec0a443920ffbfd",
+							"size": 2080,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "aa948ff01c2f368cb489436593f28692469f8061fa47dad97ab52747f435f245",
+							"size": 520,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "5c718b80ef8f6f86c00e250cc8303673bb14f7bfc95b1dfd021190816e0cffd3",
+							"size": 3072,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.4196, 0.1569, 0.1176, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.55000001192093",
+						"name": "SatinAccent",
+						"roughness": "0.30000001192093",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 3072,
+						"source_vertex_count": 520,
+						"surface": 3,
+						"triangle_count": 1024
+					},
+					"surface": 3
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "57e7aa52fbe6769ba16b5290d2605b0907f1b20f28153bdbb59b19161bddb87c",
+							"size": 82,
+							"type": 36
+						},
+						{
+							"sha256": "ea9466040ace319f6f09a0923d05b7385411a7d0f4d6d542eb6d124c02a4301a",
+							"size": 82,
+							"type": 36
+						},
+						{
+							"sha256": "96f685cd692a3ad0e393d186a40cc677238f40836569a9fee2ad95b6321bb2a2",
+							"size": 328,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "4a0fcb4fca325fc7ec2efe4a856a64ccb89e8960fff136d75599e8210207c3ac",
+							"size": 82,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "b364114cfefb21f1d56b4e3843c04af1579c55996b96c88371fc6f4ec18fd15c",
+							"size": 264,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.9333, 0.3137, 0.3137, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.6197, 0.1967, 0.1967, 1.0)",
+						"emission_enabled": "true",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.11999999731779",
+						"name": "RearBrakeLens",
+						"roughness": "0.23999999463558",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 264,
+						"source_vertex_count": 82,
+						"surface": 4,
+						"triangle_count": 88
+					},
+					"surface": 4
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "3a9cb0a7e0dd539a994949fd9cae893f6f37fbd3d57bfee81818c456cb45abd8",
+							"size": 916,
+							"type": 36
+						},
+						{
+							"sha256": "dc4f6596f3fcec3ec5dbf4e086c8adfc446ee38c72ba4abdf11f70aaf51695aa",
+							"size": 916,
+							"type": 36
+						},
+						{
+							"sha256": "91661d25340a1e767267914f501b8c02c29f6e8e3484a2f4ab6e4f0cd95f3360",
+							"size": 3664,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "82394b5e31c51b3d1d75562c5aab0342c4d4ce19e61e093e2c2e25d910375459",
+							"size": 916,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "67d7f8a999984b2af6d45c82e968760a7a239e894cd393553cdaba26fa9876c9",
+							"size": 5436,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.7412, 0.3529, 0.2549, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.34000000357628",
+						"name": "Fleet_kupferpfeil_paint",
+						"roughness": "0.25",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 5436,
+						"source_vertex_count": 916,
+						"surface": 5,
+						"triangle_count": 1812
+					},
+					"surface": 5
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "264f6de41df4b33fc63e1db9d4d5ae93fce634ad8cfe23aded9ed77211dbd3e4",
+							"size": 198,
+							"type": 36
+						},
+						{
+							"sha256": "01b475a0a6ad1a950e5f75169035d6aa93b42201e1be559e8bcfa97f62ffc506",
+							"size": 198,
+							"type": 36
+						},
+						{
+							"sha256": "8b240be7ce414bd97dadaf0eb81bde1875b60b89778c249f7fd6bc23239f17ef",
+							"size": 792,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "26d3a891ad092f0f40a07575aef26d98d797a884ede1d006eed7e9d62672538c",
+							"size": 198,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "c240cd12973356aa4f1df1cfeab861920e96adaeb1f1664bd5b957ea624dc1de",
+							"size": 960,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(1.0, 0.7804, 0.4588, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.7977, 0.6202, 0.3603, 1.0)",
+						"emission_enabled": "true",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.15000000596046",
+						"name": "InsetCyanLens",
+						"roughness": "0.21999999880791",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 960,
+						"source_vertex_count": 198,
+						"surface": 6,
+						"triangle_count": 320
+					},
+					"surface": 6
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "8dc9aece12f92dca571d2127aa871b7b3b98662149921cbb485e4ec09493d30a",
+							"size": 14,
+							"type": 36
+						},
+						{
+							"sha256": "eee7476b9c3beacd997a395313ee8cb278f031eb173157fda297bf6589da0c9e",
+							"size": 14,
+							"type": 36
+						},
+						{
+							"sha256": "a2559d04c320e59b8a5f7a8d1a648d845003172726353d4510dfde4af9a8f707",
+							"size": 56,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "913ff074c24481629caaaa3cd3c28a2cab2984b28c34e9dad3fef8b955ab1dd8",
+							"size": 14,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "61755a506f713a840968b5e5ef8404dc1660a69768087465795de18fb9cf7190",
+							"size": 72,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(1.0, 0.9412, 0.7843, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.28000000119209",
+						"name": "CeramicPearl",
+						"roughness": "0.28000000119209",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 72,
+						"source_vertex_count": 14,
+						"surface": 7,
+						"triangle_count": 24
+					},
+					"surface": 7
+				}
+			],
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.479999989271164,
+				-1.25
+			],
+			"triangle_count": 6498
+		},
+		{
+			"faces_file": "res://evidence/LOD2.faces.bin",
+			"faces_sha256": "73eda874170cfd9e3e228a81929a1238791bdcbb7f4a8670f572174e7faae0d4",
+			"name": "LOD2",
+			"path": "Shell_kupferpfeil/LOD2",
+			"surfaces": [
+				{
+					"attributes": [
+						{
+							"sha256": "8cd525bf211df20dd62b12ed9b14f0d0a1fc9478ac9a31611d2c22d92d9224a9",
+							"size": 333,
+							"type": 36
+						},
+						{
+							"sha256": "77d049d9c38606484bfa1955f661da5152861ffb89efc4497de2bac1e77c9be4",
+							"size": 333,
+							"type": 36
+						},
+						{
+							"sha256": "220fa381d7bb328fa804d565fc54ed29d22c4ddb43defbb57365121ddcb684c2",
+							"size": 1332,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "b1d88a5a9d4bc7a551adcffda85a74ddd2f20b3ede93b44b763758f8e283179d",
+							"size": 333,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "c55b46e18396668008e15ea22d2c89dc291d7e5bc844f611e0902feb5c40f439",
+							"size": 1530,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.0941, 0.1373, 0.1765, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.18000000715256",
+						"name": "GraphiteComposite",
+						"roughness": "0.44999998807907",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 1530,
+						"source_vertex_count": 333,
+						"surface": 0,
+						"triangle_count": 510
+					},
+					"surface": 0
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "d228feebc04ae2f4f2e5d9e843b7cf3b6c4cd6848e756f5710b36a6499d13a37",
+							"size": 112,
+							"type": 36
+						},
+						{
+							"sha256": "495499f802f9addad2c67e22115f3cc64c6508dcf7bd259300e38901df892ee8",
+							"size": 112,
+							"type": 36
+						},
+						{
+							"sha256": "d676ab3ae17d8431a47b829e084abcf20853507c85e2c5357e58b9b5cbe37b9c",
+							"size": 448,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "4c498ff006a41627cb5b6c3784b770c9509ae9b24af9be333c7febe618625ea0",
+							"size": 112,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "35d2eb07f98b2361c234c98b96007195592dc5832affa57b470654594376449e",
+							"size": 588,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.1608, 0.2627, 0.3686, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.01999999955297",
+						"name": "WovenSeatUpholstery",
+						"roughness": "0.80000001192093",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 588,
+						"source_vertex_count": 112,
+						"surface": 1,
+						"triangle_count": 196
+					},
+					"surface": 1
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "797fd99b30058aefe066d58cbe2e12f93278dae84facc79825aeaa2b8d9b1646",
+							"size": 489,
+							"type": 36
+						},
+						{
+							"sha256": "69def90e39f52951f397147dfd1ec55161c3d175b254a591ad391af22833eb33",
+							"size": 489,
+							"type": 36
+						},
+						{
+							"sha256": "f44cc57240dd23991f83741643632136b6ad474635731317ea8bf8a7657d0a81",
+							"size": 1956,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "7177aa8263dc9b2ce1b7fc1fe62b9f96ade642143b3d8d84a6868215c8f2e686",
+							"size": 489,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "8aa4b0ee7992c17b50515fcc885735d5c31a8b5332bdda0eae1cc9e8342d8da1",
+							"size": 1758,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.7255, 0.7882, 0.8039, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.80000001192093",
+						"name": "BrushedAluminium",
+						"roughness": "0.25999999046326",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 1758,
+						"source_vertex_count": 489,
+						"surface": 2,
+						"triangle_count": 586
+					},
+					"surface": 2
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "d38a21a1929f3ba9726b8a427c1a27d2a73e8a77cbea473d2fabe3d2f9fb3b8e",
+							"size": 214,
+							"type": 36
+						},
+						{
+							"sha256": "d1a49d5f285f72278d33768b10ef7d9ea6dba87a32ca033b0d2132193d3c7a4b",
+							"size": 214,
+							"type": 36
+						},
+						{
+							"sha256": "cbb211902b52f99851d1940b7a048917c6742512e1755d794dc6748de751b6e5",
+							"size": 856,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "8583d9ee557f749685a1f4dd40cb7a6bbe8167ed92056fd4ae450bbc72aa93b4",
+							"size": 214,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "c28aa05e2a936ce801966c4e57b04c86a7ab95cd1924845b3afafb80123b2b7f",
+							"size": 1236,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.4196, 0.1569, 0.1176, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.55000001192093",
+						"name": "SatinAccent",
+						"roughness": "0.30000001192093",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 1236,
+						"source_vertex_count": 214,
+						"surface": 3,
+						"triangle_count": 412
+					},
+					"surface": 3
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "0bc63483d38eccfe07cc839a236c7a96f20a07df5a34647cb809e39e01c2fb38",
+							"size": 32,
+							"type": 36
+						},
+						{
+							"sha256": "e94f081b4053c7825d49496a5816430cd129c984ea6fae90dee7e98690d417a0",
+							"size": 32,
+							"type": 36
+						},
+						{
+							"sha256": "c97d6538ec762a98574fb07b2ef3f0a5a6b49cab2278306bb643c76b45208a24",
+							"size": 128,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "4e0597f1f59b554ddf04687d83cf1e7ba8e6eea53b0f93658741d5da2590c7a3",
+							"size": 32,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "57c72b97c9bcc72ea9f4cbf3268642513b90c7d54cd364eaac61e47694c4754a",
+							"size": 72,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.9333, 0.3137, 0.3137, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.6197, 0.1967, 0.1967, 1.0)",
+						"emission_enabled": "true",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.11999999731779",
+						"name": "RearBrakeLens",
+						"roughness": "0.23999999463558",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 72,
+						"source_vertex_count": 32,
+						"surface": 4,
+						"triangle_count": 24
+					},
+					"surface": 4
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "e5d495a0b72c0e791b6c5c8bde6d772fa5ec094b707ca3a5e4eebc37d4dd0d53",
+							"size": 394,
+							"type": 36
+						},
+						{
+							"sha256": "a3c0c297abe39c410d3683cf8023bf2206c8dd38085891433f230aa20c31db25",
+							"size": 394,
+							"type": 36
+						},
+						{
+							"sha256": "195f8c6c711239e0b928149a64c2565dd21f17669a8055f034118e98fda6f46c",
+							"size": 1576,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "5b28bed793e9f3267de3c95e167109239dd32618fc810d108d337bda27e1a015",
+							"size": 394,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "3c172f3112913e1e1ee27c1cc052370cb3a2ce4e341e0df600bb13a955ef87cd",
+							"size": 2304,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.7412, 0.3529, 0.2549, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.34000000357628",
+						"name": "Fleet_kupferpfeil_paint",
+						"roughness": "0.25",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 2304,
+						"source_vertex_count": 394,
+						"surface": 5,
+						"triangle_count": 768
+					},
+					"surface": 5
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "0ead8484bd8e7cf567bd4846e46f782c35fb4e51c328808c1c4de27e79d2b433",
+							"size": 84,
+							"type": 36
+						},
+						{
+							"sha256": "0da21d757ece9eb0b0a9874e3c173c66f9416396d16c359bd4f851b31d0a4ee2",
+							"size": 84,
+							"type": 36
+						},
+						{
+							"sha256": "058f1636e40886a0ed6b328995142cc729767ae47f634ba65ff452a5c1e32bb5",
+							"size": 336,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "72d6974bb44717294a55a8201e06065885af46147ea0b9a793b4f49a49c853d6",
+							"size": 84,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "93c82ecd59dd14764ff669c13b907e9e9e42deb5a9f6dae682f99b1c8006939b",
+							"size": 354,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(1.0, 0.7804, 0.4588, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.7977, 0.6202, 0.3603, 1.0)",
+						"emission_enabled": "true",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.15000000596046",
+						"name": "InsetCyanLens",
+						"roughness": "0.21999999880791",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 354,
+						"source_vertex_count": 84,
+						"surface": 6,
+						"triangle_count": 118
+					},
+					"surface": 6
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "6d0be9b4971cf243124b1ee1d71b345e6e96993c275e3e2b3e3a319d6aeecb42",
+							"size": 7,
+							"type": 36
+						},
+						{
+							"sha256": "4024b83afdf88a0d59e2f8075c6edb12d117d41df21a4ba1effe1f29c696ffff",
+							"size": 7,
+							"type": 36
+						},
+						{
+							"sha256": "1edf37e1ad5a52eac928690abdbd6f7207eb6f662e93d8df71ebc8a1e22f8873",
+							"size": 28,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "e749a01ff3a45d0cb1fcb5ea3477e09f07a95f5afe16030a01001335e2a7c88b",
+							"size": 7,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "4d58405937ae56a5c7aa4c8fcd6282775357f42f6e022656eeb61a9c772ccfb8",
+							"size": 30,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(1.0, 0.9412, 0.7843, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.28000000119209",
+						"name": "CeramicPearl",
+						"roughness": "0.28000000119209",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 30,
+						"source_vertex_count": 7,
+						"surface": 7,
+						"triangle_count": 10
+					},
+					"surface": 7
+				}
+			],
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.479999989271164,
+				-1.25
+			],
+			"triangle_count": 2624
+		},
+		{
+			"faces_file": "res://evidence/ShowroomDetail.faces.bin",
+			"faces_sha256": "ee6a76fac867bf54e2a753f860b92631c9210e20ba5f9290cb0a98152f365745",
+			"name": "ShowroomDetail",
+			"path": "Shell_kupferpfeil/Polish/ShowroomDetail",
+			"surfaces": [
+				{
+					"attributes": [
+						{
+							"sha256": "99861919cdeb71198a9d789f2e98f1f55b71aa864bd9091fbfdf81e3b6ca12d3",
+							"size": 262,
+							"type": 36
+						},
+						{
+							"sha256": "6305b9357746d565f900bef504dc9e16076ef66ca2f2066d0937d2bff360dbc8",
+							"size": 262,
+							"type": 36
+						},
+						{
+							"sha256": "bfb5df03634d4856e1c3b17fedf6df2b40c31c4867f2d5d3d12c020e896f10a0",
+							"size": 1048,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "985dbb022ad11fb78c17d9077ecbcf59527d4ae34ab40d0e5917b7420a1ec62e",
+							"size": 262,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "798a82a3b67b5ca33f67b60130fbbf7b15f660b4df906112566b5eef6aa4ce7c",
+							"size": 1128,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.9137, 0.9569, 0.9882, 0.31)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.03999999910593",
+						"name": "LampGlass",
+						"roughness": "0.07000000029802",
+						"transparency": "4"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 1128,
+						"source_vertex_count": 262,
+						"surface": 0,
+						"triangle_count": 376
+					},
+					"surface": 0
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "4497e0d6528194035b42c875c4eced1ea2f9237a1fec10eff1eca8388b8110bf",
+							"size": 64,
+							"type": 36
+						},
+						{
+							"sha256": "8e8fe632482dda09bdb9c0390a438f8f087cf9a912720091cc159b90f422f35a",
+							"size": 64,
+							"type": 36
+						},
+						{
+							"sha256": "140d8af1affa129ab296edbb6dae8845b4bef81679a6db85a9e93ccc397f92e4",
+							"size": 256,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "568a727859701aaf313fd1d26056212613cf1f8b3c175353faab77e4b6cf87b7",
+							"size": 64,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "361655f503b34ee62e016acb42f9507f9fa4b618f0cb5e92699777448a537261",
+							"size": 360,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.7333, 0.698, 0.6157, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.77999997138977",
+						"name": "Titanium_bbb29d",
+						"roughness": "0.25",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 360,
+						"source_vertex_count": 64,
+						"surface": 1,
+						"triangle_count": 120
+					},
+					"surface": 1
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "d65c15d2fa8269c0711c2a3762a8123af99c2b0c60abc95d97dd10c02ee7980d",
+							"size": 64,
+							"type": 36
+						},
+						{
+							"sha256": "7b4121a6459d4d118fc721e22a43de1480aa6ee0378532514496840eb6c3ddb7",
+							"size": 64,
+							"type": 36
+						},
+						{
+							"sha256": "1297bdbdaa738878ac019d1b9b943b6c1fe6dfd9038896bcde0bd0a2a14e3962",
+							"size": 256,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "568a727859701aaf313fd1d26056212613cf1f8b3c175353faab77e4b6cf87b7",
+							"size": 64,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "361655f503b34ee62e016acb42f9507f9fa4b618f0cb5e92699777448a537261",
+							"size": 360,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.5176, 0.4431, 0.6, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.77999997138977",
+						"name": "Titanium_847199",
+						"roughness": "0.25",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 360,
+						"source_vertex_count": 64,
+						"surface": 2,
+						"triangle_count": 120
+					},
+					"surface": 2
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "3b7dd07c0b2f6dfcbab3d2a7dfc36e72654d83b55cafc3750816ef351ff16c42",
+							"size": 64,
+							"type": 36
+						},
+						{
+							"sha256": "8e8fe632482dda09bdb9c0390a438f8f087cf9a912720091cc159b90f422f35a",
+							"size": 64,
+							"type": 36
+						},
+						{
+							"sha256": "140d8af1affa129ab296edbb6dae8845b4bef81679a6db85a9e93ccc397f92e4",
+							"size": 256,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "568a727859701aaf313fd1d26056212613cf1f8b3c175353faab77e4b6cf87b7",
+							"size": 64,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "361655f503b34ee62e016acb42f9507f9fa4b618f0cb5e92699777448a537261",
+							"size": 360,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.4118, 0.4745, 0.5961, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.77999997138977",
+						"name": "Titanium_697998",
+						"roughness": "0.25",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 360,
+						"source_vertex_count": 64,
+						"surface": 3,
+						"triangle_count": 120
+					},
+					"surface": 3
+				},
+				{
+					"attributes": [
+						{
+							"sha256": "96155c295ed00b6b9865f9856c6a73ef1dae33b743a16fb931f0b0885b6b6ad9",
+							"size": 140,
+							"type": 36
+						},
+						{
+							"sha256": "770557352bede5e71ce566f6102cb9ee67a539ec909ee5458ded6c8021e41e7e",
+							"size": 140,
+							"type": 36
+						},
+						{
+							"sha256": "83451159ff62bd0d5462a8fb2a1857fc0206fff3e450ae83349e59e7bbcb6a7a",
+							"size": 560,
+							"type": 32
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "ae2b23943ed3cb8e1846d79a6e671b2e9f24d6916548a19d2cc0878041c8ef84",
+							"size": 140,
+							"type": 35
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"size": 0,
+							"type": 0
+						},
+						{
+							"sha256": "f2ca4b13db33f034de27b272e04c109630c2da925a908816fb0d85aed49f6cc3",
+							"size": 672,
+							"type": 30
+						}
+					],
+					"material": {
+						"albedo_color": "(0.4196, 0.1569, 0.1176, 1.0)",
+						"class": "StandardMaterial3D",
+						"clearcoat": "1.0",
+						"clearcoat_enabled": "false",
+						"clearcoat_roughness": "0.5",
+						"cull_mode": "2",
+						"emission": "(0.0, 0.0, 0.0, 1.0)",
+						"emission_enabled": "false",
+						"emission_energy_multiplier": "1.0",
+						"metallic": "0.55000001192093",
+						"name": "SatinAccent",
+						"roughness": "0.30000001192093",
+						"transparency": "0"
+					},
+					"source": {
+						"indexed": true,
+						"primitive": 3,
+						"source_index_count": 672,
+						"source_vertex_count": 140,
+						"surface": 4,
+						"triangle_count": 224
+					},
+					"surface": 4
+				}
+			],
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				-0.241999998688698,
+				0.683000028133392,
+				1.08200001716614
+			],
+			"triangle_count": 960
+		}
+	],
+	"method": "surface_get_arrays-original-indices-float32-v1",
+	"model_sha256": "7a2b9d0343240685a0ea6bf2fef2b88be75fff5baa7e01fd70f69af2d8a95b71",
+	"nodes": [
+		{
+			"class": "Node3D",
+			"path": ".",
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0
+			]
+		},
+		{
+			"class": "Node3D",
+			"path": "Shell_kupferpfeil",
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0
+			]
+		},
+		{
+			"class": "Node3D",
+			"path": "Shell_kupferpfeil/Decal_Number_L",
+			"transform": [
+				0.0144703984260559,
+				0.00000000745058059692383,
+				0.99989527463913,
+				-0.0904196798801422,
+				0.995902895927429,
+				0.00130853429436684,
+				-0.995798647403717,
+				-0.0904291421175003,
+				0.0144111514091492,
+				-0.706697523593903,
+				0.385367006063461,
+				0.000100878009106964
+			]
+		},
+		{
+			"class": "Node3D",
+			"path": "Shell_kupferpfeil/Decal_Number_Nose",
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				0.0920478105545044,
+				-0.995754599571228,
+				0.0,
+				0.995754599571228,
+				0.0920478105545044,
+				0.0,
+				0.692768096923828,
+				-0.729355692863464
+			]
+		},
+		{
+			"class": "Node3D",
+			"path": "Shell_kupferpfeil/Decal_Number_R",
+			"transform": [
+				0.0146178007125854,
+				-0.00000000745058059692383,
+				-0.999893188476562,
+				0.0904192999005318,
+				0.995902895927429,
+				0.00132187083363533,
+				0.99579656124115,
+				-0.090428963303566,
+				0.014557957649231,
+				0.706695735454559,
+				0.385367006063461,
+				0.000101906451163813
+			]
+		},
+		{
+			"class": "Node3D",
+			"path": "Shell_kupferpfeil/Decal_Sticker_Front_L",
+			"transform": [
+				-0.371360778808594,
+				0.0000000223517417907715,
+				0.928488671779633,
+				-0.0758012682199478,
+				0.996661961078644,
+				-0.0303176939487457,
+				-0.925389349460602,
+				-0.0816394165158272,
+				-0.370121121406555,
+				-0.686125993728638,
+				0.38542851805687,
+				-0.132590845227242
+			]
+		},
+		{
+			"class": "Node3D",
+			"path": "Shell_kupferpfeil/Decal_Sticker_Front_R",
+			"transform": [
+				-0.371678233146667,
+				-0.00000000372529029846191,
+				-0.928361654281616,
+				0.0692162066698074,
+				0.997216701507568,
+				-0.0277113523334265,
+				0.925777792930603,
+				-0.0745573714375496,
+				-0.370643734931946,
+				0.686147570610046,
+				0.385478109121323,
+				-0.132594496011734
+			]
+		},
+		{
+			"class": "Node3D",
+			"path": "Shell_kupferpfeil/Decal_Sticker_Rear_L",
+			"transform": [
+				0.0870311260223389,
+				0.0000000111758708953857,
+				0.996205627918243,
+				-0.0872172713279724,
+				0.99616014957428,
+				0.00761951878666878,
+				-0.992380321025848,
+				-0.0875494778156281,
+				0.0866969227790833,
+				-0.698585152626038,
+				0.385387152433395,
+				0.170606881380081
+			]
+		},
+		{
+			"class": "Node3D",
+			"path": "Shell_kupferpfeil/Decal_Sticker_Rear_R",
+			"transform": [
+				0.0855960249900818,
+				0.00000000372529029846191,
+				-0.996329963207245,
+				0.0872389525175095,
+				0.996159195899963,
+				0.00749481841921806,
+				0.992503225803375,
+				-0.087560310959816,
+				0.0852672457695007,
+				0.698571443557739,
+				0.385387092828751,
+				0.170596867799759
+			]
+		},
+		{
+			"class": "MeshInstance3D",
+			"path": "Shell_kupferpfeil/LOD0",
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.479999989271164,
+				-1.25
+			]
+		},
+		{
+			"class": "MeshInstance3D",
+			"path": "Shell_kupferpfeil/LOD1",
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.479999989271164,
+				-1.25
+			]
+		},
+		{
+			"class": "MeshInstance3D",
+			"path": "Shell_kupferpfeil/LOD2",
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.479999989271164,
+				-1.25
+			]
+		},
+		{
+			"class": "Node3D",
+			"path": "Shell_kupferpfeil/Mount_booster",
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.284999996423721,
+				0.65184497833252,
+				0.860000014305115
+			]
+		},
+		{
+			"class": "Node3D",
+			"path": "Shell_kupferpfeil/Mount_engine",
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.665999948978424,
+				0.699999988079071
+			]
+		},
+		{
+			"class": "Node3D",
+			"path": "Shell_kupferpfeil/Mount_wing",
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.672835469245911,
+				0.990000009536743
+			]
+		},
+		{
+			"class": "Node3D",
+			"path": "Shell_kupferpfeil/Polish",
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0
+			]
+		},
+		{
+			"class": "MeshInstance3D",
+			"path": "Shell_kupferpfeil/Polish/ShowroomDetail",
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				-0.241999998688698,
+				0.683000028133392,
+				1.08200001716614
+			]
+		}
+	],
+	"original_import_profile_sha256": "68751bf27a0afc2f792648b45af199a4747168e19cd18a8ad9b1db6ccc4684a8",
+	"production_registered": false,
+	"project_sha256": "44ae482da120c9d13122680d4ff4e79379a8a3c40412bc4066472da2b47c9793",
+	"status": "CAPTURE_PASS"
+}
