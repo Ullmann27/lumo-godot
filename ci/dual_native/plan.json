@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "jobs": [
+    {
+      "key": "kart-audio-refresh",
+      "workflow": ".github/workflows/kart-audio-refresh.yml",
+      "source_job": "native-audio",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "kart-rival-feedback",
+      "workflow": ".github/workflows/kart-rival-feedback.yml",
+      "source_job": "rival-feedback",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "kart-stage2-regression",
+      "workflow": ".github/workflows/kart-stage2-regression.yml",
+      "source_job": "kart-stage2",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "kart-vehicle-regression",
+      "workflow": ".github/workflows/kart-vehicle-regression.yml",
+      "source_job": "kart-vehicle-regression",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "kart-video-visual-grade",
+      "workflow": ".github/workflows/kart-video-visual-grade.yml",
+      "source_job": "video-grade",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-argon-coordinate-audit",
+      "workflow": ".github/workflows/lumo-argon-coordinate-audit.yml",
+      "source_job": "geometry-contract",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-asphalt-visual-qa",
+      "workflow": ".github/workflows/lumo-asphalt-visual-qa.yml",
+      "source_job": "actual-3d-quality",
+      "matrix": {},
+      "baseline_commits": [
+        "ea69d122c7c36d0b4b5ffaab388321ddb0931967"
+      ]
+    },
+    {
+      "key": "lumo-cinema-rock",
+      "workflow": ".github/workflows/lumo-cinema-rock.yml",
+      "source_job": "real-godot-cinema",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-darkride-lap-event",
+      "workflow": ".github/workflows/lumo-darkride-lap-event.yml",
+      "source_job": "validated-race-event",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-dynamic-coastal-foam",
+      "workflow": ".github/workflows/lumo-dynamic-coastal-foam.yml",
+      "source_job": "coastline-shader",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-kart-bauwelt-integration",
+      "workflow": ".github/workflows/lumo-kart-bauwelt-integration.yml",
+      "source_job": "combined-godot-runtime",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-meshy-gate",
+      "workflow": ".github/workflows/lumo-meshy-gate.yml",
+      "source_job": "imported-gate",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-meshy-runtime-qa",
+      "workflow": ".github/workflows/lumo-meshy-runtime-qa.yml",
+      "source_job": "runtime",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-native-lifecycle-bauwelt-proof-precision",
+      "workflow": ".github/workflows/lumo-native-lifecycle-bauwelt-proof.yml",
+      "source_job": "real-native-proof",
+      "matrix": {
+        "probe": "precision"
+      },
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-native-lifecycle-bauwelt-proof-bauwelt",
+      "workflow": ".github/workflows/lumo-native-lifecycle-bauwelt-proof.yml",
+      "source_job": "real-native-proof",
+      "matrix": {
+        "probe": "bauwelt"
+      },
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-nextgen-design-smoke",
+      "workflow": ".github/workflows/lumo-nextgen-design-smoke.yml",
+      "source_job": "nextgen-visual",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-nextgen-fleet-review",
+      "workflow": ".github/workflows/lumo-nextgen-fleet-review.yml",
+      "source_job": "fleet",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-premium-rail-qa",
+      "workflow": ".github/workflows/lumo-premium-rail-qa.yml",
+      "source_job": "godot-rail-regression",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-resonance-racing",
+      "workflow": ".github/workflows/lumo-resonance-racing.yml",
+      "source_job": "native-resonance",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-road-kd-perf",
+      "workflow": ".github/workflows/lumo-road-kd-perf.yml",
+      "source_job": "exact-road-index",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-sonnenhafen-2003-aerial-qa",
+      "workflow": ".github/workflows/lumo-sonnenhafen-2003-aerial-qa.yml",
+      "source_job": "hero-flight",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-sonnenhafen-darkride",
+      "workflow": ".github/workflows/lumo-sonnenhafen-darkride.yml",
+      "source_job": "darkride-real-engine",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-sonnenhafen-hero-coast",
+      "workflow": ".github/workflows/lumo-sonnenhafen-hero-coast.yml",
+      "source_job": "genuine-3d-hero-scenes",
+      "matrix": {},
+      "baseline_commits": [
+        "5c657c2780d3497f412f22a54e9559b332c2cbba"
+      ]
+    },
+    {
+      "key": "lumo-sonnenhafen-hero-flight",
+      "workflow": ".github/workflows/lumo-sonnenhafen-hero-flight.yml",
+      "source_job": "hero-flight",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-sonnenhafen-lookouts",
+      "workflow": ".github/workflows/lumo-sonnenhafen-lookouts.yml",
+      "source_job": "verified-3d-geometry",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-sonnenhafen-obstruction",
+      "workflow": ".github/workflows/lumo-sonnenhafen-obstruction.yml",
+      "source_job": "road-clearance",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-sonnenhafen-road-clear-visual",
+      "workflow": ".github/workflows/lumo-sonnenhafen-road-clear-visual.yml",
+      "source_job": "real-road-render",
+      "matrix": {},
+      "baseline_commits": [
+        "38b3e4890cc0a4b5f70dfdb7a5d523274aa5d647"
+      ]
+    },
+    {
+      "key": "lumo-sonnenhafen-stunt-integration",
+      "workflow": ".github/workflows/lumo-sonnenhafen-stunt-integration.yml",
+      "source_job": "real-godot-tests",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "lumo-sonnenhafen-viaduct",
+      "workflow": ".github/workflows/lumo-sonnenhafen-viaduct.yml",
+      "source_job": "coastal-viaduct",
+      "matrix": {},
+      "baseline_commits": [
+        "b8f464d946f73d9b88458bf223f1b83db3975a1a"
+      ]
+    },
+    {
+      "key": "lumo-sonnenhafen-water-visual",
+      "workflow": ".github/workflows/lumo-sonnenhafen-water-visual.yml",
+      "source_job": "godot-runtime-and-screenshots",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "reference-mechanics",
+      "workflow": ".github/workflows/lumo-kart-reference-quality.yml",
+      "source_job": "mechanics",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "reference-hud",
+      "workflow": ".github/workflows/lumo-kart-reference-quality.yml",
+      "source_job": "hud",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "reference-apex",
+      "workflow": ".github/workflows/lumo-kart-reference-quality.yml",
+      "source_job": "newcourses",
+      "matrix": {
+        "course": "apex_lagune"
+      },
+      "baseline_commits": []
+    },
+    {
+      "key": "reference-mine",
+      "workflow": ".github/workflows/lumo-kart-reference-quality.yml",
+      "source_job": "newcourses",
+      "matrix": {
+        "course": "tiefenrausch"
+      },
+      "baseline_commits": []
+    },
+    {
+      "key": "reference-legacy18",
+      "workflow": ".github/workflows/lumo-kart-reference-quality.yml",
+      "source_job": "legacy",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "reference-driver-all",
+      "workflow": ".github/workflows/lumo-kart-reference-quality.yml",
+      "source_job": "driver",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "world-integrated",
+      "workflow": ".github/workflows/lumo-2081-world-integration-qa.yml",
+      "source_job": "integrated-world",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "world-unified",
+      "workflow": ".github/workflows/lumo-world-unified-qa.yml",
+      "source_job": "unified-world",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "world-meshy",
+      "workflow": ".github/workflows/lumo-world-meshy-recovery-qa.yml",
+      "source_job": "world-meshy",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "world-quest",
+      "workflow": ".github/workflows/lumo-world-quest-integrity-qa.yml",
+      "source_job": "quest-integrity",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "learning-workshop",
+      "workflow": ".github/workflows/lumo-learning-workshop-qa.yml",
+      "source_job": "native-learning-test",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "menu-neon",
+      "workflow": ".github/workflows/lumo-kart-neon-home.yml",
+      "source_job": "actual-godot-neon-home",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "menu-journey",
+      "workflow": ".github/workflows/lumo-sol-menu-journey-handoff.yml",
+      "source_job": "real-menu-journey",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "menu-quick",
+      "workflow": ".github/workflows/kart-menu-safe-quick.yml",
+      "source_job": "test",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "menu-premium",
+      "workflow": ".github/workflows/kart-premium-menu.yml",
+      "source_job": "premium-menu",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "bauwelt-guidance",
+      "workflow": ".github/workflows/lumo-bauwelt-child-guidance-qa.yml",
+      "source_job": "native-village",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "creative-games",
+      "workflow": ".github/workflows/lumo-creative-games.yml",
+      "source_job": "runtime",
+      "matrix": {},
+      "baseline_commits": []
+    },
+    {
+      "key": "full-project-and-continuity",
+      "workflow": "ci/dual_native/additional-checks.yml",
+      "source_job": "native",
+      "matrix": {},
+      "baseline_commits": []
+    }
+  ]
+}
+

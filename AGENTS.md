@@ -26,3 +26,7 @@ Der LUMO-Lernen-Host erhält einen maschinenlesbaren Übergabebeleg mit Commit, 
 
 Details: `docs/DUAL_PLATFORM_STANDARD.md`.
 
+
+## Zusätzlicher Quellen-Vorabcheck
+
+Die technische Ergänzung steht in `docs/engineering/SOURCE_PROVENANCE_CHECKS.md`; die Repository-Zuordnung in `config/dual-platform.json`. `tools/ci/source_parity.py` muss seine begrenzte Prüftiefe ausdrücklich ausweisen. Seine Metadatenquittung und lokalen Negativtests ersetzen weder den bestehenden Vertrag `game.dual-ci-provenance/v1` noch die Pflichtprüfungen und die endgültige Provider-/Artefaktabnahme. Vor einer Änderung aktuelle parallele Integrationszweige erneut lesen und erhalten.

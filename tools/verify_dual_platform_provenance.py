@@ -236,6 +236,17 @@ def validate_record(record: dict[str, Any], root: Path, policy: dict[str, Any], 
         require(project_id in allowed, "GitLab evidence belongs to an unconfigured project")
         expected_url = f"https://gitlab.com/{allowed[project_id]}/-/pipelines/{environment['run_id']}"
         require(environment.get("url") == expected_url, "GitLab pipeline URL differs from its project/run ID")
+        if policy.get("gitlab_source_transport") == "fresh-canonical-checkout":
+            require(environment.get("source_transport") == "fresh-canonical-checkout", "GitLab did not freshly fetch the exact canonical product")
+            require(HEX40.fullmatch(str(environment.get("execution_commit", ""))) is not None, "GitLab execution commit is missing")
+            require(HEX40.fullmatch(str(environment.get("execution_tree", ""))) is not None, "GitLab execution tree is missing")
+            require(str(environment.get("github_acceptance_run", "")).isdigit(), "First-provider run binding is missing")
+    if policy.get("require_build_dependency_manifest") is True:
+        dependency_file = contained_file(root, environment.get("dependency_manifest"))
+        require(file_sha256(dependency_file) == environment.get("dependency_manifest_sha256"), "Installed dependency manifest differs")
+        installed = read_json(dependency_file)
+        require(set(installed) == {check["id"] for check in policy["required_checks"]}, "Installed dependencies do not cover every mandatory check")
+        require(all(isinstance(item, dict) and item.get("platform_packages") and item.get("python_packages") for item in installed.values()), "Installed build dependencies are incomplete")
     validation = record.get("validation", {})
     require(validation.get("status") == "passed", "Failed, blocked, skipped or incomplete QA is not acceptance")
     require(validation.get("plan_sha256") == object_sha256(policy), "The required test policy changed")
@@ -283,7 +294,11 @@ def validate_record(record: dict[str, Any], root: Path, policy: dict[str, Any], 
 
 
 def validate_pair(github: dict[str, Any], gitlab: dict[str, Any], policy: dict[str, Any]) -> dict[str, Any]:
+    if policy.get("gitlab_source_transport") == "fresh-canonical-checkout":
+        require(str(gitlab["environment"].get("github_acceptance_run")) == str(github["environment"]["run_id"]), "GitLab was started for a different first-provider acceptance run")
     require(github["source"] == gitlab["source"], "GitHub and GitLab did not test identical source, resources and dependencies")
+    if policy.get("require_build_dependency_manifest") is True:
+        require(github["environment"].get("dependency_manifest_sha256") == gitlab["environment"].get("dependency_manifest_sha256"), "Installed build dependencies differ between providers")
     require(github["validation"]["plan_sha256"] == gitlab["validation"]["plan_sha256"] == object_sha256(policy),
             "The two providers did not execute the same mandatory policy")
     require(timestamp(github["environment"]["finished_at"], "GitHub finish") <= timestamp(gitlab["environment"]["started_at"], "GitLab start"),
@@ -353,7 +368,15 @@ def verify_remote_runs(github: dict[str, Any], gitlab: dict[str, Any], policy: d
     gl_env = gitlab["environment"]
     gl_url = f"https://gitlab.com/api/v4/projects/{gl_env['project_id']}/pipelines/{gl_env['run_id']}"
     gl_run = fetch(gl_url, "gitlab")
-    require(gl_run.get("sha") == gitlab["source"]["commit"], "GitLab API reports a different source commit")
+    execution_commit = gl_env.get("execution_commit") if policy.get("gitlab_source_transport") == "fresh-canonical-checkout" else gitlab["source"]["commit"]
+    require(gl_run.get("sha") == execution_commit, "GitLab API reports a different execution commit")
+    if policy.get("gitlab_source_transport") == "fresh-canonical-checkout":
+        variables = fetch(gl_url + "/variables", "gitlab")
+        require(isinstance(variables, list) and all(isinstance(item, dict) and isinstance(item.get("key"), str) and isinstance(item.get("value"), str) for item in variables), "GitLab source-transport parameters cannot be verified")
+        require(len({item["key"] for item in variables}) == len(variables), "GitLab source-transport parameters contain duplicate keys")
+        values = {item["key"]: item["value"] for item in variables}
+        require(values.get("LUMO_PRODUCT_COMMIT") == gitlab["source"]["commit"], "GitLab requested another canonical product commit")
+        require(values.get("LUMO_GITHUB_ACCEPTANCE_RUN") == str(gh_run_id), "GitLab requested another completed GitHub run")
     require(gl_run.get("status") == "success", "GitLab did not complete successfully")
     require(timestamp(gl_run.get("started_at"), "GitLab provider start") >= gh_finished,
             "Provider timestamps do not prove GitHub-first independent acceptance")
@@ -416,6 +439,8 @@ def verify_archive_binding(archive: Path, local_record: Path, record: dict[str, 
         prefix = member_path.parent
         mappings = {member: local_record}
         references = [record["source_manifest"]] + [check["evidence"] for check in record["validation"]["checks"]] + [item["path"] for item in record["artifacts"]]
+        if record.get("environment", {}).get("dependency_manifest"):
+            references.append(record["environment"]["dependency_manifest"])
         for relative in references:
             local_file = contained_file(local_record.parent, relative)
             archive_name = (prefix / PurePosixPath(relative)).as_posix()
@@ -496,7 +521,7 @@ def verify_provider_artifacts(github: dict[str, Any], gitlab: dict[str, Any], po
     require(len(gl_jobs) == 1, "Exactly one independent GitLab acceptance-proof job is required")
     gl_job = gl_jobs[0]
     require(str(gl_job.get("id", "")) == str(gitlab["environment"]["job_id"]), "GitLab proof job ID differs from the provenance")
-    require(gl_job.get("pipeline", {}).get("id") == int(gitlab["environment"]["run_id"]) and gl_job.get("commit", {}).get("id") == gitlab["source"]["commit"],
+    require(gl_job.get("pipeline", {}).get("id") == int(gitlab["environment"]["run_id"]) and gl_job.get("commit", {}).get("id") == (gitlab["environment"].get("execution_commit") if policy.get("gitlab_source_transport") == "fresh-canonical-checkout" else gitlab["source"]["commit"]),
             "GitLab proof artifact belongs to a different pipeline or commit")
     with tempfile.TemporaryDirectory(prefix="game-dual-proof-") as temporary:
         root = Path(temporary)

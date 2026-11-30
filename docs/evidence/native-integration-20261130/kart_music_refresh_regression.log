@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[KartMusicRefresh] measurements={"background_resumed":{"frames":7938,"peak":0.0945341363549232,"rms":0.0241297407546182},"background_silent":{"frames":7938,"peak":0.0,"rms":0.0},"both_sliders_zero":{"frames":7938,"peak":0.0,"rms":0.0},"cavern_crossfade_paused":{"frames":7938,"peak":0.0,"rms":0.0},"cavern_resumed":{"frames":7938,"peak":0.0783785581588745,"rms":0.0222944335471167},"daylight_restored":{"frames":7938,"peak":0.062902107834816,"rms":0.0207108227751493},"detached":{"frames":7938,"peak":0.0,"rms":0.0},"effect_with_music_zero":{"frames":7938,"peak":0.160664737224579,"rms":0.0289968952932645},"focus_resumed":{"frames":7938,"peak":0.0900976955890656,"rms":0.0186345981354752},"focus_silent":{"frames":7938,"peak":0.0,"rms":0.0},"master_coast":{"frames":7938,"peak":0.0974029824137688,"rms":0.0322333062356833},"master_forest":{"frames":7938,"peak":0.0745580494403839,"rms":0.0299413545097809},"master_menu":{"frames":7938,"peak":0.0666319876909256,"rms":0.0215840609190781},"master_mountain":{"frames":7938,"peak":0.0764928087592125,"rms":0.0238738115910252},"master_neon":{"frames":7938,"peak":0.0827216506004333,"rms":0.0229277987712234},"music_restored_effects_zero":{"frames":7938,"peak":0.0379991494119167,"rms":0.0112021513913893},"mute_resumed":{"frames":7938,"peak":0.0722007155418396,"rms":0.0186569834525279},"mute_silent":{"frames":7938,"peak":0.0,"rms":0.0},"pause_resumed":{"frames":7938,"peak":0.101740568876266,"rms":0.0298327443100467},"pause_silent":{"frames":7938,"peak":0.0,"rms":0.0},"reentered":{"frames":7938,"peak":0.0261337738484144,"rms":0.00643056738411175},"shared_theme":{"frames":7938,"peak":0.0974029824137688,"rms":0.0300976904384595},"zero_during_crossfade":{"frames":7938,"peak":0.0,"rms":0.0}}
+[KartMusicRefresh] PASS checks=276 courses=20 parcours=3 failures=0

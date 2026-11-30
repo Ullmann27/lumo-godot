@@ -1,0 +1,14 @@
+test_actual_kupferpfeil_far_lod_exposes_seven_original_open_panels (__main__.AuthoredComponentTests.test_actual_kupferpfeil_far_lod_exposes_seven_original_open_panels) ... ok
+test_complete_hull_deletion_is_rejected (__main__.AuthoredComponentTests.test_complete_hull_deletion_is_rejected) ... ok
+test_degenerate_source_is_rejected (__main__.AuthoredComponentTests.test_degenerate_source_is_rejected) ... ok
+test_fully_removed_component_requires_one_containing_convex_volume (__main__.AuthoredComponentTests.test_fully_removed_component_requires_one_containing_convex_volume) ... ok
+test_mixed_source_routes_only_closed_parts_to_solid_boolean (__main__.AuthoredComponentTests.test_mixed_source_routes_only_closed_parts_to_solid_boolean) ... ok
+test_nonfinite_source_is_rejected (__main__.AuthoredComponentTests.test_nonfinite_source_is_rejected) ... ok
+test_open_panel_cannot_expand_the_original_outer_fit (__main__.AuthoredComponentTests.test_open_panel_cannot_expand_the_original_outer_fit) ... ok
+test_three_face_junction_is_rejected_instead_of_becoming_three_panels (__main__.AuthoredComponentTests.test_three_face_junction_is_rejected_instead_of_becoming_three_panels) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.346s
+
+OK
+Blender 4.3.2

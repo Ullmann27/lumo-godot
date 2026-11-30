@@ -28,6 +28,8 @@ def extract_proof(archive: Path, member: str, destination: Path) -> Path:
         record = json.loads(record_bytes)
         prefix = PurePosixPath(member).parent
         references = [record["source_manifest"]] + [entry["evidence"] for entry in record["validation"]["checks"]] + [entry["path"] for entry in record["artifacts"]]
+        if record.get("environment", {}).get("dependency_manifest"):
+            references.append(record["environment"]["dependency_manifest"])
         output_record = destination / "provenance.json"
         output_record.write_bytes(record_bytes)
         total = 0
@@ -121,6 +123,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         policy = gate.read_json(args.policy)
         gate.validate_policy(policy)
+        gate.require(args.certificate_sha256.lower() == policy.get("standalone_signing_certificate_sha256"), "Requested APK signer differs from the original policy-pinned standalone identity")
+        gate.require(policy.get("standalone_apk_member") == "assets/lumo3d.pck", "This guard only releases the standalone native APK; host APKs use the host policy")
         source_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         with tempfile.TemporaryDirectory(prefix="lumo-release-proof-") as temporary:
             root = Path(temporary)

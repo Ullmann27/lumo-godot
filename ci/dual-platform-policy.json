@@ -20,52 +20,200 @@
   },
   "required_checks": [
     {
-      "id": "source-inventory",
-      "scope": "Complete tracked source, all assets and dependency hashes; no absent LFS files or dirty input"
+      "id": "kart-audio-refresh",
+      "scope": "Complete current .github/workflows/kart-audio-refresh.yml job native-audio matrix {}; fresh import and original diagnostics"
     },
     {
-      "id": "fresh-import",
-      "scope": "Fresh Godot import without restored .godot caches and with zero engine errors"
+      "id": "kart-rival-feedback",
+      "scope": "Complete current .github/workflows/kart-rival-feedback.yml job rival-feedback matrix {}; fresh import and original diagnostics"
     },
     {
-      "id": "full-native",
-      "scope": "Complete current native acceptance suite, not only the source or policy fixtures"
+      "id": "kart-stage2-regression",
+      "scope": "Complete current .github/workflows/kart-stage2-regression.yml job kart-stage2 matrix {}; fresh import and original diagnostics"
     },
     {
-      "id": "fleet-24-lods",
-      "scope": "24 vehicle designs; brake/neon material rasters, all LODs, geometry and source integrity"
+      "id": "kart-vehicle-regression",
+      "scope": "Complete current .github/workflows/kart-vehicle-regression.yml job kart-vehicle-regression matrix {}; fresh import and original diagnostics"
     },
     {
-      "id": "driver-contact",
-      "scope": "Seats, tails, hands, steering wheels, pedal contact, wheel rotation and rival representation"
+      "id": "kart-video-visual-grade",
+      "scope": "Complete current .github/workflows/kart-video-visual-grade.yml job video-grade matrix {}; fresh import and original diagnostics"
     },
     {
-      "id": "tracks-20",
-      "scope": "All 20 real races, checkpoints, resets, camera and published course revisions"
+      "id": "lumo-argon-coordinate-audit",
+      "scope": "Complete current .github/workflows/lumo-argon-coordinate-audit.yml job geometry-contract matrix {}; fresh import and original diagnostics"
     },
     {
-      "id": "apex-tiefenrausch",
-      "scope": "Latest Apex-Lagune revision and physically driven Tiefenrausch loop including failure branches"
+      "id": "lumo-asphalt-visual-qa",
+      "scope": "Complete current .github/workflows/lumo-asphalt-visual-qa.yml job actual-3d-quality matrix {}; fresh import and original diagnostics"
     },
     {
-      "id": "audio-24-music",
-      "scope": "24 distinct offline engines, shifting, rival audio, race music and menu music"
+      "id": "lumo-cinema-rock",
+      "scope": "Complete current .github/workflows/lumo-cinema-rock.yml job real-godot-cinema matrix {}; fresh import and original diagnostics"
     },
     {
-      "id": "menu-intro",
-      "scope": "Actual main menu, garage, logo introduction, smooth transition and touch navigation"
+      "id": "lumo-darkride-lap-event",
+      "scope": "Complete current .github/workflows/lumo-darkride-lap-event.yml job validated-race-event matrix {}; fresh import and original diagnostics"
     },
     {
-      "id": "world-bauwelt-learning",
-      "scope": "World, Bauwelt, existing native learning/game modules and scene lifecycle"
+      "id": "lumo-dynamic-coastal-foam",
+      "scope": "Complete current .github/workflows/lumo-dynamic-coastal-foam.yml job coastline-shader matrix {}; fresh import and original diagnostics"
     },
     {
-      "id": "profile-save-rewards",
-      "scope": "Common profiles, persistence, rewards and records through the actual host bridge"
+      "id": "lumo-kart-bauwelt-integration",
+      "scope": "Complete current .github/workflows/lumo-kart-bauwelt-integration.yml job combined-godot-runtime matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-meshy-gate",
+      "scope": "Complete current .github/workflows/lumo-meshy-gate.yml job imported-gate matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-meshy-runtime-qa",
+      "scope": "Complete current .github/workflows/lumo-meshy-runtime-qa.yml job runtime matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-native-lifecycle-bauwelt-proof-precision",
+      "scope": "Complete current .github/workflows/lumo-native-lifecycle-bauwelt-proof.yml job real-native-proof matrix {\"probe\": \"precision\"}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-native-lifecycle-bauwelt-proof-bauwelt",
+      "scope": "Complete current .github/workflows/lumo-native-lifecycle-bauwelt-proof.yml job real-native-proof matrix {\"probe\": \"bauwelt\"}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-nextgen-design-smoke",
+      "scope": "Complete current .github/workflows/lumo-nextgen-design-smoke.yml job nextgen-visual matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-nextgen-fleet-review",
+      "scope": "Complete current .github/workflows/lumo-nextgen-fleet-review.yml job fleet matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-premium-rail-qa",
+      "scope": "Complete current .github/workflows/lumo-premium-rail-qa.yml job godot-rail-regression matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-resonance-racing",
+      "scope": "Complete current .github/workflows/lumo-resonance-racing.yml job native-resonance matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-road-kd-perf",
+      "scope": "Complete current .github/workflows/lumo-road-kd-perf.yml job exact-road-index matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-sonnenhafen-2003-aerial-qa",
+      "scope": "Complete current .github/workflows/lumo-sonnenhafen-2003-aerial-qa.yml job hero-flight matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-sonnenhafen-darkride",
+      "scope": "Complete current .github/workflows/lumo-sonnenhafen-darkride.yml job darkride-real-engine matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-sonnenhafen-hero-coast",
+      "scope": "Complete current .github/workflows/lumo-sonnenhafen-hero-coast.yml job genuine-3d-hero-scenes matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-sonnenhafen-hero-flight",
+      "scope": "Complete current .github/workflows/lumo-sonnenhafen-hero-flight.yml job hero-flight matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-sonnenhafen-lookouts",
+      "scope": "Complete current .github/workflows/lumo-sonnenhafen-lookouts.yml job verified-3d-geometry matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-sonnenhafen-obstruction",
+      "scope": "Complete current .github/workflows/lumo-sonnenhafen-obstruction.yml job road-clearance matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-sonnenhafen-road-clear-visual",
+      "scope": "Complete current .github/workflows/lumo-sonnenhafen-road-clear-visual.yml job real-road-render matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-sonnenhafen-stunt-integration",
+      "scope": "Complete current .github/workflows/lumo-sonnenhafen-stunt-integration.yml job real-godot-tests matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-sonnenhafen-viaduct",
+      "scope": "Complete current .github/workflows/lumo-sonnenhafen-viaduct.yml job coastal-viaduct matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "lumo-sonnenhafen-water-visual",
+      "scope": "Complete current .github/workflows/lumo-sonnenhafen-water-visual.yml job godot-runtime-and-screenshots matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "reference-mechanics",
+      "scope": "Complete current .github/workflows/lumo-kart-reference-quality.yml job mechanics matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "reference-hud",
+      "scope": "Complete current .github/workflows/lumo-kart-reference-quality.yml job hud matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "reference-apex",
+      "scope": "Complete current .github/workflows/lumo-kart-reference-quality.yml job newcourses matrix {\"course\": \"apex_lagune\"}; fresh import and original diagnostics"
+    },
+    {
+      "id": "reference-mine",
+      "scope": "Complete current .github/workflows/lumo-kart-reference-quality.yml job newcourses matrix {\"course\": \"tiefenrausch\"}; fresh import and original diagnostics"
+    },
+    {
+      "id": "reference-legacy18",
+      "scope": "Complete current .github/workflows/lumo-kart-reference-quality.yml job legacy matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "reference-driver-all",
+      "scope": "Complete current .github/workflows/lumo-kart-reference-quality.yml job driver matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "world-integrated",
+      "scope": "Complete current .github/workflows/lumo-2081-world-integration-qa.yml job integrated-world matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "world-unified",
+      "scope": "Complete current .github/workflows/lumo-world-unified-qa.yml job unified-world matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "world-meshy",
+      "scope": "Complete current .github/workflows/lumo-world-meshy-recovery-qa.yml job world-meshy matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "world-quest",
+      "scope": "Complete current .github/workflows/lumo-world-quest-integrity-qa.yml job quest-integrity matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "learning-workshop",
+      "scope": "Complete current .github/workflows/lumo-learning-workshop-qa.yml job native-learning-test matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "menu-neon",
+      "scope": "Complete current .github/workflows/lumo-kart-neon-home.yml job actual-godot-neon-home matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "menu-journey",
+      "scope": "Complete current .github/workflows/lumo-sol-menu-journey-handoff.yml job real-menu-journey matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "menu-quick",
+      "scope": "Complete current .github/workflows/kart-menu-safe-quick.yml job test matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "menu-premium",
+      "scope": "Complete current .github/workflows/kart-premium-menu.yml job premium-menu matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "bauwelt-guidance",
+      "scope": "Complete current .github/workflows/lumo-bauwelt-child-guidance-qa.yml job native-village matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "creative-games",
+      "scope": "Complete current .github/workflows/lumo-creative-games.yml job runtime matrix {}; fresh import and original diagnostics"
+    },
+    {
+      "id": "full-project-and-continuity",
+      "scope": "Complete current ci/dual_native/additional-checks.yml job native matrix {}; fresh import and original diagnostics"
     },
     {
       "id": "pck-export-boot",
-      "scope": "Export real PCK and boot/test that actual pack, record its SHA256"
+      "scope": "Fresh full import, real Android PCK export and isolated boot of those exact pack bytes"
     }
   ],
   "required_artifact_kinds": [
@@ -90,6 +238,10 @@
     ".gitattributes",
     "ci/*",
     ".github/workflows/*"
-  ]
+  ],
+  "gitlab_source_transport": "fresh-canonical-checkout",
+  "require_build_dependency_manifest": true,
+  "standalone_apk_member": "assets/lumo3d.pck",
+  "standalone_signing_certificate_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+  "standalone_keystore_sha256": "af536f19a882d7de1aed2bb4ae5b6bde9235112e0be1dc8ffacd08f3aecf0cfb"
 }
-

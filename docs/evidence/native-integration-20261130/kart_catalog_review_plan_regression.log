@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[CatalogReviewPlan] {"checks":20,"engine":{"build":"official","hash":"7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3","hex":263683,"major":4,"minor":6,"patch":3,"status":"stable","string":"4.6.3-stable (official)","timestamp":0},"failures":[],"passed":true,"scope":"pure capture selector and crossing contract; no rendered-world or visual acceptance"}
+CATALOG_REVIEW_PLAN_OK
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh

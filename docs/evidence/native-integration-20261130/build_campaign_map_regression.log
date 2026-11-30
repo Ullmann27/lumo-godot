@@ -1,0 +1,15 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[SettlementWorld] ready mode=settlement save=user://lumo_settlement_a05841a82534f868ccb8bc191f4f41ca205a417d39eb69e682d43c4edaef23ea_1_village.json
+[VillageHostReady] {"host_entry":false,"initialized_plot_nodes":9,"living_village":true,"mode":"settlement","plots":9,"population":2,"return_scene":"build","save_blocked":false,"save_path":"user://lumo_settlement_a05841a82534f868ccb8bc191f4f41ca205a417d39eb69e682d43c4edaef23ea_1_village.json","scene":"res://scenes/creative/build_settlement_world.tscn","slot":1,"visible_residents":2}
+[Bauwelt] ready: real geometry, 41 parts, save=user://lumo_build_campaign_map_regression_1.json
+[CampaignMap] PASS checks=54

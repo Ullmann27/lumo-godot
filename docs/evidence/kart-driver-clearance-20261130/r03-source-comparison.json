@@ -1,0 +1,21 @@
+{
+  "status": "PIN_COMPARISON_ONLY",
+  "capture_status": "PASS",
+  "capture_failures": [],
+  "samples": 648,
+  "r03_skin_bytes_exact_samples": 648,
+  "r03_skin_changed_samples": [],
+  "capture_sha256": "2deae5cf5887e550ec1a7c1da600f0041ec7d6af2a2e2d58cc7113ca543ec84e",
+  "code_sha256": {
+    "res://scripts/characters/lumo/lumo_kart_animation_adapter.gd": "e7ee9141f00e7db3e90c2af79b8c3841ac63127e927046fdc4de00a21f9d0e1a",
+    "res://scripts/characters/lumo/lumo_rigged_actor.gd": "cd135879284d8ac7fd7a23889e6f8aff719c4a4d7fe4e0d5e6fd46434e547f47",
+    "res://scripts/games/kart_lumo_tail_motion.gd": "938bfc10b4fb6a2a9bf8e563d2781b010cd362ff7bf65f6b1a5f023557ca2d61",
+    "res://scripts/games/kart_production_lumo_seat.gd": "0be5254fbaab1909bfd2f9a69367d883ccf10b61fed9fbce29c7e370c4712498",
+    "res://scripts/games/kart_production_vehicle.gd": "f1b37b83c5d9b028880d65344b98505f89fd33dccf7277b676b145d330ecf61a",
+    "res://scripts/games/kart_vehicle.gd": "9e0e477bd4fdf99072531baa46dfd14cba2db9d5da377ca1d44309802d69cc3f",
+    "res://scripts/tests/helpers/kart_driver_skin_probe.gd": "eb4f7b000e98e22c7cc5acb8ae38847afeddeac9fd250d5f2e56b673bba80a75",
+    "res://scripts/tests/kart_tail_fleet_capture.gd": "636a025d063e844013ba59e0286d3a1f7f1026342bef391e94b62b96c1f8f1b7"
+  },
+  "seat_sha256": "0be5254fbaab1909bfd2f9a69367d883ccf10b61fed9fbce29c7e370c4712498",
+  "vehicle_sha256": "9e0e477bd4fdf99072531baa46dfd14cba2db9d5da377ca1d44309802d69cc3f"
+}

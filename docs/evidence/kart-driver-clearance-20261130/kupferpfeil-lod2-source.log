@@ -1,0 +1,13 @@
+PRIMITIVE 0 GraphiteComposite vertices 333 faces 510 area_min 0.0001810789544833824 bad 0
+PRIMITIVE 1 WovenSeatUpholstery vertices 112 faces 196 area_min 0.00044509745202958584 bad 0
+PRIMITIVE 2 BrushedAluminium vertices 395 faces 516 area_min 0.00021701405057683587 bad 0
+PRIMITIVE 3 SatinAccent vertices 214 faces 412 area_min 0.00023962024715729058 bad 0
+PRIMITIVE 4 RearBrakeLens vertices 32 faces 24 area_min 0.00037328986218199134 bad 0
+PRIMITIVE 5 Fleet_kupferpfeil_paint vertices 394 faces 768 area_min 0.0002546772302594036 bad 0
+PRIMITIVE 6 InsetCyanLens vertices 84 faces 118 area_min 0.00013232651690486819 bad 0
+PRIMITIVE 7 CeramicPearl vertices 7 faces 10 area_min 0.001798869576305151 bad 0
+OPENCOMPONENTS 7 [(24, 4, 2), (25, 4, 2), (26, 4, 2), (27, 4, 2), (28, 4, 2), (29, 4, 2), (30, 4, 2)]
+diagnosed
+Blender 4.3.2
+
+Blender quit
