@@ -1,0 +1,212 @@
+{
+  "schema": "lumo.native-source-standard-activation/v1",
+  "recorded_at_utc": "2026-11-30T07:45:10Z",
+  "leading_repository": "Ullmann27/lumo-godot",
+  "frozen_native_product": {
+    "commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+    "tree": "6d487baf422d991624b52b76ea15eade7d10a09f",
+    "unchanged": true
+  },
+  "leading_connection_implementation": {
+    "commit": "eed41afc48e429a344e3a5d91b5ad5224f6a1988",
+    "tree": "d432e7d720dfbd392914a3c85b935a8c891bc883",
+    "branch": "governance/native-gitlab-source-standard-20261130",
+    "draft_pr": "https://github.com/Ullmann27/lumo-godot/pull/245",
+    "added_files": 3
+  },
+  "gitlab": {
+    "project_id": 89650561,
+    "project_path": "continuum-devicce-ai-group1/lumo-godot-import-20261130",
+    "visibility": "private",
+    "parent_commit": "d54b6bb4ffe796032ebcb5b7be4f1ff454c2893f",
+    "activation_commit": "781f9b04c99b0f273967bb8e0f0011a3c6949e47",
+    "branch": "governance/source-standard-20261130",
+    "draft_mr": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot-import-20261130/-/merge_requests/2",
+    "added_files": 15,
+    "modified_existing_files": 0,
+    "deleted_files": 0
+  },
+  "preservation": {
+    "original_files": [
+      "AGENTS.md",
+      "docs/DUAL_PLATFORM_STANDARD.md",
+      "docs/engineering/SOURCE_PROVENANCE_CHECKS.md",
+      "config/dual-platform.json",
+      "ci/dual-platform-policy.json",
+      "tools/verify_dual_platform_provenance.py",
+      "tools/require_native_release.py",
+      "tools/tests/test_dual_platform_provenance.py",
+      "tools/tests/test_native_release_guard.py",
+      "tools/ci/source_parity.py",
+      "tools/ci/test_source_parity.py",
+      ".gitlab/ci/dual-platform-provenance.yml"
+    ],
+    "original_files_byte_identical_to_frozen_pin": true,
+    "all15_readback_blob_and_sha256_verified": true,
+    "existing_CLAUDE_and_CODEX_START_preserved": true,
+    "main_and_parallel_branches_untouched": true,
+    "force_push_used": false,
+    "full_native_product_mirrored": false,
+    "exact_final_native_git_object_was_unavailable": true
+  },
+  "files": {
+    ".gitlab-ci.yml": {
+      "sha256": "e5550269a9acdf9253193b90c7d797b8749e26ff1f2a7dae72204f18f9affa57",
+      "git_blob": "9e94e15d9f645808eb6089218ff04e1cb564eebe",
+      "bytes": 1274
+    },
+    "AGENTS.md": {
+      "sha256": "d5ee59276ee7adaeedf5292368c0c2e74a90aaa82ab2c30578764ac622fd4585",
+      "git_blob": "536fc9b3d2df38265a0e264cc5b9b70e487a1aa3",
+      "bytes": 3898
+    },
+    "tools/require_native_release.py": {
+      "sha256": "d447b2a7f2dd28afd1c29446cfd2f96a8d0024109e3f6f3ce9cacdff73368ef2",
+      "git_blob": "401fe7e040a3f2c84b3587eaa0d94e6fdbe76356",
+      "bytes": 9051
+    },
+    "tools/verify_dual_platform_provenance.py": {
+      "sha256": "e93ae2bfe775ee373e0f75fadacca8e3dec32184b5e5345ef2c8658b05587d40",
+      "git_blob": "336fab5a8d6ab9ff59ab1edb3ab997a2f4603f1f",
+      "bytes": 36426
+    },
+    "ci/dual-platform-policy.json": {
+      "sha256": "ec467bc1b9857a1e804c723cd11c21daa5df239c8259aa67ac6c1cdaccefc7a0",
+      "git_blob": "b8f117465b5cb6e95372117a95d6d14ce594ff26",
+      "bytes": 2735
+    },
+    "config/dual-platform-import.json": {
+      "sha256": "a69331536546147069253cfe6858106b2aff9e74263c04cff3788af70dd1526f",
+      "git_blob": "cd9ff04269eeb9e9ed403c07993272a2cee630da",
+      "bytes": 522
+    },
+    "config/dual-platform.json": {
+      "sha256": "b5e211cab056b93db3e7bde0027737b116cee5e05f30a5bc00f628ba754fd6f2",
+      "git_blob": "3de31fd2da276af9e8c4fd14c2bb9a9c1139392f",
+      "bytes": 506
+    },
+    "docs/DUAL_PLATFORM_STANDARD.md": {
+      "sha256": "d0f434cde36fd8e757425bdb4fd9c8a1d1a627bff4641b703c2ad876381cd6bb",
+      "git_blob": "ecd1b296a2f86b5b3f7ca380695d446d24b0cbd9",
+      "bytes": 7176
+    },
+    ".gitlab/ci/dual-platform-provenance.yml": {
+      "sha256": "c7e7e820ba4a5f06c0182f0ff7340dfbf997361201a64893fca424cae5cc4252",
+      "git_blob": "d44aac01908dac960f1763becf184e01c2b0f752",
+      "bytes": 931
+    },
+    "tools/ci/test_source_parity.py": {
+      "sha256": "a2d7ec9e8eb2f5468f733f6250ef5c3e8a5c42e3b26a51782831a993726a6f39",
+      "git_blob": "00e76b1468901345099cb20085956dabeeabb8d9",
+      "bytes": 15101
+    },
+    "tools/ci/source_parity.py": {
+      "sha256": "c2809e0a8a8e6b03e2f26ecb66d35ca50a697b5d626d2d9e45f4424b0c81ae90",
+      "git_blob": "c87c0030c5bc98f32ee8da7994504b0a88558c30",
+      "bytes": 18914
+    },
+    "tools/tests/test_native_release_guard.py": {
+      "sha256": "c0adedf7efaa932849cdbfa3d2c9ca65c4cea01a883881e2e3064f32d88205da",
+      "git_blob": "28f2bf3cfef0b73448e5d48150b5b4f3d53f3a0d",
+      "bytes": 3158
+    },
+    "tools/tests/test_dual_platform_provenance.py": {
+      "sha256": "2aaddcccb20b846554239831ce078e5bc6086d3e2ecb69947a637adf849a19a0",
+      "git_blob": "c4d750e8b5c72296cef4ea68ac5f0cad3e850546",
+      "bytes": 21048
+    },
+    "docs/engineering/GITLAB_SOURCE_STANDARD_ACTIVATION.md": {
+      "sha256": "cb78e259cf2303fa48db03f9b4d6b2629f3db9c79d8d1cc4918036f09ef4610a",
+      "git_blob": "68cc8336e0a4da6ef731a712efe666f6b0d2142b",
+      "bytes": 4637
+    },
+    "docs/engineering/SOURCE_PROVENANCE_CHECKS.md": {
+      "sha256": "cbf06766210883178a2da63bc8b9165b24e17094d866470770403156888ede5d",
+      "git_blob": "1b29ddef36b520ca41b77618ecd8cf29a4af53fe",
+      "bytes": 4879
+    }
+  },
+  "enforcement": {
+    "root_ci_connected": true,
+    "root_ci_allowed_events": [
+      "web",
+      "api"
+    ],
+    "restricted_branch": "governance/source-standard-20261130",
+    "original_pre_job_overridden_to_normal_test_stage": true,
+    "actual_pipeline_commit_must_match_github": true,
+    "canonical_source_checkout_substitution": false,
+    "import_mapping_changes_only": [
+      "gitlab_project_id",
+      "gitlab_project_path"
+    ],
+    "final_release_policy_original_and_unchanged": true,
+    "final_policy_exact_projects": [
+      {
+        "id": 88341388,
+        "path": "continuum-devicce-ai-group1/lumo-godot"
+      },
+      {
+        "id": 89650561,
+        "path": "continuum-devicce-ai-group1/lumo-godot-import-20261130"
+      }
+    ],
+    "final_release_accepted": false,
+    "metadata_only_is_materialized_resource_acceptance": false
+  },
+  "local_validation": {
+    "policy_structure": "PASS",
+    "provenance_tests": 23,
+    "release_guard_tests": 5,
+    "source_parity_tests": 24,
+    "total": 52,
+    "duplicates_of_existing_native_suite": true,
+    "yaml_and_mapping": "PASS",
+    "logs": [
+      {
+        "path": "validation-0.log",
+        "sha256": "9e80911ede9272d8559458e0eb25420d7636c480f38b678db7b7bdfe9dc68298",
+        "bytes": 70
+      },
+      {
+        "path": "validation-1.log",
+        "sha256": "1e3326849746ebf10edcb352da6a7bcc1bddab391ef018adedd49835b10fa82f",
+        "bytes": 4090
+      },
+      {
+        "path": "validation-2.log",
+        "sha256": "175f8b6eb429017edb7f4b554d333813aea385ea3d509dfa355d0c674187eeda",
+        "bytes": 888
+      },
+      {
+        "path": "validation-3.log",
+        "sha256": "9405f2caae666125104b5a751d56219f38bb3578540abca55174d9e5a92690e5",
+        "bytes": 3557
+      }
+    ]
+  },
+  "provider_execution": {
+    "manual_pipeline_requested": false,
+    "runner_execution": false,
+    "automatic_skipped_records": [
+      {
+        "pipeline_id": 3131190614,
+        "status": "skipped",
+        "source": "merge_request_event",
+        "jobs": []
+      },
+      {
+        "pipeline_id": 3131188779,
+        "status": "skipped",
+        "source": "push",
+        "jobs": []
+      }
+    ],
+    "build_or_apk_produced": false
+  },
+  "remaining_blockers": [
+    "Complete final native Git commit/resources still require an authorized exact transfer into GitLab.",
+    "Both exact-source provider acceptance suites, actual export/PCK/APK and Android device checks remain outstanding.",
+    "A GitLab-only activation commit correctly cannot pass the independent canonical GitHub identity gate."
+  ]
+}
