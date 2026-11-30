@@ -1,0 +1,76 @@
+{
+  "schema": "lumo.local-first-helper-evidence/v1",
+  "status": "TARGETED_HELPER_TESTS_PASS",
+  "new_helper_test_methods": 30,
+  "unchanged_vendor_test_methods": 9,
+  "total_methods": 39,
+  "source_role": "Exact inactive source copies from parent-owned continuity staging; parent owns activation/publication.",
+  "release_accepted": false,
+  "files": [
+    {
+      "name": "source/git_transport.py",
+      "sha256": "46cc21c1724b13df28fd28150c3df6aa5da0045481310748a1557e8e7369320d",
+      "bytes": 14371
+    },
+    {
+      "name": "source/local_first_handoff.py",
+      "sha256": "280f19a9c19174b4ca8feaf5576efd77638e20bffdf9d9fb86d2d76192c530de",
+      "bytes": 7181
+    },
+    {
+      "name": "source/git_identity_guard.py",
+      "sha256": "23c51d2522f2eaf373bff4f368a539e2405a32b7bde5b2b992e668c59544ad42",
+      "bytes": 4745
+    },
+    {
+      "name": "source/test_git_transport.py",
+      "sha256": "7b9af0c172dae0a70fe440e6acd53a1c7f578904ce1a82d7d72afc041ae0d00e",
+      "bytes": 9503
+    },
+    {
+      "name": "source/test_local_first_handoff.py",
+      "sha256": "01c128ff34ab02f6a002c5834805fa248c07ea42ee320783e060e61104b8b127",
+      "bytes": 9935
+    },
+    {
+      "name": "test-receipt.json",
+      "sha256": "d6d4990930ac851d04488985f148406267048d15590540909ab51d2adc74a54c",
+      "bytes": 1458
+    },
+    {
+      "name": "tests.stderr.log",
+      "sha256": "73bc40ef7c3ab5e353c106a898435bb3a3f274ba462932a8db2957411ab2b2b1",
+      "bytes": 4639
+    },
+    {
+      "name": "tests.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "vendor-test-receipt.json",
+      "sha256": "46ff8bdb6cd0e63f9d7aa9e42f1ea09fbe601bd68a6f4e58b231943267ecb2a8",
+      "bytes": 743
+    },
+    {
+      "name": "vendor-tests.stderr.log",
+      "sha256": "6832312135a009ce1792a4b4a5ddb9de806ecc7c1e981b1f4f63666ee84da872",
+      "bytes": 881
+    },
+    {
+      "name": "vendor-tests.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "before-fix-reproduction.json",
+      "sha256": "71455eaea7a03f56480b689a945586e5878e60df0f1f91668c7f0b3b3dfe2b67",
+      "bytes": 1524
+    },
+    {
+      "name": "README.md",
+      "sha256": "9a24752529d0ce61de704c0af9c94fe37b258ebe4c2920532570d0f96f02d8da",
+      "bytes": 4007
+    }
+  ]
+}

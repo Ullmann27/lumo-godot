@@ -1,0 +1,39 @@
+{
+  "scope": "Temporary isolated Git-only fixtures. Reviewed source and production repositories are not modified. No network, Engine or Blender.",
+  "--assume-unchanged": {
+    "handoff_accepted": true,
+    "transport_local_identity_accepted": false,
+    "detail": {
+      "commit": "57b3459168e67a5a5405332d30d48137d029b9c4",
+      "uncommitted_actual_text": "UNSAVED ACTUAL WORK\n",
+      "committed_text": "original"
+    }
+  },
+  "--skip-worktree": {
+    "handoff_accepted": true,
+    "transport_local_identity_accepted": false,
+    "detail": {
+      "commit": "57b3459168e67a5a5405332d30d48137d029b9c4",
+      "uncommitted_actual_text": "UNSAVED ACTUAL WORK\n",
+      "committed_text": "original"
+    }
+  },
+  "replace_refs": {
+    "transport_local_identity_accepted": true,
+    "original_commit": "57b3459168e67a5a5405332d30d48137d029b9c4",
+    "actual_original_tree": "e2c9738cd92ed2fb52753836b5b566691ce3169d",
+    "replacement_tree": "39f30770d05d354674d7c866121db0b377fc731a",
+    "reported_identity": {
+      "commit": "57b3459168e67a5a5405332d30d48137d029b9c4",
+      "tree": "39f30770d05d354674d7c866121db0b377fc731a",
+      "git_worktree_clean": true,
+      "external_resources_verified": false
+    },
+    "worktree_text": "different replacement content\n"
+  },
+  "full_bundle_from_alternates": {
+    "source_has_alternates": true,
+    "verification_in_empty_repository_exit": 0,
+    "note": "An alternate source alone does not make a full bundle incomplete; this concrete full bundle is self-contained."
+  }
+}
