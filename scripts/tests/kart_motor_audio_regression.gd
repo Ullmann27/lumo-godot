@@ -2,6 +2,8 @@ extends SceneTree
 ## Capture both PCM channels after Godot's native mixer. Requires a ticking audio
 ## driver, e.g. --headless --audio-driver Dummy. Other race audio stays on Master.
 const STEP := 1.0 / 60.0
+# Match the existing one-second motor configuration settle before comparing PCM.
+const RIVAL_SETTLE_STEPS := 60
 # Spatial playback needs moving emitters and a real listener, but no rival meshes.
 class RivalEmitter extends LumoRaceKart:
 	func _ready() -> void:
@@ -39,7 +41,33 @@ func _touch(pedal: Control, down: bool, index: int) -> void:
 	pedal._gui_input(event)
 
 
-func _sample(label: String) -> Dictionary:
+# Use the same controller fields as kart_sample_motor_regression's zero-step
+# snapshot, plus the attack/clutch state that matters for a newly created voice.
+# Playback positions intentionally keep moving in the native mixer.
+func _motor_state(voice) -> Array:
+	return [voice.rpm, voice.load_amount, voice.previous_speed, voice.gear,
+		voice.shifts, voice.downshifts, voice.body.pitch_scale,
+		voice.induction.pitch_scale, voice.body.volume_db, voice.induction.volume_db,
+		voice._fade_in, voice._shift_left, voice._gear_hold, voice._sync_on_resume]
+
+
+func _settle_rival(voice) -> Array:
+	# Advance actual controller time while keeping speed and emitter position
+	# fixed. Mixer collection below remains a zero-step state observation.
+	for i in RIVAL_SETTLE_STEPS:
+		game.kart_audio.update_motors(game, STEP)
+	check(is_equal_approx(voice._fade_in, 1.0),
+		"Nearby rival completes its startup fade before stereo comparison")
+	return _motor_state(voice)
+
+
+func _sample(label: String, observed_voice = null) -> Dictionary:
+	var frozen_motor_state: Array = []
+	if observed_voice != null:
+		frozen_motor_state = _motor_state(observed_voice)
+		game.kart_audio.update_motors(game, 0.0)
+		check(_motor_state(observed_voice) == frozen_motor_state,
+			"Zero-step motor feed holds the observed controller state for " + label)
 	# Scene timers measure simulated time. Wait for actual mixer frames, even
 	# after the first expensive race frame or when the CI driver runs slowly.
 	var count := roundi(AudioServer.get_mix_rate() * .18)
@@ -78,6 +106,10 @@ func _sample(label: String) -> Dictionary:
 	measurements[label] = metrics
 	check(samples.size() > 256, "AudioServer delivered PCM for " + label)
 	check(peak < .6, "Headroom for " + label)
+	if observed_voice != null:
+		check(_motor_state(observed_voice) == frozen_motor_state,
+			"PCM collection preserves the observed motor state for " + label)
+		metrics["motor_state"] = frozen_motor_state
 	return metrics
 
 
@@ -164,15 +196,22 @@ func _run() -> void:
 	game.camera.look_at(game.player.global_position)
 	rival.global_position = game.player.global_position + Vector3(-4, 0, 0)
 	rival.motion_speed = 14.0
+	var passing = audio.rival_motors[0]
 	audio.update_motors(game, STEP)
-	var left := await _sample("rival_left")
+	var startup_state := _motor_state(passing)
+	audio.update_motors(game, 0.0)
+	check(_motor_state(passing) == startup_state,
+		"Zero-step observation cannot advance a fresh rival's startup state")
+	var left_state := _settle_rival(passing)
+	var left := await _sample("rival_left", passing)
 	rival.global_position += Vector3(8, 0, 0)
-	audio.update_motors(game, STEP)
-	var right := await _sample("rival_right")
+	var right_state := _settle_rival(passing)
+	check(right_state == left_state,
+		"Stereo sides compare the same settled motor controller state")
+	var right := await _sample("rival_right", passing)
 	check(left.rms > .001 and left.left > left.right * 1.3 and right.right > right.left * 1.3, "Nearby motor crosses the actual stereo field")
 	# Isolate the third spatial stream and sample two different actions on the
 	# same kart at the same position and speed.
-	var passing = audio.rival_motors[0]
 	passing.body.bus = "Master"
 	passing.induction.bus = "Master"
 	rival.motion_drift = true
