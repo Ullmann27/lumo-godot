@@ -7,6 +7,8 @@ var candidate_sha256 := ""
 var original_sha256 := ""
 var candidate_installed := false
 var candidate_materials: Dictionary = {}
+var candidate_disable_compression := false
+var candidate_surface_formats: Dictionary = {}
 
 
 func _run() -> void:
@@ -17,6 +19,8 @@ func _run() -> void:
 			candidate_sha256 = argument.trim_prefix("--candidate-sha256=")
 		elif argument.begins_with("--original-sha256="):
 			original_sha256 = argument.trim_prefix("--original-sha256=")
+		elif argument == "--candidate-disable-compression":
+			candidate_disable_compression = true
 	_arguments()
 	if selected_designs.size() != 1 or selected_lods != [0, 1, 2] or selected_phases != PHASE_NAMES:
 		push_error("Candidate proof requires exactly one design and all 9 phases / 3 LODs")
@@ -58,6 +62,9 @@ func _run() -> void:
 		"installed": candidate_installed, "production_registered": false,
 		"full_acceptance": false, "rendered_acceptance": false,
 		"material_surfaces": candidate_materials,
+		"direct_gltf_import_flags": 64 if candidate_disable_compression else 0,
+		"surface_formats": candidate_surface_formats,
+		"production_resource_loader_verified": false,
 		"scope": "One isolated authored candidate; original transforms, driver, seat adapter and mechanics retained"}
 	report.code_sha256["res://scripts/tests/kart_authored_clearance_candidate_capture.gd"] = \
 		FileAccess.get_sha256("res://scripts/tests/kart_authored_clearance_candidate_capture.gd")
@@ -106,7 +113,10 @@ func _install_authored_candidate(kart: Node3D) -> void:
 		return
 	var document := GLTFDocument.new()
 	var state := GLTFState.new()
-	if document.append_from_file(candidate_path, state) != OK:
+	# Godot 4.6.3 GLTF_IMPORT_FORCE_DISABLE_MESH_COMPRESSION. This explicit
+	# diagnostic option does not alter any production resource's import settings.
+	var import_flags := 64 if candidate_disable_compression else 0
+	if document.append_from_file(candidate_path, state, import_flags) != OK:
 		failures.append("Candidate GLB import failed")
 		return
 	var shell: Node3D = document.generate_scene(state)
@@ -122,6 +132,20 @@ func _install_authored_candidate(kart: Node3D) -> void:
 			failures.append("Candidate changed or omitted original authored node " + mesh_name)
 			shell.free()
 			return
+		var array_mesh := imported.mesh as ArrayMesh
+		if array_mesh == null:
+			failures.append("Candidate did not import as an inspectable ArrayMesh: " + mesh_name)
+			shell.free()
+			return
+		var formats: Array[int] = []
+		for surface: int in range(array_mesh.get_surface_count()):
+			var format := array_mesh.surface_get_format(surface)
+			formats.append(format)
+			if candidate_disable_compression and (format & Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES) != 0:
+				failures.append("Candidate still has compressed geometry: " + mesh_name)
+				shell.free()
+				return
+		candidate_surface_formats[mesh_name] = formats
 		replacements.append({"name": mesh_name, "live": live, "mesh": imported.mesh})
 	for level: int in range(3):
 		production._brake_feedback[level].clear()

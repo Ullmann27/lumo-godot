@@ -1,0 +1,9 @@
+# LUMO authored clearance V2 — isolated candidate
+
+Generator ede7a9ed38acab4c0c2e5943becf5ff3614d3384 passed 15 targeted Blender 4.3.2 regressions. The actual separate Kupferpfeil GLB was emitted in 15.19 seconds with all original material definitions, embedded images and scene nodes preserved. Its four delivered float32 meshes pass the unchanged canonical component verifier (SHA256 2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c): LOD0 35 closed components, LOD1 35, LOD2 38, ShowroomDetail 8; zero open components. Full generator logs, manifest and exact GLB are retained in candidate-v2.
+
+The generator jointly cuts affected closed components to avoid coincident cap junctions; closed source components proved outside every convex clearance operand retain their supplied render attributes and original triangles. Seven original open Kupferpfeil far-LOD grille panels receive the previously measured bounded inward closure. Complete component removal and reduced original extent require explicit containment in a measured clearance operand.
+
+This is source-geometry proof only. Actual Godot skin/candidate capture across all 27 poses, unchanged full BVH verification, fresh production ResourceLoader import, material/LOD and rendered acceptance remain pending. No production asset or loader is replaced. Showroom detail loss inside measured clearance remains a visual-review obligation. No whole-fleet or product acceptance is claimed.
+
+The candidate capture adds an explicit diagnostic --candidate-disable-compression option corresponding to Godot 4.6.3 GLTF import flag 64 and checks actual ArrayMesh surface compression flags. This diagnostic code has not yet been parsed or executed in the restored exact engine. It does not change production import settings, and its output explicitly marks production ResourceLoader proof false. A later production candidate must separately bind and verify its own import settings through ResourceLoader.

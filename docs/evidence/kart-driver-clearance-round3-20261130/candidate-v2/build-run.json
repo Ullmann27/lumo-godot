@@ -1,0 +1,50 @@
+{
+  "source_commit": "ede7a9ed38acab4c0c2e5943becf5ff3614d3384",
+  "command": [
+    "/usr/bin/blender",
+    "-b",
+    "-t",
+    "1",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "tools/lumo_kart_art/review/build_driver_clearance_fleet.py",
+    "--",
+    "--source-root",
+    "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130",
+    "--output-root",
+    "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/candidate-v2",
+    "--spec",
+    "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/assets/kart/production/tail_passage/r03_driver_clearance.json",
+    "--only",
+    "kupferpfeil"
+  ],
+  "memory_limit_rss_bytes": 1073741824,
+  "minimum_available_memory_bytes": 536870912,
+  "started_utc": "2026-11-30T08:50:45Z",
+  "input_sha256": {
+    "tools/lumo_kart_art/review/build_tail_passage.py": "7beebd5bee662b0b0e862f9075b1edfe3a3e6d982f06ea03e95d786a9e1a9f97",
+    "tools/lumo_kart_art/review/build_driver_clearance_fleet.py": "34a9369db4054b4bf8fcb28b5aa7953e2be09976e95af8f2823b35e55fe65685",
+    "tools/lumo_kart_art/review/gltf_mesh_geometry.py": "e5f65104f0d1c3df5c23b9a675319c565f58765fe22ac78d1be8310001d6c5c2",
+    "tools/lumo_kart_art/review/verify_tail_fleet.py": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c",
+    "assets/kart/production/fleet/kupferpfeil.glb": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+    "assets/kart/production/tail_passage/r03_driver_clearance.json": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 15.18720944100005,
+  "peak_rss_bytes": 357359616,
+  "minimum_available_bytes": 9066020864,
+  "aborted": null,
+  "artifacts": [
+    {
+      "path": "candidate-v2/assets/kart/production/driver_clearance/manifest.json",
+      "bytes": 183416,
+      "sha256": "688cf7fc2b82e83ca63ad48ecc732b884e97a8da7b34dc074366d4453218089c"
+    },
+    {
+      "path": "candidate-v2/assets/kart/production/driver_clearance/fleet/kupferpfeil.glb",
+      "bytes": 1771628,
+      "sha256": "22954b4ed58c9925542dc1255a46cda91a21dbaee445df89022fc46c6969191b"
+    }
+  ]
+}

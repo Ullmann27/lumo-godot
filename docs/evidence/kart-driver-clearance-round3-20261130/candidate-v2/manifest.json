@@ -1,0 +1,5144 @@
+{
+  "status": "CANDIDATES_AUTHORED_NOT_RUNTIME_ACCEPTED",
+  "revision": "driver_passage_r03",
+  "spec_sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00",
+  "blender": "4.3.2",
+  "vehicles": [
+    {
+      "id": "kupferpfeil",
+      "fleet": {
+        "path": "assets/kart/production/driver_clearance/fleet/kupferpfeil.glb",
+        "sha256": "22954b4ed58c9925542dc1255a46cda91a21dbaee445df89022fc46c6969191b",
+        "bytes": 1771628,
+        "source_sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+        "images_preserved_exactly": true,
+        "original_materials_preserved_exactly": true,
+        "original_nodes_preserved_exactly": true,
+        "meshes": [
+          {
+            "mesh": 0,
+            "source_triangles": 15112,
+            "output_triangles": 16920,
+            "source_closed_components": 45,
+            "source_open_panels": 0,
+            "jointly_cut_original_closed_components": 17,
+            "unchanged_separated_components": 27,
+            "strict_export_topology": {
+              "components": 35,
+              "open_components": 0,
+              "verifier_sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c"
+            },
+            "vehicle_bounds_axis_change_m": [
+              0.0,
+              0.017579615116119385,
+              0.0
+            ],
+            "maximum_unaffected_outer_fit_change_m": 2e-06,
+            "removed_extent_vertices_inside_measured_clearance": 144,
+            "original_vehicle_bounds": [
+              [
+                -0.9217777848243713,
+                0.08000001311302185,
+                -1.3300000429153442
+              ],
+              [
+                0.9217777848243713,
+                0.9480000138282776,
+                1.1346240043640137
+              ]
+            ],
+            "generated_vehicle_bounds": [
+              [
+                -0.9217777848243713,
+                0.08000001311302185,
+                -1.3300000429153442
+              ],
+              [
+                0.9217777848243713,
+                0.9304203987121582,
+                1.1346240043640137
+              ]
+            ],
+            "components": [
+              {
+                "component": 31,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 76,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 0,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "mesh": 0,
+                "source_triangles": 6264,
+                "output_triangles": 8148,
+                "before": {
+                  "vertices": 3166,
+                  "faces": 6264,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "after": {
+                  "vertices": 4090,
+                  "faces": 5334,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "source_bounds_max_change": 0.017579615116119385,
+                "export_topology": {
+                  "vertices": 4090,
+                  "faces": 8148,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "export_collinear_edge_rotations": 0,
+                "protected_reduction": null,
+                "surface_orientation": null,
+                "vehicle_bounds_axis_change_m": [
+                  0.0,
+                  0.017579615116119385,
+                  0.0
+                ],
+                "original_source_min": [
+                  -0.7005926370620728,
+                  -0.3999999761581421,
+                  -0.08000004291534424
+                ],
+                "original_source_max": [
+                  0.7005926370620728,
+                  0.46800002455711365,
+                  2.309999942779541
+                ],
+                "generated_source_min": [
+                  -0.7005926370620728,
+                  -0.3999999761581421,
+                  -0.08000004291534424
+                ],
+                "generated_source_max": [
+                  0.7005926370620728,
+                  0.45042040944099426,
+                  2.309999942779541
+                ],
+                "surface_precollapse_ratio": 1.0,
+                "solid_rim_bevel_m": 0.002,
+                "method": "joint difference of affected original closed solids",
+                "source_components": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  8,
+                  9,
+                  10,
+                  11,
+                  13,
+                  15,
+                  16,
+                  17,
+                  32,
+                  33,
+                  34,
+                  37
+                ],
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "bounded_inner_panel_thickness_m": 0.0
+              },
+              {
+                "component": 0,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 528,
+                "output_triangles": 528,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.310978275440354
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.0342158829904433
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0350998478858946
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4096579216902482
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4189872770445411
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 5,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.2819752518341907
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6835686102373415
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.7054718278331433
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7777123606735894
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7924505563868154
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 7,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.2947811478736271
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6835686102373415
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.7054718278331433
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7777123606735894
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7924505563868154
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 12,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 56,
+                "output_triangles": 56,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.03088468533411487
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.2774759664995485
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.4543812613330675
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.3716197169357964
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 5,
+                    "minimum_signed_distance_m": 0.3923594752977697
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 14,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 56,
+                "output_triangles": 56,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.14096435417998182
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.2774759664995485
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.4543812613330675
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 22,
+                    "minimum_signed_distance_m": 0.418819533338218
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.3863579126490225
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 18,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.042769864806520175
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.523568524406653
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.4662664408054728
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6177122748429009
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6324504705561269
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 19,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 528,
+                "output_triangles": 528,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.2009782611352393
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.9242158686853286
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.9620387496075935
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.2996579073851334
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.30898726273942634
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 20,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3710782348138282
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.0943158423639174
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0984798572080918
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4697578810637223
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.518825703189333
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 21,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3758781968575904
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.0991158044076796
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0912673091692713
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4745578431074845
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.5010065819872038
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 22,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3806782781106421
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.1039158856607314
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0840548875709959
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.47935792436053626
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.48868727971482917
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 23,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3854782401544044
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.1087158477044936
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0768423816790236
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.48415788640429847
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4934872417585914
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 24,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3806782781106421
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.1039158856607314
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0840548875709959
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.47935792436053626
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.48868727971482917
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 25,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3758781968575904
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.0991158044076796
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0912673091692713
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4745578431074845
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4838871984617774
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 26,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3710782348138282
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.0943158423639174
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0984798572080918
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4697578810637223
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4790872364180152
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 27,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 528,
+                "output_triangles": 528,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.085628253124375
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.8088658606744643
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.8654488781201461
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 6,
+                    "minimum_signed_distance_m": 0.25752548736182934
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.4293374228936454
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 28,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 76,
+                "output_triangles": 76,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 1,
+                    "minimum_signed_distance_m": 0.06702007869373819
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 1,
+                    "minimum_signed_distance_m": 0.1545211766803664
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 1,
+                    "minimum_signed_distance_m": 0.44826643057496707
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.10923857569694517
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.35205001711845396
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 29,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 528,
+                "output_triangles": 528,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.085628253124375
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.8088658606744643
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.8654488781201461
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.307358174208586
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 14,
+                    "minimum_signed_distance_m": 0.1937839437610419
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 30,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 76,
+                "output_triangles": 76,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.20000049184008814
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 18,
+                    "minimum_signed_distance_m": 0.16144871811337974
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 18,
+                    "minimum_signed_distance_m": 0.40602975292922994
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.31878442645072935
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.04844684481620787
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 35,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.09509957148825643
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6190687551958376
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.507102269446587
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7132125056320855
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7279507013453115
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 36,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 22,
+                    "minimum_signed_distance_m": 0.2957799167964812
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6190687551958376
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.507102269446587
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7132125056320855
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7279507013453115
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 38,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 764,
+                "output_triangles": 764,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.792862438696879
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.5712300552845744
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 0,
+                    "minimum_signed_distance_m": 0.7799703992317311
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.3524586963653564
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.5952701377868652
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 39,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 764,
+                "output_triangles": 764,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.040874505185314214
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 5,
+                    "minimum_signed_distance_m": 0.38378872069297143
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 2,
+                    "minimum_signed_distance_m": 0.44970149706935086
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 5,
+                    "minimum_signed_distance_m": 0.490339670948257
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 5,
+                    "minimum_signed_distance_m": 0.5981981928103054
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 40,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 764,
+                "output_triangles": 764,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.7991600298304379
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.5482121776049353
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 17,
+                    "minimum_signed_distance_m": 0.782352843516436
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.5620045471191406
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.2916669654846191
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 41,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 764,
+                "output_triangles": 764,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.422983583909714
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.24791810770326939
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.4261091388092697
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 22,
+                    "minimum_signed_distance_m": 0.6246582508507537
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 22,
+                    "minimum_signed_distance_m": 0.49124454267663686
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 42,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 528,
+                "output_triangles": 528,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.140138250492234
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.8633758580423232
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.9054392409801317
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 6,
+                    "minimum_signed_distance_m": 0.2921636228212592
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.46932776468020687
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 43,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 528,
+                "output_triangles": 528,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.140138250492234
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.8633758580423232
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.9054392409801317
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.3473485159951474
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.24814725209642097
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 44,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 28,
+                "output_triangles": 28,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4725637256127784
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.19580133316286757
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.39253270441147325
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 24,
+                    "minimum_signed_distance_m": 0.05134539124503784
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 7,
+                    "minimum_signed_distance_m": 0.05291844678977803
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              }
+            ],
+            "method": "joint affected solids; proven unchanged separated parts; bounded original open-panel inner wall",
+            "node": "LOD0"
+          },
+          {
+            "mesh": 1,
+            "source_triangles": 6498,
+            "output_triangles": 6880,
+            "source_closed_components": 45,
+            "source_open_panels": 0,
+            "jointly_cut_original_closed_components": 17,
+            "unchanged_separated_components": 27,
+            "strict_export_topology": {
+              "components": 35,
+              "open_components": 0,
+              "verifier_sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c"
+            },
+            "vehicle_bounds_axis_change_m": [
+              0.0,
+              0.018207818269729614,
+              1.4901161193847656e-08
+            ],
+            "maximum_unaffected_outer_fit_change_m": 2e-06,
+            "removed_extent_vertices_inside_measured_clearance": 41,
+            "original_vehicle_bounds": [
+              [
+                -0.9217777848243713,
+                0.08000001311302185,
+                -1.3300546407699585
+              ],
+              [
+                0.9217777848243713,
+                0.9480851888656616,
+                1.1346240043640137
+              ]
+            ],
+            "generated_vehicle_bounds": [
+              [
+                -0.9217777848243713,
+                0.08000001311302185,
+                -1.3300546407699585
+              ],
+              [
+                0.9217777848243713,
+                0.9298774003982544,
+                1.1346240043640137
+              ]
+            ],
+            "components": [
+              {
+                "component": 31,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 68,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 0,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "mesh": 0,
+                "source_triangles": 3116,
+                "output_triangles": 3566,
+                "before": {
+                  "vertices": 1592,
+                  "faces": 3116,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "after": {
+                  "vertices": 1799,
+                  "faces": 2363,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "source_bounds_max_change": 0.018207818269729614,
+                "export_topology": {
+                  "vertices": 1799,
+                  "faces": 3566,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "export_collinear_edge_rotations": 0,
+                "protected_reduction": null,
+                "surface_orientation": null,
+                "vehicle_bounds_axis_change_m": [
+                  0.0,
+                  0.018207818269729614,
+                  1.4901161193847656e-08
+                ],
+                "original_source_min": [
+                  -0.7005926370620728,
+                  -0.3999999761581421,
+                  -0.08005465567111969
+                ],
+                "original_source_max": [
+                  0.7005926370620728,
+                  0.46808522939682007,
+                  2.3100051879882812
+                ],
+                "generated_source_min": [
+                  -0.7005926370620728,
+                  -0.3999999761581421,
+                  -0.0800546407699585
+                ],
+                "generated_source_max": [
+                  0.7005926370620728,
+                  0.44987741112709045,
+                  2.3100051879882812
+                ],
+                "surface_precollapse_ratio": 1.0,
+                "solid_rim_bevel_m": 0.0,
+                "method": "joint difference of affected original closed solids",
+                "source_components": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  14,
+                  15,
+                  16,
+                  32,
+                  33,
+                  34,
+                  37
+                ],
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "bounded_inner_panel_thickness_m": 0.0
+              },
+              {
+                "component": 0,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 234,
+                "output_triangles": 234,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.311059218547959
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.0342968260980483
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.034890335901947
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.40973886479785315
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.41906822015214606
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 5,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 28,
+                "output_triangles": 28,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.2820750344980403
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.684978379295569
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.7055716104969929
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7791221297318169
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7938603254450429
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 6,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 28,
+                "output_triangles": 28,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.2941341665207803
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.684978379295569
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.7055716104969929
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7791221297318169
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7938603254450429
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 13,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 56,
+                "output_triangles": 56,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.14096435417998182
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.2774759664995485
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.4543812613330675
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 22,
+                    "minimum_signed_distance_m": 0.418819533338218
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.3863579126490225
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 17,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 36,
+                "output_triangles": 36,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.0433705416914974
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.5238472357256228
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.46686711769045003
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6179909861618706
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6327291818750966
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 18,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 330,
+                "output_triangles": 330,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.2009782611352393
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.9242158686853286
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.962067915226763
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.2996579073851334
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.30898726273942634
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 19,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 12,
+                "output_triangles": 12,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3717198192101905
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.0949574267602797
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0981216089957493
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4703994654600846
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.5189544934216701
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 20,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 12,
+                "output_triangles": 12,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3765197812539527
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.099757388804042
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0909090609569287
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4751994275038468
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.5011353722195411
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 21,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 12,
+                "output_triangles": 12,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3813198625070044
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.1045574700570937
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0836966393586533
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.47999950875689856
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4893288641111915
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 22,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 12,
+                "output_triangles": 12,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3861198245507667
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.109357432100856
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.076484133466681
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.48479947080066077
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4941288261549537
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 23,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 12,
+                "output_triangles": 12,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3813198625070044
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.1045574700570937
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0836966393586533
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.47999950875689856
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4893288641111915
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 24,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 12,
+                "output_triangles": 12,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3765197812539527
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.099757388804042
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0909090609569287
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4751994275038468
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4845287828581397
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 25,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 12,
+                "output_triangles": 12,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3717198192101905
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.0949574267602797
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0981216089957493
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4703994654600846
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4797288208143775
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 26,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 220,
+                "output_triangles": 220,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.085628253124375
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.8088658606744643
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.8650002670645961
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 6,
+                    "minimum_signed_distance_m": 0.2572944142970226
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.4288145912378678
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 27,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 222,
+                "output_triangles": 222,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.085628253124375
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.8088658606744643
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.8650002670645961
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.3068353530895205
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.19363725472856208
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 28,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 56,
+                "output_triangles": 56,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.03088468533411487
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.2774759664995485
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.4543812613330675
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.3716197169357964
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 5,
+                    "minimum_signed_distance_m": 0.3923594752977697
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 29,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 76,
+                "output_triangles": 76,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 1,
+                    "minimum_signed_distance_m": 0.06702007869373819
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 1,
+                    "minimum_signed_distance_m": 0.1545211766803664
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 1,
+                    "minimum_signed_distance_m": 0.44826643057496707
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.10923857569694517
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.35205001711845396
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 30,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 76,
+                "output_triangles": 76,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.20000049184008814
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 18,
+                    "minimum_signed_distance_m": 0.16144871811337974
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 18,
+                    "minimum_signed_distance_m": 0.40602975292922994
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.31878442645072935
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.04844684481620787
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 35,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 44,
+                "output_triangles": 44,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.09630406214987752
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6202732458574587
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.5079196232797587
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7144169962937066
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7291551920069326
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 36,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 44,
+                "output_triangles": 44,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 22,
+                    "minimum_signed_distance_m": 0.29658611225150966
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6202732458574587
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.5079196232797587
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7144169962937066
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7291551920069326
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 38,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 356,
+                "output_triangles": 356,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.7927695891896095
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.5711372057773048
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 0,
+                    "minimum_signed_distance_m": 0.7793892021668342
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.3524586963653564
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.5952701377868652
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 39,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 362,
+                "output_triangles": 362,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.040874505185314214
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 5,
+                    "minimum_signed_distance_m": 0.38367833809672147
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 2,
+                    "minimum_signed_distance_m": 0.44982958135353274
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 5,
+                    "minimum_signed_distance_m": 0.490229288352007
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 5,
+                    "minimum_signed_distance_m": 0.5980878102140554
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 40,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 356,
+                "output_triangles": 356,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.7995347996073967
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.5485869473818941
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 17,
+                    "minimum_signed_distance_m": 0.7834103475607421
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.5620045471191406
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.2916669654846191
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 41,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 362,
+                "output_triangles": 362,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.422983583909714
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.24780771157654852
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.4259987426825488
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 22,
+                    "minimum_signed_distance_m": 0.6250469712345696
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 22,
+                    "minimum_signed_distance_m": 0.49163326306045285
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 42,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 164,
+                "output_triangles": 164,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.1401961862069556
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.8634337937570449
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.9050059292305912
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 6,
+                    "minimum_signed_distance_m": 0.2919103535277323
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.46949057795600446
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 43,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 156,
+                "output_triangles": 156,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.1401961862069556
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.8634337937570449
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.9050059292305912
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.34729989960539
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.24820518781114265
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 44,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 24,
+                "output_triangles": 24,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4725637256127784
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.19580133316286757
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.39253270441147325
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 24,
+                    "minimum_signed_distance_m": 0.05134539124503784
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 7,
+                    "minimum_signed_distance_m": 0.051904223710122877
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              }
+            ],
+            "method": "joint affected solids; proven unchanged separated parts; bounded original open-panel inner wall",
+            "node": "LOD1"
+          },
+          {
+            "mesh": 2,
+            "source_triangles": 2554,
+            "output_triangles": 3452,
+            "source_closed_components": 40,
+            "source_open_panels": 7,
+            "jointly_cut_original_closed_components": 17,
+            "unchanged_separated_components": 22,
+            "strict_export_topology": {
+              "components": 38,
+              "open_components": 0,
+              "verifier_sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c"
+            },
+            "vehicle_bounds_axis_change_m": [
+              0.0,
+              0.019838273525238037,
+              4.470348358154297e-08
+            ],
+            "maximum_unaffected_outer_fit_change_m": 2e-06,
+            "removed_extent_vertices_inside_measured_clearance": 18,
+            "original_vehicle_bounds": [
+              [
+                -0.9213674068450928,
+                0.08404868841171265,
+                -1.3304970264434814
+              ],
+              [
+                0.9193556308746338,
+                0.9496856927871704,
+                1.1327323913574219
+              ]
+            ],
+            "generated_vehicle_bounds": [
+              [
+                -0.9213674068450928,
+                0.08404868841171265,
+                -1.3304970264434814
+              ],
+              [
+                0.9193556308746338,
+                0.9298474192619324,
+                1.1327323913574219
+              ]
+            ],
+            "components": [
+              {
+                "component": 31,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 26,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 0,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "mesh": 0,
+                "source_triangles": 1232,
+                "output_triangles": 2086,
+                "before": {
+                  "vertices": 650,
+                  "faces": 1232,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "after": {
+                  "vertices": 1059,
+                  "faces": 1157,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "source_bounds_max_change": 0.019838273525238037,
+                "export_topology": {
+                  "vertices": 1059,
+                  "faces": 2086,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "export_collinear_edge_rotations": 0,
+                "protected_reduction": null,
+                "surface_orientation": null,
+                "vehicle_bounds_axis_change_m": [
+                  0.0,
+                  0.019838273525238037,
+                  4.470348358154297e-08
+                ],
+                "original_source_min": [
+                  -0.7001875042915344,
+                  -0.3959513008594513,
+                  -0.08049707114696503
+                ],
+                "original_source_max": [
+                  0.7001775503158569,
+                  0.46968570351600647,
+                  2.310088872909546
+                ],
+                "generated_source_min": [
+                  -0.7001875042915344,
+                  -0.3959513008594513,
+                  -0.08049702644348145
+                ],
+                "generated_source_max": [
+                  0.7001775503158569,
+                  0.44984742999076843,
+                  2.310088872909546
+                ],
+                "surface_precollapse_ratio": 1.0,
+                "solid_rim_bevel_m": 0.0,
+                "method": "joint difference of affected original closed solids",
+                "source_components": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  8,
+                  9,
+                  10,
+                  11,
+                  14,
+                  20,
+                  21,
+                  22,
+                  32,
+                  33,
+                  34,
+                  37
+                ],
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "bounded_inner_panel_thickness_m": 0.0
+              },
+              {
+                "component": 0,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 88,
+                "output_triangles": 88,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.3108192502480933
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.0340568577981826
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 1.0338498145059098
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.40949889649798743
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.41882825185228034
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 5,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 12,
+                "output_triangles": 12,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.2820750344980403
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.684978379295569
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.7055716104969929
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7791221297318169
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7938603254450429
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 7,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 12,
+                "output_triangles": 12,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.2941341665207803
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.684978379295569
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.7055716104969929
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7791221297318169
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7938603254450429
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 12,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 30,
+                "output_triangles": 30,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.03088468533411487
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.2774759664995485
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.4543812613330675
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.3716197169357964
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 5,
+                    "minimum_signed_distance_m": 0.3906632437693124
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 13,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 32,
+                "output_triangles": 32,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.14303639794059808
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.2774759664995485
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.4543812613330675
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 22,
+                    "minimum_signed_distance_m": 0.4174348829240896
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.3863579126490225
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 15,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 128,
+                "output_triangles": 128,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.201147657535691
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.9243852650857802
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.9609909368067642
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.2998273037855851
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.309156659139878
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 16,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 82,
+                "output_triangles": 82,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.084127885006089
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.8073654925561782
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.865854836565003
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 6,
+                    "minimum_signed_distance_m": 0.25613334505840024
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.42667602853428865
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 17,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 30,
+                "output_triangles": 30,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 1,
+                    "minimum_signed_distance_m": 0.06528704242981878
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 1,
+                    "minimum_signed_distance_m": 0.152788140416447
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 1,
+                    "minimum_signed_distance_m": 0.44653339431104766
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.11258439302444456
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.35539583444595335
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 18,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 80,
+                "output_triangles": 80,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.0854320346337745
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.8086696421838637
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.8670026638373487
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.30692848708801745
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.1934410362379615
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 19,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 32,
+                "output_triangles": 32,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.2033461601559756
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 18,
+                    "minimum_signed_distance_m": 0.16004031795011553
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 18,
+                    "minimum_signed_distance_m": 0.4046213527659657
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.3221300947666168
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.05179251313209532
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 23,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 12,
+                "output_triangles": 12,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.04225554681414179
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.5255133047563845
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.4657521228130944
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6196570551926324
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6343952509058584
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 35,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 12,
+                "output_triangles": 12,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.09773075892722127
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6216999426348024
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.507288221342217
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7158436930710503
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7305818887842763
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 36,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 12,
+                "output_triangles": 12,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 22,
+                    "minimum_signed_distance_m": 0.29629486699158725
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6216999426348024
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.507288221342217
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7158436930710503
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7305818887842763
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 38,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 146,
+                "output_triangles": 146,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.7957022512026944
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.5740698677903897
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 0,
+                    "minimum_signed_distance_m": 0.7792377172074123
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.35458616495132445
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.5973976063728332
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 39,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 2,
+                "output_triangles": 2,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.8124041200368946
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.5907717366245899
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 0,
+                    "minimum_signed_distance_m": 0.8526140789367775
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.4601968932151794
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.7030083346366882
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 40,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 148,
+                "output_triangles": 148,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 4,
+                    "minimum_signed_distance_m": 0.04329671873969654
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 5,
+                    "minimum_signed_distance_m": 0.38482123418779135
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 2,
+                    "minimum_signed_distance_m": 0.4511671364200504
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 5,
+                    "minimum_signed_distance_m": 0.4913721844430769
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 5,
+                    "minimum_signed_distance_m": 0.5992307063051253
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 41,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 146,
+                "output_triangles": 146,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.7970958879246168
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.5461480356991142
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 17,
+                    "minimum_signed_distance_m": 0.7834103475607421
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.5623631286621094
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.2920255470275879
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 42,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 2,
+                "output_triangles": 2,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.8179750573552772
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.5670272051297747
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 17,
+                    "minimum_signed_distance_m": 0.853570424129387
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.6680773305892944
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.39773974895477293
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 43,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 148,
+                "output_triangles": 148,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 21,
+                    "minimum_signed_distance_m": 0.42339402149363736
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.24297540331395323
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.4211664344199535
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 22,
+                    "minimum_signed_distance_m": 0.625603604662853
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 22,
+                    "minimum_signed_distance_m": 0.49218989648873623
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 44,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 58,
+                "output_triangles": 58,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.1395227729302833
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.8627603804803725
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.904610591791559
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 6,
+                    "minimum_signed_distance_m": 0.2918586311529001
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 3,
+                    "minimum_signed_distance_m": 0.4677363312905718
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 45,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 60,
+                "output_triangles": 60,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 1.1400216638070533
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.8632592713571425
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.9054247846110925
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 20,
+                    "minimum_signed_distance_m": 0.3452636799867075
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.2480306654112403
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 46,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 10,
+                "output_triangles": 10,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.4728402911645362
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 12,
+                    "minimum_signed_distance_m": 0.1960778987146254
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 9,
+                    "minimum_signed_distance_m": 0.39484053939538427
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 24,
+                    "minimum_signed_distance_m": 0.05281041438218753
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 7,
+                    "minimum_signed_distance_m": 0.05508395054917875
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "mesh": 0,
+                "source_triangles": 2,
+                "output_triangles": 12,
+                "before": {
+                  "vertices": 4,
+                  "faces": 2,
+                  "boundary_edges": 4,
+                  "nonmanifold_edges": 4,
+                  "irregular_edges": [
+                    {
+                      "points": [
+                        [
+                          -0.09007447212934494,
+                          0.40163499116897583,
+                          -1.2789649963378906
+                        ],
+                        [
+                          -0.08992553502321243,
+                          0.40163499116897583,
+                          -1.2682349681854248
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0008194792899303138
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          -0.08992553502321243,
+                          0.40163499116897583,
+                          -1.2682349681854248
+                        ],
+                        [
+                          -0.09007447212934494,
+                          0.5543649792671204,
+                          -1.2682349681854248
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0008194792899303138
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          -0.09007447212934494,
+                          0.40163499116897583,
+                          -1.2789649963378906
+                        ],
+                        [
+                          -0.08992554247379303,
+                          0.5543649792671204,
+                          -1.2789649963378906
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0008194792317226529
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          -0.09007447212934494,
+                          0.5543649792671204,
+                          -1.2682349681854248
+                        ],
+                        [
+                          -0.08992554247379303,
+                          0.5543649792671204,
+                          -1.2789649963378906
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0008194792317226529
+                      ]
+                    }
+                  ]
+                },
+                "after": {
+                  "vertices": 8,
+                  "faces": 8,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "source_bounds_max_change": 0.0039996132254600525,
+                "export_topology": {
+                  "vertices": 8,
+                  "faces": 12,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "export_collinear_edge_rotations": 0,
+                "protected_reduction": null,
+                "surface_orientation": {
+                  "reference": "unchanged original render normals",
+                  "faces_reoriented": 0,
+                  "original_geometric_normal_fallbacks": 0,
+                  "maximum_reference_distance_m": 5.960464477539063e-08,
+                  "maximum_original_vertex_distance_m": 0.0,
+                  "close_source_surface_required": true
+                },
+                "vehicle_bounds_axis_change_m": [
+                  0.0039996132254600525,
+                  0.0,
+                  1.4156103134155273e-07
+                ],
+                "original_source_min": [
+                  -0.09007447212934494,
+                  -0.07836499810218811,
+                  -0.028964975848793983
+                ],
+                "original_source_max": [
+                  -0.08992553502321243,
+                  0.07436498999595642,
+                  -0.018234990537166595
+                ],
+                "generated_source_min": [
+                  -0.09008447080850601,
+                  -0.07836499810218811,
+                  -0.028965115547180176
+                ],
+                "generated_source_max": [
+                  -0.08592592179775238,
+                  0.07436498999595642,
+                  -0.018234848976135254
+                ],
+                "surface_precollapse_ratio": 1.0,
+                "solid_rim_bevel_m": 0.0,
+                "method": "clipped surface with bounded closed inner panel",
+                "component": 24,
+                "source_closed": false,
+                "source_boundary_edges": 4,
+                "bounded_inner_panel_thickness_m": 0.004
+              },
+              {
+                "mesh": 0,
+                "source_triangles": 2,
+                "output_triangles": 12,
+                "before": {
+                  "vertices": 4,
+                  "faces": 2,
+                  "boundary_edges": 4,
+                  "nonmanifold_edges": 4,
+                  "irregular_edges": [
+                    {
+                      "points": [
+                        [
+                          -0.060074467211961746,
+                          0.3866349756717682,
+                          -1.2837649583816528
+                        ],
+                        [
+                          -0.05992553383111954,
+                          0.3866349756717682,
+                          -1.273034930229187
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0009804421570152044
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          -0.05992553383111954,
+                          0.3866349756717682,
+                          -1.273034930229187
+                        ],
+                        [
+                          -0.060074467211961746,
+                          0.5693649649620056,
+                          -1.273034930229187
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0009804421570152044
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          -0.060074467211961746,
+                          0.3866349756717682,
+                          -1.2837649583816528
+                        ],
+                        [
+                          -0.05992553010582924,
+                          0.5693649649620056,
+                          -1.2837649583816528
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0009804421570152044
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          -0.060074467211961746,
+                          0.5693649649620056,
+                          -1.273034930229187
+                        ],
+                        [
+                          -0.05992553010582924,
+                          0.5693649649620056,
+                          -1.2837649583816528
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0009804421570152044
+                      ]
+                    }
+                  ]
+                },
+                "after": {
+                  "vertices": 8,
+                  "faces": 8,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "source_bounds_max_change": 0.0039996132254600525,
+                "export_topology": {
+                  "vertices": 8,
+                  "faces": 12,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "export_collinear_edge_rotations": 0,
+                "protected_reduction": null,
+                "surface_orientation": {
+                  "reference": "unchanged original render normals",
+                  "faces_reoriented": 0,
+                  "original_geometric_normal_fallbacks": 0,
+                  "maximum_reference_distance_m": 4.768517101183534e-07,
+                  "maximum_original_vertex_distance_m": 0.0,
+                  "close_source_surface_required": true
+                },
+                "vehicle_bounds_axis_change_m": [
+                  0.0039996132254600525,
+                  2.2351741790771484e-08,
+                  1.3597309589385986e-07
+                ],
+                "original_source_min": [
+                  -0.060074467211961746,
+                  -0.09336500614881516,
+                  -0.03376494348049164
+                ],
+                "original_source_max": [
+                  -0.05992553010582924,
+                  0.08936499804258347,
+                  -0.023034946992993355
+                ],
+                "generated_source_min": [
+                  -0.06008446589112282,
+                  -0.09336501359939575,
+                  -0.03376507759094238
+                ],
+                "generated_source_max": [
+                  -0.055925916880369186,
+                  0.08936497569084167,
+                  -0.02303481101989746
+                ],
+                "surface_precollapse_ratio": 1.0,
+                "solid_rim_bevel_m": 0.0,
+                "method": "clipped surface with bounded closed inner panel",
+                "component": 25,
+                "source_closed": false,
+                "source_boundary_edges": 4,
+                "bounded_inner_panel_thickness_m": 0.004
+              },
+              {
+                "mesh": 0,
+                "source_triangles": 2,
+                "output_triangles": 12,
+                "before": {
+                  "vertices": 4,
+                  "faces": 2,
+                  "boundary_edges": 4,
+                  "nonmanifold_edges": 4,
+                  "irregular_edges": [
+                    {
+                      "points": [
+                        [
+                          -0.03007446601986885,
+                          0.37163498997688293,
+                          -1.2885650396347046
+                        ],
+                        [
+                          -0.029925532639026642,
+                          0.37163498997688293,
+                          -1.2778350114822388
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0011414199834689498
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          -0.029925532639026642,
+                          0.37163498997688293,
+                          -1.2778350114822388
+                        ],
+                        [
+                          -0.03007446601986885,
+                          0.5843650102615356,
+                          -1.2778350114822388
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0011414199834689498
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          -0.03007446601986885,
+                          0.37163498997688293,
+                          -1.2885650396347046
+                        ],
+                        [
+                          -0.029925530776381493,
+                          0.5843650102615356,
+                          -1.2885650396347046
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.001141390181146562
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          -0.03007446601986885,
+                          0.5843650102615356,
+                          -1.2778350114822388
+                        ],
+                        [
+                          -0.029925530776381493,
+                          0.5843650102615356,
+                          -1.2885650396347046
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.001141390181146562
+                      ]
+                    }
+                  ]
+                },
+                "after": {
+                  "vertices": 8,
+                  "faces": 8,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "source_bounds_max_change": 0.0039996132254600525,
+                "export_topology": {
+                  "vertices": 8,
+                  "faces": 12,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "export_collinear_edge_rotations": 0,
+                "protected_reduction": null,
+                "surface_orientation": {
+                  "reference": "unchanged original render normals",
+                  "faces_reoriented": 0,
+                  "original_geometric_normal_fallbacks": 0,
+                  "maximum_reference_distance_m": 1.862645149230957e-09,
+                  "maximum_original_vertex_distance_m": 0.0,
+                  "close_source_surface_required": true
+                },
+                "vehicle_bounds_axis_change_m": [
+                  0.0039996132254600525,
+                  2.9802322387695312e-08,
+                  1.3969838619232178e-07
+                ],
+                "original_source_min": [
+                  -0.03007446601986885,
+                  -0.108364999294281,
+                  -0.0385650210082531
+                ],
+                "original_source_max": [
+                  -0.029925530776381493,
+                  0.10436499118804932,
+                  -0.02783503197133541
+                ],
+                "generated_source_min": [
+                  -0.030084464699029922,
+                  -0.108364999294281,
+                  -0.03856515884399414
+                ],
+                "generated_source_max": [
+                  -0.02592591755092144,
+                  0.1043650209903717,
+                  -0.02783489227294922
+                ],
+                "surface_precollapse_ratio": 1.0,
+                "solid_rim_bevel_m": 0.0,
+                "method": "clipped surface with bounded closed inner panel",
+                "component": 26,
+                "source_closed": false,
+                "source_boundary_edges": 4,
+                "bounded_inner_panel_thickness_m": 0.004
+              },
+              {
+                "mesh": 0,
+                "source_triangles": 2,
+                "output_triangles": 12,
+                "before": {
+                  "vertices": 4,
+                  "faces": 2,
+                  "boundary_edges": 4,
+                  "nonmanifold_edges": 4,
+                  "irregular_edges": [
+                    {
+                      "points": [
+                        [
+                          -7.446732342941687e-05,
+                          0.3566350042819977,
+                          -1.2933650016784668
+                        ],
+                        [
+                          7.44673379813321e-05,
+                          0.3566350042819977,
+                          -1.282634973526001
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0013023680076003075
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          7.44673379813321e-05,
+                          0.3566350042819977,
+                          -1.282634973526001
+                        ],
+                        [
+                          -7.446730160154402e-05,
+                          0.5993649959564209,
+                          -1.282634973526001
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0013023680076003075
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          -7.446732342941687e-05,
+                          0.3566350042819977,
+                          -1.2933650016784668
+                        ],
+                        [
+                          7.446724339388311e-05,
+                          0.5993649959564209,
+                          -1.2933650016784668
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0013023680076003075
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          -7.446730160154402e-05,
+                          0.5993649959564209,
+                          -1.282634973526001
+                        ],
+                        [
+                          7.446724339388311e-05,
+                          0.5993649959564209,
+                          -1.2933650016784668
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0013023680076003075
+                      ]
+                    }
+                  ]
+                },
+                "after": {
+                  "vertices": 8,
+                  "faces": 8,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "source_bounds_max_change": 0.003999614156782627,
+                "export_topology": {
+                  "vertices": 8,
+                  "faces": 12,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "export_collinear_edge_rotations": 0,
+                "protected_reduction": null,
+                "surface_orientation": {
+                  "reference": "unchanged original render normals",
+                  "faces_reoriented": 0,
+                  "original_geometric_normal_fallbacks": 0,
+                  "maximum_reference_distance_m": 7.152558509915252e-07,
+                  "maximum_original_vertex_distance_m": 0.0,
+                  "close_source_surface_required": true
+                },
+                "vehicle_bounds_axis_change_m": [
+                  0.003999614156782627,
+                  2.2351741790771484e-08,
+                  1.4156103134155273e-07
+                ],
+                "original_source_min": [
+                  -7.446732342941687e-05,
+                  -0.12336499243974686,
+                  -0.043364983052015305
+                ],
+                "original_source_max": [
+                  7.44673379813321e-05,
+                  0.11936498433351517,
+                  -0.03263499587774277
+                ],
+                "generated_source_min": [
+                  -8.446635911241174e-05,
+                  -0.12336498498916626,
+                  -0.04336512088775635
+                ],
+                "generated_source_max": [
+                  0.004074081312865019,
+                  0.11936500668525696,
+                  -0.032634854316711426
+                ],
+                "surface_precollapse_ratio": 1.0,
+                "solid_rim_bevel_m": 0.0,
+                "method": "clipped surface with bounded closed inner panel",
+                "component": 27,
+                "source_closed": false,
+                "source_boundary_edges": 4,
+                "bounded_inner_panel_thickness_m": 0.004
+              },
+              {
+                "mesh": 0,
+                "source_triangles": 2,
+                "output_triangles": 12,
+                "before": {
+                  "vertices": 4,
+                  "faces": 2,
+                  "boundary_edges": 4,
+                  "nonmanifold_edges": 4,
+                  "irregular_edges": [
+                    {
+                      "points": [
+                        [
+                          0.029925530776381493,
+                          0.37163498997688293,
+                          -1.2885650396347046
+                        ],
+                        [
+                          0.03007446601986885,
+                          0.37163498997688293,
+                          -1.2778350114822388
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0011414199834689498
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          0.03007446601986885,
+                          0.37163498997688293,
+                          -1.2778350114822388
+                        ],
+                        [
+                          0.029925532639026642,
+                          0.5843650102615356,
+                          -1.2778350114822388
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0011414199834689498
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          0.029925530776381493,
+                          0.37163498997688293,
+                          -1.2885650396347046
+                        ],
+                        [
+                          0.03007446601986885,
+                          0.5843650102615356,
+                          -1.2885650396347046
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.001141390181146562
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          0.029925532639026642,
+                          0.5843650102615356,
+                          -1.2778350114822388
+                        ],
+                        [
+                          0.03007446601986885,
+                          0.5843650102615356,
+                          -1.2885650396347046
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.001141390181146562
+                      ]
+                    }
+                  ]
+                },
+                "after": {
+                  "vertices": 8,
+                  "faces": 8,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "source_bounds_max_change": 0.0039996132254600525,
+                "export_topology": {
+                  "vertices": 8,
+                  "faces": 12,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "export_collinear_edge_rotations": 0,
+                "protected_reduction": null,
+                "surface_orientation": {
+                  "reference": "unchanged original render normals",
+                  "faces_reoriented": 2,
+                  "original_geometric_normal_fallbacks": 0,
+                  "maximum_reference_distance_m": 0.0,
+                  "maximum_original_vertex_distance_m": 0.0,
+                  "close_source_surface_required": true
+                },
+                "vehicle_bounds_axis_change_m": [
+                  0.0039996132254600525,
+                  2.9802322387695312e-08,
+                  1.3969838619232178e-07
+                ],
+                "original_source_min": [
+                  0.029925530776381493,
+                  -0.108364999294281,
+                  -0.0385650210082531
+                ],
+                "original_source_max": [
+                  0.03007446601986885,
+                  0.10436499118804932,
+                  -0.02783503197133541
+                ],
+                "generated_source_min": [
+                  0.02991553209722042,
+                  -0.108364999294281,
+                  -0.03856515884399414
+                ],
+                "generated_source_max": [
+                  0.0340740792453289,
+                  0.1043650209903717,
+                  -0.02783489227294922
+                ],
+                "surface_precollapse_ratio": 1.0,
+                "solid_rim_bevel_m": 0.0,
+                "method": "clipped surface with bounded closed inner panel",
+                "component": 28,
+                "source_closed": false,
+                "source_boundary_edges": 4,
+                "bounded_inner_panel_thickness_m": 0.004
+              },
+              {
+                "mesh": 0,
+                "source_triangles": 2,
+                "output_triangles": 12,
+                "before": {
+                  "vertices": 4,
+                  "faces": 2,
+                  "boundary_edges": 4,
+                  "nonmanifold_edges": 4,
+                  "irregular_edges": [
+                    {
+                      "points": [
+                        [
+                          0.060074467211961746,
+                          0.3866349756717682,
+                          -1.273034930229187
+                        ],
+                        [
+                          0.05992553010582924,
+                          0.3866349756717682,
+                          -1.2837649583816528
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0009804421570152044
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          0.05992553010582924,
+                          0.3866349756717682,
+                          -1.2837649583816528
+                        ],
+                        [
+                          0.060074467211961746,
+                          0.5693649649620056,
+                          -1.2837649583816528
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0009804421570152044
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          0.060074467211961746,
+                          0.3866349756717682,
+                          -1.273034930229187
+                        ],
+                        [
+                          0.05992553010582924,
+                          0.5693649649620056,
+                          -1.273034930229187
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0009804421570152044
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          0.060074467211961746,
+                          0.5693649649620056,
+                          -1.2837649583816528
+                        ],
+                        [
+                          0.05992553010582924,
+                          0.5693649649620056,
+                          -1.273034930229187
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0009804421570152044
+                      ]
+                    }
+                  ]
+                },
+                "after": {
+                  "vertices": 8,
+                  "faces": 8,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "source_bounds_max_change": 0.0039996132254600525,
+                "export_topology": {
+                  "vertices": 8,
+                  "faces": 12,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "export_collinear_edge_rotations": 0,
+                "protected_reduction": null,
+                "surface_orientation": {
+                  "reference": "unchanged original render normals",
+                  "faces_reoriented": 0,
+                  "original_geometric_normal_fallbacks": 0,
+                  "maximum_reference_distance_m": 4.76837158203125e-07,
+                  "maximum_original_vertex_distance_m": 0.0,
+                  "close_source_surface_required": true
+                },
+                "vehicle_bounds_axis_change_m": [
+                  0.0039996132254600525,
+                  2.2351741790771484e-08,
+                  1.3597309589385986e-07
+                ],
+                "original_source_min": [
+                  0.05992553010582924,
+                  -0.09336500614881516,
+                  -0.03376494348049164
+                ],
+                "original_source_max": [
+                  0.060074467211961746,
+                  0.08936499804258347,
+                  -0.023034946992993355
+                ],
+                "generated_source_min": [
+                  0.055925916880369186,
+                  -0.09336501359939575,
+                  -0.03376507759094238
+                ],
+                "generated_source_max": [
+                  0.06008446589112282,
+                  0.08936497569084167,
+                  -0.02303481101989746
+                ],
+                "surface_precollapse_ratio": 1.0,
+                "solid_rim_bevel_m": 0.0,
+                "method": "clipped surface with bounded closed inner panel",
+                "component": 29,
+                "source_closed": false,
+                "source_boundary_edges": 4,
+                "bounded_inner_panel_thickness_m": 0.004
+              },
+              {
+                "mesh": 0,
+                "source_triangles": 2,
+                "output_triangles": 12,
+                "before": {
+                  "vertices": 4,
+                  "faces": 2,
+                  "boundary_edges": 4,
+                  "nonmanifold_edges": 4,
+                  "irregular_edges": [
+                    {
+                      "points": [
+                        [
+                          0.08992553502321243,
+                          0.40163499116897583,
+                          -1.2789649963378906
+                        ],
+                        [
+                          0.09007447212934494,
+                          0.40163499116897583,
+                          -1.2682349681854248
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0008194792899303138
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          0.09007447212934494,
+                          0.40163499116897583,
+                          -1.2682349681854248
+                        ],
+                        [
+                          0.08992553502321243,
+                          0.5543649792671204,
+                          -1.2682349681854248
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0008194792899303138
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          0.08992553502321243,
+                          0.40163499116897583,
+                          -1.2789649963378906
+                        ],
+                        [
+                          0.09007447212934494,
+                          0.5543649792671204,
+                          -1.2789649963378906
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0008194792899303138
+                      ]
+                    },
+                    {
+                      "points": [
+                        [
+                          0.08992553502321243,
+                          0.5543649792671204,
+                          -1.2682349681854248
+                        ],
+                        [
+                          0.09007447212934494,
+                          0.5543649792671204,
+                          -1.2789649963378906
+                        ]
+                      ],
+                      "face_count": 1,
+                      "face_areas": [
+                        0.0008194792899303138
+                      ]
+                    }
+                  ]
+                },
+                "after": {
+                  "vertices": 8,
+                  "faces": 8,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "source_bounds_max_change": 0.0039996132254600525,
+                "export_topology": {
+                  "vertices": 8,
+                  "faces": 12,
+                  "boundary_edges": 0,
+                  "nonmanifold_edges": 0,
+                  "irregular_edges": []
+                },
+                "export_collinear_edge_rotations": 0,
+                "protected_reduction": null,
+                "surface_orientation": {
+                  "reference": "unchanged original render normals",
+                  "faces_reoriented": 2,
+                  "original_geometric_normal_fallbacks": 0,
+                  "maximum_reference_distance_m": 5.960464477539063e-08,
+                  "maximum_original_vertex_distance_m": 0.0,
+                  "close_source_surface_required": true
+                },
+                "vehicle_bounds_axis_change_m": [
+                  0.0039996132254600525,
+                  0.0,
+                  1.4156103134155273e-07
+                ],
+                "original_source_min": [
+                  0.08992553502321243,
+                  -0.07836499810218811,
+                  -0.028964977711439133
+                ],
+                "original_source_max": [
+                  0.09007447212934494,
+                  0.07436498999595642,
+                  -0.018234990537166595
+                ],
+                "generated_source_min": [
+                  0.08991553634405136,
+                  -0.07836499810218811,
+                  -0.028965115547180176
+                ],
+                "generated_source_max": [
+                  0.09407408535480499,
+                  0.07436498999595642,
+                  -0.018234848976135254
+                ],
+                "surface_precollapse_ratio": 1.0,
+                "solid_rim_bevel_m": 0.0,
+                "method": "clipped surface with bounded closed inner panel",
+                "component": 30,
+                "source_closed": false,
+                "source_boundary_edges": 4,
+                "bounded_inner_panel_thickness_m": 0.004
+              }
+            ],
+            "method": "joint affected solids; proven unchanged separated parts; bounded original open-panel inner wall",
+            "node": "LOD2"
+          },
+          {
+            "mesh": 3,
+            "source_triangles": 960,
+            "output_triangles": 736,
+            "source_closed_components": 22,
+            "source_open_panels": 0,
+            "jointly_cut_original_closed_components": 0,
+            "unchanged_separated_components": 8,
+            "strict_export_topology": {
+              "components": 8,
+              "open_components": 0,
+              "verifier_sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c"
+            },
+            "vehicle_bounds_axis_change_m": [
+              0.0,
+              0.15816640853881836,
+              0.6102246046066284
+            ],
+            "maximum_unaffected_outer_fit_change_m": 2e-06,
+            "removed_extent_vertices_inside_measured_clearance": 140,
+            "original_vehicle_bounds": [
+              [
+                -0.32499998807907104,
+                0.38972800970077515,
+                0.3720046281814575
+              ],
+              [
+                0.32499998807907104,
+                0.8641664385795593,
+                1.104170799255371
+              ]
+            ],
+            "generated_vehicle_bounds": [
+              [
+                -0.32499998807907104,
+                0.38972800970077515,
+                0.9822292327880859
+              ],
+              [
+                0.32499998807907104,
+                0.706000030040741,
+                1.104170799255371
+              ]
+            ],
+            "components": [
+              {
+                "component": 8,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 0,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 9,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 0,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 10,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 0,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 11,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 0,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 12,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 0,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 13,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 0,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 14,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 0,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 15,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 1,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 16,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 1,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 17,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 1,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 18,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 1,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 19,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 1,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 20,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 1,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 21,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 16,
+                "output_triangles": 0,
+                "fully_containing_clearance_volume": 2,
+                "method": "complete source component inside one convex clearance volume"
+              },
+              {
+                "component": 0,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.1235994131783199
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6475685968859011
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.5229456069766201
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.741712347322149
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.756450543035375
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 1,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 188,
+                "output_triangles": 188,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 22,
+                    "minimum_signed_distance_m": 0.31056259727360125
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6475685968859011
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.5229456069766201
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.741712347322149
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.756450543035375
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 2,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 60,
+                "output_triangles": 60,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.18393681423684816
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.5512977972490603
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.6074333902358008
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6454415476853081
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6601797433985341
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 3,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 60,
+                "output_triangles": 60,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.24731860787325
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.5512977972490603
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.6074333902358008
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6454415476853081
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6601797433985341
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 4,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 60,
+                "output_triangles": 60,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.19921028422816556
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.5788177385790163
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.6227068602271182
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6729614890152642
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6876996847284902
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 5,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 60,
+                "output_triangles": 60,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.2533230834888279
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.5788177385790163
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.6227068602271182
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6729614890152642
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6876996847284902
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 6,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 60,
+                "output_triangles": 60,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.2144837542194829
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6063376799089724
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.6379803302184355
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7004814303452203
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7152196260584462
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              },
+              {
+                "component": 7,
+                "source_closed": true,
+                "source_boundary_edges": 0,
+                "source_triangles": 60,
+                "output_triangles": 60,
+                "separation_witnesses": [
+                  {
+                    "volume": 0,
+                    "plane": 19,
+                    "minimum_signed_distance_m": 0.25932749027889035
+                  },
+                  {
+                    "volume": 1,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.6063376799089724
+                  },
+                  {
+                    "volume": 2,
+                    "plane": 11,
+                    "minimum_signed_distance_m": 0.6379803302184355
+                  },
+                  {
+                    "volume": 3,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7004814303452203
+                  },
+                  {
+                    "volume": 4,
+                    "plane": 13,
+                    "minimum_signed_distance_m": 0.7152196260584462
+                  }
+                ],
+                "supplied_render_attributes_preserved": true,
+                "method": "unchanged original component with convex separation proof"
+              }
+            ],
+            "method": "joint affected solids; proven unchanged separated parts; bounded original open-panel inner wall",
+            "node": "ShowroomDetail"
+          }
+        ],
+        "exported_primitives": {
+          "0": [
+            {
+              "triangles": 2210,
+              "vertices": 1789,
+              "material": 0,
+              "minimum_area": 1.0844486197925107e-08,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                -1.676864513910914e-07,
+                -4.370876789093018
+              ],
+              "uv_max": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "triangles": 157,
+              "vertices": 224,
+              "material": 1,
+              "minimum_area": 2.049062919340372e-09,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                0.2829529941082001
+              ],
+              "uv_max": [
+                1.0,
+                0.5784733891487122
+              ]
+            },
+            {
+              "triangles": 3747,
+              "vertices": 2609,
+              "material": 2,
+              "minimum_area": 1.54351398329311e-09,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                -5.517580986022949
+              ],
+              "uv_max": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "triangles": 1847,
+              "vertices": 1046,
+              "material": 3,
+              "minimum_area": 3.5412522692013226e-08,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                0.0
+              ],
+              "uv_max": [
+                0.9583333134651184,
+                1.0
+              ]
+            },
+            {
+              "triangles": 376,
+              "vertices": 262,
+              "material": 4,
+              "minimum_area": 7.99852205091156e-06,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.125,
+                0.0
+              ],
+              "uv_max": [
+                0.875,
+                1.0
+              ]
+            },
+            {
+              "triangles": 3713,
+              "vertices": 1977,
+              "material": 5,
+              "minimum_area": 3.231252065916124e-08,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                0.0
+              ],
+              "uv_max": [
+                0.9583333730697632,
+                1.0
+              ]
+            },
+            {
+              "triangles": 1056,
+              "vertices": 646,
+              "material": 6,
+              "minimum_area": 1.7462554751546122e-05,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                0.0
+              ],
+              "uv_max": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "triangles": 28,
+              "vertices": 16,
+              "material": 7,
+              "minimum_area": 0.00024749935255385935,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0,
+              "uv_min": [
+                0.48625001311302185,
+                0.6847927570343018
+              ],
+              "uv_max": [
+                0.5137500166893005,
+                1.1202819347381592
+              ]
+            },
+            {
+              "triangles": 3786,
+              "vertices": 9078,
+              "material": 12,
+              "minimum_area": 1.6435947047810373e-10,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                -1.680573831208676e-07,
+                -3.0096733570098877
+              ],
+              "uv_max": [
+                1.0,
+                1.0
+              ]
+            }
+          ],
+          "1": [
+            {
+              "triangles": 1320,
+              "vertices": 1188,
+              "material": 0,
+              "minimum_area": 4.4082071326556616e-11,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                -4.370876789093018
+              ],
+              "uv_max": [
+                1.0,
+                1.0005296468734741
+              ]
+            },
+            {
+              "triangles": 137,
+              "vertices": 191,
+              "material": 1,
+              "minimum_area": 1.2813890180041199e-06,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                0.29087013006210327
+              ],
+              "uv_max": [
+                1.0,
+                0.5784733891487122
+              ]
+            },
+            {
+              "triangles": 1292,
+              "vertices": 958,
+              "material": 2,
+              "minimum_area": 8.780529014984495e-08,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                -5.517580986022949
+              ],
+              "uv_max": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "triangles": 927,
+              "vertices": 576,
+              "material": 3,
+              "minimum_area": 1.2713389878626913e-06,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                -0.0001392364501953125
+              ],
+              "uv_max": [
+                0.9583333730697632,
+                1.0009552240371704
+              ]
+            },
+            {
+              "triangles": 88,
+              "vertices": 82,
+              "material": 4,
+              "minimum_area": 4.374917989480309e-05,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.125,
+                0.00946199893951416
+              ],
+              "uv_max": [
+                0.8702821135520935,
+                1.0
+              ]
+            },
+            {
+              "triangles": 1875,
+              "vertices": 1048,
+              "material": 5,
+              "minimum_area": 1.2487341791711515e-06,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                -0.0057048797607421875
+              ],
+              "uv_max": [
+                0.958333432674408,
+                1.0314955711364746
+              ]
+            },
+            {
+              "triangles": 320,
+              "vertices": 198,
+              "material": 6,
+              "minimum_area": 5.671876351698302e-05,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                0.0
+              ],
+              "uv_max": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "triangles": 24,
+              "vertices": 14,
+              "material": 7,
+              "minimum_area": 0.00020798016339540482,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.48624998331069946,
+                0.6847927570343018
+              ],
+              "uv_max": [
+                0.5137500762939453,
+                1.1202819347381592
+              ]
+            },
+            {
+              "triangles": 897,
+              "vertices": 2534,
+              "material": 12,
+              "minimum_area": 3.454528041402227e-08,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0,
+              "uv_min": [
+                0.0,
+                0.0
+              ],
+              "uv_max": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "2": [
+            {
+              "triangles": 660,
+              "vertices": 692,
+              "material": 0,
+              "minimum_area": 4.035882739117369e-12,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                -4.370876789093018
+              ],
+              "uv_max": [
+                1.0,
+                1.000178575515747
+              ]
+            },
+            {
+              "triangles": 84,
+              "vertices": 129,
+              "material": 1,
+              "minimum_area": 4.3852364228769147e-07,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                0.31122153997421265
+              ],
+              "uv_max": [
+                1.0,
+                0.6104644536972046
+              ]
+            },
+            {
+              "triangles": 519,
+              "vertices": 442,
+              "material": 2,
+              "minimum_area": 1.0900107554334681e-06,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                -5.517580986022949
+              ],
+              "uv_max": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "triangles": 400,
+              "vertices": 270,
+              "material": 3,
+              "minimum_area": 1.4136527681785083e-07,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0281728096306324,
+                -0.00011539459228515625
+              ],
+              "uv_max": [
+                0.9367635250091553,
+                1.0008841753005981
+              ]
+            },
+            {
+              "triangles": 24,
+              "vertices": 32,
+              "material": 4,
+              "minimum_area": 0.00037328986218199134,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0,
+              "uv_min": [
+                0.13310033082962036,
+                0.009680390357971191
+              ],
+              "uv_max": [
+                0.8658311367034912,
+                0.9695350527763367
+              ]
+            },
+            {
+              "triangles": 837,
+              "vertices": 516,
+              "material": 5,
+              "minimum_area": 1.977532235741819e-07,
+              "normal_min": 0.9999998807907104,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                -0.0005202293395996094
+              ],
+              "uv_max": [
+                0.9604422450065613,
+                1.0101144313812256
+              ]
+            },
+            {
+              "triangles": 118,
+              "vertices": 84,
+              "material": 6,
+              "minimum_area": 0.00013232651690486819,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.0,
+                0.0
+              ],
+              "uv_max": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "triangles": 10,
+              "vertices": 7,
+              "material": 7,
+              "minimum_area": 0.001798869576305151,
+              "normal_min": 1.0,
+              "normal_max": 1.0,
+              "uv_min": [
+                0.48625001311302185,
+                0.6849309206008911
+              ],
+              "uv_max": [
+                0.5137500762939453,
+                1.1199594736099243
+              ]
+            },
+            {
+              "triangles": 800,
+              "vertices": 2114,
+              "material": 12,
+              "minimum_area": 4.5406295612338e-08,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0,
+              "uv_min": [
+                0.0,
+                0.0
+              ],
+              "uv_max": [
+                0.7392445802688599,
+                0.9820454716682434
+              ]
+            }
+          ],
+          "3": [
+            {
+              "triangles": 376,
+              "vertices": 262,
+              "material": 8,
+              "minimum_area": 4.998939289180271e-07,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0000001192092896,
+              "uv_min": [
+                0.125,
+                0.0
+              ],
+              "uv_max": [
+                0.875,
+                1.0
+              ]
+            },
+            {
+              "triangles": 120,
+              "vertices": 64,
+              "material": 9,
+              "minimum_area": 8.94041295396164e-05,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0,
+              "uv_min": [
+                0.0,
+                0.9347238540649414
+              ],
+              "uv_max": [
+                0.9375,
+                1.0
+              ]
+            },
+            {
+              "triangles": 120,
+              "vertices": 64,
+              "material": 10,
+              "minimum_area": 8.940413681557402e-05,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0,
+              "uv_min": [
+                0.0,
+                0.9347241520881653
+              ],
+              "uv_max": [
+                0.9375,
+                1.0
+              ]
+            },
+            {
+              "triangles": 120,
+              "vertices": 64,
+              "material": 11,
+              "minimum_area": 8.940425323089585e-05,
+              "normal_min": 0.9999999403953552,
+              "normal_max": 1.0,
+              "uv_min": [
+                0.0,
+                0.9347241520881653
+              ],
+              "uv_max": [
+                0.9375,
+                1.0
+              ]
+            }
+          ]
+        },
+        "source_path": "assets/kart/production/fleet/kupferpfeil.glb"
+      }
+    }
+  ],
+  "failures": [],
+  "partial_selection": true,
+  "meshy_levels": [
+    0,
+    1,
+    2
+  ],
+  "scope": "Separate exported candidates; production loader, actual skin/BVH and visual acceptance are separate gates."
+}
