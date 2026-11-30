@@ -1,0 +1,182 @@
+{
+  "schema": "lumo.kart.inactive-seat-authoring-evidence/v1",
+  "production_base_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "status": "INACTIVE_RESEARCH_NO_MODEL_ACCEPTANCE",
+  "production_changes": false,
+  "files": [
+    {
+      "name": "author_seat_surface-first.py",
+      "bytes": 13694,
+      "sha256": "bfc3c48aaf0bce006f405eda48c1aba3f0703125048deee66596eb4640310f0b",
+      "git_blob_sha1": "899f34651e4bde3e50f349a68d1e881eb5628641",
+      "original_name": "author_seat_surface-first.py",
+      "original_bytes": 13694,
+      "original_sha256": "bfc3c48aaf0bce006f405eda48c1aba3f0703125048deee66596eb4640310f0b"
+    },
+    {
+      "name": "author_seat_surface-v2.py",
+      "bytes": 13694,
+      "sha256": "2a228d726cbea49a65fff456cd9de8ff5594dd3b3c2d379b893f976662503a2f",
+      "git_blob_sha1": "c4a1405679e92355a309be9fed07131f492dd4f9",
+      "original_name": "author_seat_surface-v2.py",
+      "original_bytes": 13694,
+      "original_sha256": "2a228d726cbea49a65fff456cd9de8ff5594dd3b3c2d379b893f976662503a2f"
+    },
+    {
+      "name": "author_seat_surface-v3.py",
+      "bytes": 14861,
+      "sha256": "1edbb4fc80437a840d67aea3c881b57d5900ac8bdc7149bfe2cab98c9d0ca4f8",
+      "git_blob_sha1": "301ee7a556509e742ff5c667add32b14528f6e08",
+      "original_name": "author_seat_surface-v3.py",
+      "original_bytes": 14861,
+      "original_sha256": "1edbb4fc80437a840d67aea3c881b57d5900ac8bdc7149bfe2cab98c9d0ca4f8"
+    },
+    {
+      "name": "author_seat_surface-v4.py",
+      "bytes": 15755,
+      "sha256": "e4aaa7b55c655c246b692247d8f23637a027e430997a6a57a064ac539f0235ad",
+      "git_blob_sha1": "5e58daf2e55fa06ac6983e47574c52fff688b852",
+      "original_name": "author_seat_surface-v4.py",
+      "original_bytes": 15755,
+      "original_sha256": "e4aaa7b55c655c246b692247d8f23637a027e430997a6a57a064ac539f0235ad"
+    },
+    {
+      "name": "author_seat_surface-v5.py",
+      "bytes": 15974,
+      "sha256": "dff0285f90dfa31f79b897e461c90eea9048c4a208d03efc2ef9db5f6e716213",
+      "git_blob_sha1": "fc227436b5d218971615b232fe4928e4977f91db",
+      "original_name": "author_seat_surface-v5.py",
+      "original_bytes": 15974,
+      "original_sha256": "dff0285f90dfa31f79b897e461c90eea9048c4a208d03efc2ef9db5f6e716213"
+    },
+    {
+      "name": "author_seat_surface.py",
+      "bytes": 17471,
+      "sha256": "2c7637b459f212ae552424b537dea43005d40cef70f389780f14ad02f6da2943",
+      "git_blob_sha1": "256ab2360b2aeb003c364d4dd476c054fe452a89",
+      "original_name": "author_seat_surface.py",
+      "original_bytes": 17471,
+      "original_sha256": "2c7637b459f212ae552424b537dea43005d40cef70f389780f14ad02f6da2943"
+    },
+    {
+      "name": "contact-distances-v2.json.gz",
+      "bytes": 382125,
+      "sha256": "e2fea3d961da65eb5fd7c69b93a5f56f48d569a3267984440a0edca57b3939c8",
+      "git_blob_sha1": "7fc07f756563157cca33980c2a2cfeda5cbe3ffc",
+      "original_name": "contact-distances-v2.json",
+      "original_bytes": 2851230,
+      "original_sha256": "db30d889210d517e3750d747b96db6897c9e665844e3605480a051b147f51d21"
+    },
+    {
+      "name": "contact-distances-v6.json.gz",
+      "bytes": 424704,
+      "sha256": "49faba1ea3d2304b13287d92a51685a60ccc06039e3a00922ea4aeb34594ed22",
+      "git_blob_sha1": "809f46adeb6fa6694cc824769b3aba554259af19",
+      "original_name": "contact-distances-v6.json",
+      "original_bytes": 2890014,
+      "original_sha256": "a0278e379de3fcc8631be66f70c5dd629b5a03ec65506ef51d4c46abfa4a22eb"
+    },
+    {
+      "name": "cushion-contact-v2.json.gz",
+      "bytes": 142322,
+      "sha256": "bf8dd44c5848c09b245135185eaab260ab0f0b005baa601cc15417aad52fbd0b",
+      "git_blob_sha1": "730f0a83793cef201d3539d19357fa1f406dc863",
+      "original_name": "cushion-contact-v2.json",
+      "original_bytes": 1180528,
+      "original_sha256": "41b9a5ef23933b8e70bd094c903389ab0a4aa2d16bf0b507f8e64b4d7431a550"
+    },
+    {
+      "name": "cushion-contact-v3.json.gz",
+      "bytes": 231542,
+      "sha256": "74df54dc6e8731b7272822b4499056dc049482ae1bcc52dd20c2f5f173fa464d",
+      "git_blob_sha1": "39fd9427fbd043167d643c4a5f68d26610dea1f1",
+      "original_name": "cushion-contact-v3.json",
+      "original_bytes": 1833054,
+      "original_sha256": "2f994406f3e66cb3a9af741c887389116a3c443a47ec4cd83cdcf8f78d8f77ef"
+    },
+    {
+      "name": "cushion-contact-v4.json.gz",
+      "bytes": 465670,
+      "sha256": "20569ffe7c2aae2271f8b2b3e19687eb5cade404fc380ed2c8851c6e0188924c",
+      "git_blob_sha1": "5647fb325311c4ea96a4c4e4aeedbe7b13d6f5f4",
+      "original_name": "cushion-contact-v4.json",
+      "original_bytes": 3977442,
+      "original_sha256": "2923fbca1dbb27ca7d30349437c276581a459b641b34754162b3dd020f1c321a"
+    },
+    {
+      "name": "cushion-contact-v5.json.gz",
+      "bytes": 468685,
+      "sha256": "65d7a2a974e06aedb28bff8c95e1217427fba0e7fcdc1ab5479d975fce0c4f6d",
+      "git_blob_sha1": "7feebc74ca53eca8d3ba5608a9bb21bbf7e51bed",
+      "original_name": "cushion-contact-v5.json",
+      "original_bytes": 3976187,
+      "original_sha256": "632519937ce87ce263a47c327cf6672783a99f115086b9a9f6917a8364708c44"
+    },
+    {
+      "name": "cushion-contact-v6.json.gz",
+      "bytes": 468774,
+      "sha256": "c4fe32b8d15fdf17f145383735b84c6a2188a7d561b5403f0197a5d8d88e204e",
+      "git_blob_sha1": "fb003b103348b3fda407a1c19efc22496722a877",
+      "original_name": "cushion-contact-v6.json",
+      "original_bytes": 3978415,
+      "original_sha256": "8acbadb18c364a0137d914e0e789f63435d3a977d3f18fdf2c1186befb86926c"
+    },
+    {
+      "name": "cushion-draft.json.gz",
+      "bytes": 142191,
+      "sha256": "85951e28450ee444e3f44c81efe2236ff29fb98e4e30872ce460740c43f9edec",
+      "git_blob_sha1": "a0bf38974988bf243fdfd2fcde1d001262bab48d",
+      "original_name": "cushion-draft.json",
+      "original_bytes": 1180671,
+      "original_sha256": "cd08403f6ea677e70a3d9f0776731b79f359b9d6591c3273aa7a22e9fc8e9edb"
+    },
+    {
+      "name": "math-fixtures-v6.json",
+      "bytes": 3963,
+      "sha256": "29ef0dcf8779c04b2475d334f82bdc4ec2bd807b46f13176b158e9831b2be317",
+      "git_blob_sha1": "23e18530da9dbfc2347ac70976d5f237f6d85e0e",
+      "original_name": "math-fixtures-v6.json",
+      "original_bytes": 3963,
+      "original_sha256": "29ef0dcf8779c04b2475d334f82bdc4ec2bd807b46f13176b158e9831b2be317"
+    },
+    {
+      "name": "measure_seat_triangle_contact.py",
+      "bytes": 5666,
+      "sha256": "507882c09b5983f6074be39c93d5f5b5fd1f103e0fdb99c0f1359295bfa08db7",
+      "git_blob_sha1": "e4b190377b5620507ca7d29613bb7c098e6c83ea",
+      "original_name": "measure_seat_triangle_contact.py",
+      "original_bytes": 5666,
+      "original_sha256": "507882c09b5983f6074be39c93d5f5b5fd1f103e0fdb99c0f1359295bfa08db7"
+    },
+    {
+      "name": "test_seat_surface_math.py",
+      "bytes": 5108,
+      "sha256": "e7006a131f734e3d9156da59baf49fcec0706e6cce7744b4241d753e23c7d344",
+      "git_blob_sha1": "f6ceca9d02ae7b6c185699f8536a833fdbdb38d3",
+      "original_name": "test_seat_surface_math.py",
+      "original_bytes": 5108,
+      "original_sha256": "e7006a131f734e3d9156da59baf49fcec0706e6cce7744b4241d753e23c7d344"
+    }
+  ],
+  "observed_runs": {
+    "math_fixture_run": {
+      "chunk_id": "490780",
+      "wall_time_seconds": 0.045911598,
+      "exit_code": 0,
+      "original_token_count": 28,
+      "output": "{\"status\": \"PASS\", \"count\": 26, \"output\": \"/run/lumo-kupferpfeil-seat-surface-20261130/math-fixtures-v6.json\"}\n"
+    },
+    "euclidean_measurement_completion": {
+      "chunk_id": "3e35bb",
+      "wall_time_seconds": 0.000024702,
+      "exit_code": 0,
+      "original_token_count": 446,
+      "output": "[{\"phase\": \"seated\", \"driver_airborne\": false, \"measured_source_vertices\": 441, \"minimum_actual_triangle_distance_m\": 0.014751302332471733, \"near_surface_points\": 4, \"left_near\": 2, \"right_near\": 2}, {\"phase\": \"left\", \"driver_airborne\": false, \"measured_source_vertices\": 441, \"minimum_actual_triangle_distance_m\": 0.014751473825046022, \"near_surface_points\": 4, \"left_near\": 2, \"right_near\": 2}, {\"phase\": \"right\", \"driver_airborne\": false, \"measured_source_vertices\": 441, \"minimum_actual_triangle_distance_m\": 0.014752050250214751, \"near_surface_points\": 4, \"left_near\": 2, \"right_near\": 2}, {\"phase\": \"drift\", \"driver_airborne\": false, \"measured_source_vertices\": 441, \"minimum_actual_triangle_distance_m\": 0.014752588513447427, \"near_surface_points\": 4, \"left_near\": 2, \"right_near\": 2}, {\"phase\": \"boost\", \"driver_airborne\": false, \"measured_source_vertices\": 441, \"minimum_actual_triangle_distance_m\": 0.014752609604174991, \"near_surface_points\": 4, \"left_near\": 2, \"right_near\": 2}, {\"phase\": \"jump\", \"driver_airborne\": true, \"measured_source_vertices\": 440, \"minimum_actual_triangle_distance_m\": 0.015170485148131753, \"near_surface_points\": 4, \"left_near\": 2, \"right_near\": 2}, {\"phase\": \"landing\", \"driver_airborne\": false, \"measured_source_vertices\": 441, \"minimum_actual_triangle_distance_m\": 0.01475278971259478, \"near_surface_points\": 4, \"left_near\": 2, \"right_near\": 2}, {\"phase\": \"hit\", \"driver_airborne\": false, \"measured_source_vertices\": 441, \"minimum_actual_triangle_distance_m\": 0.014752905530786503, \"near_surface_points\": 4, \"left_near\": 2, \"right_near\": 2}, {\"phase\": \"celebrate\", \"driver_airborne\": false, \"measured_source_vertices\": 354, \"minimum_actual_triangle_distance_m\": 0.0369152709711997, \"near_surface_points\": 0, \"left_near\": 0, \"right_near\": 0}]\n"
+    }
+  },
+  "authoring_completion_receipt_available": false,
+  "canonical_verifier_changed": false,
+  "canonical_bvh_executed": false,
+  "godot_import_executed": false,
+  "model_review_executed": false
+}

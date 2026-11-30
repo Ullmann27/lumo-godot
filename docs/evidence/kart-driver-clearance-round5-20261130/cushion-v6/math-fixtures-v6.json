@@ -1,0 +1,174 @@
+{
+  "status": "PASS",
+  "scope": "Analytic projection/triangle fixtures and recorded Float32 indexed/welded topology only. Not the unchanged canonical Blender BVH, a GLB import, contact acceptance or visual acceptance.",
+  "checks": [
+    {
+      "name": "original axis side reserve",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original diagonal support reserve",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "octagon has eight support corners",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "horizontal plane full downward reserve",
+      "passed": true,
+      "detail": 0.9919
+    },
+    {
+      "name": "disjoint projection stays disjoint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tail takes unchanged 55mm reserve",
+      "passed": true,
+      "detail": 0.4449
+    },
+    {
+      "name": "early exit uses clipped minimum not unclipped vertex",
+      "passed": true,
+      "detail": 0.4919
+    },
+    {
+      "name": "clip retains true interpolated height",
+      "passed": true,
+      "detail": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "draft is bound to its actual authoring code",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged measured reserves",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "complete source topology and all nine phases",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LOD0 no canonical-rounding collapsed triangles",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LOD0 every welded edge has two faces",
+      "passed": true,
+      "detail": {
+        "vertices": 1250,
+        "welded_vertices": 1250,
+        "triangles": 2496
+      }
+    },
+    {
+      "name": "LOD0 opposite edge winding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LOD0 positive closed volume",
+      "passed": true,
+      "detail": 0.015091011264783025
+    },
+    {
+      "name": "LOD0 actual top faces point upward",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LOD1 no canonical-rounding collapsed triangles",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LOD1 every welded edge has two faces",
+      "passed": true,
+      "detail": {
+        "vertices": 690,
+        "welded_vertices": 690,
+        "triangles": 1376
+      }
+    },
+    {
+      "name": "LOD1 opposite edge winding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LOD1 positive closed volume",
+      "passed": true,
+      "detail": 0.014853334035577204
+    },
+    {
+      "name": "LOD1 actual top faces point upward",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LOD2 no canonical-rounding collapsed triangles",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LOD2 every welded edge has two faces",
+      "passed": true,
+      "detail": {
+        "vertices": 410,
+        "welded_vertices": 410,
+        "triangles": 816
+      }
+    },
+    {
+      "name": "LOD2 opposite edge winding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LOD2 positive closed volume",
+      "passed": true,
+      "detail": 0.014552877579078796
+    },
+    {
+      "name": "LOD2 actual top faces point upward",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "count": 26,
+  "source_sha256": "2c7637b459f212ae552424b537dea43005d40cef70f389780f14ad02f6da2943",
+  "cushion_sha256": "8acbadb18c364a0137d914e0e789f63435d3a977d3f18fdf2c1186befb86926c",
+  "test_sha256": "e7006a131f734e3d9156da59baf49fcec0706e6cce7744b4241d753e23c7d344",
+  "production_registered": false
+}
