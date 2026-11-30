@@ -1,0 +1,35 @@
+name: Dual-platform provenance contract
+
+on:
+  push:
+    paths:
+      - 'ci/dual-platform-policy.json'
+      - 'tools/verify_dual_platform_provenance.py'
+      - 'tools/tests/test_dual_platform_provenance.py'
+      - '.github/workflows/dual-platform-contract.yml'
+  pull_request:
+    paths:
+      - 'ci/dual-platform-policy.json'
+      - 'tools/verify_dual_platform_provenance.py'
+      - 'tools/tests/test_dual_platform_provenance.py'
+      - '.github/workflows/dual-platform-contract.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate mandatory policy and negative release-gate fixtures
+        run: |
+          set -euo pipefail
+          python3 tools/verify_dual_platform_provenance.py check-policy --policy ci/dual-platform-policy.json
+          python3 -m unittest discover -s tools/tests -p test_dual_platform_provenance.py -v
+      - name: State scope explicitly
+        run: echo 'Contract tests are not native Godot, Android, or dual-platform release acceptance.'
