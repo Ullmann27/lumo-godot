@@ -1,0 +1,40 @@
+{
+  "schema": "game.cloud-account-observation/v1",
+  "observed_date_utc": "2026-11-30",
+  "provider": "render",
+  "access": "Connected Render MCP; read-only workspace/service/deploy/workflow/event queries",
+  "workspace": {"id": "tea-d7qe6dosfn5c73e2rnag", "name": "My Workspace"},
+  "visible_workspace_count": 1,
+  "visible_service_count": 74,
+  "lumo_services": [{
+    "id": "srv-d7qe8tsm0tmc73ekk71g",
+    "name": "lumo-ai-proxy",
+    "repository": "https://github.com/Ullmann27/lumo-lernen",
+    "branch": "main",
+    "url": "https://lumo-ai-proxy.onrender.com",
+    "runtime_plan": "free",
+    "build_plan": "starter",
+    "latest_deploy": {
+      "id": "dep-db8rlmjbc2fs738qip00",
+      "commit": "20f482d9c3b4d7566458cbbd0277ee85e4bfaa1f",
+      "status": "live",
+      "created_at": "2026-10-16T05:49:14.972055Z",
+      "finished_at": "2026-10-16T05:50:22.399689Z"
+    },
+    "modified": false
+  }],
+  "visible_workflow_count": 0,
+  "lumo_build_service_found": false,
+  "remaining_pipeline_minutes": null,
+  "spending_limit": null,
+  "payment_method_state": "unknown",
+  "workspace_subscription_plan": "unknown",
+  "zero_cost_execution_verified": false,
+  "quota_event_query_result": [],
+  "quota_event_scope": "No selected quota events on the existing proxy; this does not establish remaining workspace allowance.",
+  "billing_access_blocker": "The exposed MCP tools contain no billing/remaining-quota/spend-limit read endpoint. Browser fallback returned Browser runtime unavailable.",
+  "other_project_resources_used": false,
+  "compute_started": false,
+  "existing_resources_modified": false,
+  "blueprint_applied": false
+}

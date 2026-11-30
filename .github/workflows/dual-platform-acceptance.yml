@@ -105,3 +105,22 @@ jobs:
           if-no-files-found: error
           retention-days: 90
           compression-level: 6
+  acceptance-gate:
+    name: acceptance-gate
+    if: ${{ always() }}
+    needs: [plan, native, acceptance-proof]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require actual successful completion of every mandatory predecessor
+        env:
+          REQUIRED_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PYGATE'
+          import json, os
+          results = json.loads(os.environ['REQUIRED_RESULTS'])
+          expected = {'plan', 'native', 'acceptance-proof'}
+          if set(results) != expected or any(results[key].get('result') != 'success' for key in expected):
+              raise SystemExit('Complete native acceptance is blocked: ' + json.dumps(results, sort_keys=True))
+          print('Complete GitHub native acceptance finished successfully; independent GitLab acceptance is still required.')
+          PYGATE

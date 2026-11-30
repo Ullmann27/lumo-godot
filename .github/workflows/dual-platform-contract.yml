@@ -5,6 +5,14 @@ on:
     paths:
       - 'ci/dual-platform-policy.json'
       - 'ci/dual_native/**'
+      - 'ci/cloud/**'
+      - 'tools/cloud/**'
+      - 'render.yaml'
+      - 'ci/github-repository-rules.json'
+      - 'tools/ci/repository_rules.py'
+      - 'tools/ci/test_repository_rules.py'
+      - 'tools/ci/git_transport.py'
+      - 'tools/ci/test_git_transport.py'
       - '.gitlab/ci/dual-native.yml'
       - '.github/workflows/dual-platform-acceptance.yml'
       - '.github/workflows/dual-platform-publish.yml'
@@ -18,6 +26,14 @@ on:
     paths:
       - 'ci/dual-platform-policy.json'
       - 'ci/dual_native/**'
+      - 'ci/cloud/**'
+      - 'tools/cloud/**'
+      - 'render.yaml'
+      - 'ci/github-repository-rules.json'
+      - 'tools/ci/repository_rules.py'
+      - 'tools/ci/test_repository_rules.py'
+      - 'tools/ci/git_transport.py'
+      - 'tools/ci/test_git_transport.py'
       - '.gitlab/ci/dual-native.yml'
       - '.github/workflows/dual-platform-acceptance.yml'
       - '.github/workflows/dual-platform-publish.yml'
@@ -48,5 +64,8 @@ jobs:
           python3 -m unittest discover -s tools/tests -p test_dual_platform_provenance.py -v
           python3 -m unittest discover -s tools/tests -p test_native_release_guard.py -v
           python3 -m unittest discover -s ci/dual_native -p test_contract.py -v
+          python3 -m unittest discover -s tools/cloud -p test_candidate.py -v
+          python3 -m unittest discover -s tools/ci -p test_repository_rules.py -v
+          python3 -m unittest discover -s tools/ci -p test_git_transport.py -v
       - name: State scope explicitly
         run: echo 'Contract tests are not native Godot, Android, or dual-platform release acceptance.'
