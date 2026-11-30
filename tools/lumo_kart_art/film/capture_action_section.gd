@@ -60,6 +60,34 @@ func _capture() -> void:
 	if not _check(DirAccess.make_dir_recursive_absolute(output) == OK, "Create fresh recording output"):
 		quit(1)
 		return
+	await _build_scene()
+	if not failures.is_empty():
+		await _finish()
+		return
+	var last: int = sample_frame if sample_frame >= 0 else story.SECTION_FRAMES - 1
+	for frame in range(last + 1):
+		var row := _pose(frame)
+		if sample_frame >= 0 and frame != sample_frame:
+			continue
+		await process_frame
+		await RenderingServer.frame_post_draw
+		row["movie_frame"] = Engine.get_frames_drawn() - 1
+		row["process_frame"] = Engine.get_process_frames()
+		if rows.size() > 0 and sample_frame < 0:
+			_check(int(row.movie_frame) == int(rows[-1].movie_frame) + 1, "No duplicate or missing recorded action frame")
+		if sample_frame >= 0 or frame in [0, 36, 66, 108, 143]:
+			var picture := root.get_texture().get_image()
+			var path := output.path_join("frame-%03d.png" % frame)
+			_check(picture != null and picture.get_size() == Vector2i(1280, 720), "Actual landscape raster has the required dimensions")
+			if picture != null:
+				_check(picture.save_png(path) == OK, "Save actual rendered action frame")
+				row["picture"] = path.get_file()
+				row["picture_sha256"] = FileAccess.get_sha256(path)
+		rows.append(row)
+	await _finish()
+
+
+func _build_scene() -> void:
 	root.size = Vector2i(1280, 720)
 	root.content_scale_size = root.size
 	root.msaa_3d = Viewport.MSAA_4X
@@ -95,30 +123,6 @@ func _capture() -> void:
 	_check(is_instance_valid(cars[0].lumo_animation) and cars[0].lumo_animation.actor.is_usable(), "Original rigged Lumo is usable")
 	for index in range(cars.size()):
 		_check(is_instance_valid(cars[index].production_vehicle), "Production vehicle owner exists for cast %d" % index)
-	if not failures.is_empty():
-		await _finish()
-		return
-	var last := sample_frame if sample_frame >= 0 else story.SECTION_FRAMES - 1
-	for frame in range(last + 1):
-		var row := _pose(frame)
-		if sample_frame >= 0 and frame != sample_frame:
-			continue
-		await process_frame
-		await RenderingServer.frame_post_draw
-		row["movie_frame"] = Engine.get_frames_drawn() - 1
-		row["process_frame"] = Engine.get_process_frames()
-		if rows.size() > 0 and sample_frame < 0:
-			_check(int(row.movie_frame) == int(rows[-1].movie_frame) + 1, "No duplicate or missing recorded action frame")
-		if sample_frame >= 0 or frame in [0, 36, 66, 108, 143]:
-			var picture := root.get_texture().get_image()
-			var path := output.path_join("frame-%03d.png" % frame)
-			_check(picture != null and picture.get_size() == Vector2i(1280, 720), "Actual landscape raster has the required dimensions")
-			if picture != null:
-				_check(picture.save_png(path) == OK, "Save actual rendered action frame")
-				row["picture"] = path.get_file()
-				row["picture_sha256"] = FileAccess.get_sha256(path)
-		rows.append(row)
-	await _finish()
 
 
 func _pose(frame: int) -> Dictionary:

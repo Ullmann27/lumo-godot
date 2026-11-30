@@ -1,0 +1,129 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_intro_sequence.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:12)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_intro_sequence.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:20)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+SCRIPT ERROR: Parse Error: Assigned value for constant "FADE" isn't a constant expression.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:20)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "sequence" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:45)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_intro_sequence.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:134)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_intro_sequence.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:134)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "previous_phase" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:395)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_intro_sequence.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:411)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "held" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:450)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "allowed" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:456)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+ERROR: Failed to load script "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+   GDScript backtrace (most recent call first):
+       [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+ERROR: [KartIntroSource] Compile scripts/games/kart_intro.gd
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (/run/lumo-intro-probe-20261130/probe.gd:13)
+       [1] _run (/run/lumo-intro-probe-20261130/probe.gd:18)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_audio.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:7)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_intro.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:13)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+ERROR: Failed to load script "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+   GDScript backtrace (most recent call first):
+       [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+ERROR: [KartIntroSource] Compile scripts/games/kart_island.gd
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (/run/lumo-intro-probe-20261130/probe.gd:13)
+       [1] _run (/run/lumo-intro-probe-20261130/probe.gd:18)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_audio.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd:9)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "last" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd:67)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_audio.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd:144)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+ERROR: Failed to load script "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+   GDScript backtrace (most recent call first):
+       [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+ERROR: [KartIntroSource] Compile tools/lumo_kart_art/film/capture_action_section.gd
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (/run/lumo-intro-probe-20261130/probe.gd:13)
+       [1] _run (/run/lumo-intro-probe-20261130/probe.gd:18)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "kind" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:191)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+ERROR: Failed to load script "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+   GDScript backtrace (most recent call first):
+       [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+ERROR: [KartIntroSource] Compile tools/lumo_kart_art/film/scene_snapshot.gd
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (/run/lumo-intro-probe-20261130/probe.gd:13)
+       [1] _run (/run/lumo-intro-probe-20261130/probe.gd:18)
+SCRIPT ERROR: Parse Error: Could not resolve class "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:1)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+SCRIPT ERROR: Parse Error: Could not resolve class "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:1)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+ERROR: Failed to load script "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+   GDScript backtrace (most recent call first):
+       [0] _run (/run/lumo-intro-probe-20261130/probe.gd:17)
+ERROR: [KartIntroSource] Compile tools/lumo_kart_art/film/export_action_snapshot.gd
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (/run/lumo-intro-probe-20261130/probe.gd:13)
+       [1] _run (/run/lumo-intro-probe-20261130/probe.gd:18)
+[KartIntroSource] FAIL checks=28

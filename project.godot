@@ -20,6 +20,9 @@ Android / GL_Compatibility Web."
 run/main_scene="res://scenes/app/boot.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+; A neutral black engine splash precedes the scene-owned original Kart logo.
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0, 0, 0, 1)
 
 [autoload]
 

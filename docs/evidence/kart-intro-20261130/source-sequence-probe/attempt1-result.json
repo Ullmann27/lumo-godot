@@ -1,0 +1,13 @@
+{
+  "checks": 28,
+  "failures": [
+    "Compile scripts/games/kart_intro.gd",
+    "Compile scripts/games/kart_island.gd",
+    "Compile tools/lumo_kart_art/film/capture_action_section.gd",
+    "Compile tools/lumo_kart_art/film/scene_snapshot.gd",
+    "Compile tools/lumo_kart_art/film/export_action_snapshot.gd"
+  ],
+  "host_accepted": false,
+  "media_accepted": false,
+  "schema": "lumo.intro-source-probe/v1"
+}

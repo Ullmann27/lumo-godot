@@ -84,7 +84,10 @@ var _ambience: Node3D
 var _muted: bool = false
 var _paused: bool = false
 var _focused: bool = true
+var _application_focused: bool = true
 var _background: bool = false
+var _presentation_paused: bool = false
+var _observed_tree_pause: bool = false
 var _fade: Tween
 var _fade_paused: bool = false
 var _loops: Dictionary = {}
@@ -465,6 +468,10 @@ func set_loop(kind: String, gain: float, pitch: float = 1.0) -> void:
 ## Loops are driven by the race every tick. When nobody feeds them any more
 ## (menu, scene change, a stalled race) they fall silent on their own.
 func _process(_delta: float) -> void:
+	var tree_pause := is_inside_tree() and get_tree().paused
+	if tree_pause != _observed_tree_pause:
+		_observed_tree_pause = tree_pause
+		_apply_pause()
 	var now := Time.get_ticks_msec()
 	_update_duck(now)
 	if now - _motors_fed > 250 and player_motor and player_motor.body.playing:
@@ -517,8 +524,16 @@ func set_paused(value: bool) -> void:
 	_apply_pause()
 
 
+func set_presentation_paused(value: bool) -> void:
+	# The opening owns this reason only; it never clears a race, app or tree pause.
+	if _presentation_paused == value:
+		return
+	_presentation_paused = value
+	_apply_pause()
+
+
 func _blocked() -> bool:
-	return _muted or _paused or not _focused or _background
+	return _muted or _paused or _presentation_paused or not _focused or not _application_focused or _background or (is_inside_tree() and get_tree().paused)
 
 
 func _apply_pause() -> void:
@@ -570,6 +585,12 @@ func _notification(what: int) -> void:
 			_apply_pause()
 		NOTIFICATION_APPLICATION_RESUMED:
 			_background = false
+			_apply_pause()
+		NOTIFICATION_APPLICATION_FOCUS_OUT:
+			_application_focused = false
+			_apply_pause()
+		NOTIFICATION_APPLICATION_FOCUS_IN:
+			_application_focused = true
 			_apply_pause()
 		NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 			_focused = false

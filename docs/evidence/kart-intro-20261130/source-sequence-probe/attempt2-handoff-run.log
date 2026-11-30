@@ -1,0 +1,1101 @@
+ERROR: Cannot open resource pack '/workspace/scratch/a419059a55eb/native-candidate-9616e292/lumo3d.pck'.
+   at: _setup (core/config/project_settings.cpp:685)
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[OverlayDebug] sequence_exists=true bytes=2666
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_intro_sequence.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:12)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://assets/kart/landing/kart_logo_art.webp" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:13)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_wordmark.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:15)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_vehicle.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:16)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_world_meshes.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:17)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_ui_theme.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:18)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_intro_sequence.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:20)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Assigned value for constant "FADE" isn't a constant expression.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:20)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "sequence" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:45)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:114)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_intro_sequence.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:134)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_intro_sequence.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:134)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://assets/kart/menu/lumo-world.webp" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:150)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:185)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "density" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:185)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:190)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "insets" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:190)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "previous_phase" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:395)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_intro_sequence.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:411)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:423)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "held" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:450)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:635)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd:636)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: Failed to load script "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_intro.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+   GDScript backtrace (most recent call first):
+       [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: [KartIntroSource] Compile scripts/games/kart_intro.gd
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (/run/lumo-intro-probe-20261130/probe.gd:13)
+       [1] _run (/run/lumo-intro-probe-20261130/probe.gd:21)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_ui_theme.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:6)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_audio.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:7)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_catalog.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:8)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_fleet.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:9)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_tuning.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:10)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_spatial_menu.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:11)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_neon_hub.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:12)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_intro.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:13)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_records.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:14)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_track_pass.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:15)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_arena_battle.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:16)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_arena.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:17)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_vehicle.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:18)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_physical_loop.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:19)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_reference_rules.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:20)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_reference_rivals.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:21)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_road_surfaces.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:22)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/track_pieces/kart_track_pieces.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:23)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_rival_stunts.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:24)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_rival_flight.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:25)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_world.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:26)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_darkride_event_director.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:27)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_action_course.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:28)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_adventure_drama.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:29)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_windwerk_trials.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:30)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_roadside_lasso.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:31)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_world_meshes.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:32)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_hud/kart_race_minimap.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:33)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_hud/kart_race_hud.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:34)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_touch_action.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:35)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_joystick.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:36)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_rival_item_fx.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:37)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_rival_racecraft.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:38)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_rival_ramp_plan.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_rival_driving.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:40)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_child_assist.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:41)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/lumo_opponent_roster.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:42)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_visual_grade.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:43)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_chase_follow.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:44)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_speed_fx.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:46)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_drive_feedback.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:47)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_fx/kart_drive_fx.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:49)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_resonance_system.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:50)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_sonnenhafen_stunt_sequence.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:51)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_mystery_prism.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:52)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_precision_jump.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:53)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_air_trick.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/visual/kart_jump_speed_hint.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:55)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_passages.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:56)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_track_thrills.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:57)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_passage_art.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:58)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_item_catalog.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:77)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_item_telemetry.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:79)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_item_zones.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:80)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_star_compass.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:82)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_rocket_fairness.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:85)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_race_rules.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:88)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_item_runtime.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:89)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_fx_director.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:90)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scenes/games/props/kart_item_box.tscn" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:91)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_item_hud.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:92)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_rocket_pods.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:93)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_rocket_flight.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:94)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_frame_smoother.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:95)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_item_status_fx.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:96)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/kart_shield_dome.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:97)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/ext/kart_item_ext.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:99)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scenes/games/props/kart_boost_ring.tscn" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:100)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_modal_style.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:101)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_powertrain.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:114)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Assigned value for constant "BOOST_ACCELERATION_MULTIPLIER" isn't a constant expression.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:113)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_part_catalog.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:115)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_result_kit.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:116)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_result_badge.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:117)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_result_widgets.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:118)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_friends/kart_friend_duel.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:119)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Assigned value for constant "DRIFT_TIERS" isn't a constant expression.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:127)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Assigned value for constant "DRIFT_BOOST_SECONDS" isn't a constant expression.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:128)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not find type "LumoRaceWorld" in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:152)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not find type "LumoRaceKart" in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:284)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not find type "LumoRaceKart" in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:289)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not find type "LumoRaceKart" in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:411)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Assigned value for constant "ROULETTE_SECONDS" isn't a constant expression.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:7016)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:448)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:451)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:492)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:493)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "roster" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:692)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "frog_index" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:703)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not find type "LumoRaceKart" in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:715)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "LumoQuality" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:750)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "ProgressStore" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:840)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "ProgressStore" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:844)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:881)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:888)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "ProgressStore" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:946)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1015)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1016)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1017)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1018)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1101)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1101)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1105)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1105)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1239)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_record_revision.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1311)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1576)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1618)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1620)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1621)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1625)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1642)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:1883)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not find type "LumoRaceKart" in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:2210)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:2364)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "ProgressStore" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:2365)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "ProgressStore" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:2366)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not find type "LumoRaceKart" in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:3479)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot get index "0" from "<null>".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:3495)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot get index "1" from "<null>".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:3496)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not find type "LumoRaceKart" in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:3591)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not find type "LumoRaceKart" in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4171)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot get index "1" from "<null>".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4235)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot get index "0" from "<null>".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4237)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not find type "LumoRaceKart" in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4253)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot get index "0" from "<null>".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4514)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "LumoQuality" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4902)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "PerformanceManager" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4905)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "LumoQuality" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4905)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "LumoQuality" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4905)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "choices" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4905)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "LumoQuality" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4907)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "LumoQuality" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4909)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "LumoQuality" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4911)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4961)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4994)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4995)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4998)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:4999)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5001)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5009)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5011)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5016)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5017)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5022)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5024)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "ProgressStore" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5072)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5074)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5112)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5115)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not find type "LumoRaceKart" in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5130)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not find type "LumoRaceKart" in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5144)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "badge" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5187)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "stats" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5200)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "mastery_row" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5210)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "crystals" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5214)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "record_row" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5219)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/systems/particle_quad.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5555)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5660)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5661)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SettingsStore" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5671)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "PerformanceManager" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5671)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SettingsStore" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5683)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "LumoQuality" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5685)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "LumoQuality" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5687)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "PerformanceManager" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5689)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "LumoQuality" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5691)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "LumoQuality" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5693)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "PerformanceManager" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5697)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5704)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5705)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_tracks.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5822)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_record_revision.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:5823)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:6042)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:6043)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "at" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd:6122)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: Failed to load script "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_island.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+   GDScript backtrace (most recent call first):
+       [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: [KartIntroSource] Compile scripts/games/kart_island.gd
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (/run/lumo-intro-probe-20261130/probe.gd:13)
+       [1] _run (/run/lumo-intro-probe-20261130/probe.gd:21)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_fx/kart_motor_voice.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd:6)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_reference_lighting.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd:7)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_jungle_audio.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd:28)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_items/ext/kart_item_ext_registry.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd:30)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_catalog.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd:32)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: "MOTOR" is a constant but does not contain a type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd:98)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: "MOTOR" is a constant but does not contain a type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd:99)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "voice" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd:177)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: "MOTOR" is a constant but does not contain a type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd:203)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: "MOTOR" is a constant but does not contain a type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd:217)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: "MOTOR" is a constant but does not contain a type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd:217)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "voice" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd:220)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "delta_speed" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd:227)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: Failed to load script "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/games/kart_audio.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+   GDScript backtrace (most recent call first):
+       [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: [KartIntroSource] Compile scripts/games/kart_audio.gd
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (/run/lumo-intro-probe-20261130/probe.gd:13)
+       [1] _run (/run/lumo-intro-probe-20261130/probe.gd:21)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_ui_theme.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:6)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_wordmark.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:7)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_menu_art.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:8)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "EventBus" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:74)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:88)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:89)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:90)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:115)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:117)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:172)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:175)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SettingsStore" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:270)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SettingsStore" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:276)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:293)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:297)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:298)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:310)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:310)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "error" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:310)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:340)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:341)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:342)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "SceneRouter" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:404)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:439)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:444)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "dp" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:444)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:446)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:446)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "insets" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:446)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "safe_origin" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:447)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "safe_size" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:448)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:505)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "MobileRuntime" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd:506)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: Failed to load script "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/app_boot.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+   GDScript backtrace (most recent call first):
+       [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: [KartIntroSource] Compile scripts/app/app_boot.gd
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (/run/lumo-intro-probe-20261130/probe.gd:13)
+       [1] _run (/run/lumo-intro-probe-20261130/probe.gd:21)
+SCRIPT ERROR: Parse Error: Identifier "EventBus" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/scene_router.gd:93)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/scene_router.gd:112)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HostBridge" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/scene_router.gd:113)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "EventBus" not declared in the current scope.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/scene_router.gd:124)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: Failed to load script "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/scripts/app/scene_router.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+   GDScript backtrace (most recent call first):
+       [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: [KartIntroSource] Compile scripts/app/scene_router.gd
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (/run/lumo-intro-probe-20261130/probe.gd:13)
+       [1] _run (/run/lumo-intro-probe-20261130/probe.gd:21)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_world.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd:6)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_vehicle.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd:7)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/games/kart_fx/kart_motor_voice.gd" does not exist.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd:8)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_audio.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd:9)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "kart" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd:100)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "voice" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd:109)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://intro_working/scripts/games/kart_audio.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd:144)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: Failed to load script "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+   GDScript backtrace (most recent call first):
+       [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: [KartIntroSource] Compile tools/lumo_kart_art/film/capture_action_section.gd
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (/run/lumo-intro-probe-20261130/probe.gd:13)
+       [1] _run (/run/lumo-intro-probe-20261130/probe.gd:21)
+SCRIPT ERROR: Parse Error: Could not resolve class "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:1)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+SCRIPT ERROR: Parse Error: Could not resolve class "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd".
+          at: GDScript::reload (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:1)
+          GDScript backtrace (most recent call first):
+              [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: Failed to load script "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+   GDScript backtrace (most recent call first):
+       [0] _run (/run/lumo-intro-probe-20261130/probe.gd:20)
+ERROR: [KartIntroSource] Compile tools/lumo_kart_art/film/export_action_snapshot.gd
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (/run/lumo-intro-probe-20261130/probe.gd:13)
+       [1] _run (/run/lumo-intro-probe-20261130/probe.gd:21)
+[KartIntroSource] FAIL checks=29

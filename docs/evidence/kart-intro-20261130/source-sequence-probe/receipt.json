@@ -1,0 +1,175 @@
+{
+  "schema": "lumo.intro-source-probe-receipt/v1",
+  "base_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "base_pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+  "sources_at_probe": [
+    {
+      "path": "project.godot",
+      "bytes": 2344,
+      "sha256": "0f2dc97aae9357cafee8d95446efbc7f158afe2130eba5138eb24189b0b83b8b",
+      "git_blob": "b81fdd793653bbb87921c36e47d88832a14e19d4"
+    },
+    {
+      "path": "scripts/games/kart_intro.gd",
+      "bytes": 23391,
+      "sha256": "be2aa9b5040425b96f692138441851a287f75e0472ee6aa579914a72904262b2",
+      "git_blob": "4fb5369164f8c3c611489015e99adb16563f6a67"
+    },
+    {
+      "path": "scripts/games/kart_intro_sequence.gd",
+      "bytes": 2666,
+      "sha256": "6c4b535dbd83f67ea0369a573f2497025197cc2020db5839d8ea9bc590b02b13",
+      "git_blob": "89f95bab63dc45ba472a00c3e05356318b27334b"
+    },
+    {
+      "path": "scripts/games/kart_audio.gd",
+      "bytes": 22810,
+      "sha256": "01566a936255dceb8a98f1c55e58ec8fa0d30cf3f0d88d28da96dfb0664ca071",
+      "git_blob": "6f902abe3f4075da4a72812ff949f8be1d80b3e1"
+    },
+    {
+      "path": "scripts/games/kart_island.gd",
+      "bytes": 318149,
+      "sha256": "31d74021648a6abc91dae46b5b46908a3843022dbda1a8748aca8eb7d30fc314",
+      "git_blob": "bf17c986647b38989abef56f3088aee645e1ec3d"
+    },
+    {
+      "path": "scripts/app/app_boot.gd",
+      "bytes": 21676,
+      "sha256": "1a41671492528f084dbb511cba109f82a9f73aa2ca678d810db8b05f900e30c5",
+      "git_blob": "102cbcfe78beacd0cd105afb57efab6fd7492b93"
+    },
+    {
+      "path": "scripts/app/scene_router.gd",
+      "bytes": 5404,
+      "sha256": "f77a6c2a98e28da8878267043572bec1d901dff0e73ee958c24d8ad1e77042bb",
+      "git_blob": "29582b67085e0bf244e404bf49f29bbe417137b7"
+    },
+    {
+      "path": "shaders/kart_intro_logo.gdshader",
+      "bytes": 639,
+      "sha256": "08fc12a2e4a58fadee3e5f50d3200c8c9d761c8e822bb94c8f70e146ea38de55",
+      "git_blob": "d386d140d53273df69b57de82cc450b96b534e2b"
+    },
+    {
+      "path": "tools/lumo_kart_art/film/action_storyboard.gd",
+      "bytes": 2923,
+      "sha256": "004eede0ae80d6a21a5691950f6fbf7fe6145cbe3f03bf7b8fd2f4de836b09ca",
+      "git_blob": "1febc561fad73e3b7e0b56c2a446247770a4ef97"
+    },
+    {
+      "path": "tools/lumo_kart_art/film/capture_action_section.gd",
+      "bytes": 8601,
+      "sha256": "5d5fd7cc02fd887b6a9d6e703631d9170688d95efd2a70749fa7ef3de8778869",
+      "git_blob": "90cf11378fbccc33a961e733f1f182b61976e0b9"
+    },
+    {
+      "path": "tools/lumo_kart_art/film/scene_snapshot.gd",
+      "bytes": 13284,
+      "sha256": "19396e2c05d20d3242f84532fd562779d022aba2a9de95c274f5eb24d76d38aa",
+      "git_blob": "4d82f5a3020fc9d41d4b48e73aeea4635c0be838"
+    },
+    {
+      "path": "tools/lumo_kart_art/film/export_action_snapshot.gd",
+      "bytes": 3862,
+      "sha256": "64c1d051ba266fd67c85b7c6bee803e3e1ceb208679ac76a7113d8bad478445a",
+      "git_blob": "940b3de825a4ec6d7aa5f615b1c9f017f3e2a5b8"
+    },
+    {
+      "path": "tools/lumo_kart_art/film/render_action_snapshot.py",
+      "bytes": 4922,
+      "sha256": "927fe0f057c3f745ac411fe430c2ec11695c27e50470f9316f1a51c95bb6ac7f",
+      "git_blob": "cd50ff8510a10eb5c15aeeffbdc6bcf9a52e28ac"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "probe.gd",
+      "bytes": 4305,
+      "sha256": "3ddc6f309e3327275b1624909f2d6c40b4d5196717512abd6256a68d7ca262dc"
+    },
+    {
+      "path": "run.log",
+      "bytes": 568,
+      "sha256": "048872edf07805eebf017054b2b923465cd34002d88c8b096cba1c7952fc8cb7"
+    },
+    {
+      "path": "execution.json",
+      "bytes": 186,
+      "sha256": "de575a3aa459b8fefef38f31c4051609f337fc702035c50189864e6877a10362"
+    },
+    {
+      "path": "result.json",
+      "bytes": 132,
+      "sha256": "c70feff72e84c1f781da05d79076b302f905b5200bef6ba09ff7bf692fad9d57"
+    },
+    {
+      "path": "attempt1-red.log",
+      "bytes": 10268,
+      "sha256": "9f8ea42adbcf3f734e9cc6484524256a80cd74fc4ee9dd26af1cbc12f5257251"
+    },
+    {
+      "path": "attempt1-execution.json",
+      "bytes": 103,
+      "sha256": "2689c3a7bdc9059ba29b1b2a50d577b58a3ab40813966c39a52b2fa37cda7d85"
+    },
+    {
+      "path": "attempt1-result.json",
+      "bytes": 411,
+      "sha256": "04e2753607303fe062dc010f243f20dcd056356cb0f1a490c8bdca458323de48"
+    },
+    {
+      "path": "attempt2-handoff-run.log",
+      "bytes": 93473,
+      "sha256": "c65bca957073a67ae1ad857ae5b9ab58135248ffacb0d035679be430337915b5"
+    },
+    {
+      "path": "attempt2-handoff-execution.json",
+      "bytes": 103,
+      "sha256": "cbb249c9a2c734a82276daf073297bce75b1bffed5c294516f2ed7b1b29b727e"
+    },
+    {
+      "path": "attempt2-handoff-result.json",
+      "bytes": 478,
+      "sha256": "7d4e9b9bdb06426e6315f0f7f08c0a9bb55a05f2036fe75b721a21f621a71346"
+    },
+    {
+      "path": "snapshot-run.log",
+      "bytes": 37837,
+      "sha256": "6faf842280d4e8cfb79bc282cfe6f021bf7adaa5ba2715b0b11f6a7e1e5d5fb2"
+    },
+    {
+      "path": "snapshot-execution.json",
+      "bytes": 102,
+      "sha256": "ffd9a8e5361ac4f40d64dac625045227b87c440487ca5b4cf4d85486bdb3591f"
+    },
+    {
+      "path": "snapshot-failed.json.gz",
+      "bytes": 42366,
+      "sha256": "f605d50e02adf9f10f0e8965fbf5d088b191f7ea35f4a58928a0f0a011f8b0fd",
+      "uncompressed_bytes": 254970,
+      "uncompressed_sha256": "caf217460c2632b59df41303438fc844c9143a2a37cc003d73a0f9719c540f5d"
+    }
+  ],
+  "complete_film_accepted": false,
+  "host_accepted": false,
+  "native_full_acceptance": false,
+  "executed_scope": {
+    "compiled_scripts": [
+      "scripts/games/kart_intro.gd",
+      "scripts/games/kart_intro_sequence.gd",
+      "scripts/games/kart_audio.gd",
+      "scripts/games/kart_island.gd",
+      "scripts/app/app_boot.gd",
+      "scripts/app/scene_router.gd",
+      "tools/lumo_kart_art/film/action_storyboard.gd",
+      "tools/lumo_kart_art/film/capture_action_section.gd",
+      "tools/lumo_kart_art/film/scene_snapshot.gd",
+      "tools/lumo_kart_art/film/export_action_snapshot.gd"
+    ],
+    "clock_assertions": "real Godot execution; no rendered image assertions",
+    "project_godot": "recorded working source, not used as PCK project settings in this probe",
+    "render_action_snapshot_py": "recorded authoring source, Blender was not started",
+    "shader": "source recorded; no native raster acceptance"
+  }
+}

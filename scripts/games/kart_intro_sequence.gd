@@ -1,6 +1,7 @@
 extends RefCounted
-## The opening clock is independent of render speed. Only actual decoder time
-## unlocks skipping; focus loss freezes every presentation phase.
+## Only VideoStreamPlayer playback position unlocks skipping. This is not a
+## decoded-image counter; separate real frame/asset checks remain mandatory.
+## Focus loss freezes every presentation phase.
 
 const BLACK_SECONDS := 0.4
 const LOGO_SECONDS := 2.8
@@ -16,7 +17,7 @@ var phase_time := 0.0
 var action_time := 0.0
 var stall_time := 0.0
 var finish_reason := ""
-var decoder_failed := false
+var playback_stalled := false
 
 
 func advance(delta: float, playhead: float, paused: bool) -> void:
@@ -40,14 +41,14 @@ func advance(delta: float, playhead: float, paused: bool) -> void:
 				_set_phase(&"action")
 		&"action":
 			if not is_finite(playhead) or playhead < 0.0:
-				decoder_failed = true
+				playback_stalled = true
 				return
 			if playhead > action_time + 0.001:
 				action_time = playhead
 				stall_time = 0.0
 			else:
 				stall_time += step
-			decoder_failed = stall_time >= DECODER_STALL_SECONDS
+			playback_stalled = stall_time >= DECODER_STALL_SECONDS
 		&"crossfade":
 			phase_time += step
 			if phase_time >= CROSSFADE_SECONDS:
@@ -55,7 +56,7 @@ func advance(delta: float, playhead: float, paused: bool) -> void:
 
 
 func can_skip() -> bool:
-	return phase == &"action" and action_time >= SKIP_AFTER_ACTION_SECONDS and not decoder_failed
+	return phase == &"action" and action_time >= SKIP_AFTER_ACTION_SECONDS and not playback_stalled
 
 
 func begin_transition(reason: String) -> bool:

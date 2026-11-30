@@ -1,0 +1,88 @@
+{
+  "base_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "files": [
+    {
+      "path": "project.godot",
+      "base_bytes": 2199,
+      "working_bytes": 2344,
+      "base_sha256": "fdc11ca39b57bf970b0ddd9d412fb42e6cca7628153054246a243ba3bf7ffced",
+      "working_sha256": "0f2dc97aae9357cafee8d95446efbc7f158afe2130eba5138eb24189b0b83b8b",
+      "removed_functions": [],
+      "added_functions": []
+    },
+    {
+      "path": "scripts/games/kart_island.gd",
+      "base_bytes": 316426,
+      "working_bytes": 318149,
+      "base_sha256": "76590b119737d0ecf5dfc1f7df455073724c9b683557cbe92a6d059ead2d8072",
+      "working_sha256": "31d74021648a6abc91dae46b5b46908a3843022dbda1a8748aca8eb7d30fc314",
+      "removed_functions": [],
+      "added_functions": [
+        "_prepare_intro_layer",
+        "_release_intro_layer"
+      ]
+    },
+    {
+      "path": "scripts/games/kart_audio.gd",
+      "base_bytes": 21750,
+      "working_bytes": 22810,
+      "base_sha256": "692944e32d26884cd6ea9dffa8d03ce0a9c3a8ff0cf890e91d962736b5206247",
+      "working_sha256": "01566a936255dceb8a98f1c55e58ec8fa0d30cf3f0d88d28da96dfb0664ca071",
+      "removed_functions": [],
+      "added_functions": [
+        "play_intro_music",
+        "set_presentation_paused"
+      ]
+    },
+    {
+      "path": "scripts/games/kart_intro.gd",
+      "base_bytes": 15301,
+      "working_bytes": 23391,
+      "base_sha256": "d7759150856acc59dc630462a81706d0a5d90ab35b89b4ba0ee12ba304d76fed",
+      "working_sha256": "be2aa9b5040425b96f692138441851a287f75e0472ee6aa579914a72904262b2",
+      "removed_functions": [
+        "_film_layout",
+        "_show_film"
+      ],
+      "added_functions": [
+        "_apply_media_state",
+        "_begin_menu",
+        "_exit_tree",
+        "_film_finished",
+        "_layout_live",
+        "_menu_ready",
+        "_notification",
+        "_prepare_film",
+        "_prepare_live_stage",
+        "_prepare_menu_transition",
+        "_presentation_paused",
+        "_report_media_error",
+        "_start_action",
+        "request_skip",
+        "show_handoff_error"
+      ]
+    },
+    {
+      "path": "scripts/app/app_boot.gd",
+      "base_bytes": 20211,
+      "working_bytes": 21676,
+      "base_sha256": "b705bd74b937526b412fcaa97b0bb755e038a6d0e12e6936856741252000053b",
+      "working_sha256": "1a41671492528f084dbb511cba109f82a9f73aa2ca678d810db8b05f900e30c5",
+      "removed_functions": [],
+      "added_functions": [
+        "_restore_clear_color",
+        "_sync_opening_cover",
+        "_wants_kart_opening"
+      ]
+    },
+    {
+      "path": "scripts/app/scene_router.gd",
+      "base_bytes": 5275,
+      "working_bytes": 5404,
+      "base_sha256": "eb597e095a07d4c0a1ffb642293716df4986165dbfe4576c6b84a47b1b3df9b1",
+      "working_sha256": "f77a6c2a98e28da8878267043572bec1d901dff0e73ee958c24d8ad1e77042bb",
+      "removed_functions": [],
+      "added_functions": []
+    }
+  ]
+}

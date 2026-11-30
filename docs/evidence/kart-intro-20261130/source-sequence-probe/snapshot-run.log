@@ -1,0 +1,343 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[KartDetail] windwerk_3000 medium {"facade":0,"facade_skips":{"boxes":3410,"dark":0,"distance":0,"size":3410,"tilt":0},"life":70,"light":45,"props":171,"stage":20,"triangles":{"banner":16,"decal":372,"glow":3020,"props":155632},"wear":186} 73 ms
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_windwerk_deck.gdshader at Windbahn/Viadukt00
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [7] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_ramp_surface.gdshader at TrackRamp_390
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [6] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: Condition "len == 0" is true. Returning: FAILED
+   at: update (core/crypto/hashing_context.cpp:53)
+   GDScript backtrace (most recent call first):
+       [0] _hash (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:293)
+       [1] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:159)
+       [2] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [4] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [5] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_ramp_surface.gdshader at TrackRamp_1458
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [6] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: Condition "len == 0" is true. Returning: FAILED
+   at: update (core/crypto/hashing_context.cpp:53)
+   GDScript backtrace (most recent call first):
+       [0] _hash (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:293)
+       [1] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:159)
+       [2] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [4] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [5] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_ramp_surface.gdshader at TrackRamp_2668
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [6] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: Condition "len == 0" is true. Returning: FAILED
+   at: update (core/crypto/hashing_context.cpp:53)
+   GDScript backtrace (most recent call first):
+       [0] _hash (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:293)
+       [1] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:159)
+       [2] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [4] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [5] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Explicit custom-data translation required at /root/OriginalRaceWorld/CourseSpectacleMotes
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:44)
+       [2] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [3] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [4] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: Condition "len == 0" is true. Returning: FAILED
+   at: update (core/crypto/hashing_context.cpp:53)
+   GDScript backtrace (most recent call first):
+       [0] _hash (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:293)
+       [1] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:159)
+       [2] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:49)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [4] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [5] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: Condition "len == 0" is true. Returning: FAILED
+   at: update (core/crypto/hashing_context.cpp:53)
+   GDScript backtrace (most recent call first):
+       [0] _hash (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:293)
+       [1] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:159)
+       [2] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:49)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [4] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [5] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_meshy_paint.gdshader at Kart_fox_comet/ProductionKart/aurora_comet/SprungBody/comet/MeshyLOD0_comet
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [7] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [8] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [9] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [10] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [11] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_tyre_sparks.gdshader at Kart_fox_comet/RearTyreContactSparks
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [7] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: Condition "len == 0" is true. Returning: FAILED
+   at: update (core/crypto/hashing_context.cpp:53)
+   GDScript backtrace (most recent call first):
+       [0] _hash (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:293)
+       [1] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:159)
+       [2] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [6] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_tyre_sparks.gdshader at Kart_fox_comet/@MeshInstance3D@95
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [7] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: Condition "len == 0" is true. Returning: FAILED
+   at: update (core/crypto/hashing_context.cpp:53)
+   GDScript backtrace (most recent call first):
+       [0] _hash (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:293)
+       [1] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:159)
+       [2] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [6] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_meshy_paint.gdshader at Kart_rabbit_gecko_velo/ProductionKart/aurora_glider/SprungBody/gecko_velo/MeshyLOD0_gecko_velo
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [7] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [8] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [9] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [10] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [11] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_tyre_sparks.gdshader at Kart_rabbit_gecko_velo/RearTyreContactSparks
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [7] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: Condition "len == 0" is true. Returning: FAILED
+   at: update (core/crypto/hashing_context.cpp:53)
+   GDScript backtrace (most recent call first):
+       [0] _hash (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:293)
+       [1] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:159)
+       [2] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [6] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_tyre_sparks.gdshader at Kart_rabbit_gecko_velo/@MeshInstance3D@269
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [7] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: Condition "len == 0" is true. Returning: FAILED
+   at: update (core/crypto/hashing_context.cpp:53)
+   GDScript backtrace (most recent call first):
+       [0] _hash (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:293)
+       [1] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:159)
+       [2] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [6] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_meshy_paint.gdshader at Kart_lion_boru_rally/ProductionKart/aurora_comet/SprungBody/boru_rally/MeshyLOD0_boru_rally
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [7] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [8] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [9] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [10] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [11] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_tyre_sparks.gdshader at Kart_lion_boru_rally/RearTyreContactSparks
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [7] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: Condition "len == 0" is true. Returning: FAILED
+   at: update (core/crypto/hashing_context.cpp:53)
+   GDScript backtrace (most recent call first):
+       [0] _hash (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:293)
+       [1] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:159)
+       [2] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [6] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_tyre_sparks.gdshader at Kart_lion_boru_rally/@MeshInstance3D@275
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [7] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: Condition "len == 0" is true. Returning: FAILED
+   at: update (core/crypto/hashing_context.cpp:53)
+   GDScript backtrace (most recent call first):
+       [0] _hash (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:293)
+       [1] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:159)
+       [2] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [6] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_detail_props.gdshader at KartDetailLayer/Flock_gull_flock_0
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [7] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_detail_props.gdshader at KartDetailLayer/Flock_gull_flock_1
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [7] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_detail_props.gdshader at KartDetailLayer/Flock_gull_flock_2
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [7] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_detail_decal.gdshader at KartDetailLayer/Detail_0_decal
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [7] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_detail_glow.gdshader at KartDetailLayer/Detail_0_glow
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [7] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)
+ERROR: [KartFilmSnapshot] Unreviewed shader translation: res://assets/shaders/kart_detail_props.gdshader at KartDetailLayer/Detail_0_props
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:31)
+       [1] _material (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:221)
+       [2] _emit_mesh (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:71)
+       [3] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:38)
+       [4] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [5] _walk (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:59)
+       [6] build (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd:25)
+       [7] _capture (/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd:36)

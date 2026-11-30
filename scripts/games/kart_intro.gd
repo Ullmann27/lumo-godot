@@ -6,6 +6,7 @@ extends Control
 signal finished
 signal transition_started
 signal playback_failed(reason: String)
+signal return_requested
 
 const OPENING_PATH := "res://assets/kart/track_stage/clips/lumo_kart_action_v1.ogv"
 const SEQUENCE = preload("res://scripts/games/kart_intro_sequence.gd")
@@ -45,6 +46,7 @@ var sequence := SEQUENCE.new()
 var media_ready := false
 ## Internal capture/test control, never read from host or saved game options.
 var force_live_stage := false
+var menu_is_ready: Callable
 var _brand: TextureRect
 var _brand_material: ShaderMaterial
 var _skip_button: Button
@@ -52,7 +54,11 @@ var _frame: AspectRatioContainer
 var _live_root: Control
 var _background := false
 var _focused := true
+var _application_focused := true
 var _reported_media_error := false
+var _menu_wait_seconds := 0.0
+var _menu_notice: Label
+var _return_button: Button
 
 
 func _ready() -> void:
@@ -83,6 +89,17 @@ func _ready() -> void:
 	_skip_button.hide()
 	_skip_button.pressed.connect(request_skip)
 	add_child(_skip_button)
+	_menu_notice = Label.new()
+	_menu_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_menu_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_menu_notice.add_theme_color_override("font_color", Color.WHITE)
+	_menu_notice.hide()
+	add_child(_menu_notice)
+	_return_button = Button.new()
+	_return_button.text = "Zur Spielewelt"
+	_return_button.pressed.connect(func(): return_requested.emit())
+	_return_button.hide()
+	add_child(_return_button)
 	if not force_live_stage and ResourceLoader.exists(OPENING_PATH):
 		var source := load(OPENING_PATH) as VideoStream
 		if source != null:
@@ -94,6 +111,7 @@ func _ready() -> void:
 		if not force_live_stage:
 			_report_media_error("missing_or_invalid_action_film")
 	resized.connect(_layout)
+	MobileRuntime.safe_area_changed.connect(_layout)
 	_layout()
 
 
@@ -169,7 +187,17 @@ func _layout() -> void:
 	_skip_button.custom_minimum_size = Vector2(156.0, 52.0) * units_per_dp
 	_skip_button.add_theme_font_size_override("font_size", roundi(20.0 * units_per_dp))
 	_skip_button.size = _skip_button.get_combined_minimum_size()
-	_skip_button.position = size - _skip_button.size - Vector2.ONE * 18.0 * units_per_dp
+	var insets := MobileRuntime.get_safe_area_insets()
+	var ratio := size / Vector2(maxf(pixels.x, 1.0), maxf(pixels.y, 1.0))
+	var right_bottom := Vector2(maxf(insets.size.x, 0.0), maxf(insets.size.y, 0.0)) * ratio
+	_skip_button.position = size - _skip_button.size - right_bottom - Vector2.ONE * 18.0 * units_per_dp
+	_menu_notice.add_theme_font_size_override("font_size", roundi(22.0 * units_per_dp))
+	_menu_notice.size = Vector2(minf(size.x * 0.8, 660.0 * units_per_dp), 150.0 * units_per_dp)
+	_menu_notice.position = Vector2((size.x - _menu_notice.size.x) * 0.5, size.y * 0.37)
+	_return_button.custom_minimum_size = Vector2(200.0, 52.0) * units_per_dp
+	_return_button.add_theme_font_size_override("font_size", roundi(20.0 * units_per_dp))
+	_return_button.size = _return_button.get_combined_minimum_size()
+	_return_button.position = Vector2((size.x - _return_button.size.x) * 0.5, _menu_notice.position.y + _menu_notice.size.y + 12.0 * units_per_dp)
 	_layout_live()
 
 
@@ -377,8 +405,8 @@ func _process(delta: float) -> void:
 	_brand_material.set_shader_parameter("sweep", lerpf(-0.25, 1.45, clampf(sequence.phase_time / 1.9, 0.0, 1.0)))
 	if sequence.phase == &"action":
 		if media_ready:
-			if sequence.decoder_failed:
-				_report_media_error("decoder_stalled")
+			if sequence.playback_stalled:
+				_report_media_error("playback_clock_stalled")
 				_begin_menu("decoder_error")
 			elif sequence.action_time >= SEQUENCE.ACTION_SECONDS - FADE:
 				_begin_menu("complete")
@@ -388,7 +416,11 @@ func _process(delta: float) -> void:
 				_update(time)
 			if time >= DURATION:
 				_begin_menu("missing_media")
-	_skip_button.visible = sequence.can_skip()
+	if sequence.phase == &"menu_wait" and not _presentation_paused():
+		_menu_wait_seconds += minf(maxf(delta, 0.0), 0.25)
+		if _menu_wait_seconds >= 30.0 and not _menu_ready():
+			show_handoff_error("Die Spielansicht ist noch nicht bereit. Du kannst warten oder zur Spielewelt zurückkehren.")
+	_skip_button.visible = sequence.can_skip() and MobileRuntime.safe_area_is_ready()
 	_skip_button.disabled = not sequence.can_skip()
 	modulate.a = sequence.opacity()
 	fade_left = FADE * sequence.opacity() if leaving else 0.0
@@ -411,14 +443,17 @@ func _start_action() -> void:
 
 
 func _presentation_paused() -> bool:
-	return _background or not _focused or (is_inside_tree() and get_tree().paused)
+	return _background or not _focused or not _application_focused or (is_inside_tree() and get_tree().paused)
 
 
 func _apply_media_state() -> void:
+	var held := _presentation_paused() or sequence.phase == &"menu_wait"
+	if is_instance_valid(audio):
+		audio.set_presentation_paused(held)
 	if not is_instance_valid(film):
 		return
-	film.paused = _presentation_paused()
-	var allowed := is_instance_valid(audio) and not audio._blocked()
+	film.paused = held
+	var allowed: bool = is_instance_valid(audio) and not audio._blocked()
 	var gain: float = audio.effects_volume if allowed else 0.0
 	film.volume = gain * sequence.opacity()
 
@@ -527,18 +562,40 @@ func _prepare_menu_transition() -> void:
 	transition_started.emit()
 	# The owner restores its actual menu/preview first. Keep the opaque film
 	# above it until a rendered frame exists; no stale screenshot is substituted.
-	await get_tree().process_frame
-	if not is_inside_tree():
-		return
-	if DisplayServer.get_name() != "headless":
-		await RenderingServer.frame_post_draw
-	else:
+	_apply_media_state()
+	while is_inside_tree():
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		if _presentation_paused() or not _menu_ready():
+			continue
+		if DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+		else:
+			await get_tree().process_frame
+		if is_inside_tree() and not _presentation_paused() and _menu_ready():
+			break
 	if not is_inside_tree():
 		return
+	_menu_notice.hide()
+	_return_button.hide()
+	sequence.menu_ready()
+	_apply_media_state()
 	if is_instance_valid(audio):
 		audio.play_menu(FADE)
-	sequence.menu_ready()
+
+
+func _menu_ready() -> bool:
+	return not menu_is_ready.is_valid() or bool(menu_is_ready.call())
+
+
+func show_handoff_error(message: String) -> void:
+	# Retain the actual save/readiness error above the full-viewport cover.
+	_menu_notice.text = message
+	_menu_notice.show()
+	_return_button.show()
+	move_child(_menu_notice, get_child_count() - 1)
+	move_child(_return_button, get_child_count() - 1)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -563,14 +620,22 @@ func _notification(what: int) -> void:
 			_background = true
 		NOTIFICATION_APPLICATION_RESUMED:
 			_background = false
-		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		NOTIFICATION_APPLICATION_FOCUS_OUT:
+			_application_focused = false
+		NOTIFICATION_APPLICATION_FOCUS_IN:
+			_application_focused = true
+		NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 			_focused = false
-		NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_WM_WINDOW_FOCUS_IN:
+		NOTIFICATION_WM_WINDOW_FOCUS_IN:
 			_focused = true
 	_apply_media_state()
 
 
 func _exit_tree() -> void:
+	if MobileRuntime.safe_area_changed.is_connected(_layout):
+		MobileRuntime.safe_area_changed.disconnect(_layout)
+	if is_instance_valid(audio):
+		audio.set_presentation_paused(false)
 	if is_instance_valid(film):
 		film.stop()
 		film.stream = null

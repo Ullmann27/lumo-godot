@@ -170,6 +170,8 @@ var effects_volume: float = 1.0
 var intro_mode: String = "auto"
 var intro_done: bool = false
 var intro: Control
+var _intro_layer: CanvasLayer
+var _intro_pending: ColorRect
 ## Startaufstellung: Die Karts rollen in den letzten Sekunden der Vorschau aus
 ## GRID_ROLL_DISTANCE Metern auf ihre Startplätze.
 const GRID_ROLL_SECONDS: float = 2.0
@@ -452,6 +454,8 @@ func _ready() -> void:
 	get_tree().auto_accept_quit = false
 	get_tree().quit_on_go_back = false
 	_load_preferences()
+	if _intro_wanted():
+		_prepare_intro_layer()
 	previous_scale = get_window().content_scale_size
 	previous_size = get_window().size
 	previous_orientation = DisplayServer.screen_get_orientation()
@@ -879,6 +883,9 @@ func _show_garage() -> void:
 			intro = INTRO.new()
 			intro.audio = kart_audio
 			intro.reduced_motion = reduced_motion
+			intro.return_requested.connect(_return_to_app.bind("games"))
+			intro.menu_is_ready = func() -> bool:
+				return is_instance_valid(garage) and is_instance_valid(safe_ui) and safe_ui.visible and MobileRuntime.safe_area_is_ready()
 			# The opaque film replaces the preview temporarily. Avoid rendering two
 			# full-resolution scenes underneath the video decoder on a folding phone.
 			var previous_visible: bool = garage.visible
@@ -894,8 +901,40 @@ func _show_garage() -> void:
 					garage.visible = previous_visible
 				if is_instance_valid(preview):
 					preview.render_target_update_mode = previous_update)
-			intro.finished.connect(func(): intro = null)
-			safe_ui.add_child(intro)
+			intro.finished.connect(func():
+				intro = null
+				_release_intro_layer())
+			_prepare_intro_layer()
+			_intro_layer.add_child(intro)
+			# Its real black surface is now constructed. Neither landscape waits
+			# nor an unobserved safe area can reveal a gap in the opening.
+			if is_instance_valid(_intro_pending):
+				_intro_pending.queue_free()
+				_intro_pending = null
+		else:
+			_release_intro_layer()
+
+
+func _prepare_intro_layer() -> void:
+	if is_instance_valid(_intro_layer):
+		return
+	_intro_layer = CanvasLayer.new()
+	_intro_layer.name = "KartOpening"
+	_intro_layer.layer = 90
+	add_child(_intro_layer)
+	_intro_pending = ColorRect.new()
+	_intro_pending.name = "OpeningPendingBlack"
+	_intro_pending.color = Color.BLACK
+	_intro_pending.mouse_filter = Control.MOUSE_FILTER_STOP
+	_intro_pending.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_intro_layer.add_child(_intro_pending)
+
+
+func _release_intro_layer() -> void:
+	if is_instance_valid(_intro_layer):
+		_intro_layer.queue_free()
+	_intro_layer = null
+	_intro_pending = null
 
 
 func _show_reference_landing(preserve_setup: bool = false) -> void:
@@ -4973,6 +5012,8 @@ func _return_to_app(destination: String) -> void:
 
 
 func _show_host_save_failure() -> void:
+	if is_instance_valid(intro):
+		intro.show_handoff_error(HostBridge.SAVE_FAILURE)
 	message.text = HostBridge.SAVE_FAILURE
 	if not modal_column.has_node("HostSaveFailure"):
 		var label: Control

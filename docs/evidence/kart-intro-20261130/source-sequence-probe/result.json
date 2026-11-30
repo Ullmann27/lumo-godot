@@ -1,0 +1,7 @@
+{
+  "checks": 29,
+  "failures": [],
+  "host_accepted": false,
+  "media_accepted": false,
+  "schema": "lumo.intro-source-probe/v1"
+}
