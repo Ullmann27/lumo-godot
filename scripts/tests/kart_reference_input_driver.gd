@@ -14,16 +14,20 @@ func _init(race: Variant) -> void:
 	game = race
 
 
-func drive(options: Dictionary = {}) -> void:
+func drive(options: Dictionary = {}) -> Dictionary:
 	var fixture_speed: float = float(options.get("speed", -1.0))
 	var fixture_lane: float = float(options.get("lane", INF))
 	var fixture_lane_switch_time: float = float(options.get("lane_switch_time", INF))
 	var fixture_lane_after: float = float(options.get("lane_after", INF))
 	var fixture_ignore_shark: bool = bool(options.get("ignore_shark", false))
+	var fixture_drift_requested: bool = bool(options.get("drift_requested", false))
+	var fixture_drift_release_time: float = float(options.get("drift_release_time", INF))
+	var fixture_drift_release_distance: float = float(options.get("drift_release_distance", INF))
+	var fixture_drift_release: Dictionary = {}
 	if not game.spatial_flight.is_empty() or game.loop_state.active:
 		game.steering = 0.0
 		game.brake = 0.0
-		return
+		return {}
 	var world: Variant = game.world
 	var d: float = float(game.previous_road_distance)
 	var target_lane: float = 0.0
@@ -91,7 +95,16 @@ func drive(options: Dictionary = {}) -> void:
 	game.brake = clampf(1.0 - desired / maxf(1.0, engine_target), 0.0, 1.0)
 	if game.speed > desired + 3.0:
 		game.brake = 1.0
-	game.drifting = false
+	if fixture_drift_requested and (game.elapsed >= fixture_drift_release_time or game.previous_road_distance >= fixture_drift_release_distance):
+		var charged: float = float(game.drift_charge)
+		var boost_before: float = float(game.boost_time)
+		game._release_drift()
+		fixture_drift_release = {"time": float(game.elapsed), "road_distance": float(game.previous_road_distance), "charge": charged,
+			"boost_before": boost_before, "boost_after": float(game.boost_time),
+			"tier_counts": game.drift_tier_count.duplicate(), "source": "production drift button release"}
+	elif not fixture_drift_requested:
+		game.drifting = false
+	return fixture_drift_release
 
 
 func _shark_approach_speed(kicker: Dictionary, bay: Dictionary, distance: float,

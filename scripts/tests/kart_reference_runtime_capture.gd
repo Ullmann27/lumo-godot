@@ -13,7 +13,7 @@ const FLEET = preload("res://scripts/games/kart_fleet.gd")
 const CATALOG_REVIEW = preload("res://scripts/tests/kart_catalog_review_plan.gd")
 const ROAD_SURFACES = preload("res://scripts/games/kart_road_surfaces.gd")
 const SECTION_TIMING = preload("res://scripts/tests/kart_section_timing.gd")
-const INPUT_PILOT = preload("res://scripts/tests/kart_reference_input_pilot.gd")
+const INPUT_DRIVER = preload("res://scripts/tests/kart_reference_input_driver.gd")
 const STEP: float = 1.0 / 60.0
 const VIDEO_FPS: int = 15
 const MAX_RACE_STEPS: int = 54000
@@ -41,6 +41,7 @@ var fixture_drift_release: Dictionary = {}
 var frame_times: Array[float] = []
 var rendered_frames: Array[Dictionary] = []
 var applied_setup: Dictionary = {}
+var input_driver: Variant
 var _seen_events: int = 0
 var _last_animation_step: Array[Dictionary] = []
 
@@ -194,6 +195,7 @@ func _start(id: String) -> void:
 	fixture_drift_release_distance = INF
 	fixture_drift_release.clear()
 	_seen_events = 0
+	input_driver = INPUT_DRIVER.new(game)
 	frame_times.clear()
 	game._update_camera(STEP, true)
 	game._update_hud()
@@ -262,7 +264,7 @@ func _tick(hitch: bool = false, follow_rival: int = -1) -> void:
 
 
 func _pilot() -> void:
-	var released: Dictionary = INPUT_PILOT.drive(game, {
+	var released: Dictionary = input_driver.drive({
 		"speed": fixture_speed, "lane": fixture_lane,
 		"lane_switch_time": fixture_lane_switch_time, "lane_after": fixture_lane_after,
 		"ignore_shark": fixture_ignore_shark, "drift_requested": fixture_drift_requested,
@@ -293,8 +295,8 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 	while not game.finished and frame < MAX_RACE_STEPS:
 		var before_progress: float = float(game.distance)
 		var before_road: float = fposmod(float(game.previous_road_distance), float(game.track_length))
-		var before_seconds: float = float(game.elapsed)
 		var before_resets: int = int(game.reset_count)
+		var before_seconds: float = float(game.elapsed)
 		_tick(recurrent_hitches and frame % 17 == 8)
 		section_timing.observe(before_progress, float(game.distance), before_seconds, float(game.elapsed), before_resets == int(game.reset_count))
 		frame += 1
@@ -330,8 +332,11 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 				catalog_views[view.key] = observed
 		if not material_target.is_empty() and material_view.is_empty():
 			var current_road: float = fposmod(float(game.previous_road_distance), float(game.track_length))
-			if before_progress < float(game.track_length) and before_resets == int(game.reset_count) \
-					and before_road < float(material_target.target_m) and current_road >= float(material_target.target_m):
+			# Initial negative grid coordinates wrap near track_length without a forward ice passage.
+			if before_progress > 0.0 and float(game.distance) > before_progress \
+					and before_progress < float(game.track_length) and before_resets == int(game.reset_count) \
+					and before_road < float(material_target.target_m) and current_road >= float(material_target.target_m) \
+					and current_road < float(material_target.end_m):
 				material_view = await _capture_catalog_material(id, material_target)
 		if int(game.reset_count) == previous_resets:
 			path_metres += game.player.position.distance_to(previous)
@@ -371,7 +376,8 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 	var report: Dictionary = {"track": id, "kind": "whole_race_input_only", "finished": game.finished,
 		"kart": game.selected_kart, "driver": game.selected_driver, "difficulty": game.difficulty,
 		"race_seed": game.race_seed, "applied_setup": applied_setup.duplicate(true),
-		"pilot_source": "scripts/tests/kart_reference_input_pilot.gd",
+		"pilot_source": "scripts/tests/kart_reference_input_driver.gd",
+		"pilot_decisions": input_driver.decisions.duplicate(true),
 		"vehicle_factors": game.kart_factors.duplicate(true),
 		"simulated_seconds": game.elapsed, "steps": frame, "checkpoints": game.checkpoint_index,
 		"recurrent_hitch_seconds": 0.1 if recurrent_hitches else 0.0,
@@ -398,7 +404,7 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		report.measured_peak_ratio = runtime.measured_peak_ratio
 		report.speed_measurement = runtime.speed_measurement_report()
 		report.speed_measurement["normal_samples"] = runtime._reference_samples
-		report.speed_measurement["reference_conditions"] = "same vehicle and factors; sustained ordinary unmodified straight, near-level surface"
+		report.speed_measurement["reference_conditions"] = "same vehicle and factors; sustained ordinary unmodified straight, near-level surface; authored ramps excluded"
 		report.speed_measurement["peak_zone"] = RULES.data(game.world).get("speed_zone", {}).duplicate(true)
 		report.speed_measurement["excluded"] = "rescue, restore and flight displacement"
 		_require(absf(float(runtime.measured_peak_ratio) - float(runtime.measured_peak_mps) / maxf(0.01, float(runtime.measured_normal_mps))) < 0.000001,

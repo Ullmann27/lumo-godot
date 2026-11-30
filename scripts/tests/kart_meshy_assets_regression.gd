@@ -1029,7 +1029,7 @@ func _material_ownership() -> void:
 						has_neon = true
 				# Glider's original family contains rear brake lenses but no inset
 				# cyan lens. Preserve that source contract; do not invent a surface.
-				_check((neon != null and neon.emission.is_equal_approx(selected)) if has_neon else neon == null,
+				_check((neon != null and neon.emission_enabled and neon.emission.is_equal_approx(selected)) if has_neon else neon == null,
 					id + " selected workshop neon follows its actual imported lens geometry")
 		var brake_a: StandardMaterial3D = _feedback_material(vehicles[0], 0, "RearBrakeLens")
 		var brake_b: StandardMaterial3D = _feedback_material(vehicles[1], 0, "RearBrakeLens")

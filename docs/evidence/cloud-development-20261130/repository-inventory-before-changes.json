@@ -1,0 +1,4633 @@
+{
+  "github": {
+    "repository": "Ullmann27/lumo-godot",
+    "branches": [
+      {
+        "name": "agent/feinschliff",
+        "sha": "ec39c05065dda45648b9c8b885dc222470fc587f",
+        "protected": false
+      },
+      {
+        "name": "agent/garage",
+        "sha": "2ac0d5cfcf065d415f57e07395c73f1a59cb6fdd",
+        "protected": false
+      },
+      {
+        "name": "agent/lauf5",
+        "sha": "e0f0c3d641e79356eeb26012c3284936b1a5d0c9",
+        "protected": false
+      },
+      {
+        "name": "agent/riesengarten",
+        "sha": "11e1ce04595255f30a05cb943906cfbf6cf3901c",
+        "protected": false
+      },
+      {
+        "name": "agent/sternenpost",
+        "sha": "93c86927ba1e3c7da8aaf442ebdb02e20141270c",
+        "protected": false
+      },
+      {
+        "name": "agent/strecken-audit",
+        "sha": "2c65f7bd6d0d8480f4964cf78642e2c53002217e",
+        "protected": false
+      },
+      {
+        "name": "agent/tutor3d",
+        "sha": "cb14c34b2a7c0c4366d797102c7b79e452a0807c",
+        "protected": false
+      },
+      {
+        "name": "asset/lumo-meshy-intake-20261123",
+        "sha": "f137388927588670182ce33fae228cd88e587a4c",
+        "protected": false
+      },
+      {
+        "name": "assist/lumo-kart-support-team-20261104",
+        "sha": "25cf93ca35b89835abdd7d2e57b61f887dbbbd89",
+        "protected": false
+      },
+      {
+        "name": "astra/lumo-animation-quality-2026-10-11",
+        "sha": "853175c634dcb62c325fbd9b272e2ebc791830ad",
+        "protected": false
+      },
+      {
+        "name": "ccr-54af69f2-4uged4",
+        "sha": "47ea7d22468967dfc95b271d90b93d35bbe37927",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/argon-lumo-review-pdf-2026-10-15",
+        "sha": "e430f1a05d0e99918374e73f434fa0344bb6361f",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/fold-kart-controls-2026-10-07",
+        "sha": "0ba0422cb673784a3902024bdf73ea33180340f9",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/godot-launcher-anr-test-recovery-2026-10-16",
+        "sha": "aebfcd7634fc64dbe20b462bcb6e6bffaa2721b4",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/kart-1986-real-scene-quality-regression-2026-10-19",
+        "sha": "63cecf09fa89dd504cc468ebd121b4ec71a0f36c",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/kart-android-adb-resilience-2026-10-16",
+        "sha": "b9ef3350db3687eabc7f5f59f5cd3d7dade37ae1",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/kart-android-real-race-gate-1957-2026-10-16",
+        "sha": "2cac61bf195d04cf6f08da243c7a150407915891",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/kart-asphalt-material-polish-2026-10-16",
+        "sha": "268c9b327a8f81ba08c55e1b4bccd3664ce12f88",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/kart-brake-reverse-2026-10-07",
+        "sha": "a682165691e3bf5b2bce407562dc12cae3ea9aed",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/kart-developer-packs-zip-2026-10-06",
+        "sha": "d47a0de8f9e1bacf7d8c304043b03cfa48cf6e85",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/kart-himmelsinseln-stage2-2026-10-05",
+        "sha": "89325ecf80106a02d4c74a33ccd704e5240ff3d6",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/kart-quality-profile-autoload-fix-2026-10-18",
+        "sha": "85f392bfbc9f9a5e9267a935788340cb62ca0b29",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/kart-rival-feedback-2026-10-07",
+        "sha": "4df4b637e46c20576b9c13f3a46d512e69a72f08",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/kart-video-quality-2026-10-07",
+        "sha": "b79ec387da593f97d078bd02c7629b1316f3ebd0",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/kart-video-visual-grade-2026-10-07",
+        "sha": "06d27c33f2273ecd3d32bb863c62303c7e51ad44",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-3d-agent-network-20261114",
+        "sha": "3ea8ca80c4a956663dcab7ed6cd992764fa4a112",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-1971-bauwelt-originals-runtime-evidence-2026-10-17",
+        "sha": "386f6e2a884351aa70ecf7d86a839e126ff939bb",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-1977-full-race-resume-precision-2026-10-18",
+        "sha": "1c70db1ca937f19744ce50246484c142955552b3",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-2016-gameplay-effects-20261111",
+        "sha": "b4ccf593d7833e8c259ff0f963494b00d245d03d",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-action-stage-20261112",
+        "sha": "1d5c5cb45a323228f627ec529e6ff1ddd86f1c57",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-agent-squad-2026-10-04",
+        "sha": "d1f077f09a16f6c5bf29f5472dd2fed4979b49d5",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-ai-3d-factory-first-slice-2026-10-17",
+        "sha": "59b1154e4c9ffa30c4b6c2938e963ddbdd201320",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-all-games-integration-20261103",
+        "sha": "91b8cdba48d539ba48836bfac5f6b62c0d6cfa41",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-argon-coordinate-audit-2026-10-17",
+        "sha": "10fb679924ab2657cbcdf0084fae2802aac36c5c",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-audio-diagnostic-76980a94",
+        "sha": "b127f30de922749f5b2089f44c0c118727d620c6",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-b1-viaduct-ci-approved-2026-10-17",
+        "sha": "a8f35b33c3b8a8f7bc09bb876b8751244119bfeb",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-b2-sonnenhafen-long-course-2026-10-17",
+        "sha": "5c657c2780d3497f412f22a54e9559b332c2cbba",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-b3-hero-coast-ci-approved-2026-10-17",
+        "sha": "7bdb7ca91691396399abf3b16f09a54259538df7",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-b3-long-coast-hero-scenes-2026-10-17",
+        "sha": "7bdb7ca91691396399abf3b16f09a54259538df7",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-b4-road-nearest-kd-2026-10-17",
+        "sha": "93801042a1e140e8cec0525354bc144a28964709",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-b5-true-coastal-foam-2026-10-17",
+        "sha": "38b3e4890cc0a4b5f70dfdb7a5d523274aa5d647",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-b6-clear-sonnenhafen-road-2026-10-17",
+        "sha": "42b011dc23abffc24a5df2e13171fa5ada22d6eb",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-b6-road-clearance-ci-approved-2026-10-17",
+        "sha": "42b011dc23abffc24a5df2e13171fa5ada22d6eb",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-b-sonnenhafen-viaduct-2026-10-17",
+        "sha": "a8f35b33c3b8a8f7bc09bb876b8751244119bfeb",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-bauwelt-12-procedural-assets-2026-10-15",
+        "sha": "ba9390429da941af37475aac71bd5d0ee901103f",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-c4-return-recovery-20261114",
+        "sha": "bebf7bba48f09afc834469db0ea3c5541a184f55",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-character-art-20261111",
+        "sha": "0005e5077c4cc67790e302717fd6c689cc8d8d36",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-character-production-2026-10-09",
+        "sha": "d140e5b05cb5afacfe675559b78da4254cb1daed",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-complete-games-2026-10-07",
+        "sha": "329b10cc20f07caf5ee475de6bd61325a0fa2bb2",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-complete-nextgen-20261113",
+        "sha": "dc478230e0819a05f42de2fd59b93abebfb08406",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-creative-effects-20261113",
+        "sha": "bb889bc284082cf23e19b14c3f58d72c51837f0a",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-darkride-cartoon-burst-vfx-2026-10-17",
+        "sha": "aff8dd367f271b654d24db28a2a686b9e5acb626",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-darkride-first-playable-2026-10-17",
+        "sha": "605f5b5a784f0af41ab80d6a37997475d0c5acac",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-darkride-lap-reactive-neon-2026-10-17",
+        "sha": "b70c623d7dfed57e0ff3fbeb7b5812f8f228292d",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-darkride-mineral-strata-artpass-2026-10-17",
+        "sha": "25f5453ffc3b6ba03360345c4b0f561cb57c40e4",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-darkride-reduced-motion-state-guard-2026-10-18",
+        "sha": "6518a13fb8eb30c81c8a2115d14791cbe7ddd24a",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-darkride-road-guidance-2026-10-17",
+        "sha": "25f5453ffc3b6ba03360345c4b0f561cb57c40e4",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-darkride-road-guidance-qa-2026-10-17",
+        "sha": "e1ca954b07ad5c76e9a43e3d4d182b020f19f64d",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-dream-ambience-20261114",
+        "sha": "9d7d1e3c1696fa7485e2079f3d14c5e7acf3ef35",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-dream-garden-source-20261114",
+        "sha": "7062793660c893175168e0e9749495fb0fa1cc0b",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-driver-reactions-20261123",
+        "sha": "a8cbd686b5baa32d0e4e61f0ba90b745ca919ae6",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-face-showroom-2026-10-09",
+        "sha": "b7815d121f5bf6275207514de3edf1f666dd01ff",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-fox-expressive-face-2026-10-09",
+        "sha": "8348496b6f6db32febb0d919aad49b83bad04b5e",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-fox-eye-proportions-2026-10-09",
+        "sha": "6eeea4eab9af7049a640b21aa65c264427d72a6b",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-garage-art-20261111",
+        "sha": "0dad5b8948927a557842a492bf299787e93f3256",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-gate-terrain-flush-detail-2026-10-17",
+        "sha": "a17b06c4719cc94c94bdf97afb3b6862cd049323",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-gemini-visual-implementation-2026-10-15",
+        "sha": "c850e8d6ed3c971f0a303c0f87cd421111fd7769",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-godot-1938-complete-integration-2026-10-12",
+        "sha": "daa775ff6b1c82f24f09fd9234d9cfab5a49f8da",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-godot-1938-emergency-fallback-2026-10-12",
+        "sha": "ec96515a2e359d21e9591120fc81dfd15116e81e",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-graphics-expansion-20261113",
+        "sha": "25e3a1187234860414fa69822e7b301e75880c82",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-kart-adventure-20261114-a839",
+        "sha": "c84926650363c2faab8a83ee592ebd7aa8486a6d",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-kart-bauwelt-integrated-2026-10-15",
+        "sha": "94c95e1d3a7de530744e998a505ce7792eb07fc5",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-kart-home-20261113",
+        "sha": "8d4a4e1ece52fec648c00b16ea4af74e80b9f4c6",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-kart-larger-world-preview-2026-10-15",
+        "sha": "ad6bd8856a9d7d07b965dec46eeadf41d4ed676c",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-kart-modular-parts-20261114",
+        "sha": "e4d6577837663ae165a3b92bff1fb4c4e7e735de",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-learning-wonder-details-20261114",
+        "sha": "dbf181e40895505c9a82bbe99bbae69438f3e827",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-learning-wonder-feedback-20261114",
+        "sha": "f2edd325142b92a534b06518f66eadad3551412b",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-living-village-20261113",
+        "sha": "7c088c521fc6a3d6033040956b2f4aa255caf926",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-magic-gamehub-portals-20261114",
+        "sha": "db635442a5a282056e5b09b8b3f885d0e2c08c0a",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-meshy-batch-manifest-20261123",
+        "sha": "b78f8d71b25f04d85360da9000f7d678bbafcbc4",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-meshy-start-finish-gate-2026-10-17",
+        "sha": "e1b570e098104376f69775fe4ded056bc2f43b3e",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-milestone-a-drive-guards-2026-10-17",
+        "sha": "b8f464d946f73d9b88458bf223f1b83db3975a1a",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-multilevel-road-projection-2026-10-17",
+        "sha": "1b632253ac6e3120a24e621f1438d28a624b1655",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-native-qa-worker-20261114",
+        "sha": "d0b89548cfccfe2e52c5a3cc48e1233d46d837ab",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-nextgen-20261113",
+        "sha": "ada5ed81ad62339f15289da62670c0a4f9f7f2b9",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-nextgen-chat3-3d-20261115",
+        "sha": "d7e6082d5bd8ce205a0927a006019781d503ecf1",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-nextgen-feature-20261114",
+        "sha": "29080ef8cd1a5b385eeeec97976fbefd31280427",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-nextgen-native-blender-integration-20261115",
+        "sha": "b4513ac06be6b56905992aa868d65f7ae1887df3",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-original-fox-jump-20261103",
+        "sha": "bc1f61338fb1e1be3311bf4c229a8fc09487e904",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-pro-agent-fallbacks-2026-10-05",
+        "sha": "c3a65caca95a6ba64d9ef7cb79aef02767b31f22",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-puzzle-menu-20261113",
+        "sha": "ab9237025e5e5a30a168c4d1fbbd0a24a82690b6",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-racing-skill-resonance-gates-2026-10-18",
+        "sha": "e3e0bd94813ef7276c5488a10af6c9acc6a0a3eb",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-railkit-first-track-2026-10-15",
+        "sha": "f8466d25cdbf4d60a06f229e5c2af0413d922590",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-reaction-test-timing-20261123",
+        "sha": "a384b70283b887f79b8a317162f73d34710fbd46",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-sculpted-eye-sockets-2026-10-09",
+        "sha": "ee281622641be6e1b4bd9c5eff902adf0de7dea3",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-sol-portrait-menu-recovery-20261021",
+        "sha": "700baf49828eda693ecce15b415847818b1b56d3",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-sonnenhafen-cinema-rock-material-2026-10-18",
+        "sha": "5b25223163cbb0dee5af3fe503e5e75bd11a9673",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-source-recovery-20261114",
+        "sha": "fb89029c583dddc7fe6a4ec56724c26fbd73f5ca",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-studio-2020-20261114",
+        "sha": "34421df83566dd4773420cc2a225887956459435",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-studio-20261113",
+        "sha": "803e7a626ea6ef0aeeda9c37010e844033d3a8e3",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-sunharbor-art-20261111",
+        "sha": "5ad16154cc2d302b70b269eafca38d175c9d24bb",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-technical-art-20261111",
+        "sha": "e885b145c500da3db979c33b437c0432891be3ad",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-ten-drivers-v2-20261123",
+        "sha": "9fa003c90b191ef8d84cfe3a75ce1e3f6ddd1638",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-ten-playable-drivers-20261123",
+        "sha": "cdcb6e6dc4b7b28537e3b4959c952a899befb7da",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-track-art-pass-20261115",
+        "sha": "ebf5a5c75d43164ea888e29b987ee9b163cdc72c",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-treasure-magic-wisps-20261114",
+        "sha": "1b01b08abd4ff2580125d787a6150e10b2fe47b8",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-village-native-host-20261114",
+        "sha": "5d6078605041cb65710f3ee73930af71b6759940",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-village-release-repairs-20261113",
+        "sha": "027c2535d2d69fc56fc19d8d96490f7de5be9c37",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-visible-driver-reaction-20261123",
+        "sha": "94fbb04aa816f443f932e1215539cb7ee6f4895f",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/lumo-winter-world-20261113",
+        "sha": "a1e083a79018bd416d2af1e6d0eeee8eda397ae6",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/puzzle-3d-core-2026-10-07",
+        "sha": "6606d50419bd6a177b89f57da00819ef0a48c418",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/repair-opus-handoff-2026-10-07",
+        "sha": "9ade252e67309d18b17d3226e33b0034b91f3495",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/sonnenhafen-animated-crane-hoist-2026-10-17",
+        "sha": "81ad31d8396658a3642543f80de8f82302ec78da",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/sonnenhafen-grounding-corrugation-2026-10-17",
+        "sha": "6d475aa4cf5aa0cce187e9704553b72c47fe5237",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/sonnenhafen-lookout-3d-landmarks-2026-10-16",
+        "sha": "41aa76a28565faa21ea93d3d31d74836c38005a9",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/sonnenhafen-water-visual-qa-2026-10-15",
+        "sha": "9d80dfff67782318009222682ac8dc52ee910217",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/sulafat-godot-audio-2026-10-10",
+        "sha": "d434f931e6d78d0e5f9b711a1739d590e37d9146",
+        "protected": false
+      },
+      {
+        "name": "chatgpt/sulafat-safety-on-kart-pin-2026-10-10",
+        "sha": "ec1040c2ab18f2ed207eee6c8490608cbb6a5518",
+        "protected": false
+      },
+      {
+        "name": "checkpoint/lumo-2065-zaun-lokal",
+        "sha": "91c4532bf3fe50c8bba66cae46526a7e4fb3b354",
+        "protected": false
+      },
+      {
+        "name": "checkpoint/lumo-blender-production-20261115-f131",
+        "sha": "0e7be88791bf4ed5d556d535078471e05a02315d",
+        "protected": false
+      },
+      {
+        "name": "checkpoint/lumo-c4-return-independent-20261114-2708",
+        "sha": "556faff3076baa93bcaf33980d11c99077a50d33",
+        "protected": false
+      },
+      {
+        "name": "checkpoint/lumo-dream-minimap-verified-20261114-2708",
+        "sha": "e2d15dbc5f3709306decb139eeb70a1cf30c0b73",
+        "protected": false
+      },
+      {
+        "name": "checkpoint/lumo-graphics-review-20261113",
+        "sha": "72a1330a96795d129cf315eff57d3f02eb5a3c4d",
+        "protected": false
+      },
+      {
+        "name": "checkpoint/lumo-kart-minimap-verified-20261114-2708",
+        "sha": "6ecc560ea16202b935c4f1d32b08b93cda358e02",
+        "protected": false
+      },
+      {
+        "name": "checkpoint/lumo-native-merge-20261114-2708",
+        "sha": "a69f53518b2510873d88f00ff2783d616ab53702",
+        "protected": false
+      },
+      {
+        "name": "checkpoint/lumo-puzzle-connections-20261113",
+        "sha": "993c145304c3e5f8aa947e1c7a949a8ef8685415",
+        "protected": false
+      },
+      {
+        "name": "checkpoint/lumo-treasure-504-visibility-20261114-2708",
+        "sha": "a8e730ee8f9a9943ebd8b2d55544cc63c27af72c",
+        "protected": false
+      },
+      {
+        "name": "checkpoint/lumo-treasure-runtime-evidence-20261114-2708",
+        "sha": "b69c654dd759185a4223b34669ee9acbff698c11",
+        "protected": false
+      },
+      {
+        "name": "checkpoint/team-b-historical-map-evidence-20261123",
+        "sha": "468ea9b91579411236ff88308706f4067319fc4b",
+        "protected": false
+      },
+      {
+        "name": "ci/dual-platform-standard-20261130",
+        "sha": "4038bb8e3d53d5e823e3016959724150811c075e",
+        "protected": false
+      },
+      {
+        "name": "claude/continue-previous-chat-KtY7p",
+        "sha": "a6dfcc0980456a197b40f2d3cade560d6c4aade4",
+        "protected": false
+      },
+      {
+        "name": "claude/kart-2027-menu-flow-20261029",
+        "sha": "db3bf178fdcf8e697e7b4100222adbb4b2e59d14",
+        "protected": false
+      },
+      {
+        "name": "claude/kart-2027-physics-feel-20261029",
+        "sha": "929fa3aa31cc0cb8fb64343bed221cc33b97f608",
+        "protected": false
+      },
+      {
+        "name": "claude/kart-2027-stunt-on-2006-20261106",
+        "sha": "4e0f3ab4514ef032848a7fc4dad0b0e097fd81f6",
+        "protected": false
+      },
+      {
+        "name": "claude/kart-2027-track-kit-20261029",
+        "sha": "dcce2a2df9fe8c128711484f1c1c3b2ceb8ae820",
+        "protected": false
+      },
+      {
+        "name": "claude/kart-finish-cine",
+        "sha": "e5eecd70776a04257ab207b2564000f3cfc905b4",
+        "protected": false
+      },
+      {
+        "name": "claude/kart-integration-2026-10-16",
+        "sha": "ea69d122c7c36d0b4b5ffaab388321ddb0931967",
+        "protected": false
+      },
+      {
+        "name": "claude/kart-landing-landscape-fit-20261022",
+        "sha": "3a3142608f6b150ee251373ba81e6face2eed4b3",
+        "protected": false
+      },
+      {
+        "name": "claude/kart-rival-race-craft-20261022",
+        "sha": "66b280a45f11c0be6e44e49a315be3f56898c1b4",
+        "protected": false
+      },
+      {
+        "name": "claude/lumo-nextgen-combined-20261113",
+        "sha": "76d498662314da8cc9a2e1f1b8f0a6b45ef6fedd",
+        "protected": false
+      },
+      {
+        "name": "claude/sonnenhafen-harbor-crane-2026-10-17",
+        "sha": "3453a43a8bbdcb0495718e1eced2a40837d6e3ab",
+        "protected": false
+      },
+      {
+        "name": "codex/kart-start-light-polish-2026-10-19",
+        "sha": "ffd2955ca9222daf02e6b602b3f213fd9383204a",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-1909-snapshot-backdrop-2026-10-09",
+        "sha": "75e563e32b97865922321c8bcc9f61b6ce32b46c",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-1977-cavern-production-2026-10-18",
+        "sha": "efa1f69b4128a047e6196ee85762447e412db266",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-aaa-safe-visuals-2026-10-10",
+        "sha": "ff67107caf35a8a533a61c348168fbe3949d67a9",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-action-workshop-2026-10-09",
+        "sha": "8542c0bb2bcad46a7ea2aee02775c00ab1325dfa",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-claude-game-entry-2026-10-09",
+        "sha": "f9d2b90608130014d6b5a9f665e6ae8095d8db12",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-cup-finish-regression-2026-10-09",
+        "sha": "f5647f4575b374878aaa02085f83ecb9de960823",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-face-continuation-2026-10-10",
+        "sha": "6b40153126171a5b3193c830855f42c9c597f0a1",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-game-entry-brand-2026-10-09",
+        "sha": "e9ac48b8c18ca2fe4d4f5d8f5e97862c6124a8eb",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-godot-nextgen-audit-20261023",
+        "sha": "494416be105e59401017e30639ed5f5616312143",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-holographic-kart-2026-10-03",
+        "sha": "a369da2dc208fcd9d5451c7007d8b1f9e7bf52a1",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-integrated-runtime-2026-10-08",
+        "sha": "3f9ff57b15e27b373e4baf696c43af3fa0ef9ca0",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-island-cup-2026-10-02",
+        "sha": "3435acd4a1b1265467d58aca7d7d8033e1437e9e",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-kart-fleet-2026-10-08",
+        "sha": "7edbb15d6328a823efe0856d8bc3321de8fbec85",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-kart-premium-menu-2026-10-10",
+        "sha": "026571b914654fe699e6a805eec20144fd3b1def",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-kart-reference-final-2026-10-10",
+        "sha": "81a1306e73ce891cf004f2a5b3308fce83840868",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-kart-sunharbor-2026-10-02",
+        "sha": "55a35b84aeb0eef737f0f9b5a37415cf9a181dfc",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-lap-session-recovery-2026-10-09",
+        "sha": "3f9ff57b15e27b373e4baf696c43af3fa0ef9ca0",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-modal-fixture-state-2026-10-08",
+        "sha": "35cc13765e88aa47285a4c081a4e6144d37c8d51",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-modal-touch-2026-10-08",
+        "sha": "6873c0723d6e6c0587cdf06d990cb6c49502a33a",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-modal-viewport-repair-2026-10-09",
+        "sha": "9eb0979b5492ff8565d952aca8c5c6a15fbb7715",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-race-continuity-2026-10-08",
+        "sha": "649e7dc7e90ad3affe94721012d39140522e717e",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-reference-design-2026-10-08",
+        "sha": "b6889d1ec767ec008acf5ee93bd73637653cf73d",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-unified-kart-2026-10-03",
+        "sha": "36ec0171110c026c368db724d9c8dfdc1dc723d3",
+        "protected": false
+      },
+      {
+        "name": "codex/lumo-visual-fidelity-2026-10-08",
+        "sha": "7ded3f51cffc265e790d4f1a4c2e91e6d38407eb",
+        "protected": false
+      },
+      {
+        "name": "codex/opus-vehicle-regression-fix",
+        "sha": "6803426876b6f40f3171c63a51dd2c69237e6720",
+        "protected": false
+      },
+      {
+        "name": "codex/sonnenhafen-tactile-cinema-2026-10-18",
+        "sha": "20652880eda687c67cfa72301dad5a173b1fe6c5",
+        "protected": false
+      },
+      {
+        "name": "codex/track-reference-import-2026-10-05",
+        "sha": "7351f1756e1910389450e041185b846823a97e92",
+        "protected": false
+      },
+      {
+        "name": "computer/lumo-character-animation-2026-10-10",
+        "sha": "b056d5349c5d111a4c9ca41710681b87585f2d62",
+        "protected": false
+      },
+      {
+        "name": "computer/lumo-kart-aaa-2026-10-10",
+        "sha": "f672e02cf1101f3366b6d506fa7d7b77bb535b42",
+        "protected": false
+      },
+      {
+        "name": "computer/lumo-kart-animation-integration-2026-10-10",
+        "sha": "b840e7e54a961f162d209f01679bb9e8af77fcf6",
+        "protected": false
+      },
+      {
+        "name": "computer/lumo-kart-production-menu-2026-10-10",
+        "sha": "2eab464b0bec37163424965bc5fc309b1a434ced",
+        "protected": false
+      },
+      {
+        "name": "computer/lumo-kart-real-loading-2026-10-11",
+        "sha": "6063f56fd4ff13afef61509f52d1d4fdab012654",
+        "protected": false
+      },
+      {
+        "name": "computer/lumo-kart-stage2-fixture-cleanup-2026-10-11",
+        "sha": "7cb03702d98578faa77f13ab02daf392af051dad",
+        "protected": false
+      },
+      {
+        "name": "computer/lumo-next-level-menu-2026-10-11",
+        "sha": "3d377f149c8193e245b9be0ddd977e70fc97d890",
+        "protected": false
+      },
+      {
+        "name": "computer/lumo-rival-reference-2026-10-10",
+        "sha": "daaf78bf919d204d46f26ac56c63b382ec1292e3",
+        "protected": false
+      },
+      {
+        "name": "computer/lumo-sulafat-reference-2026-10-10",
+        "sha": "e37674692c047c41a6fb1485e499be1ed0c0f758",
+        "protected": false
+      },
+      {
+        "name": "computer/lumo-visual-foundation-2026-10-10",
+        "sha": "087673303358fccf49f39cb5d4714402aaaf4aff",
+        "protected": false
+      },
+      {
+        "name": "copilot/lumo-kart-upload-streckenpakete",
+        "sha": "edc47b61427b931533ffa8b717809740a3165fac",
+        "protected": false
+      },
+      {
+        "name": "delivery/lumo-2051-completion",
+        "sha": "12773950bed80cb37c8fa9390f6de473e27661b6",
+        "protected": false
+      },
+      {
+        "name": "delivery/lumo-2052-run-course-start",
+        "sha": "096f9b02233ec410905ad1e3ffec144b3207f5ca",
+        "protected": false
+      },
+      {
+        "name": "delivery/lumo-schach-2048-20261118",
+        "sha": "4db43829a0a4227cd187cdfa794e527be94b2f45",
+        "protected": false
+      },
+      {
+        "name": "design/lumo-kart-premium-ui-implementation-20261020",
+        "sha": "8d9798eff10923ea677c0e2dbcc591d13f041ce9",
+        "protected": false
+      },
+      {
+        "name": "design/lumo-kart-ui-brief-20261020",
+        "sha": "322a176a0f1c182363dc6dd8d5fab5df6e26b5f4",
+        "protected": false
+      },
+      {
+        "name": "design/sonnenhafen-physical-flight-and-ramp-20261103",
+        "sha": "16cdda07663069db80b7133788a9cf915d3f71aa",
+        "protected": false
+      },
+      {
+        "name": "design/sonnenhafen-precision-flight-road-20261103",
+        "sha": "ec61db3c6ae8715f745427a6231d014794c73c35",
+        "protected": false
+      },
+      {
+        "name": "diag/lumo-visual-evidence-20261129",
+        "sha": "9bd534bff408f6c6489af098010625aa6a4ad5b2",
+        "protected": false
+      },
+      {
+        "name": "diag/r03-comet-clearance-20261129",
+        "sha": "951917e4781469aee06575fe752b8a26236669a9",
+        "protected": false
+      },
+      {
+        "name": "draft/lumo-authored-clearance-checkpoint-20261130",
+        "sha": "a62236a4483ee7d919ff8ca8cdf1be1b9020cf2a",
+        "protected": false
+      },
+      {
+        "name": "evidence/lumo-current-c4-kart-20261114",
+        "sha": "17f3a07d62b1fe1311f796c79578f1993489b6d8",
+        "protected": false
+      },
+      {
+        "name": "evidence/lumo-discovery-afc0df9-20261114",
+        "sha": "8b32b12879dd85e14f6e7e3c26d0c2a6de4051f6",
+        "protected": false
+      },
+      {
+        "name": "evidence/lumo-discovery-originals-20261114",
+        "sha": "e4fa9bc338f1dee29ec8706c7ddf624fddd35c22",
+        "protected": false
+      },
+      {
+        "name": "evidence/lumo-e9a9-warnings-callgraph-909ddb52fe7b",
+        "sha": "bca73b31e277be2a4797594b495ce8130b914f65",
+        "protected": false
+      },
+      {
+        "name": "evidence/lumo-garage-scroll-909ddb52fe7b",
+        "sha": "cb17c81c7bff93c7f165b10966a818cac5db5c07",
+        "protected": false
+      },
+      {
+        "name": "evidence/lumo-host-6b-native-originals-20261114",
+        "sha": "e46b0aeedc45fdc3999ee29ea7a8c385002586da",
+        "protected": false
+      },
+      {
+        "name": "evidence/lumo-hub-original-20261114",
+        "sha": "02192998d8b2ee0e61cad12b52dd1cc3c746c3c5",
+        "protected": false
+      },
+      {
+        "name": "evidence/lumo-native-847-discovery-originals-20261114",
+        "sha": "1a96e90bcbd927e458ccc2c2626d2e4b979a429e",
+        "protected": false
+      },
+      {
+        "name": "evidence/lumo-native-847-pr-originals-20261114",
+        "sha": "2b8628c99620c095a9b06b7543d70f1921fa3b58",
+        "protected": false
+      },
+      {
+        "name": "evidence/lumo-native-e9a9-ci-20261114",
+        "sha": "935a4d8f764d993d384e21a9e2937572415028db",
+        "protected": false
+      },
+      {
+        "name": "evidence/lumo-native-host-1e22-43596913210",
+        "sha": "66a3700f1b51561a355b7a57ff994e5c0454bc1b",
+        "protected": false
+      },
+      {
+        "name": "evidence/lumo-native-upstream-057-20261114",
+        "sha": "b4b3d7ee04ceeadee403fa4b599b711ead8fc07d",
+        "protected": false
+      },
+      {
+        "name": "evidence/native-source-8bb33fd-20261130",
+        "sha": "3420d6537a978fa1e790ccbca3d6289e679c5480",
+        "protected": false
+      },
+      {
+        "name": "fable/lumo-holos-und-strecken-20261119",
+        "sha": "25fc4ff1f43c0adeb2c56b67ad4a9611922aac8a",
+        "protected": false
+      },
+      {
+        "name": "feat/lumo-65bone-grounded-walk-20261103",
+        "sha": "8e742ad49ca35aea70cbe810efb58d9f98b70e6d",
+        "protected": false
+      },
+      {
+        "name": "feat/sonnenhafen-long-flight-20261028",
+        "sha": "6b4f8a2a6c274007c87f7ff80290778721e86f93",
+        "protected": false
+      },
+      {
+        "name": "feat/sonnenhafen-physics-ramp-mainline-loop-20261103",
+        "sha": "820742f4d2652ecd08f0addc1710381e8975214b",
+        "protected": false
+      },
+      {
+        "name": "feat/sonnenhafen-water-lava-cave-20261028",
+        "sha": "db305c1e60d65ca9f59d24088fcc7352d625bc4c",
+        "protected": false
+      },
+      {
+        "name": "feature/apex-tiefenrausch-20261129",
+        "sha": "7f6c33517f842bb45875c7f04bf6cbf0a6208744",
+        "protected": false
+      },
+      {
+        "name": "feature/apex-tiefenrausch-qa-20261129",
+        "sha": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
+        "protected": false
+      },
+      {
+        "name": "feature/apex-tiefenrausch-recovery-20261129",
+        "sha": "f0fa063711284ba709ff74dec136e5a7e54cd087",
+        "protected": false
+      },
+      {
+        "name": "feature/intelligence-2082-world-kart-20261125",
+        "sha": "62108c0355f860ab9a0a020ecb5f3f941f1032e9",
+        "protected": false
+      },
+      {
+        "name": "feature/kart-bay-rig-20261129",
+        "sha": "87006e79ca424535ac157fcc7405012165a0dc71",
+        "protected": false
+      },
+      {
+        "name": "feature/kart-file-review-20261129",
+        "sha": "fa2241728b6801bbb0f9eaf6501b32175de985de",
+        "protected": false
+      },
+      {
+        "name": "feature/kart-image-review-20261129",
+        "sha": "9c0656b9daadf6b5dcdc763b84eb98479c215218",
+        "protected": false
+      },
+      {
+        "name": "feature/kart-light-rig-20261129",
+        "sha": "24c3de54ff8af1633d3604ff9a853267a068ccc4",
+        "protected": false
+      },
+      {
+        "name": "feature/logic-world-20261123",
+        "sha": "4afe0db2725bb99e8f0ef3072de1187a11e41cc7",
+        "protected": false
+      },
+      {
+        "name": "feature/lumo-character-propagation-20261123",
+        "sha": "78f02c2a47242e6955e7071b912f6e379dbb7c3e",
+        "protected": false
+      },
+      {
+        "name": "feature/lumo-child-guided-bauwelt-20261116",
+        "sha": "d4608af570f7f55c819f004a57f79d7152faf9a2",
+        "protected": false
+      },
+      {
+        "name": "feature/lumo-jungle-emerald-3600-20261115-a298",
+        "sha": "36a2a240d3f21b3943ab123b30408735fb7b9298",
+        "protected": false
+      },
+      {
+        "name": "feature/lumo-nextgen-conversation-20261115-403a",
+        "sha": "d38967f6d39bc20188afe525b0af122d80634029",
+        "protected": false
+      },
+      {
+        "name": "feature/lumo-nextgen-fox-20261115",
+        "sha": "8fde4acd14514873c1d9ed26bd14d92a549bb8fd",
+        "protected": false
+      },
+      {
+        "name": "feature/lumo-nextgen-voice-godot-bridge-20261115",
+        "sha": "6a322439018e668e0795135bc77eee1bc05772c1",
+        "protected": false
+      },
+      {
+        "name": "feature/lumo-unified-open-world-20261123",
+        "sha": "d825219f6021dd55b849210c034407da1814c894",
+        "protected": false
+      },
+      {
+        "name": "feature/lumo-volcano-landscape-pilot-20261115",
+        "sha": "17cba48ff81964e8bf024df85951cd1fb5517c04",
+        "protected": false
+      },
+      {
+        "name": "feature/world-quest-integrity-20261124",
+        "sha": "e0f70a3afa134df895989fbab132470419f70341",
+        "protected": false
+      },
+      {
+        "name": "fix/intelligence-2082-table-tempo-20261125",
+        "sha": "62108c0355f860ab9a0a020ecb5f3f941f1032e9",
+        "protected": false
+      },
+      {
+        "name": "fix/kart-distinct-engine-audio-20261129",
+        "sha": "6c500991b13e0da993d1d496102a9cf1e46aeb92",
+        "protected": false
+      },
+      {
+        "name": "fix/lumo-2034-3d-english-animals-20261116",
+        "sha": "49277f1b01f93fafdd46e516fd187079ca145040",
+        "protected": false
+      },
+      {
+        "name": "fix/lumo-2077-driver-lod-qa-20261124",
+        "sha": "5de8f57e6790296d92ad3efdb081ae94a852a2c1",
+        "protected": false
+      },
+      {
+        "name": "fix/lumo-kart-chevrons-tail-clearance-20261115",
+        "sha": "17cba48ff81964e8bf024df85951cd1fb5517c04",
+        "protected": false
+      },
+      {
+        "name": "fix/lumo-learning-button-state-contrast-20261116",
+        "sha": "4eeafe49e632e56dd7f517804f09032ab0be0fe5",
+        "protected": false
+      },
+      {
+        "name": "fix/lumo-loop-camera-effects-20261113",
+        "sha": "bd4f59caf767f45dbca288ad5d8b90011e061f2d",
+        "protected": false
+      },
+      {
+        "name": "fix/lumo-native-android-capabilities-20261115",
+        "sha": "678cb38fea3a83a7f5841e71fba9bb2f3bfa2eef",
+        "protected": false
+      },
+      {
+        "name": "fix/lumo-playready-hub-20261117",
+        "sha": "6a26a15852b4a2f556d93c6d7204cdb9781fa2bf",
+        "protected": false
+      },
+      {
+        "name": "fix/lumo-world-gait-20261123",
+        "sha": "82d251ae7d93474fe18a46b95230b0d8e820f94f",
+        "protected": false
+      },
+      {
+        "name": "fix/world-kart-save-20261124",
+        "sha": "6e25e43d4b1c6a035c8bb2c3a45982b0f9ce46ae",
+        "protected": false
+      },
+      {
+        "name": "gh-pages",
+        "sha": "55519a46f1eeeb9aa25421460c13cfa0f0063789",
+        "protected": false
+      },
+      {
+        "name": "governance/native-gitlab-source-standard-20261130",
+        "sha": "eed41afc48e429a344e3a5d91b5ad5224f6a1988",
+        "protected": false
+      },
+      {
+        "name": "grok/lumo-bauplan",
+        "sha": "c2e5161d099a2107f8cd4964dc8a873f5284c05c",
+        "protected": false
+      },
+      {
+        "name": "grok/lumo-gait-cycle2",
+        "sha": "372937e6a48fd87358378df396f4000f236954eb",
+        "protected": false
+      },
+      {
+        "name": "grok/lumo-open-world-20261124",
+        "sha": "27bce1719ed52ba35b89ec6fa2d395e013963778",
+        "protected": false
+      },
+      {
+        "name": "grok/lumo-renderkit-cycle3",
+        "sha": "3af44ad2f708faa304cb9795b740e27e0c1c648b",
+        "protected": false
+      },
+      {
+        "name": "grok/lumo-world-kart-20261124",
+        "sha": "6c8371aa46ac2cb30113a5bc25b80f557e5cba92",
+        "protected": false
+      },
+      {
+        "name": "grok/sonnenhafen-jump-cycle1",
+        "sha": "1300b0097beff18188109f195b7d743853085306",
+        "protected": false
+      },
+      {
+        "name": "grok/welten-optik-cycle1",
+        "sha": "e9d84e79cb4591d825020a423502f9c2487605a2",
+        "protected": false
+      },
+      {
+        "name": "handoff/jungle-emerald-assets-20261115-1a6e",
+        "sha": "1cda08a93ebff258459ac229c630e0d5db4c46ea",
+        "protected": false
+      },
+      {
+        "name": "integration/astra-kart-landing-on-verified-gameplay-20261021",
+        "sha": "928fed3c7f0b39357e0f06463ce13c8d5677d6e1",
+        "protected": false
+      },
+      {
+        "name": "integration/godot-2081-20261124",
+        "sha": "c814e35249e4038f903d1fca3e19bb4751040a43",
+        "protected": false
+      },
+      {
+        "name": "integration/intelligence-2083-20261126",
+        "sha": "94477ade6339133bb15125d719b50af80d615ea0",
+        "protected": false
+      },
+      {
+        "name": "integration/kart-action-20261123",
+        "sha": "89709dc52b160359cb7a925fe89124cf07087094",
+        "protected": false
+      },
+      {
+        "name": "integration/kart-verified-gameplay-base-20261021",
+        "sha": "63cecf09fa89dd504cc468ebd121b4ec71a0f36c",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-1999-pinned-godot-20261028",
+        "sha": "4d0fd40fdf188be6ca86057596c7b51f41701fa3",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-2006-native-20261103",
+        "sha": "a81ddf12d594cc252caef7503162e89c6b26e1c7",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-2023-native-complete-20261115",
+        "sha": "d38967f6d39bc20188afe525b0af122d80634029",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-2031-nextgen-jungle-20261116",
+        "sha": "ecdd7f1370d7dbb405cc86cd1783f3985d61730c",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-2032-workshop-contrast-20261116",
+        "sha": "f07b007c2c0169ceeba75349420a47493a63569e",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-2034-allworkshop-jungle-bauwelt-20261116",
+        "sha": "12fa885bd8d9573b0c90ba9ea83d3c6b912c6668",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-2034-workshop-bauwelt-neon-20261116",
+        "sha": "bceaa1138915a1fe0591820c43339c3b63702771",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-2056-finish-20261119",
+        "sha": "7864517068102f44df396a3a96f94dd7bea7d369",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-2057-run-replay-20261120",
+        "sha": "2f1f75eefc85d00e1e2df03b03259c74e29a1a23",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-2075-godot-base",
+        "sha": "8e447e08626fc30e9aac2c9703c5639502c273ff",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-android-complete-20261130",
+        "sha": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-brake-material-20261130",
+        "sha": "a47b73928f46265ba3e365f7da1089c313d4b20c",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-c4-connections-20261114",
+        "sha": "f052c2795b765265dbb6f5c27b9e92b557d39a39",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-combined-art-2023-f131",
+        "sha": "a69cb761edf6450b21079968dd417d54c51b9ef8",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-complete-20261122",
+        "sha": "29ac19f8984b510e5add531f15e555a98c72bed4",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-complete-native-20261114-7a1",
+        "sha": "9f8341494ea316c9e36ed6722915ab34b22e67bd",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-completeness-2094-20261126",
+        "sha": "558180687624105ad778d031be33f72334aa5ae0",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-connections-20261113",
+        "sha": "993c145304c3e5f8aa947e1c7a949a8ef8685415",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-discovery-bd-20261114",
+        "sha": "baf148b03a7a32c6ad9f737d731f900eb9113ea1",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-discovery-connections-20261114",
+        "sha": "a7bb5815009ea4ae9b8842026f4f3761ae99c98b",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-discovery-final-20261114",
+        "sha": "7d53f29e68269c21d1d5a66bdf3d488f8e886970",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-dream-connections-20261114",
+        "sha": "bd0712259bb64908a5649ee1999638826c9eb597",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-dream-paradise-20261114",
+        "sha": "bf279e4f7e90b018fbf042c1b977bb85c2b4ad0f",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-dual-platform-20261130",
+        "sha": "96a1a23f8668c93e38c54cfd34d831c9b3dc17f3",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-final-release-20261126",
+        "sha": "d560fd5cb9446d433aa23c5c5e1e39eb48ef0a17",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-fleet-audio-20261129",
+        "sha": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-four-chat-zero-20261129",
+        "sha": "37774696643024204770224b3216c0363b02060a",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-gitlab-fleet-repairs-20261130",
+        "sha": "f237d298d5513b1f9bfa56bf0d1d37aad0d43b15",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-hub-original-20261114",
+        "sha": "71a4c1e2304b52005950b12490d070c286c45438",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-kart-2000-sonnenhafen-flight-cave-20261028",
+        "sha": "adcce3093caa42bf3da47262f70bdf03cdefa347",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-kart-complete-2076",
+        "sha": "10a0e1177e18db17b2479c55baaf980cb3a9a2db",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-kart-final-2077",
+        "sha": "5de8f57e6790296d92ad3efdb081ae94a852a2c1",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-kart-material-20261114",
+        "sha": "822cd6692870de4a6a83e5f6907a6d3d2e448e76",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-kart-opus-tracks-2026-10-05",
+        "sha": "7b041dd57c097873e158e6b5616c4b3d6417227a",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-learning-generation-20261115-ea41",
+        "sha": "d38967f6d39bc20188afe525b0af122d80634029",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-learning-nextgen-20261115",
+        "sha": "561f751b9e450e409c28ce149ed4cbc729548a00",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-learning-tangents-20261127",
+        "sha": "76e9da9c572ddfdb050a7e5f7da3479cf8086515",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-live-base-reconciled-20261114",
+        "sha": "454e81229b0193cba75844e9985a53deb2ce5c91",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-live-c4-recovery-20261114",
+        "sha": "1f12bc894bfeae1c8595dbd8782964be0a797dd7",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-live-connections-20261114",
+        "sha": "84789d0c2c6fb4b6ecd2897ce1951b89f958b604",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-live-dream-minimap-union-20261114",
+        "sha": "668d00ced33a725912a9e23dc231698b74dcd06d",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-live-runtime-20261114",
+        "sha": "1d7d7a4461f5b49a634a94b6beb7674b83a1b914",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-live-treasure-wisps-20261114",
+        "sha": "8db41cd0b8a05c20b1861ff279ff603e81c1b8ea",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-magic-studio-2020-20261114",
+        "sha": "c6bb8921964ff3dc50c31f0b2b9f7273383681fc",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-native-village-discovery-union-20261114",
+        "sha": "fe861bd09296ef0051887dc21f48ca38215fc76b",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-next-authorities-20261114",
+        "sha": "f9d9772bb932d7ee8702eeb5bca6d98c286f3b98",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-next-packaging-20261114",
+        "sha": "2281d990fb584db6f2cf786da8fec3badc2d9585",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-nextgen-learning-20261115",
+        "sha": "9d6ef1d704a0e54098a8f8f0818f36deae0e3789",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-pipeline-continuation-20261130",
+        "sha": "fcf371340b027d232197c82fdc7765d93cc39575",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-playready-20261117",
+        "sha": "bb4788803180544525b6f23540a134016a1399a8",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-reviewed-delta-20261115-58e0",
+        "sha": "d38967f6d39bc20188afe525b0af122d80634029",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-safe-area-20261113",
+        "sha": "17f5b9d4a14c70050d4a125a8bd6bd8c68ee7845",
+        "protected": false
+      },
+      {
+        "name": "integration/lumo-world-meshy-recovery-20261126",
+        "sha": "f6ab7b8e68cfc4502329b7d124b26712d83111e9",
+        "protected": false
+      },
+      {
+        "name": "integration/sonnenhafen-2027-stunts-20261030",
+        "sha": "890fac6c478abec4e3062912a511ec9fa3a81a99",
+        "protected": false
+      },
+      {
+        "name": "lumo-2013/bauwelt-20261110",
+        "sha": "fe493ea1d9e44e20ca87fbd3ffbae3bb1f658878",
+        "protected": false
+      },
+      {
+        "name": "lumo-2013/bauwelt-sandbox-20261110",
+        "sha": "b5da336b2a0e24c5e0af102f32b9d566591a5c83",
+        "protected": false
+      },
+      {
+        "name": "lumo-2013/creative-godot-20261110",
+        "sha": "74fa4d1631a2903f61bb112e5ba6a6399be64612",
+        "protected": false
+      },
+      {
+        "name": "lumo-2013/creative-repair-20261110",
+        "sha": "7de43014f7a8983ac79aa1d9ba85a152fec4b79b",
+        "protected": false
+      },
+      {
+        "name": "lumo-2013/guard-ci-20261110",
+        "sha": "0f74baed12fdc520b507ff60d426f5c20b3e3790",
+        "protected": false
+      },
+      {
+        "name": "lumo-2013/guard-flakes-20261110",
+        "sha": "3968a1cf42def7666ea469b06f62523ab758bdd1",
+        "protected": false
+      },
+      {
+        "name": "lumo-2013/integration-20261110",
+        "sha": "47bef06db45d61d50ecd06d0b0cd0a69b9a25917",
+        "protected": false
+      },
+      {
+        "name": "lumo-2013/integration-repair-20261110",
+        "sha": "b4095eea9d16e1bbae776bd3402d650fae8a69f5",
+        "protected": false
+      },
+      {
+        "name": "lumo-2013/jump-20261110",
+        "sha": "74f358d639f66f8419f45edad2da667a5d54cc84",
+        "protected": false
+      },
+      {
+        "name": "lumo-2013/kart-menu-20261110",
+        "sha": "9b150498503c2628d025674a2329557450793f1a",
+        "protected": false
+      },
+      {
+        "name": "lumo-2013/puzzle-20261110",
+        "sha": "284925e979c070fc495bd6529f2635e4d5ac2d4c",
+        "protected": false
+      },
+      {
+        "name": "lumo-2014/integration-20261110",
+        "sha": "207bfbc5377c0f3e8be800854c83ddf2110ac3f6",
+        "protected": false
+      },
+      {
+        "name": "lumo-2014/kart-ai-20261110",
+        "sha": "9f18b9477a488f818c640d3c1790bb9cac913aa8",
+        "protected": false
+      },
+      {
+        "name": "lumo-2014/kart-geometry-20261110",
+        "sha": "a632ee9d415cfff8d3c5d6d76c0aa9cf6b09fb3d",
+        "protected": false
+      },
+      {
+        "name": "lumo-2040/bauwelt-20261117",
+        "sha": "e47f05a1462660316038dd3002b864956a93f842",
+        "protected": false
+      },
+      {
+        "name": "lumo-2040/kart-20261117",
+        "sha": "f9574669349147eaac40a5f83d999e95d010a4ac",
+        "protected": false
+      },
+      {
+        "name": "lumo-2040/kreativ-20261117",
+        "sha": "27265b13b85c5f624c4cde76793c8ec0155a7e72",
+        "protected": false
+      },
+      {
+        "name": "lumo-2040/memory-godot-20261117",
+        "sha": "e10b74fa85f6caaef2c2f404d34836f204cff34b",
+        "protected": false
+      },
+      {
+        "name": "lumo-2040/tutor-godot-20261117",
+        "sha": "24bcb486be920529d77f058f9ccbab1c5d8f596c",
+        "protected": false
+      },
+      {
+        "name": "lumo-abschluss/integration-20261124",
+        "sha": "6ca95867737b13fd5115e8f2680eb0a682e1fd4d",
+        "protected": false
+      },
+      {
+        "name": "lumo-kart/gameplay-items-20261117",
+        "sha": "17b63b4fdf12f89aefe18c1f2582007093fd709e",
+        "protected": false
+      },
+      {
+        "name": "lumo-kart/menu-strecken-20261117",
+        "sha": "b5956d3388d1237ac16cb54878f5b6ebc2645ba3",
+        "protected": false
+      },
+      {
+        "name": "lumo-next/design-worlds-20261110",
+        "sha": "bff06fbe02705458c4999ec6ef5f94646c33c9bd",
+        "protected": false
+      },
+      {
+        "name": "lumo-next/eleven-tracks-20261110",
+        "sha": "e46262c7876c377d649d21439ba644f1df033a43",
+        "protected": false
+      },
+      {
+        "name": "lumo-next/eleven-tracks-handoff-20261110",
+        "sha": "f85a3d195fc796b3fd2cdbf0bc91c8313206010e",
+        "protected": false
+      },
+      {
+        "name": "lumo-next/game-identity-2013-20261110",
+        "sha": "568b0df09dff233df3fc2de837590d2fdf452fca",
+        "protected": false
+      },
+      {
+        "name": "lumo-next/godot-integration-20261110",
+        "sha": "9947346ecc526512904adecec1815312020beb62",
+        "protected": false
+      },
+      {
+        "name": "lumo-next/kart-integration-20261110",
+        "sha": "8c1bf1ddcdc9a2c311c87ad49326bbf4c1af0aa5",
+        "protected": false
+      },
+      {
+        "name": "lumo-nullpunkt/integration-20261117",
+        "sha": "ebd3401c45f62bff4981eb03bdd0ef328b83ef61",
+        "protected": false
+      },
+      {
+        "name": "main",
+        "sha": "aebfcd7634fc64dbe20b462bcb6e6bffaa2721b4",
+        "protected": false
+      },
+      {
+        "name": "ops/github-gitlab-quality-20261130",
+        "sha": "c8dd3043cd38568ce7f2692d9eea91e8dbe30e94",
+        "protected": false
+      },
+      {
+        "name": "ops/gitlab-native-port-current-source-20261130",
+        "sha": "bb1354e590f08c53e4b4d36a2e8541d4d029df4a",
+        "protected": false
+      },
+      {
+        "name": "ops/lumo-kart-cloud-checkpoint-protection-20261020",
+        "sha": "e87bda80bfd9be9dc08ab3cc72ea378829a15ddd",
+        "protected": false
+      },
+      {
+        "name": "opus/agent-b1-fix",
+        "sha": "ed890cd9ba261171fc100c78ee8a16a46487d8f9",
+        "protected": false
+      },
+      {
+        "name": "opus/agent-b1-strecken",
+        "sha": "2f26ad4110f9eb86eb48036cd0765ae142ed4539",
+        "protected": false
+      },
+      {
+        "name": "opus/agent-b2-figuren",
+        "sha": "6f2e3e6f731f556ade5dbc48a2024cb3c2b6274c",
+        "protected": false
+      },
+      {
+        "name": "opus/agent-b2-figuren-wip",
+        "sha": "8b633373fdc84bf550faa2436179a74e4d98dbfd",
+        "protected": false
+      },
+      {
+        "name": "opus/agent-b3-fahrspass",
+        "sha": "53f89a2f01d5f9bb0239e2d34ed9545b895a29f8",
+        "protected": false
+      },
+      {
+        "name": "opus/agent-b3-fahrspass-wip",
+        "sha": "6c964dca1e4ad6d94a7f5ca25245748afa01b07f",
+        "protected": false
+      },
+      {
+        "name": "opus/agent-b3-spiele",
+        "sha": "d2b26e829167a508d8d12b0d73300b11769877e9",
+        "protected": false
+      },
+      {
+        "name": "opus/agent-c12-welt",
+        "sha": "07e6c7e7617375969c99a1d5fd949033afb7e3cb",
+        "protected": false
+      },
+      {
+        "name": "opus/lumo-intelligence-2-0-20261126",
+        "sha": "dedc588cd0862069fe22863f671877042aa7c53c",
+        "protected": false
+      },
+      {
+        "name": "production/console-quality-20261126",
+        "sha": "46215a8928c3c95aa3260f25ced12c9ef6cc2062",
+        "protected": false
+      },
+      {
+        "name": "qa/lumo-2082-table-motion-20261125",
+        "sha": "e90b3caf914066386505cc5d78ef9f7c9fcc658c",
+        "protected": false
+      },
+      {
+        "name": "qa/sonnenhafen-2003-aerial-flight-captures-20261029",
+        "sha": "54ed3158c05b69a9e921ddb0e8dda40ca34b5705",
+        "protected": false
+      },
+      {
+        "name": "refresh/lumo-nextgen-20261129",
+        "sha": "f53f28ce772521a67fe707e29136048897a696e9",
+        "protected": false
+      },
+      {
+        "name": "repair/lumo-device-bugs-2078",
+        "sha": "c3f459eca88f659da1a9e4af1c990c804e715528",
+        "protected": false
+      },
+      {
+        "name": "repair/lumo-kart-2027-pickup-continuity-20261030",
+        "sha": "3689307a6392fd5756bc87ba0e36f3bef9df71e3",
+        "protected": false
+      },
+      {
+        "name": "repair/lumo-learning-workshop-3d-20261116",
+        "sha": "1ade09d40b7788bd513d1f30c82fda7dcb316267",
+        "protected": false
+      },
+      {
+        "name": "repair/lumo-native-2020-apk-20261114",
+        "sha": "905b83a87d56ee12da7e2eec28551d2df9643f54",
+        "protected": false
+      },
+      {
+        "name": "repair/lumo-native-complete-portals-20261114",
+        "sha": "ec1fb3c3236bde8db1faac2cb3531a7d5e772fe0",
+        "protected": false
+      },
+      {
+        "name": "repair/lumo-native-discovery-gate-20261114",
+        "sha": "84789d0c2c6fb4b6ecd2897ce1951b89f958b604",
+        "protected": false
+      },
+      {
+        "name": "repair/lumo-quiz-run-kart-20261119",
+        "sha": "1c9211e5d016eaa9964c207cf1a3f30bf2829d2a",
+        "protected": false
+      },
+      {
+        "name": "repair/lumo-village-live-completion-20261114",
+        "sha": "2cea87a45a10c92cf46e752b759452925bc2f2ea",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-driver-authoring-r02-20261129",
+        "sha": "df1ba481b298169b84b33748a157dc068e1c6f28",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-apex-settlements-20261129",
+        "sha": "3f087817d5c30974dcc2a6a787823b59d974963f",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-bay-runtime-20261129",
+        "sha": "9e964b347c203b7d14d9a6f31277f94adc29b5e2",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-cavern-enclosure-20261129",
+        "sha": "90bc2f92a9b6ba174f78497399cf4279ee381661",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-comet-local-20261129",
+        "sha": "e0a58ba17280191e61200da2a5bbff1ba3616123",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-import-budgets-20261129",
+        "sha": "dee508edc8798b39dd61e68742e6cdde2dffc910",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-integration-gates-20261129",
+        "sha": "0eb7ebda7e499f4fc2d7e9f7a2783968cd25b4c6",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-local-candidate-20261129",
+        "sha": "0648f414ea09ab36f0c028231a1edee4a6698cf2",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-mine-curvature-20261129",
+        "sha": "1c682d59b268ad5b360b7e86b72d8b387ce33bee",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-mine-r3-20261129",
+        "sha": "81b2e07b358907cdc49e6b7c10e982d9545bcc76",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-race-lifetime-20261129",
+        "sha": "9dfded2a97569be258bfdf946ec100962582d8bc",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-resonance-sync-20261129",
+        "sha": "1e37ec190398482699216819de351a5bbeadb3ed",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-speed-meter-20261129",
+        "sha": "91fc5c5697309158212daceda85c8969fed6edc4",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-water-drift-20261129",
+        "sha": "47754d83b1c731b78614357e32c1d329ff140a2b",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-water-finish-20261129",
+        "sha": "8e5908a5a4e52c62f466f47cac45026608def410",
+        "protected": false
+      },
+      {
+        "name": "review/lumo-kart-winter-visibility-20261129",
+        "sha": "a21726da4c700246e2f03f6fd7c17433e551de0f",
+        "protected": false
+      },
+      {
+        "name": "reviewbase/lumo-2023-native-d38967-20261115",
+        "sha": "d38967f6d39bc20188afe525b0af122d80634029",
+        "protected": false
+      },
+      {
+        "name": "sol/kart-quality-20261026",
+        "sha": "f49a9f5fca2f64700adc786cb8f56efcdd7c6260",
+        "protected": false
+      },
+      {
+        "name": "sol/lumo-1936-unified-integration-2026-10-12",
+        "sha": "82b53fc02b9f2ad7e025433499c4c23f256fe734",
+        "protected": false
+      },
+      {
+        "name": "sol/lumo-1937-kart-quality-2026-10-12",
+        "sha": "ec96515a2e359d21e9591120fc81dfd15116e81e",
+        "protected": false
+      },
+      {
+        "name": "sol/lumo-harbor-pavilions-1939-2026-10-14",
+        "sha": "d8d004141cdd606357aa1348691a39854e3af3c7",
+        "protected": false
+      },
+      {
+        "name": "sol/lumo-kart-fold-games-2026-10-12",
+        "sha": "82b53fc02b9f2ad7e025433499c4c23f256fe734",
+        "protected": false
+      },
+      {
+        "name": "sol/lumo-runtime-crystals-kart-20261021",
+        "sha": "8d9901c0f7e7710f60978bc2acdb0a1fb72170ef",
+        "protected": false
+      },
+      {
+        "name": "support/logic-world-team-b-20261123",
+        "sha": "388e3ca1563102fa60a0de031e04d722791dff7e",
+        "protected": false
+      },
+      {
+        "name": "support/lumo-nextgen-native-ci-contract-fixes-20261115",
+        "sha": "ec702dad29def7ea3db6f62f2ead7b8ca6bca2bb",
+        "protected": false
+      },
+      {
+        "name": "support/world-kart-ground-qa-20261124",
+        "sha": "34ccd80da414085fb3a5f8446b08fbaacba0aa1a",
+        "protected": false
+      },
+      {
+        "name": "work/lumo-festival-graphics-20261114",
+        "sha": "966f5141d4863538c878f74602a848dc21ec91a5",
+        "protected": false
+      }
+    ]
+  },
+  "gitlab": [
+    {
+      "project_id": 88341388,
+      "branches": [
+        {
+          "name": "archive/20261130/lumo-brake-material-candidate-20261130",
+          "sha": "3159f32b18d34bdcd0d54a2b79d20b8130005993",
+          "protected": false
+        },
+        {
+          "name": "archive/20261130/lumo-feedback-binding-diagnosis-20261130",
+          "sha": "66f715dd6065271b00968922977615455d9db57a",
+          "protected": false
+        },
+        {
+          "name": "archive/20261130/lumo-fleet-artifact-recovery-20261130",
+          "sha": "f7cfad20f4b24429f87b26f9b8fd42c43fc95b40",
+          "protected": false
+        },
+        {
+          "name": "archive/20261130/lumo-gitlab-fleet-bootstrap-20261130",
+          "sha": "1c0da7b0e49f30a439105ea3b8ec3a06fe4a698b",
+          "protected": false
+        },
+        {
+          "name": "archive/20261130/lumo-gitlab-port-20261130",
+          "sha": "835f1d787b9f57f0233e76c2688e624b92820242",
+          "protected": false
+        },
+        {
+          "name": "astra/lumo-animation-quality-2026-10-11",
+          "sha": "853175c634dcb62c325fbd9b272e2ebc791830ad",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/argon-lumo-review-pdf-2026-10-15",
+          "sha": "e430f1a05d0e99918374e73f434fa0344bb6361f",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/fold-kart-controls-2026-10-07",
+          "sha": "0ba0422cb673784a3902024bdf73ea33180340f9",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/godot-launcher-anr-test-recovery-2026-10-16",
+          "sha": "aebfcd7634fc64dbe20b462bcb6e6bffaa2721b4",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-1986-real-scene-quality-regression-2026-10-19",
+          "sha": "63cecf09fa89dd504cc468ebd121b4ec71a0f36c",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-android-adb-resilience-2026-10-16",
+          "sha": "b9ef3350db3687eabc7f5f59f5cd3d7dade37ae1",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-android-real-race-gate-1957-2026-10-16",
+          "sha": "2cac61bf195d04cf6f08da243c7a150407915891",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-asphalt-material-polish-2026-10-16",
+          "sha": "268c9b327a8f81ba08c55e1b4bccd3664ce12f88",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-brake-reverse-2026-10-07",
+          "sha": "a682165691e3bf5b2bce407562dc12cae3ea9aed",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-developer-packs-zip-2026-10-06",
+          "sha": "d47a0de8f9e1bacf7d8c304043b03cfa48cf6e85",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-himmelsinseln-stage2-2026-10-05",
+          "sha": "89325ecf80106a02d4c74a33ccd704e5240ff3d6",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-quality-profile-autoload-fix-2026-10-18",
+          "sha": "85f392bfbc9f9a5e9267a935788340cb62ca0b29",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-rival-feedback-2026-10-07",
+          "sha": "4df4b637e46c20576b9c13f3a46d512e69a72f08",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-video-quality-2026-10-07",
+          "sha": "b79ec387da593f97d078bd02c7629b1316f3ebd0",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-video-visual-grade-2026-10-07",
+          "sha": "06d27c33f2273ecd3d32bb863c62303c7e51ad44",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-1971-bauwelt-originals-runtime-evidence-2026-10-17",
+          "sha": "386f6e2a884351aa70ecf7d86a839e126ff939bb",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-1977-full-race-resume-precision-2026-10-18",
+          "sha": "1c70db1ca937f19744ce50246484c142955552b3",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-agent-squad-2026-10-04",
+          "sha": "d1f077f09a16f6c5bf29f5472dd2fed4979b49d5",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-ai-3d-factory-first-slice-2026-10-17",
+          "sha": "59b1154e4c9ffa30c4b6c2938e963ddbdd201320",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-argon-coordinate-audit-2026-10-17",
+          "sha": "10fb679924ab2657cbcdf0084fae2802aac36c5c",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b-sonnenhafen-viaduct-2026-10-17",
+          "sha": "a8f35b33c3b8a8f7bc09bb876b8751244119bfeb",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b1-viaduct-ci-approved-2026-10-17",
+          "sha": "a8f35b33c3b8a8f7bc09bb876b8751244119bfeb",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b2-sonnenhafen-long-course-2026-10-17",
+          "sha": "5c657c2780d3497f412f22a54e9559b332c2cbba",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b3-hero-coast-ci-approved-2026-10-17",
+          "sha": "7bdb7ca91691396399abf3b16f09a54259538df7",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b3-long-coast-hero-scenes-2026-10-17",
+          "sha": "7bdb7ca91691396399abf3b16f09a54259538df7",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b4-road-nearest-kd-2026-10-17",
+          "sha": "93801042a1e140e8cec0525354bc144a28964709",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b5-true-coastal-foam-2026-10-17",
+          "sha": "38b3e4890cc0a4b5f70dfdb7a5d523274aa5d647",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b6-clear-sonnenhafen-road-2026-10-17",
+          "sha": "42b011dc23abffc24a5df2e13171fa5ada22d6eb",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b6-road-clearance-ci-approved-2026-10-17",
+          "sha": "42b011dc23abffc24a5df2e13171fa5ada22d6eb",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-bauwelt-12-procedural-assets-2026-10-15",
+          "sha": "ba9390429da941af37475aac71bd5d0ee901103f",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-character-production-2026-10-09",
+          "sha": "d140e5b05cb5afacfe675559b78da4254cb1daed",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-complete-games-2026-10-07",
+          "sha": "329b10cc20f07caf5ee475de6bd61325a0fa2bb2",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-cartoon-burst-vfx-2026-10-17",
+          "sha": "aff8dd367f271b654d24db28a2a686b9e5acb626",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-first-playable-2026-10-17",
+          "sha": "605f5b5a784f0af41ab80d6a37997475d0c5acac",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-lap-reactive-neon-2026-10-17",
+          "sha": "b70c623d7dfed57e0ff3fbeb7b5812f8f228292d",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-mineral-strata-artpass-2026-10-17",
+          "sha": "25f5453ffc3b6ba03360345c4b0f561cb57c40e4",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-reduced-motion-state-guard-2026-10-18",
+          "sha": "6518a13fb8eb30c81c8a2115d14791cbe7ddd24a",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-road-guidance-2026-10-17",
+          "sha": "25f5453ffc3b6ba03360345c4b0f561cb57c40e4",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-road-guidance-qa-2026-10-17",
+          "sha": "e1ca954b07ad5c76e9a43e3d4d182b020f19f64d",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-face-showroom-2026-10-09",
+          "sha": "b7815d121f5bf6275207514de3edf1f666dd01ff",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-fox-expressive-face-2026-10-09",
+          "sha": "8348496b6f6db32febb0d919aad49b83bad04b5e",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-fox-eye-proportions-2026-10-09",
+          "sha": "6eeea4eab9af7049a640b21aa65c264427d72a6b",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-gate-terrain-flush-detail-2026-10-17",
+          "sha": "a17b06c4719cc94c94bdf97afb3b6862cd049323",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-gemini-visual-implementation-2026-10-15",
+          "sha": "c850e8d6ed3c971f0a303c0f87cd421111fd7769",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-godot-1938-complete-integration-2026-10-12",
+          "sha": "daa775ff6b1c82f24f09fd9234d9cfab5a49f8da",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-godot-1938-emergency-fallback-2026-10-12",
+          "sha": "ec96515a2e359d21e9591120fc81dfd15116e81e",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-kart-bauwelt-integrated-2026-10-15",
+          "sha": "94c95e1d3a7de530744e998a505ce7792eb07fc5",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-kart-larger-world-preview-2026-10-15",
+          "sha": "ad6bd8856a9d7d07b965dec46eeadf41d4ed676c",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-meshy-start-finish-gate-2026-10-17",
+          "sha": "e1b570e098104376f69775fe4ded056bc2f43b3e",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-milestone-a-drive-guards-2026-10-17",
+          "sha": "b8f464d946f73d9b88458bf223f1b83db3975a1a",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-multilevel-road-projection-2026-10-17",
+          "sha": "1b632253ac6e3120a24e621f1438d28a624b1655",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-pro-agent-fallbacks-2026-10-05",
+          "sha": "c3a65caca95a6ba64d9ef7cb79aef02767b31f22",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-racing-skill-resonance-gates-2026-10-18",
+          "sha": "e3e0bd94813ef7276c5488a10af6c9acc6a0a3eb",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-railkit-first-track-2026-10-15",
+          "sha": "f8466d25cdbf4d60a06f229e5c2af0413d922590",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-sculpted-eye-sockets-2026-10-09",
+          "sha": "ee281622641be6e1b4bd9c5eff902adf0de7dea3",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-sol-portrait-menu-recovery-20261021",
+          "sha": "700baf49828eda693ecce15b415847818b1b56d3",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-sonnenhafen-cinema-rock-material-2026-10-18",
+          "sha": "5b25223163cbb0dee5af3fe503e5e75bd11a9673",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/puzzle-3d-core-2026-10-07",
+          "sha": "6606d50419bd6a177b89f57da00819ef0a48c418",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/repair-opus-handoff-2026-10-07",
+          "sha": "9ade252e67309d18b17d3226e33b0034b91f3495",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/sonnenhafen-animated-crane-hoist-2026-10-17",
+          "sha": "81ad31d8396658a3642543f80de8f82302ec78da",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/sonnenhafen-grounding-corrugation-2026-10-17",
+          "sha": "6d475aa4cf5aa0cce187e9704553b72c47fe5237",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/sonnenhafen-lookout-3d-landmarks-2026-10-16",
+          "sha": "41aa76a28565faa21ea93d3d31d74836c38005a9",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/sonnenhafen-water-visual-qa-2026-10-15",
+          "sha": "9d80dfff67782318009222682ac8dc52ee910217",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/sulafat-godot-audio-2026-10-10",
+          "sha": "d434f931e6d78d0e5f9b711a1739d590e37d9146",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/sulafat-safety-on-kart-pin-2026-10-10",
+          "sha": "ec1040c2ab18f2ed207eee6c8490608cbb6a5518",
+          "protected": false
+        },
+        {
+          "name": "claude/continue-previous-chat-KtY7p",
+          "sha": "a6dfcc0980456a197b40f2d3cade560d6c4aade4",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-2027-menu-flow-20261029",
+          "sha": "db3bf178fdcf8e697e7b4100222adbb4b2e59d14",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-2027-physics-feel-20261029",
+          "sha": "929fa3aa31cc0cb8fb64343bed221cc33b97f608",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-2027-track-kit-20261029",
+          "sha": "0225d00e86f9072867fc95f44070116249243826",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-finish-cine",
+          "sha": "e5eecd70776a04257ab207b2564000f3cfc905b4",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-integration-2026-10-16",
+          "sha": "ea69d122c7c36d0b4b5ffaab388321ddb0931967",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-landing-landscape-fit-20261022",
+          "sha": "3a3142608f6b150ee251373ba81e6face2eed4b3",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-rival-race-craft-20261022",
+          "sha": "66b280a45f11c0be6e44e49a315be3f56898c1b4",
+          "protected": false
+        },
+        {
+          "name": "claude/sonnenhafen-harbor-crane-2026-10-17",
+          "sha": "3453a43a8bbdcb0495718e1eced2a40837d6e3ab",
+          "protected": false
+        },
+        {
+          "name": "codex/kart-start-light-polish-2026-10-19",
+          "sha": "ffd2955ca9222daf02e6b602b3f213fd9383204a",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-1909-snapshot-backdrop-2026-10-09",
+          "sha": "75e563e32b97865922321c8bcc9f61b6ce32b46c",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-1977-cavern-production-2026-10-18",
+          "sha": "efa1f69b4128a047e6196ee85762447e412db266",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-aaa-safe-visuals-2026-10-10",
+          "sha": "ff67107caf35a8a533a61c348168fbe3949d67a9",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-action-workshop-2026-10-09",
+          "sha": "8542c0bb2bcad46a7ea2aee02775c00ab1325dfa",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-claude-game-entry-2026-10-09",
+          "sha": "f9d2b90608130014d6b5a9f665e6ae8095d8db12",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-cup-finish-regression-2026-10-09",
+          "sha": "f5647f4575b374878aaa02085f83ecb9de960823",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-face-continuation-2026-10-10",
+          "sha": "6b40153126171a5b3193c830855f42c9c597f0a1",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-game-entry-brand-2026-10-09",
+          "sha": "e9ac48b8c18ca2fe4d4f5d8f5e97862c6124a8eb",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-godot-nextgen-audit-20261023",
+          "sha": "494416be105e59401017e30639ed5f5616312143",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-holographic-kart-2026-10-03",
+          "sha": "a369da2dc208fcd9d5451c7007d8b1f9e7bf52a1",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-integrated-runtime-2026-10-08",
+          "sha": "3f9ff57b15e27b373e4baf696c43af3fa0ef9ca0",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-island-cup-2026-10-02",
+          "sha": "3435acd4a1b1265467d58aca7d7d8033e1437e9e",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-kart-fleet-2026-10-08",
+          "sha": "7edbb15d6328a823efe0856d8bc3321de8fbec85",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-kart-premium-menu-2026-10-10",
+          "sha": "026571b914654fe699e6a805eec20144fd3b1def",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-kart-reference-final-2026-10-10",
+          "sha": "81a1306e73ce891cf004f2a5b3308fce83840868",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-kart-sunharbor-2026-10-02",
+          "sha": "55a35b84aeb0eef737f0f9b5a37415cf9a181dfc",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-lap-session-recovery-2026-10-09",
+          "sha": "3f9ff57b15e27b373e4baf696c43af3fa0ef9ca0",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-modal-fixture-state-2026-10-08",
+          "sha": "35cc13765e88aa47285a4c081a4e6144d37c8d51",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-modal-touch-2026-10-08",
+          "sha": "6873c0723d6e6c0587cdf06d990cb6c49502a33a",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-modal-viewport-repair-2026-10-09",
+          "sha": "9eb0979b5492ff8565d952aca8c5c6a15fbb7715",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-race-continuity-2026-10-08",
+          "sha": "649e7dc7e90ad3affe94721012d39140522e717e",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-reference-design-2026-10-08",
+          "sha": "b6889d1ec767ec008acf5ee93bd73637653cf73d",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-unified-kart-2026-10-03",
+          "sha": "36ec0171110c026c368db724d9c8dfdc1dc723d3",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-visual-fidelity-2026-10-08",
+          "sha": "7ded3f51cffc265e790d4f1a4c2e91e6d38407eb",
+          "protected": false
+        },
+        {
+          "name": "codex/opus-vehicle-regression-fix",
+          "sha": "6803426876b6f40f3171c63a51dd2c69237e6720",
+          "protected": false
+        },
+        {
+          "name": "codex/sonnenhafen-tactile-cinema-2026-10-18",
+          "sha": "20652880eda687c67cfa72301dad5a173b1fe6c5",
+          "protected": false
+        },
+        {
+          "name": "codex/track-reference-import-2026-10-05",
+          "sha": "7351f1756e1910389450e041185b846823a97e92",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-character-animation-2026-10-10",
+          "sha": "b056d5349c5d111a4c9ca41710681b87585f2d62",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-kart-aaa-2026-10-10",
+          "sha": "f672e02cf1101f3366b6d506fa7d7b77bb535b42",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-kart-animation-integration-2026-10-10",
+          "sha": "b840e7e54a961f162d209f01679bb9e8af77fcf6",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-kart-production-menu-2026-10-10",
+          "sha": "2eab464b0bec37163424965bc5fc309b1a434ced",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-kart-real-loading-2026-10-11",
+          "sha": "6063f56fd4ff13afef61509f52d1d4fdab012654",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-kart-stage2-fixture-cleanup-2026-10-11",
+          "sha": "7cb03702d98578faa77f13ab02daf392af051dad",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-next-level-menu-2026-10-11",
+          "sha": "3d377f149c8193e245b9be0ddd977e70fc97d890",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-rival-reference-2026-10-10",
+          "sha": "daaf78bf919d204d46f26ac56c63b382ec1292e3",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-sulafat-reference-2026-10-10",
+          "sha": "e37674692c047c41a6fb1485e499be1ed0c0f758",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-visual-foundation-2026-10-10",
+          "sha": "087673303358fccf49f39cb5d4714402aaaf4aff",
+          "protected": false
+        },
+        {
+          "name": "copilot/lumo-kart-upload-streckenpakete",
+          "sha": "edc47b61427b931533ffa8b717809740a3165fac",
+          "protected": false
+        },
+        {
+          "name": "design/lumo-kart-premium-ui-implementation-20261020",
+          "sha": "8d9798eff10923ea677c0e2dbcc591d13f041ce9",
+          "protected": false
+        },
+        {
+          "name": "design/lumo-kart-ui-brief-20261020",
+          "sha": "322a176a0f1c182363dc6dd8d5fab5df6e26b5f4",
+          "protected": false
+        },
+        {
+          "name": "feat/sonnenhafen-long-flight-20261028",
+          "sha": "6b4f8a2a6c274007c87f7ff80290778721e86f93",
+          "protected": false
+        },
+        {
+          "name": "feat/sonnenhafen-water-lava-cave-20261028",
+          "sha": "db305c1e60d65ca9f59d24088fcc7352d625bc4c",
+          "protected": false
+        },
+        {
+          "name": "gh-pages",
+          "sha": "55519a46f1eeeb9aa25421460c13cfa0f0063789",
+          "protected": false
+        },
+        {
+          "name": "integration/astra-kart-landing-on-verified-gameplay-20261021",
+          "sha": "928fed3c7f0b39357e0f06463ce13c8d5677d6e1",
+          "protected": false
+        },
+        {
+          "name": "integration/kart-verified-gameplay-base-20261021",
+          "sha": "63cecf09fa89dd504cc468ebd121b4ec71a0f36c",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-1999-pinned-godot-20261028",
+          "sha": "4d0fd40fdf188be6ca86057596c7b51f41701fa3",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-kart-2000-sonnenhafen-flight-cave-20261028",
+          "sha": "adcce3093caa42bf3da47262f70bdf03cdefa347",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-kart-opus-tracks-2026-10-05",
+          "sha": "7b041dd57c097873e158e6b5616c4b3d6417227a",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-pipeline-continuation-20261130",
+          "sha": "b014d96bed81bb23ff7d55a35fcd918d979cfbad",
+          "protected": false
+        },
+        {
+          "name": "integration/sonnenhafen-2027-stunts-20261030",
+          "sha": "890fac6c478abec4e3062912a511ec9fa3a81a99",
+          "protected": false
+        },
+        {
+          "name": "main",
+          "sha": "aebfcd7634fc64dbe20b462bcb6e6bffaa2721b4",
+          "protected": true
+        },
+        {
+          "name": "migration/lumo-brake-material-candidate-20261130",
+          "sha": "3159f32b18d34bdcd0d54a2b79d20b8130005993",
+          "protected": false
+        },
+        {
+          "name": "migration/lumo-feedback-binding-diagnosis-20261130",
+          "sha": "66f715dd6065271b00968922977615455d9db57a",
+          "protected": false
+        },
+        {
+          "name": "migration/lumo-fleet-artifact-recovery-20261130",
+          "sha": "f7cfad20f4b24429f87b26f9b8fd42c43fc95b40",
+          "protected": false
+        },
+        {
+          "name": "migration/lumo-gitlab-fleet-bootstrap-20261130",
+          "sha": "65ab0348a6c87c05c6e812be6682d0bdf357121d",
+          "protected": false
+        },
+        {
+          "name": "migration/lumo-gitlab-fleet-image-recovery-20261130",
+          "sha": "40b56362d64c599deeda8ea211e56ed5c22fdf84",
+          "protected": false
+        },
+        {
+          "name": "migration/lumo-gitlab-port-20261130",
+          "sha": "de96b9c41b0110db76a7d1fb31acf72bd2df4a0a",
+          "protected": false
+        },
+        {
+          "name": "ops/lumo-kart-cloud-checkpoint-protection-20261020",
+          "sha": "e87bda80bfd9be9dc08ab3cc72ea378829a15ddd",
+          "protected": false
+        },
+        {
+          "name": "qa/sonnenhafen-2003-aerial-flight-captures-20261029",
+          "sha": "54ed3158c05b69a9e921ddb0e8dda40ca34b5705",
+          "protected": false
+        },
+        {
+          "name": "repair/lumo-kart-2027-pickup-continuity-20261030",
+          "sha": "3689307a6392fd5756bc87ba0e36f3bef9df71e3",
+          "protected": false
+        },
+        {
+          "name": "sol/kart-quality-20261026",
+          "sha": "f49a9f5fca2f64700adc786cb8f56efcdd7c6260",
+          "protected": false
+        },
+        {
+          "name": "sol/lumo-1936-unified-integration-2026-10-12",
+          "sha": "82b53fc02b9f2ad7e025433499c4c23f256fe734",
+          "protected": false
+        },
+        {
+          "name": "sol/lumo-1937-kart-quality-2026-10-12",
+          "sha": "ec96515a2e359d21e9591120fc81dfd15116e81e",
+          "protected": false
+        },
+        {
+          "name": "sol/lumo-harbor-pavilions-1939-2026-10-14",
+          "sha": "d8d004141cdd606357aa1348691a39854e3af3c7",
+          "protected": false
+        },
+        {
+          "name": "sol/lumo-kart-fold-games-2026-10-12",
+          "sha": "82b53fc02b9f2ad7e025433499c4c23f256fe734",
+          "protected": false
+        },
+        {
+          "name": "sol/lumo-runtime-crystals-kart-20261021",
+          "sha": "8d9901c0f7e7710f60978bc2acdb0a1fb72170ef",
+          "protected": false
+        }
+      ]
+    },
+    {
+      "project_id": 89650561,
+      "branches": [
+        {
+          "name": "agent/feinschliff",
+          "sha": "ec39c05065dda45648b9c8b885dc222470fc587f",
+          "protected": false
+        },
+        {
+          "name": "agent/garage",
+          "sha": "2ac0d5cfcf065d415f57e07395c73f1a59cb6fdd",
+          "protected": false
+        },
+        {
+          "name": "agent/lauf5",
+          "sha": "e0f0c3d641e79356eeb26012c3284936b1a5d0c9",
+          "protected": false
+        },
+        {
+          "name": "agent/riesengarten",
+          "sha": "11e1ce04595255f30a05cb943906cfbf6cf3901c",
+          "protected": false
+        },
+        {
+          "name": "agent/sternenpost",
+          "sha": "93c86927ba1e3c7da8aaf442ebdb02e20141270c",
+          "protected": false
+        },
+        {
+          "name": "agent/strecken-audit",
+          "sha": "2c65f7bd6d0d8480f4964cf78642e2c53002217e",
+          "protected": false
+        },
+        {
+          "name": "agent/tutor3d",
+          "sha": "cb14c34b2a7c0c4366d797102c7b79e452a0807c",
+          "protected": false
+        },
+        {
+          "name": "asset/lumo-meshy-intake-20261123",
+          "sha": "f137388927588670182ce33fae228cd88e587a4c",
+          "protected": false
+        },
+        {
+          "name": "assist/lumo-kart-support-team-20261104",
+          "sha": "25cf93ca35b89835abdd7d2e57b61f887dbbbd89",
+          "protected": false
+        },
+        {
+          "name": "astra/lumo-animation-quality-2026-10-11",
+          "sha": "853175c634dcb62c325fbd9b272e2ebc791830ad",
+          "protected": false
+        },
+        {
+          "name": "ccr-54af69f2-4uged4",
+          "sha": "47ea7d22468967dfc95b271d90b93d35bbe37927",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/argon-lumo-review-pdf-2026-10-15",
+          "sha": "e430f1a05d0e99918374e73f434fa0344bb6361f",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/fold-kart-controls-2026-10-07",
+          "sha": "0ba0422cb673784a3902024bdf73ea33180340f9",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/godot-launcher-anr-test-recovery-2026-10-16",
+          "sha": "aebfcd7634fc64dbe20b462bcb6e6bffaa2721b4",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-1986-real-scene-quality-regression-2026-10-19",
+          "sha": "63cecf09fa89dd504cc468ebd121b4ec71a0f36c",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-android-adb-resilience-2026-10-16",
+          "sha": "b9ef3350db3687eabc7f5f59f5cd3d7dade37ae1",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-android-real-race-gate-1957-2026-10-16",
+          "sha": "2cac61bf195d04cf6f08da243c7a150407915891",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-asphalt-material-polish-2026-10-16",
+          "sha": "268c9b327a8f81ba08c55e1b4bccd3664ce12f88",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-brake-reverse-2026-10-07",
+          "sha": "a682165691e3bf5b2bce407562dc12cae3ea9aed",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-developer-packs-zip-2026-10-06",
+          "sha": "d47a0de8f9e1bacf7d8c304043b03cfa48cf6e85",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-himmelsinseln-stage2-2026-10-05",
+          "sha": "89325ecf80106a02d4c74a33ccd704e5240ff3d6",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-quality-profile-autoload-fix-2026-10-18",
+          "sha": "85f392bfbc9f9a5e9267a935788340cb62ca0b29",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-rival-feedback-2026-10-07",
+          "sha": "4df4b637e46c20576b9c13f3a46d512e69a72f08",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-video-quality-2026-10-07",
+          "sha": "b79ec387da593f97d078bd02c7629b1316f3ebd0",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/kart-video-visual-grade-2026-10-07",
+          "sha": "06d27c33f2273ecd3d32bb863c62303c7e51ad44",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-1971-bauwelt-originals-runtime-evidence-2026-10-17",
+          "sha": "386f6e2a884351aa70ecf7d86a839e126ff939bb",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-1977-full-race-resume-precision-2026-10-18",
+          "sha": "1c70db1ca937f19744ce50246484c142955552b3",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-2016-gameplay-effects-20261111",
+          "sha": "b4ccf593d7833e8c259ff0f963494b00d245d03d",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-3d-agent-network-20261114",
+          "sha": "3ea8ca80c4a956663dcab7ed6cd992764fa4a112",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-action-stage-20261112",
+          "sha": "1d5c5cb45a323228f627ec529e6ff1ddd86f1c57",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-agent-squad-2026-10-04",
+          "sha": "d1f077f09a16f6c5bf29f5472dd2fed4979b49d5",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-ai-3d-factory-first-slice-2026-10-17",
+          "sha": "59b1154e4c9ffa30c4b6c2938e963ddbdd201320",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-all-games-integration-20261103",
+          "sha": "91b8cdba48d539ba48836bfac5f6b62c0d6cfa41",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-argon-coordinate-audit-2026-10-17",
+          "sha": "10fb679924ab2657cbcdf0084fae2802aac36c5c",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-audio-diagnostic-76980a94",
+          "sha": "b127f30de922749f5b2089f44c0c118727d620c6",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b-sonnenhafen-viaduct-2026-10-17",
+          "sha": "a8f35b33c3b8a8f7bc09bb876b8751244119bfeb",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b1-viaduct-ci-approved-2026-10-17",
+          "sha": "a8f35b33c3b8a8f7bc09bb876b8751244119bfeb",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b2-sonnenhafen-long-course-2026-10-17",
+          "sha": "5c657c2780d3497f412f22a54e9559b332c2cbba",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b3-hero-coast-ci-approved-2026-10-17",
+          "sha": "7bdb7ca91691396399abf3b16f09a54259538df7",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b3-long-coast-hero-scenes-2026-10-17",
+          "sha": "7bdb7ca91691396399abf3b16f09a54259538df7",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b4-road-nearest-kd-2026-10-17",
+          "sha": "93801042a1e140e8cec0525354bc144a28964709",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b5-true-coastal-foam-2026-10-17",
+          "sha": "38b3e4890cc0a4b5f70dfdb7a5d523274aa5d647",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b6-clear-sonnenhafen-road-2026-10-17",
+          "sha": "42b011dc23abffc24a5df2e13171fa5ada22d6eb",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-b6-road-clearance-ci-approved-2026-10-17",
+          "sha": "42b011dc23abffc24a5df2e13171fa5ada22d6eb",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-bauwelt-12-procedural-assets-2026-10-15",
+          "sha": "ba9390429da941af37475aac71bd5d0ee901103f",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-c4-return-recovery-20261114",
+          "sha": "bebf7bba48f09afc834469db0ea3c5541a184f55",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-character-art-20261111",
+          "sha": "0005e5077c4cc67790e302717fd6c689cc8d8d36",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-character-production-2026-10-09",
+          "sha": "d140e5b05cb5afacfe675559b78da4254cb1daed",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-complete-games-2026-10-07",
+          "sha": "329b10cc20f07caf5ee475de6bd61325a0fa2bb2",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-complete-nextgen-20261113",
+          "sha": "dc478230e0819a05f42de2fd59b93abebfb08406",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-creative-effects-20261113",
+          "sha": "bb889bc284082cf23e19b14c3f58d72c51837f0a",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-cartoon-burst-vfx-2026-10-17",
+          "sha": "aff8dd367f271b654d24db28a2a686b9e5acb626",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-first-playable-2026-10-17",
+          "sha": "605f5b5a784f0af41ab80d6a37997475d0c5acac",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-lap-reactive-neon-2026-10-17",
+          "sha": "b70c623d7dfed57e0ff3fbeb7b5812f8f228292d",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-mineral-strata-artpass-2026-10-17",
+          "sha": "25f5453ffc3b6ba03360345c4b0f561cb57c40e4",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-reduced-motion-state-guard-2026-10-18",
+          "sha": "6518a13fb8eb30c81c8a2115d14791cbe7ddd24a",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-road-guidance-2026-10-17",
+          "sha": "25f5453ffc3b6ba03360345c4b0f561cb57c40e4",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-darkride-road-guidance-qa-2026-10-17",
+          "sha": "e1ca954b07ad5c76e9a43e3d4d182b020f19f64d",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-dream-ambience-20261114",
+          "sha": "9d7d1e3c1696fa7485e2079f3d14c5e7acf3ef35",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-dream-garden-source-20261114",
+          "sha": "7062793660c893175168e0e9749495fb0fa1cc0b",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-driver-reactions-20261123",
+          "sha": "a8cbd686b5baa32d0e4e61f0ba90b745ca919ae6",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-face-showroom-2026-10-09",
+          "sha": "b7815d121f5bf6275207514de3edf1f666dd01ff",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-fox-expressive-face-2026-10-09",
+          "sha": "8348496b6f6db32febb0d919aad49b83bad04b5e",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-fox-eye-proportions-2026-10-09",
+          "sha": "6eeea4eab9af7049a640b21aa65c264427d72a6b",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-garage-art-20261111",
+          "sha": "0dad5b8948927a557842a492bf299787e93f3256",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-gate-terrain-flush-detail-2026-10-17",
+          "sha": "a17b06c4719cc94c94bdf97afb3b6862cd049323",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-gemini-visual-implementation-2026-10-15",
+          "sha": "c850e8d6ed3c971f0a303c0f87cd421111fd7769",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-godot-1938-complete-integration-2026-10-12",
+          "sha": "daa775ff6b1c82f24f09fd9234d9cfab5a49f8da",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-godot-1938-emergency-fallback-2026-10-12",
+          "sha": "ec96515a2e359d21e9591120fc81dfd15116e81e",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-graphics-expansion-20261113",
+          "sha": "25e3a1187234860414fa69822e7b301e75880c82",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-kart-adventure-20261114-a839",
+          "sha": "c84926650363c2faab8a83ee592ebd7aa8486a6d",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-kart-bauwelt-integrated-2026-10-15",
+          "sha": "94c95e1d3a7de530744e998a505ce7792eb07fc5",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-kart-home-20261113",
+          "sha": "8d4a4e1ece52fec648c00b16ea4af74e80b9f4c6",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-kart-larger-world-preview-2026-10-15",
+          "sha": "ad6bd8856a9d7d07b965dec46eeadf41d4ed676c",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-kart-modular-parts-20261114",
+          "sha": "e4d6577837663ae165a3b92bff1fb4c4e7e735de",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-learning-wonder-details-20261114",
+          "sha": "dbf181e40895505c9a82bbe99bbae69438f3e827",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-learning-wonder-feedback-20261114",
+          "sha": "f2edd325142b92a534b06518f66eadad3551412b",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-living-village-20261113",
+          "sha": "7c088c521fc6a3d6033040956b2f4aa255caf926",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-magic-gamehub-portals-20261114",
+          "sha": "db635442a5a282056e5b09b8b3f885d0e2c08c0a",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-meshy-batch-manifest-20261123",
+          "sha": "b78f8d71b25f04d85360da9000f7d678bbafcbc4",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-meshy-start-finish-gate-2026-10-17",
+          "sha": "e1b570e098104376f69775fe4ded056bc2f43b3e",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-milestone-a-drive-guards-2026-10-17",
+          "sha": "b8f464d946f73d9b88458bf223f1b83db3975a1a",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-multilevel-road-projection-2026-10-17",
+          "sha": "1b632253ac6e3120a24e621f1438d28a624b1655",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-native-qa-worker-20261114",
+          "sha": "d0b89548cfccfe2e52c5a3cc48e1233d46d837ab",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-nextgen-20261113",
+          "sha": "ada5ed81ad62339f15289da62670c0a4f9f7f2b9",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-nextgen-chat3-3d-20261115",
+          "sha": "d7e6082d5bd8ce205a0927a006019781d503ecf1",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-nextgen-feature-20261114",
+          "sha": "29080ef8cd1a5b385eeeec97976fbefd31280427",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-nextgen-native-blender-integration-20261115",
+          "sha": "b4513ac06be6b56905992aa868d65f7ae1887df3",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-original-fox-jump-20261103",
+          "sha": "bc1f61338fb1e1be3311bf4c229a8fc09487e904",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-pro-agent-fallbacks-2026-10-05",
+          "sha": "c3a65caca95a6ba64d9ef7cb79aef02767b31f22",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-puzzle-menu-20261113",
+          "sha": "ab9237025e5e5a30a168c4d1fbbd0a24a82690b6",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-racing-skill-resonance-gates-2026-10-18",
+          "sha": "e3e0bd94813ef7276c5488a10af6c9acc6a0a3eb",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-railkit-first-track-2026-10-15",
+          "sha": "f8466d25cdbf4d60a06f229e5c2af0413d922590",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-reaction-test-timing-20261123",
+          "sha": "a384b70283b887f79b8a317162f73d34710fbd46",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-sculpted-eye-sockets-2026-10-09",
+          "sha": "ee281622641be6e1b4bd9c5eff902adf0de7dea3",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-sol-portrait-menu-recovery-20261021",
+          "sha": "700baf49828eda693ecce15b415847818b1b56d3",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-sonnenhafen-cinema-rock-material-2026-10-18",
+          "sha": "5b25223163cbb0dee5af3fe503e5e75bd11a9673",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-source-recovery-20261114",
+          "sha": "fb89029c583dddc7fe6a4ec56724c26fbd73f5ca",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-studio-2020-20261114",
+          "sha": "34421df83566dd4773420cc2a225887956459435",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-studio-20261113",
+          "sha": "803e7a626ea6ef0aeeda9c37010e844033d3a8e3",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-sunharbor-art-20261111",
+          "sha": "5ad16154cc2d302b70b269eafca38d175c9d24bb",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-technical-art-20261111",
+          "sha": "e885b145c500da3db979c33b437c0432891be3ad",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-ten-drivers-v2-20261123",
+          "sha": "9fa003c90b191ef8d84cfe3a75ce1e3f6ddd1638",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-ten-playable-drivers-20261123",
+          "sha": "cdcb6e6dc4b7b28537e3b4959c952a899befb7da",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-track-art-pass-20261115",
+          "sha": "ebf5a5c75d43164ea888e29b987ee9b163cdc72c",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-treasure-magic-wisps-20261114",
+          "sha": "1b01b08abd4ff2580125d787a6150e10b2fe47b8",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-village-native-host-20261114",
+          "sha": "5d6078605041cb65710f3ee73930af71b6759940",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-village-release-repairs-20261113",
+          "sha": "027c2535d2d69fc56fc19d8d96490f7de5be9c37",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-visible-driver-reaction-20261123",
+          "sha": "94fbb04aa816f443f932e1215539cb7ee6f4895f",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/lumo-winter-world-20261113",
+          "sha": "a1e083a79018bd416d2af1e6d0eeee8eda397ae6",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/puzzle-3d-core-2026-10-07",
+          "sha": "6606d50419bd6a177b89f57da00819ef0a48c418",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/repair-opus-handoff-2026-10-07",
+          "sha": "9ade252e67309d18b17d3226e33b0034b91f3495",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/sonnenhafen-animated-crane-hoist-2026-10-17",
+          "sha": "81ad31d8396658a3642543f80de8f82302ec78da",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/sonnenhafen-grounding-corrugation-2026-10-17",
+          "sha": "6d475aa4cf5aa0cce187e9704553b72c47fe5237",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/sonnenhafen-lookout-3d-landmarks-2026-10-16",
+          "sha": "41aa76a28565faa21ea93d3d31d74836c38005a9",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/sonnenhafen-water-visual-qa-2026-10-15",
+          "sha": "9d80dfff67782318009222682ac8dc52ee910217",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/sulafat-godot-audio-2026-10-10",
+          "sha": "d434f931e6d78d0e5f9b711a1739d590e37d9146",
+          "protected": false
+        },
+        {
+          "name": "chatgpt/sulafat-safety-on-kart-pin-2026-10-10",
+          "sha": "ec1040c2ab18f2ed207eee6c8490608cbb6a5518",
+          "protected": false
+        },
+        {
+          "name": "checkpoint/lumo-2065-zaun-lokal",
+          "sha": "91c4532bf3fe50c8bba66cae46526a7e4fb3b354",
+          "protected": false
+        },
+        {
+          "name": "checkpoint/lumo-blender-production-20261115-f131",
+          "sha": "0e7be88791bf4ed5d556d535078471e05a02315d",
+          "protected": false
+        },
+        {
+          "name": "checkpoint/lumo-c4-return-independent-20261114-2708",
+          "sha": "556faff3076baa93bcaf33980d11c99077a50d33",
+          "protected": false
+        },
+        {
+          "name": "checkpoint/lumo-dream-minimap-verified-20261114-2708",
+          "sha": "e2d15dbc5f3709306decb139eeb70a1cf30c0b73",
+          "protected": false
+        },
+        {
+          "name": "checkpoint/lumo-graphics-review-20261113",
+          "sha": "72a1330a96795d129cf315eff57d3f02eb5a3c4d",
+          "protected": false
+        },
+        {
+          "name": "checkpoint/lumo-kart-minimap-verified-20261114-2708",
+          "sha": "6ecc560ea16202b935c4f1d32b08b93cda358e02",
+          "protected": false
+        },
+        {
+          "name": "checkpoint/lumo-native-merge-20261114-2708",
+          "sha": "a69f53518b2510873d88f00ff2783d616ab53702",
+          "protected": false
+        },
+        {
+          "name": "checkpoint/lumo-puzzle-connections-20261113",
+          "sha": "993c145304c3e5f8aa947e1c7a949a8ef8685415",
+          "protected": false
+        },
+        {
+          "name": "checkpoint/lumo-treasure-504-visibility-20261114-2708",
+          "sha": "a8e730ee8f9a9943ebd8b2d55544cc63c27af72c",
+          "protected": false
+        },
+        {
+          "name": "checkpoint/lumo-treasure-runtime-evidence-20261114-2708",
+          "sha": "b69c654dd759185a4223b34669ee9acbff698c11",
+          "protected": false
+        },
+        {
+          "name": "checkpoint/team-b-historical-map-evidence-20261123",
+          "sha": "468ea9b91579411236ff88308706f4067319fc4b",
+          "protected": false
+        },
+        {
+          "name": "ci/lumo-native-dual-bootstrap-20261130",
+          "sha": "bfbfdad302079ef0ed7b91c9f86318b75ed81cc0",
+          "protected": false
+        },
+        {
+          "name": "claude/continue-previous-chat-KtY7p",
+          "sha": "a6dfcc0980456a197b40f2d3cade560d6c4aade4",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-2027-menu-flow-20261029",
+          "sha": "db3bf178fdcf8e697e7b4100222adbb4b2e59d14",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-2027-physics-feel-20261029",
+          "sha": "929fa3aa31cc0cb8fb64343bed221cc33b97f608",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-2027-stunt-on-2006-20261106",
+          "sha": "4e0f3ab4514ef032848a7fc4dad0b0e097fd81f6",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-2027-track-kit-20261029",
+          "sha": "dcce2a2df9fe8c128711484f1c1c3b2ceb8ae820",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-finish-cine",
+          "sha": "e5eecd70776a04257ab207b2564000f3cfc905b4",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-integration-2026-10-16",
+          "sha": "ea69d122c7c36d0b4b5ffaab388321ddb0931967",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-landing-landscape-fit-20261022",
+          "sha": "3a3142608f6b150ee251373ba81e6face2eed4b3",
+          "protected": false
+        },
+        {
+          "name": "claude/kart-rival-race-craft-20261022",
+          "sha": "66b280a45f11c0be6e44e49a315be3f56898c1b4",
+          "protected": false
+        },
+        {
+          "name": "claude/lumo-nextgen-combined-20261113",
+          "sha": "76d498662314da8cc9a2e1f1b8f0a6b45ef6fedd",
+          "protected": false
+        },
+        {
+          "name": "claude/sonnenhafen-harbor-crane-2026-10-17",
+          "sha": "3453a43a8bbdcb0495718e1eced2a40837d6e3ab",
+          "protected": false
+        },
+        {
+          "name": "codex/kart-start-light-polish-2026-10-19",
+          "sha": "ffd2955ca9222daf02e6b602b3f213fd9383204a",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-1909-snapshot-backdrop-2026-10-09",
+          "sha": "75e563e32b97865922321c8bcc9f61b6ce32b46c",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-1977-cavern-production-2026-10-18",
+          "sha": "efa1f69b4128a047e6196ee85762447e412db266",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-aaa-safe-visuals-2026-10-10",
+          "sha": "ff67107caf35a8a533a61c348168fbe3949d67a9",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-action-workshop-2026-10-09",
+          "sha": "8542c0bb2bcad46a7ea2aee02775c00ab1325dfa",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-claude-game-entry-2026-10-09",
+          "sha": "f9d2b90608130014d6b5a9f665e6ae8095d8db12",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-cup-finish-regression-2026-10-09",
+          "sha": "f5647f4575b374878aaa02085f83ecb9de960823",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-face-continuation-2026-10-10",
+          "sha": "6b40153126171a5b3193c830855f42c9c597f0a1",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-game-entry-brand-2026-10-09",
+          "sha": "e9ac48b8c18ca2fe4d4f5d8f5e97862c6124a8eb",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-godot-nextgen-audit-20261023",
+          "sha": "494416be105e59401017e30639ed5f5616312143",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-holographic-kart-2026-10-03",
+          "sha": "a369da2dc208fcd9d5451c7007d8b1f9e7bf52a1",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-integrated-runtime-2026-10-08",
+          "sha": "3f9ff57b15e27b373e4baf696c43af3fa0ef9ca0",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-island-cup-2026-10-02",
+          "sha": "3435acd4a1b1265467d58aca7d7d8033e1437e9e",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-kart-fleet-2026-10-08",
+          "sha": "7edbb15d6328a823efe0856d8bc3321de8fbec85",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-kart-premium-menu-2026-10-10",
+          "sha": "026571b914654fe699e6a805eec20144fd3b1def",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-kart-reference-final-2026-10-10",
+          "sha": "81a1306e73ce891cf004f2a5b3308fce83840868",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-kart-sunharbor-2026-10-02",
+          "sha": "55a35b84aeb0eef737f0f9b5a37415cf9a181dfc",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-lap-session-recovery-2026-10-09",
+          "sha": "3f9ff57b15e27b373e4baf696c43af3fa0ef9ca0",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-modal-fixture-state-2026-10-08",
+          "sha": "35cc13765e88aa47285a4c081a4e6144d37c8d51",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-modal-touch-2026-10-08",
+          "sha": "6873c0723d6e6c0587cdf06d990cb6c49502a33a",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-modal-viewport-repair-2026-10-09",
+          "sha": "9eb0979b5492ff8565d952aca8c5c6a15fbb7715",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-race-continuity-2026-10-08",
+          "sha": "649e7dc7e90ad3affe94721012d39140522e717e",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-reference-design-2026-10-08",
+          "sha": "b6889d1ec767ec008acf5ee93bd73637653cf73d",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-unified-kart-2026-10-03",
+          "sha": "36ec0171110c026c368db724d9c8dfdc1dc723d3",
+          "protected": false
+        },
+        {
+          "name": "codex/lumo-visual-fidelity-2026-10-08",
+          "sha": "7ded3f51cffc265e790d4f1a4c2e91e6d38407eb",
+          "protected": false
+        },
+        {
+          "name": "codex/opus-vehicle-regression-fix",
+          "sha": "6803426876b6f40f3171c63a51dd2c69237e6720",
+          "protected": false
+        },
+        {
+          "name": "codex/sonnenhafen-tactile-cinema-2026-10-18",
+          "sha": "20652880eda687c67cfa72301dad5a173b1fe6c5",
+          "protected": false
+        },
+        {
+          "name": "codex/track-reference-import-2026-10-05",
+          "sha": "7351f1756e1910389450e041185b846823a97e92",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-character-animation-2026-10-10",
+          "sha": "b056d5349c5d111a4c9ca41710681b87585f2d62",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-kart-aaa-2026-10-10",
+          "sha": "f672e02cf1101f3366b6d506fa7d7b77bb535b42",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-kart-animation-integration-2026-10-10",
+          "sha": "b840e7e54a961f162d209f01679bb9e8af77fcf6",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-kart-production-menu-2026-10-10",
+          "sha": "2eab464b0bec37163424965bc5fc309b1a434ced",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-kart-real-loading-2026-10-11",
+          "sha": "6063f56fd4ff13afef61509f52d1d4fdab012654",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-kart-stage2-fixture-cleanup-2026-10-11",
+          "sha": "7cb03702d98578faa77f13ab02daf392af051dad",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-next-level-menu-2026-10-11",
+          "sha": "3d377f149c8193e245b9be0ddd977e70fc97d890",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-rival-reference-2026-10-10",
+          "sha": "daaf78bf919d204d46f26ac56c63b382ec1292e3",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-sulafat-reference-2026-10-10",
+          "sha": "e37674692c047c41a6fb1485e499be1ed0c0f758",
+          "protected": false
+        },
+        {
+          "name": "computer/lumo-visual-foundation-2026-10-10",
+          "sha": "087673303358fccf49f39cb5d4714402aaaf4aff",
+          "protected": false
+        },
+        {
+          "name": "copilot/lumo-kart-upload-streckenpakete",
+          "sha": "edc47b61427b931533ffa8b717809740a3165fac",
+          "protected": false
+        },
+        {
+          "name": "delivery/lumo-2051-completion",
+          "sha": "12773950bed80cb37c8fa9390f6de473e27661b6",
+          "protected": false
+        },
+        {
+          "name": "delivery/lumo-2052-run-course-start",
+          "sha": "096f9b02233ec410905ad1e3ffec144b3207f5ca",
+          "protected": false
+        },
+        {
+          "name": "delivery/lumo-schach-2048-20261118",
+          "sha": "4db43829a0a4227cd187cdfa794e527be94b2f45",
+          "protected": false
+        },
+        {
+          "name": "design/lumo-kart-premium-ui-implementation-20261020",
+          "sha": "8d9798eff10923ea677c0e2dbcc591d13f041ce9",
+          "protected": false
+        },
+        {
+          "name": "design/lumo-kart-ui-brief-20261020",
+          "sha": "322a176a0f1c182363dc6dd8d5fab5df6e26b5f4",
+          "protected": false
+        },
+        {
+          "name": "design/sonnenhafen-physical-flight-and-ramp-20261103",
+          "sha": "16cdda07663069db80b7133788a9cf915d3f71aa",
+          "protected": false
+        },
+        {
+          "name": "design/sonnenhafen-precision-flight-road-20261103",
+          "sha": "ec61db3c6ae8715f745427a6231d014794c73c35",
+          "protected": false
+        },
+        {
+          "name": "diag/lumo-visual-evidence-20261129",
+          "sha": "9bd534bff408f6c6489af098010625aa6a4ad5b2",
+          "protected": false
+        },
+        {
+          "name": "diag/r03-comet-clearance-20261129",
+          "sha": "951917e4781469aee06575fe752b8a26236669a9",
+          "protected": false
+        },
+        {
+          "name": "evidence/lumo-current-c4-kart-20261114",
+          "sha": "17f3a07d62b1fe1311f796c79578f1993489b6d8",
+          "protected": false
+        },
+        {
+          "name": "evidence/lumo-discovery-afc0df9-20261114",
+          "sha": "8b32b12879dd85e14f6e7e3c26d0c2a6de4051f6",
+          "protected": false
+        },
+        {
+          "name": "evidence/lumo-discovery-originals-20261114",
+          "sha": "e4fa9bc338f1dee29ec8706c7ddf624fddd35c22",
+          "protected": false
+        },
+        {
+          "name": "evidence/lumo-e9a9-warnings-callgraph-909ddb52fe7b",
+          "sha": "bca73b31e277be2a4797594b495ce8130b914f65",
+          "protected": false
+        },
+        {
+          "name": "evidence/lumo-garage-scroll-909ddb52fe7b",
+          "sha": "cb17c81c7bff93c7f165b10966a818cac5db5c07",
+          "protected": false
+        },
+        {
+          "name": "evidence/lumo-host-6b-native-originals-20261114",
+          "sha": "e46b0aeedc45fdc3999ee29ea7a8c385002586da",
+          "protected": false
+        },
+        {
+          "name": "evidence/lumo-hub-original-20261114",
+          "sha": "02192998d8b2ee0e61cad12b52dd1cc3c746c3c5",
+          "protected": false
+        },
+        {
+          "name": "evidence/lumo-native-847-discovery-originals-20261114",
+          "sha": "1a96e90bcbd927e458ccc2c2626d2e4b979a429e",
+          "protected": false
+        },
+        {
+          "name": "evidence/lumo-native-847-pr-originals-20261114",
+          "sha": "2b8628c99620c095a9b06b7543d70f1921fa3b58",
+          "protected": false
+        },
+        {
+          "name": "evidence/lumo-native-e9a9-ci-20261114",
+          "sha": "935a4d8f764d993d384e21a9e2937572415028db",
+          "protected": false
+        },
+        {
+          "name": "evidence/lumo-native-host-1e22-43596913210",
+          "sha": "66a3700f1b51561a355b7a57ff994e5c0454bc1b",
+          "protected": false
+        },
+        {
+          "name": "evidence/lumo-native-upstream-057-20261114",
+          "sha": "b4b3d7ee04ceeadee403fa4b599b711ead8fc07d",
+          "protected": false
+        },
+        {
+          "name": "fable/lumo-holos-und-strecken-20261119",
+          "sha": "25fc4ff1f43c0adeb2c56b67ad4a9611922aac8a",
+          "protected": false
+        },
+        {
+          "name": "feat/lumo-65bone-grounded-walk-20261103",
+          "sha": "8e742ad49ca35aea70cbe810efb58d9f98b70e6d",
+          "protected": false
+        },
+        {
+          "name": "feat/sonnenhafen-long-flight-20261028",
+          "sha": "6b4f8a2a6c274007c87f7ff80290778721e86f93",
+          "protected": false
+        },
+        {
+          "name": "feat/sonnenhafen-physics-ramp-mainline-loop-20261103",
+          "sha": "820742f4d2652ecd08f0addc1710381e8975214b",
+          "protected": false
+        },
+        {
+          "name": "feat/sonnenhafen-water-lava-cave-20261028",
+          "sha": "db305c1e60d65ca9f59d24088fcc7352d625bc4c",
+          "protected": false
+        },
+        {
+          "name": "feature/apex-tiefenrausch-20261129",
+          "sha": "7f6c33517f842bb45875c7f04bf6cbf0a6208744",
+          "protected": false
+        },
+        {
+          "name": "feature/apex-tiefenrausch-qa-20261129",
+          "sha": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
+          "protected": false
+        },
+        {
+          "name": "feature/apex-tiefenrausch-recovery-20261129",
+          "sha": "f0fa063711284ba709ff74dec136e5a7e54cd087",
+          "protected": false
+        },
+        {
+          "name": "feature/intelligence-2082-world-kart-20261125",
+          "sha": "62108c0355f860ab9a0a020ecb5f3f941f1032e9",
+          "protected": false
+        },
+        {
+          "name": "feature/kart-bay-rig-20261129",
+          "sha": "87006e79ca424535ac157fcc7405012165a0dc71",
+          "protected": false
+        },
+        {
+          "name": "feature/kart-file-review-20261129",
+          "sha": "fa2241728b6801bbb0f9eaf6501b32175de985de",
+          "protected": false
+        },
+        {
+          "name": "feature/kart-image-review-20261129",
+          "sha": "9c0656b9daadf6b5dcdc763b84eb98479c215218",
+          "protected": false
+        },
+        {
+          "name": "feature/kart-light-rig-20261129",
+          "sha": "24c3de54ff8af1633d3604ff9a853267a068ccc4",
+          "protected": false
+        },
+        {
+          "name": "feature/logic-world-20261123",
+          "sha": "4afe0db2725bb99e8f0ef3072de1187a11e41cc7",
+          "protected": false
+        },
+        {
+          "name": "feature/lumo-character-propagation-20261123",
+          "sha": "78f02c2a47242e6955e7071b912f6e379dbb7c3e",
+          "protected": false
+        },
+        {
+          "name": "feature/lumo-child-guided-bauwelt-20261116",
+          "sha": "d4608af570f7f55c819f004a57f79d7152faf9a2",
+          "protected": false
+        },
+        {
+          "name": "feature/lumo-jungle-emerald-3600-20261115-a298",
+          "sha": "36a2a240d3f21b3943ab123b30408735fb7b9298",
+          "protected": false
+        },
+        {
+          "name": "feature/lumo-nextgen-conversation-20261115-403a",
+          "sha": "d38967f6d39bc20188afe525b0af122d80634029",
+          "protected": false
+        },
+        {
+          "name": "feature/lumo-nextgen-fox-20261115",
+          "sha": "8fde4acd14514873c1d9ed26bd14d92a549bb8fd",
+          "protected": false
+        },
+        {
+          "name": "feature/lumo-nextgen-voice-godot-bridge-20261115",
+          "sha": "6a322439018e668e0795135bc77eee1bc05772c1",
+          "protected": false
+        },
+        {
+          "name": "feature/lumo-unified-open-world-20261123",
+          "sha": "d825219f6021dd55b849210c034407da1814c894",
+          "protected": false
+        },
+        {
+          "name": "feature/lumo-volcano-landscape-pilot-20261115",
+          "sha": "17cba48ff81964e8bf024df85951cd1fb5517c04",
+          "protected": false
+        },
+        {
+          "name": "feature/world-quest-integrity-20261124",
+          "sha": "e0f70a3afa134df895989fbab132470419f70341",
+          "protected": false
+        },
+        {
+          "name": "fix/intelligence-2082-table-tempo-20261125",
+          "sha": "62108c0355f860ab9a0a020ecb5f3f941f1032e9",
+          "protected": false
+        },
+        {
+          "name": "fix/kart-distinct-engine-audio-20261129",
+          "sha": "6c500991b13e0da993d1d496102a9cf1e46aeb92",
+          "protected": false
+        },
+        {
+          "name": "fix/lumo-2034-3d-english-animals-20261116",
+          "sha": "49277f1b01f93fafdd46e516fd187079ca145040",
+          "protected": false
+        },
+        {
+          "name": "fix/lumo-2077-driver-lod-qa-20261124",
+          "sha": "5de8f57e6790296d92ad3efdb081ae94a852a2c1",
+          "protected": false
+        },
+        {
+          "name": "fix/lumo-kart-chevrons-tail-clearance-20261115",
+          "sha": "17cba48ff81964e8bf024df85951cd1fb5517c04",
+          "protected": false
+        },
+        {
+          "name": "fix/lumo-learning-button-state-contrast-20261116",
+          "sha": "4eeafe49e632e56dd7f517804f09032ab0be0fe5",
+          "protected": false
+        },
+        {
+          "name": "fix/lumo-loop-camera-effects-20261113",
+          "sha": "bd4f59caf767f45dbca288ad5d8b90011e061f2d",
+          "protected": false
+        },
+        {
+          "name": "fix/lumo-native-android-capabilities-20261115",
+          "sha": "678cb38fea3a83a7f5841e71fba9bb2f3bfa2eef",
+          "protected": false
+        },
+        {
+          "name": "fix/lumo-playready-hub-20261117",
+          "sha": "6a26a15852b4a2f556d93c6d7204cdb9781fa2bf",
+          "protected": false
+        },
+        {
+          "name": "fix/lumo-world-gait-20261123",
+          "sha": "82d251ae7d93474fe18a46b95230b0d8e820f94f",
+          "protected": false
+        },
+        {
+          "name": "fix/world-kart-save-20261124",
+          "sha": "6e25e43d4b1c6a035c8bb2c3a45982b0f9ce46ae",
+          "protected": false
+        },
+        {
+          "name": "gh-pages",
+          "sha": "55519a46f1eeeb9aa25421460c13cfa0f0063789",
+          "protected": false
+        },
+        {
+          "name": "governance/source-standard-20261130",
+          "sha": "781f9b04c99b0f273967bb8e0f0011a3c6949e47",
+          "protected": false
+        },
+        {
+          "name": "grok/lumo-bauplan",
+          "sha": "c2e5161d099a2107f8cd4964dc8a873f5284c05c",
+          "protected": false
+        },
+        {
+          "name": "grok/lumo-gait-cycle2",
+          "sha": "372937e6a48fd87358378df396f4000f236954eb",
+          "protected": false
+        },
+        {
+          "name": "grok/lumo-open-world-20261124",
+          "sha": "27bce1719ed52ba35b89ec6fa2d395e013963778",
+          "protected": false
+        },
+        {
+          "name": "grok/lumo-renderkit-cycle3",
+          "sha": "3af44ad2f708faa304cb9795b740e27e0c1c648b",
+          "protected": false
+        },
+        {
+          "name": "grok/lumo-world-kart-20261124",
+          "sha": "6c8371aa46ac2cb30113a5bc25b80f557e5cba92",
+          "protected": false
+        },
+        {
+          "name": "grok/sonnenhafen-jump-cycle1",
+          "sha": "1300b0097beff18188109f195b7d743853085306",
+          "protected": false
+        },
+        {
+          "name": "grok/welten-optik-cycle1",
+          "sha": "e9d84e79cb4591d825020a423502f9c2487605a2",
+          "protected": false
+        },
+        {
+          "name": "handoff/jungle-emerald-assets-20261115-1a6e",
+          "sha": "1cda08a93ebff258459ac229c630e0d5db4c46ea",
+          "protected": false
+        },
+        {
+          "name": "integration/astra-kart-landing-on-verified-gameplay-20261021",
+          "sha": "928fed3c7f0b39357e0f06463ce13c8d5677d6e1",
+          "protected": false
+        },
+        {
+          "name": "integration/godot-2081-20261124",
+          "sha": "c814e35249e4038f903d1fca3e19bb4751040a43",
+          "protected": false
+        },
+        {
+          "name": "integration/intelligence-2083-20261126",
+          "sha": "94477ade6339133bb15125d719b50af80d615ea0",
+          "protected": false
+        },
+        {
+          "name": "integration/kart-action-20261123",
+          "sha": "89709dc52b160359cb7a925fe89124cf07087094",
+          "protected": false
+        },
+        {
+          "name": "integration/kart-verified-gameplay-base-20261021",
+          "sha": "63cecf09fa89dd504cc468ebd121b4ec71a0f36c",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-1999-pinned-godot-20261028",
+          "sha": "4d0fd40fdf188be6ca86057596c7b51f41701fa3",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-2006-native-20261103",
+          "sha": "a81ddf12d594cc252caef7503162e89c6b26e1c7",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-2023-native-complete-20261115",
+          "sha": "d38967f6d39bc20188afe525b0af122d80634029",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-2031-nextgen-jungle-20261116",
+          "sha": "ecdd7f1370d7dbb405cc86cd1783f3985d61730c",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-2032-workshop-contrast-20261116",
+          "sha": "f07b007c2c0169ceeba75349420a47493a63569e",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-2034-allworkshop-jungle-bauwelt-20261116",
+          "sha": "12fa885bd8d9573b0c90ba9ea83d3c6b912c6668",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-2034-workshop-bauwelt-neon-20261116",
+          "sha": "bceaa1138915a1fe0591820c43339c3b63702771",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-2056-finish-20261119",
+          "sha": "7864517068102f44df396a3a96f94dd7bea7d369",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-2057-run-replay-20261120",
+          "sha": "2f1f75eefc85d00e1e2df03b03259c74e29a1a23",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-2075-godot-base",
+          "sha": "8e447e08626fc30e9aac2c9703c5639502c273ff",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-brake-material-20261130",
+          "sha": "d54b6bb4ffe796032ebcb5b7be4f1ff454c2893f",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-c4-connections-20261114",
+          "sha": "f052c2795b765265dbb6f5c27b9e92b557d39a39",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-combined-art-2023-f131",
+          "sha": "a69cb761edf6450b21079968dd417d54c51b9ef8",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-complete-20261122",
+          "sha": "29ac19f8984b510e5add531f15e555a98c72bed4",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-complete-native-20261114-7a1",
+          "sha": "9f8341494ea316c9e36ed6722915ab34b22e67bd",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-completeness-2094-20261126",
+          "sha": "558180687624105ad778d031be33f72334aa5ae0",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-connections-20261113",
+          "sha": "993c145304c3e5f8aa947e1c7a949a8ef8685415",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-discovery-bd-20261114",
+          "sha": "baf148b03a7a32c6ad9f737d731f900eb9113ea1",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-discovery-connections-20261114",
+          "sha": "a7bb5815009ea4ae9b8842026f4f3761ae99c98b",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-discovery-final-20261114",
+          "sha": "7d53f29e68269c21d1d5a66bdf3d488f8e886970",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-dream-connections-20261114",
+          "sha": "bd0712259bb64908a5649ee1999638826c9eb597",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-dream-paradise-20261114",
+          "sha": "bf279e4f7e90b018fbf042c1b977bb85c2b4ad0f",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-final-release-20261126",
+          "sha": "d560fd5cb9446d433aa23c5c5e1e39eb48ef0a17",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-fleet-audio-20261129",
+          "sha": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-four-chat-zero-20261129",
+          "sha": "37774696643024204770224b3216c0363b02060a",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-hub-original-20261114",
+          "sha": "71a4c1e2304b52005950b12490d070c286c45438",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-kart-2000-sonnenhafen-flight-cave-20261028",
+          "sha": "adcce3093caa42bf3da47262f70bdf03cdefa347",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-kart-complete-2076",
+          "sha": "10a0e1177e18db17b2479c55baaf980cb3a9a2db",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-kart-final-2077",
+          "sha": "5de8f57e6790296d92ad3efdb081ae94a852a2c1",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-kart-material-20261114",
+          "sha": "822cd6692870de4a6a83e5f6907a6d3d2e448e76",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-kart-opus-tracks-2026-10-05",
+          "sha": "7b041dd57c097873e158e6b5616c4b3d6417227a",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-learning-generation-20261115-ea41",
+          "sha": "d38967f6d39bc20188afe525b0af122d80634029",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-learning-nextgen-20261115",
+          "sha": "561f751b9e450e409c28ce149ed4cbc729548a00",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-learning-tangents-20261127",
+          "sha": "76e9da9c572ddfdb050a7e5f7da3479cf8086515",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-live-base-reconciled-20261114",
+          "sha": "454e81229b0193cba75844e9985a53deb2ce5c91",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-live-c4-recovery-20261114",
+          "sha": "1f12bc894bfeae1c8595dbd8782964be0a797dd7",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-live-connections-20261114",
+          "sha": "84789d0c2c6fb4b6ecd2897ce1951b89f958b604",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-live-dream-minimap-union-20261114",
+          "sha": "668d00ced33a725912a9e23dc231698b74dcd06d",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-live-runtime-20261114",
+          "sha": "1d7d7a4461f5b49a634a94b6beb7674b83a1b914",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-live-treasure-wisps-20261114",
+          "sha": "8db41cd0b8a05c20b1861ff279ff603e81c1b8ea",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-magic-studio-2020-20261114",
+          "sha": "c6bb8921964ff3dc50c31f0b2b9f7273383681fc",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-native-village-discovery-union-20261114",
+          "sha": "fe861bd09296ef0051887dc21f48ca38215fc76b",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-next-authorities-20261114",
+          "sha": "f9d9772bb932d7ee8702eeb5bca6d98c286f3b98",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-next-packaging-20261114",
+          "sha": "2281d990fb584db6f2cf786da8fec3badc2d9585",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-nextgen-learning-20261115",
+          "sha": "9d6ef1d704a0e54098a8f8f0818f36deae0e3789",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-playready-20261117",
+          "sha": "bb4788803180544525b6f23540a134016a1399a8",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-reviewed-delta-20261115-58e0",
+          "sha": "d38967f6d39bc20188afe525b0af122d80634029",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-safe-area-20261113",
+          "sha": "17f5b9d4a14c70050d4a125a8bd6bd8c68ee7845",
+          "protected": false
+        },
+        {
+          "name": "integration/lumo-world-meshy-recovery-20261126",
+          "sha": "f6ab7b8e68cfc4502329b7d124b26712d83111e9",
+          "protected": false
+        },
+        {
+          "name": "integration/sonnenhafen-2027-stunts-20261030",
+          "sha": "890fac6c478abec4e3062912a511ec9fa3a81a99",
+          "protected": false
+        },
+        {
+          "name": "lumo-2013/bauwelt-20261110",
+          "sha": "fe493ea1d9e44e20ca87fbd3ffbae3bb1f658878",
+          "protected": false
+        },
+        {
+          "name": "lumo-2013/bauwelt-sandbox-20261110",
+          "sha": "b5da336b2a0e24c5e0af102f32b9d566591a5c83",
+          "protected": false
+        },
+        {
+          "name": "lumo-2013/creative-godot-20261110",
+          "sha": "74fa4d1631a2903f61bb112e5ba6a6399be64612",
+          "protected": false
+        },
+        {
+          "name": "lumo-2013/creative-repair-20261110",
+          "sha": "7de43014f7a8983ac79aa1d9ba85a152fec4b79b",
+          "protected": false
+        },
+        {
+          "name": "lumo-2013/guard-ci-20261110",
+          "sha": "0f74baed12fdc520b507ff60d426f5c20b3e3790",
+          "protected": false
+        },
+        {
+          "name": "lumo-2013/guard-flakes-20261110",
+          "sha": "3968a1cf42def7666ea469b06f62523ab758bdd1",
+          "protected": false
+        },
+        {
+          "name": "lumo-2013/integration-20261110",
+          "sha": "47bef06db45d61d50ecd06d0b0cd0a69b9a25917",
+          "protected": false
+        },
+        {
+          "name": "lumo-2013/integration-repair-20261110",
+          "sha": "b4095eea9d16e1bbae776bd3402d650fae8a69f5",
+          "protected": false
+        },
+        {
+          "name": "lumo-2013/jump-20261110",
+          "sha": "74f358d639f66f8419f45edad2da667a5d54cc84",
+          "protected": false
+        },
+        {
+          "name": "lumo-2013/kart-menu-20261110",
+          "sha": "9b150498503c2628d025674a2329557450793f1a",
+          "protected": false
+        },
+        {
+          "name": "lumo-2013/puzzle-20261110",
+          "sha": "284925e979c070fc495bd6529f2635e4d5ac2d4c",
+          "protected": false
+        },
+        {
+          "name": "lumo-2014/integration-20261110",
+          "sha": "207bfbc5377c0f3e8be800854c83ddf2110ac3f6",
+          "protected": false
+        },
+        {
+          "name": "lumo-2014/kart-ai-20261110",
+          "sha": "9f18b9477a488f818c640d3c1790bb9cac913aa8",
+          "protected": false
+        },
+        {
+          "name": "lumo-2014/kart-geometry-20261110",
+          "sha": "a632ee9d415cfff8d3c5d6d76c0aa9cf6b09fb3d",
+          "protected": false
+        },
+        {
+          "name": "lumo-2040/bauwelt-20261117",
+          "sha": "e47f05a1462660316038dd3002b864956a93f842",
+          "protected": false
+        },
+        {
+          "name": "lumo-2040/kart-20261117",
+          "sha": "f9574669349147eaac40a5f83d999e95d010a4ac",
+          "protected": false
+        },
+        {
+          "name": "lumo-2040/kreativ-20261117",
+          "sha": "27265b13b85c5f624c4cde76793c8ec0155a7e72",
+          "protected": false
+        },
+        {
+          "name": "lumo-2040/memory-godot-20261117",
+          "sha": "e10b74fa85f6caaef2c2f404d34836f204cff34b",
+          "protected": false
+        },
+        {
+          "name": "lumo-2040/tutor-godot-20261117",
+          "sha": "24bcb486be920529d77f058f9ccbab1c5d8f596c",
+          "protected": false
+        },
+        {
+          "name": "lumo-abschluss/integration-20261124",
+          "sha": "6ca95867737b13fd5115e8f2680eb0a682e1fd4d",
+          "protected": false
+        },
+        {
+          "name": "lumo-kart/gameplay-items-20261117",
+          "sha": "17b63b4fdf12f89aefe18c1f2582007093fd709e",
+          "protected": false
+        },
+        {
+          "name": "lumo-kart/menu-strecken-20261117",
+          "sha": "b5956d3388d1237ac16cb54878f5b6ebc2645ba3",
+          "protected": false
+        },
+        {
+          "name": "lumo-next/design-worlds-20261110",
+          "sha": "bff06fbe02705458c4999ec6ef5f94646c33c9bd",
+          "protected": false
+        },
+        {
+          "name": "lumo-next/eleven-tracks-20261110",
+          "sha": "e46262c7876c377d649d21439ba644f1df033a43",
+          "protected": false
+        },
+        {
+          "name": "lumo-next/eleven-tracks-handoff-20261110",
+          "sha": "f85a3d195fc796b3fd2cdbf0bc91c8313206010e",
+          "protected": false
+        },
+        {
+          "name": "lumo-next/game-identity-2013-20261110",
+          "sha": "568b0df09dff233df3fc2de837590d2fdf452fca",
+          "protected": false
+        },
+        {
+          "name": "lumo-next/godot-integration-20261110",
+          "sha": "9947346ecc526512904adecec1815312020beb62",
+          "protected": false
+        },
+        {
+          "name": "lumo-next/kart-integration-20261110",
+          "sha": "8c1bf1ddcdc9a2c311c87ad49326bbf4c1af0aa5",
+          "protected": false
+        },
+        {
+          "name": "lumo-nullpunkt/integration-20261117",
+          "sha": "ebd3401c45f62bff4981eb03bdd0ef328b83ef61",
+          "protected": false
+        },
+        {
+          "name": "main",
+          "sha": "aebfcd7634fc64dbe20b462bcb6e6bffaa2721b4",
+          "protected": true
+        },
+        {
+          "name": "migration/import-verification-20261130",
+          "sha": "143ab4be265c4a22b0be5d0fcedc7de276f0ea9e",
+          "protected": false
+        },
+        {
+          "name": "ops/lumo-kart-cloud-checkpoint-protection-20261020",
+          "sha": "e87bda80bfd9be9dc08ab3cc72ea378829a15ddd",
+          "protected": false
+        },
+        {
+          "name": "opus/agent-b1-fix",
+          "sha": "ed890cd9ba261171fc100c78ee8a16a46487d8f9",
+          "protected": false
+        },
+        {
+          "name": "opus/agent-b1-strecken",
+          "sha": "2f26ad4110f9eb86eb48036cd0765ae142ed4539",
+          "protected": false
+        },
+        {
+          "name": "opus/agent-b2-figuren",
+          "sha": "6f2e3e6f731f556ade5dbc48a2024cb3c2b6274c",
+          "protected": false
+        },
+        {
+          "name": "opus/agent-b2-figuren-wip",
+          "sha": "8b633373fdc84bf550faa2436179a74e4d98dbfd",
+          "protected": false
+        },
+        {
+          "name": "opus/agent-b3-fahrspass",
+          "sha": "53f89a2f01d5f9bb0239e2d34ed9545b895a29f8",
+          "protected": false
+        },
+        {
+          "name": "opus/agent-b3-fahrspass-wip",
+          "sha": "6c964dca1e4ad6d94a7f5ca25245748afa01b07f",
+          "protected": false
+        },
+        {
+          "name": "opus/agent-b3-spiele",
+          "sha": "d2b26e829167a508d8d12b0d73300b11769877e9",
+          "protected": false
+        },
+        {
+          "name": "opus/agent-c12-welt",
+          "sha": "07e6c7e7617375969c99a1d5fd949033afb7e3cb",
+          "protected": false
+        },
+        {
+          "name": "opus/lumo-intelligence-2-0-20261126",
+          "sha": "dedc588cd0862069fe22863f671877042aa7c53c",
+          "protected": false
+        },
+        {
+          "name": "production/console-quality-20261126",
+          "sha": "46215a8928c3c95aa3260f25ced12c9ef6cc2062",
+          "protected": false
+        },
+        {
+          "name": "qa/lumo-2082-table-motion-20261125",
+          "sha": "e90b3caf914066386505cc5d78ef9f7c9fcc658c",
+          "protected": false
+        },
+        {
+          "name": "qa/sonnenhafen-2003-aerial-flight-captures-20261029",
+          "sha": "54ed3158c05b69a9e921ddb0e8dda40ca34b5705",
+          "protected": false
+        },
+        {
+          "name": "refresh/lumo-nextgen-20261129",
+          "sha": "f53f28ce772521a67fe707e29136048897a696e9",
+          "protected": false
+        },
+        {
+          "name": "repair/lumo-device-bugs-2078",
+          "sha": "c3f459eca88f659da1a9e4af1c990c804e715528",
+          "protected": false
+        },
+        {
+          "name": "repair/lumo-kart-2027-pickup-continuity-20261030",
+          "sha": "3689307a6392fd5756bc87ba0e36f3bef9df71e3",
+          "protected": false
+        },
+        {
+          "name": "repair/lumo-learning-workshop-3d-20261116",
+          "sha": "1ade09d40b7788bd513d1f30c82fda7dcb316267",
+          "protected": false
+        },
+        {
+          "name": "repair/lumo-native-2020-apk-20261114",
+          "sha": "905b83a87d56ee12da7e2eec28551d2df9643f54",
+          "protected": false
+        },
+        {
+          "name": "repair/lumo-native-complete-portals-20261114",
+          "sha": "ec1fb3c3236bde8db1faac2cb3531a7d5e772fe0",
+          "protected": false
+        },
+        {
+          "name": "repair/lumo-native-discovery-gate-20261114",
+          "sha": "84789d0c2c6fb4b6ecd2897ce1951b89f958b604",
+          "protected": false
+        },
+        {
+          "name": "repair/lumo-quiz-run-kart-20261119",
+          "sha": "1c9211e5d016eaa9964c207cf1a3f30bf2829d2a",
+          "protected": false
+        },
+        {
+          "name": "repair/lumo-village-live-completion-20261114",
+          "sha": "2cea87a45a10c92cf46e752b759452925bc2f2ea",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-driver-authoring-r02-20261129",
+          "sha": "df1ba481b298169b84b33748a157dc068e1c6f28",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-apex-settlements-20261129",
+          "sha": "3f087817d5c30974dcc2a6a787823b59d974963f",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-bay-runtime-20261129",
+          "sha": "9e964b347c203b7d14d9a6f31277f94adc29b5e2",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-cavern-enclosure-20261129",
+          "sha": "90bc2f92a9b6ba174f78497399cf4279ee381661",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-comet-local-20261129",
+          "sha": "e0a58ba17280191e61200da2a5bbff1ba3616123",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-import-budgets-20261129",
+          "sha": "dee508edc8798b39dd61e68742e6cdde2dffc910",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-integration-gates-20261129",
+          "sha": "0eb7ebda7e499f4fc2d7e9f7a2783968cd25b4c6",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-local-candidate-20261129",
+          "sha": "0648f414ea09ab36f0c028231a1edee4a6698cf2",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-mine-curvature-20261129",
+          "sha": "1c682d59b268ad5b360b7e86b72d8b387ce33bee",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-mine-r3-20261129",
+          "sha": "81b2e07b358907cdc49e6b7c10e982d9545bcc76",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-race-lifetime-20261129",
+          "sha": "9dfded2a97569be258bfdf946ec100962582d8bc",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-resonance-sync-20261129",
+          "sha": "1e37ec190398482699216819de351a5bbeadb3ed",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-speed-meter-20261129",
+          "sha": "91fc5c5697309158212daceda85c8969fed6edc4",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-water-drift-20261129",
+          "sha": "47754d83b1c731b78614357e32c1d329ff140a2b",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-water-finish-20261129",
+          "sha": "8e5908a5a4e52c62f466f47cac45026608def410",
+          "protected": false
+        },
+        {
+          "name": "review/lumo-kart-winter-visibility-20261129",
+          "sha": "a21726da4c700246e2f03f6fd7c17433e551de0f",
+          "protected": false
+        },
+        {
+          "name": "reviewbase/lumo-2023-native-d38967-20261115",
+          "sha": "d38967f6d39bc20188afe525b0af122d80634029",
+          "protected": false
+        },
+        {
+          "name": "sol/kart-quality-20261026",
+          "sha": "f49a9f5fca2f64700adc786cb8f56efcdd7c6260",
+          "protected": false
+        },
+        {
+          "name": "sol/lumo-1936-unified-integration-2026-10-12",
+          "sha": "82b53fc02b9f2ad7e025433499c4c23f256fe734",
+          "protected": false
+        },
+        {
+          "name": "sol/lumo-1937-kart-quality-2026-10-12",
+          "sha": "ec96515a2e359d21e9591120fc81dfd15116e81e",
+          "protected": false
+        },
+        {
+          "name": "sol/lumo-harbor-pavilions-1939-2026-10-14",
+          "sha": "d8d004141cdd606357aa1348691a39854e3af3c7",
+          "protected": false
+        },
+        {
+          "name": "sol/lumo-kart-fold-games-2026-10-12",
+          "sha": "82b53fc02b9f2ad7e025433499c4c23f256fe734",
+          "protected": false
+        },
+        {
+          "name": "sol/lumo-runtime-crystals-kart-20261021",
+          "sha": "8d9901c0f7e7710f60978bc2acdb0a1fb72170ef",
+          "protected": false
+        },
+        {
+          "name": "support/logic-world-team-b-20261123",
+          "sha": "388e3ca1563102fa60a0de031e04d722791dff7e",
+          "protected": false
+        },
+        {
+          "name": "support/lumo-nextgen-native-ci-contract-fixes-20261115",
+          "sha": "ec702dad29def7ea3db6f62f2ead7b8ca6bca2bb",
+          "protected": false
+        },
+        {
+          "name": "support/world-kart-ground-qa-20261124",
+          "sha": "34ccd80da414085fb3a5f8446b08fbaacba0aa1a",
+          "protected": false
+        },
+        {
+          "name": "work/lumo-festival-graphics-20261114",
+          "sha": "966f5141d4863538c878f74602a848dc21ec91a5",
+          "protected": false
+        }
+      ]
+    }
+  ],
+  "delta_since_previous_capture": [
+    {
+      "name": "ci/dual-platform-standard-20261130",
+      "sha": "4038bb8e3d53d5e823e3016959724150811c075e",
+      "previous": "d0b78ea0562222ce7d52a8f53da53ed0abe0a9ac"
+    },
+    {
+      "name": "draft/lumo-authored-clearance-checkpoint-20261130",
+      "sha": "a62236a4483ee7d919ff8ca8cdf1be1b9020cf2a",
+      "previous": null
+    },
+    {
+      "name": "evidence/native-source-8bb33fd-20261130",
+      "sha": "3420d6537a978fa1e790ccbca3d6289e679c5480",
+      "previous": null
+    },
+    {
+      "name": "governance/native-gitlab-source-standard-20261130",
+      "sha": "eed41afc48e429a344e3a5d91b5ad5224f6a1988",
+      "previous": null
+    },
+    {
+      "name": "integration/lumo-android-complete-20261130",
+      "sha": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+      "previous": "ef7465c350293509194be4f1f747a4dc7ce2f677"
+    },
+    {
+      "name": "integration/lumo-dual-platform-20261130",
+      "sha": "96a1a23f8668c93e38c54cfd34d831c9b3dc17f3",
+      "previous": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed"
+    },
+    {
+      "name": "integration/lumo-pipeline-continuation-20261130",
+      "sha": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "previous": null
+    },
+    {
+      "name": "ops/github-gitlab-quality-20261130",
+      "sha": "c8dd3043cd38568ce7f2692d9eea91e8dbe30e94",
+      "previous": null
+    },
+    {
+      "name": "ops/gitlab-native-port-current-source-20261130",
+      "sha": "bb1354e590f08c53e4b4d36a2e8541d4d029df4a",
+      "previous": null
+    }
+  ],
+  "main_protection_observed": false,
+  "status": "INVENTORY_ONLY_NOT_ACCEPTANCE"
+}

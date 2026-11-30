@@ -5,6 +5,7 @@ extends SceneTree
 ## dem erneuten Öffnen, keine Lern-Sterne an die App (so gewollt).
 ## Bilder: -- --capture=/absoluter/ordner (2176x1812, 1080x2340).
 
+const TEARDOWN := preload("res://scripts/tests/lumo_scene_teardown.gd")
 const SCENE := "res://scenes/games/star_collect.tscn"
 const SIZES: Array[Vector2i] = [Vector2i(2176, 1812), Vector2i(1080, 2340)]
 const CHILD := "sternenjagd-durchspiel"
@@ -167,6 +168,7 @@ func _run() -> void:
 	game.queue_free()
 	await _frames(4)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://lumo_sternenjagd.cfg"))
+	_check(await TEARDOWN.release(self, "[StarDurchspiel]"), "Szene und Audio vor Testende freigegeben")
 	print(
 		(
 			"STAR_DURCHSPIEL_%s checks=%d failures=%d shots=%d"
