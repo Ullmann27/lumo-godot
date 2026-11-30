@@ -35,6 +35,9 @@ func _run() -> void:
 		_check(built >= 1, path + " builds a kart")
 		_check(enabled >= int(SITES[path]), "%s enables the real Lumo for each of its %d karts" % [path, int(SITES[path])])
 	var intro = INTRO.new()
+	# Inspect the live fallback explicitly. The separate intro/decode regression
+	# requires the actual packaged movie; this rig test must not fake that proof.
+	intro.force_live_stage = true
 	root.add_child(intro)
 	for frame in range(4):
 		await process_frame

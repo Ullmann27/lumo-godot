@@ -1,0 +1,20 @@
+{
+  "exit": 0,
+  "seconds": 2.3698003480003536,
+  "children_peak_rss_kib": 367776,
+  "engine_errors": [],
+  "argv": [
+    "/workspace/scratch/a419059a55eb/native-tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--single-threaded-scene",
+    "--audio-driver",
+    "Dummy",
+    "--max-fps",
+    "60",
+    "--main-pack",
+    "/run/lumo-native-candidate-9616e292/lumo3d.pck",
+    "--script",
+    "/run/lumo-intro-probe2-20261130/probe.gd"
+  ],
+  "pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db"
+}

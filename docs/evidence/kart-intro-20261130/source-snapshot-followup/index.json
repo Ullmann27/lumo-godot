@@ -1,0 +1,67 @@
+{
+  "schema": "lumo.kart-intro-source-snapshot-followup/v1",
+  "canonical_product_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "source_overlay_parent": "90385f13a4a71db8fc0d4bba991a05da17bda419",
+  "source_probe_checks": 33,
+  "source_probe_passed": true,
+  "new_regressions_compiled_only": true,
+  "snapshot_accepted": false,
+  "snapshot_engine_exit": 0,
+  "snapshot_engine_errors": 9,
+  "native_raster_accepted": false,
+  "movie_accepted": false,
+  "host_accepted": false,
+  "full_acceptance": false,
+  "rejected_glb": {
+    "bytes": 42001688,
+    "sha256": "94c9310387c6aab80e8e3f1771f50520bd7006c5801ec1aaa2c664b98eeea288",
+    "stored_in_git": false
+  },
+  "files": [
+    {
+      "path": "capture.json.gz",
+      "bytes": 1418,
+      "sha256": "179a3bec154fbfd6237c30f88be4f4cdf6f1b2d9ccd6ac44ccd0edec9b41e83e"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 2949,
+      "sha256": "e7a386f5798abfd85c0d013074a45a281dff60a6031d75db540a77eb5fb41bc6"
+    },
+    {
+      "path": "probe.gd",
+      "bytes": 4490,
+      "sha256": "4c827e647fd9f5f784170ca1e830e1356a184d50d94ee57748be471edc78d951"
+    },
+    {
+      "path": "result.json",
+      "bytes": 132,
+      "sha256": "f73543151b7926aa4778dbfe73f8b4a764125aaea7256f3eb1e0a1e5996dabaf"
+    },
+    {
+      "path": "snapshot-execution.json",
+      "bytes": 2036,
+      "sha256": "cd7426196627b4b6d3562d6f4e7dbea1269b5ab893683a493c9f0e09f626a4b0"
+    },
+    {
+      "path": "snapshot.json.gz",
+      "bytes": 45401,
+      "sha256": "d57ae8854224b8cba31d016d79d2bbd44cce73e0fe044bed60f782d9c90dc027"
+    },
+    {
+      "path": "snapshot.log",
+      "bytes": 12340,
+      "sha256": "8d9c6c41909fbb7c64e9b2ac2e67284253bcdf1bb799dcd32d963ad1f6eae2ab"
+    },
+    {
+      "path": "source-execution.json",
+      "bytes": 544,
+      "sha256": "d046845225b8a96167e85ff38f83aa1d430a5d27d76f1babcfe002f360fcb885"
+    },
+    {
+      "path": "source.log",
+      "bytes": 568,
+      "sha256": "681771dad81bb58db564256787998d023540304314d2332a5214325fd64e4336"
+    }
+  ]
+}

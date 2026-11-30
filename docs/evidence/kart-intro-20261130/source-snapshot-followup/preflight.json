@@ -1,0 +1,84 @@
+{
+  "mem_available": 5279694848,
+  "output_fs_free": 4326109184,
+  "pck": "/run/lumo-native-candidate-9616e292/lumo3d.pck",
+  "pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+  "engine": "/workspace/scratch/a419059a55eb/native-tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+  "source_files": [
+    {
+      "path": "docs/evidence/kart-intro-20261130/source-sequence-probe/probe.gd",
+      "bytes": 4305,
+      "sha256": "3ddc6f309e3327275b1624909f2d6c40b4d5196717512abd6256a68d7ca262dc"
+    },
+    {
+      "path": "scripts/app/app_boot.gd",
+      "bytes": 21676,
+      "sha256": "1a41671492528f084dbb511cba109f82a9f73aa2ca678d810db8b05f900e30c5"
+    },
+    {
+      "path": "scripts/app/scene_router.gd",
+      "bytes": 5404,
+      "sha256": "f77a6c2a98e28da8878267043572bec1d901dff0e73ee958c24d8ad1e77042bb"
+    },
+    {
+      "path": "scripts/games/kart_audio.gd",
+      "bytes": 22810,
+      "sha256": "01566a936255dceb8a98f1c55e58ec8fa0d30cf3f0d88d28da96dfb0664ca071"
+    },
+    {
+      "path": "scripts/games/kart_intro.gd",
+      "bytes": 23572,
+      "sha256": "f9f78e9cf6aa1ec6d5f976a793c279f0ea37b7d66cbb4faef43dc27e12af1c03"
+    },
+    {
+      "path": "scripts/games/kart_intro_sequence.gd",
+      "bytes": 2666,
+      "sha256": "6c4b535dbd83f67ea0369a573f2497025197cc2020db5839d8ea9bc590b02b13"
+    },
+    {
+      "path": "scripts/games/kart_island.gd",
+      "bytes": 318181,
+      "sha256": "8a44bfd356303848ed74cd5c9deb11030982bc824ac54cf20300003dfd410808"
+    },
+    {
+      "path": "scripts/tests/kart_intro_regression.gd",
+      "bytes": 13122,
+      "sha256": "d1c3d6df1823b023949fda636dbc7635290547e8333729ce9b20420dd9182eb2"
+    },
+    {
+      "path": "scripts/tests/kart_intro_sequence_regression.gd",
+      "bytes": 4640,
+      "sha256": "e34b262f4bfcb56a939bb63a99fc90fa9c9c066d8d4fb4ec1f766472e63a8a57"
+    },
+    {
+      "path": "scripts/tests/kart_loading_regression.gd",
+      "bytes": 11209,
+      "sha256": "4049eff62590e97aa7db9b85ec884c7315130f6d598b143c37a68121dd3ff846"
+    },
+    {
+      "path": "scripts/tests/kart_real_lumo_regression.gd",
+      "bytes": 2171,
+      "sha256": "30fc79aa7ceae69d01402b2a28a2a6ed39d5738a125b42889044b900844374c7"
+    },
+    {
+      "path": "tools/lumo_kart_art/film/action_storyboard.gd",
+      "bytes": 2923,
+      "sha256": "004eede0ae80d6a21a5691950f6fbf7fe6145cbe3f03bf7b8fd2f4de836b09ca"
+    },
+    {
+      "path": "tools/lumo_kart_art/film/capture_action_section.gd",
+      "bytes": 8601,
+      "sha256": "5d5fd7cc02fd887b6a9d6e703631d9170688d95efd2a70749fa7ef3de8778869"
+    },
+    {
+      "path": "tools/lumo_kart_art/film/export_action_snapshot.gd",
+      "bytes": 4004,
+      "sha256": "9b5217cc89153a90c1b76d9578557093b0e4545c75fd002d59a4870562921680"
+    },
+    {
+      "path": "tools/lumo_kart_art/film/scene_snapshot.gd",
+      "bytes": 27661,
+      "sha256": "5dca0a93a5ecffb2efe3ef550ed05e4055c0361b1f21bd5fa35b9018c35af99e"
+    }
+  ]
+}

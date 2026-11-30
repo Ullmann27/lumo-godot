@@ -200,8 +200,12 @@ def decal(graph, values, time):
     graph.put(pbr.inputs["Base Color"], graph.rgb(graph.mix_color(original, wet_albedo, wet)))
     graph.put(pbr.inputs["Roughness"], graph.mix(.86, .04, wet))
     graph.put(pbr.inputs["Specular IOR Level"], graph.mix(.3, .9, wet))
-    # The imported alpha includes the original atlas alpha and vertex opacity.
-    alpha = graph.value(pbr.inputs["Alpha"])
+    # EMISSION in the source shader uses tex.a, not tex.a * COLOR.a. The
+    # latter remains connected to the imported material's transparency only.
+    atlas_nodes = [n for n in graph.nodes if n.type == "TEX_IMAGE"]
+    if len(atlas_nodes) != 1 or atlas_nodes[0].image is None:
+        raise ValueError("Exactly one actual imported detail atlas is required")
+    alpha = atlas_nodes[0].outputs["Alpha"]
     emission_scale = graph.mul(graph.mul(graph.add(.18, graph.mul(.55, fresnel)), graph.add(.9, graph.mul(.1, ripple))), graph.mul(alpha, wet))
     graph.put(pbr.inputs["Emission Color"], graph.rgb(graph.scale_color(mirror, emission_scale)))
     pbr.inputs["Emission Strength"].default_value = 1.0

@@ -1,0 +1,35 @@
+{
+  "exit": 0,
+  "seconds": 12.448584083998867,
+  "children_peak_rss_kib": 646544,
+  "engine_errors": [
+    "ERROR: Triangulation failed. Make sure the font doesn't contain self-intersecting lines, as these are not supported in TextMesh.",
+    "ERROR: Triangulation failed. Make sure the font doesn't contain self-intersecting lines, as these are not supported in TextMesh.",
+    "ERROR: Convex decomposing failed. Make sure the font doesn't contain self-intersecting lines, as these are not supported in TextMesh.",
+    "ERROR: Convex decomposing failed. Make sure the font doesn't contain self-intersecting lines, as these are not supported in TextMesh.",
+    "ERROR: Convex decomposing failed. Make sure the font doesn't contain self-intersecting lines, as these are not supported in TextMesh.",
+    "ERROR: Triangulation failed. Make sure the font doesn't contain self-intersecting lines, as these are not supported in TextMesh.",
+    "ERROR: Convex decomposing failed. Make sure the font doesn't contain self-intersecting lines, as these are not supported in TextMesh.",
+    "ERROR: Convex decomposing failed. Make sure the font doesn't contain self-intersecting lines, as these are not supported in TextMesh.",
+    "ERROR: Convex decomposing failed. Make sure the font doesn't contain self-intersecting lines, as these are not supported in TextMesh."
+  ],
+  "argv": [
+    "/workspace/scratch/a419059a55eb/native-tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--single-threaded-scene",
+    "--audio-driver",
+    "Dummy",
+    "--max-fps",
+    "60",
+    "--main-pack",
+    "/run/lumo-native-candidate-9616e292/lumo3d.pck",
+    "--script",
+    "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd",
+    "--",
+    "--output=/run/lumo-intro-frame2-20261130",
+    "--section=0",
+    "--sample-frame=66",
+    "--source-commit=9616e292c468cea6022351d0eae527248b30d3bf"
+  ],
+  "pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db"
+}

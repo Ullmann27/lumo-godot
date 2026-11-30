@@ -69,7 +69,9 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(output)
 	var host = root.get_node("HostBridge")
 	var router = root.get_node("SceneRouter")
-	host._options = {"soundEnabled": false, "reduceAnimations": false, "displayDensity": 1.0}
+	# Retain the real loading-hero layout matrix for an explicit no-film entry.
+	# The black opening owner is checked separately below before actual errors.
+	host._options = {"soundEnabled": false, "reduceAnimations": false, "displayDensity": 1.0, "kartOpeningFilm": false}
 	var baseline := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
 	var boot = load("res://scenes/app/boot.tscn").instantiate()
 	boot.auto_begin = false
@@ -79,6 +81,7 @@ func _run() -> void:
 	await _settle()
 	boot._begin_loading("kart")
 	_check(boot.load_phase == "loading", "Actual boot starts a real request")
+	_check(not boot._opening_cover.visible, "Explicit no-film entry preserves its actual loading interface")
 	await _wait_ready(boot)
 	_check(boot._resources.size() == 2, "Scene and native imported GLB, not a fictitious timer")
 	_check(boot._resources[boot.LUMO_MODEL] is PackedScene, "Imported character is genuinely loaded")
@@ -135,9 +138,18 @@ func _run() -> void:
 			"phase": boot.load_phase, "engine_progress": boot.actual_progress,
 			"ready_state_held_by_test_only": true, "image": file,
 			"physical_android_device": false})
+	# The explicit opening owner spans the viewport independently of the
+	# loading UI's safe-area visibility. All existing error/retry checks remain.
+	router.launch_options["kartOpeningFilm"] = true
+	boot._sync_opening_cover()
+	_check(boot._opening_cover.visible, "Explicit Kart opening covers the actual loader")
+	var black: ColorRect = boot._opening_cover.get_node("Black")
+	_check(black.color == Color.BLACK and black.get_global_rect().encloses(root.get_visible_rect()),
+		"Opening black spans the complete actual viewport")
 	# Genuine invalid target, followed by the actual native retry action.
 	boot._begin_loading("not-a-real-scene")
 	_check(boot.load_phase == "error" and boot._retry_row.visible, "Invalid target gives a child-friendly error")
+	_check(not boot._opening_cover.visible, "A real load failure exposes the existing retry/return interface")
 	_check(not boot.get_node("Layer/LoadBar").visible, "Failed load does not keep an endless progress indicator")
 	for button in [boot._retry_button, boot._back_button]:
 		var size_dp: Vector2 = button.size * Vector2(root.size) / root.get_visible_rect().size / float(host._options["displayDensity"])
@@ -148,6 +160,7 @@ func _run() -> void:
 	boot._load_started_ms -= 31000
 	boot._poll_loading()
 	_check(boot.load_phase == "error", "Expired engine request cannot hang the child forever")
+	_check(not boot._opening_cover.visible, "Timed-out loading cannot retain the black opening cover")
 	await _settle()
 	if DisplayServer.get_name() != "headless":
 		_check(root.get_texture().get_image().save_png(
@@ -155,6 +168,7 @@ func _run() -> void:
 			"Save actual timeout/retry controls")
 	boot._retry_button.pressed.emit()
 	_check(boot.load_phase == "loading", "Actual Retry starts a new bounded attempt")
+	_check(boot._opening_cover.visible, "Retry resumes the requested black opening while actual resources load")
 	await _wait_ready(boot)
 	_check(boot._hero.is_processing(), "Retry resumes the existing visual rather than leaving it frozen")
 	_check(boot._hero_viewport.render_target_update_mode == SubViewport.UPDATE_ALWAYS, "Retry resumes renderer")

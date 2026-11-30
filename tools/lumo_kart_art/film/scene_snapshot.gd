@@ -68,6 +68,9 @@ func _walk(node: Node) -> void:
 
 
 func _emit_mesh(owner_node: GeometryInstance3D, source: Mesh, world: Transform3D, color: Color, path: String, custom: Color = Color(0, 0, 0, 0), uses_custom: bool = false) -> void:
+	if owner_node.material_overlay != null:
+		_fail("Original material overlay requires explicit transfer: " + path)
+		return
 	var skin_owner := owner_node as MeshInstance3D
 	var skinned: bool = skin_owner != null and skin_owner.skin != null
 	var materials: Array[Material] = []
@@ -78,6 +81,9 @@ func _emit_mesh(owner_node: GeometryInstance3D, source: Mesh, world: Transform3D
 		var material: Material = skin_owner.get_active_material(surface) if skin_owner != null else owner_node.material_override
 		if material == null:
 			material = source.surface_get_material(surface)
+		if material != null and material.next_pass != null:
+			_fail("Original additional material pass requires explicit transfer: " + path)
+			return
 		source_materials.append(material)
 		var shader: String = material.shader.resource_path.get_file() if material is ShaderMaterial else ""
 		vertex_bake = vertex_bake or shader in ["kart_detail_props.gdshader", "kart_detail_glow.gdshader", "kart_tyre_sparks.gdshader", "kart_spectacle_flow.gdshader"]
@@ -88,6 +94,11 @@ func _emit_mesh(owner_node: GeometryInstance3D, source: Mesh, world: Transform3D
 		materials.append(transferred_material)
 		material_ids.append(transferred_material.get_instance_id())
 	var cache_key := str(source.get_instance_id()) + ":" + str(material_ids)
+	if skin_owner != null and skin_owner.get_blend_shape_count() > 0:
+		var blend_mix := PackedFloat32Array()
+		for shape in range(skin_owner.get_blend_shape_count()):
+			blend_mix.append(skin_owner.get_blend_shape_value(shape))
+		cache_key += ":blend:" + _hash(blend_mix.to_byte_array())
 	if vertex_bake:
 		cache_key += ":" + _hash(var_to_bytes([world, custom, shader_time]))
 	var transferred: ArrayMesh

@@ -76,6 +76,21 @@ jobs:
             --script res://scripts/tests/kart_race_world_lifetime_regression.gd -- \
             --graphics-profile=low --replacement-profile=medium \
             "--output=$GITHUB_WORKSPACE/dual-extra/race-world-lifetime.json"
+      - name: Verify the bounded opening clock and its negative transitions
+        run: |
+          set -euo pipefail
+          python3 tools/run_godot_probe.py --timeout 120 --required '[KartIntroSequence] PASS' \
+            --log dual-extra/intro-sequence.log -- \
+            godot --headless --single-threaded-scene --path . --audio-driver Dummy \
+            --script res://scripts/tests/kart_intro_sequence_regression.gd -- \
+            "--output=$GITHUB_WORKSPACE/dual-extra/intro-sequence.json"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          value = json.loads(Path('dual-extra/intro-sequence.json').read_text())
+          assert value['failures'] == [] and value['checks'] >= 25, value
+          assert value['media_accepted'] is False and value['host_accepted'] is False, value
+          PY
       - name: Decode the actual introduction into four real rendered frames
         run: |
           set -euo pipefail
@@ -87,6 +102,15 @@ jobs:
             "$GITHUB_WORKSPACE/dual-extra/intro-contact.png"
           test -s dual-extra/intro-contact.png
           test "$(grep -cF '[KartIntro] Dekodiertes Filmbild' dual-extra/intro.log)" -eq 4
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          value = json.loads(Path('dual-extra/intro-contact.png.json').read_text())
+          assert value['failures'] == [] and value['render_required'] is True, value
+          assert value['decoded_frames'] == 4 and len(value['decoded_images']) == 4, value
+          assert len({row['sha256'] for row in value['decoded_images']}) == 4, value
+          assert value['host_accepted'] is False, value
+          PY
       - name: Retain all additional integration evidence
         if: always()
         uses: actions/upload-artifact@v4

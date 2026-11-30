@@ -885,7 +885,7 @@ func _show_garage() -> void:
 			intro.reduced_motion = reduced_motion
 			intro.return_requested.connect(_return_to_app.bind("games"))
 			intro.menu_is_ready = func() -> bool:
-				return is_instance_valid(garage) and is_instance_valid(safe_ui) and safe_ui.visible and MobileRuntime.safe_area_is_ready()
+				return is_instance_valid(garage) and garage.is_visible_in_tree() and is_instance_valid(safe_ui) and safe_ui.visible and MobileRuntime.safe_area_is_ready()
 			# The opaque film replaces the preview temporarily. Avoid rendering two
 			# full-resolution scenes underneath the video decoder on a folding phone.
 			var previous_visible: bool = garage.visible
