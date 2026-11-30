@@ -1,0 +1,62 @@
+{
+  "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "sources": [
+    {
+      "path": "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+      "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "git_blob_sha": "64d649ed6150505e1a76fa5146b57e497b1a0ab8",
+      "sha256": "e7ee9141f00e7db3e90c2af79b8c3841ac63127e927046fdc4de00a21f9d0e1a"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_rigged_actor.gd",
+      "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "git_blob_sha": "39a955c3702433ab3cc4f70caa521d425111cbca",
+      "sha256": "cd135879284d8ac7fd7a23889e6f8aff719c4a4d7fe4e0d5e6fd46434e547f47"
+    },
+    {
+      "path": "scripts/games/kart_production_lumo_seat.gd",
+      "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "git_blob_sha": "1537d1b868be8609ef3331737290b27e74a73e0c",
+      "sha256": "0be5254fbaab1909bfd2f9a69367d883ccf10b61fed9fbce29c7e370c4712498"
+    },
+    {
+      "path": "scripts/games/kart_vehicle.gd",
+      "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "git_blob_sha": "e6b32b2a22bf0073f9de2ecb04d511a2a5f9cba2",
+      "sha256": "9e0e477bd4fdf99072531baa46dfd14cba2db9d5da377ca1d44309802d69cc3f"
+    },
+    {
+      "path": "scripts/tests/kart_tail_fleet_capture.gd",
+      "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "git_blob_sha": "cde6bb78e24b91b8dfa69085ab2b4a1a1d904cfe",
+      "sha256": "c03f35f8c3b9da7abfa906e5bffb9766293bf57f8555b2b17d3d508b05fa5421"
+    },
+    {
+      "path": "tools/lumo_animation/prepare_animations.py",
+      "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "git_blob_sha": "8559187a62b8df12091ca6a6eab2cab21df47201",
+      "sha256": "eaae89a273e7868e463135fe533fad0ab80fc154cd96143f09e2846e36d68fff"
+    }
+  ],
+  "original_glb_git_blob_sha": "4d18f240a34a5aa6320ecd61c0ab0fa719c0b0ad",
+  "decoded_raw_bytes": [
+    {
+      "name": "contact-distances-v6.json.gz",
+      "bytes": 2890014,
+      "sha256": "a0278e379de3fcc8631be66f70c5dd629b5a03ec65506ef51d4c46abfa4a22eb",
+      "crc32": "83d12e50",
+      "original_uncompressed_bytes_verified": true
+    },
+    {
+      "name": "cushion-contact-v6.json.gz",
+      "bytes": 3978415,
+      "sha256": "8acbadb18c364a0137d914e0e789f63435d3a977d3f18fdf2c1186befb86926c",
+      "crc32": "de1b7a0d",
+      "original_uncompressed_bytes_verified": true
+    }
+  ],
+  "pure_analysis_function_reproduced": true,
+  "node_io_wrapper_executed": false,
+  "original_glb_reader_exit_code": 0,
+  "new_engine_or_blender_run": false
+}
