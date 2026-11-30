@@ -4,7 +4,10 @@ extends Node3D
 const RULES = preload("res://scripts/games/kart_reference_rules.gd")
 const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const LIGHTING = preload("res://scripts/games/kart_reference_lighting.gd")
-const REFERENCE_SETTLE_SECONDS: float = 0.5
+const SPEED_MEASUREMENT = preload("res://scripts/games/kart_speed_measurement.gd")
+const BAY_VISUALS = preload("res://scripts/games/kart_reference_bay_visuals.gd")
+const WATER_STREAMS = preload("res://scripts/games/kart_water_window_streams.gd")
+const WET_LANES = preload("res://scripts/games/kart_water_lane_marks.gd")
 var world: Variant
 var course: Dictionary = {}
 var shark: Node3D
@@ -15,6 +18,7 @@ var shark_signal: Label3D
 var splash_rings: Array[MeshInstance3D] = []
 var signals: Array[Label3D] = []
 var jets: Array[MeshInstance3D] = []
+var wet_lanes: Array[MeshInstance3D] = []
 var target_marker: Node3D
 var target_ring: MeshInstance3D
 var target_label: Label3D
@@ -34,8 +38,11 @@ var measured_normal_mps: float = 0.0
 var previous_sample_position: Vector3 = Vector3.ZERO
 var previous_sample_valid: bool = false
 var _reference_samples: int = 0
-var _reference_settle_seconds: float = 0.0
-var normal_speed_sample: Dictionary = {}
+var _normal_meter = SPEED_MEASUREMENT.new()
+var _peak_meter = SPEED_MEASUREMENT.new()
+var raw_normal_candidate_maximum: Dictionary = {}
+var normal_maximum_window: Dictionary = {}
+var peak_maximum_window: Dictionary = {}
 
 
 func setup(race_world: Variant) -> void:
@@ -94,82 +101,53 @@ func _build_water() -> void:
 	var plane: float = float(zone.get("plane", (float(zone.start) + float(zone.end)) * 0.5))
 	var basis: Basis = world.frame(plane)
 	var width: float = float(world.road_width_at(plane))
+	var sign_mesh := BoxMesh.new()
+	sign_mesh.size = Vector3(3.3, 1.9, 0.22)
+	var sign_material: StandardMaterial3D = _material(Color("122b40"))
+	var nozzle_mesh := CylinderMesh.new()
+	nozzle_mesh.top_radius = 0.43
+	nozzle_mesh.bottom_radius = 0.35
+	nozzle_mesh.height = 0.90
+	nozzle_mesh.radial_segments = 20
+	var nozzle_material: StandardMaterial3D = _material(Color("31566a"))
+	nozzle_material.metallic = 0.45
 	for lane_index in range(3):
 		var lane: float = (float(lane_index) - 1.0) * width / 3.0
-		var label: Label3D = _label(self, "↓", world.position_at(plane, lane) + basis.y * 5.3, 0.045)
+		var signal_centre: Vector3 = world.position_at(plane, lane) + basis.y * 5.5 + basis.z * 0.66
+		var plate := MeshInstance3D.new()
+		plate.name = "WaterLaneSignal%d" % lane_index
+		plate.mesh = sign_mesh
+		plate.material_override = sign_material
+		plate.transform = Transform3D(basis, signal_centre)
+		add_child(plate)
+		var label: Label3D = _label(self, "↓", signal_centre + basis.z * 0.13, 0.021)
 		label.basis = basis
+		label.outline_size = 5
 		signals.append(label)
-		# A continuous translucent stream on each lane, not a per-frame particle
-		# allocation. The active mesh and its contact window share water_state.
-		var stream := MeshInstance3D.new()
-		var mesh := CylinderMesh.new()
-		mesh.top_radius = 1.80
-		mesh.bottom_radius = 2.20
-		mesh.height = 4.6
-		mesh.radial_segments = 12
-		stream.mesh = mesh
-		var material: StandardMaterial3D = _material(Color(0.22, 0.78, 1.0, 0.70), true)
-		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		material.roughness = 0.08
-		stream.material_override = material
+		var nozzle := MeshInstance3D.new()
+		nozzle.name = "WaterLaneNozzle%d" % lane_index
+		nozzle.mesh = nozzle_mesh
+		nozzle.material_override = nozzle_material
+		nozzle.transform = Transform3D(basis, world.position_at(plane, lane) + basis.y * 4.85)
+		add_child(nozzle)
+		# Sparse water strands retain the real contact footprint and let the
+		# player see the exit; phase and visibility remain owned by water_state.
+		var stream: MeshInstance3D = WATER_STREAMS.build()
 		stream.transform = Transform3D(basis, world.position_at(plane, lane) + basis.y * 2.3)
-		stream.scale.z = 0.32
 		add_child(stream)
 		jets.append(stream)
+		wet_lanes.append(WET_LANES.build(self, world, zone, lane_index))
 
 
 func _build_shark() -> void:
 	if course.get("shark_bay", {}).is_empty():
 		return
-	shark = Node3D.new()
-	shark.name = "SharkBody"
-	add_child(shark)
-	_sphere(shark, Vector3(0, 0.1, 0), Vector3(3.8, 6.2, 3.4), Color("337ab7"))
-	_sphere(shark, Vector3(0, 0.3, 1.1), Vector3(3.25, 4.8, 1.2), Color("f4f1dc"))
-	_sphere(shark, Vector3(-2.0, -0.7, -0.15), Vector3(3.1, 0.6, 1.3), Color("2a67a1")).rotation.z = -0.34
-	_sphere(shark, Vector3(2.0, -0.7, -0.15), Vector3(3.1, 0.6, 1.3), Color("2a67a1")).rotation.z = 0.34
-	# Actual mouth centre is exposed to the contact query below.
-	shark_mouth = Node3D.new()
-	shark_mouth.name = "MouthContact"
-	shark_mouth.position = Vector3(0, 2.0, 1.35)
-	shark.add_child(shark_mouth)
-	_sphere(shark_mouth, Vector3.ZERO, Vector3(3.2, 2.5, 1.0), Color("602e49"))
-	shark_jaw = Node3D.new()
-	shark_jaw.name = "LowerJaw"
-	shark_mouth.add_child(shark_jaw)
-	_sphere(shark_jaw, Vector3(0, -1.2, 0.1), Vector3(3.4, 0.48, 1.3), Color("f7f3df"))
-	for index in range(9):
-		var x: float = (float(index) - 4.0) * 0.32
-		for top: bool in [false, true]:
-			var tooth := MeshInstance3D.new()
-			var mesh := CylinderMesh.new()
-			mesh.top_radius = 0.0
-			mesh.bottom_radius = 0.12
-			mesh.height = 0.34
-			mesh.radial_segments = 6
-			tooth.mesh = mesh
-			tooth.material_override = _material(Color("fffce9"))
-			tooth.position = Vector3(x, (0.94 if top else -0.94) * sqrt(maxf(0.1, 1.0 - x * x / 2.5)), 0.58)
-			if top:
-				tooth.rotation.z = PI
-			shark_mouth.add_child(tooth)
-	for side: float in [-1.0, 1.0]:
-		_sphere(shark, Vector3(side * 1.48, 2.2, 0.87), Vector3(0.72, 0.94, 0.58), Color("fffbea"))
-		_sphere(shark, Vector3(side * 1.48, 2.22, 1.14), Vector3(0.34, 0.52, 0.22), Color("182b46"))
-		_sphere(shark, Vector3(side * 1.42, 2.37, 1.25), Vector3(0.13, 0.15, 0.06), Color.WHITE)
-	# The warning fin actually disturbs the same water from which the shark
-	# leaps. It is separate from the hidden submerged body, never a hitbox.
-	warning_fin = MeshInstance3D.new()
-	var fin := SurfaceTool.new()
-	fin.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var vertices: Array[Vector3] = [Vector3(-0.16, 0, 1.1), Vector3(0.16, 0, 1.1),
-		Vector3(-0.10, 1.7, -0.5), Vector3(0.10, 1.7, -0.5), Vector3(-0.16, 0, -1.5), Vector3(0.16, 0, -1.5)]
-	for index: int in [0,2,4, 1,5,3, 0,1,3, 0,3,2, 2,3,5, 2,5,4, 4,5,1, 4,1,0]:
-		fin.add_vertex(vertices[index])
-	fin.generate_normals()
-	warning_fin.mesh = fin.commit()
-	warning_fin.material_override = _material(Color("2f71ab"))
-	add_child(warning_fin)
+	var visual: Dictionary = BAY_VISUALS.create_shark(self)
+	shark = visual.body
+	shark_mouth = visual.mouth
+	shark_jaw = visual.jaw
+	# The warning fin has no hitbox; contact remains the visible mouth above.
+	warning_fin = BAY_VISUALS.create_warning_fin(self)
 	var bay: Dictionary = course.shark_bay
 	var cue_distance: float = float(bay.take_off) - 13.0
 	# Keep the complete warning outside the actual deck. The previous long,
@@ -250,10 +228,28 @@ func _ring_transform() -> Transform3D:
 	return Transform3D(world.frame(d), world.position_at(d) + Vector3.UP * float(bay.ring_height))
 
 
+func sync_visuals(game: Variant, delta: float = 0.0) -> void:
+	# A capture/restore can synchronise the visible state without running a
+	# second contact query, advancing an actor, emitting audio or measuring speed.
+	if not is_instance_valid(game.player):
+		return
+	LIGHTING.update(world, float(game.distance), delta)
+	var seconds: float = float(game.elapsed)
+	_update_water_visuals(seconds)
+	if is_instance_valid(shark):
+		shark.transform = _shark_transform(seconds)
+		var state: Dictionary = RULES.shark_state(course.shark_bay, seconds)
+		shark_jaw.rotation.x = float(state.jaw) * 0.20
+		BAY_VISUALS.animate_shark(shark, seconds, state)
+		BAY_VISUALS.advance_fire(world, seconds)
+		_update_shark_cues(seconds, state)
+	_update_prediction(game)
+
+
 func advance_race(game: Variant, delta: float) -> void:
 	if not is_instance_valid(game.player) or game.paused:
 		return
-	LIGHTING.update(world, float(game.distance), delta)
+	sync_visuals(game, delta)
 	if is_instance_valid(game.kart_audio):
 		var selected_score: String = game.kart_audio.update_reference_course(world)
 		if not selected_score.is_empty():
@@ -261,13 +257,6 @@ func advance_race(game: Variant, delta: float) -> void:
 				"time": game.elapsed, "distance": game.previous_road_distance, "score": selected_score,
 				"crossfade_seconds": 1.2, "audio_output_measured": false})
 	var seconds: float = float(game.elapsed)
-	_update_water_visuals(seconds)
-	if is_instance_valid(shark):
-		shark.transform = _shark_transform(seconds)
-		var state: Dictionary = RULES.shark_state(course.shark_bay, seconds)
-		shark_jaw.rotation.x = float(state.jaw) * 0.20
-		_update_shark_cues(seconds, state)
-	_update_prediction(game)
 	if not game.racing or game.finished:
 		_previous(game)
 		last_seconds = seconds
@@ -277,8 +266,14 @@ func advance_race(game: Variant, delta: float) -> void:
 			_rescue_player(game)
 		else:
 			var u: float = clampf(1.0 - (catch_until - seconds) / 0.70, 0.0, 1.0)
-			game.player.position = caught_position + Vector3.UP * sin(PI * u) * 0.8
-			game.player.basis = caught_basis.rotated(caught_basis.z, sin(PI * u) * 0.30)
+			# The real swept hit has already happened. The short held reaction
+			# keeps the kart outside the rising body, with its nose at the mouth,
+			# instead of letting the shark mesh swallow the seated driver.
+			var attack_frame: Basis = world.frame(float(course.shark_bay.attack_distance))
+			var contact_pose: Vector3 = _mouth_at(seconds) + attack_frame.z * 2.05 - Vector3.UP * 0.60
+			game.player.position = caught_position.lerp(contact_pose, smoothstep(0.0, 0.30, u))
+			game.player.position += Vector3.UP * sin(PI * u) * 0.35
+			game.player.basis = caught_basis.rotated(caught_basis.z, sin(PI * u) * 0.20)
 	else:
 		_check_actor(game, -1, game.player, float(game.distance))
 	for index in range(game.opponents.size()):
@@ -298,9 +293,13 @@ func _update_water_visuals(seconds: float) -> void:
 	var zone: Dictionary = course.get("water_window", {})
 	for index in range(signals.size()):
 		var state: Dictionary = RULES.water_state(zone, seconds, index)
-		signals[index].text = "×" if bool(state.active) else ("!" if bool(state.warn) else "↓")
-		signals[index].modulate = Color("ff5555") if bool(state.active) else (Color("ffd15c") if bool(state.warn) else Color("75f5b8"))
+		var recovery: bool = str(state.phase) == "recovery"
+		signals[index].text = "×" if bool(state.active) else ("!" if bool(state.warn) else ("↓ ≈" if recovery else "↓"))
+		signals[index].modulate = Color("ff5555") if bool(state.active) else (Color("ffd15c") if bool(state.warn) else (Color("80d7e7") if recovery else Color("75f5b8")))
 		jets[index].visible = bool(state.active)
+		if jets[index].visible:
+			WATER_STREAMS.update(jets[index], seconds)
+		WET_LANES.update(wet_lanes[index], state, seconds)
 
 
 func _update_shark_cues(seconds: float, state: Dictionary) -> void:
@@ -483,62 +482,69 @@ func harbor_contact(game: Variant, impact: float) -> void:
 
 func _measure(game: Variant, delta: float) -> void:
 	var current: Vector3 = game.player.position
-	var ordinary_sample: bool = false
+	var path_metres: float = current.distance_to(previous_sample_position) if previous_sample_valid else 0.0
+	var normal_qualified: bool = false
+	var peak_qualified: bool = false
+	var gameplay_factor: float = 1.0
 	if previous_sample_valid and delta > 0.0 and not game.airborne and not holding_player(float(game.elapsed)):
-		var measured: float = current.distance_to(previous_sample_position) / delta
+		var measured: float = path_metres / delta
 		# Rescue/restore movement never qualifies as a speed measurement.
 		if measured <= maxf(10.0, absf(float(game.speed)) * 1.12):
 			var reference: float = RULES.reference_speed(game.kart_factors)
-			var road_distance: float = float(game.previous_road_distance)
-			var factor: float = RULES.speed_factor(world, road_distance)
-			var ramp_height: float = world.ramp_height(road_distance)
-			var gameplay_factor: float = float(game._gameplay_speed_factor())
-			ordinary_sample = factor < 1.001 and absf(float(game.speed) - reference) < reference * 0.015 \
-				and game.boost_time <= 0.0 and game.hit_timer <= 0.0 \
-				and is_equal_approx(gameplay_factor, 1.0) \
-				and absf(float(game.steering)) < 0.04 \
-				and absf(world.frame(road_distance).z.y) < 0.02 and absf(ramp_height) < 0.001
-			# A scalar target can already be back at ordinary speed while tyre
-			# velocity still carries the turbo/braking transient. Require a real
-			# uninterrupted settling interval; never clamp measured speed to x5.
-			# Authored ramps are separate from the base road frame and cannot
-			# supply a level-road baseline through their extra vertical travel.
-			# Catch-up help and item modifiers can change top speed without a
-			# boost timer. They are not the same kart's unassisted reference.
-			if ordinary_sample:
-				_reference_settle_seconds += delta
-				if _reference_settle_seconds >= REFERENCE_SETTLE_SECONDS:
-					if measured > measured_normal_mps:
-						normal_speed_sample = {"time": game.elapsed,
-							"road_distance": road_distance, "delta_seconds": delta,
-							"settled_seconds": _reference_settle_seconds,
-							"measured_mps": measured, "drive_mps": game.speed,
-							"contact_velocity_mps": game.physical_velocity.length(),
-							"vertical_mps": (current.y - previous_sample_position.y) / delta,
-							"ramp_height_m": ramp_height, "ramp_pitch_rad": world.ramp_pitch(road_distance),
-							"boost_seconds": game.boost_time, "hit_seconds": game.hit_timer,
-							"gameplay_speed_factor": gameplay_factor,
-							"steering": game.steering, "position": current,
-							"previous_position": previous_sample_position}
-					measured_normal_mps = maxf(measured_normal_mps, measured)
-					_reference_samples += 1
+			var d: float = float(game.previous_road_distance)
+			var factor: float = RULES.speed_factor(world, d)
+			var legacy_candidate: bool = factor < 1.001 and absf(float(game.speed) - reference) < reference * 0.015 and game.boost_time <= 0.0 and game.hit_timer <= 0.0 and absf(float(game.steering)) < 0.04 and absf(world.frame(d).z.y) < 0.02
+			if legacy_candidate:
+				gameplay_factor = float(game._gameplay_speed_factor()) * float(world.dive_factor(d))
+				# Retain the old instantaneous candidate and its conditions. It
+				# is diagnostic evidence, never silently clamped to a target.
+				if measured > float(raw_normal_candidate_maximum.get("mps", 0.0)):
+					raw_normal_candidate_maximum = {"mps": measured, "time": game.elapsed,
+						"road_distance": d, "delta": delta, "path_metres": path_metres,
+						"scalar_speed": game.speed, "velocity_mps": game.physical_velocity.length(),
+						"gameplay_factor": gameplay_factor, "rival_contact_timer": game.rival_contact_timer,
+						"landing_settle": game.landing_settle, "position": current,
+						"previous_position": previous_sample_position}
+				normal_qualified = absf(gameplay_factor - 1.0) < 0.0001 and game.rival_contact_timer <= 0.0 and game.landing_settle <= 0.0 and not game.drifting and maxf(float(game.brake), float(game.control_brake)) < 0.001 \
+					and absf(float(world.ramp_height(d))) < 0.001
 			var speed_zone: Dictionary = course.get("speed_zone", {})
-			var in_measuring_interval: bool = not speed_zone.is_empty() and road_distance >= float(speed_zone.full_start) and road_distance <= float(speed_zone.full_end)
-			if factor > 4.999 and _reference_samples >= 10 and in_measuring_interval:
-				measured_peak_mps = maxf(measured_peak_mps, measured)
-			# Later ordinary-road samples may improve the measured baseline.
-			# Always report the quotient of the actual stored numerator and
-			# denominator, never a ratio frozen against an earlier maximum.
-			measured_peak_ratio = measured_peak_mps / measured_normal_mps if measured_normal_mps > 0.0 else 0.0
-	if not ordinary_sample:
-		_reference_settle_seconds = 0.0
+			var in_measuring_interval: bool = not speed_zone.is_empty() and d >= float(speed_zone.full_start) and d <= float(speed_zone.full_end)
+			peak_qualified = factor > 4.999 and _normal_meter.completed_windows > 0 and in_measuring_interval
+	var previous_normal: float = _normal_meter.maximum_mps
+	var previous_peak: float = _peak_meter.maximum_mps
+	_normal_meter.sample(path_metres, delta, normal_qualified)
+	_peak_meter.sample(path_metres, delta, peak_qualified)
+	_reference_samples = _normal_meter.contributing_substep_pieces
+	measured_normal_mps = _normal_meter.maximum_mps
+	measured_peak_mps = _peak_meter.maximum_mps
+	if measured_normal_mps > previous_normal:
+		normal_maximum_window = {"end_time": float(game.elapsed) - _normal_meter.maximum_completion_lag,
+			"road_distance": game.previous_road_distance, "path_metres": _normal_meter.maximum_metres,
+			"seconds": _normal_meter.maximum_duration, "mps": measured_normal_mps,
+			"gameplay_factor": gameplay_factor}
+	if measured_peak_mps > previous_peak:
+		peak_maximum_window = {"end_time": float(game.elapsed) - _peak_meter.maximum_completion_lag,
+			"road_distance": game.previous_road_distance, "path_metres": _peak_meter.maximum_metres,
+			"seconds": _peak_meter.maximum_duration, "mps": measured_peak_mps}
+	# Later ordinary windows may improve the baseline. Report only the ratio
+	# of the current, independently measured path/time values on both sides.
+	measured_peak_ratio = measured_peak_mps / measured_normal_mps if measured_normal_mps > 0.0 else 0.0
 	previous_sample_position = current
 	previous_sample_valid = true
 
 
+func speed_measurement_report() -> Dictionary:
+	return {"method": SPEED_MEASUREMENT.METHOD,
+		"normal": _normal_meter.report(), "peak": _peak_meter.report(),
+		"normal_maximum_window": normal_maximum_window.duplicate(true),
+		"peak_maximum_window": peak_maximum_window.duplicate(true),
+		"raw_instantaneous_normal_candidate": raw_normal_candidate_maximum.duplicate(true),
+		"normal_excludes": "boost, catch-up/item/dive speed modifiers, contact, drift, braking, landing, flight, rescue; then 250ms settling",
+		"formula": "maximum complete 250ms sum of actual per-substep world path / actual summed simulation seconds; same method for peak and normal"}
+
+
 func telemetry() -> Dictionary:
 	return {"reference_mps": measured_normal_mps, "reference_samples": _reference_samples,
-		"normal_speed_sample": normal_speed_sample.duplicate(true),
 		"peak_measured_mps": measured_peak_mps, "peak_measured_ratio": measured_peak_ratio,
 		"events": evidence.duplicate(true)}
 

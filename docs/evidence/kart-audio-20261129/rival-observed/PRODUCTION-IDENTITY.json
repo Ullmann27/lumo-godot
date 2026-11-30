@@ -1,0 +1,8 @@
+{
+  "apk_runtime_pin": "b28667005e1db285c69b4142565b11c23b86ad12",
+  "test_revision": "331423a8c06a6a9961d552e60c7ce47bf4d1af38",
+  "changed_paths": [
+    "scripts/tests/kart_rival_ai_regression.gd"
+  ],
+  "production_files_unchanged": true
+}

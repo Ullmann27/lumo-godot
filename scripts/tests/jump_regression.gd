@@ -1,4 +1,5 @@
 extends SceneTree
+const TEARDOWN := preload("res://scripts/tests/lumo_scene_teardown.gd")
 
 
 func _initialize() -> void:
@@ -99,6 +100,8 @@ func _run() -> void:
 	)
 	game.queue_free()
 	await process_frame
+	var released: bool = await TEARDOWN.release(self, "[JumpTests]")
+	assert(released, "Scene and mixer-owned audio must release before test exit")
 	print(
 		(
 			"[JumpTests] PASS: full twelve-island adventure, collisions, jump, "

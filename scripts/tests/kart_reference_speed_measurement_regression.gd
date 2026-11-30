@@ -15,6 +15,8 @@ class MeterWorld extends Node3D:
 		return 3.0 if ramp_active else 0.0
 	func ramp_pitch(_distance: float) -> float:
 		return 0.3 if ramp_active else 0.0
+	func dive_factor(_distance: float) -> float:
+		return 1.0
 
 class MeterGame extends RefCounted:
 	var player: Node3D
@@ -28,6 +30,11 @@ class MeterGame extends RefCounted:
 	var steering: float = 0.0
 	var airborne: bool = false
 	var gameplay_factor: float = 1.0
+	var rival_contact_timer: float = 0.0
+	var landing_settle: float = 0.0
+	var drifting: bool = false
+	var brake: float = 0.0
+	var control_brake: float = 0.0
 	func _gameplay_speed_factor() -> float:
 		return gameplay_factor
 
@@ -105,7 +112,7 @@ func _test_coasting_transient(step: float) -> void:
 	runtime.previous_sample_valid = false
 	runtime._measure(game, step)
 	game.speed = normal * 5.0
-	for _tick in range(12):
+	for _tick in range(ceili(1.0 / step)):
 		_advance(fixture, step, normal * 5.0)
 	_check(absf(runtime.measured_peak_mps - normal * 5.0) < 0.02,
 		"Peak uses measured displacement rather than the target at dt=" + str(step))
@@ -135,7 +142,7 @@ func _test_gameplay_modifier(step: float, modifier: float) -> void:
 	runtime.previous_sample_valid = false
 	runtime._measure(game, step)
 	game.speed = normal * 5.0
-	for _tick in range(12):
+	for _tick in range(ceili(1.0 / step)):
 		_advance(fixture, step, game.speed)
 	_check(runtime.measured_peak_ratio >= 4.97 and runtime.measured_peak_ratio <= 5.03,
 		"Modifier exclusion keeps the actual x5 quotient strict: " + str(modifier) + " dt=" + str(step))

@@ -239,6 +239,23 @@ class DualPlatformGateTests(unittest.TestCase):
         with self.assertRaises(gate.GateError):
             gate.collect_source(root, self.policy)
 
+    def test_snapshot_rejects_existing_import_cache_even_if_gitignored(self) -> None:
+        root = self.source_repo()
+        (root / ".git/info/exclude").write_text(".godot/\n")
+        (root / ".godot").mkdir()
+        (root / ".godot/imported.ctex").write_bytes(b"reused import")
+        with self.assertRaises(gate.GateError):
+            gate.collect_source(root, self.policy)
+
+    def test_failed_repeat_cannot_leave_old_green_acceptance(self) -> None:
+        output = self.root / "old-acceptance.json"
+        output.write_text('{"status":"passed"}')
+        result = gate.main(["verify", "--policy", str(self.root / "missing-policy.json"),
+                            "--github", str(self.root / "missing-github.json"),
+                            "--gitlab", str(self.root / "missing-gitlab.json"), "--output", str(output)])
+        self.assertEqual(result, 1)
+        self.assertEqual(json.loads(output.read_text())["status"], "blocked")
+
     def original_archive(self, provider: str, prefix: str = "") -> tuple[Path, Path]:
         root = self.root / provider
         record_path = root / "provenance.json"

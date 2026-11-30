@@ -1,0 +1,12 @@
+test_every_selectable_kart_has_two_packaged_layers (test_kart_motor_samples.KartMotorSamplesTest.test_every_selectable_kart_has_two_packaged_layers) ... ok
+test_import_contract_preserves_pcm_and_stable_unique_uids (test_kart_motor_samples.KartMotorSamplesTest.test_import_contract_preserves_pcm_and_stable_unique_uids) ... ok
+test_loop_quality_and_headroom (test_kart_motor_samples.KartMotorSamplesTest.test_loop_quality_and_headroom) ... ok
+test_manifest_matches_the_delivered_wav_bytes (test_kart_motor_samples.KartMotorSamplesTest.test_manifest_matches_the_delivered_wav_bytes) ... ok
+test_profiles_are_not_the_same_pcm_with_only_a_new_gain (test_kart_motor_samples.KartMotorSamplesTest.test_profiles_are_not_the_same_pcm_with_only_a_new_gain) ... ok
+test_sample_bank_has_a_bounded_mobile_footprint (test_kart_motor_samples.KartMotorSamplesTest.test_sample_bank_has_a_bounded_mobile_footprint) ... ok
+test_sources_have_concrete_free_licenses_and_byte_identity (test_kart_motor_samples.KartMotorSamplesTest.test_sources_have_concrete_free_licenses_and_byte_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.905s
+
+OK

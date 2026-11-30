@@ -80,16 +80,19 @@ def string_value(value: str) -> bytes:
     return struct.pack("<II", 5, len(encoded)) + encoded
 
 
-def refresh_resource(raw: bytes, sources: dict[str, str], new_digest: str) -> tuple[bytes, dict]:
-    require(tuple(sources) == SOURCE_PATHS and sources[RUNTIME] == OLD_RUNTIME,
+def refresh_resource(raw: bytes, sources: dict[str, str], new_digest: str, *,
+                     previous_digest: str = OLD_RUNTIME) -> tuple[bytes, dict]:
+    require(len(previous_digest) == 64 and all(char in "0123456789abcdef" for char in previous_digest),
+            "Invalid original digest")
+    require(tuple(sources) == SOURCE_PATHS and sources[RUNTIME] == previous_digest,
             "Unexpected original generator provenance")
     require(len(new_digest) == 64 and all(char in "0123456789abcdef" for char in new_digest)
-            and new_digest != OLD_RUNTIME, "Invalid replacement digest")
+            and new_digest != previous_digest, "Invalid replacement digest")
     body, blocks, decoded = decode_resource(raw)
     pattern = b"".join(string_value(path) + string_value(sources[path]) for path in SOURCE_PATHS)
     require(body.count(b"feedback_generator_sha256\0") == 1 and body.count(pattern) == 1,
             "Expected typed generator metadata dictionary is missing or ambiguous")
-    old = OLD_RUNTIME.encode("ascii")
+    old = previous_digest.encode("ascii")
     require(body.count(old) == 1 and body.count(new_digest.encode("ascii")) == 0,
             "Original runtime provenance is missing or ambiguous")
     offset = body.index(old)

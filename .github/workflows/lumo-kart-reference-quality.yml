@@ -27,6 +27,8 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
+      - name: Verify bounded driver scheduling rules
+        run: python3 tools/quality_refresh/test_driver_change_scope.py
       - name: Determine whether the exact driver fixture changed
         id: scope
         run: python3 tools/quality_refresh/driver_change_scope.py
@@ -55,9 +57,11 @@ jobs:
             --case 'kart_reference_quality_regression.gd:[ReferenceQuality] PASS' \
             --case 'kart_reference_speed_measurement_regression.gd:[ReferenceSpeedMeasurement] PASS' \
             --case 'kart_cinema_rock_material_regression.gd:[KartCinemaRock] PASS' \
+            --case 'kart_speed_measurement_regression.gd:[KartSpeedMeasurement] PASS' \
             --case 'kart_reference_course_contract.gd:REFERENCE_COURSE_CONTRACT' \
             --case 'kart_reference_rival_regression.gd:[ReferenceRivals] PASS' \
             --case 'kart_lumo_tail_motion_regression.gd:[LumoTailMotion] PASS' \
+            --case 'kart_vehicle_regression.gd:[KartVehicle] Geometry/colours, shadows, animations, effects, LOD and hysteresis passed' \
             --case 'kart_track_contract.gd:[TrackContract] tiefenrausch' \
             --case 'kart_sonnenhafen_obstruction_regression.gd:[RoadObstruction] PASS' \
             --case 'kart_surface_grip_regression.gd:KART_SURFACE_GRIP_OK' \
@@ -66,6 +70,7 @@ jobs:
             --case 'kart_catalog_dune_geometry.gd:CATALOG_DUNE_GEOMETRY_OK' \
             --case 'kart_star_compass_regression.gd:[KartStarCompass] PASS' \
             --case 'kart_chase_follow_regression.gd:[KartChaseFollow]' \
+            --case 'kart_hud_controls_regression.gd:KART_HUD_CONTROLS_OK' \
             --case 'kart_reference_lighting_regression.gd:REFERENCE_LIGHTING_REGRESSION' \
             --case 'kart_reference_visibility_regression.gd:REFERENCE_VISIBILITY_REGRESSION' \
             --case 'kart_reference_loop_support_clearance_regression.gd:REFERENCE_LOOP_SUPPORT_CLEARANCE_OK' \
@@ -75,6 +80,11 @@ jobs:
             --case 'kart_touch_regression.gd:[KartTouchTests] PASS' \
             --case 'mobile_safe_area_regression.gd:MOBILE_SAFE_AREA_PASS' \
             --case 'kart_record_revision_regression.gd:[KartRecordRevisions] PASS' \
+            --case 'kart_reference_coast_regression.gd:[CoastalGeometry]' \
+            --case 'kart_reference_architecture_regression.gd:REFERENCE_ARCHITECTURE_CONTRACT_OK' \
+            --case 'kart_reference_headland_geometry.gd:REFERENCE_HEADLAND_GEOMETRY_OK' \
+            --case 'kart_catalog_dune_geometry.gd:CATALOG_DUNE_GEOMETRY_OK' \
+            --case 'kart_reference_visibility_regression.gd:REFERENCE_VISIBILITY_REGRESSION' \
             --case 'kart_harbor_route_regression.gd:[KartHarborRoutes]'
       - name: Verify camera-driven LOD and all harbor and rival jump approaches
         env:
@@ -128,6 +138,14 @@ jobs:
           apex_koloss_extreme_seed20261130|apex_lagune|koloss|pro|20261130
           CASES
           test "$failures" -eq 0
+      - name: Preserve immediate mine hitch diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-MINE-HITCH-DIAGNOSTICS-${{ github.run_id }}-${{ github.run_attempt }}
+          path: quality-proof/mine-hitches*
+          retention-days: 30
+          if-no-files-found: warn
       - name: Render success and intentional failure states
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-states-user
@@ -243,6 +261,7 @@ jobs:
           python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
             --output quality-proof/import --import-project --timeout 900
       - name: Drive complete reference course with real renderer
+        id: race_capture
         env:
           LUMO_COURSE: ${{ matrix.course }}
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-race-user
@@ -258,12 +277,19 @@ jobs:
             "--video=$GITHUB_WORKSPACE/quality-proof/video"
           test -n "$(find quality-proof/captures -type f -name '*.png' -print -quit)"
       - name: Encode continuous runtime captures and verify video provenance
+        if: always()
         env:
           LUMO_COURSE: ${{ matrix.course }}
+          LUMO_RACE_STEP_OUTCOME: ${{ steps.race_capture.outcome }}
         run: |
-          python3 tools/quality_refresh/encode_capture_video.py \
-            --frames quality-proof/video \
-            --output "quality-proof/$LUMO_COURSE.mp4" --remove-frames
+          if test -s quality-proof/video/video.json && test -s quality-proof/video/frame_000001.jpg; then
+            python3 tools/quality_refresh/encode_capture_video.py \
+              --frames quality-proof/video \
+              --output "quality-proof/$LUMO_COURSE.mp4" --remove-frames \
+              --source-acceptance "$LUMO_RACE_STEP_OUTCOME"
+          else
+            printf '%s\n' 'No finalized runtime sequence is available; preserve any incomplete evidence without encoding it.'
+          fi
       - name: Preserve complete race and frame evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -285,8 +311,18 @@ jobs:
       - name: Import exact candidate
         run: |
           python3 tools/quality_refresh/run_acceptance.py --godot "$(command -v godot)" \
-            --output quality-proof/import --import-project --timeout 900 \
-            --case 'kart_catalog_review_world_survey.gd:CATALOG_REVIEW_WORLD_SURVEY_OK'
+            --output quality-proof/import --import-project --timeout 900
+      - name: Verify two review anchors against every actual legacy world
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-legacy-survey-user
+        run: |
+          set -euo pipefail
+          mkdir -p quality-proof/legacy-survey
+          python3 tools/run_godot_probe.py --timeout 900 --required 'CATALOG_REVIEW_WORLD_SURVEY_OK' \
+            --log quality-proof/legacy-survey.log -- \
+            godot --headless --path . --audio-driver Dummy --single-threaded-scene \
+            --script res://scripts/tests/kart_catalog_review_world_survey.gd -- \
+            "--output=$GITHUB_WORKSPACE/quality-proof/legacy-survey/catalog_review_world_survey.json"
       - name: Verify each existing track through actual runtime
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-legacy-user

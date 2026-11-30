@@ -1733,9 +1733,9 @@ func _apply_responsive_layout() -> void:
 		button.add_theme_font_size_override("font_size", roundi((15.0 if short_landscape else 21.0) * ui_scale))
 	for button in pause_navigation.get_children():
 		if button is Button:
-			button.custom_minimum_size.y = (44.0 if compact else 76.0) * ui_scale
+			button.custom_minimum_size.y = (48.0 if compact else 76.0) * ui_scale
 			button.custom_minimum_size.x = maxf(
-				44.0 * ui_scale, (modal_width - 24.0 * ui_scale) * 0.5
+				48.0 * ui_scale, (modal_width - 24.0 * ui_scale) * 0.5
 			)
 			button.add_theme_font_size_override(
 				"font_size", roundi((15.0 if compact else 18.0) * ui_scale)
@@ -2135,7 +2135,12 @@ func _advance_garden_world(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not is_finite(delta) or delta <= 0.0:
+	if not is_finite(delta) or delta < 0.0:
+		return
+	if delta == 0.0:
+		# Restore/rebuild callers may request a visual refresh with no time
+		# advance. Keep it separate from all movement, events and timers.
+		_sync_frozen_race_visuals()
 		return
 	if is_instance_valid(reference_runtime) and racing and not paused and not finished:
 		# Bound physical travel, not the wall clock: every elapsed second is
@@ -2158,6 +2163,19 @@ func _physics_process(delta: float) -> void:
 			_race_physics_step(delta / float(steps))
 	else:
 		_race_physics_step(delta)
+
+
+func _sync_frozen_race_visuals() -> void:
+	if menu_active or not is_instance_valid(player) or track_length <= 0.0:
+		return
+	if mode != "arena":
+		var lap: int = int(distance / track_length)
+		for index in range(gems.size()):
+			gems[index].visible = not collected.has(_gem_key(lap, index))
+		_sync_item_box_visibility()
+	if is_instance_valid(reference_runtime):
+		reference_runtime.sync_visuals(self)
+	_update_hud()
 
 
 func _race_physics_step(delta: float) -> void:
@@ -4009,6 +4027,7 @@ func _track_events() -> void:
 				drift_charge, hit_timer > 0.0
 			)
 			item_box_collected[item_key] = true
+			item_boxes[i].visible = false
 			item = str(reward.item)
 			if is_instance_valid(drive_feedback):
 				drive_feedback.collect_item(item_boxes[i].global_position, item)
@@ -4194,6 +4213,9 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 		camera_follow.reset()
 		_update_result_camera(delta, snap)
 		return
+	if is_instance_valid(reference_runtime) and reference_runtime.holding_player(elapsed):
+		_update_reference_catch_camera(delta, snap)
+		return
 	# Heinz' racing references keep the kart large in frame and put the horizon/
 	# setpiece directly ahead. Speed stretches the view; boost never teleports it.
 	if loop_state.active:
@@ -4289,6 +4311,22 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 			roll = clampf(roll + road_roll * 0.08, -VISUAL_GRADE.CAMERA_ROLL_MAX, VISUAL_GRADE.CAMERA_ROLL_MAX)
 		camera.rotate_object_local(Vector3(0, 0, 1), roll * (1.0 - upright * 0.48))
 	_update_camera_speed_effects(delta, snap, speed_ratio)
+
+
+## The visible shark hit briefly owns the player's already interrupted view.
+## The same chase-camera owner frames both participants from the open sea side.
+## This changes no hit volume, held position, timer, input or safe restart.
+func _update_reference_catch_camera(delta: float, snap: bool) -> void:
+	var bay: Dictionary = REFERENCE_RULES.data(world).shark_bay
+	var attack_frame: Basis = world.frame(float(bay.attack_distance))
+	var anchor: Vector3 = player.position
+	var desired: Vector3 = anchor + attack_frame.x * 8.6 + attack_frame.z * 6.0 + Vector3.UP * 4.0
+	var focus: Vector3 = anchor + Vector3.UP * 1.1
+	var immediate: bool = snap or reduced_motion
+	camera.position = camera_follow.position(camera.position, desired, anchor,
+		player.get_instance_id(), delta, 16.0, immediate, 32.0)
+	camera.look_at(focus)
+	_update_camera_speed_effects(delta, immediate, 0.0)
 
 
 ## Ergebnisbild: Kamera vorn rechts vor dem Kart, so gedreht, dass Lumo in der
