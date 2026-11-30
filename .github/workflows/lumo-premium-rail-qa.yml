@@ -19,7 +19,7 @@ permissions:
 jobs:
   godot-rail-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -41,7 +41,7 @@ jobs:
           set -euo pipefail
           export GODOT_BIN="$HOME/godot-bin/godot"
           "$GODOT_BIN" --version
-          timeout 180 "$GODOT_BIN" --headless --editor --import --quit 2>&1 | tee /tmp/rail-import.log
+          timeout 900 "$GODOT_BIN" --headless --single-threaded-scene --editor --import --quit 2>&1 | tee /tmp/rail-import.log
           if grep -qE 'SCRIPT ERROR|Parse Error|ERROR:' /tmp/rail-import.log; then exit 1; fi
       - name: Validate first-track rail geometry with actual Godot runtime
         run: |

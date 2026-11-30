@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "github_repository": "Ullmann27/lumo-godot",
+  "gitlab_project_id": 88341388,
+  "gitlab_project_path": "continuum-devicce-ai-group1/lumo-godot",
+  "development_authority": "github",
+  "independent_validation_provider": "gitlab",
+  "standard_document": "docs/DUAL_PLATFORM_STANDARD.md",
+  "tracked_dependency_inputs": [
+    "project.godot",
+    "export_presets.cfg",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "source_precheck_document": "docs/engineering/SOURCE_PROVENANCE_CHECKS.md"
+}

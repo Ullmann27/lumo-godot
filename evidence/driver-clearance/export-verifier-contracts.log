@@ -1,0 +1,19 @@
+test_actual_export_attribute_and_index_failures_are_rejected (test_driver_clearance_export.DriverClearanceExportContracts.test_actual_export_attribute_and_index_failures_are_rejected) ... ok
+test_actual_export_mutations_to_render_bindings_are_rejected (test_driver_clearance_export.DriverClearanceExportContracts.test_actual_export_mutations_to_render_bindings_are_rejected) ... ok
+test_authored_counts_do_not_inherit_meshy_only_limits (test_driver_clearance_export.DriverClearanceExportContracts.test_authored_counts_do_not_inherit_meshy_only_limits) ... ok
+test_capture_matrix_rejects_duplicate_missing_and_omitted_pose (test_driver_clearance_export.DriverClearanceExportContracts.test_capture_matrix_rejects_duplicate_missing_and_omitted_pose) ... ok
+test_changed_spec_or_lod_manifest_cannot_redefine_provenance (test_driver_clearance_export.DriverClearanceExportContracts.test_changed_spec_or_lod_manifest_cannot_redefine_provenance) ... ok
+test_cli_error_replaces_old_pass_report (test_driver_clearance_export.DriverClearanceExportContracts.test_cli_error_replaces_old_pass_report) ... [DriverClearanceExport] FAIL bad source
+ok
+test_matrix_count_cannot_hide_duplicate_keys_or_failure (test_driver_clearance_export.DriverClearanceExportContracts.test_matrix_count_cannot_hide_duplicate_keys_or_failure) ... ok
+test_mutated_skin_and_self_signed_index_do_not_replace_pinned_archive (test_driver_clearance_export.DriverClearanceExportContracts.test_mutated_skin_and_self_signed_index_do_not_replace_pinned_archive) ... ok
+test_real_material_free_glb_passes_but_self_reported_source_cannot (test_driver_clearance_export.DriverClearanceExportContracts.test_real_material_free_glb_passes_but_self_reported_source_cannot) ... ok
+test_real_reviewed_inputs_form_1026_distinct_cases (test_driver_clearance_export.DriverClearanceExportContracts.test_real_reviewed_inputs_form_1026_distinct_cases) ... ok
+test_skin_byte_count_and_finite_coordinates (test_driver_clearance_export.DriverClearanceExportContracts.test_skin_byte_count_and_finite_coordinates) ... ok
+test_subset_and_fleet_only_are_partial_and_nonzero (test_driver_clearance_export.DriverClearanceExportContracts.test_subset_and_fleet_only_are_partial_and_nonzero) ... ok
+test_triangle_budget_uses_exported_index_count (test_driver_clearance_export.DriverClearanceExportContracts.test_triangle_budget_uses_exported_index_count) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.026s
+
+OK

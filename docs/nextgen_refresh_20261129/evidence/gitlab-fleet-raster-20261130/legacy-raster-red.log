@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/lumo-gitlab-native-20261130/raster-material-contract-fix-20261130/evidence/verify_meshy_feedback_rasters.before.py.txt", line 162, in <module>
+    main()
+  File "/tmp/lumo-gitlab-native-20261130/raster-material-contract-fix-20261130/evidence/verify_meshy_feedback_rasters.before.py.txt", line 152, in main
+    result = verify(args.proof_dir, args.source_sha)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-gitlab-native-20261130/raster-material-contract-fix-20261130/evidence/verify_meshy_feedback_rasters.before.py.txt", line 70, in verify
+    require({"RearBrakeLens", "InsetCyanLens"}.issubset(materials), "Missing brake or neon mount")
+  File "/tmp/lumo-gitlab-native-20261130/raster-material-contract-fix-20261130/evidence/verify_meshy_feedback_rasters.before.py.txt", line 16, in require
+    raise ValueError(message)
+ValueError: Missing brake or neon mount

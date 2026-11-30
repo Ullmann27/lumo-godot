@@ -1,0 +1,14 @@
+{
+  "base_remote_commit": "f14909019da416f495b25a69154a4d844675ed0c",
+  "runner_exit_code": 0,
+  "source_sha256": {
+    "scripts/games/kart_reference_light_profile.gd": "6685d1b4acc177ab1a778d605bed0e11fdf9f4adee79be4c7ecf2a616e5435b7",
+    "scripts/games/kart_reference_lighting.gd": "329ef517754d775e70fde3cf2940d0c8373024fc8d5a649252aefae4301c7df9",
+    "scripts/games/kart_reference_environment.gd": "5c600a5e69ac665d2a7a27888ca1110cb7efacc5a755560827517749b5e2cb3b",
+    "scripts/games/kart_reference_courses.gd": "d3ccfa607ffa275e736bd7c377d6666effe1ed6d7826abcb65f82a0229882c1a",
+    "scripts/tests/kart_reference_lighting_regression.gd": "50eb40749b034a16952d382dad639f379f2f2f881c4acd2fc053a547bc2864cc"
+  },
+  "source_changed_during_run": false,
+  "wall_seconds": 0.3990391000006639,
+  "scope": "Actual light resource and transition tests; no rendered images; only enumerated sources held constant"
+}

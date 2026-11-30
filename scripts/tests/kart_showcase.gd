@@ -31,9 +31,24 @@ func _setup() -> void:
 	game.speed = 16
 	game.message.text = "SONNENHAFEN-CUP · Neon-Stick links · Drift und Boost rechts"
 	game.opponent_distances.assign([30.0, 35.0, 41.0, 50.0, 60.0])
-	game._physics_process(0)
+	_pose_race()
+	game._physics_process(1.0 / 60.0)
 	game._update_camera(1, true)
 	DirAccess.make_dir_recursive_absolute("res://exports/screenshots")
+
+
+func _pose_race() -> void:
+	# A fixed-location render is not a driven lap. Keep physical position,
+	# sampling hint and motion consistent before its real positive frame.
+	game.previous_road_distance = game.distance
+	game.player.transform = game.world.reset_transform(game.distance, 0.0)
+	game.player_heading = game._heading(game.distance)
+	game.physical_velocity = game.world.forward(game.distance) * game.speed
+	for index in range(game.opponents.size()):
+		game.opponents[index].transform = game.world.reset_transform(
+			game.opponent_distances[index], game.opponent_lanes[index]
+		)
+		game.opponent_headings[index] = game._heading(game.opponent_distances[index])
 
 
 func _capture(name: String) -> void:
@@ -62,13 +77,14 @@ func _process(_delta: float) -> bool:
 		for i in range(game.opponents.size()):
 			game.opponent_distances[i] = game.distance + 3 + i * 5
 		game.boost_time = 3
-		game._physics_process(0)
+		_pose_race()
+		game._physics_process(1.0 / 60.0)
 		game._update_camera(1, true)
 	if frame_index == 35:
 		_capture("sonnenhafen-bridge")
 		game.boost_time = 0
 		game._pause()
-		game._physics_process(0)
+		game._physics_process(1.0 / 60.0)
 	if frame_index == 50:
 		_capture("sonnenhafen-pause")
 		game._resume()
@@ -84,7 +100,7 @@ func _process(_delta: float) -> bool:
 		event.pressed = true
 		event.position = game.joystick.size * 0.5 + Vector2(45, -12)
 		game.joystick._gui_input(event)
-		game._physics_process(0)
+		game._physics_process(1.0 / 60.0)
 	if frame_index == 80:
 		_capture("sonnenhafen-joystick")
 		samples.sort()

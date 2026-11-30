@@ -202,15 +202,53 @@ static func phase_of(state: Dictionary) -> String:
 
 ## Mittelpunkt und Radius des Kompasses über dem Item-Feld.
 static func layout(view: Vector2, item_rect: Rect2, s: float) -> Dictionary:
-	# Rechts oben unter der Streckenkarte, über dem freien Himmel: verdeckt weder Kart,
-	# Fahrbahn vor dem Kart noch einen Knopf. Die Energiebahn läuft vom Kart hierher, das
-	# Ergebnis danach als kurze Lichtspur hinunter ins Item-Feld.
+	# Keep the complete result halo inside the safe HUD. The passive minimap
+	# reserves this painted area while the compass is active.
 	var radius: float = 104.0 * s
-	var centre := Vector2(view.x - radius - 30.0 * s, view.y * 0.47)
+	var halo_extent: float = radius * 1.5 + 3.0 * s
+	var centre := Vector2(view.x - halo_extent - 12.0 * s, view.y * 0.47)
 	if item_rect.size.x > 0.0:
 		centre.y = minf(centre.y, item_rect.position.y - radius - 150.0 * s)
 	centre.y = maxf(centre.y, radius + 150.0 * s)
 	return {"centre": centre, "radius": radius}
+
+
+## Stable painted bounds for the complete selection/result cycle. Reserving
+## the largest halo and the fading label once avoids a moving minimap each tick.
+static func occupied_rects(
+	view: Vector2, item_rect: Rect2, s: float, compass: Dictionary
+) -> Array[Rect2]:
+	var rectangles: Array[Rect2] = []
+	if compass.is_empty():
+		return rectangles
+	var place: Dictionary = layout(view, item_rect, s)
+	var radius: float = place.radius
+	var centre: Vector2 = place.centre
+	var extent: float = radius * (1.1 if bool(compass.get("reduced", false)) else 1.5) + 3.0 * s
+	rectangles.append(Rect2(centre - Vector2.ONE * extent, Vector2.ONE * extent * 2.0))
+	var result_id: String = str(compass.get("result", ""))
+	var full_badge: Dictionary = result_badge(centre, radius, s, result_id)
+	var fading_badge: Dictionary = result_badge(centre, radius * 0.55, s, result_id)
+	var badge_rect: Rect2 = full_badge.rect
+	rectangles.append(badge_rect.merge(fading_badge.rect).grow(2.0 * s))
+	return rectangles
+
+
+## The same font, position and padding as KartItemHud._badge; shared by the
+## actual drawing and the occupied-area calculation.
+static func result_badge(centre: Vector2, radius: float, s: float, result_id: String) -> Dictionary:
+	var name: String = str(ITEM_CATALOG.entry(result_id).get("name", result_id))
+	var font_size: float = 30.0 * s
+	var extent: Vector2 = BADGE_FONT.get_string_size(
+		name, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(10, int(font_size))
+	)
+	var half_width: float = extent.x * 0.5 + font_size * 0.8
+	var at: Vector2 = centre + Vector2(-radius - half_width - 14.0 * s, 0.0)
+	at.x = maxf(at.x, half_width + 12.0 * s)
+	var padding := Vector2(font_size * 0.6, font_size * 0.3)
+	var rect := Rect2(at - extent * 0.5 - padding - Vector2(0.0, font_size * 0.05),
+		extent + padding * 2.0)
+	return {"text": name, "font_size": font_size, "centre": at, "rect": rect}
 
 
 ## Zeichnet Energiebahn und Kompass auf das HUD (eine Zeichenfläche, billig fürs Handy).
@@ -222,7 +260,8 @@ static func draw_on(hud: Control, compass: Dictionary, item_rect: Rect2, s: floa
 	var radius: float = place.radius
 	var reduced_motion: bool = bool(compass.get("reduced", false))
 	if compass.has("trail_screen") and not reduced_motion:
-		_draw_trail(hud, compass.trail_screen, centre, float(compass.trail_age) / TRAIL_SECONDS, s)
+		var trail_local: Vector2 = hud.get_global_transform_with_canvas().affine_inverse() * Vector2(compass.trail_screen)
+		_draw_trail(hud, trail_local, centre, float(compass.trail_age) / TRAIL_SECONDS, s)
 	var t: float = float(compass.t)
 	var seconds: float = maxf(0.01, float(compass.total))
 	var appear: float = 1.0 if reduced_motion else smoothstep(0.0, 1.0, clampf(t / 0.3, 0.0, 1.0))
@@ -391,15 +430,6 @@ static func _draw_dial(
 			true
 		)
 		hud.draw_circle(tip, 10.0 * s, Color(1, 1, 1, 0.9 * (1.0 - age)))
-	var name: String = str(ITEM_CATALOG.entry(result_id).get("name", result_id))
+	var badge: Dictionary = result_badge(centre, radius, s, result_id)
 	var colour: Color = ITEM_CATALOG.color(result_id)
-	# Namensschild ganz im Bild halten.
-	var font_size: float = 30.0 * s
-	var half_width: float = (
-		BADGE_FONT.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, int(font_size)).x * 0.5
-		+ font_size * 0.8
-	)
-	# Links neben dem Kompass, auf Höhe des Ergebnisses: nie unter einem Knopf.
-	var badge_at: Vector2 = centre + Vector2(-radius - half_width - 14.0 * s, 0.0)
-	badge_at.x = maxf(badge_at.x, half_width + 12.0 * s)
-	hud.call("_badge", name, badge_at, font_size, Color(colour.darkened(0.45), alpha))
+	hud.call("_badge", badge.text, badge.centre, badge.font_size, Color(colour.darkened(0.45), alpha))

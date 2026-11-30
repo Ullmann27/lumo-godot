@@ -10,9 +10,11 @@ var sample_clock: float = 0.0
 var record_key: String = ""
 var previous_best: float = 0.0
 var earned_unlocks: Array = []
+var _storage_path: String = FILE
 
-func _init() -> void:
-	config.load(FILE)
+func _init(storage_path: String = FILE) -> void:
+	_storage_path = storage_path
+	config.load(_storage_path)
 	earned_unlocks = config.get_value("profile", "unlocks", [])
 
 func update_unlocks(stars: int, drivers: Array[Dictionary], karts: Array[Dictionary]) -> void:
@@ -28,6 +30,12 @@ func begin(track: String, kart: String, difficulty: String) -> void:
 	# Strecken 2.0: jumps and gaps changed the drivable road again ("_s2").
 	var thrills: Script = load("res://scripts/games/kart_track_thrills.gd")
 	var suffix: String = passages.ghost_suffix(track) + ("_s2" if thrills.has(track) else "")
+	# The canonical revision also covers changed grip and hazard rules when the
+	# centreline itself is unchanged. Previous times, ghosts and unlocks stay saved.
+	var tracks: Script = load("res://scripts/games/kart_tracks.gd")
+	var revision: String = str(tracks.definition(track).get("track_revision", ""))
+	if not revision.is_empty():
+		suffix += "_" + revision.validate_filename()
 	record_key = "%s%s_%s_%s_v3" % [track, suffix, kart, difficulty]
 	previous_best = float(config.get_value("times", record_key, 0.0))
 	recording.clear()
@@ -83,6 +91,6 @@ func finish(elapsed: float, valid: bool) -> bool:
 	return _save()
 
 func _save() -> bool:
-	if config.save(FILE + ".tmp") != OK:
+	if config.save(_storage_path + ".tmp") != OK:
 		return false
-	return DirAccess.rename_absolute(FILE + ".tmp", FILE) == OK
+	return DirAccess.rename_absolute(_storage_path + ".tmp", _storage_path) == OK

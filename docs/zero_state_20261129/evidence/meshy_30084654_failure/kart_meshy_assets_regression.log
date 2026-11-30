@@ -1,0 +1,85 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[MeshyKart] comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] gecko_velo teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] boru_rally teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] nala_comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] noa_tide teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] iva_aurora teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] turbo teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] zuri_volt teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] blitz teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] terra teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] koloss teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] phantom teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] stella teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] fallback missing LOD2 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] fallback unreduced LOD2 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] fallback shifted LOD2 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] fallback missing UV0 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] paint comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] paint comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] paint comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] paint glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] paint glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] paint glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] paint boru_rally teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] paint boru_rally teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] paint boru_rally teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] FAIL: glider real workshop selection enables its visible neon channels
+[MeshyKart] FAIL: glider garage keeps real neon rail and floor geometry
+[MeshyKart] FAIL: glider real wheel material follows the selected neon
+[MeshyKart] FAIL: glider real wheel material follows the selected neon
+[MeshyKart] FAIL: glider real wheel material follows the selected neon
+[MeshyKart] FAIL: glider real wheel material follows the selected neon
+[MeshyKart] neon glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] FAIL: glider real workshop selection enables its visible neon channels
+[MeshyKart] FAIL: glider garage keeps real neon rail and floor geometry
+[MeshyKart] FAIL: glider real wheel material follows the selected neon
+[MeshyKart] FAIL: glider real wheel material follows the selected neon
+[MeshyKart] FAIL: glider real wheel material follows the selected neon
+[MeshyKart] FAIL: glider real wheel material follows the selected neon
+[MeshyKart] neon glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] FAIL: iva_aurora real workshop selection enables its visible neon channels
+[MeshyKart] FAIL: iva_aurora garage keeps real neon rail and floor geometry
+[MeshyKart] FAIL: iva_aurora real wheel material follows the selected neon
+[MeshyKart] FAIL: iva_aurora real wheel material follows the selected neon
+[MeshyKart] FAIL: iva_aurora real wheel material follows the selected neon
+[MeshyKart] FAIL: iva_aurora real wheel material follows the selected neon
+[MeshyKart] neon iva_aurora teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] FAIL: iva_aurora real workshop selection enables its visible neon channels
+[MeshyKart] FAIL: iva_aurora garage keeps real neon rail and floor geometry
+[MeshyKart] FAIL: iva_aurora real wheel material follows the selected neon
+[MeshyKart] FAIL: iva_aurora real wheel material follows the selected neon
+[MeshyKart] FAIL: iva_aurora real wheel material follows the selected neon
+[MeshyKart] FAIL: iva_aurora real wheel material follows the selected neon
+[MeshyKart] neon iva_aurora teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] FAIL: blitz real workshop selection enables its visible neon channels
+[MeshyKart] FAIL: blitz garage keeps real neon rail and floor geometry
+[MeshyKart] FAIL: blitz real wheel material follows the selected neon
+[MeshyKart] FAIL: blitz real wheel material follows the selected neon
+[MeshyKart] FAIL: blitz real wheel material follows the selected neon
+[MeshyKart] FAIL: blitz real wheel material follows the selected neon
+[MeshyKart] neon blitz teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] FAIL: blitz real workshop selection enables its visible neon channels
+[MeshyKart] FAIL: blitz garage keeps real neon rail and floor geometry
+[MeshyKart] FAIL: blitz real wheel material follows the selected neon
+[MeshyKart] FAIL: blitz real wheel material follows the selected neon
+[MeshyKart] FAIL: blitz real wheel material follows the selected neon
+[MeshyKart] FAIL: blitz real wheel material follows the selected neon
+[MeshyKart] neon blitz teardown tracked=0 scene_released=true audio_released=true elapsed_ms=16
+[MeshyKart] high garage teardown tracked=0 scene_released=true audio_released=true elapsed_ms=0
+[MeshyKart] low garage teardown tracked=0 scene_released=true audio_released=true elapsed_ms=17
+[MeshyKart] checks=2929 failures=36

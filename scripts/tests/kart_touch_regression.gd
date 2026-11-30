@@ -116,7 +116,7 @@ func _run() -> void:
 	game.racing = true
 	game.paused = false
 	game.modal.hide()
-	game._physics_process(0)
+	game._physics_process(STEP)
 	await process_frame
 	await process_frame
 	assert(game.safe_ui.get_global_rect() == Rect2(0, 0, 1280, 720))

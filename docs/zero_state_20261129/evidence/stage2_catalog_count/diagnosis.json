@@ -1,0 +1,20 @@
+{
+  "commit": "f14909019da416f495b25a69154a4d844675ed0c",
+  "run_id": 46304059082,
+  "job_id": 141475283394,
+  "artifact_id": 15327992193,
+  "artifact_zip_sha256": "f917102ba5c73d27d1c7a5bdcd07c6ec6abebfed6e72ee8ff89742440ea445d6",
+  "tracked_diff_after_import_and_after_captures": "empty",
+  "failure": "Final workflow parser expected pre-catalogue total props 292/324; both actual headless and rendered probes reported319/351 with unchanged 12/40 fish",
+  "diagnosis": "World._flush_instances now installs three harbour catalogue landmarks, 27 additional instances. The aquarium builder is unchanged. The updated probe preserves the exact original aquarium counts, separately verifies the catalogue contribution, and includes all generated batches in its snapshot. Existing budgets, swept fish clearance, physical-route invariants and real-image gates are retained.",
+  "new_probe_result": {
+    "headless": "PASS",
+    "report": "headless-after.json",
+    "actual_original_aquarium_props": {
+      "low": 292,
+      "high": 324
+    },
+    "catalogue_props_per_quality": 27,
+    "rendered_recheck": "PENDING"
+  }
+}

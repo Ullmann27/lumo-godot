@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "base_remote_commit": "f14909019da416f495b25a69154a4d844675ed0c",
+  "source_sha256": {
+    "scripts/tests/kart_aquarium_clearance_regression.gd": "67510526a0ae6b9dde757663e39326ca92a96b899ca80e2975d98bf9ad376778",
+    "scripts/games/kart_harbor_aquarium.gd": "39c60998613d6206c7a6182a99bf90084a281a429120449df675e79280a795e0",
+    "scripts/games/kart_catalog_quality.gd": "bfd7eee2ca4f5a5d49dd1dcfc0cf4ec92cad4ab6c202cb01654e4e21c7068678",
+    "scripts/games/kart_world.gd": "6393ebbb9c5c7f4b656ea87c43e81b54f9a42c294d6fe9e6ba4eb86e2604ed1d",
+    "scripts/games/kart_tracks.gd": "821b07c7861d1755c394b5c5cbf2e1e9f7f39bafa82221d289ed08e8b768984e",
+    "assets/shaders/kart_aquarium.gdshader": "88b002617763986a880bf190a2c3424ec8c906eb47ba7814943d00698caf18c6"
+  },
+  "source_changed_during_run": false,
+  "exit_code": 0,
+  "wall_seconds": 1.5964195410015236,
+  "rendered_images": false,
+  "scope": "Actual aquarium, catalogue and batching contracts in headless engine. Existing GPU clearance remains a separate renderer gate."
+}

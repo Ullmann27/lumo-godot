@@ -61,6 +61,25 @@ static func exit_lane(data: Dictionary) -> float:
 	return float(data.lane) + exit_shift_of(data)
 
 
+## A grounded kart owns its normal road motion up to this exact swept plane.
+## The loop owns only the remaining time after the crossing. This prevents the
+## removed base road from starting a fall one tick before loop contact begins.
+static func entry_crossing(world, data: Dictionary, from: Vector3, to: Vector3) -> Dictionary:
+	if data.is_empty():
+		return {}
+	var basis: Basis = world.frame(float(data.start))
+	var origin: Vector3 = world.position_at(float(data.start), float(data.lane))
+	var forward: Vector3 = -basis.z
+	var before: float = (from - origin).dot(forward)
+	var after: float = (to - origin).dot(forward)
+	if before > 0.0001 or after < 0.0 or after - before <= 0.000001:
+		return {}
+	var fraction: float = clampf(-before / (after - before), 0.0, 1.0)
+	var point: Vector3 = from.lerp(to, fraction)
+	return {"fraction": fraction, "point": point,
+		"lateral": (point - origin).dot(basis.x), "forward": forward}
+
+
 ## Fraction of the sideways shift done at u; flat at both road joins.
 static func shift_fraction(u: float) -> float:
 	var t: float = clampf(u, 0.0, 1.0)
@@ -75,20 +94,21 @@ static func path_length(data: Dictionary) -> float:
 ## Route metres consumed by this optional branch, including actual approach and return.
 static func advance_of(data: Dictionary) -> float:
 	if not bool(data.get("branch", false)):
-		return ADVANCE
-	return float(data.get("approach_m", 26.0)) + ADVANCE + float(data.get("return_m", 30.0))
+		return float(data.get("route_advance", ADVANCE))
+	return float(data.get("approach_m", 26.0)) + float(data.get("ring_advance", ADVANCE)) + float(data.get("return_m", 30.0))
 
 
 static func road_distance_at(data: Dictionary, u: float) -> float:
 	var t: float = clampf(u, 0.0, 1.0)
 	if not bool(data.get("branch", false)):
-		return float(data.start) + t * ADVANCE
+		return float(data.start) + t * advance_of(data)
 	var approach: float = float(data.get("approach_m", 26.0))
+	var ring_advance: float = float(data.get("ring_advance", ADVANCE))
 	if t < 0.25:
 		return float(data.start) + approach * t * 4.0
 	if t <= 0.75:
-		return float(data.start) + approach + ADVANCE * (t - 0.25) * 2.0
-	return float(data.start) + approach + ADVANCE + float(data.get("return_m", 30.0)) * (t - 0.75) * 4.0
+		return float(data.start) + approach + ring_advance * (t - 0.25) * 2.0
+	return float(data.start) + approach + ring_advance + float(data.get("return_m", 30.0)) * (t - 0.75) * 4.0
 
 
 static func lane_at(data: Dictionary, u: float) -> float:
@@ -230,7 +250,9 @@ func advance(world, delta: float, steering: float, braking: float, throttle: boo
 	var slope: float = (-basis.z).y
 	# Preserve the original arcade loop with a stock setup. Combined vehicle,
 	# upgrade and mounted-part factors change only the corresponding controls.
-	speed += (-GRAVITY * slope - braking * 13.0 * control_scales.y + (0.9 * control_scales.x if throttle else -0.2)) * delta
+	var gravity: float = float(layout.get("gravity", GRAVITY))
+	var brake_force: float = float(layout.get("brake_force", 13.0))
+	speed += (-gravity * slope - braking * brake_force * control_scales.y + (0.9 * control_scales.x if throttle else -0.2)) * delta
 	var limit: float = float(layout.get("lateral_limit", LATERAL_LIMIT))
 	lateral += steering * delta * 1.5 * control_scales.z
 	if absf(lateral) > limit:
@@ -323,16 +345,19 @@ static func build_track(world, data: Dictionary, style: Dictionary) -> Dictionar
 			_quad(spine, a.left, b.left, b.left + inset_b + drop_b, a.left + inset_a + drop_a, -a.up, -b.up, 0, 1)
 			_quad(spine, a.right - inset_a + drop_a, b.right - inset_b + drop_b, b.right, a.right, -a.up, -b.up, 0, 1)
 	var deck_material := ShaderMaterial.new()
-	deck_material.shader = preload("res://assets/shaders/kart_stunt_loop.gdshader")
+	var reference: bool = bool(data.get("reference_loop", false))
+	deck_material.shader = preload("res://assets/shaders/kart_reference_loop.gdshader") if reference else preload("res://assets/shaders/kart_stunt_loop.gdshader")
+	if reference:
+		deck_material.set_shader_parameter("deck_width_m", half_width_of(data) * 2.0)
 	for key in ["deck_color", "chevron_color", "edge_color", "chevron_spacing"]:
 		if style.has(key):
 			deck_material.set_shader_parameter(key, style[key])
 	var wall_material := StandardMaterial3D.new()
 	wall_material.albedo_color = style.get("wall_color", Color("f4f7ef"))
-	wall_material.roughness = 0.35
+	wall_material.roughness = 0.76 if reference else 0.35
 	wall_material.emission_enabled = true
 	wall_material.emission = style.get("wall_glow", Color("ff9a2e"))
-	wall_material.emission_energy_multiplier = 0.35
+	wall_material.emission_energy_multiplier = 0.10 if reference else 0.35
 	wall_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var spine_material := StandardMaterial3D.new()
 	spine_material.albedo_color = style.get("spine_color", Color("2b3c5c"))
@@ -424,7 +449,12 @@ static func _quad(
 	var uvs: Array[Vector2] = [
 		Vector2(0, v_a), Vector2(1, v_a), Vector2(1, v_b), Vector2(0, v_a), Vector2(1, v_b), Vector2(0, v_b)
 	]
-	for i in range(6):
+	# Mesh fronts must agree with the contact normal. This changes no point,
+	# path, contact frame or arc-length integration.
+	var order: Array[int] = [0, 1, 2, 3, 4, 5]
+	if (b - a).cross(c - a).dot(normal_a + normal_b) > 0.0:
+		order = [0, 2, 1, 3, 5, 4]
+	for i: int in order:
 		tool.set_normal(normals[i])
 		tool.set_uv(uvs[i])
 		tool.add_vertex(corners[i])

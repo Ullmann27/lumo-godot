@@ -1,0 +1,178 @@
+{
+  "status": "OBSERVED_TEST_RESULTS_TRANSCRIBED_AFTER_EXECUTOR_RESET",
+  "date_utc": "2026-11-29",
+  "provenance": {
+    "method": "Transferred from actual tool outputs after the executor was replaced. This is not a byte-identical copy of the original JSON reports or logs.",
+    "original_raw_reports_lost_before_remote_backup": true,
+    "engine": "4.6.3.stable.official.7d41c59c4",
+    "integration_checkpoint": "28c56d7e5f16309862d7986a5f3721163576d015",
+    "note": "The workspace contained additional coordinated changes. Exact sources central to each result are named below; results do not certify a later composite commit.",
+    "next_requirement": "Run final candidate CI and retain original reports and source manifests."
+  },
+  "full_tiefenrausch_hitch_replay": {
+    "runner": "tools/run_godot_probe.py",
+    "required_marker": "[ReferenceRuntime] PASS",
+    "exit_code": 0,
+    "elapsed_wall_seconds": 43.54418770400025,
+    "runtime_blob": "17c7ba8960c6763d0f9b84c6915fb0c8fd44a208",
+    "capture_blob": "2877027b572c730f607a67f280feefeac451dc05",
+    "source_guard": {
+      "text_files": 1324,
+      "changes_observed": [],
+      "original_hash_manifest_lost": true
+    },
+    "input": "deterministic test driver, no human playtest",
+    "setup": {
+      "driver": "fox",
+      "kart": "comet",
+      "difficulty": "flott",
+      "race_seed": 20261129
+    },
+    "finished": true,
+    "simulated_seconds": 206.983333333376,
+    "checkpoints": 16,
+    "loops_completed": 2,
+    "resets": 0,
+    "wall_contacts": 0,
+    "recurrent_hitch_seconds": 0.1,
+    "hitch_step_interval": 17,
+    "measured_peak_mps": 239.792318344116,
+    "measured_reference_mps": 47.9820871353149,
+    "measured_peak_ratio": 4.99753830357305,
+    "actual_ratio_requirement": {
+      "minimum": 4.97,
+      "maximum": 5.03,
+      "unchanged": true
+    },
+    "normal_samples": 149,
+    "reference_settle_seconds": 0.5,
+    "normal_max_sample": {
+      "time": 33.3499999999994,
+      "road_distance": 1458.85096845503,
+      "delta_seconds": 0.0166666666666667,
+      "settled_seconds": 1.26666666666667,
+      "measured_mps": 47.9820871353149,
+      "drive_mps": 47.9816750715326,
+      "contact_velocity_mps": 47.9793853759766,
+      "vertical_mps": -0.900650024414062,
+      "ramp_height_m": 0,
+      "ramp_pitch_rad": 0,
+      "boost_seconds": 0,
+      "hit_seconds": 0,
+      "steering": -0.000896667002664842
+    },
+    "rivals": [
+      {
+        "kart": "duenenspur",
+        "recorded_spatial_launches": 2,
+        "recorded_valid_landings": 2,
+        "loops": 2,
+        "flight_rescues": 0
+      },
+      {
+        "kart": "schneewacht",
+        "recorded_spatial_launches": 2,
+        "recorded_valid_landings": 2,
+        "loops": 2,
+        "flight_rescues": 0
+      },
+      {
+        "kart": "kristallfalter",
+        "recorded_spatial_launches": 2,
+        "recorded_valid_landings": 2,
+        "loops": 2,
+        "flight_rescues": 0
+      },
+      {
+        "kart": "hafenflitzer",
+        "recorded_spatial_launches": 2,
+        "recorded_valid_landings": 2,
+        "loops": 2,
+        "flight_rescues": 0
+      },
+      {
+        "kart": "glutstrom",
+        "recorded_spatial_launches": 2,
+        "recorded_valid_landings": 2,
+        "loops": 2,
+        "flight_rescues": 0
+      }
+    ],
+    "image_capture_available": false,
+    "device_performance_measured": false,
+    "limitation": "The old section map still listed planned screenshot filenames in this headless run. No PNG or video acceptance is claimed. The later capture-honesty fix was not part of this successful run."
+  },
+  "record_compatibility_component": {
+    "exit_code": 0,
+    "elapsed_wall_seconds": 0.36333270900013304,
+    "checks": 306,
+    "passed": true,
+    "failures": [],
+    "required_marker": "[KartRecordRevisions] PASS",
+    "source_blobs": {
+      "scripts/games/kart_record_revision.gd": "7757f3fb124ef808d12aa8992871ba0b92339f6f",
+      "scripts/tests/kart_record_revision_regression.gd": "42c8372ef47631a109f8faa057c4c1b181c3dae6"
+    },
+    "source_guard": {
+      "dependency_files": 80,
+      "changes_observed": [],
+      "original_hash_manifest_lost": true
+    },
+    "scope": "Actual ConfigFile records and unlock retention, revision-based resume policy and real binary ghost codec. No complete race-scene or rendered UI acceptance."
+  },
+  "minimal_harness_contract": {
+    "script_blob": "489613228ecb415250b1878c12e670e5cef81e9d",
+    "python_exit_code": 0,
+    "marker": "HARNESS_SETTINGS_CONTRACT PASS",
+    "minimal_mode_files": 80,
+    "exact_project_mode_files": 134,
+    "exact_project_settings_byte_identical": true,
+    "real_autoloads_included": true,
+    "all_materialized_file_hashes_verified": true,
+    "existing_output_rejected_without_overwrite": true,
+    "mutable_import_sidecars_not_symlinked": true
+  },
+  "source_ci_baseline": {
+    "commit": "05cd67d3ec863f49b1f524e536632e5a3bca30c2",
+    "run_id": 46292009955,
+    "apex": {
+      "conclusion": "success",
+      "artifact_id": 15322894464,
+      "artifact_zip_sha256": "4f44e18fb8ed3a54665659642e3f056675cda420be9ba0d70e39a788a5f6cc62",
+      "zip_digest_locally_verified_before_reset": true,
+      "simulated_seconds": 151.850000000013,
+      "checkpoints": 16,
+      "resets": 0,
+      "wall_contacts": 0
+    },
+    "mine": {
+      "conclusion": "failure",
+      "reason": "strict x5 displacement quotient",
+      "artifact_id": 15322769324,
+      "artifact_zip_sha256": "cbf07cb0259b2fb5474420e3270f32eceb35e882a8305412fa4cfe48165b0488",
+      "zip_digest_locally_verified": false,
+      "selected_members_crc_verified": true,
+      "simulated_seconds": 205.300000000042,
+      "checkpoints": 16,
+      "loops_completed": 2,
+      "resets": 0,
+      "wall_contacts": 0,
+      "measured_peak_mps": 239.783992767334,
+      "measured_reference_mps": 48.6447608470917,
+      "measured_peak_ratio": 4.92928711318086
+    },
+    "legacy": {
+      "conclusion": "success",
+      "artifact_id": 15322604664
+    },
+    "mechanics": {
+      "conclusion": "failure",
+      "reason": "same strict x5 meter failure under recurring 100 ms frames",
+      "artifact_id": 15322378877
+    },
+    "driver": {
+      "conclusion": "failure",
+      "reason": "actual visible-surface BVH, handled separately"
+    }
+  }
+}

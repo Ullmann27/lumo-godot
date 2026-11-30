@@ -151,6 +151,68 @@ func _check_jungle_sections() -> void:
 	check(is_equal_approx(voice.volume_db, full_level), "normal racing level returns after calm section")
 
 
+func _check_reference_sections() -> void:
+	var world := Node.new()
+	root.add_child(world)
+	audio.play_track("tiefenrausch")
+	await _wall_wait(550)
+	_assert_song("mountain", "Tiefenrausch daylight")
+	check(audio.update_reference_course(world).is_empty(), "world without portal state keeps its current score")
+	world.set_meta(AUDIO.REFERENCE_LIGHTING.STATE_META, {"weight": 0.80})
+	var outside: AudioStreamPlayer = _active_music()
+	var outside_path: String = outside.stream.resource_path
+	var phase: float = outside.get_playback_position()
+	check(audio.update_reference_course(world) == "tiefenrausch/cavern",
+		"actual dark portal state selects the cavern score")
+	_assert_song("neon", "Tiefenrausch cavern")
+	var cavern: AudioStreamPlayer = _active_music()
+	check(cavern != outside and cavern.stream.resource_path != outside_path,
+		"cavern transition changes the actual recording, not only its catalog alias")
+	check(absf(cavern.get_playback_position() - phase) < 0.15,
+		"cavern transition starts at the running musical phase")
+	await _wall_wait(180)
+	audio.set_paused(true)
+	var frozen_db: float = cavern.volume_db
+	var frozen_phase: float = cavern.get_playback_position()
+	world.set_meta(AUDIO.REFERENCE_LIGHTING.STATE_META, {"weight": 0.0})
+	check(audio.update_reference_course(world).is_empty() and _active_music() == cavern,
+		"paused reference course does not select another recording")
+	check((await _sample("cavern_crossfade_paused")).peak < 0.0001,
+		"pausing during the cavern crossfade silences actual PCM")
+	await _wall_wait(1300)
+	check(is_equal_approx(cavern.volume_db, frozen_db),
+		"paused portal crossfade keeps its actual gain")
+	check(absf(cavern.get_playback_position() - frozen_phase) < 0.15,
+		"paused portal crossfade keeps its musical phase")
+	audio.set_paused(false)
+	await _wall_wait(1250)
+	check(_playing_music_count() == 1, "resumed portal crossfade retires the previous voice")
+	check((await _sample("cavern_resumed")).rms > 0.001,
+		"cavern composition reaches the actual native mixer")
+	for weight: float in [0.38, 0.40, 0.50, 0.60, 0.62]:
+		world.set_meta(AUDIO.REFERENCE_LIGHTING.STATE_META, {"weight": weight})
+		check(audio.update_reference_course(world).is_empty() and _active_music() == cavern,
+			"portal hysteresis keeps one score at weight %.2f" % weight)
+	world.set_meta(AUDIO.REFERENCE_LIGHTING.STATE_META, {"weight": 0.0})
+	phase = cavern.get_playback_position()
+	check(audio.update_reference_course(world) == "tiefenrausch",
+		"actual daylight portal state restores the outside score")
+	_assert_song("mountain", "Tiefenrausch daylight return")
+	check(absf(_active_music().get_playback_position() - phase) < 0.15,
+		"daylight transition preserves the running musical phase")
+	await _wall_wait(1250)
+	check(_playing_music_count() == 1, "daylight return leaves one playing score")
+	check((await _sample("daylight_restored")).rms > 0.001,
+		"restored daylight composition reaches the native mixer")
+	audio.play_track("apex_lagune")
+	world.set_meta(AUDIO.REFERENCE_LIGHTING.STATE_META, {"weight": 1.0})
+	check(audio.update_reference_course(world).is_empty() and audio._current == "apex_lagune",
+		"portal music state cannot change another course")
+	_assert_song("coast", "Apex stays on its course theme")
+	world.queue_free()
+	await process_frame
+
+
 func _check_gates() -> void:
 	audio.play_menu()
 	await _wall_wait(550)
@@ -235,6 +297,7 @@ func _run() -> void:
 	await _check_all_masters()
 	await _check_phrase_continuity()
 	await _check_jungle_sections()
+	await _check_reference_sections()
 	await _check_gates()
 	await _check_preferences_and_reentry()
 	audio.queue_free()
@@ -252,3 +315,4 @@ func _run() -> void:
 		AUDIO.PARCOURS_MUSIC.size(), failures.size(),
 	])
 	quit(0 if failures.is_empty() else 1)
+

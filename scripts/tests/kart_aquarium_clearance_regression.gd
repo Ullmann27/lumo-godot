@@ -4,6 +4,7 @@ extends SceneTree
 const WORLD = preload("res://scripts/games/kart_world.gd")
 const TRACKS = preload("res://scripts/games/kart_tracks.gd")
 const AQUARIUM = preload("res://scripts/games/kart_harbor_aquarium.gd")
+const CATALOG_QUALITY = preload("res://scripts/games/kart_catalog_quality.gd")
 const CLEAR_LATERAL: float = 6.35
 const CLEAR_HEIGHT: float = 3.2
 const MOTION_PADDING := Vector3(0.0, 0.18, 0.6)
@@ -210,9 +211,21 @@ func _run() -> void:
 		var original_action: Dictionary = world.action.duplicate(true)
 		var original_jump: Dictionary = world.jump.duplicate(true)
 		AQUARIUM.build(world)
+		# The catalogue refresh is automatically added by the production flush.
+		# Account for it before the probe snapshots batches: the aquarium itself
+		# must retain its original count and every added batch must be inspected.
+		var aquarium_props: int = world.decoration_count
+		CATALOG_QUALITY.decorate(world)
+		var catalog: Dictionary = world.get_meta(CATALOG_QUALITY.META, {})
+		var catalog_props: int = int(catalog.get("added_instances", -1))
+		_check(aquarium_props == (292 if lightweight else 324), "Original aquarium instance count is unchanged")
+		_check(catalog_props == 27 and catalog.get("sites", []).size() == 3,
+			"The three authored harbour catalogue landmarks add exactly 27 instances")
 		var aquarium = world.get_node("HarborAquarium")
 		aquarium.set_process(false)
 		world._flush_instances()
+		_check(world.decoration_count == aquarium_props + catalog_props,
+			"The production flush adds no duplicate catalogue landmarks")
 		await process_frame
 		_check(world.curve.get_baked_points() == original_curve, "Preserve every baked road point")
 		_check(world.length == original_length, "Preserve the complete course length")
@@ -252,6 +265,8 @@ func _run() -> void:
 			"Aquarium draw batches exceed their mobile budget"
 		)
 		counts.append(Vector2i(world.decoration_count, fish_count))
+		print("[KartAquarium] %s: %d aquarium props + %d catalog props" % [
+			"LOW" if lightweight else "HIGH", aquarium_props, catalog_props])
 		print(
 			(
 				"[KartAquarium] %s: %d batched props, %d fish"

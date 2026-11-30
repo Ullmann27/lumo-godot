@@ -1,0 +1,101 @@
+{
+  "source_commit": "30084654b195343b04e13c83da9e2666c7663c96",
+  "artifact_id": 15326138904,
+  "source_video": {
+    "path": "tiefenrausch.mp4",
+    "sha256": "577b9ae005346ebc0530ab0745bec7dc6d3ffd520425b4777ce197953cc7b2a2",
+    "bytes": 112748912
+  },
+  "retrieval": {
+    "size": 123724468,
+    "out": "/tmp/lumo-mine-visual-300846/verified-video",
+    "artifact_id": 15326138904,
+    "head_commit": "30084654b195343b04e13c83da9e2666c7663c96",
+    "expected_member_sha256": {
+      "tiefenrausch.mp4": "577b9ae005346ebc0530ab0745bec7dc6d3ffd520425b4777ce197953cc7b2a2"
+    },
+    "full_zip_digest_locally_verified": false,
+    "retrieval": "bounded HTTP ranges; each selected ZIP member CRC checked and SHA256 recorded",
+    "downloaded_bytes": 113755496,
+    "http_requests": 217,
+    "members": [
+      {
+        "path": "tiefenrausch.mp4",
+        "bytes": 112748912,
+        "sha256": "577b9ae005346ebc0530ab0745bec7dc6d3ffd520425b4777ce197953cc7b2a2",
+        "zip_crc32": "8df35655",
+        "crc32_verified": true,
+        "encoding_manifest_digest_matches": true
+      }
+    ]
+  },
+  "actual_first_loop_events": [
+    {
+      "event": "loop_entry",
+      "fraction": 0.651390321980855,
+      "lateral": 4.21369743347168,
+      "speed": 239.85,
+      "time": 39.6722222222201
+    },
+    {
+      "distance": 2849.74956112428,
+      "event": "loop_exit",
+      "progress": 1,
+      "speed": 243.719623845979,
+      "time": 43.9888888888846
+    }
+  ],
+  "scope": "Three full-resolution images decoded from the verified H.264 continuous actual-race video. No state placement, camera change or retouch. PNG pixels are not asserted byte-identical to removed original JPEGs. The midpoint sample is not asserted to be the mathematically exact loop crown.",
+  "frames": [
+    {
+      "file": "loop-40_8.png",
+      "mp4_pts_seconds": 40.8,
+      "original_capture_frame": 613,
+      "original_nominal_simulation_seconds": 40.86666666666667,
+      "encoding_manifest_source_frame": {
+        "path": "frame_000613.jpg",
+        "sha256": "b5dc37eb06f4cb2d3b26048e908300077e58812dbc6cc246d9af09697b7a262c",
+        "bytes": 118191
+      },
+      "sha256": "8096518bdec20a037aab2fbfb28bec83833c1a9ef20569bc54c59006b650e0d8",
+      "bytes": 567803,
+      "git_blob_sha": "02c4bb4eda8cf35060747e1a75c885a6b2aedc6e",
+      "repository_path": "docs/quality_refresh/evidence/mine_loop_300846/loop-40_8.png"
+    },
+    {
+      "file": "loop-41_8.png",
+      "mp4_pts_seconds": 41.8,
+      "original_capture_frame": 628,
+      "original_nominal_simulation_seconds": 41.86666666666667,
+      "encoding_manifest_source_frame": {
+        "path": "frame_000628.jpg",
+        "sha256": "c928fb7c4f98dec40de55f48694e5a0534cb5e9c870d37d7a2bbb317cbd5c62a",
+        "bytes": 114287
+      },
+      "sha256": "a54431b53ffe4f693c273cac204350571ba05b3c67466e5f8155bcdac5086f13",
+      "bytes": 555728,
+      "git_blob_sha": "5f5477b186b42b3df6181db65d41a7acfeed28c2",
+      "repository_path": "docs/quality_refresh/evidence/mine_loop_300846/loop-41_8.png"
+    },
+    {
+      "file": "loop-42_8.png",
+      "mp4_pts_seconds": 42.8,
+      "original_capture_frame": 643,
+      "original_nominal_simulation_seconds": 42.86666666666667,
+      "encoding_manifest_source_frame": {
+        "path": "frame_000643.jpg",
+        "sha256": "a7d19fb3c8cd387a6cffa9d2a977d7c0b13169348383b00dd06dfa210ad4ac31",
+        "bytes": 127176
+      },
+      "sha256": "f4f54992c8fc9f1d2971f968b643c3f5ad98ecad487d6c8bb4168f76a3ed3943",
+      "bytes": 635938,
+      "git_blob_sha": "76e85c1afc784a4267b360129628c5b2699aa199",
+      "repository_path": "docs/quality_refresh/evidence/mine_loop_300846/loop-42_8.png"
+    }
+  ],
+  "visual_review": {
+    "all_three_frames_viewed": true,
+    "observation": "At 40.8 and 41.8 MP4 seconds, kart, driver and deck are very dark while HUD and arrows remain bright. At42.8 seconds a large vertical support appears to end within the visible return deck; geometry confirmation is being prepared and no collision claim is yet made.",
+    "classification": "Actual pre-fix race frames; graphics acceptance remains open."
+  }
+}

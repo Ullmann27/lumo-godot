@@ -1,0 +1,94 @@
+{
+  "base_commit": "331423a8c06a6a9961d552e60c7ce47bf4d1af38",
+  "reviewed_actor_blob": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+  "reviewed_sidecar_blob": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f",
+  "actual_import_diff_sha256": "3e4544d40b608db5fc94c9d69922eae4757a40775544bc4502cb3840765aba45",
+  "local_scope": "Exact real sidecar/observed-diff policy positives and negatives; unchanged git gate; full guard negative for unknown actor; syntax and patch checks.",
+  "full_fixed_blob_positive": "PENDING_NATIVE_CI: actual actor GLB was unavailable locally; no fixture is asserted as the real actor.",
+  "checks": [
+    {
+      "name": "actual CI diff applied to exact original sidecar",
+      "status": "PASS"
+    },
+    {
+      "name": "actual CI UID is restored byte-for-byte",
+      "status": "PASS"
+    },
+    {
+      "name": "unchanged original metadata remains unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "material parameter change is rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "import destination change is rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "second UID is rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid UID syntax is rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "UID in wrong section is rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "additional trailing bytes are rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "UID-only metadata case returns clean tracked bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "other tracked source change still fails unchanged git gate",
+      "status": "PASS"
+    },
+    {
+      "name": "other tracked source change is preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "WAV import change still fails unchanged git gate",
+      "status": "PASS"
+    },
+    {
+      "name": "WAV import change is preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "untracked file remains byte-identical",
+      "status": "PASS"
+    },
+    {
+      "name": "full fixed guard rejects nonmatching actor blob",
+      "status": "PASS"
+    },
+    {
+      "name": "before/after diffs exist on rejected guard",
+      "status": "PASS"
+    },
+    {
+      "name": "rejected guard preserves sidecar and untracked data",
+      "status": "PASS"
+    },
+    {
+      "name": "Stage2 patch applies exactly to candidate bytes",
+      "status": "PASS"
+    }
+  ],
+  "check_count": 19,
+  "workflow_git_blobs": {
+    ".github/workflows/kart-stage2-regression.yml": "14105cdec1ac03568b91ecde01d16cc7ffbc2086",
+    ".github/workflows/lumo-sonnenhafen-stunt-integration.yml": "a0340ddbcfc7830cd4f42c08031879027e798884",
+    ".github/workflows/lumo-native-lifecycle-bauwelt-proof.yml": "ea9ebff47ba7cdf2f247228e49d3a67a19126aae"
+  },
+  "tree_elements_sha256": "bd2b86b996608761e8ff109aa383bd514232e1a49f7ba87f7ffcff177e342076",
+  "no_remote_mutation": true
+}

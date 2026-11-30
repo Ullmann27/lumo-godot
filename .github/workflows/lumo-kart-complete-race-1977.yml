@@ -39,8 +39,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p exports/complete-flow
-          timeout -k 5 240 Godot_v4.6.3-stable_linux.x86_64 \
-            --headless --path . --editor --import --quit \
+          timeout -k 5 600 Godot_v4.6.3-stable_linux.x86_64 \
+            --headless --single-threaded-scene --path . --editor --import --quit \
             > exports/complete-flow/import.log 2>&1
           if grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' exports/complete-flow/import.log; then
             cat exports/complete-flow/import.log

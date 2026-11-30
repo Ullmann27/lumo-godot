@@ -1,0 +1,132 @@
+{
+  "schema": "lumo.ci.import_timeout_repairs.v1",
+  "source_commit": "f14909019da416f495b25a69154a4d844675ed0c",
+  "scope": "Three observed candidate import timeouts only. Historical comparison trees, gameplay assertions, success markers and error scanners are unchanged. YAML and every embedded shell block parsed; successful future full imports and gameplay are not inferred from syntax validation.",
+  "files": [
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-road-clear-visual.yml",
+      "origin_commit": "f14909019da416f495b25a69154a4d844675ed0c",
+      "run_id": 46304058963,
+      "job_id": 141475282937,
+      "import_timeout_seconds": 240,
+      "last_observed_reimport_percent": 98,
+      "actual_exit_code": 124,
+      "origin_excerpt": [
+        "2026-11-29T20:01:19.3055108Z timeout 240s godot --headless --path . --editor --import --quit \\",
+        "2026-11-29T20:05:19.4054591Z ##[error]Process completed with exit code 124."
+      ],
+      "engine_parse_or_load_errors_in_log": [],
+      "change": {
+        "candidate_import_seconds": 600,
+        "single_threaded_scene": true,
+        "all_other_bytes_unchanged": true,
+        "frozen_baseline_steps_byte_equivalent": true,
+        "test_assertions_unchanged": true
+      },
+      "syntax_validation": {
+        "yaml_parsed": true,
+        "bash_blocks_checked": [
+          "Install Godot 4.6.3 and software OpenGL",
+          "Import repaired 1.85km world",
+          "Render five actual post-fix Sonnenhafen driving camera frames",
+          "Render identical cameras with frozen pre-fix B5 Godot source",
+          "Validate five source-matched 3D frames and generate visual manifest"
+        ],
+        "all_bash_n_exit_zero": true
+      },
+      "diff": "--- .github/workflows/lumo-sonnenhafen-road-clear-visual.yml@f149\n+++ .github/workflows/lumo-sonnenhafen-road-clear-visual.yml@candidate\n@@ -34,7 +34,7 @@\n       - name: Import repaired 1.85km world\n         run: |\n           set -euo pipefail\n-          timeout 240s godot --headless --path . --editor --import --quit \\\n+          timeout 600s godot --headless --path . --single-threaded-scene --editor --import --quit \\\n             2>&1 | tee \"$RUNNER_TEMP/import-after.log\"\n           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' \"$RUNNER_TEMP/import-after.log\"\n       - name: Render five actual post-fix Sonnenhafen driving camera frames\n",
+      "raw_log": {
+        "repository_path": "docs/quality_refresh/evidence/import_timeouts_f149/141475282937.log.gz",
+        "uncompressed_bytes": 1251004,
+        "uncompressed_sha256": "613788aaec4de4e781045dc69abf884db6b04ee3a94e44dee1a95e45be6c0973",
+        "gzip_bytes": 113518,
+        "gzip_sha256": "dc60984d8bfa7076dffee56015076fad30a5f499b80fdfb273829e2e598113ac",
+        "git_blob_sha": "fad1d2a17165a74ea04b6555a21b5f234dff496d"
+      },
+      "new_source_git_blob": "17bf1b64a1820b1ee7339b5f7cd280af86e5c722"
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-obstruction.yml",
+      "origin_commit": "f14909019da416f495b25a69154a4d844675ed0c",
+      "run_id": 46304058967,
+      "job_id": 141475282955,
+      "import_timeout_seconds": 240,
+      "last_observed_reimport_percent": 90,
+      "actual_exit_code": 124,
+      "origin_excerpt": [
+        "2026-11-29T20:01:15.4764372Z timeout 240s godot --headless --path . --editor --import --quit \\",
+        "2026-11-29T20:05:15.5157034Z ##[error]Process completed with exit code 124."
+      ],
+      "engine_parse_or_load_errors_in_log": [],
+      "change": {
+        "candidate_import_seconds": 600,
+        "single_threaded_scene": true,
+        "all_other_bytes_unchanged": true,
+        "frozen_baseline_steps_byte_equivalent": true,
+        "test_assertions_unchanged": true
+      },
+      "syntax_validation": {
+        "yaml_parsed": true,
+        "bash_blocks_checked": [
+          "Install actual Godot 4.6.3",
+          "Import actual original art and compile Godot source",
+          "All 12 actual mountain mesh footprints must clear 1.85km track",
+          "1.85km road and both 3D detail profiles must remain playable"
+        ],
+        "all_bash_n_exit_zero": true
+      },
+      "diff": "--- .github/workflows/lumo-sonnenhafen-obstruction.yml@f149\n+++ .github/workflows/lumo-sonnenhafen-obstruction.yml@candidate\n@@ -30,7 +30,7 @@\n       - name: Import actual original art and compile Godot source\n         run: |\n           set -euo pipefail\n-          timeout 240s godot --headless --path . --editor --import --quit \\\n+          timeout 600s godot --headless --path . --single-threaded-scene --editor --import --quit \\\n             2>&1 | tee \"$RUNNER_TEMP/import.log\"\n           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' \"$RUNNER_TEMP/import.log\"\n       - name: All 12 actual mountain mesh footprints must clear 1.85km track\n",
+      "raw_log": {
+        "repository_path": "docs/quality_refresh/evidence/import_timeouts_f149/141475282955.log.gz",
+        "uncompressed_bytes": 1147061,
+        "uncompressed_sha256": "6fab525d3d8f8c6862384e6daf1048b5f577798febdeaabb4e24e9fb9de431db",
+        "gzip_bytes": 104329,
+        "gzip_sha256": "6971ffd47d3c297ad3ae87583673ec41b999127c00f402fcd79c37b34ccae4fc",
+        "git_blob_sha": "ae5576feaa46427b6bf59b95dddf9bedd0f35145"
+      },
+      "new_source_git_blob": "79378d7017b2ba8d22c58aba80ef3ac0f1ae461c"
+    },
+    {
+      "path": ".github/workflows/lumo-road-kd-perf.yml",
+      "origin_commit": "f14909019da416f495b25a69154a4d844675ed0c",
+      "run_id": 46304059155,
+      "job_id": 141475283494,
+      "import_timeout_seconds": 220,
+      "last_observed_reimport_percent": 92,
+      "actual_exit_code": 124,
+      "origin_excerpt": [
+        "2026-11-29T20:01:18.8402685Z timeout 220s godot --headless --path . --editor --import --quit \\",
+        "2026-11-29T20:04:58.9107087Z ##[error]Process completed with exit code 124."
+      ],
+      "engine_parse_or_load_errors_in_log": [],
+      "change": {
+        "candidate_import_seconds": 600,
+        "single_threaded_scene": true,
+        "all_other_bytes_unchanged": true,
+        "frozen_baseline_steps_byte_equivalent": true,
+        "test_assertions_unchanged": true
+      },
+      "syntax_validation": {
+        "yaml_parsed": true,
+        "bash_blocks_checked": [
+          "Install real Godot 4.6.3",
+          "Import all scripts and original assets",
+          "Compare all KD matches with 7500+ exact original linear distances",
+          "Preserve full 1.85km world terrain, harbor and road surface"
+        ],
+        "all_bash_n_exit_zero": true
+      },
+      "diff": "--- .github/workflows/lumo-road-kd-perf.yml@f149\n+++ .github/workflows/lumo-road-kd-perf.yml@candidate\n@@ -30,7 +30,7 @@\n       - name: Import all scripts and original assets\n         run: |\n           set -euo pipefail\n-          timeout 220s godot --headless --path . --editor --import --quit \\\n+          timeout 600s godot --headless --path . --single-threaded-scene --editor --import --quit \\\n             2>&1 | tee \"$RUNNER_TEMP/import.log\"\n           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' \"$RUNNER_TEMP/import.log\"\n       - name: Compare all KD matches with 7500+ exact original linear distances\n",
+      "raw_log": {
+        "repository_path": "docs/quality_refresh/evidence/import_timeouts_f149/141475283494.log.gz",
+        "uncompressed_bytes": 1167112,
+        "uncompressed_sha256": "4729cd4fc993b577a26e41cb3f7762b2f28e623c9a88556fd61d59ef7d0399a8",
+        "gzip_bytes": 107100,
+        "gzip_sha256": "46f2bff3e6f909502d2200640a7ff029a33af5b81410b4c7c550ade2f7b4d5e7",
+        "git_blob_sha": "760524154d13f221f8fed78814da2f32b0a7f26c"
+      },
+      "new_source_git_blob": "0297012faae2a765dddae65e781607b193c91496"
+    }
+  ],
+  "needs_fresh_ci": true
+}

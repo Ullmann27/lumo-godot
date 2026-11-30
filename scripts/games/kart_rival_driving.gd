@@ -285,6 +285,8 @@ static func update_slipstream(game, index: int, delta: float) -> void:
 	var speed: float = absf(float(rival.motion_speed))
 	var heading: float = float(game.opponent_headings[index])
 	var forward := Vector3(-sin(heading), 0.0, -cos(heading))
+	if game.world.has_meta(&"reference_course"):
+		forward = -rival.basis.z.normalized()
 	var towed: bool = RACE_RULES.in_slipstream(rival.position, forward, game.player.position, speed)
 	for other in range(game.opponents.size()):
 		if towed:

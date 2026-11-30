@@ -1,0 +1,12 @@
+{
+  "archive_sha256": "0ed3239548d4d3673fc67c12ab2e8266c2694311947ad48957a0e81f0c3b19ec",
+  "capture_sha256": "92a67f1df7eecf1699ad7fff0f20cd61e3f5b3275ffa996df3ef7f6ef9cc0975",
+  "skin_count": 648,
+  "bytes_per_skin": 288328,
+  "vertex_count": 24027,
+  "invalid_skin_headers_or_nonfinite_values": [],
+  "design_pose_groups": 216,
+  "groups_with_lod_dependent_skin_bytes": 0,
+  "different_groups": [],
+  "scope": "Direct immutable archive inspection. No Blender export, BVH, render or device acceptance."
+}

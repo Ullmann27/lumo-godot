@@ -1,6 +1,8 @@
 name: Verify Lumo Kart Stage 2
 
 on:
+  push:
+    branches: [integration/lumo-four-chat-zero-20261129]
   pull_request:
     paths:
       - .github/workflows/kart-stage2-regression.yml
@@ -497,8 +499,63 @@ jobs:
           ):
               with (snapshot / filename).open('wb') as diagnostic:
                   subprocess.run(['git', '--no-pager', *arguments], stdout=diagnostic, check=True)
-          subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--'], check=True)
           output = Path('exports/character-review')
+          import_evidence = output / 'learning-actor-import'
+          import_evidence.mkdir(parents=True, exist_ok=True)
+          actor = 'assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb'
+          metadata = actor + '.import'
+          reviewed_blobs = {
+              actor: 'a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d',
+              metadata: 'e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f',
+          }
+
+          def preserve_import_diff(label):
+              (import_evidence / (label + '.patch')).write_bytes(
+                  subprocess.check_output(['git', 'diff', '--binary', 'HEAD', '--']))
+              (import_evidence / (label + '-status.txt')).write_bytes(
+                  subprocess.check_output(['git', 'status', '--porcelain']))
+
+          def original_after_generated_uid(original, current):
+              if re.search(rb'(?m)^uid=', original):
+                  raise RuntimeError('Reviewed actor metadata unexpectedly contains a UID')
+              if current == original:
+                  return original
+              normalized, count = re.subn(
+                  rb'(?m)(^type="PackedScene"\n)uid="uid://[a-z0-9]+"\n',
+                  rb'\1', current)
+              if count != 1 or normalized != original:
+                  raise RuntimeError('Actor import change is not exactly one generated UID')
+              return original
+
+          preserve_import_diff('before')
+          try:
+              for relative, expected_blob in reviewed_blobs.items():
+                  path = Path(relative)
+                  if path.is_symlink() or not path.is_file():
+                      raise RuntimeError('Unsafe or missing reviewed asset: ' + relative)
+                  head_blob = subprocess.check_output(
+                      ['git', 'rev-parse', 'HEAD:' + relative], text=True).strip()
+                  if head_blob != expected_blob:
+                      raise RuntimeError('Unreviewed source blob: ' + relative)
+              actor_blob = subprocess.check_output(
+                  ['git', 'hash-object', '--no-filters', '--', actor], text=True).strip()
+              if actor_blob != reviewed_blobs[actor]:
+                  raise RuntimeError('Learning actor bytes changed during import')
+              original = subprocess.check_output(['git', 'show', 'HEAD:' + metadata])
+              current = Path(metadata).read_bytes()
+              restored = original_after_generated_uid(original, current)
+              if current != restored:
+                  Path(metadata).write_bytes(restored)
+              (import_evidence / 'verification.json').write_text(json.dumps({
+                  'source': source,
+                  'reviewed_blobs': reviewed_blobs,
+                  'uid_only_restored': current != restored,
+                  'before_sha256': hashlib.sha256(current).hexdigest(),
+                  'after_sha256': hashlib.sha256(Path(metadata).read_bytes()).hexdigest(),
+              }, indent=2) + '\n')
+          finally:
+              preserve_import_diff('after')
+          subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--'], check=True)
           checks = {}
           for name, tag, expected in (
               # Otter/Milo now uses the authored production rig path: 8 fewer normal-mode checks
@@ -516,10 +573,17 @@ jobs:
           for mode in ('headless', 'rendered'):
               log = (output / ('aquarium-' + mode + '.log')).read_text()
               rows = re.findall(r'^\[KartAquarium\] (LOW|HIGH): (\d+) batched props, (\d+) fish$', log, re.MULTILINE)
-              assert rows == [('LOW', '292', '12'), ('HIGH', '324', '40')], mode
+              # Preserve the original 292/324 aquarium instances separately
+              # from the three catalogue landmarks installed by World.flush.
+              components = re.findall(r'^\[KartAquarium\] (LOW|HIGH): (\d+) aquarium props \+ (\d+) catalog props$',
+                  log, re.MULTILINE)
+              assert components == [('LOW', '292', '27'), ('HIGH', '324', '27')], (mode, components)
+              assert rows == [('LOW', '319', '12'), ('HIGH', '351', '40')], (mode, rows)
               assert log.splitlines().count(aquarium_pass) == 1, mode
               aquarium_runs[mode] = {quality: {'batched_props': int(props), 'fish': int(fish)}
                                       for quality, props, fish in rows}
+              for quality, aquarium_props, catalog_props in components:
+                  aquarium_runs[mode][quality].update(aquarium_props=int(aquarium_props), catalog_props=int(catalog_props))
           gpu_marker = '[KartAquarium] GPU instance clearance verified for the complete school motion envelope'
           assert (output / 'aquarium-rendered.log').read_text().splitlines().count(gpu_marker) == 1
           driven_rows = re.findall(r'^\[KartAquariumCapture\] ([0-9]{2}-(?:low|high)-(?:entry|middle|exit)): '
@@ -561,6 +625,7 @@ jobs:
               'scripts/games/kart_vehicle.gd', 'scripts/games/kart_character_finish.gd',
               'scripts/games/kart_garage_menu.gd', 'scripts/games/kart_stage.gd',
               'scripts/games/kart_harbor_aquarium.gd',
+              'scripts/games/kart_catalog_quality.gd',
               'assets/shaders/kart_aquarium.gdshader',
               'scripts/tests/kart_aquarium_clearance_regression.gd',
               'scripts/tests/kart_aquarium_capture.gd',
@@ -618,3 +683,4 @@ jobs:
             exports/kart-loading/**
           if-no-files-found: warn
           retention-days: 14
+

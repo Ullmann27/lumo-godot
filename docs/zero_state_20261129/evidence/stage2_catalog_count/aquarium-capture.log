@@ -1,0 +1,29 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+
+WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer.
+     at: viewport_set_screen_space_aa (servers/rendering/renderer_viewport.cpp:1400)
+[EventBus] online - signals registered
+[Settings] loaded profile:medium audio_muted:false
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(720, 1280) safe-area:[P: (0.0, 32.0), S: (0.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] loaded stars:64 streak:0 letters:0
+[Perf] quality_profile:low
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 40 ms
+[KartAquariumCapture] 01-low-entry: 1280x720, 6.35 metres driven
+[KartAquariumCapture] 02-low-middle: 1280x720, 6.35 metres driven
+[KartAquariumCapture] 03-low-exit: 1280x720, 6.35 metres driven
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 5 ms
+[KartAquariumCapture] 04-high-entry: 1280x720, 6.35 metres driven
+[KartAquariumCapture] 05-high-middle: 1280x720, 6.35 metres driven
+[KartAquariumCapture] 06-high-exit: 1280x720, 6.35 metres driven
+[KartAquariumCapture] PASS: six actual chase-camera views, LOW/HIGH

@@ -1,0 +1,31 @@
+{
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "scope": "displacement measurement rule only; no replacement for full race validation",
+  "baseline_commit": "05cd67d3ec863f49b1f524e536632e5a3bca30c2",
+  "baseline_runtime_blob": "0fd52ab14f42a83d46455aa9e3ddc73709ff918c",
+  "baseline_exact_source_exit": 1,
+  "baseline_failed_cases": 10,
+  "fixed_runtime_blob": "17c7ba8960c6763d0f9b84c6915fb0c8fd44a208",
+  "fixed_component_exit": 0,
+  "fixed_component_checks": 23,
+  "fixed_full_race_status": "PENDING",
+  "ci_baseline": {
+    "run_id": 46292009955,
+    "job_id": 141437487299,
+    "artifact_id": 15322378877,
+    "artifact_sha256": "4f65e14e736702f313beb06dbd2f5c6f16fe1d2e81f789b2d1cfda96df80e1ea",
+    "finished": true,
+    "checkpoints": 16,
+    "loops": 2,
+    "resets": 0,
+    "peak_mps": 239.792318344116,
+    "reference_mps": 49.8446559906006,
+    "ratio": 4.81079292410675,
+    "exact_offending_reference_sample": "not captured by baseline version"
+  },
+  "counterexamples": [
+    "Turbo contact velocity remains above ordinary speed after the scalar target and boost timer settle.",
+    "Authored ramp height adds vertical travel while its underlying road frame remains level."
+  ],
+  "repair": "Require 0.5 seconds of uninterrupted eligible ordinary travel and exclude authored ramps; numerator and denominator remain measured real displacements; retain strict 4.97..5.03 full-race assertion."
+}

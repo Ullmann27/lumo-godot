@@ -44,6 +44,35 @@ static func planned_loop_lane(game, index: int, at: float, fallback: float) -> f
 	return float(layout.lane) if lead >= -2.0 and lead <= 110.0 else fallback
 
 
+## Match the player's exact ground-to-loop ownership transfer. Entry occurs
+## at the swept physical plane, not one tick later on the missing base road.
+static func cross_reference_entry(game, index: int, from: Vector3, delta: float,
+		speed: float, travelled: float) -> bool:
+	var layout: Dictionary = game.world.loop_layout
+	if not bool(layout.get("mandatory", false)):
+		return false
+	var before_progress: float = float(game.opponent_distances[index]) - travelled
+	var lead: float = float(layout.start) - fposmod(before_progress, game.track_length)
+	if lead < -0.1 or lead > maxf(3.0, speed * delta + 1.0):
+		return false
+	var rival = game.opponents[index]
+	var crossing: Dictionary = LOOP.entry_crossing(game.world, layout, from, rival.position)
+	if crossing.is_empty():
+		return false
+	var actual_velocity: Vector3 = (rival.position - from) / maxf(delta, 0.000001)
+	if speed < float(layout.min_entry_speed) or actual_velocity.dot(crossing.forward) < 8.0 \
+			or absf(float(crossing.lateral)) > float(layout.lane_tolerance):
+		game.REFERENCE_RIVALS._reset_loop_entry(game, index, layout, "swept_entry_rejected")
+		return true
+	var state = LOOP.new()
+	state.enter(layout, speed, before_progress + lead, float(crossing.lateral), 0.0,
+		game.RIVAL_RACECRAFT.factors(rival.kart_style, index, game.difficulty))
+	rival.set_meta(STATE_KEY, state)
+	rival.set_meta(&"racecraft_drift_charge", 0.0)
+	game.opponent_distances[index] = state.entry_progress
+	return update_loop(game, index, delta * (1.0 - float(crossing.fraction)))
+
+
 static func update_loop(game, index: int, delta: float) -> bool:
 	var layout: Dictionary = game.world.loop_layout
 	if layout.is_empty():
@@ -57,7 +86,7 @@ static func update_loop(game, index: int, delta: float) -> bool:
 			return false
 		var local: float = fposmod(game.opponent_distances[index], game.track_length)
 		var offset: float = local - float(layout.start)
-		if offset < 0.0 or offset > maxf(1.6, float(rival.motion_speed) * delta + 0.2):
+		if offset < 0.0 or offset > maxf(float(layout.get("entry_window", 1.6)), float(rival.motion_speed) * delta + 0.2):
 			return false
 		var road: Dictionary = game.world.sample_road(rival.position, local)
 		var lane_offset: float = float(road.lateral) - float(layout.lane)

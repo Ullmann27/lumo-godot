@@ -121,10 +121,10 @@ static func relayout(game: Node, ui_scale: float, short_landscape: bool) -> void
 		map_style.set_content_margin_all(8.0 * k)
 		game.map_panel.add_theme_stylebox_override("panel", map_style)
 	var message: Label = game.message
-	var font_size: int = roundi((17.0 if short_landscape else 25.0) * k)
+	var font_size: int = roundi((17.0 if short_landscape else 20.0) * k)
 	message.add_theme_font_size_override("font_size", font_size)
 	message.add_theme_constant_override("outline_size", maxi(2, roundi(font_size * 0.16)))
-	message.custom_minimum_size.y = ceilf(font_size * (1.5 if short_landscape else 2.9))
+	message.custom_minimum_size.y = ceilf(font_size * (1.5 if short_landscape else 2.3))
 	var plate: Control = message.get_node_or_null("MessagePlate")
 	if plate != null:
 		plate.reduced_motion = bool(game.reduced_motion)

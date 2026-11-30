@@ -1,0 +1,17 @@
+# Gemeinsamer nativer Android-Kandidat
+
+Dieser Integrationsstand verbindet Fleet/Audio 76d7f0ab8996728e294665ef2c9dc3f8b84c6bed, den ersten 20-Strecken-Stand 37774696643024204770224b3216c0363b02060a, die bestätigten GitLab-Fleet-Reparaturen f237d298d5513b1f9bfa56bf0d1d37aad0d43b15, den vollständigen neueren Apex-r3/Tiefenrausch-Stand 7f6c33517f842bb45875c7f04bf6cbf0a6208744, den Audio-/CI-Abschluss 6c500991b13e0da993d1d496102a9cf1e46aeb92 und den verbindlichen Prüfstandard d0b78ea0562222ce7d52a8f53da53ed0abe0a9ac. Die parallel hinzugekommenen Quellnachweise aus c8dd3043cd38568ce7f2692d9eea91e8dbe30e94 bleiben erhalten.
+
+## Konfliktentscheidungen
+
+Die 20 Strecken verwenden jetzt tatsächlich Apex 20261129-r3 und Tiefenrausch 20261129-r2. Neue Küstengeometrie, Architektur, Wasser-/Feuer-/Foliage-/Reifenfunken-Shader, Abschnittsmessungen und Drift-/Wasser-/Hai-Prüfungen sind enthalten. Bestehende strengere Fahrer-, Rampen-, Pierabstands-, Dreieckswindungs-, LOD-, Kamerablick- und Freigabeprüfungen bleiben erhalten. Die gehaltenen Meshy-Materialressourcen ergänzen die bestätigte Bremsmaterialreparatur; alle 42 vorbereiteten LOD-Ressourcen wurden nur in ihrem typisierten 64-Byte-Runtime-SHA geändert. Der Bericht android_integration_feedback_refresh.json belegt unveränderte Geometrie, Mounts, UIDs, übrige dekomprimierte Bytes und unveränderte nicht betroffene Kompressionsblöcke.
+
+Die gemeinsame Messprüfung verwendet die neuen 250-ms-Zeitfenster, behält den Ausschluss veränderter Gameplay-Geschwindigkeit und tatsächlicher Rampen bei und lässt ausreichend reale Messdauer bei allen vier Schrittweiten zu. Die Materialprüfung bindet bei allen drei vorbereiteten LODs das originale Close-Shell-Material wie die Produktion. Der Winter-Eis-Nachweis ignoriert den anfänglichen negativen Startgitter-Koordinatenwechsel und verlangt die echte Vorwärtspassage im Eisband; 0,18 Eis-Grip und 1,0 trockene Ausweichspur bleiben verbindlich.
+
+Sternenjagd und Jump warten vor Testende mit dem vorhandenen begrenzten WeakRef-Helfer auf Szene/Mixer-Audiofreigabe. Sternenjagd vergibt weiterhin absichtlich keine Lernwährung; ihre profilbezogene Bestzeit bleibt unverändert.
+
+## Tatsächliche Prüfung und Infrastrukturgrenze
+
+Vor einem vollständigen Ausfall der lokalen Ausführungsumgebung wurden der exakt gebundene Godot-4.6.3-Import, die beiden Geschwindigkeitsprüfungen, der 20-Strecken-Katalog und die 14 Meshy-Familien erfolgreich geprüft. Der kombinierte Lauf fuhr Apex r3 und Tiefenrausch vollständig über zwei Runden mit jeweils 16 Kontrollpunkten und ohne Reset; die äußeren strikten Läufe meldeten PASS (33,301 bzw. 45,196 Sekunden Laufzeit). Die 18 übrigen Strecken liefen beim Umgebungsverlust noch. Ihr Endstatus sowie die letzten gemeinsamen Teardown-Neuläufe sind deshalb **nicht belegt**. Frühere Altstandsbelege sind kein finaler Kandidatennachweis.
+
+Der Checkout und die lokalen Logs gingen beim Neustart der temporären Umgebung verloren. Die Merge-Eingaben wurden aus gespeicherten exakten GitHub-Blobs wiederhergestellt. Der rekonstruierte Produktionsruntime besitzt exakt denselben SHA-256 ea57e6099ec32cfe2b58b027ab7654e392119baa0974ef5aef6a812105bde711 wie vor dem Ausfall; alle ursprünglichen 42 Ressourcen wurden erneut anhand ihres Manifest-SHA abgerufen und die begrenzte Metadatenänderung neu verifiziert. Frische GitLab-/GitHub-Läufe müssen die endgültigen Belege erzeugen. Kein Geräte-, Shader-, Android-, Signatur-, PCK- oder Veröffentlichungs-PASS wird aus diesen lokalen Teilergebnissen abgeleitet.

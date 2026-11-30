@@ -1,0 +1,3899 @@
+{
+  "candidate_sha256": "6a98871de941ea9002afe6473b98b314aafc0b0b492c12a3c54cb3d3398c468e",
+  "exterior_diagnostics": [
+    {
+      "source_triangles": 19053,
+      "candidate_triangles": 18640,
+      "referenced_source_triangles": 18316,
+      "max_source_plane_residual_m": 3.9460849007021076e-08,
+      "minimum_barycentric": -5.720816975296301e-06,
+      "maximum_barycentric": 1.0,
+      "flipped_winding_triangles": 0,
+      "attributes": {
+        "TEXCOORD_0": {
+          "max_error": 4.481560845531922e-08,
+          "source_triangle": 4702,
+          "candidate_triangle": 4602,
+          "corner": 1,
+          "barycentric": [
+            0.5253241951931845,
+            0.4746757328427859,
+            7.196402950544558e-08
+          ]
+        },
+        "NORMAL": {
+          "max_error": 6.795224255091211e-06,
+          "source_triangle": 9067,
+          "candidate_triangle": 8831,
+          "corner": 0,
+          "barycentric": [
+            1.893471640923572e-06,
+            0.18223007098070354,
+            0.8177680355476555
+          ]
+        }
+      }
+    }
+  ],
+  "cut_rim_edges": 385,
+  "rim_extrema": {
+    "max_return_distance_m": 0.004000036045568092,
+    "maximum_connection_gap_m": 1.7150398131120513e-07,
+    "boundary_plane_error_m": 1.6653345369377348e-16,
+    "outside_convex_face_m": 1.6653345369377348e-16
+  },
+  "smallest_edge_m": 4.908477073671134e-06,
+  "lowest_edge_coverage": 0.9999897392109991,
+  "rim_rows": [
+    {
+      "edge": 0,
+      "triangles": 2,
+      "length_m": 0.007278398375485328,
+      "max_return_distance_m": 0.003999991541618978,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 1,
+      "triangles": 2,
+      "length_m": 0.027565051931509457,
+      "max_return_distance_m": 0.004000004619577758,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 2,
+      "triangles": 2,
+      "length_m": 0.03453966674977593,
+      "max_return_distance_m": 0.0039999522030610335,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 3,
+      "triangles": 2,
+      "length_m": 0.047414805570296835,
+      "max_return_distance_m": 0.004000009769834904,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 4,
+      "triangles": 2,
+      "length_m": 0.021867903890623656,
+      "max_return_distance_m": 0.003999992932875058,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 5,
+      "triangles": 2,
+      "length_m": 0.010267161966946622,
+      "max_return_distance_m": 0.004000000306104471,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 6,
+      "triangles": 2,
+      "length_m": 0.010837044352463653,
+      "max_return_distance_m": 0.003999998125397683,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 7,
+      "triangles": 2,
+      "length_m": 0.011445246797728114,
+      "max_return_distance_m": 0.0037525230128229716,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1796119636642288e-16,
+      "outside_convex_face_m": 4.85722573273506e-17
+    },
+    {
+      "edge": 8,
+      "triangles": 2,
+      "length_m": 0.01685008799843143,
+      "max_return_distance_m": 0.0036260892606512552,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 9,
+      "triangles": 2,
+      "length_m": 0.007373499433693267,
+      "max_return_distance_m": 0.0036656363549514366,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1796119636642288e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 10,
+      "triangles": 2,
+      "length_m": 0.023312883861132463,
+      "max_return_distance_m": 0.0038569374248294142,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 4.85722573273506e-17,
+      "outside_convex_face_m": 4.85722573273506e-17
+    },
+    {
+      "edge": 11,
+      "triangles": 2,
+      "length_m": 0.042705121948934145,
+      "max_return_distance_m": 0.0036423982713217054,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 12,
+      "triangles": 2,
+      "length_m": 0.010365921987246451,
+      "max_return_distance_m": 0.003818547927652828,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 13,
+      "triangles": 2,
+      "length_m": 0.002044332292236304,
+      "max_return_distance_m": 0.003809376898284562,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 14,
+      "triangles": 2,
+      "length_m": 0.016701058381885882,
+      "max_return_distance_m": 0.0039776716975843535,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 15,
+      "triangles": 2,
+      "length_m": 0.02476135847631222,
+      "max_return_distance_m": 0.0034684540325032624,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 16,
+      "triangles": 2,
+      "length_m": 0.035879442563469754,
+      "max_return_distance_m": 0.003994113400016263,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 17,
+      "triangles": 2,
+      "length_m": 0.00937418499392172,
+      "max_return_distance_m": 0.003995712160068174,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 18,
+      "triangles": 2,
+      "length_m": 0.0048539085784606376,
+      "max_return_distance_m": 0.003997053461052937,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 19,
+      "triangles": 2,
+      "length_m": 0.028743230357821926,
+      "max_return_distance_m": 0.003936633111273726,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 20,
+      "triangles": 2,
+      "length_m": 0.006612940330377849,
+      "max_return_distance_m": 0.00353903806515072,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 7.632783294297951e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 21,
+      "triangles": 2,
+      "length_m": 0.009834811314637062,
+      "max_return_distance_m": 0.003287156724533921,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.457167719820518e-16,
+      "outside_convex_face_m": 1.457167719820518e-16
+    },
+    {
+      "edge": 22,
+      "triangles": 2,
+      "length_m": 0.013903800908739621,
+      "max_return_distance_m": 0.003658476034426847,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 23,
+      "triangles": 2,
+      "length_m": 0.0054064601099950696,
+      "max_return_distance_m": 0.0040000003229066616,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 4.85722573273506e-17,
+      "outside_convex_face_m": 4.85722573273506e-17
+    },
+    {
+      "edge": 24,
+      "triangles": 2,
+      "length_m": 0.003163450790808503,
+      "max_return_distance_m": 0.003999999144496768,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 25,
+      "triangles": 2,
+      "length_m": 0.01009139100838552,
+      "max_return_distance_m": 0.0040000003229066616,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.0408340855860843e-16,
+      "outside_convex_face_m": 1.0408340855860843e-16
+    },
+    {
+      "edge": 26,
+      "triangles": 2,
+      "length_m": 0.009355234466102055,
+      "max_return_distance_m": 0.003999996821847319,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 27,
+      "triangles": 2,
+      "length_m": 0.006895802399206105,
+      "max_return_distance_m": 0.003999992935529956,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 28,
+      "triangles": 2,
+      "length_m": 0.03527897331414099,
+      "max_return_distance_m": 0.003999992935529956,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 29,
+      "triangles": 2,
+      "length_m": 0.021663627525748224,
+      "max_return_distance_m": 0.0036780585186865426,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 30,
+      "triangles": 2,
+      "length_m": 0.01865627714239606,
+      "max_return_distance_m": 0.0036904542540236365,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 31,
+      "triangles": 2,
+      "length_m": 0.01746012030286041,
+      "max_return_distance_m": 0.003686643363956735,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 32,
+      "triangles": 2,
+      "length_m": 0.05389617883404512,
+      "max_return_distance_m": 0.003737791850591262,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 33,
+      "triangles": 2,
+      "length_m": 0.035025827588087574,
+      "max_return_distance_m": 0.004000010927101678,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 34,
+      "triangles": 2,
+      "length_m": 0.031643917234108955,
+      "max_return_distance_m": 0.004000006408963497,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 35,
+      "triangles": 2,
+      "length_m": 0.010915691520322447,
+      "max_return_distance_m": 0.003679164465173096,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 36,
+      "triangles": 2,
+      "length_m": 0.028803032326890573,
+      "max_return_distance_m": 0.0038547238448459063,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 2.7755575615628914e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 37,
+      "triangles": 2,
+      "length_m": 0.03129958081602576,
+      "max_return_distance_m": 0.003999999016500319,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 38,
+      "triangles": 2,
+      "length_m": 0.014453190288847426,
+      "max_return_distance_m": 0.003999993117130961,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 39,
+      "triangles": 2,
+      "length_m": 0.0028569184522261,
+      "max_return_distance_m": 0.003663146928349173,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 40,
+      "triangles": 2,
+      "length_m": 0.036975394002720395,
+      "max_return_distance_m": 0.003999993117130961,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 41,
+      "triangles": 2,
+      "length_m": 0.00990248761896645,
+      "max_return_distance_m": 0.00354558817572138,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 42,
+      "triangles": 2,
+      "length_m": 0.017873159442500525,
+      "max_return_distance_m": 0.003978576129385823,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 43,
+      "triangles": 2,
+      "length_m": 0.003256953164143234,
+      "max_return_distance_m": 0.0035824413175802477,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 44,
+      "triangles": 2,
+      "length_m": 0.0050214164128812005,
+      "max_return_distance_m": 0.003990464922673458,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 45,
+      "triangles": 2,
+      "length_m": 0.01566954347812054,
+      "max_return_distance_m": 0.0029999212898473224,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 4.85722573273506e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 46,
+      "triangles": 2,
+      "length_m": 0.0007337976183200231,
+      "max_return_distance_m": 0.0020251979593598835,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 47,
+      "triangles": 2,
+      "length_m": 0.003789986401222924,
+      "max_return_distance_m": 0.0039924021301604735,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 48,
+      "triangles": 2,
+      "length_m": 0.029830328545613356,
+      "max_return_distance_m": 0.0037935522012650636,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 2.7755575615628914e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 49,
+      "triangles": 2,
+      "length_m": 0.022001219122318973,
+      "max_return_distance_m": 0.0037935522012650636,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 50,
+      "triangles": 3,
+      "length_m": 0.004681517248526141,
+      "max_return_distance_m": 0.003999999949801221,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 51,
+      "triangles": 2,
+      "length_m": 0.009425254917438376,
+      "max_return_distance_m": 0.003999991154274314,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 52,
+      "triangles": 2,
+      "length_m": 0.029705901379377828,
+      "max_return_distance_m": 0.003999992835525424,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 53,
+      "triangles": 2,
+      "length_m": 0.018811605776746086,
+      "max_return_distance_m": 0.004000010593500114,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.6653345369377348e-16,
+      "outside_convex_face_m": 1.6653345369377348e-16
+    },
+    {
+      "edge": 54,
+      "triangles": 2,
+      "length_m": 0.013972419724587721,
+      "max_return_distance_m": 0.004000003174295733,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 55,
+      "triangles": 2,
+      "length_m": 0.01624797098568743,
+      "max_return_distance_m": 0.004000010593500114,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 56,
+      "triangles": 4,
+      "length_m": 0.012003982412737103,
+      "max_return_distance_m": 0.0035173480053945056,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 57,
+      "triangles": 3,
+      "length_m": 0.02342827695143582,
+      "max_return_distance_m": 0.0039989542296305575,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 8.326672684688674e-17,
+      "outside_convex_face_m": 8.326672684688674e-17
+    },
+    {
+      "edge": 58,
+      "triangles": 2,
+      "length_m": 0.07205559037545695,
+      "max_return_distance_m": 0.003813323882453038,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 59,
+      "triangles": 2,
+      "length_m": 0.0022022733162077547,
+      "max_return_distance_m": 0.00382643890557762,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 60,
+      "triangles": 2,
+      "length_m": 0.05100355676972898,
+      "max_return_distance_m": 0.003824154212908234,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 61,
+      "triangles": 2,
+      "length_m": 0.006756954853207714,
+      "max_return_distance_m": 0.0038349763378284,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 62,
+      "triangles": 2,
+      "length_m": 0.01135237626725418,
+      "max_return_distance_m": 0.0038273407960414296,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 63,
+      "triangles": 2,
+      "length_m": 0.009282039205731951,
+      "max_return_distance_m": 0.0038691728066697923,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 64,
+      "triangles": 2,
+      "length_m": 0.02100528624424669,
+      "max_return_distance_m": 0.0040000018863305484,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 65,
+      "triangles": 2,
+      "length_m": 0.0028302637093612425,
+      "max_return_distance_m": 0.0037036631178728628,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 66,
+      "triangles": 2,
+      "length_m": 0.04210537097535633,
+      "max_return_distance_m": 0.00399584200926217,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 67,
+      "triangles": 2,
+      "length_m": 0.005065884444724184,
+      "max_return_distance_m": 0.0037789247742146394,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 68,
+      "triangles": 2,
+      "length_m": 0.035975415605616276,
+      "max_return_distance_m": 0.00399999883229014,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 69,
+      "triangles": 2,
+      "length_m": 0.019718391426818607,
+      "max_return_distance_m": 0.00399999883229014,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 70,
+      "triangles": 2,
+      "length_m": 0.009059153100776134,
+      "max_return_distance_m": 0.00399999662766283,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 71,
+      "triangles": 2,
+      "length_m": 0.014340767102886471,
+      "max_return_distance_m": 0.004000000458402552,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 72,
+      "triangles": 2,
+      "length_m": 0.004890976966233543,
+      "max_return_distance_m": 0.004000000753406036,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 73,
+      "triangles": 2,
+      "length_m": 0.025491931011575247,
+      "max_return_distance_m": 0.003976909211438178,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 74,
+      "triangles": 2,
+      "length_m": 0.0029668725272551095,
+      "max_return_distance_m": 0.003999998641917811,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 75,
+      "triangles": 2,
+      "length_m": 0.03631139083661664,
+      "max_return_distance_m": 0.00399999662766283,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 76,
+      "triangles": 4,
+      "length_m": 0.004501076208223492,
+      "max_return_distance_m": 0.003993925970743645,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 77,
+      "triangles": 2,
+      "length_m": 0.004697803500638888,
+      "max_return_distance_m": 0.003838358013054239,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 78,
+      "triangles": 2,
+      "length_m": 0.009339033329960198,
+      "max_return_distance_m": 0.0038164827846092608,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 79,
+      "triangles": 2,
+      "length_m": 0.14417898907070165,
+      "max_return_distance_m": 0.004000011595493159,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 80,
+      "triangles": 2,
+      "length_m": 0.037993354993626154,
+      "max_return_distance_m": 0.003999991222824766,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 81,
+      "triangles": 2,
+      "length_m": 0.08919070588406197,
+      "max_return_distance_m": 0.0039998734970200815,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 82,
+      "triangles": 2,
+      "length_m": 0.021292210140827265,
+      "max_return_distance_m": 0.004000014763386695,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 83,
+      "triangles": 2,
+      "length_m": 0.00809192606808902,
+      "max_return_distance_m": 0.004000011202917474,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 4.85722573273506e-17,
+      "outside_convex_face_m": 4.85722573273506e-17
+    },
+    {
+      "edge": 84,
+      "triangles": 2,
+      "length_m": 0.01597695385824089,
+      "max_return_distance_m": 0.004000011202917474,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 4.85722573273506e-17,
+      "outside_convex_face_m": 4.85722573273506e-17
+    },
+    {
+      "edge": 85,
+      "triangles": 2,
+      "length_m": 0.012468031750180223,
+      "max_return_distance_m": 0.00340191037636521,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 86,
+      "triangles": 2,
+      "length_m": 0.0003334932247242445,
+      "max_return_distance_m": 0.003404951015587573,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 7.632783294297951e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 87,
+      "triangles": 2,
+      "length_m": 0.002772431183952099,
+      "max_return_distance_m": 0.003994187570506232,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 88,
+      "triangles": 2,
+      "length_m": 0.015250728977946736,
+      "max_return_distance_m": 0.003842675758104034,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 89,
+      "triangles": 2,
+      "length_m": 0.0011864982018697117,
+      "max_return_distance_m": 0.004000002930549263,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 90,
+      "triangles": 2,
+      "length_m": 0.004218673835355447,
+      "max_return_distance_m": 0.0033046296595076806,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 91,
+      "triangles": 2,
+      "length_m": 0.008458969248012841,
+      "max_return_distance_m": 0.004000002930549263,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 92,
+      "triangles": 2,
+      "length_m": 0.015463962133259642,
+      "max_return_distance_m": 0.003792149267817964,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 93,
+      "triangles": 2,
+      "length_m": 0.014473741535745589,
+      "max_return_distance_m": 0.0037880078075837463,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 94,
+      "triangles": 2,
+      "length_m": 0.0021038472113366247,
+      "max_return_distance_m": 0.004000003343581553,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 95,
+      "triangles": 2,
+      "length_m": 0.011291770607468013,
+      "max_return_distance_m": 0.0040000110784229525,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 96,
+      "triangles": 2,
+      "length_m": 0.014043286923466538,
+      "max_return_distance_m": 0.0040000110784229525,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 97,
+      "triangles": 2,
+      "length_m": 0.011039655822439789,
+      "max_return_distance_m": 0.004000003718708266,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.6653345369377348e-16,
+      "outside_convex_face_m": 1.6653345369377348e-16
+    },
+    {
+      "edge": 98,
+      "triangles": 2,
+      "length_m": 0.004735969690342526,
+      "max_return_distance_m": 0.003881746479349378,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 6.245004513516506e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 99,
+      "triangles": 2,
+      "length_m": 0.018989327245439867,
+      "max_return_distance_m": 0.0040000011881507,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 100,
+      "triangles": 2,
+      "length_m": 0.058958419063517474,
+      "max_return_distance_m": 0.003830717995567221,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 101,
+      "triangles": 2,
+      "length_m": 0.011059696787865695,
+      "max_return_distance_m": 0.004000014782441163,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 102,
+      "triangles": 2,
+      "length_m": 0.0031422906281614203,
+      "max_return_distance_m": 0.003999994374732895,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 103,
+      "triangles": 2,
+      "length_m": 0.00877294705228909,
+      "max_return_distance_m": 0.004000003160753154,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 104,
+      "triangles": 2,
+      "length_m": 0.06617202862091967,
+      "max_return_distance_m": 0.0039999916945043165,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 105,
+      "triangles": 2,
+      "length_m": 0.035303149178189185,
+      "max_return_distance_m": 0.003999995994890402,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 106,
+      "triangles": 2,
+      "length_m": 0.001937319684443376,
+      "max_return_distance_m": 0.004000023134477971,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 107,
+      "triangles": 2,
+      "length_m": 0.02465469972342877,
+      "max_return_distance_m": 0.003998194167604025,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 108,
+      "triangles": 2,
+      "length_m": 0.0040258544229487565,
+      "max_return_distance_m": 0.003999982230802262,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 109,
+      "triangles": 2,
+      "length_m": 0.03278546486838976,
+      "max_return_distance_m": 0.003994642861504408,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 110,
+      "triangles": 2,
+      "length_m": 0.005071499354048259,
+      "max_return_distance_m": 0.0036424942223828244,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 111,
+      "triangles": 2,
+      "length_m": 0.012995127453086447,
+      "max_return_distance_m": 0.0040000030087337145,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 112,
+      "triangles": 2,
+      "length_m": 0.0047291109138420835,
+      "max_return_distance_m": 0.0035476532886900133,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 113,
+      "triangles": 2,
+      "length_m": 0.0040847472936126625,
+      "max_return_distance_m": 0.0036423982713217054,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 114,
+      "triangles": 2,
+      "length_m": 0.026756158086632755,
+      "max_return_distance_m": 0.003999996951347616,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 115,
+      "triangles": 2,
+      "length_m": 0.0007128567428955917,
+      "max_return_distance_m": 0.003999986084567347,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 2.0816681711721685e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 116,
+      "triangles": 2,
+      "length_m": 0.010833401068809848,
+      "max_return_distance_m": 0.003982128387112814,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 9.020562075079397e-17,
+      "outside_convex_face_m": 9.020562075079397e-17
+    },
+    {
+      "edge": 117,
+      "triangles": 2,
+      "length_m": 0.0017624755475354093,
+      "max_return_distance_m": 0.003999997355900016,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 9.020562075079397e-17,
+      "outside_convex_face_m": 9.020562075079397e-17
+    },
+    {
+      "edge": 118,
+      "triangles": 2,
+      "length_m": 0.007216338309431644,
+      "max_return_distance_m": 0.003999983900941287,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 119,
+      "triangles": 2,
+      "length_m": 0.00942483938897888,
+      "max_return_distance_m": 0.003999998217394163,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 120,
+      "triangles": 2,
+      "length_m": 0.014384018775837696,
+      "max_return_distance_m": 0.003999739657058561,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 121,
+      "triangles": 2,
+      "length_m": 0.028193496295277048,
+      "max_return_distance_m": 0.003999459717474786,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 122,
+      "triangles": 2,
+      "length_m": 0.00782101959370089,
+      "max_return_distance_m": 0.0039999974275130405,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 123,
+      "triangles": 2,
+      "length_m": 0.026433925697099854,
+      "max_return_distance_m": 0.0040000029791499815,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 124,
+      "triangles": 2,
+      "length_m": 0.022415779618771482,
+      "max_return_distance_m": 0.003999992109707313,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 125,
+      "triangles": 2,
+      "length_m": 0.018386556794549338,
+      "max_return_distance_m": 0.0039903182597531475,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 126,
+      "triangles": 2,
+      "length_m": 0.03968837757528312,
+      "max_return_distance_m": 0.003624065123832489,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 127,
+      "triangles": 2,
+      "length_m": 0.022404480567962837,
+      "max_return_distance_m": 0.0037833401383986077,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 2.7755575615628914e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 128,
+      "triangles": 2,
+      "length_m": 0.01124923539057195,
+      "max_return_distance_m": 0.0036186482414907887,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 129,
+      "triangles": 2,
+      "length_m": 0.03810116590603887,
+      "max_return_distance_m": 0.003790108261166312,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 8.326672684688674e-17,
+      "outside_convex_face_m": 8.326672684688674e-17
+    },
+    {
+      "edge": 130,
+      "triangles": 2,
+      "length_m": 0.10510093846435177,
+      "max_return_distance_m": 0.004000008708699452,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 131,
+      "triangles": 2,
+      "length_m": 0.006929158971148378,
+      "max_return_distance_m": 0.003999989774923383,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 132,
+      "triangles": 2,
+      "length_m": 0.09181148934221306,
+      "max_return_distance_m": 0.003999993451374392,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 133,
+      "triangles": 2,
+      "length_m": 0.016496501160773214,
+      "max_return_distance_m": 0.003999993451374392,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 134,
+      "triangles": 2,
+      "length_m": 0.018612688822644698,
+      "max_return_distance_m": 0.0039999963212314265,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 135,
+      "triangles": 2,
+      "length_m": 1.2082440872378585e-05,
+      "max_return_distance_m": 0.003999999970840322,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 8.326672684688674e-17,
+      "outside_convex_face_m": 8.326672684688674e-17
+    },
+    {
+      "edge": 136,
+      "triangles": 2,
+      "length_m": 8.158256369370859e-05,
+      "max_return_distance_m": 0.003999987702020907,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 8.326672684688674e-17,
+      "outside_convex_face_m": 8.326672684688674e-17
+    },
+    {
+      "edge": 137,
+      "triangles": 4,
+      "length_m": 0.009816630841003428,
+      "max_return_distance_m": 0.004000008682020097,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.3877787807814457e-16,
+      "outside_convex_face_m": 1.3877787807814457e-16
+    },
+    {
+      "edge": 138,
+      "triangles": 2,
+      "length_m": 0.014395211220801243,
+      "max_return_distance_m": 0.0036418411372292512,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 139,
+      "triangles": 2,
+      "length_m": 0.03030363275403538,
+      "max_return_distance_m": 0.004000012191888204,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 140,
+      "triangles": 2,
+      "length_m": 0.06654776236728453,
+      "max_return_distance_m": 0.004000012191888204,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 141,
+      "triangles": 2,
+      "length_m": 0.03351962601445158,
+      "max_return_distance_m": 0.0036379955646733426,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 142,
+      "triangles": 2,
+      "length_m": 0.0015238805081449758,
+      "max_return_distance_m": 0.004000007664220508,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 7.632783294297951e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 143,
+      "triangles": 2,
+      "length_m": 0.07396624391990804,
+      "max_return_distance_m": 0.004000014567462611,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 7.632783294297951e-17,
+      "outside_convex_face_m": 6.938893903907228e-18
+    },
+    {
+      "edge": 144,
+      "triangles": 2,
+      "length_m": 0.03061491836507502,
+      "max_return_distance_m": 0.004000003695290127,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 7.632783294297951e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 145,
+      "triangles": 2,
+      "length_m": 0.040857813332748794,
+      "max_return_distance_m": 0.003999481487623664,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 146,
+      "triangles": 2,
+      "length_m": 0.00042289894780920856,
+      "max_return_distance_m": 0.0037036631178728628,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 147,
+      "triangles": 2,
+      "length_m": 0.011015943435347333,
+      "max_return_distance_m": 0.004000011276572331,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 148,
+      "triangles": 2,
+      "length_m": 0.008764541889730056,
+      "max_return_distance_m": 0.004000010740275535,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.6653345369377348e-16,
+      "outside_convex_face_m": 1.6653345369377348e-16
+    },
+    {
+      "edge": 149,
+      "triangles": 2,
+      "length_m": 0.009076262827666066,
+      "max_return_distance_m": 0.004000012386641855,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 150,
+      "triangles": 2,
+      "length_m": 0.015571237892823058,
+      "max_return_distance_m": 0.003918283351262653,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 2.0816681711721685e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 151,
+      "triangles": 2,
+      "length_m": 0.015114355525618964,
+      "max_return_distance_m": 0.00400000132044783,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 152,
+      "triangles": 2,
+      "length_m": 0.004784392774202523,
+      "max_return_distance_m": 0.0036906594975747646,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 153,
+      "triangles": 2,
+      "length_m": 0.008504845912742217,
+      "max_return_distance_m": 0.003624830507718657,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 154,
+      "triangles": 2,
+      "length_m": 0.0357175072097902,
+      "max_return_distance_m": 0.0036939730959759595,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 155,
+      "triangles": 2,
+      "length_m": 0.010900196953816738,
+      "max_return_distance_m": 0.0037491774678131908,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 156,
+      "triangles": 2,
+      "length_m": 0.0001509636621759167,
+      "max_return_distance_m": 0.004000000948614183,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 157,
+      "triangles": 2,
+      "length_m": 0.02480365134932107,
+      "max_return_distance_m": 0.003976031442149673,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.0408340855860843e-16,
+      "outside_convex_face_m": 1.0408340855860843e-16
+    },
+    {
+      "edge": 158,
+      "triangles": 2,
+      "length_m": 0.029050823654749796,
+      "max_return_distance_m": 0.003988519571127142,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 7.632783294297951e-17,
+      "outside_convex_face_m": 7.632783294297951e-17
+    },
+    {
+      "edge": 159,
+      "triangles": 2,
+      "length_m": 0.00881906952773215,
+      "max_return_distance_m": 0.004000000948614183,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 160,
+      "triangles": 2,
+      "length_m": 0.02936532549299334,
+      "max_return_distance_m": 0.003936814774271591,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 161,
+      "triangles": 2,
+      "length_m": 0.02614719498427126,
+      "max_return_distance_m": 0.003990515745969391,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 162,
+      "triangles": 2,
+      "length_m": 0.02901864841734609,
+      "max_return_distance_m": 0.003936118701960746,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 163,
+      "triangles": 2,
+      "length_m": 0.00530033452678974,
+      "max_return_distance_m": 0.004000003948009404,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 164,
+      "triangles": 2,
+      "length_m": 0.011422757768748584,
+      "max_return_distance_m": 0.003999991154274314,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 165,
+      "triangles": 2,
+      "length_m": 0.020417325850155328,
+      "max_return_distance_m": 0.003262856183417079,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 166,
+      "triangles": 2,
+      "length_m": 0.004885552974497578,
+      "max_return_distance_m": 0.0029609752109505238,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 167,
+      "triangles": 2,
+      "length_m": 0.009241246011021848,
+      "max_return_distance_m": 0.003501019796141484,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 168,
+      "triangles": 2,
+      "length_m": 0.04924064577214402,
+      "max_return_distance_m": 0.003999700023653619,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 169,
+      "triangles": 2,
+      "length_m": 0.039244432183846246,
+      "max_return_distance_m": 0.0037820116375762067,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 170,
+      "triangles": 4,
+      "length_m": 0.0222098779109987,
+      "max_return_distance_m": 0.003999790443810724,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 171,
+      "triangles": 2,
+      "length_m": 0.011458842481387314,
+      "max_return_distance_m": 0.003999205813054016,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 172,
+      "triangles": 3,
+      "length_m": 0.0003926072041756945,
+      "max_return_distance_m": 0.003999992701503543,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 173,
+      "triangles": 2,
+      "length_m": 0.036115356970718396,
+      "max_return_distance_m": 0.003992186248258562,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 8.326672684688674e-17,
+      "outside_convex_face_m": 8.326672684688674e-17
+    },
+    {
+      "edge": 174,
+      "triangles": 2,
+      "length_m": 0.02236224252726061,
+      "max_return_distance_m": 0.003999994055359789,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.6653345369377348e-16,
+      "outside_convex_face_m": 1.6653345369377348e-16
+    },
+    {
+      "edge": 175,
+      "triangles": 2,
+      "length_m": 0.006459226434573403,
+      "max_return_distance_m": 0.003999995717818546,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 176,
+      "triangles": 2,
+      "length_m": 0.013298965078829099,
+      "max_return_distance_m": 0.004000006650806333,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.6653345369377348e-16,
+      "outside_convex_face_m": 1.6653345369377348e-16
+    },
+    {
+      "edge": 177,
+      "triangles": 2,
+      "length_m": 0.010344501074898297,
+      "max_return_distance_m": 0.0038134515389154572,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 2.0816681711721685e-17,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 178,
+      "triangles": 2,
+      "length_m": 0.001932218709531135,
+      "max_return_distance_m": 0.0039924021301604735,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 179,
+      "triangles": 2,
+      "length_m": 0.03940178397529537,
+      "max_return_distance_m": 0.00400000331743558,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 180,
+      "triangles": 2,
+      "length_m": 0.0005460642571909044,
+      "max_return_distance_m": 0.003999990926079087,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 181,
+      "triangles": 2,
+      "length_m": 0.0535212453067403,
+      "max_return_distance_m": 0.0033524653352937786,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 182,
+      "triangles": 2,
+      "length_m": 0.04314756592799311,
+      "max_return_distance_m": 0.00313193027177575,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 7.632783294297951e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 183,
+      "triangles": 2,
+      "length_m": 0.02277533740867231,
+      "max_return_distance_m": 0.003130794739769062,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 7.632783294297951e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 184,
+      "triangles": 2,
+      "length_m": 0.01739493661013602,
+      "max_return_distance_m": 0.003999997217927723,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 185,
+      "triangles": 2,
+      "length_m": 0.04939404597296874,
+      "max_return_distance_m": 0.004000002045313636,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 186,
+      "triangles": 2,
+      "length_m": 0.023901692101145077,
+      "max_return_distance_m": 0.004000013399150626,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 187,
+      "triangles": 2,
+      "length_m": 0.03795509137205465,
+      "max_return_distance_m": 0.004000007368903929,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 188,
+      "triangles": 2,
+      "length_m": 0.002310720193043369,
+      "max_return_distance_m": 0.003679560972458602,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 7.632783294297951e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 189,
+      "triangles": 2,
+      "length_m": 0.04602324307739702,
+      "max_return_distance_m": 0.003999918237393364,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 190,
+      "triangles": 2,
+      "length_m": 0.022457942694970284,
+      "max_return_distance_m": 0.00400000835965414,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 191,
+      "triangles": 2,
+      "length_m": 0.0051732847216379475,
+      "max_return_distance_m": 0.003999996607964493,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 192,
+      "triangles": 2,
+      "length_m": 0.02296149984088985,
+      "max_return_distance_m": 0.003999991618321857,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 2.7755575615628914e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 193,
+      "triangles": 2,
+      "length_m": 0.01024351703535812,
+      "max_return_distance_m": 0.003999989807565603,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 194,
+      "triangles": 2,
+      "length_m": 0.01450759593440947,
+      "max_return_distance_m": 0.003999989807565603,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 195,
+      "triangles": 2,
+      "length_m": 0.005614333013650123,
+      "max_return_distance_m": 0.003999637528200303,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 196,
+      "triangles": 2,
+      "length_m": 0.00046276683858628557,
+      "max_return_distance_m": 0.003997784231077233,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 197,
+      "triangles": 2,
+      "length_m": 0.003144968815073163,
+      "max_return_distance_m": 0.004000006434184772,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 198,
+      "triangles": 2,
+      "length_m": 0.025218218900968748,
+      "max_return_distance_m": 0.00400000835965414,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 199,
+      "triangles": 6,
+      "length_m": 0.01671450229574245,
+      "max_return_distance_m": 0.003999984638489442,
+      "covered_fraction": 0.9999897392109991,
+      "maximum_connection_gap_m": 1.7150398131120513e-07,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 200,
+      "triangles": 2,
+      "length_m": 0.02560962862087869,
+      "max_return_distance_m": 0.0029711512566664958,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 201,
+      "triangles": 2,
+      "length_m": 0.09205971259132995,
+      "max_return_distance_m": 0.003017192299970308,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 202,
+      "triangles": 2,
+      "length_m": 0.02169647980400642,
+      "max_return_distance_m": 0.0036574079094834366,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 203,
+      "triangles": 2,
+      "length_m": 0.00426139955074051,
+      "max_return_distance_m": 0.0037374943959547495,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 2.0816681711721685e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 204,
+      "triangles": 2,
+      "length_m": 0.00033898878088338554,
+      "max_return_distance_m": 0.00400000132044783,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 205,
+      "triangles": 2,
+      "length_m": 0.003140451223272324,
+      "max_return_distance_m": 0.003900388720276462,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 206,
+      "triangles": 3,
+      "length_m": 0.034895360942237906,
+      "max_return_distance_m": 0.0039971782793205325,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 2.7755575615628914e-17,
+      "outside_convex_face_m": 2.7755575615628914e-17
+    },
+    {
+      "edge": 207,
+      "triangles": 2,
+      "length_m": 0.005781543097412241,
+      "max_return_distance_m": 0.003916451094199768,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 208,
+      "triangles": 2,
+      "length_m": 0.005898469574775394,
+      "max_return_distance_m": 0.003999997758788299,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 8.326672684688674e-17,
+      "outside_convex_face_m": 2.7755575615628914e-17
+    },
+    {
+      "edge": 209,
+      "triangles": 2,
+      "length_m": 0.033721054553232314,
+      "max_return_distance_m": 0.003898863366804451,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 210,
+      "triangles": 2,
+      "length_m": 0.013772249592724786,
+      "max_return_distance_m": 0.0035938075967667437,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 211,
+      "triangles": 2,
+      "length_m": 0.02697895277393573,
+      "max_return_distance_m": 0.0034803573587397383,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 212,
+      "triangles": 2,
+      "length_m": 0.005927879530881651,
+      "max_return_distance_m": 0.003999994004507055,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 7.632783294297951e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 213,
+      "triangles": 2,
+      "length_m": 0.003099376432905248,
+      "max_return_distance_m": 0.00400000510779031,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 7.632783294297951e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 214,
+      "triangles": 2,
+      "length_m": 0.021326587410452295,
+      "max_return_distance_m": 0.003999978388168205,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 215,
+      "triangles": 2,
+      "length_m": 0.0015013572854281642,
+      "max_return_distance_m": 0.003999992142235349,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 216,
+      "triangles": 2,
+      "length_m": 0.03483939641345021,
+      "max_return_distance_m": 0.0039999931494869535,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 217,
+      "triangles": 2,
+      "length_m": 0.0033026844884382254,
+      "max_return_distance_m": 0.003999990994516931,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 218,
+      "triangles": 2,
+      "length_m": 0.007120001595445616,
+      "max_return_distance_m": 0.0039999931494869535,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 219,
+      "triangles": 2,
+      "length_m": 0.0015626378956683973,
+      "max_return_distance_m": 0.0040000084112171855,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 220,
+      "triangles": 2,
+      "length_m": 0.0005889599929070883,
+      "max_return_distance_m": 0.0040000084112171855,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 221,
+      "triangles": 2,
+      "length_m": 0.033353237801433226,
+      "max_return_distance_m": 0.003999987165983624,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 222,
+      "triangles": 2,
+      "length_m": 0.024177765298304385,
+      "max_return_distance_m": 0.003986263960132448,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 223,
+      "triangles": 2,
+      "length_m": 0.003721925596699062,
+      "max_return_distance_m": 0.0039999952791452105,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 224,
+      "triangles": 2,
+      "length_m": 0.04933917007256024,
+      "max_return_distance_m": 0.003999986157059256,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 225,
+      "triangles": 2,
+      "length_m": 0.005887659615804744,
+      "max_return_distance_m": 0.0039999931154767075,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 226,
+      "triangles": 2,
+      "length_m": 0.001191173952654807,
+      "max_return_distance_m": 0.004000003458188691,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 227,
+      "triangles": 2,
+      "length_m": 0.008290970962783157,
+      "max_return_distance_m": 0.003864881049100486,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 228,
+      "triangles": 2,
+      "length_m": 0.0066121213179729755,
+      "max_return_distance_m": 0.003986879011831342,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 229,
+      "triangles": 2,
+      "length_m": 0.006398207297559781,
+      "max_return_distance_m": 0.003999998266872863,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 230,
+      "triangles": 2,
+      "length_m": 0.011381145632448979,
+      "max_return_distance_m": 0.003999994418603864,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 231,
+      "triangles": 2,
+      "length_m": 0.008564755116675099,
+      "max_return_distance_m": 0.003999992799313203,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.3877787807814457e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 232,
+      "triangles": 2,
+      "length_m": 0.01567027243164023,
+      "max_return_distance_m": 0.003535714797156933,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 233,
+      "triangles": 2,
+      "length_m": 0.02011312119300104,
+      "max_return_distance_m": 0.003999694997706759,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 234,
+      "triangles": 2,
+      "length_m": 0.028399887471986636,
+      "max_return_distance_m": 0.004000009404380936,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 235,
+      "triangles": 2,
+      "length_m": 0.020607408958385313,
+      "max_return_distance_m": 0.0040000157574314596,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 236,
+      "triangles": 2,
+      "length_m": 0.011153681262611426,
+      "max_return_distance_m": 0.0040000157574314596,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 237,
+      "triangles": 2,
+      "length_m": 0.009499174235654944,
+      "max_return_distance_m": 0.0040000093225723765,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 6.245004513516506e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 238,
+      "triangles": 2,
+      "length_m": 0.0040065444885992434,
+      "max_return_distance_m": 0.004000008444563635,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 6.245004513516506e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 239,
+      "triangles": 2,
+      "length_m": 0.016107464238323866,
+      "max_return_distance_m": 0.003999996084207243,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 240,
+      "triangles": 2,
+      "length_m": 0.02254436930112329,
+      "max_return_distance_m": 0.003793576645355539,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 241,
+      "triangles": 3,
+      "length_m": 0.010928294142693524,
+      "max_return_distance_m": 0.003999996084207243,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 242,
+      "triangles": 2,
+      "length_m": 0.01228574693219591,
+      "max_return_distance_m": 0.003719089024433688,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.3877787807814457e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 243,
+      "triangles": 2,
+      "length_m": 0.008269218469298014,
+      "max_return_distance_m": 0.0037944063142125567,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 244,
+      "triangles": 2,
+      "length_m": 0.028053943729894847,
+      "max_return_distance_m": 0.0039566553042511875,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 245,
+      "triangles": 2,
+      "length_m": 0.021069246708611673,
+      "max_return_distance_m": 0.00398027149918358,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 246,
+      "triangles": 2,
+      "length_m": 0.008710841589997942,
+      "max_return_distance_m": 0.003969107635001296,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 247,
+      "triangles": 2,
+      "length_m": 0.0035047775905531066,
+      "max_return_distance_m": 0.003999995969356598,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 248,
+      "triangles": 2,
+      "length_m": 0.0006371525708990242,
+      "max_return_distance_m": 0.003999997260281377,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 249,
+      "triangles": 2,
+      "length_m": 0.0027713982188918057,
+      "max_return_distance_m": 0.003999997500893765,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 250,
+      "triangles": 2,
+      "length_m": 0.008778901133301,
+      "max_return_distance_m": 0.0030995177482813162,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 251,
+      "triangles": 2,
+      "length_m": 0.037793393527819664,
+      "max_return_distance_m": 0.0031275971782950985,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 252,
+      "triangles": 2,
+      "length_m": 0.0020332053122027365,
+      "max_return_distance_m": 0.003999998000266313,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 253,
+      "triangles": 2,
+      "length_m": 0.0014295630573754063,
+      "max_return_distance_m": 0.003999998000266313,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 254,
+      "triangles": 2,
+      "length_m": 0.007289455027350853,
+      "max_return_distance_m": 0.003999998594001617,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 255,
+      "triangles": 2,
+      "length_m": 0.004053488643177471,
+      "max_return_distance_m": 0.004000001964639282,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 256,
+      "triangles": 2,
+      "length_m": 0.04014695234214182,
+      "max_return_distance_m": 0.0037697108625748582,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 257,
+      "triangles": 2,
+      "length_m": 0.011650557881034005,
+      "max_return_distance_m": 0.0036455640389366504,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 258,
+      "triangles": 2,
+      "length_m": 0.04629791622534862,
+      "max_return_distance_m": 0.003641557820043139,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 259,
+      "triangles": 2,
+      "length_m": 0.012503872289239895,
+      "max_return_distance_m": 0.004000000587308704,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 260,
+      "triangles": 2,
+      "length_m": 0.018627114843407837,
+      "max_return_distance_m": 0.0037531313540495694,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 261,
+      "triangles": 2,
+      "length_m": 0.025435502676071663,
+      "max_return_distance_m": 0.003755721153730269,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 262,
+      "triangles": 2,
+      "length_m": 0.039991862615228795,
+      "max_return_distance_m": 0.004000012173479192,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 263,
+      "triangles": 2,
+      "length_m": 3.2770212000485715e-05,
+      "max_return_distance_m": 0.0039999935068965285,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 264,
+      "triangles": 2,
+      "length_m": 0.005972123426586328,
+      "max_return_distance_m": 0.0036094564949748645,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 265,
+      "triangles": 2,
+      "length_m": 4.908477073671134e-06,
+      "max_return_distance_m": 0.003999990234545199,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 266,
+      "triangles": 2,
+      "length_m": 0.03312042894412433,
+      "max_return_distance_m": 0.003979249638975422,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 267,
+      "triangles": 2,
+      "length_m": 0.023020360435585828,
+      "max_return_distance_m": 0.003562422681108389,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 268,
+      "triangles": 2,
+      "length_m": 0.02369550647443072,
+      "max_return_distance_m": 0.0035306732341431335,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 269,
+      "triangles": 2,
+      "length_m": 0.008577309958669841,
+      "max_return_distance_m": 0.003986924815819853,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 270,
+      "triangles": 2,
+      "length_m": 0.020104627793037122,
+      "max_return_distance_m": 0.003988717465929061,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 271,
+      "triangles": 2,
+      "length_m": 0.05156400307159807,
+      "max_return_distance_m": 0.0040000041323878365,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 272,
+      "triangles": 2,
+      "length_m": 0.01238661988185461,
+      "max_return_distance_m": 0.00399998600313662,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 7.632783294297951e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 273,
+      "triangles": 2,
+      "length_m": 0.024071549730846326,
+      "max_return_distance_m": 0.004000001148020247,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 274,
+      "triangles": 2,
+      "length_m": 0.005663690791395483,
+      "max_return_distance_m": 0.0039999899017275214,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 275,
+      "triangles": 2,
+      "length_m": 0.01016739877725444,
+      "max_return_distance_m": 0.004000010439982784,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 276,
+      "triangles": 2,
+      "length_m": 0.01913154068706938,
+      "max_return_distance_m": 0.004000012173479192,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 277,
+      "triangles": 2,
+      "length_m": 0.010670850013491589,
+      "max_return_distance_m": 0.003999999390331949,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 6.245004513516506e-17,
+      "outside_convex_face_m": 6.245004513516506e-17
+    },
+    {
+      "edge": 278,
+      "triangles": 2,
+      "length_m": 0.02465897423781142,
+      "max_return_distance_m": 0.003993857097332442,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 279,
+      "triangles": 2,
+      "length_m": 0.0428145477693805,
+      "max_return_distance_m": 0.003999427332545924,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 2.0816681711721685e-17,
+      "outside_convex_face_m": 6.938893903907228e-18
+    },
+    {
+      "edge": 280,
+      "triangles": 2,
+      "length_m": 0.007443593112783576,
+      "max_return_distance_m": 0.004000012790056671,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 281,
+      "triangles": 2,
+      "length_m": 0.029413120551653463,
+      "max_return_distance_m": 0.003726266141027992,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 282,
+      "triangles": 2,
+      "length_m": 0.0356774084294483,
+      "max_return_distance_m": 0.004000008444563635,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 4.85722573273506e-17,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 283,
+      "triangles": 2,
+      "length_m": 0.003968069856639447,
+      "max_return_distance_m": 0.003726669106974401,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 284,
+      "triangles": 2,
+      "length_m": 0.0027029461009080475,
+      "max_return_distance_m": 0.004000001454306163,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 285,
+      "triangles": 2,
+      "length_m": 0.02815914265735974,
+      "max_return_distance_m": 0.003637893009011702,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 286,
+      "triangles": 2,
+      "length_m": 0.03523749556300495,
+      "max_return_distance_m": 0.0036690117965769084,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 287,
+      "triangles": 2,
+      "length_m": 0.00915503445362134,
+      "max_return_distance_m": 0.003562422681108389,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 288,
+      "triangles": 2,
+      "length_m": 0.015370181112864768,
+      "max_return_distance_m": 0.003987137336120769,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 289,
+      "triangles": 2,
+      "length_m": 0.019046372440715338,
+      "max_return_distance_m": 0.0040000044335360896,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 290,
+      "triangles": 2,
+      "length_m": 3.553484051847456e-05,
+      "max_return_distance_m": 0.0040000044335360896,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 291,
+      "triangles": 2,
+      "length_m": 0.01532951338921606,
+      "max_return_distance_m": 0.0039643705392326785,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 292,
+      "triangles": 2,
+      "length_m": 0.01724625313895985,
+      "max_return_distance_m": 0.003999992109707313,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 293,
+      "triangles": 2,
+      "length_m": 0.009367837490748054,
+      "max_return_distance_m": 0.0039981290479991355,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 294,
+      "triangles": 2,
+      "length_m": 0.05294631068025712,
+      "max_return_distance_m": 0.003996908211179887,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 295,
+      "triangles": 2,
+      "length_m": 0.027174846248359714,
+      "max_return_distance_m": 0.003953402290812758,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 296,
+      "triangles": 2,
+      "length_m": 0.017893145540561296,
+      "max_return_distance_m": 0.003857260004641406,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 297,
+      "triangles": 2,
+      "length_m": 0.026989698488774194,
+      "max_return_distance_m": 0.003999989644131111,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 298,
+      "triangles": 2,
+      "length_m": 0.0026633208617416262,
+      "max_return_distance_m": 0.003999989644131111,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 299,
+      "triangles": 2,
+      "length_m": 0.015168497476221836,
+      "max_return_distance_m": 0.0039999886013116935,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 300,
+      "triangles": 2,
+      "length_m": 0.037468806544430404,
+      "max_return_distance_m": 0.00400000588306749,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 301,
+      "triangles": 2,
+      "length_m": 0.0022776378200682528,
+      "max_return_distance_m": 0.003577062123740587,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 302,
+      "triangles": 2,
+      "length_m": 0.002896120847971502,
+      "max_return_distance_m": 0.0036516031204584447,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 303,
+      "triangles": 2,
+      "length_m": 0.022794344952190574,
+      "max_return_distance_m": 0.0038783396389842906,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 304,
+      "triangles": 2,
+      "length_m": 0.004579151935381153,
+      "max_return_distance_m": 0.003999997478966221,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 305,
+      "triangles": 2,
+      "length_m": 0.021462849348143895,
+      "max_return_distance_m": 0.003999724980080884,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 4.85722573273506e-17,
+      "outside_convex_face_m": 6.938893903907228e-18
+    },
+    {
+      "edge": 306,
+      "triangles": 2,
+      "length_m": 0.0013937035812877753,
+      "max_return_distance_m": 0.004000004775463062,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 6.245004513516506e-17,
+      "outside_convex_face_m": 6.245004513516506e-17
+    },
+    {
+      "edge": 307,
+      "triangles": 2,
+      "length_m": 0.0013877500741791518,
+      "max_return_distance_m": 0.0040000125764957225,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 308,
+      "triangles": 2,
+      "length_m": 0.013784949407811926,
+      "max_return_distance_m": 0.003946764451147514,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 6.938893903907228e-18,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 309,
+      "triangles": 2,
+      "length_m": 0.008194034946733264,
+      "max_return_distance_m": 0.0039013625233529,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 6.245004513516506e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 310,
+      "triangles": 2,
+      "length_m": 0.024749548341338953,
+      "max_return_distance_m": 0.003944196378009544,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 6.245004513516506e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 311,
+      "triangles": 2,
+      "length_m": 0.0353376812844042,
+      "max_return_distance_m": 0.003990515745969391,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 312,
+      "triangles": 2,
+      "length_m": 0.02162760041532336,
+      "max_return_distance_m": 0.0037412201808058503,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 313,
+      "triangles": 2,
+      "length_m": 0.07378057641359854,
+      "max_return_distance_m": 0.0030172266516532275,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 314,
+      "triangles": 2,
+      "length_m": 0.006304038152101471,
+      "max_return_distance_m": 0.003023353808811546,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 315,
+      "triangles": 2,
+      "length_m": 0.015159853475631742,
+      "max_return_distance_m": 0.0037489680826398833,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 316,
+      "triangles": 2,
+      "length_m": 0.01147309766429522,
+      "max_return_distance_m": 0.0037577056116170583,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 317,
+      "triangles": 2,
+      "length_m": 0.014375634623804564,
+      "max_return_distance_m": 0.0036177001836438577,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 318,
+      "triangles": 2,
+      "length_m": 0.006712617603516734,
+      "max_return_distance_m": 0.0039999964357144546,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 8.326672684688674e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 319,
+      "triangles": 2,
+      "length_m": 0.0008143915720690094,
+      "max_return_distance_m": 0.004000011306446581,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 320,
+      "triangles": 2,
+      "length_m": 0.019348458332522557,
+      "max_return_distance_m": 0.003999985183447883,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 321,
+      "triangles": 2,
+      "length_m": 0.017645059355211882,
+      "max_return_distance_m": 0.003999979175178202,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 322,
+      "triangles": 2,
+      "length_m": 0.0024102192362362627,
+      "max_return_distance_m": 0.00400000532731287,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 323,
+      "triangles": 2,
+      "length_m": 0.0014623771379992483,
+      "max_return_distance_m": 0.00400000532731287,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 324,
+      "triangles": 2,
+      "length_m": 0.008474462089105326,
+      "max_return_distance_m": 0.0028316561046819173,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 325,
+      "triangles": 2,
+      "length_m": 0.0007011915076722047,
+      "max_return_distance_m": 0.003101474573639989,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 2.0816681711721685e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 326,
+      "triangles": 2,
+      "length_m": 0.020705223445005628,
+      "max_return_distance_m": 0.004000013399150626,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 327,
+      "triangles": 2,
+      "length_m": 0.010575196874946072,
+      "max_return_distance_m": 0.0040000084310051155,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 8.326672684688674e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 328,
+      "triangles": 2,
+      "length_m": 0.06530369399887252,
+      "max_return_distance_m": 0.003997745405776918,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 2.7755575615628914e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 329,
+      "triangles": 2,
+      "length_m": 0.006238301665491167,
+      "max_return_distance_m": 0.003999994378476038,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 330,
+      "triangles": 2,
+      "length_m": 0.0061687011792225625,
+      "max_return_distance_m": 0.003998049114500774,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 331,
+      "triangles": 2,
+      "length_m": 0.0084887934774025,
+      "max_return_distance_m": 0.0031401271425216966,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.457167719820518e-16,
+      "outside_convex_face_m": 1.457167719820518e-16
+    },
+    {
+      "edge": 332,
+      "triangles": 2,
+      "length_m": 0.018081212460242614,
+      "max_return_distance_m": 0.003999992835525424,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 333,
+      "triangles": 2,
+      "length_m": 0.015567658186744866,
+      "max_return_distance_m": 0.0030160567941899885,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.6653345369377348e-16,
+      "outside_convex_face_m": 1.6653345369377348e-16
+    },
+    {
+      "edge": 334,
+      "triangles": 2,
+      "length_m": 0.023059450316182374,
+      "max_return_distance_m": 0.001790087200868965,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 335,
+      "triangles": 2,
+      "length_m": 0.02450161785112024,
+      "max_return_distance_m": 0.003068107881403301,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 336,
+      "triangles": 2,
+      "length_m": 0.025507681246397736,
+      "max_return_distance_m": 0.0030160567941899885,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.6653345369377348e-16,
+      "outside_convex_face_m": 1.6653345369377348e-16
+    },
+    {
+      "edge": 337,
+      "triangles": 2,
+      "length_m": 0.041002044605241365,
+      "max_return_distance_m": 0.004000000865870324,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 338,
+      "triangles": 2,
+      "length_m": 0.029979580310851982,
+      "max_return_distance_m": 0.004000000865870324,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 339,
+      "triangles": 2,
+      "length_m": 0.0044399749785698365,
+      "max_return_distance_m": 0.003610249227307938,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 340,
+      "triangles": 2,
+      "length_m": 0.021777827153376405,
+      "max_return_distance_m": 0.0035513833398469006,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.6653345369377348e-16,
+      "outside_convex_face_m": 1.6653345369377348e-16
+    },
+    {
+      "edge": 341,
+      "triangles": 2,
+      "length_m": 0.008126556080233814,
+      "max_return_distance_m": 0.003999989066460047,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.6653345369377348e-16
+    },
+    {
+      "edge": 342,
+      "triangles": 2,
+      "length_m": 0.03594069715696415,
+      "max_return_distance_m": 0.003828538570941886,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 343,
+      "triangles": 2,
+      "length_m": 0.05404757807600613,
+      "max_return_distance_m": 0.003999986136517238,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 344,
+      "triangles": 2,
+      "length_m": 0.0005657089232051746,
+      "max_return_distance_m": 0.0038265056769984126,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 345,
+      "triangles": 2,
+      "length_m": 0.01391128557786514,
+      "max_return_distance_m": 0.0036380356236274092,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 346,
+      "triangles": 2,
+      "length_m": 0.004653322998715068,
+      "max_return_distance_m": 0.003999992799313203,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 2.7755575615628914e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 347,
+      "triangles": 2,
+      "length_m": 0.023388646966166916,
+      "max_return_distance_m": 0.0035428478941864953,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 348,
+      "triangles": 2,
+      "length_m": 0.011052016018237429,
+      "max_return_distance_m": 0.004000007071526411,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 349,
+      "triangles": 2,
+      "length_m": 0.007884390091006704,
+      "max_return_distance_m": 0.004000007071526411,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 350,
+      "triangles": 2,
+      "length_m": 0.046207743406360295,
+      "max_return_distance_m": 0.003999994692340612,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 351,
+      "triangles": 2,
+      "length_m": 0.004061990694686215,
+      "max_return_distance_m": 0.004000025413492222,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 352,
+      "triangles": 2,
+      "length_m": 0.0016354922101494873,
+      "max_return_distance_m": 0.004000036045568092,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 353,
+      "triangles": 2,
+      "length_m": 0.011148903256841453,
+      "max_return_distance_m": 0.003977148036897393,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 354,
+      "triangles": 2,
+      "length_m": 0.02293700895921524,
+      "max_return_distance_m": 0.003999963331320033,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 355,
+      "triangles": 2,
+      "length_m": 0.004817202310999522,
+      "max_return_distance_m": 0.0038270388532341765,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 356,
+      "triangles": 2,
+      "length_m": 0.00047127671005277923,
+      "max_return_distance_m": 0.0039999969741035925,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 357,
+      "triangles": 2,
+      "length_m": 0.019931666104284755,
+      "max_return_distance_m": 0.00366386352322303,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 358,
+      "triangles": 2,
+      "length_m": 0.045688840595792056,
+      "max_return_distance_m": 0.0036319044983972423,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 359,
+      "triangles": 2,
+      "length_m": 0.010247120226497385,
+      "max_return_distance_m": 0.00395280156656267,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 360,
+      "triangles": 2,
+      "length_m": 0.040019067432279114,
+      "max_return_distance_m": 0.003997719920562999,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 361,
+      "triangles": 2,
+      "length_m": 0.025969657531271645,
+      "max_return_distance_m": 0.003998855386483765,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 362,
+      "triangles": 2,
+      "length_m": 0.02171801845062179,
+      "max_return_distance_m": 0.0036086259902052566,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 363,
+      "triangles": 2,
+      "length_m": 0.012663766465071542,
+      "max_return_distance_m": 0.003247325812009539,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 364,
+      "triangles": 2,
+      "length_m": 0.0021316843233673394,
+      "max_return_distance_m": 0.003999994279967294,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 365,
+      "triangles": 2,
+      "length_m": 0.010381869560634775,
+      "max_return_distance_m": 0.004000012625412487,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 366,
+      "triangles": 2,
+      "length_m": 0.021587353682228746,
+      "max_return_distance_m": 0.0036912582993355375,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 7.632783294297951e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 367,
+      "triangles": 2,
+      "length_m": 0.005204411752336743,
+      "max_return_distance_m": 0.0038385169953267617,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 368,
+      "triangles": 2,
+      "length_m": 0.02951287449847146,
+      "max_return_distance_m": 0.003905956168357198,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 369,
+      "triangles": 2,
+      "length_m": 0.005047278844715197,
+      "max_return_distance_m": 0.003142880059151481,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 9.020562075079397e-17,
+      "outside_convex_face_m": 9.020562075079397e-17
+    },
+    {
+      "edge": 370,
+      "triangles": 2,
+      "length_m": 0.048246358208664256,
+      "max_return_distance_m": 0.0017554204142587826,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 3.469446951953614e-17
+    },
+    {
+      "edge": 371,
+      "triangles": 2,
+      "length_m": 0.0174726595538749,
+      "max_return_distance_m": 0.0037313953611030366,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 372,
+      "triangles": 2,
+      "length_m": 0.0078077931239535995,
+      "max_return_distance_m": 0.003994645732337352,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 373,
+      "triangles": 2,
+      "length_m": 0.01338230388457709,
+      "max_return_distance_m": 0.004000000587308704,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 374,
+      "triangles": 2,
+      "length_m": 0.0021208074124250548,
+      "max_return_distance_m": 0.003999994692340612,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 375,
+      "triangles": 2,
+      "length_m": 0.01273707775830107,
+      "max_return_distance_m": 0.003994608777082009,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 376,
+      "triangles": 2,
+      "length_m": 0.004533569386094259,
+      "max_return_distance_m": 0.00399977699998003,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 377,
+      "triangles": 2,
+      "length_m": 0.004124370579283721,
+      "max_return_distance_m": 0.004000001634919167,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 378,
+      "triangles": 2,
+      "length_m": 0.007018391795068523,
+      "max_return_distance_m": 0.003022913635766027,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 379,
+      "triangles": 2,
+      "length_m": 0.0198109690280368,
+      "max_return_distance_m": 0.004000003689484788,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 3.469446951953614e-17,
+      "outside_convex_face_m": 0.0
+    },
+    {
+      "edge": 380,
+      "triangles": 2,
+      "length_m": 0.007864646350142872,
+      "max_return_distance_m": 0.003999986106194122,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 381,
+      "triangles": 2,
+      "length_m": 0.012578009455116217,
+      "max_return_distance_m": 0.003999992866055855,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 5.551115123125783e-17,
+      "outside_convex_face_m": 5.551115123125783e-17
+    },
+    {
+      "edge": 382,
+      "triangles": 2,
+      "length_m": 0.00044241001972267213,
+      "max_return_distance_m": 0.0039999734259140015,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 383,
+      "triangles": 2,
+      "length_m": 0.0041526828468431585,
+      "max_return_distance_m": 0.00399999863059507,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 1.1102230246251565e-16,
+      "outside_convex_face_m": 1.1102230246251565e-16
+    },
+    {
+      "edge": 384,
+      "triangles": 2,
+      "length_m": 0.013549326373580292,
+      "max_return_distance_m": 0.003999688690231417,
+      "covered_fraction": 1.0,
+      "maximum_connection_gap_m": 0.0,
+      "boundary_plane_error_m": 0.0,
+      "outside_convex_face_m": 0.0
+    }
+  ]
+}

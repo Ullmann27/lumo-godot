@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[ReferenceSpeedMeasurement] FAIL checks=23 failures=["Turbo contact-velocity tail cannot inflate the normal reference at dt=0.03333333333333","Settled reference preserves the strict real x5 ratio at dt=0.03333333333333","Turbo contact-velocity tail cannot inflate the normal reference at dt=0.01666666666667","Settled reference preserves the strict real x5 ratio at dt=0.01666666666667","Turbo contact-velocity tail cannot inflate the normal reference at dt=0.00833333333333","Settled reference preserves the strict real x5 ratio at dt=0.00833333333333","Turbo contact-velocity tail cannot inflate the normal reference at dt=0.1","Settled reference preserves the strict real x5 ratio at dt=0.1","An authored ramp is not ordinary level road even when its base road frame is flat","Returning to ordinary ground establishes a clean reference"]
+[ReferenceSpeedMeasurement] FAIL Turbo contact-velocity tail cannot inflate the normal reference at dt=0.03333333333333
+[ReferenceSpeedMeasurement] FAIL Settled reference preserves the strict real x5 ratio at dt=0.03333333333333
+[ReferenceSpeedMeasurement] FAIL Turbo contact-velocity tail cannot inflate the normal reference at dt=0.01666666666667
+[ReferenceSpeedMeasurement] FAIL Settled reference preserves the strict real x5 ratio at dt=0.01666666666667
+[ReferenceSpeedMeasurement] FAIL Turbo contact-velocity tail cannot inflate the normal reference at dt=0.00833333333333
+[ReferenceSpeedMeasurement] FAIL Settled reference preserves the strict real x5 ratio at dt=0.00833333333333
+[ReferenceSpeedMeasurement] FAIL Turbo contact-velocity tail cannot inflate the normal reference at dt=0.1
+[ReferenceSpeedMeasurement] FAIL Settled reference preserves the strict real x5 ratio at dt=0.1
+[ReferenceSpeedMeasurement] FAIL An authored ramp is not ordinary level road even when its base road frame is flat
+[ReferenceSpeedMeasurement] FAIL Returning to ordinary ground establishes a clean reference

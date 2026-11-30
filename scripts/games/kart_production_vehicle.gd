@@ -37,6 +37,8 @@ const MESHY_SHELL_DIRECTORY := "res://assets/kart/production/meshy/"
 const MESHY_LOD_DIRECTORY: String = "res://assets/kart/production/meshy_lods/"
 const MESHY_LOD_TRIANGLE_BUDGETS: Array[int] = [0, 14000, 12500]
 const FEEDBACK_SURFACE_MATERIALS: Array[String] = ["RearBrakeLens", "InsetCyanLens"]
+const FEEDBACK_BRAKE_LENS: Color = Color("520c0c")
+const FEEDBACK_BRAKE_EMISSION: Color = Color("ff0804")
 const MESHY_CLOSE_MARGIN := Vector3(0.96, 0.96, 0.96)
 const MESHY_MATERIAL = preload("res://scripts/games/kart_meshy_material.gd")
 const MESHY_FEEDBACK = preload("res://scripts/games/kart_meshy_feedback.gd")
@@ -61,6 +63,9 @@ var _pivot_bases: Array[Basis] = []
 var _rotor_bases: Array[Basis] = []
 var _steering_basis := Basis.IDENTITY
 var _materials: Dictionary = {}
+## Own dynamic finishes until all child mesh instances have released their RIDs.
+## Surface overrides alone are destroyed before the MeshInstance3D renderer base.
+var _owned_meshy_materials: Array[Material] = []
 var _brake_finish: StandardMaterial3D
 var _braking := -1.0
 var _near_distance := 16.0
@@ -302,6 +307,12 @@ func _install_feedback_surfaces(
 	# Geometry and original source materials may be shared. The existing
 	# appearance owner keeps brake and selected neon state private to this kart.
 	_apply_appearance(feedback, look, stock)
+	if _brake_finish == null:
+		return false
+	# Keep the off-state red channel below clipping and the active lamp red.
+	# This material belongs to this kart; imported sources and geometry stay intact.
+	_brake_finish.albedo_color = FEEDBACK_BRAKE_LENS
+	_brake_finish.emission = FEEDBACK_BRAKE_EMISSION
 	return true
 
 
@@ -533,6 +544,7 @@ func _apply_meshy_paint(look: Dictionary, stock: Dictionary) -> void:
 			# The conservative adapter returns rich PBR sources unchanged. Give
 			# this vehicle its own material while retaining the shared textures.
 			paint = original.duplicate() as Material
+		_owned_meshy_materials.append(paint)
 		for visual: MeshInstance3D in meshy_lod_meshes:
 			visual.set_surface_override_material(surface, paint)
 

@@ -17,6 +17,8 @@ const STATUS_FAST: String = "schnell"
 const LANDING_SHORT: String = "zu_kurz"
 const LANDING_ZONE: String = "ziel"
 const LANDING_LONG: String = "zu_weit"
+const LANDING_SIDE: String = "seitlich"
+const STATUS_SIDE: String = "ausrichten"
 
 
 static func launch_vertical(speed: float, kicker: Dictionary) -> float:
@@ -56,9 +58,13 @@ static func speed_for_distance(distance: float, kicker: Dictionary) -> float:
 	if distance <= 0.0:
 		return 0.0
 	var low: float = 0.0
-	var high: float = 80.0
+	var high: float = 40.0
+	# A route-specific high-speed section must not silently inherit the former
+	# 80 m/s display ceiling. Grow a physical bracket, then solve within it.
+	while landing_distance(high, kicker) < distance and high < 4096.0:
+		high *= 2.0
 	if landing_distance(high, kicker) < distance:
-		return high
+		return INF
 	for _i in range(60):
 		var middle: float = (low + high) * 0.5
 		if landing_distance(middle, kicker) < distance:
@@ -94,8 +100,86 @@ static func prediction(speed: float, kicker: Dictionary) -> Dictionary:
 ## Child-facing hint: text and colour (red = too slow, green = fits, orange = too fast).
 static func hint(status: String) -> Dictionary:
 	match status:
+		STATUS_SIDE:
+			return {"text": "Ziel anpeilen!", "color": Color("ffbd54")}
 		STATUS_SLOW:
 			return {"text": "Gib Gas!", "color": Color("ff4d4d")}
 		STATUS_FAST:
 			return {"text": "Etwas bremsen!", "color": Color("ffa126")}
 	return {"text": "Tempo passt!", "color": Color("45e07a")}
+
+
+## Authoritative launch vector for spatial precision ramps. The planar velocity
+## is the kart's actual movement, not its display speed or its mesh orientation.
+## A sideways approach therefore has less useful forward lift and misses the
+## target sideways. Existing Sonnenhafen ramps retain their original model.
+static func spatial_launch_velocity(planar_velocity: Vector3, ramp_basis: Basis, kicker: Dictionary) -> Vector3:
+	var ramp_forward: Vector3 = -ramp_basis.z
+	var horizontal_forward := Vector3(ramp_forward.x, 0.0, ramp_forward.z)
+	if horizontal_forward.length_squared() < 0.000001:
+		return Vector3.ZERO
+	horizontal_forward = horizontal_forward.normalized()
+	var horizontal := Vector3(planar_velocity.x, 0.0, planar_velocity.z)
+	var along: float = maxf(0.0, horizontal.dot(horizontal_forward))
+	var grade: float = ramp_forward.y / maxf(0.001, Vector2(ramp_forward.x, ramp_forward.z).length())
+	return horizontal + Vector3.UP * (launch_vertical(along, kicker) + along * grade)
+
+
+## Exact constant-gravity trajectory, also used by the spatial flight controller.
+static func spatial_position(origin: Vector3, velocity: Vector3, gravity: float, seconds: float) -> Vector3:
+	return origin + velocity * seconds + Vector3.DOWN * (0.5 * gravity * seconds * seconds)
+
+
+## First descending intersection with the actual landing plane. The rectangle
+## describes usable kart-centre clearance, after subtracting the vehicle radius.
+## All vectors are in the same race-local coordinate space.
+static func spatial_prediction(
+	origin: Vector3, velocity: Vector3, gravity: float,
+	landing: Transform3D, half_width: float, half_length: float,
+	kart_radius: float = 0.85
+) -> Dictionary:
+	var normal: Vector3 = landing.basis.y.normalized()
+	var result: Dictionary = {"reachable": false, "status": STATUS_SLOW,
+		"classification": LANDING_SHORT, "time": 0.0, "position": origin,
+		"lateral": 0.0, "longitudinal": 0.0, "velocity": velocity}
+	if not origin.is_finite() or not velocity.is_finite() or not is_finite(gravity) or gravity <= 0.0:
+		return result
+	var a: float = -0.5 * gravity * normal.y
+	var b: float = normal.dot(velocity)
+	var c: float = normal.dot(origin - landing.origin)
+	var time: float = -1.0
+	if absf(a) < 0.000001:
+		if b < -0.000001:
+			time = -c / b
+	else:
+		var discriminant: float = b * b - 4.0 * a * c
+		if discriminant >= 0.0:
+			var root: float = sqrt(discriminant)
+			for candidate: float in [(-b - root) / (2.0 * a), (-b + root) / (2.0 * a)]:
+				if candidate > 0.00001 and b + 2.0 * a * candidate < 0.0:
+					if time < 0.0 or candidate < time:
+						time = candidate
+	if time < 0.0 or not is_finite(time):
+		return result
+	var at: Vector3 = spatial_position(origin, velocity, gravity, time)
+	var offset: Vector3 = landing.basis.inverse() * (at - landing.origin)
+	var lateral_limit: float = maxf(0.0, half_width - kart_radius)
+	var length_limit: float = maxf(0.0, half_length - kart_radius)
+	var classification: String = LANDING_ZONE
+	var status: String = STATUS_GOOD
+	# -Z is forward in the landing frame. This handles tilted portals as well
+	# as flat landings; no XZ-only distance or fixed launch-speed clamp is used.
+	if -offset.z < -length_limit:
+		classification = LANDING_SHORT
+		status = STATUS_SLOW
+	elif -offset.z > length_limit:
+		classification = LANDING_LONG
+		status = STATUS_FAST
+	elif absf(offset.x) > lateral_limit:
+		classification = LANDING_SIDE
+		status = STATUS_SIDE
+	result.merge({"reachable": classification == LANDING_ZONE, "status": status,
+		"classification": classification, "time": time, "position": at,
+		"lateral": offset.x, "longitudinal": -offset.z,
+		"velocity": velocity + Vector3.DOWN * gravity * time}, true)
+	return result

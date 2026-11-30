@@ -79,12 +79,11 @@ static func in_slipstream(follower: Vector3, forward: Vector3, leader: Vector3, 
 	if speed < SLIPSTREAM_MIN_SPEED:
 		return false
 	var gap: Vector3 = leader - follower
-	gap.y = 0.0
-	var flat_forward := Vector3(forward.x, 0.0, forward.z).normalized()
-	var ahead: float = gap.dot(flat_forward)
+	var direction: Vector3 = forward.normalized()
+	var ahead: float = gap.dot(direction)
 	if ahead < SLIPSTREAM_MIN_GAP or ahead > SLIPSTREAM_MAX_GAP:
 		return false
-	var side: float = (gap - flat_forward * ahead).length()
+	var side: float = (gap - direction * ahead).length()
 	return side <= SLIPSTREAM_LATERAL
 
 

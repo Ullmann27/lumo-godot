@@ -1,0 +1,210 @@
+{
+  "source_commit": "f14909019da416f495b25a69154a4d844675ed0c",
+  "git_tree": "b0eed6d79519b0b7300480884f2c14c29e729a55",
+  "restored_files": [
+    {
+      "path": "assets/kart/production/meshy_lods/blitz_lod1.glb",
+      "old_local_sha256": "5495bfde99043c20635794c057f89029693ff626b97b8519a528b67cf52d73e4",
+      "new_git_blob": "d3d81b232969461872f63ea82c7820fb42b5ff69",
+      "new_sha256": "2d8512fd2c4803793f8c2c547e22f56e695d1fad1fb56ca4a3980f80307191cb",
+      "bytes": 340044
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/blitz_lod2.glb",
+      "old_local_sha256": "134a67786b4419b990b883ec0bc1a66009b67821e0f987679b7a60f1724149a3",
+      "new_git_blob": "074620d12ca70bbfacfb6c66236babbade7f03e3",
+      "new_sha256": "568663df8d78efbe33883dd4703a773b79435e13825c7408549e8ae219d67dc7",
+      "bytes": 149592
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/boru_rally_lod1.glb",
+      "old_local_sha256": "30da9d4495907e7d864772be48bf29f1b70aaf51f7eef9939ab67294bb623b6b",
+      "new_git_blob": "f185efb833e42a6ca96a59327ad39f0af0f9fb76",
+      "new_sha256": "88a92103c497273a1ccdfd6ede13c5e26d7b7190e3cbc0b2cfa9a68108bb8156",
+      "bytes": 375128
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/boru_rally_lod2.glb",
+      "old_local_sha256": "d6e1908fdc59fb25221ed9636b6cdcb4e39c01ef9716a22f20dbcb1bb61192e7",
+      "new_git_blob": "b1621a8d9176c87e0068fc84eeb40737916613b9",
+      "new_sha256": "0977e3540675ad3208e5c6be57f5aa74074fa8ccf795351f69e18e847da8d1fa",
+      "bytes": 165916
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/comet_lod1.glb",
+      "old_local_sha256": "f175c380107b2475eba44c680eed4d178e8ce1571c73b99fe8a84091b42bed2d",
+      "new_git_blob": "091d5c0f556cd8dea2e5550770e82429f25e70fe",
+      "new_sha256": "e60601c471e881964102ff7c3c7a9c07b9a1643d8d854ac037a716763fffdfeb",
+      "bytes": 343088
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/comet_lod2.glb",
+      "old_local_sha256": "62521fdff48c01488ed47c6179f3b8845a9fe61bb19be76732ee00f90468f6c2",
+      "new_git_blob": "f59f1486d761ab6fbc3deddc88e2426a86a07c36",
+      "new_sha256": "d032b87ee96f4d423e42b9672a6513097f56c2c334251a3250fc5afc37c6deaf",
+      "bytes": 147612
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/gecko_velo_lod1.glb",
+      "old_local_sha256": "e718e581075b5db218c35426ce4ffb5907839f582f4fd6dc10b7fdac9142c265",
+      "new_git_blob": "cbc3c53765840a407a338536fc9c54301a846b00",
+      "new_sha256": "43b73fd2d06f7c7c5021b2266ccd7bfdff24138b80ab8c2a81ee6f0b5f7616e1",
+      "bytes": 329140
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/gecko_velo_lod2.glb",
+      "old_local_sha256": "b6a8b152a7907ce603d8e820d9897d544f2755303919df4cd4a77c80ea99ac10",
+      "new_git_blob": "63ca3ecf1d193fa30da2aeef6fa6bdc3de6453fa",
+      "new_sha256": "0beeafa365e2ccfbf4f38663f8af0d03a16fa3ae51df774a05e89af850256829",
+      "bytes": 148288
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/glider_lod1.glb",
+      "old_local_sha256": "052fb769c66d709c2c1ecc6aa8a429ac919fb54471dd7df35b6b332dbbef78d5",
+      "new_git_blob": "abf2846ae692e92a6c791f2e3c111d171bd667ab",
+      "new_sha256": "e3dadef29ebfe4efc78b1e723c66e005f39ef998fb60a39eaff11b35f5770417",
+      "bytes": 303660
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/glider_lod2.glb",
+      "old_local_sha256": "ef6bf0d5c79ad6f14b1248e7bb5ee6900002fddf41b519afbf8bca1b5f29d77f",
+      "new_git_blob": "9e547980373030dfb444e52c93be13c45bad659d",
+      "new_sha256": "0d0f8a783ab0e5fd354861b11f136bc31f8f427d28ff6c97d52c49e71dc67aae",
+      "bytes": 137340
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/iva_aurora_lod1.glb",
+      "old_local_sha256": "eb6c90b52f8c9543de6958925ed97faf4950894f31107973f75d6f803b05ca0f",
+      "new_git_blob": "6f91911b9adcdf61605d219b4c68b9c36983f8a5",
+      "new_sha256": "6cf1253b05df7bb15745fe78248ca2d721cf54c5c3398bd8e106f795ca67edda",
+      "bytes": 346900
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/iva_aurora_lod2.glb",
+      "old_local_sha256": "d8a77c530d3812c548a02a4eab689a73ab77d5111621b4c19d2e493cbe1a274c",
+      "new_git_blob": "5172d29a2fa0f61200011f2542db65c9763d033a",
+      "new_sha256": "df96fd45b8dd36d221819e0a18cc921eae41b42a06e564d57cfcad6ab18988e2",
+      "bytes": 151264
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/koloss_lod1.glb",
+      "old_local_sha256": "152a9d5ffb00d535d96ff0fd34a86e1863775ccd7d7b0111b17e4ece25e15da9",
+      "new_git_blob": "7e196973e9a6e05d97ddf17714309dd910129b21",
+      "new_sha256": "eca36d44b6b2ef28b484867daadb7d9e68ddaae52be593aaf225af208e9547ca",
+      "bytes": 334800
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/koloss_lod2.glb",
+      "old_local_sha256": "54baf9ad16594947febe776be3814a68a057bc06adda62134cd7cb4d58df1fbd",
+      "new_git_blob": "deee5e81833408377faa72c5fe40bb562e727e68",
+      "new_sha256": "39e6189eae43d7272869a3546bafb11e90e4f9c86239d3bb5ef1d5862f262146",
+      "bytes": 150552
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/nala_comet_lod1.glb",
+      "old_local_sha256": "1cf6dd6b51bc41edaeb67cebb6842d01235211c6bcf9a778729fd0c6130dd735",
+      "new_git_blob": "bd3dba749cd2937ceaa890a71c5eb8646c9674b8",
+      "new_sha256": "5893d8b2fb560bdfaf93527bdfa94f60bcdf9250737071f7b92cae4917d148c5",
+      "bytes": 332532
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/nala_comet_lod2.glb",
+      "old_local_sha256": "49c9117880e8bbdb61aa452e1480484a857ef8af80e3b9896d75a7e2d560a6da",
+      "new_git_blob": "0962fb30f17fd0d6f30b98071b51e4d725c087d5",
+      "new_sha256": "5d0a68be09b2e68ad5a664194afdbee8d916aed82562cdb8905be4b5d51215a8",
+      "bytes": 147776
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/noa_tide_lod1.glb",
+      "old_local_sha256": "c248e59db1e1536aa72b76dfadc369db196ec3c12ce121f70e87ca9ae3ea1fa5",
+      "new_git_blob": "c45dd35f4b257257965da170f4060a0a3ab2859d",
+      "new_sha256": "b395e233a6523305e36f411791364e1a6527571118ce1a12376097807186c963",
+      "bytes": 326960
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/noa_tide_lod2.glb",
+      "old_local_sha256": "b1b7556e579ac1b2bb3819d8f7f3f1dd7b9e4efced1a1134ccc0488b35156f93",
+      "new_git_blob": "bb887149b7f37bffa3c9371e0161f47e1109c583",
+      "new_sha256": "4ec01c248411616e62aad642686f231de9c6991638921c500bcc7b80658f5ffd",
+      "bytes": 148668
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/phantom_lod1.glb",
+      "old_local_sha256": "fa21c02df9751df1471770a8568d50b21b3a665c12461fe1c57c55fef7bf5e3d",
+      "new_git_blob": "15b1cf039116cb4baca728ef4a63f168807e4ca2",
+      "new_sha256": "1f8ad829f3664c58f024d9bcb5a87ee590a1e7d19c6d6dde02ba4b129ffef480",
+      "bytes": 332048
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/phantom_lod2.glb",
+      "old_local_sha256": "e916be7a3d93e359b6452bebdcfd1413b4bcc65615035a8c1abffee3521591da",
+      "new_git_blob": "457402e33805b2bff33ba9f6b76e32e4ce16f0bd",
+      "new_sha256": "eb213313fe675346ac725c61100068c8069ec5287eb53ed8f95933e5b9ee146d",
+      "bytes": 146684
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/stella_lod1.glb",
+      "old_local_sha256": "5e205a79dd64363cd0824ce80d1ae537d1cd54672fbda1e9b5be88cc7ddab5dc",
+      "new_git_blob": "91b9cd5b51c16f496125f6f36b6b7380edac100d",
+      "new_sha256": "64ec154da78221345bfbef6569cee9f0d578f6f80845e6362a3cad3063663cd5",
+      "bytes": 326384
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/stella_lod2.glb",
+      "old_local_sha256": "da49c49ebd116cbfaf94a5617e7c9d5169892dc6eab5195bbb484fd806709334",
+      "new_git_blob": "6da8824eac71aefd45b4b772d89a47a1f8a522ee",
+      "new_sha256": "eb28de4fecde0832270dd83e81289919bc5705f222e1f891be7acaffe9dd1895",
+      "bytes": 151484
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/terra_lod1.glb",
+      "old_local_sha256": "342784b8b886b024e97dfe06e414463bd7f2f74ac52b0916afc1cfb0222e6315",
+      "new_git_blob": "043669d9fb87cf327fa3d6fab4701b72670f1b06",
+      "new_sha256": "9d93900e36b5804ed1b6ada067b256df2c68d6c5f6b74a58793dea846428bf3c",
+      "bytes": 319232
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/terra_lod2.glb",
+      "old_local_sha256": "2013cee442d8f6e0477c71566b92c9e216cfe09faf598459571e7cc7779dabe2",
+      "new_git_blob": "dd6394cfd1a1f2dc91fb9fa43feb289a5868cc65",
+      "new_sha256": "d8f4445d5f332c3b2187c434e8b01eadb7f3563c2e92f1116d882efb3f47f1d1",
+      "bytes": 142904
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/turbo_lod1.glb",
+      "old_local_sha256": "792e169fe6d4835f159ad1674b929064571b541ed04924ed03847f7d3a468c6e",
+      "new_git_blob": "6b0931ba18b4689fa0c48c387dc77fbe8b9b45c0",
+      "new_sha256": "212716ba7bcf1ad1abfe7e2ab7f57d51d87c0308bf81a2208a062cea2de50102",
+      "bytes": 308876
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/turbo_lod2.glb",
+      "old_local_sha256": "3b9d51ab2eb0e9213221a375019a0be14c0efb0e0a86eba574fe3f180b4af79b",
+      "new_git_blob": "e1ce3f595a0055fbd5d89786ee3c69db1f49ca15",
+      "new_sha256": "b26a77b95ca8d1081a2999b4db0dcfb9f75b39699a17ee229e13bc65a7a08c18",
+      "bytes": 138936
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/zuri_volt_lod1.glb",
+      "old_local_sha256": "11628d461229eec4ec6e98ac40b10c1b13d452c4b9958f3fdf2f9ffe2901ff6d",
+      "new_git_blob": "e4b28af08ba6775d9cb3704cbf8fb567b68d2004",
+      "new_sha256": "ccdd7bca11af93584c46940dc7634509ccc7c8937d4c4ed1a29c9fee6a7803c8",
+      "bytes": 343316
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/zuri_volt_lod2.glb",
+      "old_local_sha256": "e34003441e35e4353ecd7af24f4810d6e89d4925deb6fe6302ca6bca00154bab",
+      "new_git_blob": "f926421bddd4e9b069cba3ede2f9a3fddce277ff",
+      "new_sha256": "25dd6c980f92f3af0c918412798a68948d7f8fa2f431a1807d851ebd4d49c0c0",
+      "bytes": 150944
+    }
+  ],
+  "method": "Read exact committed Git objects; atomically replaced only this working copy, breaking prior hardlinks; other worktrees unchanged",
+  "cache_reimport": {
+    "status": "PASS",
+    "report": "reimport.json",
+    "wall_seconds": 4.779984882001372,
+    "all_committed_assets_still_match": true
+  },
+  "limitation": "Earlier local model/renderer probes did not bind these far-LOD binary identities. Remote exact-commit CI is separate; new local model probes require reimport."
+}

@@ -1,0 +1,65 @@
+{
+  "base_commit": "30084654b195343b04e13c83da9e2666c7663c96",
+  "jobs": [
+    {
+      "workflow": "lumo-sonnenhafen-hero-coast.yml",
+      "job_id": 141459244122,
+      "source_head": "30084654b195343b04e13c83da9e2666c7663c96",
+      "retrieved_job_log_characters": 1223451,
+      "visible_engine_error_lines": [],
+      "observed_timeout": [
+        "2026-11-29T19:06:50.4676407Z timeout 240s godot --headless --path . --editor --import --quit 2>&1 | tee \"$RUNNER_TEMP/import.log\"",
+        "2026-11-29T19:10:50.5388871Z ##[error]Process completed with exit code 124."
+      ],
+      "scope": "Observed import command timeout; redirected import logs are not inferred from absence in console output."
+    },
+    {
+      "workflow": "lumo-nextgen-design-smoke.yml",
+      "job_id": 141459243967,
+      "source_head": "30084654b195343b04e13c83da9e2666c7663c96",
+      "retrieved_job_log_characters": 21328,
+      "visible_engine_error_lines": [],
+      "observed_timeout": [
+        "2026-11-29T19:06:49.6924140Z timeout 240s Godot_v4.6.3-stable_linux.x86_64 \\",
+        "2026-11-29T19:10:49.7340401Z ##[error]Process completed with exit code 124."
+      ],
+      "scope": "Observed import command timeout; redirected import logs are not inferred from absence in console output."
+    },
+    {
+      "workflow": "kart-rival-feedback.yml",
+      "job_id": 141459244308,
+      "source_head": "30084654b195343b04e13c83da9e2666c7663c96",
+      "retrieved_job_log_characters": 21478,
+      "visible_engine_error_lines": [],
+      "observed_timeout": [
+        "2026-11-29T19:10:39.3604649Z timeout 240s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit \\",
+        "2026-11-29T19:14:39.4303671Z ##[error]Process completed with exit code 124."
+      ],
+      "scope": "Observed import command timeout; redirected import logs are not inferred from absence in console output."
+    },
+    {
+      "workflow": "lumo-sonnenhafen-viaduct.yml",
+      "job_id": 141459243622,
+      "source_head": "30084654b195343b04e13c83da9e2666c7663c96",
+      "retrieved_job_log_characters": 1268939,
+      "visible_engine_error_lines": [],
+      "observed_timeout": [
+        "2026-11-29T19:06:50.5493142Z timeout 240s godot --headless --path . --editor --import --quit \\",
+        "2026-11-29T19:10:50.6202734Z ##[error]Process completed with exit code 124."
+      ],
+      "scope": "Observed import command timeout; redirected import logs are not inferred from absence in console output."
+    },
+    {
+      "workflow": "lumo-kart-complete-race-1977.yml",
+      "job_id": 141459243740,
+      "source_head": "30084654b195343b04e13c83da9e2666c7663c96",
+      "retrieved_job_log_characters": 23798,
+      "visible_engine_error_lines": [],
+      "observed_timeout": [
+        "2026-11-29T19:06:53.1523534Z timeout -k 5 240 Godot_v4.6.3-stable_linux.x86_64 \\",
+        "2026-11-29T19:10:53.2217213Z ##[error]Process completed with exit code 124."
+      ],
+      "scope": "Observed import command timeout; redirected import logs are not inferred from absence in console output."
+    }
+  ]
+}

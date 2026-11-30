@@ -1,5 +1,9 @@
 extends SceneTree
-## End-to-end physics course completion. Test input only steers; geometry never moves the kart.
+## End-to-end physics course completion. Test inputs use the actual controller.
+## Legacy circuits keep their centre-line steering check; authored hazards use
+## the same input-only driver as the strict reference full-race capture.
+const COURSES = preload("res://scripts/games/kart_reference_courses.gd")
+const INPUT_DRIVER = preload("res://scripts/tests/kart_reference_input_driver.gd")
 func _initialize() -> void:
 	call_deferred("_run")
 
@@ -27,19 +31,44 @@ func _run() -> void:
 		await process_frame
 		game.countdown = 0
 		game.racing = true
+		var is_reference: bool = COURSES.has(track)
+		var input_driver: Variant = INPUT_DRIVER.new(game) if is_reference else null
+		if is_reference:
+			game.preview_left = 0.0
+			game.auto_gas = true
+			game.gas_held = true
+		# The original 183-second limit predates the 6.18-km mine. Reference
+		# acceptance uses the same finite 900-second simulation bound here.
+		var maximum_frames: int = 54000 if is_reference else 11000
 		var frames: int = 0
-		while not game.finished and frames < 11000:
-			var target: Vector3 = game.world.position_at(game.previous_road_distance + 9.0, 0)
-			var direction: Vector3 = target - game.player.position
-			var heading: float = atan2(-direction.x, -direction.z)
-			game.steering = clampf(-angle_difference(game.player_heading, heading) * 2.3, -1, 1)
+		while not game.finished and frames < maximum_frames:
+			if is_reference:
+				input_driver.drive()
+			else:
+				var target: Vector3 = game.world.position_at(game.previous_road_distance + 9.0, 0)
+				var direction: Vector3 = target - game.player.position
+				var heading: float = atan2(-direction.x, -direction.z)
+				game.steering = clampf(-angle_difference(game.player_heading, heading) * 2.3, -1, 1)
 			game._physics_process(1.0 / 60)
 			frames += 1
 			if frames % 60 == 0:
 				await process_frame
-		assert(game.finished, "All twelve tracks must be finishable with physical steering")
+		assert(game.finished, "Every selected track must be finishable with physical input")
 		assert(game.checkpoint_index == 16, "Two laps cross all sixteen ordered gates")
-		assert(game.reset_count == 0, "A smooth centre-line drive must not fall off the course")
+		assert(game.reset_count == 0, "A complete physical drive must not need a rescue")
+		if track == "tiefenrausch":
+			assert(game.loop_count >= 2, "The mandatory loop must complete on both laps")
+			assert(game.reference_runtime.measured_normal_mps > 1.0, "The mine needs an actual ordinary-speed baseline")
+			var measured_ratio: float = float(game.reference_runtime.measured_peak_ratio)
+			assert(measured_ratio >= 4.97 and measured_ratio <= 5.03, "The mine must reach the measured x5 speed")
+		if is_reference:
+			print("[KartCourseDriving] REFERENCE " + JSON.stringify({"track": track,
+				"checkpoints": game.checkpoint_index, "resets": game.reset_count,
+				"wall_contacts": game.wall_contacts, "loops": game.loop_count,
+				"reference_mps": game.reference_runtime.measured_normal_mps,
+				"peak_mps": game.reference_runtime.measured_peak_mps,
+				"peak_ratio": game.reference_runtime.measured_peak_ratio,
+				"pilot_decisions": input_driver.decisions}))
 		print("[KartCourseDriving] %s: two laps, %.2fs, no resets, place%d, seed %d" % [track, game.elapsed, int(game.result_payload.place), race_seed])
 	await process_frame
 	game.abandoned = true

@@ -1,0 +1,1766 @@
+{
+  "schema": "lumo.kart.legacy_visual_review.v1",
+  "source_commit": "30084654b195343b04e13c83da9e2666c7663c96",
+  "workflow_run": 46298958863,
+  "workflow_job": 141459218947,
+  "artifact": {
+    "commit": "30084654b195343b04e13c83da9e2666c7663c96",
+    "artifact_id": 15325534748,
+    "archive_sha256": "3ac335ea0c4f673e44046b98b05976d6afd4a2cb3732c340d9d6b483f74a69cf",
+    "full_archive_digest_verified": true
+  },
+  "review_method": "All 36 actual start/finish PNGs viewed in six labelled contact sheets. Each source 1280x720 view was reduced to a 640x360 panel for the review; no scene, camera, surface or image content was retouched. The source PNG and framebuffer-metadata digests below identify the full-resolution originals.",
+  "coverage": {
+    "tracks": 18,
+    "actual_races": 18,
+    "source_pngs": 36,
+    "interior_or_authored_landmark_frames": 0,
+    "device_performance_measured": false,
+    "substantial_visual_improvement_over_old_stock_proven": false
+  },
+  "code_module": {
+    "path": "scripts/games/kart_catalog_quality.gd",
+    "git_blob_sha": "7ca8269e9022beb860aef6374bced8bb7d96031d",
+    "sha256": "bfd7eee2ca4f5a5d49dd1dcfc0cf4ec92cad4ab6c202cb01654e4e21c7068678",
+    "revision": "20261129-art1",
+    "scope": "Distinct roadside geometry and material profiles exist for all eighteen IDs; placement may be skipped when no safe footprint exists. Source presence alone is not proof that a new landmark is visible from the racing camera."
+  },
+  "overall_visual_acceptance": "OPEN_PENDING_INTERIOR_VIEWS_AND_REVIEW",
+  "tracks": [
+    {
+      "id": "sonnenhafen",
+      "implemented_roadside_addition": {
+        "name": "Regatta-Terrassen",
+        "geometry": "Plattform, Sonnendach, Pfosten und Tische",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 77.0499999999969,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "3609d18960956889be98e32ccd25604531592ecc9af8e0a1543d997876a2e6cf",
+      "observed_start_finish": "Helle Hafenfassaden, Kai-Geländer und klare Asphaltfahrbahn. Die neue Regatta-Terrasse lässt sich in diesen Start-/Zielansichten nicht sicher identifizieren.",
+      "missing_review_target": "Hafenschranke und freie Außenlinie; Regatta-Terrassen",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_01.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/sonnenhafen_start.png",
+          "sha256": "5f263a643d5e5d1e04e0387eac99a9f9c27263ea37477dc94b002dc9e899180f",
+          "bytes": 1329500,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 5.00327301025391,
+            "camera_transform": "[X: (-0.145183, 0.002187, 0.989402), Y: (0.188413, 0.981759, 0.025477), Z: (-0.971299, 0.190115, -0.142947), O: (-3.088221, 4.836855, 78.98582)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 580,
+            "graphics_profile": "high",
+            "image": "sonnenhafen_start.png",
+            "low_detail_geometry": false,
+            "objects": 856,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.084722, 0.029644, 0.995964), Y: (-0.00635, 0.999521, -0.03029), Z: (-0.996384, -0.00889, -0.084493), O: (1.215421, 2.364964, 79.61919)]",
+            "primitives": 1937682,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 181946958.0,
+            "track": "sonnenhafen",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "d4ed657b17d8559b33f9a1e0074b675593c27f7d3f7cceac3b2ec9672cdde728"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/sonnenhafen_finish.png",
+          "sha256": "92060f5adf92ee7b265c45580794838cce79859e82c23ca2a36aa43f0f0f870b",
+          "bytes": 1204964,
+          "frame_facts": {
+            "camera_fov": 60.0,
+            "camera_player_distance_m": 5.43881225585938,
+            "camera_transform": "[X: (0.042411, -0.012564, 0.999021), Y: (0.285769, 0.958299, -0.00008), Z: (-0.95736, 0.285493, 0.044233), O: (-2.842662, 4.846698, 79.35043)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 706,
+            "graphics_profile": "high",
+            "image": "sonnenhafen_finish.png",
+            "low_detail_geometry": false,
+            "objects": 793,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.06346, 0.027177, 0.997614), Y: (-0.00667, 0.999595, -0.027655), Z: (-0.997962, -0.008409, -0.063253), O: (1.894707, 2.183974, 79.13155)]",
+            "primitives": 2121538,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 1843.30254475633,
+            "simulated_elapsed": 77.0499999999969,
+            "static_memory_bytes": 192073464.0,
+            "track": "sonnenhafen",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "19e5c6dfb20499d7af803236e7d0d682e191d597a0da8f34a9d59ae832691466"
+        }
+      ]
+    },
+    {
+      "id": "zauberwald",
+      "implemented_roadside_addition": {
+        "name": "Wurzellichtungen",
+        "geometry": "Gebogene Wurzelbalken, Blätter und Lichter",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 81.73333333333,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "ac20643fb082e61d93cabac8aa8922856535cddde831af4ed2955af76dfe4f8a",
+      "observed_start_finish": "Dichtes Baumdach, warme Holzfahrbahn und grüne Randlichter. Neue Lichtungen und die Aufteilung an den Wurzelbögen fehlen als nahe Ansicht.",
+      "missing_review_target": "Wurzelbögen und Fahrbahntrennung; Wurzellichtungen",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_01.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/zauberwald_start.png",
+          "sha256": "9c9dcb6ca164c1c71383c19a9edf8b107529ebaf0e52577c43ba5041cb0ddeaf",
+          "bytes": 1318503,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 5.02704954147339,
+            "camera_transform": "[X: (-0.20502, 0.000183, 0.978758), Y: (0.196254, 0.979699, 0.040926), Z: (-0.95888, 0.200475, -0.200894), O: (-6.539242, 11.38467, 270.9927)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 425,
+            "graphics_profile": "high",
+            "image": "zauberwald_start.png",
+            "low_detail_geometry": false,
+            "objects": 701,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.240541, -0.015012, 0.970523), Y: (0.001832, 0.999871, 0.015921), Z: (-0.970637, 0.005608, -0.240483), O: (-2.281679, 8.865, 271.8847)]",
+            "primitives": 1181480,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 179561840.0,
+            "track": "zauberwald",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "1f294d659ef5b602ff08d9fddf356be393cb7efb3cc3c499862490d8f01e768d"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/zauberwald_finish.png",
+          "sha256": "f818ca390fc6741658cefc398abbcd736ea6e11ab0297e211432e90e59225b92",
+          "bytes": 1230576,
+          "frame_facts": {
+            "camera_fov": 60.3249855041504,
+            "camera_player_distance_m": 5.44429302215576,
+            "camera_transform": "[X: (-0.280621, 0.003182, 0.959813), Y: (0.256231, 0.963951, 0.071719), Z: (-0.924985, 0.26606, -0.27132), O: (-6.704087, 11.38141, 270.6562)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 697,
+            "graphics_profile": "high",
+            "image": "zauberwald_finish.png",
+            "low_detail_geometry": false,
+            "objects": 779,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.244217, -0.014928, 0.969606), Y: (0.001714, 0.999873, 0.015825), Z: (-0.969719, 0.005526, -0.244161), O: (-2.100711, 8.807313, 272.0065)]",
+            "primitives": 1345973,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 1985.40469984873,
+            "simulated_elapsed": 81.73333333333,
+            "static_memory_bytes": 183756883.0,
+            "track": "zauberwald",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "13c1bec6485d52d7e42e8bf32be9ce2fda7fee1ae3b28ff0d1565c4e52b252a7"
+        }
+      ]
+    },
+    {
+      "id": "bergwelt",
+      "implemented_roadside_addition": {
+        "name": "Sternenobservatorien",
+        "geometry": "Felsinsel, Sockel, Säule und Stern",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 84.2333333333298,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "058119255005f6f631128cd5d859b719a1ee90de33fde7a4ae2f48e966d87db8",
+      "observed_start_finish": "Violette schwebende Pflasterstraße mit einzelnen Inseln/Bäumen vor einem weitgehend leeren blauen Hintergrund. Observatorien und Landedeck sind hier nicht beurteilbar.",
+      "missing_review_target": "Wolkenspalt mit Absprung und Landung; Sternenobservatorien",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_01.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/bergwelt_start.png",
+          "sha256": "7b5687475edf40e7d2cd3941c5371203c6bb74616d8d08868e7cd57b982543ee",
+          "bytes": 976181,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 5.02003622055054,
+            "camera_transform": "[X: (-0.297577, 0.000291, 0.954698), Y: (0.188582, 0.980315, 0.058481), Z: (-0.935887, 0.197442, -0.291774), O: (-5.961049, 22.87065, 289.5955)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 372,
+            "graphics_profile": "high",
+            "image": "bergwelt_start.png",
+            "low_detail_geometry": false,
+            "objects": 648,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.340139, -0.018596, 0.940191), Y: (-0.006351, 0.999827, 0.017478), Z: (-0.940354, -0.000027, -0.340198), O: (-1.808192, 20.365, 290.8902)]",
+            "primitives": 541250,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 185342065.0,
+            "track": "bergwelt",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "2175d95b0b7132dde911d4b4d6871453e8c271b7e2b54d9bf8c41f2b3af4449e"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/bergwelt_finish.png",
+          "sha256": "47069e0b5c39dd8670c1dc84a1d661aaf39e372fd95cde75dde07de5f8f45b70",
+          "bytes": 956370,
+          "frame_facts": {
+            "camera_fov": 63.9712753295898,
+            "camera_player_distance_m": 5.44434976577759,
+            "camera_transform": "[X: (-0.394022, 0.003881, 0.919093), Y: (0.246704, 0.96374, 0.101694), Z: (-0.885372, 0.266814, -0.380692), O: (-6.138252, 22.86959, 289.0897)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 599,
+            "graphics_profile": "high",
+            "image": "bergwelt_finish.png",
+            "low_detail_geometry": false,
+            "objects": 680,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.345657, -0.018524, 0.938178), Y: (-0.006353, 0.999828, 0.0174), Z: (-0.938339, 0.000054, -0.345716), O: (-1.751628, 20.26822, 290.9953)]",
+            "primitives": 691888,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 2000.26732098847,
+            "simulated_elapsed": 84.2333333333298,
+            "static_memory_bytes": 189418848.0,
+            "track": "bergwelt",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "8c47e02b4f339eded2398b67e104d1c9f116e3b663a45121e1ef697a364f92dc"
+        }
+      ]
+    },
+    {
+      "id": "holo_city",
+      "implemented_roadside_addition": {
+        "name": "Skyline-Atrien",
+        "geometry": "Zwei Glastürme, Lichtbänder und Verbindungssteg",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 80.7666666666634,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "00d94e48c1b32db695b29dba518f70f9fe77e3094b8c1121d120d3306ac21a61",
+      "observed_start_finish": "Dunkelblaue Straße, pinke Turmbänder und wiederholte hohe Fassaden. Lichtweiche und neue Atrien sind nicht als eigene Szene abgebildet.",
+      "missing_review_target": "Lichtweiche vor der Skyline; Skyline-Atrien",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_02.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/holo_city_start.png",
+          "sha256": "563e95830d8cce19ab90db789fa6041ed4d6ccc8a1cc77b2703e464e25494207",
+          "bytes": 945851,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 4.9656720161438,
+            "camera_transform": "[X: (-0.220003, -0.00017, 0.975499), Y: (0.168997, 0.984873, 0.038286), Z: (-0.960749, 0.17328, -0.216647), O: (-2.996008, 11.25984, 261.1017)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 379,
+            "graphics_profile": "high",
+            "image": "holo_city_start.png",
+            "low_detail_geometry": false,
+            "objects": 655,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.260987, -0.017484, 0.965184), Y: (-0.020856, 0.999705, 0.01247), Z: (-0.965117, -0.016875, -0.261275), O: (1.247441, 8.864966, 262.0586)]",
+            "primitives": 905218,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 187512682.0,
+            "track": "holo_city",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "80f60f2d341b0f5d5323b1ed38616af4bf8473a9c47d4ea462cbc1fea58da52a"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/holo_city_finish.png",
+          "sha256": "ddc1b6688783f56493e6ffd7af509ada4f7bf451c64278169632f4d16791566a",
+          "bytes": 858752,
+          "frame_facts": {
+            "camera_fov": 65.2411499023438,
+            "camera_player_distance_m": 5.40573358535767,
+            "camera_transform": "[X: (-0.314895, 0.004444, 0.949116), Y: (0.240012, 0.967861, 0.075098), Z: (-0.918279, 0.251447, -0.305841), O: (-3.147237, 11.07618, 260.7176)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 605,
+            "graphics_profile": "high",
+            "image": "holo_city_finish.png",
+            "low_detail_geometry": false,
+            "objects": 687,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.266659, -0.017574, 0.963631), Y: (-0.021126, 0.9997, 0.012386), Z: (-0.963559, -0.017054, -0.26695), O: (1.402192, 8.580437, 262.2328)]",
+            "primitives": 1067466,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 1975.39476938755,
+            "simulated_elapsed": 80.7666666666634,
+            "static_memory_bytes": 189350578.0,
+            "track": "holo_city",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "1684e91af661d63aa95bedfc88db487e75772192457c74ac2b925e30182c5b96"
+        }
+      ]
+    },
+    {
+      "id": "crystal_canyon",
+      "implemented_roadside_addition": {
+        "name": "Amethyst-Geoden",
+        "geometry": "Felssockel und sieben facettierte Kristalle",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 79.4666666666634,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "3c75b35bb888ae9f0ebc10f4c24d2e5f10f048ea0a77aae095e66c2b5eb92363",
+      "observed_start_finish": "Violette Straße und große türkisfarbene Kristallspitzen vor offenen Flächen. Neue Geoden sowie die Doppelkurve sind aus den zwei Ansichten nicht belegbar.",
+      "missing_review_target": "Amethyst-Doppelkurve; Amethyst-Geoden",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_02.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/crystal_canyon_start.png",
+          "sha256": "976274c3e8b533e7c71d8e73a730de61b60094b0ef670204ab3cee2a8c6c1bd0",
+          "bytes": 1039948,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 4.88166093826294,
+            "camera_transform": "[X: (-0.228532, 0.000365, 0.973536), Y: (0.130033, 0.991051, 0.030153), Z: (-0.964813, 0.133483, -0.226535), O: (-3.79881, 15.08022, 275.6356)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 385,
+            "graphics_profile": "high",
+            "image": "crystal_canyon_start.png",
+            "low_detail_geometry": false,
+            "objects": 661,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.279423, -0.022592, 0.959902), Y: (-0.071154, 0.997461, 0.002763), Z: (-0.957528, -0.067529, -0.280322), O: (0.436026, 12.8648, 276.6299)]",
+            "primitives": 643818,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 185283500.0,
+            "track": "crystal_canyon",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "f71a9268f034f33cc4591e81985b9d06f33ef57b52a84d6bb68ff3cdda5050b7"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/crystal_canyon_finish.png",
+          "sha256": "e6014da9a7d448c7b501c0b8a6dd0e30a23e335be9a981e1a1ba42eaf3f33a18",
+          "bytes": 933681,
+          "frame_facts": {
+            "camera_fov": 67.9163055419922,
+            "camera_player_distance_m": 5.28439998626709,
+            "camera_transform": "[X: (-0.356619, 0.005792, 0.934232), Y: (0.187911, 0.979989, 0.065655), Z: (-0.915157, 0.198966, -0.350571), O: (-3.90927, 14.39839, 274.9941)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 685,
+            "graphics_profile": "high",
+            "image": "crystal_canyon_finish.png",
+            "low_detail_geometry": false,
+            "objects": 767,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.298646, -0.023904, 0.954065), Y: (-0.071175, 0.99746, 0.002712), Z: (-0.951706, -0.067095, -0.299589), O: (0.567442, 12.17509, 276.709)]",
+            "primitives": 870183,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 1950.19316203054,
+            "simulated_elapsed": 79.4666666666634,
+            "static_memory_bytes": 188683838.0,
+            "track": "crystal_canyon",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "3c4fd5b9a6a95aef59a7e2a31580e701dcbd00796ea75b3daea0482f0cb11062"
+        }
+      ]
+    },
+    {
+      "id": "jungle_temple",
+      "implemented_roadside_addition": {
+        "name": "Tempelterrassen",
+        "geometry": "Drei abgestufte Sockel, Säulen und Sturz",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 83.4166666666632,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "ec94cb2555ebcd758dda98ad9bc7956849c3ad37b288304a65a97b673c25df57",
+      "observed_start_finish": "Helle graue Straße, einfache steinerne Baukörper und einzelne Bäume. Die Umgebung wirkt im gezeigten Abschnitt sparsam; neue Terrassen und Torentscheidung fehlen im Bild.",
+      "missing_review_target": "Steintor und befahrbare Ausweichlinie; Tempelterrassen",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_02.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/jungle_temple_start.png",
+          "sha256": "c27be6bd23df7f8e5e01e113259c488cdc336f43457dd9101f0a5f2318e1cf6e",
+          "bytes": 1110219,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 5.00857257843018,
+            "camera_transform": "[X: (-0.167291, 0.00124, 0.985907), Y: (0.189935, 0.981307, 0.030995), Z: (-0.967439, 0.192443, -0.164399), O: (-2.191469, 11.34759, 284.8753)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 424,
+            "graphics_profile": "high",
+            "image": "jungle_temple_start.png",
+            "low_detail_geometry": false,
+            "objects": 700,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.185499, -0.008132, 0.982611), Y: (-0.008617, 0.999941, 0.006649), Z: (-0.982606, -0.007234, -0.185558), O: (2.097051, 8.864987, 285.6041)]",
+            "primitives": 609676,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 189739184.0,
+            "track": "jungle_temple",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "1930b2752910e5c17f920fe5e6adf2ac5675e0fd4503cef1982f4428569bb23b"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/jungle_temple_finish.png",
+          "sha256": "db4f8f22ea4cefc49ec9095a811b930e9d5e7b12939af7ca217a3fa7a1d47d5d",
+          "bytes": 1040127,
+          "frame_facts": {
+            "camera_fov": 60.0003929138184,
+            "camera_player_distance_m": 5.41030788421631,
+            "camera_transform": "[X: (-0.212351, 0.001429, 0.977192), Y: (0.246224, 0.967812, 0.052092), Z: (-0.945664, 0.25167, -0.205868), O: (-2.580284, 11.21102, 284.6245)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 719,
+            "graphics_profile": "high",
+            "image": "jungle_temple_finish.png",
+            "low_detail_geometry": false,
+            "objects": 800,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.191733, -0.008219, 0.981413), Y: (-0.008629, 0.99994, 0.006689), Z: (-0.981409, -0.007186, -0.191793), O: (2.10901, 8.713054, 285.6454)]",
+            "primitives": 761251,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 1995.12291286152,
+            "simulated_elapsed": 83.4166666666632,
+            "static_memory_bytes": 192314218.0,
+            "track": "jungle_temple",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "4029b285ce9322dea501eef47b2c9b4b38d4288c238905d40d139227bf4bceb0"
+        }
+      ]
+    },
+    {
+      "id": "candy_cloud",
+      "implemented_roadside_addition": {
+        "name": "Zucker-Karussells",
+        "geometry": "Sockel, sechs Pfosten, Süßkugeln und Kegeldach",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 79.5499999999968,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "09a8f970498afedd0372dc6b6b71553249c7811427daf916fb5a1f49b96c4bdc",
+      "observed_start_finish": "Sehr helle Regenbogenstraße mit rosa Schloss und Süßwaren-Silhouetten. Karussells und tatsächliche Wellenhöhen sind in Start/Ziel nicht nachgewiesen.",
+      "missing_review_target": "Erste Zuckerwelle und folgende Höhen; Zucker-Karussells",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_03.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/candy_cloud_start.png",
+          "sha256": "385e37fd612c83b8ccb3ca7c1526ba30f392c6222ef8e3ce59892dd183fbfcbf",
+          "bytes": 984130,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 5.02338314056396,
+            "camera_transform": "[X: (-0.295992, 0.001315, 0.95519), Y: (0.190362, 0.98002, 0.057639), Z: (-0.936029, 0.198893, -0.290328), O: (-3.289557, 22.87734, 272.0646)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 427,
+            "graphics_profile": "high",
+            "image": "candy_cloud_start.png",
+            "low_detail_geometry": false,
+            "objects": 703,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.311333, -0.00709, 0.950274), Y: (-0.002867, 0.999975, 0.006521), Z: (-0.950297, -0.000694, -0.311345), O: (0.865176, 20.36499, 273.3533)]",
+            "primitives": 1458988,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 191370711.0,
+            "track": "candy_cloud",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "701329a4ded6d10553c1059f156eff96ea874e4c9456e2dbf36bc4242756fa5d"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/candy_cloud_finish.png",
+          "sha256": "18d117343dcc276eab3b2286e0b965f709e2c24a118d241ad03f30d64877d8ea",
+          "bytes": 916202,
+          "frame_facts": {
+            "camera_fov": 60.0006332397461,
+            "camera_player_distance_m": 5.42326259613037,
+            "camera_transform": "[X: (-0.332618, 0.00096, 0.943061), Y: (0.242463, 0.966471, 0.084533), Z: (-0.91136, 0.256774, -0.321699), O: (-3.141534, 22.7988, 271.9354)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 572,
+            "graphics_profile": "high",
+            "image": "candy_cloud_finish.png",
+            "low_detail_geometry": false,
+            "objects": 655,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.317444, -0.006889, 0.948252), Y: (-0.002892, 0.999976, 0.006296), Z: (-0.948273, -0.000744, -0.317456), O: (1.384302, 20.27365, 273.5329)]",
+            "primitives": 1549072,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 1970.91043476458,
+            "simulated_elapsed": 79.5499999999968,
+            "static_memory_bytes": 192939694.0,
+            "track": "candy_cloud",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "737aaabd923244607bb3d5129f7f84a908d88e8745966a31863873ab2b3f262d"
+        }
+      ]
+    },
+    {
+      "id": "volcano_night",
+      "implemented_roadside_addition": {
+        "name": "Glut-Schlote",
+        "geometry": "Sieben Basaltsäulen und leuchtende Öffnungen",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 81.1999999999967,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "db5e15432d3ba6a6022b9ff5272800b5d919d4a0d557cb1f555b535716a2ff59",
+      "observed_start_finish": "Dunkle Felsen, schwarze Fahrbahn mit orangefarbenen Linien und einzelne glühende Spitzen. Die neuen Schlote und der sichere Weg am Lavapuls fehlen als Innenansicht.",
+      "missing_review_target": "Lavapuls und freie Basaltspur; Glut-Schlote",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_03.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/volcano_night_start.png",
+          "sha256": "8a077af622509d50931ca5549ed4b23bf0ce62d739d632165bd2557da61d65a8",
+          "bytes": 978006,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 4.84250593185425,
+            "camera_transform": "[X: (-0.247528, 0.0016, 0.968879), Y: (0.110646, 0.993503, 0.026627), Z: (-0.962542, 0.113793, -0.246097), O: (1.252035, 15.24242, 280.0213)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 389,
+            "graphics_profile": "high",
+            "image": "volcano_night_start.png",
+            "low_detail_geometry": false,
+            "objects": 665,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.280687, -0.015348, 0.959677), Y: (-0.096324, 0.995275, -0.012256), Z: (-0.954954, -0.09588, -0.280839), O: (5.466467, 13.11465, 281.0988)]",
+            "primitives": 650588,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 189040547.0,
+            "track": "volcano_night",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "6fa7e2e452832b03c73605bdbfc3ba9214e56cb34f830e2b13fb04356a4df8d5"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/volcano_night_finish.png",
+          "sha256": "84042431e4552bc97da7d104b14c83e84278882881cec932f31604f7298eba63",
+          "bytes": 866538,
+          "frame_facts": {
+            "camera_fov": 60.0,
+            "camera_player_distance_m": 5.22320461273193,
+            "camera_transform": "[X: (-0.331629, 0.002816, 0.943406), Y: (0.158412, 0.985963, 0.052743), Z: (-0.930015, 0.166938, -0.32742), O: (1.150679, 14.27794, 279.3576)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 606,
+            "graphics_profile": "high",
+            "image": "volcano_night_finish.png",
+            "low_detail_geometry": false,
+            "objects": 679,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.306526, -0.017921, 0.951694), Y: (-0.096218, 0.995285, -0.012249), Z: (-0.946987, -0.095325, -0.306805), O: (5.677104, 12.21545, 280.9512)]",
+            "primitives": 821270,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 2000.22300098604,
+            "simulated_elapsed": 81.1999999999967,
+            "static_memory_bytes": 191158311.0,
+            "track": "volcano_night",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "5f3994e27d2de54bb85cf40e6ef45655346801fc30911e7cb27b3a0603f188a8"
+        }
+      ]
+    },
+    {
+      "id": "winter_sprint",
+      "implemented_roadside_addition": {
+        "name": "Gletscherhütten",
+        "geometry": "Hütte, Schneegiebel und Eiskristalle",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 82.9666666666632,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "ffdd0e81fbf94d838ec7216203240f6336f6b9ae022b76747b1aca5e7b847539",
+      "observed_start_finish": "Helle Schnee-/Eisfahrbahn, spitze Berge und vereinzelte Tannen. Der neue linke Eisabschnitt bei 940–980 m liegt ausdrücklich außerhalb dieser Bilder.",
+      "missing_review_target": "Sichtbares Eis links und griffige Schneespur rechts; Gletscherhütten",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_03.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/winter_sprint_start.png",
+          "sha256": "bb12c35a5af91493182b768845fcb2cba362cf59854ed3037295db8b2c0a2420",
+          "bytes": 984864,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 4.85866689682007,
+            "camera_transform": "[X: (-0.223056, 0.001305, 0.974805), Y: (0.119229, 0.992527, 0.025954), Z: (-0.967487, 0.122014, -0.221545), O: (1.06831, 15.02901, 287.9354)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 400,
+            "graphics_profile": "high",
+            "image": "winter_sprint_start.png",
+            "low_detail_geometry": false,
+            "objects": 552,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.258626, -0.016393, 0.965839), Y: (-0.08778, 0.996118, -0.006599), Z: (-0.961981, -0.086488, -0.259061), O: (5.308558, 12.86472, 288.9064)]",
+            "primitives": 621319,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 190370376.0,
+            "track": "winter_sprint",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "0813a9d9c843cb043a468dfa7fee8c9a856aeab6fb7764a4a298ad8e8fdcd56c"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/winter_sprint_finish.png",
+          "sha256": "d9869e8d07342bbad7ab193c5ddca006cc57a4e46009f5c5fd1eb6ae10b60c14",
+          "bytes": 846923,
+          "frame_facts": {
+            "camera_fov": 60.0001106262207,
+            "camera_player_distance_m": 5.24034309387207,
+            "camera_transform": "[X: (-0.315743, 0.003565, 0.948838), Y: (0.168112, 0.984383, 0.052243), Z: (-0.933834, 0.176006, -0.311411), O: (0.864307, 14.14442, 287.3674)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 455,
+            "graphics_profile": "high",
+            "image": "winter_sprint_finish.png",
+            "low_detail_geometry": false,
+            "objects": 545,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.278493, -0.01818, 0.960266), Y: (-0.087721, 0.996123, -0.006581), Z: (-0.956424, -0.086068, -0.279008), O: (5.415646, 12.0366, 288.8852)]",
+            "primitives": 668404,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 1980.26810525684,
+            "simulated_elapsed": 82.9666666666632,
+            "static_memory_bytes": 193339180.0,
+            "track": "winter_sprint",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "88b82ea27f59b519bef0f0fcfd5c3ca7bbb1c615f53a12abd0bf303e4aeb615b"
+        }
+      ]
+    },
+    {
+      "id": "galaxy_ringway",
+      "implemented_roadside_addition": {
+        "name": "Orbit-Relais",
+        "geometry": "Sockel, Ring und Kugel",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 81.1166666666633,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "5986edf78c42c512fcc86e4143a6088425c62c3702bed015d207ea07a4ab121a",
+      "observed_start_finish": "Violette Straße mit Planeten vor dunklem Sternhintergrund. Viel freie Hintergrundfläche; Relais und Verlauf der Doppelkurve sind nicht abgenommen.",
+      "missing_review_target": "Planeten-Doppelkurve und Ausgang; Orbit-Relais",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_04.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/galaxy_ringway_start.png",
+          "sha256": "ca278a3072069330815c233fbfc263e4f9191ade13198e6068ce2ebc57387a14",
+          "bytes": 878173,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 5.02336311340332,
+            "camera_transform": "[X: (-0.260369, 0.000877, 0.965509), Y: (0.192246, 0.980023, 0.050953), Z: (-0.946176, 0.198882, -0.255336), O: (2.86581, 22.87729, 295.41)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 377,
+            "graphics_profile": "high",
+            "image": "galaxy_ringway_start.png",
+            "low_detail_geometry": false,
+            "objects": 653,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.307575, -0.021017, 0.951292), Y: (-0.007123, 0.999779, 0.019785), Z: (-0.951497, -0.000691, -0.307657), O: (7.065573, 20.36499, 296.5434)]",
+            "primitives": 560904,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 188310004.0,
+            "track": "galaxy_ringway",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "cde077aa815fdd40bdeb5433d524084ddec8be5486f2e01876980d4fecacea69"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/galaxy_ringway_finish.png",
+          "sha256": "c43780a5ff8f971aec8e46d258e16b27ff801ce9f6e25f7fbb9d6f03914831c8",
+          "bytes": 769854,
+          "frame_facts": {
+            "camera_fov": 66.2715377807617,
+            "camera_player_distance_m": 5.41942834854126,
+            "camera_transform": "[X: (-0.37754, 0.005036, 0.92598), Y: (0.240058, 0.96633, 0.092621), Z: (-0.894335, 0.257257, -0.366037), O: (2.755832, 22.79876, 294.8174)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 591,
+            "graphics_profile": "high",
+            "image": "galaxy_ringway_finish.png",
+            "low_detail_geometry": false,
+            "objects": 675,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.32438, -0.0209, 0.945696), Y: (-0.007084, 0.999782, 0.019665), Z: (-0.9459, -0.00032, -0.324457), O: (7.1931, 20.27238, 296.6335)]",
+            "primitives": 695240,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 2015.1514718316,
+            "simulated_elapsed": 81.1166666666633,
+            "static_memory_bytes": 189634110.0,
+            "track": "galaxy_ringway",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "3693673bb1e11ddcf0b205e8814c8d1b564b43e0b7207126ec102bfea025647c"
+        }
+      ]
+    },
+    {
+      "id": "desert_drift",
+      "implemented_roadside_addition": {
+        "name": "Oasen-Windgärten",
+        "geometry": "Wasserbecken, Türme und Sonnendach",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 82.9499999999966,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "407bbf7286dd8318c606901eb6afdf8acc4ff8edfdb64e94ce1d61ba4e956d1e",
+      "observed_start_finish": "Sandfarbene Fahrbahn und große vereinfachte Dünen-/Pyramidenformen mit fernen Türmen. Neue Oase und engere Kurve werden nicht gezeigt.",
+      "missing_review_target": "Enger werdende Oasenkehre; Oasen-Windgärten",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_04.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/desert_drift_start.png",
+          "sha256": "cfcf70081afaa9fac738ade6a92f88bf89175320a9c6f5b994fc44bd2e546221",
+          "bytes": 1059245,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 5.00925159454346,
+            "camera_transform": "[X: (-0.171135, 0.000594, 0.985247), Y: (0.189997, 0.98125, 0.032411), Z: (-0.966754, 0.192741, -0.168039), O: (-4.547768, 11.34897, 278.1836)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 493,
+            "graphics_profile": "high",
+            "image": "desert_drift_start.png",
+            "low_detail_geometry": false,
+            "objects": 769,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.178971, -0.003653, 0.983847), Y: (-0.007573, 0.999969, 0.002336), Z: (-0.983825, -0.007032, -0.178993), O: (-0.262028, 8.864995, 278.9286)]",
+            "primitives": 584816,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 189345343.0,
+            "track": "desert_drift",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "252a26669e12b014de5464fe2865f3068402eea0031dc83e0ab907ce293a751c"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/desert_drift_finish.png",
+          "sha256": "83b5a8b7fcb03ae9a03fa93af5144635a91b3549bd7ed2b3aaff879d2096c115",
+          "bytes": 975706,
+          "frame_facts": {
+            "camera_fov": 60.1460266113281,
+            "camera_player_distance_m": 5.4097113609314,
+            "camera_transform": "[X: (-0.191973, 0.000734, 0.9814), Y: (0.246805, 0.967898, 0.047554), Z: (-0.94986, 0.251344, -0.185992), O: (-4.315255, 11.2164, 278.227)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 800,
+            "graphics_profile": "high",
+            "image": "desert_drift_finish.png",
+            "low_detail_geometry": false,
+            "objects": 887,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.177943, -0.003648, 0.984034), Y: (-0.007701, 0.999968, 0.002315), Z: (-0.984011, -0.007166, -0.177965), O: (0.394627, 8.720112, 279.1492)]",
+            "primitives": 767101,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 2031.00700042595,
+            "simulated_elapsed": 82.9499999999966,
+            "static_memory_bytes": 191055898.0,
+            "track": "desert_drift",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "cf1ace8ce38c351a72fc07c3a6c0facfa30367bd63087674d3ae138ee9161352"
+        }
+      ]
+    },
+    {
+      "id": "learning_lab",
+      "implemented_roadside_addition": {
+        "name": "Roboter-Werkinseln",
+        "geometry": "Plattform, drei Roboter und Werkplätze",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 80.4499999999967,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "2a11be08ce83f8a705a7cf29680a471bd497a474e7d4e36ce8eecb1dba779b9b",
+      "observed_start_finish": "Weiße Straße mit cyanfarbenen Kanten und wiederholten blauen Laborfassaden. Bewegter Transportroboter und neue Werkinseln fehlen als eigene Ansicht.",
+      "missing_review_target": "Bolti, Warnung und freie Spur; Roboter-Werkinseln",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_04.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/learning_lab_start.png",
+          "sha256": "5610a97a04f61f20d513dd8e229d63926f5f0a2aac4aa1ad69155a6c7215d7aa",
+          "bytes": 1073062,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 5.00653982162476,
+            "camera_transform": "[X: (-0.237585, 0.001381, 0.971366), Y: (0.186389, 0.981482, 0.044193), Z: (-0.953317, 0.191551, -0.233443), O: (1.323312, 11.34348, 281.2511)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 426,
+            "graphics_profile": "high",
+            "image": "learning_lab_start.png",
+            "low_detail_geometry": false,
+            "objects": 702,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.271298, -0.015195, 0.962375), Y: (-0.011733, 0.999853, 0.012479), Z: (-0.962424, -0.007906, -0.271437), O: (5.548477, 8.864984, 282.2858)]",
+            "primitives": 641328,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 189253126.0,
+            "track": "learning_lab",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "951b4f8caae0aee63d605f387d50c12b88260557bdfbf1ab000c080e6b5f2ff9"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/learning_lab_finish.png",
+          "sha256": "5947db671c32701caec38b82377657a1ecbc7663276d79d86d9ee6e76c43c6fd",
+          "bytes": 965122,
+          "frame_facts": {
+            "camera_fov": 60.0001754760742,
+            "camera_player_distance_m": 5.41043710708618,
+            "camera_transform": "[X: (-0.322147, 0.003096, 0.946685), Y: (0.239692, 0.967678, 0.0784), Z: (-0.915843, 0.252169, -0.312477), O: (1.313926, 11.209, 280.7772)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 572,
+            "graphics_profile": "high",
+            "image": "learning_lab_finish.png",
+            "low_detail_geometry": false,
+            "objects": 654,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.288256, -0.015135, 0.957434), Y: (-0.011741, 0.999856, 0.012271), Z: (-0.957482, -0.007704, -0.288392), O: (5.854931, 8.708676, 282.3265)]",
+            "primitives": 764851,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 1970.5680244267,
+            "simulated_elapsed": 80.4499999999967,
+            "static_memory_bytes": 191200207.0,
+            "track": "learning_lab",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "92fba2963a2ce05a7b1025e5e4a1a49ff84a888a5472e14d3640e16b63aa5261"
+        }
+      ]
+    },
+    {
+      "id": "jungle_emerald_3600",
+      "implemented_roadside_addition": {
+        "name": "Kronen-Forschercamps",
+        "geometry": "Stützen, Bäume, erhöhte Plattform und Dach",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 149.966666666678,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "914a68515e9816123f387414c6b721238c43f55116835dd0d4c6ea3958fd575d",
+      "observed_start_finish": "Breite grüne Fahrbahn, Holzgeländer und viele Palmen. Zielkonfetti ist sichtbar; neues Hochcamp und Kronenbrücke sind hier nicht geprüft.",
+      "missing_review_target": "Kronenbrücke aus der normalen Anfahrt; Kronen-Forschercamps",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_05.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/jungle_emerald_3600_start.png",
+          "sha256": "0152336129ab1200bdff11de0fc6c070c3d83493e9616e6fc6d33a9428a8ec87",
+          "bytes": 1083101,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 5.02719974517822,
+            "camera_transform": "[X: (0.05154, 0.00013, 0.998671), Y: (0.200267, 0.979686, -0.010463), Z: (-0.978385, 0.20054, 0.050467), O: (-8.169044, 5.634967, -390.6039)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 410,
+            "graphics_profile": "high",
+            "image": "jungle_emerald_3600_start.png",
+            "low_detail_geometry": false,
+            "objects": 690,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (0.057203, 0.003035, 0.998358), Y: (-0.000172, 0.999995, -0.00303), Z: (-0.998363, 0.000002, 0.057203), O: (-3.824819, 3.115, -390.828)]",
+            "primitives": 302424,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 216436995.0,
+            "track": "jungle_emerald_3600",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "0a7f7c15aae5634cf5f2fd3164e93898d92a468812388f49a5bf66eaa789310a"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/jungle_emerald_3600_finish.png",
+          "sha256": "100e7160cfde4df152be457d20c8763bccf19b8d5b984b3c6fa3f3e09520de99",
+          "bytes": 938867,
+          "frame_facts": {
+            "camera_fov": 60.0010223388672,
+            "camera_player_distance_m": 5.42114353179932,
+            "camera_transform": "[X: (0.061159, -0.000455, 0.998128), Y: (0.255339, 0.966732, -0.015204), Z: (-0.964915, 0.255791, 0.05924), O: (-7.949889, 5.554894, -390.613)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 482,
+            "graphics_profile": "high",
+            "image": "jungle_emerald_3600_finish.png",
+            "low_detail_geometry": false,
+            "objects": 572,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (0.054286, 0.002619, 0.998522), Y: (-0.000144, 0.999997, -0.002616), Z: (-0.998525, -0.000002, 0.054286), O: (-3.159078, 3.03489, -390.9072)]",
+            "primitives": 356535,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 3591.72045749193,
+            "simulated_elapsed": 149.966666666678,
+            "static_memory_bytes": 219778807.0,
+            "track": "jungle_emerald_3600",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "809fecb993332564ba7ba079c94642d86aa325f8cabf9c1908a7a08c160e767d"
+        }
+      ]
+    },
+    {
+      "id": "riesengarten_2400",
+      "implemented_roadside_addition": {
+        "name": "Garten-Werkzeugstillleben",
+        "geometry": "Topf, Pflanzen, Blüten und Werkzeugbalken",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 105.616666666662,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "2eb73b18f5decc14454cf921b9720eb50c50a7bb8fe70dbf17f6df8ac1a9e5f6",
+      "observed_start_finish": "Große Holzplanken, übergroße Halme und Pilzformen vermitteln Gartengröße. Stillleben, Kürbisöffnung und Außenweg sind nicht in den zwei Bildern.",
+      "missing_review_target": "Kürbisöffnung und breiter Außenweg; Garten-Werkzeugstillleben",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_05.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/riesengarten_2400_start.png",
+          "sha256": "6e29f08defb6a4cb4085c61baebea4fcfb5ff53ed973355425c7a5a91cc7d382",
+          "bytes": 960028,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 5.02721643447876,
+            "camera_transform": "[X: (-0.0, 0.0, 1.0), Y: (0.200547, 0.979684, 0.0), Z: (-0.979684, 0.200547, -0.0), O: (-13.35073, 4.635, -0.0)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 348,
+            "graphics_profile": "high",
+            "image": "riesengarten_2400_start.png",
+            "low_detail_geometry": false,
+            "objects": 624,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (0.0, -0.0, 1.0), Y: (-0.0, 1.0, 0.0), Z: (-1.0, 0.0, 0.0), O: (-9.000732, 2.115, -0.0)]",
+            "primitives": 363971,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 196651814.0,
+            "track": "riesengarten_2400",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "c78f2cd1168ab5cd2b7474d9b5dc2dca38370abe61c4191e674096615498d7a9"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/riesengarten_2400_finish.png",
+          "sha256": "c2310b9b0684f0d7e79a3923044971e23118d4eda3de302fbdf5ba7e8e64de52",
+          "bytes": 893126,
+          "frame_facts": {
+            "camera_fov": 59.9999885559082,
+            "camera_player_distance_m": 5.42134380340576,
+            "camera_transform": "[X: (-0.000674, 0.000046, 1.0), Y: (0.255814, 0.966726, 0.000128), Z: (-0.966726, 0.255815, -0.000663), O: (-13.32261, 4.555166, -0.001327)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 421,
+            "graphics_profile": "high",
+            "image": "riesengarten_2400_finish.png",
+            "low_detail_geometry": false,
+            "objects": 510,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.000237, 0.0, 1.0), Y: (0.0, 1.0, -0.0), Z: (-1.0, -0.0, -0.000237), O: (-8.522639, 2.035, 0.001965)]",
+            "primitives": 413770,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 2402.70149868913,
+            "simulated_elapsed": 105.616666666662,
+            "static_memory_bytes": 199754429.0,
+            "track": "riesengarten_2400",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "f505ac04742a6511ae4b09cf07dec13b086e1bf89e58ec7b370da1d1cd5fe0cc"
+        }
+      ]
+    },
+    {
+      "id": "windwerk_3000",
+      "implemented_roadside_addition": {
+        "name": "Windbahn-Stellwerke",
+        "geometry": "Hütte, Mast und drei Signaltafeln",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 124.949999999994,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "0ff585eb44ecef44904bbf225a216605853c3763269dc3894d607823be5e9f38",
+      "observed_start_finish": "Dunkelbraune Bahn vor hellem Himmel, wenige Gebäude und Windkraftanlagen. Weichenentscheidung und neue Stellwerke sind nicht nah sichtbar.",
+      "missing_review_target": "Weichenwerk und erkennbare Fahrentscheidung; Windbahn-Stellwerke",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_05.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/windwerk_3000_start.png",
+          "sha256": "4ffccca8a017708901ea326dea785495914b59f56129bf254a06d7702c51b3e1",
+          "bytes": 746568,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 5.02721643447876,
+            "camera_transform": "[X: (-0.002198, 0.000296, 0.999998), Y: (0.200547, 0.979684, 0.000151), Z: (-0.979682, 0.200547, -0.002212), O: (-13.35338, 38.5795, 274.5529)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 437,
+            "graphics_profile": "high",
+            "image": "windwerk_3000_start.png",
+            "low_detail_geometry": false,
+            "objects": 713,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (0.005003, 0.001535, 0.999986), Y: (-0.000008, 0.999999, -0.001535), Z: (-0.999987, 0.0, 0.005003), O: (-9.003391, 36.0595, 274.5627)]",
+            "primitives": 313828,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 205995276.0,
+            "track": "windwerk_3000",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "1327bb1844289a00aea8a2e29b18e7257fa867986ede4b09a8a2492e32bacd27"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/windwerk_3000_finish.png",
+          "sha256": "7954fe45af12851f05c5395f48b7c40ed2c50b0318de10e953b796fa78c1b611",
+          "bytes": 633862,
+          "frame_facts": {
+            "camera_fov": 60.0000267028809,
+            "camera_player_distance_m": 5.42198896408081,
+            "camera_transform": "[X: (0.007309, -0.000489, 0.999973), Y: (0.256067, 0.966658, -0.001399), Z: (-0.966631, 0.256071, 0.007191), O: (-13.15659, 38.50103, 274.5942)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 593,
+            "graphics_profile": "high",
+            "image": "windwerk_3000_finish.png",
+            "low_detail_geometry": false,
+            "objects": 679,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (0.003592, 0.001701, 0.999992), Y: (-0.000008, 0.999999, -0.001701), Z: (-0.999994, -0.000002, 0.003592), O: (-8.35674, 35.9795, 274.5585)]",
+            "primitives": 404838,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 2991.65336552728,
+            "simulated_elapsed": 124.949999999994,
+            "static_memory_bytes": 208256326.0,
+            "track": "windwerk_3000",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "b9575d9c8073b676599c19f51f499541f2d28a99a0c3cfbb8b422789e1971689"
+        }
+      ]
+    },
+    {
+      "id": "vulkanexpress_3100",
+      "implemented_roadside_addition": {
+        "name": "Express-Stützpunkte",
+        "geometry": "Hütte, Schwellen und Schiene",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 129.999999999996,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "f30b6bb4e705e9508e2a970bcf01bcc326236a74cc4582c1f4e8846a01c6077f",
+      "observed_start_finish": "Dunkle Straße, Fels-/Glutspitzen, Vulkan-Dampf und Bahnhofsgebäude. Die neuen Stützpunkte und die angekündigte Geysir-Spur sind nicht nachgewiesen.",
+      "missing_review_target": "Dampfgeysire und angekündigte freie Seite; Express-Stützpunkte",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_06.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/vulkanexpress_3100_start.png",
+          "sha256": "7be90d6a89c51ce59ed3f0c0c132a18fd525be4b37aca630e7dcd514fcb08d27",
+          "bytes": 850111,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 5.02721643447876,
+            "camera_transform": "[X: (-0.0, 0.0, 1.0), Y: (0.200547, 0.979684, 0.0), Z: (-0.979684, 0.200547, -0.0), O: (-13.35311, 5.635, -0.0)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 622,
+            "graphics_profile": "high",
+            "image": "vulkanexpress_3100_start.png",
+            "low_detail_geometry": false,
+            "objects": 898,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (0.0, 0.0, 1.0), Y: (0.0, 1.0, -0.0), Z: (-1.0, 0.0, 0.0), O: (-9.003111, 3.115, -0.0)]",
+            "primitives": 737775,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 221459247.0,
+            "track": "vulkanexpress_3100",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "7ca46858c778c5e66e1f1d5ecdbfcf8fcf12ceb69d2bd01c5504516a8910c5a3"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/vulkanexpress_3100_finish.png",
+          "sha256": "a383ae5ae44cda103cab3f5242ad90c209f4fa811f73344d8e7d8d62e7c68b1e",
+          "bytes": 736096,
+          "frame_facts": {
+            "camera_fov": 65.7893600463867,
+            "camera_player_distance_m": 5.42130088806152,
+            "camera_transform": "[X: (-0.000012, 0.0, 1.0), Y: (0.255787, 0.966733, 0.000003), Z: (-0.966733, 0.255787, -0.000012), O: (-13.31661, 5.555027, -0.000327)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 577,
+            "graphics_profile": "high",
+            "image": "vulkanexpress_3100_finish.png",
+            "low_detail_geometry": false,
+            "objects": 667,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.00002, 0.0, 1.0), Y: (-0.0, 1.0, -0.0), Z: (-1.0, -0.0, -0.00002), O: (-8.516612, 3.035, -0.000269)]",
+            "primitives": 461384,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 3142.93168651173,
+            "simulated_elapsed": 129.999999999996,
+            "static_memory_bytes": 223421524.0,
+            "track": "vulkanexpress_3100",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "b2ce9722a487a5c25926f626728368e001b5348ce0984c07f3d57cf5aaccbd83"
+        }
+      ]
+    },
+    {
+      "id": "wolkensturm_3300",
+      "implemented_roadside_addition": {
+        "name": "Wetter-Beobachter",
+        "geometry": "Sockel, Mast, Kugel, Arme und Windmesser",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 138.783333333336,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "dffdac3abcdd5efd28cc5577c999e19867495692e0bc4862a2583c61ab48ca1d",
+      "observed_start_finish": "Blaue Straße zwischen einfachen Glasfassaden, weißen Wolken und rosa Randbändern. Neue Wettermasten und Skyway-Gabel bleiben außerhalb der Ansichten.",
+      "missing_review_target": "Skyway-Gabel, Lobby und breite Außenbahn; Wetter-Beobachter",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_06.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/wolkensturm_3300_start.png",
+          "sha256": "2e5bd6f42805c79976b257d632c25d2b9e3b64b243b7e5a92ca82e584eb7d989",
+          "bytes": 824142,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 4.9908390045166,
+            "camera_transform": "[X: (0.000002, 0.0, 1.0), Y: (0.18461, 0.982812, -0.0), Z: (-0.982812, 0.18461, 0.000002), O: (-13.34783, 102.4097, 0.000018)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 268,
+            "graphics_profile": "high",
+            "image": "wolkensturm_3300_start.png",
+            "low_detail_geometry": false,
+            "objects": 544,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (0.0, 0.0, 1.0), Y: (-0.025121, 0.999684, 0.0), Z: (-0.999685, -0.025121, 0.0), O: (-8.997829, 99.96309, 0.000011)]",
+            "primitives": 393818,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 219704074.0,
+            "track": "wolkensturm_3300",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "14974f4336e271bf25bf249d0879e92aedab4a3acebcd9a5bea3e934814db22d"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/wolkensturm_3300_finish.png",
+          "sha256": "91d271cb16389e107184de929151c8f43dea38b0e180e641ef08038731c3da46",
+          "bytes": 780277,
+          "frame_facts": {
+            "camera_fov": 60.0,
+            "camera_player_distance_m": 5.35999870300293,
+            "camera_transform": "[X: (-0.000291, 0.000022, 1.0), Y: (0.230169, 0.973151, 0.000045), Z: (-0.973151, 0.230169, -0.000288), O: (-12.96122, 102.0902, 0.000753)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 442,
+            "graphics_profile": "high",
+            "image": "wolkensturm_3300_finish.png",
+            "low_detail_geometry": false,
+            "objects": 513,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.000033, -0.0, 1.0), Y: (-0.024358, 0.999703, -0.000001), Z: (-0.999703, -0.024358, -0.000033), O: (-8.161224, 99.7049, 0.002174)]",
+            "primitives": 510235,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 3315.25321781402,
+            "simulated_elapsed": 138.783333333336,
+            "static_memory_bytes": 222146144.0,
+            "track": "wolkensturm_3300",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "8b42fedf233cd40d561e4118fec2222269281c87570dd96957ace508d08118cb"
+        }
+      ]
+    },
+    {
+      "id": "kristallflut_2800",
+      "implemented_roadside_addition": {
+        "name": "Gezeiten-Pavillons",
+        "geometry": "Vier Stützen, Dach und Kristall",
+        "requested_sites": 3,
+        "actual_placements_not_in_current_race_report": true
+      },
+      "actual_race": {
+        "finished": true,
+        "checkpoints": 16,
+        "resets": 0,
+        "wall_contacts": 0,
+        "simulated_seconds": 116.949999999995,
+        "kart": "comet",
+        "difficulty": "flott",
+        "race_seed": 20261129,
+        "device_performance": "NOT_MEASURED"
+      },
+      "race_json_sha256": "b26d4986b566e4efba905e485a67c9871500214e5144ff728eec48f853dd68be",
+      "observed_start_finish": "Holzplankenübergang, offene Wasserfläche, vereinfachte Küstenfelsen und Hafenbaukörper. Pavillons, Fontänen und aktive Wasserwarnung fehlen als Innenansicht.",
+      "missing_review_target": "Fontänenplatz mit Wasserwarnung; Gezeiten-Pavillons",
+      "new_landmark_identified_in_current_images": false,
+      "visual_acceptance": "OPEN",
+      "contact_sheet": "legacy_06.jpg",
+      "pictures": [
+        {
+          "phase": "start",
+          "artifact_member": "legacy/kristallflut_2800_start.png",
+          "sha256": "80e18ec985c7d76f94986f39fb2c9b86b890bcd12b9b98da8e4e009a39fef9a0",
+          "bytes": 905258,
+          "frame_facts": {
+            "camera_fov": 55.0,
+            "camera_player_distance_m": 5.0430850982666,
+            "camera_transform": "[X: (0.0, 0.0, 1.0), Y: (0.207344, 0.978268, -0.0), Z: (-0.978268, 0.207344, 0.0), O: (-13.3504, 6.731131, 0.000001)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 279,
+            "graphics_profile": "high",
+            "image": "kristallflut_2800_start.png",
+            "low_detail_geometry": false,
+            "objects": 427,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (0.0, 0.0, 1.0), Y: (0.010777, 0.999942, 0.0), Z: (-0.999942, 0.010777, 0.0), O: (-9.000403, 4.179618, 0.000001)]",
+            "primitives": 351736,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 0.0,
+            "simulated_elapsed": 0.0,
+            "static_memory_bytes": 221110780.0,
+            "track": "kristallflut_2800",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "3081998228d31df0a3204068004efc0c6fe2d61173b0355efcfc02109780cfa8"
+        },
+        {
+          "phase": "finish",
+          "artifact_member": "legacy/kristallflut_2800_finish.png",
+          "sha256": "7b0e4779a23abbd727f74f2eb41915d85158dcf3559a4ef62665f6c29fb8f990",
+          "bytes": 826187,
+          "frame_facts": {
+            "camera_fov": 67.9679565429688,
+            "camera_player_distance_m": 5.44854640960693,
+            "camera_transform": "[X: (0.000048, -0.000004, 1.0), Y: (0.266672, 0.963787, -0.000009), Z: (-0.963787, 0.266672, 0.000047), O: (-13.07351, 6.756264, -0.000409)]",
+            "device_frame_time_measurement": false,
+            "draw_calls": 377,
+            "graphics_profile": "high",
+            "image": "kristallflut_2800_finish.png",
+            "low_detail_geometry": false,
+            "objects": 463,
+            "pixels": [
+              1280,
+              720
+            ],
+            "player_transform": "[X: (-0.00001, 0.0, 1.0), Y: (0.010531, 0.999945, -0.0), Z: (-0.999945, 0.010531, -0.00001), O: (-8.273519, 4.178146, -0.000643)]",
+            "primitives": 424717,
+            "render_cost_counters_only": true,
+            "renderer": "gl_compatibility",
+            "road_distance": 2814.86546513881,
+            "simulated_elapsed": 116.949999999995,
+            "static_memory_bytes": 223145860.0,
+            "track": "kristallflut_2800",
+            "window_pixels": [
+              1280,
+              720
+            ]
+          },
+          "frame_facts_sha256": "cf47d099b73832c04e2b9837641f8c21829806c200ac9aeac8583ddc9981db15"
+        }
+      ]
+    }
+  ],
+  "next_evidence_contract": {
+    "route_control": "Unchanged production physics and actual-input pilot, no teleport or camera repositioning",
+    "selection": "First actual forward first-lap crossing of a resolved built mechanic and a separately built landmark",
+    "missing_metadata": "Explicit failure; no fallback to wished-for design coordinates",
+    "headless": "No screenshot path or image claim when no framebuffer file was written",
+    "quantity": "Two additional review PNGs per existing world in the already-required complete race"
+  }
+}

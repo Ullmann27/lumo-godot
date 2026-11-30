@@ -32,6 +32,9 @@ uniform float detail : hint_range(0.0, 1.0) = 1.0;
 uniform vec4 fill_color : source_color = vec4(0.75, 0.85, 0.95, 1.0);
 uniform float fill : hint_range(0.0, 1.0) = 0.16;
 uniform float alpha_cut : hint_range(0.05, 0.95) = 0.42;
+// Opt-in for the reference coast palm: preserve its authored folded fronds,
+// bent trunk and LODs while keeping a broad leaf silhouette at racing distance.
+uniform float broad_frond_coverage : hint_range(0.0, 1.0) = 0.0;
 
 varying float v_mode;
 varying vec3 v_local;
@@ -85,6 +88,12 @@ void fragment() {
 		}
 		vec4 leaf = texture(foliage_albedo, UV);
 		alpha = leaf.a;
+		if (broad_frond_coverage > 0.0) {
+			float across = clamp(UV.y * 4.0 - 1.0, 0.0, 1.0);
+			float core = smoothstep(0.0, 0.075, across) * smoothstep(0.0, 0.075, 1.0 - across);
+			leaf.rgb = mix(vec3(0.075, 0.245, 0.025), leaf.rgb, smoothstep(0.03, 0.40, leaf.a));
+			alpha = max(alpha, core * broad_frond_coverage);
+		}
 		// Farbvariation je Instanz (INSTANCE_CUSTOM.rgb) und je Buendel (Phase)
 		vec3 tint = mix(vec3(1.0), v_tint.rgb * 2.0, 0.85);
 		albedo = leaf.rgb * tint * leaf_tint.rgb;

@@ -1,0 +1,16 @@
+{
+  "contract": "meshy-source-surface-and-cut-rim-v1",
+  "exterior_triangles": 18640,
+  "rim_triangles": 787,
+  "cut_edges": 385,
+  "expected_original_area_m2": 12.937661813995971,
+  "delivered_original_area_m2": 12.937661825558429,
+  "maximum_source_area_error_m2": 2.541846937792469e-09,
+  "maximum_pair_overlap_m2": 7.954581028709139e-10,
+  "maximum_rim_connection_gap_m": 1.7150398131120513e-07,
+  "maximum_rim_width_m": 0.004000036045568092,
+  "maximum_halfspace_deficit_m": 1.1962952814470462e-07,
+  "closed_solid_claimed": false,
+  "runtime_accepted": false,
+  "seconds": 6.163
+}

@@ -1,0 +1,270 @@
+{
+  "schema": "lumo.kart.legacy_material_patch_proposal.v1",
+  "repository": "Ullmann27/lumo-godot",
+  "base_commit": "9b6aa0a68200891326888cd5f17ea4dcf855e4f9",
+  "source_commit": "4ce5a11c18e406ce9aa830e2c1240ba230ae04e9",
+  "status": "SOURCE_CANDIDATE_REVIEWED_COMBINED_ENGINE_AND_VISUAL_ACCEPTANCE_PENDING",
+  "applied_to_integration": false,
+  "ref_mutation": false,
+  "scope": {
+    "production_files": 10,
+    "test_files": 2,
+    "affected_environment_profiles": [
+      "winter_sprint",
+      "zauberwald",
+      "learning_lab",
+      "crystal_canyon",
+      "desert_drift",
+      "galaxy_ringway"
+    ],
+    "additional_decorative_surface_energy": [
+      "volcano_night"
+    ],
+    "notes": "No track data, physics or collision-parameter edits. Shared hazard overlay UVs and endpoint normals change as recorded in the exact TrackPieces patch."
+  },
+  "exclusions": [
+    "Apex r3 route and record-revision changes",
+    "Reference environment, runtime, camera, architecture and capture replacements",
+    "Vehicle or driver geometry",
+    "Shared warning-material recoloring",
+    "QA branch merge"
+  ],
+  "verification": {
+    "modified_production_files": 6,
+    "strict_context": "Every listed source-commit hunk matched the base exactly once. Applying only those hunks produced a byte-for-byte match to the identified QA blob for each of the six modified production files.",
+    "added_production_files": 4,
+    "survey": "Only the FINISH preload and production material-report assertions are added. The base's correct tools/run_godot_probe.py comment is retained; QA's incorrect tools/qa path is not imported.",
+    "dune_test": "Strengthened the actual mesh probe to reject missing or extra surfaces, a non-triangle primitive, an empty or incorrect 1568-triangle mesh, any non-finite corner among all three corners per face, a degenerate face or out-of-range/non-finite mesh bounds.",
+    "parsed_with_godot": false,
+    "ran_combined_candidate": false,
+    "visual_review_completed": false,
+    "local_environment_status": "Executor remains unavailable; twelve original source-candidate PNGs were subsequently inspected through the read-only, digest-bound CI log transport.",
+    "code_review_is_not_renderer_acceptance": true,
+    "source_candidate_image_review": {
+      "actually_viewed": 12,
+      "original_png_bytes_preserved": true,
+      "review_proof_path": "docs/quality_refresh/evidence/legacy_interiors_4ce5/review.json",
+      "review_proof_blob": "208a54c724ebc6d20b4699372c0812bcd0675e1b",
+      "full_visual_acceptance": false
+    }
+  },
+  "source_ci": {
+    "run_id": 46306611283,
+    "legacy_job_id": 141483296244,
+    "legacy_job_conclusion": "success",
+    "artifact_id": 15329171822,
+    "artifact_size_bytes": 67383218,
+    "artifact_reported_sha256": "982645383e4a94b525d31d406328580d49f8e1bca8fa5faf2a23f23cb42191f8",
+    "transfers_to_combined_candidate": false,
+    "caveat": "The successful QA run covers the complete QA candidate, including unrelated reference-course changes. It does not accept this integration proposal or its strengthened test.",
+    "reviewed_image_count": 12
+  },
+  "required_image_review": [
+    {
+      "artifact": 15329171822,
+      "member": "legacy/winter_sprint_catalog_mechanic.png",
+      "viewed": true
+    },
+    {
+      "artifact": 15329171822,
+      "member": "legacy/winter_sprint_catalog_landmark.png",
+      "viewed": true
+    },
+    {
+      "artifact": 15329171822,
+      "member": "legacy/zauberwald_catalog_mechanic.png",
+      "viewed": true
+    },
+    {
+      "artifact": 15329171822,
+      "member": "legacy/zauberwald_catalog_landmark.png",
+      "viewed": true
+    },
+    {
+      "artifact": 15329171822,
+      "member": "legacy/learning_lab_catalog_mechanic.png",
+      "viewed": true
+    },
+    {
+      "artifact": 15329171822,
+      "member": "legacy/learning_lab_catalog_landmark.png",
+      "viewed": true
+    },
+    {
+      "artifact": 15329171822,
+      "member": "legacy/crystal_canyon_catalog_mechanic.png",
+      "viewed": true
+    },
+    {
+      "artifact": 15329171822,
+      "member": "legacy/crystal_canyon_catalog_landmark.png",
+      "viewed": true
+    },
+    {
+      "artifact": 15329171822,
+      "member": "legacy/desert_drift_catalog_mechanic.png",
+      "viewed": true
+    },
+    {
+      "artifact": 15329171822,
+      "member": "legacy/desert_drift_catalog_landmark.png",
+      "viewed": true
+    },
+    {
+      "artifact": 15329171822,
+      "member": "legacy/galaxy_ringway_catalog_mechanic.png",
+      "viewed": true
+    },
+    {
+      "artifact": 15329171822,
+      "member": "legacy/galaxy_ringway_catalog_landmark.png",
+      "viewed": true
+    }
+  ],
+  "required_acceptance": [
+    {
+      "path": "scripts/tests/kart_catalog_dune_geometry.gd",
+      "marker": "CATALOG_DUNE_GEOMETRY_OK",
+      "scope": "Actual authored geometry and preserved bounds; strengthened test must parse and execute on Godot 4.6.3."
+    },
+    {
+      "path": "scripts/tests/kart_catalog_review_world_survey.gd",
+      "marker": "CATALOG_REVIEW_WORLD_SURVEY_OK",
+      "scope": "Build all 18 original worlds; verify actual plan anchors and exact production material hooks on the affected six worlds."
+    },
+    {
+      "path": "scripts/tests/kart_catalog_warning_regression.gd",
+      "scope": "Keep the actual winter ice and dry lane grip and warning-material isolation checks."
+    },
+    {
+      "path": "scripts/tests/kart_surface_grip_regression.gd",
+      "marker": "KART_SURFACE_GRIP_OK",
+      "scope": "Preserve actual grip rules."
+    },
+    {
+      "path": "scripts/tests/kart_road_surface_regression.gd",
+      "marker": "[KartRoadSurface] PASS",
+      "scope": "Retain authored surface/material contract."
+    },
+    {
+      "path": "scripts/tests/kart_track_pieces_regression.gd",
+      "marker": "[TrackPieces] PASS: gap ramp, bottleneck, lava and ice behave and join the road",
+      "scope": "Retain road joins and real hazard behavior."
+    },
+    {
+      "scope": "All 18 full legacy races and their actual interior mechanic/landmark frames on the combined candidate. Visual observations must identify each track; headless success cannot replace them."
+    },
+    {
+      "scope": "Additional actual Winter-Sprint ice-strip view; the existing901.52m approach is not sufficient to accept the new contact-surface appearance."
+    },
+    {
+      "scope": "The confirmed item-wheel/minimap overlap remains separate and is being corrected by Root; this proposal does not alter item UI."
+    }
+  ],
+  "files": [
+    {
+      "path": "scripts/games/kart_expansion_world.gd",
+      "operation": "modify",
+      "base_blob": "2d436d27719e5cfebd621dced02e24acd44c4224",
+      "proposed_blob": "8a828336e96c524398193df573f9533aed0e5e37",
+      "qa_blob": "8a828336e96c524398193df573f9533aed0e5e37",
+      "only_listed_changes_verified": true,
+      "unified_source_hunks": "@@ -6,6 +6,7 @@ const SKY = preload(\"res://scripts/games/kart_sky_islands.gd\")\n const GROUND_PROFILE = preload(\"res://scripts/games/track_themes/track_ground_profile.gd\")\n const WINTER_ALPINE = preload(\"res://scripts/games/kart_winter_alpine_world.gd\")\n const CRYSTAL_RESONANCE = preload(\"res://scripts/games/kart_crystal_resonance_world.gd\")\n+const LAND_FORMS = preload(\"res://scripts/games/kart_catalog_landforms.gd\")\n \n \n static func prepare(world) -> void:\n@@ -86,6 +87,7 @@ static func environment(world) -> void:\n \n \n static func build(world) -> void:\n+\tLAND_FORMS.prepare(world)\n \tif not world.loop_layout.is_empty():\n \t\tLOOP.build(world, world.loop_layout, Color(\"ffc56f\"))\n \tif not world.jump.is_empty():\n@@ -109,12 +111,12 @@ static func build(world) -> void:\n \t\t\t\tworld._prop(\"rock\", at - Vector3.UP * 7, Vector3(8, 14, 10), Color(\"4f496e\"), angle)\n \t\t\t\tfor j in range(3):\n \t\t\t\t\tworld._prop(\n-\t\t\t\t\t\t\"crystal\",\n+\t\t\t\t\t\tLAND_FORMS.CRYSTAL_KEY,\n \t\t\t\t\t\tat + basis.x * (j - 1) * 2.4,\n \t\t\t\t\t\tVector3(2.5, rng.randf_range(5, 10), 2.5),\n \t\t\t\t\t\tColor(\"b8a0ff\") if j % 2 else Color(\"65d8f5\"),\n \t\t\t\t\t\tangle,\n-\t\t\t\t\t\ttrue\n+\t\t\t\t\t\tfalse\n \t\t\t\t\t)\n \t\t\t\"jungle_temple\":\n \t\t\t\t_palm(world, at, 6 + i % 4, basis)\n@@ -197,7 +199,7 @@ static func build(world) -> void:\n \t\t\t\t\t)\n \t\t\t\"desert_drift\":\n \t\t\t\tworld._prop(\n-\t\t\t\t\t\"mountain\", at - Vector3.UP * 5, Vector3(18, 13, 14), Color(\"d6b27a\"), angle\n+\t\t\t\t\tLAND_FORMS.DUNE_KEY, at - Vector3.UP * 5, Vector3(18, 13, 14), Color(\"d6b27a\"), angle\n \t\t\t\t)\n \t\t\t\tif i % 4 == 0:\n \t\t\t\t\t_palm(world, at, 7, basis)"
+    },
+    {
+      "path": "scripts/games/visual/kart_scenery.gd",
+      "operation": "modify",
+      "base_blob": "c4c758f8484174ed9c56d8cf2fafde3006467773",
+      "proposed_blob": "d30385d0726c68eaaa50c09ccf0afe698aef737c",
+      "qa_blob": "d30385d0726c68eaaa50c09ccf0afe698aef737c",
+      "only_listed_changes_verified": true,
+      "unified_source_hunks": "@@ -7,6 +7,7 @@ extends RefCounted\n ## Profile: low (sicher spielbar), medium (ausgewogen), high, ultra (manuell,\n ## PerformanceManager.set_ultra(true)).\n \n+const MATERIAL_FINISH = preload(\"res://scripts/games/kart_catalog_material_finish.gd\")\n const COURSE_LANDMARK = preload(\"res://scripts/games/visual/kart_course_landmark.gd\")\n const LUMO_QUALITY = preload(\"res://scripts/systems/render/lumo_quality.gd\")\n const GROUND_PROFILE = preload(\"res://scripts/games/track_themes/track_ground_profile.gd\")\n@@ -369,6 +370,8 @@ static func build(world) -> void:\n \tstats.reflectors = _reflectors(world, root, budget)\n \tstats.particles = _particles(world, root, look, budget)\n \t_sky(world, look)\n+\t# Last theme/material state, after Expansion and Scenery sky overrides.\n+\tMATERIAL_FINISH.apply(world, material)\n \tworld.set_meta(\"scenery_stats\", stats)\n \n "
+    },
+    {
+      "path": "scripts/games/kart_world.gd",
+      "operation": "modify",
+      "base_blob": "1e07dc141a602ff86eefd830442d32f780cf7923",
+      "proposed_blob": "28b2e288692e6fabbfe613e4046827f68072fc57",
+      "qa_blob": "28b2e288692e6fabbfe613e4046827f68072fc57",
+      "only_listed_changes_verified": true,
+      "unified_source_hunks": "@@ -1164,6 +1164,7 @@ func _ribbon(mesh_name: String, left: float, right: float, height: float, materi\n \t\tsurface.generate_tangents()\n \tvar node := MeshInstance3D.new()\n \tnode.name=mesh_name\n+\tnode.set_meta(&\"kart_road_part\", mesh_name)\n \tnode.mesh=surface.commit()\n \tnode.material_override=material\n \tadd_child(node)"
+    },
+    {
+      "path": "scripts/games/kart_road_surfaces.gd",
+      "operation": "modify",
+      "base_blob": "1d836acdb1093e7a9e86251850fbecae02dd4469",
+      "proposed_blob": "63a901336c2aa0c8398e6ce2a61a52966558f49e",
+      "qa_blob": "63a901336c2aa0c8398e6ce2a61a52966558f49e",
+      "only_listed_changes_verified": true,
+      "unified_source_hunks": "@@ -31,17 +31,17 @@ const SURFACES: Dictionary = {\n \t\t\"marking\": Color(\"fff2c4\"), \"matte\": 1.0},\n \t\"bergwelt\": {\"style\": STONE_SLABS, \"tint\": Color(\"7d84bd\"), \"detail\": Color(\"c9d4ff\"),\n \t\t\"marking\": Color(\"f4f6ff\"), \"matte\": 1.0},\n-\t\"crystal_canyon\": {\"style\": STONE_SLABS, \"tint\": Color(\"7566b3\"), \"detail\": Color(\"c3b2ff\"),\n+\t\"crystal_canyon\": {\"style\": STONE_SLABS, \"tint\": Color(\"766e88\"), \"detail\": Color(\"a2a0b3\"),\n \t\t\"marking\": Color(\"f4efff\"), \"matte\": 1.0},\n-\t\"desert_drift\": {\"style\": SAND, \"tint\": Color(\"d2a770\"), \"detail\": Color(\"96703f\"),\n+\t\"desert_drift\": {\"style\": SAND, \"tint\": Color(\"bd9867\"), \"detail\": Color(\"866641\"),\n \t\t\"marking\": Color(\"fff6dd\"), \"matte\": 1.0},\n-\t\"winter_sprint\": {\"style\": SNOW_ICE, \"tint\": Color(\"e3edf7\"), \"detail\": Color(\"86bfee\"),\n+\t\"winter_sprint\": {\"style\": SNOW_ICE, \"tint\": Color(\"b9cedd\"), \"detail\": Color(\"689dbd\"),\n \t\t\"marking\": Color(\"2f5fae\"), \"matte\": 1.0},\n \t\"volcano_night\": {\"style\": BASALT_LAVA, \"tint\": Color(\"46404a\"), \"detail\": Color(\"ff7a1f\"),\n-\t\t\"marking\": Color(\"ffd9a0\"), \"matte\": 1.0},\n-\t\"galaxy_ringway\": {\"style\": STAR_GLASS, \"tint\": Color(\"2c2060\"), \"detail\": Color(\"a6d4ff\"),\n-\t\t\"marking\": Color(\"dff1ff\"), \"matte\": 1.0},\n-\t\"learning_lab\": {\"style\": LAB_TILES, \"tint\": Color(\"cbd6e2\"), \"detail\": Color(\"23b6e6\"),\n+\t\t\"marking\": Color(\"ffd9a0\"), \"matte\": 1.0, \"decoration_energy\": 0.42},\n+\t\"galaxy_ringway\": {\"style\": STAR_GLASS, \"tint\": Color(\"4f5477\"), \"detail\": Color(\"8fb4d3\"),\n+\t\t\"marking\": Color(\"dff1ff\"), \"matte\": 1.0, \"decoration_energy\": 0.80},\n+\t\"learning_lab\": {\"style\": LAB_TILES, \"tint\": Color(\"9eafc1\"), \"detail\": Color(\"348aa6\"),\n \t\t\"marking\": Color(\"27407a\"), \"matte\": 1.0},\n }\n \n@@ -82,6 +82,7 @@ static func apply(material: ShaderMaterial, track_id: String) -> void:\n \tmaterial.set_shader_parameter(\"surface_style\", int(entry.style))\n \tmaterial.set_shader_parameter(\"surface_matte\", float(entry.matte))\n \tmaterial.set_shader_parameter(\"authored_ice_only\", track_id == \"winter_sprint\")\n+\tmaterial.set_shader_parameter(\"decoration_energy\", float(entry.get(\"decoration_energy\", 1.0)))\n \n \n ## One authored lane choice on Winter-Sprint, following the glacier bridge"
+    },
+    {
+      "path": "scripts/games/track_pieces/kart_track_pieces.gd",
+      "operation": "modify",
+      "base_blob": "e8f586cc28450978caf1722b7e32e5e006d2171a",
+      "proposed_blob": "4d119af7637c6b1c4eb1f6ec8fed8b6673f7a507",
+      "qa_blob": "4d119af7637c6b1c4eb1f6ec8fed8b6673f7a507",
+      "only_listed_changes_verified": true,
+      "unified_source_hunks": "@@ -337,10 +337,11 @@ static func _build_zone(world, piece: Dictionary) -> void:\n \t\t\tworld.position_at(a, lane - half) + up_a, world.position_at(a, lane + half) + up_a,\n \t\t\tworld.position_at(b, lane + half) + up_b, world.position_at(b, lane - half) + up_b\n \t\t]\n-\t\tfor corner in [corners[0], corners[1], corners[2], corners[0], corners[2], corners[3]]:\n-\t\t\ttool.set_normal(world.frame(a).y)\n-\t\t\ttool.set_uv(Vector2((corner - corners[0]).length(), a))\n-\t\t\ttool.add_vertex(corner)\n+\t\tvar uvs: Array[Vector2] = [Vector2(-half, a), Vector2(half, a), Vector2(half, b), Vector2(-half, b)]\n+\t\tfor corner_index: int in [0, 1, 2, 0, 2, 3]:\n+\t\t\ttool.set_normal(world.frame(a if corner_index < 2 else b).y)\n+\t\t\ttool.set_uv(uvs[corner_index])\n+\t\t\ttool.add_vertex(corners[corner_index])\n \tvar material := StandardMaterial3D.new()\n \tmaterial.albedo_color = color.darkened(0.25) if lava else color\n \tmaterial.emission_enabled = true\n@@ -353,6 +354,12 @@ static func _build_zone(world, piece: Dictionary) -> void:\n \tnode.name = \"HazardZone_%s_%d\" % [piece.params.kind, int(piece.start)]\n \tnode.mesh = tool.commit()\n \tnode.material_override = material\n+\tif not lava and str(world.track_id) == \"winter_sprint\" and bool(piece.params.get(\"authored_surface\", false)):\n+\t\tvar ice := ShaderMaterial.new()\n+\t\tice.shader = preload(\"res://assets/shaders/kart_winter_ice.gdshader\")\n+\t\tice.set_shader_parameter(\"half_width\", half)\n+\t\tice.set_shader_parameter(\"surface_detail\", 0.0 if world.low_detail else 1.0)\n+\t\tnode.material_override = ice\n \tworld.add_child(node)\n \t# Glowing striped border on both sides, so the edge reads from far away.\n \tvar along: float = float(piece.start)"
+    },
+    {
+      "path": "assets/shaders/kart_asphalt.gdshader",
+      "operation": "modify",
+      "base_blob": "628fe1b97895d38143e7dffb4051450683c14f9b",
+      "proposed_blob": "07776c84c914204d1e812bb82655eaaf1a0d7a56",
+      "qa_blob": "07776c84c914204d1e812bb82655eaaf1a0d7a56",
+      "only_listed_changes_verified": true,
+      "unified_source_hunks": "@@ -18,6 +18,8 @@ uniform bool authored_ice_only = false;\n uniform vec4 detail_tint : source_color = vec4(0.5, 0.5, 0.5, 1.0);\n // 1 keeps the surface colour readable instead of mirroring the sky.\n uniform float surface_matte : hint_range(0.0, 1.0) = 0.0;\n+// Decorative nebula / basalt emission only; actual hazards own their cues.\n+uniform float decoration_energy : hint_range(0.0, 1.0) = 1.0;\n // Kulissen-Paket: plastische Feinstruktur (Normalen), Risse/Fugen, Gullys,\n // Reifenabrieb auf der Ideallinie und Pfuetzen mit Himmelsspiegelung.\n // 0 auf LOW (kostet dort nichts ausser einer Verzweigung).\n@@ -144,16 +146,19 @@ void fragment() {\n \t\t\t// Dark glass over a drifting nebula with twinkling stars.\n \t\t\tfloat nebula = value_noise(UV * 0.22 + vec2(0.0, TIME * 0.02));\n \t\t\tfloat clouds = value_noise(UV * 0.6 + vec2(4.1, -TIME * 0.03));\n-\t\t\tthemed = mix(road_tint.rgb * 0.55, road_tint.rgb * 1.9 + vec3(0.16, 0.02, 0.26), nebula * clouds * 1.5);\n+\t\t\t// Keep the authored space palette. The old hard-coded linear purple\n+\t\t\t// and unbounded mix extrapolated beyond the intended material range.\n+\t\t\tfloat nebula_blend = smoothstep(0.12, 0.72, nebula * clouds);\n+\t\t\tthemed = mix(road_tint.rgb * 0.75, road_tint.rgb * 1.40 + detail_tint.rgb * 0.08, nebula_blend);\n \t\t\tvec2 star_grid = UV * 3.2;\n \t\t\tvec2 star_cell = floor(star_grid);\n \t\t\tfloat star_shape = 1.0 - smoothstep(0.03, 0.14, length(fract(star_grid) - 0.5));\n \t\t\tfloat star = step(0.90, hash21(star_cell)) * star_shape * fine_detail;\n \t\t\tfloat twinkle = 0.55 + 0.45 * sin(TIME * 3.0 + hash21(star_cell + 3.0) * 40.0);\n \t\t\tfloat runway = 1.0 - smoothstep(0.03, 0.09, abs(fract(UV.y / 9.0 - TIME * 0.2) - 0.5));\n-\t\t\tthemed_emission = detail_tint.rgb * (star * twinkle * 0.65 + runway * 0.12 * step(abs(UV.x), 4.9));\n-\t\t\tthemed_roughness = 0.48;\n-\t\t\tthemed_metallic = 0.08;\n+\t\t\tthemed_emission = detail_tint.rgb * (star * twinkle * 0.65 + runway * 0.08 * step(3.8, abs(UV.x)) * step(abs(UV.x), 4.9));\n+\t\t\tthemed_roughness = 0.57;\n+\t\t\tthemed_metallic = 0.02;\n \t\t} else {\n \t\t\t// Clean laboratory tiles with one coloured guide lane per side.\n \t\t\tvec2 grid = UV / 0.75;\n@@ -174,7 +179,7 @@ void fragment() {\n \t\troughness = themed_roughness;\n \t\tmetallic = themed_metallic;\n \t\tspecular = 0.45;\n-\t\temission += themed_emission;\n+\t\temission += themed_emission * decoration_energy;\n \t}\n \tfloat final_roughness = mix(roughness, max(roughness, 0.82), surface_matte * float(surface_style == 0));\n \tfloat final_metallic = metallic * (1.0 - surface_matte * float(surface_style == 0));"
+    },
+    {
+      "path": "scripts/games/kart_catalog_landforms.gd",
+      "operation": "add",
+      "base_blob": null,
+      "proposed_blob": "114418469c050072cda1fb2e0a256611caf7f283",
+      "qa_blob": "114418469c050072cda1fb2e0a256611caf7f283",
+      "only_listed_changes_verified": true
+    },
+    {
+      "path": "scripts/games/kart_catalog_material_finish.gd",
+      "operation": "add",
+      "base_blob": null,
+      "proposed_blob": "113c7e9ef4898e36e3a0ef156908d222e698ed8c",
+      "qa_blob": "113c7e9ef4898e36e3a0ef156908d222e698ed8c",
+      "only_listed_changes_verified": true
+    },
+    {
+      "path": "assets/shaders/kart_catalog_dune.gdshader",
+      "operation": "add",
+      "base_blob": null,
+      "proposed_blob": "a882f87ef0130f79e4bdedb61697624fa29a49a3",
+      "qa_blob": "a882f87ef0130f79e4bdedb61697624fa29a49a3",
+      "only_listed_changes_verified": true
+    },
+    {
+      "path": "assets/shaders/kart_winter_ice.gdshader",
+      "operation": "add",
+      "base_blob": null,
+      "proposed_blob": "ca2099829567e0ca066c8b24274d4e714b2d2548",
+      "qa_blob": "ca2099829567e0ca066c8b24274d4e714b2d2548",
+      "only_listed_changes_verified": true
+    },
+    {
+      "path": "scripts/tests/kart_catalog_review_world_survey.gd",
+      "operation": "modify",
+      "base_blob": "745a873af9b7169ba2e99334753f5e84ae73b8b8",
+      "proposed_blob": "fdf8830db089f898ea08de100104139fb8886a25",
+      "qa_blob": "f092a9f3b220f8cb7b3390d918a948fd9f3c0fef",
+      "only_listed_changes_verified": true,
+      "proposed_content": "extends SceneTree\n## Actual-world placement check for the bounded legacy visual review.\n## Builds production scenery at the same high geometry setting as the captures.\n## No race, camera pose, image, target-device or visual-quality result is produced.\nconst WORLD = preload(\"res://scripts/games/kart_world.gd\")\nconst TRACKS = preload(\"res://scripts/games/kart_tracks.gd\")\nconst PLAN = preload(\"res://scripts/tests/kart_catalog_review_plan.gd\")\nconst FINISH = preload(\"res://scripts/games/kart_catalog_material_finish.gd\")\nvar failures: Array[String] = []\nvar report_path: String = \"user://catalog_review_world_survey.json\"\n\n\nfunc _initialize() -> void:\n\tfor argument: String in OS.get_cmdline_user_args():\n\t\tif argument.begins_with(\"--output=\"):\n\t\t\treport_path = argument.trim_prefix(\"--output=\")\n\tcall_deferred(\"_run\")\n\n\nfunc _run() -> void:\n\tvar report: Dictionary = {\"schema\": \"lumo.kart.catalog_review_world_survey.v1\",\n\t\t\"engine\": Engine.get_version_info(), \"rendering_method\": RenderingServer.get_current_rendering_method(),\n\t\t\"date_utc\": Time.get_datetime_string_from_system(true), \"plan_revision\": PLAN.REVISION,\n\t\t\"geometry_profile\": \"high\", \"geometry_only\": false, \"tracks\": [],\n\t\t\"played_lap\": false, \"images_captured\": false, \"visual_acceptance\": false,\n\t\t\"target_device_performance_measured\": false}\n\tvar ids: Array[String] = []\n\tfor id: String in TRACKS.IDS:\n\t\tif PLAN.has(id):\n\t\t\tids.append(id)\n\tif ids.size() != 18 or PLAN.SELECTORS.size() != 18:\n\t\tfailures.append(\"The actual catalog and review selector must both cover all eighteen legacy IDs.\")\n\tfor id: String in ids:\n\t\tvar world := WORLD.new()\n\t\troot.add_child(world)\n\t\tvar began: int = Time.get_ticks_msec()\n\t\tawait world.build(false, id, false, false)\n\t\tvar plan: Dictionary = PLAN.plan(world)\n\t\tvar entry: Dictionary = {\"track\": id, \"length_m\": world.length,\n\t\t\t\"build_ms\": Time.get_ticks_msec() - began, \"decoration_count\": world.decoration_count,\n\t\t\t\"low_detail\": world.low_detail, \"geometry_only\": world._only_geometry,\n\t\t\t\"landmark_metadata\": world.get_meta(\"catalog_quality_pass\", {}),\n\t\t\t\"plan\": plan, \"errors\": plan.errors.duplicate()}\n\t\tif world.low_detail or world._only_geometry:\n\t\t\tentry.errors.append(\"Actual high production geometry was not built.\")\n\t\tif plan.views.size() != 2:\n\t\t\tentry.errors.append(\"The built world did not resolve exactly two review views.\")\n\t\tif FINISH.applies(id):\n\t\t\tvar material_report: Dictionary = world.get_meta(FINISH.META, {})\n\t\t\tentry[\"material_finish\"] = material_report\n\t\t\tif material_report.is_empty() or material_report.has(\"error\"):\n\t\t\t\tentry.errors.append(\"The final production material hook did not complete: \" + str(material_report.get(\"error\", \"missing report\")))\n\t\t\tif int(material_report.get(\"environment_count\", 0)) != 1:\n\t\t\t\tentry.errors.append(\"Material correction did not use exactly one existing environment.\")\n\t\t\tif id in [\"desert_drift\", \"crystal_canyon\"]:\n\t\t\t\tvar forms: Dictionary = material_report.get(\"scenery_materials\", {})\n\t\t\t\tif int(forms.get(\"scenery_batches\", 0)) < 1 or int(forms.get(\"warning_batches_changed\", -1)) != 0:\n\t\t\t\t\tentry.errors.append(\"Authored landform batches are absent or warning isolation was lost.\")\n\n\t\tfor view: Dictionary in plan.views:\n\t\t\tvar sample: Vector3 = world.position_at(float(view.distance))\n\t\t\tvar basis: Basis = world.frame(float(view.distance))\n\t\t\tview[\"road_position\"] = [sample.x, sample.y, sample.z]\n\t\t\tview[\"road_width_m\"] = world.road_width_at(float(view.distance))\n\t\t\tview[\"road_frame_determinant\"] = basis.determinant()\n\t\t\tif not sample.is_finite() or not basis.is_finite() or absf(basis.determinant()) < 0.9:\n\t\t\t\tentry.errors.append(\"Invalid actual 3D road frame at \" + str(view.key))\n\t\tfor message: String in entry.errors:\n\t\t\tfailures.append(id + \": \" + message)\n\t\treport.tracks.append(entry)\n\t\tprint(\"[CatalogReviewWorld] \" + JSON.stringify({\"track\": id, \"views\": plan.views.size(),\n\t\t\t\"errors\": entry.errors, \"build_ms\": entry.build_ms}))\n\t\tworld.queue_free()\n\t\tawait process_frame\n\t\tawait process_frame\n\treport[\"failures\"] = failures\n\treport[\"builder_contract_passed\"] = failures.is_empty()\n\t# Runtime preload/parser errors may not change Godot's process exit code.\n\t# Only tools/run_godot_probe.py's strict log scan accepts this probe.\n\treport[\"status\"] = \"PENDING_STRICT_ERROR_SCAN\"\n\tvar path: String = ProjectSettings.globalize_path(report_path)\n\tvar make_error: Error = DirAccess.make_dir_recursive_absolute(path.get_base_dir())\n\tif make_error != OK:\n\t\tfailures.append(\"Cannot create survey report directory: \" + str(make_error))\n\tvar file: FileAccess = FileAccess.open(path, FileAccess.WRITE)\n\tif file == null:\n\t\tfailures.append(\"Cannot write survey report: \" + path)\n\telse:\n\t\tfile.store_string(JSON.stringify(report, \"\\t\") + \"\\n\")\n\t\tfile.close()\n\tif failures.is_empty():\n\t\tprint(\"CATALOG_REVIEW_WORLD_SURVEY_OK\")\n\telse:\n\t\tprint(\"CATALOG_REVIEW_WORLD_SURVEY_FAILED \" + JSON.stringify(failures))\n\tquit(0 if failures.is_empty() else 1)\n"
+    },
+    {
+      "path": "scripts/tests/kart_catalog_dune_geometry.gd",
+      "operation": "add",
+      "base_blob": null,
+      "proposed_blob": "f2827c19fa688e0d812bfb2f72230a2c8d50684b",
+      "qa_blob": "0eaa0f3f14df236701e5ecc6cd3c1fae4b4bcdb4",
+      "only_listed_changes_verified": true,
+      "proposed_content": "extends SceneTree\n## Checks the actual authored mesh; this is not a rendered-world acceptance.\nconst FINISH = preload(\"res://scripts/games/kart_catalog_material_finish.gd\")\nconst FORMS = preload(\"res://scripts/games/kart_catalog_landforms.gd\")\nconst EXPECTED_TRIANGLES: int = 1568\n\n\nfunc _init() -> void:\n\tvar mesh: ArrayMesh = FORMS.dune_mesh()\n\tvar errors: Array[String] = []\n\tif mesh == null:\n\t\tprint(JSON.stringify({\"scope\": \"actual_dune_geometry\", \"errors\": [\"The authored dune mesh is null.\"], \"visual_acceptance\": false, \"world_built\": false}))\n\t\tquit(1)\n\t\treturn\n\tvar surface_count: int = mesh.get_surface_count()\n\tif surface_count != 1:\n\t\terrors.append(\"The authored dune must have exactly one surface.\")\n\telif mesh.surface_get_primitive_type(0) != Mesh.PRIMITIVE_TRIANGLES:\n\t\terrors.append(\"The authored dune surface must contain triangles.\")\n\tvar faces: PackedVector3Array = mesh.get_faces()\n\tif faces.is_empty() or faces.size() != EXPECTED_TRIANGLES * 3:\n\t\terrors.append(\"The authored dune must contain exactly %d nonempty triangles.\" % EXPECTED_TRIANGLES)\n\tvar invalid_corners: int = 0\n\tvar degenerate_faces: int = 0\n\tfor i in range(0, maxi(0, faces.size() - 2), 3):\n\t\tvar a: Vector3 = faces[i]\n\t\tvar b: Vector3 = faces[i + 1]\n\t\tvar c: Vector3 = faces[i + 2]\n\t\tfor corner: Vector3 in [a, b, c]:\n\t\t\tif not corner.is_finite():\n\t\t\t\tinvalid_corners += 1\n\t\tif a.is_finite() and b.is_finite() and c.is_finite():\n\t\t\tif (b - a).cross(c - a).length() < 0.000001:\n\t\t\t\tdegenerate_faces += 1\n\tif invalid_corners > 0:\n\t\terrors.append(\"Every corner of every authored triangle must be finite.\")\n\tif degenerate_faces > 0:\n\t\terrors.append(\"Authored dune triangles must have nonzero area.\")\n\tvar bounds: AABB = mesh.get_aabb()\n\tif not bounds.position.is_finite() or not bounds.size.is_finite():\n\t\terrors.append(\"The actual mesh bounds must be finite.\")\n\telif bounds.position.x < -1.001 or bounds.end.x > 1.001 or bounds.position.z < -1.001 or bounds.end.z > 1.001 or bounds.position.y < -0.001 or bounds.end.y > 1.001:\n\t\terrors.append(\"The authored dune exceeds its original normalized bounds.\")\n\tprint(JSON.stringify({\"scope\": \"actual_dune_geometry_and_material_source\",\n\t\t\"surfaces\": surface_count, \"faces\": faces.size() / 3,\n\t\t\"expected_faces\": EXPECTED_TRIANGLES, \"invalid_corners\": invalid_corners,\n\t\t\"degenerate_faces\": degenerate_faces, \"errors\": errors,\n\t\t\"profiles\": FINISH.PROFILES.keys(), \"visual_acceptance\": false, \"world_built\": false}))\n\tif errors.is_empty():\n\t\tprint(\"CATALOG_DUNE_GEOMETRY_OK\")\n\tquit(0 if errors.is_empty() else 1)\n"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Aktuelle holografische Kart-Fortsetzung
 
+**Verbindlicher Qualitätsstandard, 30.11.2026:** Vor Änderungen `AGENTS.md`, `docs/DUAL_PLATFORM_STANDARD.md` und den technischen Zusatz `docs/engineering/SOURCE_PROVENANCE_CHECKS.md` lesen. Aktuelle Integrationszweige und fremde Arbeit erhalten. Der Quellen-Vorabcheck ersetzt keine vollständige Produkt- oder APK-Abnahme; historische Branch-, Versions- und Testangaben weiter unten sind kein aktueller Abnahmenachweis.
+
 Aktiver Zweig: `codex/lumo-holographic-kart-2026-10-03`.
 Der neue Stand enthält vier frei fahrbare Welten, sechs Modi, das vollständige
 Auswahlmenü, persistente Geisterfahrt, neue Figuren/Karts und eigene Musik.
