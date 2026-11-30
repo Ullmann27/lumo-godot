@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "DRAFT_INTERRUPTED",
+  "production_registered": false,
+  "full_acceptance": false,
+  "candidate_glb_confirmed": false,
+  "candidate_27_pose_bvh": "NOT_RUN",
+  "rendered_acceptance": "BLOCKED_X11_SOCKET_PERMISSION",
+  "draft_capture_script_parse": "NOT_RUN_ENGINE_LOST",
+  "generator_tests": {
+    "passed": 8,
+    "engine": "Blender 4.3.2",
+    "scope": "before final outside-clearance boundary proof change; final snapshot has not been rerun"
+  },
+  "local_integration_head": "b6c226659d54550ea4b8e5b37bb9fbef2a99d1a8",
+  "code_snapshots": [
+    {
+      "working_path": "tools/lumo_kart_art/review/build_tail_passage.py",
+      "snapshot_path": "docs/evidence/kart-driver-clearance-20261130/in-progress-code/build_tail_passage.py",
+      "sha256": "377e00489fce26837ce1c9679fe2e0c0545bb34e4fa4fe0ef8ed657cad19e97c",
+      "bytes": 46140
+    },
+    {
+      "working_path": "tools/lumo_kart_art/review/build_driver_clearance_fleet.py",
+      "snapshot_path": "docs/evidence/kart-driver-clearance-20261130/in-progress-code/build_driver_clearance_fleet.py",
+      "sha256": "a53973a39926d251d4b36580f1da6c2b0c2f1523fad7f285b557b55521acf747",
+      "bytes": 20130
+    },
+    {
+      "working_path": "tools/lumo_kart_art/review/test_authored_clearance_components.py",
+      "snapshot_path": "docs/evidence/kart-driver-clearance-20261130/in-progress-code/test_authored_clearance_components.py",
+      "sha256": "23ee51c070c458acd6e6f632ced3866d4413e72a922fac88fba9caeeccfb42aa",
+      "bytes": 6508
+    },
+    {
+      "working_path": "scripts/tests/kart_authored_clearance_candidate_capture.gd",
+      "snapshot_path": "docs/evidence/kart-driver-clearance-20261130/in-progress-code/kart_authored_clearance_candidate_capture.gd",
+      "sha256": "51c8abd755f564056673c5db3f9afcaa7e0f207c56a61d17448f3775de83de6b",
+      "bytes": 5929
+    }
+  ],
+  "original_kupferpfeil_sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+  "r03_spec_sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00",
+  "runtime_restart": {
+    "workspace_evidence_survived": true,
+    "tmp_capture_raw_geometry_lost": true,
+    "last_candidate_build_interrupted": true
+  },
+  "mandatory_before_activation": [
+    "rerun final generator negative tests",
+    "complete isolated candidate export with exact source provenance",
+    "capture all9 real driver poses at all3LOD against exact candidate",
+    "run unchanged full driver/tail/closed-hull BVH on all27 candidate samples",
+    "confirm actual rendered material, silhouette and animation acceptance",
+    "respect current distance LOD budgets without historical pin substitution"
+  ]
+}
