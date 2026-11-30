@@ -29,3 +29,19 @@ Details: `docs/DUAL_PLATFORM_STANDARD.md`.
 ## Zusätzlicher Quellen-Vorabcheck
 
 Die technische Ergänzung steht in `docs/engineering/SOURCE_PROVENANCE_CHECKS.md`; die Repository-Zuordnung in `config/dual-platform.json`. `tools/ci/source_parity.py` muss seine begrenzte Prüftiefe ausdrücklich ausweisen. Seine Metadatenquittung und lokalen Negativtests ersetzen weder den bestehenden Vertrag `game.dual-ci-provenance/v1` noch die Pflichtprüfungen und die endgültige Provider-/Artefaktabnahme. Vor einer Änderung aktuelle parallele Integrationszweige erneut lesen und erhalten.
+
+## APK-Produktion und direkte Auslieferung – 30.11.2026
+
+Vor APK-, Download- oder Sicherungsaufgaben den [gemeinsamen Produktions- und
+Auslieferungsstandard](docs/APK_PRODUCTION_AND_DELIVERY.md) und das
+[konkrete Projektprofil](PROJECT_APK_PROFILE.md) lesen. Der dort dokumentierte
+Ablauf gehört zur Projektgrundlage: vorhandenen geeigneten Bauweg und Signierer
+verwenden, unveränderte Originalbytes prüfen, den direkten APK-Download vollständig
+zurücklesen und Herkunft sowie unabhängige Sicherung nachvollziehbar festhalten.
+
+Bauanbieter, Downloadanbieter, Archivierung und Geräte-/Produktabnahme getrennt
+nachweisen. Eine Dateibereitstellung erklärt offene Entwicklungs- oder
+Qualitätsaufträge nicht für abgeschlossen. Alle bisherigen Quell-, Ressourcen-,
+Daten-, Signatur-, Kosten- und Branchschutzregeln bleiben erhalten. Dieser
+Dokumentationszusatz startet keinen Build, ändert keine Kandidatenpins und
+bewirkt keinen automatischen Merge oder eine automatische Handyinstallation.
