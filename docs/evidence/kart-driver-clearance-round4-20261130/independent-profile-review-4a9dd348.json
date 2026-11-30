@@ -1,0 +1,53 @@
+{
+  "schema": "game.authored-component-independent-review/v1",
+  "reviewed_utc": "2026-11-30 10:16:25 UTC",
+  "repository": "Ullmann27/lumo-godot",
+  "target_commit": "4a9dd3485c441fbeb14559d53f904078d9eebedf",
+  "target_tree": "ee43ff3da5c320f4f3f2119cbc829b0263047d11",
+  "status": "static_review_completed",
+  "runtime_or_product_acceptance": false,
+  "local_source_hash_comparison": {
+    "profile_sha256": {
+      "actual": "0a22b8fa0d79de6b2194265a87087b248ff01792377890caee226b5d5c3047c4",
+      "reported": "0a22b8fa0d79de6b2194265a87087b248ff01792377890caee226b5d5c3047c4",
+      "match": true
+    },
+    "generator_sha256": {
+      "actual": "891b3271f4d401dac57e221b6c7bb4549534a77f32cf0b911510804c01e1bbbe",
+      "reported": "891b3271f4d401dac57e221b6c7bb4549534a77f32cf0b911510804c01e1bbbe",
+      "match": true
+    },
+    "component_module_sha256": {
+      "actual": "dc2e3b4319d719d9c744a663749e04615d5b46ea1ab1b71b0dc2edb15213b6c1",
+      "reported": "dc2e3b4319d719d9c744a663749e04615d5b46ea1ab1b71b0dc2edb15213b6c1",
+      "match": true
+    },
+    "section_generator_sha256": {
+      "actual": "78591783f7c4e9152899deb8a66d8159486e02638a4affa186c45d05b4d8fa11",
+      "reported": "78591783f7c4e9152899deb8a66d8159486e02638a4affa186c45d05b4d8fa11",
+      "match": true
+    },
+    "checker_sha256": {
+      "actual": "5d907121fa830081daa68d0a6d6871e8df980a4a9478467c1674ed93ec52836e",
+      "reported": "5d907121fa830081daa68d0a6d6871e8df980a4a9478467c1674ed93ec52836e",
+      "match": true
+    }
+  },
+  "examined": [
+    "Default cockpit remains on its original code path; opt-in branch restricts the change to Kupferpfeil candidate authoring.",
+    "The complete profile SHA256 is bound in build_fleet.py; the profile in turn binds the actual component module and section derivation script without a circular generator/profile dependency.",
+    "Candidate output root must be fresh and outside product source; final-path parents and existing targets are checked for symlinks, escapes and pre-existing files.",
+    "Exact Blender 4.3.2 is required only for the opt-in candidate.",
+    "The math checker invalidates a previous PASS before work and writes FAIL on exceptions.",
+    "The one shared EXACT/use_self boolean is limited to two semantic seat solids; both original material names must retain actual polygons.",
+    "The sprung-frame basis-column inverse and Blender/Godot axis mapping are consistent with the original capture coordinates.",
+    "The slab construction preserves the declared 55 mm authoring reserve with clipped triangle positions and adjacent interval support maxima.",
+    "The immutable full-skin BVH verifier and original driver are not replaced by the authoring masks or mathematical checks."
+  ],
+  "limits": [
+    "This reviewer did not repeat the author's 22 mathematical checks.",
+    "No Blender export, GLB topology check, ResourceLoader capture, runtime pose matrix, visual approval or production activation is represented by this review.",
+    "Mathematical operand topology and source guards do not prove the topology, appearance, contact geometry or clearance of a future exported candidate.",
+    "The original Pelvis-weighted SeatAnchor fitter is not a demonstrated visible-cushion contact test; the separate original-skin measurements remain applicable."
+  ]
+}
