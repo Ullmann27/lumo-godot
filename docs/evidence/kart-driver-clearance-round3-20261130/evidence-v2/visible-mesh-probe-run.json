@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/workspace/scratch/a419059a55eb/toolchain-godot-4.6.3/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/run/lumo-geometry-e38-20261130",
+    "--script",
+    "res://scripts/tests/kart_visible_mesh_probe_regression.gd"
+  ],
+  "exit_code": 0,
+  "passed": true,
+  "timed_out": false,
+  "elapsed_seconds": 0.3147246699995776,
+  "log_sha256": "199974a2cfac771d81fa509890df78a55342c56f201f5ab5a6d2128926b63fd9",
+  "helper_sha256": "48d1ac5b9a33beb6254f893912dab971497621666204ec13700f182de219307b"
+}

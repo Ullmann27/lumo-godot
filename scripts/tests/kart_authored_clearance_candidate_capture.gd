@@ -9,6 +9,8 @@ var candidate_installed := false
 var candidate_materials: Dictionary = {}
 var candidate_disable_compression := false
 var candidate_surface_formats: Dictionary = {}
+var candidate_resource_path := ""
+var candidate_import_sha256 := ""
 
 
 func _run() -> void:
@@ -21,9 +23,17 @@ func _run() -> void:
 			original_sha256 = argument.trim_prefix("--original-sha256=")
 		elif argument == "--candidate-disable-compression":
 			candidate_disable_compression = true
+		elif argument.begins_with("--candidate-resource="):
+			candidate_resource_path = argument.trim_prefix("--candidate-resource=")
 	_arguments()
 	if selected_designs.size() != 1 or selected_lods != [0, 1, 2] or selected_phases != PHASE_NAMES:
 		push_error("Candidate proof requires exactly one design and all 9 phases / 3 LODs")
+		quit(2)
+		return
+	if not candidate_resource_path.is_empty() and (candidate_disable_compression \
+		or not candidate_resource_path.begins_with("res://") \
+		or ProjectSettings.globalize_path(candidate_resource_path) != candidate_path):
+		push_error("ResourceLoader proof requires the same candidate path and its own import profile")
 		quit(2)
 		return
 	var source_path := "res://assets/kart/production/fleet/%s.glb" % selected_designs[0]
@@ -65,6 +75,9 @@ func _run() -> void:
 		"direct_gltf_import_flags": 64 if candidate_disable_compression else 0,
 		"surface_formats": candidate_surface_formats,
 		"production_resource_loader_verified": false,
+		"resource_loader_api_used": not candidate_resource_path.is_empty(),
+		"candidate_resource_path": candidate_resource_path,
+		"candidate_import_sha256": candidate_import_sha256,
 		"scope": "One isolated authored candidate; original transforms, driver, seat adapter and mechanics retained"}
 	report.code_sha256["res://scripts/tests/kart_authored_clearance_candidate_capture.gd"] = \
 		FileAccess.get_sha256("res://scripts/tests/kart_authored_clearance_candidate_capture.gd")
@@ -111,15 +124,33 @@ func _install_authored_candidate(kart: Node3D) -> void:
 	if not production.meshy_lod_meshes.is_empty() or not str(production.meshy_shell_path).is_empty():
 		failures.append("This isolated probe only accepts an authored-only design")
 		return
-	var document := GLTFDocument.new()
-	var state := GLTFState.new()
-	# Godot 4.6.3 GLTF_IMPORT_FORCE_DISABLE_MESH_COMPRESSION. This explicit
-	# diagnostic option does not alter any production resource's import settings.
-	var import_flags := 64 if candidate_disable_compression else 0
-	if document.append_from_file(candidate_path, state, import_flags) != OK:
-		failures.append("Candidate GLB import failed")
-		return
-	var shell: Node3D = document.generate_scene(state)
+	var shell: Node3D
+	var require_uncompressed := candidate_disable_compression
+	if candidate_resource_path.is_empty():
+		var document := GLTFDocument.new()
+		var state := GLTFState.new()
+		# Godot 4.6.3 GLTF_IMPORT_FORCE_DISABLE_MESH_COMPRESSION. This explicit
+		# diagnostic option does not alter any production resource's import settings.
+		var import_flags := 64 if candidate_disable_compression else 0
+		if document.append_from_file(candidate_path, state, import_flags) != OK:
+			failures.append("Candidate GLB import failed")
+			return
+		shell = document.generate_scene(state)
+	else:
+		var import_path := candidate_resource_path + ".import"
+		var profile := ConfigFile.new()
+		if profile.load(import_path) != OK \
+			or profile.get_value("params", "meshes/force_disable_compression", false) != true \
+			or profile.get_value("deps", "source_file", "") != candidate_resource_path:
+			failures.append("Candidate ResourceLoader import profile is missing or unbound")
+			return
+		candidate_import_sha256 = FileAccess.get_sha256(import_path)
+		var packed := ResourceLoader.load(candidate_resource_path, "PackedScene", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
+		if packed == null:
+			failures.append("Candidate ResourceLoader scene import failed")
+			return
+		shell = packed.instantiate() as Node3D
+		require_uncompressed = true
 	if shell == null:
 		failures.append("Candidate GLB scene is missing")
 		return
@@ -141,7 +172,7 @@ func _install_authored_candidate(kart: Node3D) -> void:
 		for surface: int in range(array_mesh.get_surface_count()):
 			var format := array_mesh.surface_get_format(surface)
 			formats.append(format)
-			if candidate_disable_compression and (format & Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES) != 0:
+			if require_uncompressed and (format & Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES) != 0:
 				failures.append("Candidate still has compressed geometry: " + mesh_name)
 				shell.free()
 				return

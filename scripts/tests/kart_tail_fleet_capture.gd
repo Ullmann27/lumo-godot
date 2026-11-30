@@ -4,6 +4,7 @@ extends SceneTree
 const VEHICLE = preload("res://scripts/games/kart_vehicle.gd")
 const PRODUCTION = preload("res://scripts/games/kart_production_vehicle.gd")
 const SOURCE_CAPTURE = preload("res://scripts/tests/helpers/kart_driver_skin_probe.gd")
+const VISIBLE_MESH_CAPTURE = preload("res://scripts/tests/helpers/kart_visible_mesh_probe.gd")
 const PHASE_NAMES: Array[String] = ["seated", "left", "right", "drift", "boost", "jump", "landing", "hit", "celebrate"]
 var output_directory := "/tmp/lumo-tail-fleet"
 var selected_designs: Array[String] = []
@@ -102,11 +103,17 @@ func _capture_vehicle(kart: Node3D) -> Dictionary:
 		var resource_id: int = mesh.mesh.get_instance_id()
 		if not _mesh_keys.has(resource_id):
 			var geometry_key := "vehicle_mesh_%04d" % _mesh_keys.size()
-			var faces: PackedVector3Array = mesh.mesh.get_faces()
+			var visible_geometry: Dictionary = VISIBLE_MESH_CAPTURE.sample(mesh.mesh)
+			if not visible_geometry.ok:
+				failures.append("Cannot capture every actual visible surface of %s: %s" % [mesh.name, visible_geometry.error])
+				return {"pieces": [], "total_visible_triangles": 0}
+			var faces: PackedVector3Array = visible_geometry.faces
 			_write_vectors(output_directory + "/" + geometry_key + ".bin", faces)
 			_mesh_keys[resource_id] = geometry_key
 			vehicle_geometries[geometry_key] = {"file": geometry_key + ".bin", "triangle_count": faces.size() / 3,
-				"resource_path": mesh.mesh.resource_path}
+				"resource_path": mesh.mesh.resource_path, "capture_method": VISIBLE_MESH_CAPTURE.METHOD,
+				"surfaces": visible_geometry.surfaces,
+				"positions_sha256": FileAccess.get_sha256(output_directory + "/" + geometry_key + ".bin")}
 		var key: String = _mesh_keys[resource_id]
 		var count: int = vehicle_geometries[key].triangle_count
 		var transform: Transform3D = to_kart * mesh.global_transform
@@ -236,11 +243,13 @@ func _run() -> void:
 		"res://scripts/characters/lumo/lumo_kart_animation_adapter.gd",
 		"res://scripts/characters/lumo/lumo_rigged_actor.gd",
 		"res://scripts/tests/helpers/kart_driver_skin_probe.gd",
+		"res://scripts/tests/helpers/kart_visible_mesh_probe.gd",
 		"res://scripts/tests/kart_tail_fleet_capture.gd"
 	]:
 		code_hashes[path] = FileAccess.get_sha256(path)
 	var output := FileAccess.open(output_directory + "/captures.json", FileAccess.WRITE)
 	output.store_string(JSON.stringify({"status": "PASS" if failures.is_empty() else "FAIL", "failures": failures,
+		"visible_geometry_capture_method": VISIBLE_MESH_CAPTURE.METHOD,
 		"engine": Engine.get_version_info().string, "scope": "Actual current visible runtime vehicle surfaces and evaluated Original-Lumo skin; geometric validation is a separate Blender BVH stage.",
 		"designs": selected_designs, "phases": selected_phases, "lods": selected_lods, "samples": samples,
 		"expected_samples": expected_samples, "code_sha256": code_hashes,
