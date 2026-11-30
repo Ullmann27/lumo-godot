@@ -6,6 +6,7 @@ Each GLB contains three independent shell meshes, fitted decal anchors and showr
 The photographed wheels, steering and suspension are imported from the same GLB used in races.
 """
 import argparse
+import json
 import math
 from pathlib import Path
 import shutil
@@ -17,6 +18,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_karts as k
 import console_fleet
+import component_seat_profile as profile
 
 # Mechanical platform, paint, trim, accent, luminous accent.
 DESIGNS = {
@@ -40,8 +42,9 @@ DESIGNS.update(console_fleet.DESIGNS)
 
 
 class Coachwork:
-    def __init__(self, design):
+    def __init__(self, design, component_profile=None):
         self.design = design
+        self.component_profile = component_profile
         self.root = k.empty("Shell_" + design)
         core, paint, trim, accent, lamp = DESIGNS[design]
         self.axle = .77 * k.STANCES[core]
@@ -93,28 +96,42 @@ class Coachwork:
 
     def cockpit(self):
         self.box("Floor tub",(0,.14,.0),(.83,.12,1.9),"c",.045)
-        self.box("Seat base",(0,.217,.24),(.53,.113,.47),"c",.045)
-        self.bulb("Seat squab",(0,.27,.20),(.26,.048,.23),"s")
-        seat = [(.49,.15,.035,.39),(.60,.245,.052,.406),(.80,.255,.053,.475),
-                (.915,.205,.048,.516),(.948,.075,.030,.53)]
-        k.loft("Bucket back",seat,self.mats["c"],self.root,24,3,vertical=True)
-        k.loft("Padded back",[(y,w*.86,h*.64,z-.037) for y,w,h,z in seat],
-               self.mats["s"],self.root,24,3,vertical=True)
+        if self.component_profile is None:
+            self.box("Seat base",(0,.217,.24),(.53,.113,.47),"c",.045)
+            self.bulb("Seat squab",(0,.27,.20),(.26,.048,.23),"s")
+            seat = [(.49,.15,.035,.39),(.60,.245,.052,.406),(.80,.255,.053,.475),
+                    (.915,.205,.048,.516),(.948,.075,.030,.53)]
+            k.loft("Bucket back",seat,self.mats["c"],self.root,24,3,vertical=True)
+            k.loft("Padded back",[(y,w*.86,h*.64,z-.037) for y,w,h,z in seat],
+                   self.mats["s"],self.root,24,3,vertical=True)
+        else:
+            profile.build_seat(self, k)
         for side in (-1,1):
             x=side*.34
-            self.tube("Coaming",[(x,.49,-.31),(x,.54,-.17),(x,.56,.16),
-                                   (x,.58,.40),(x,.60,.59)],.027,"c")
+            coaming = ([(x,.49,-.31),(x,.54,-.17),(x,.56,.16),
+                        (x,.58,.40),(x,.60,.59)] if self.component_profile is None else
+                       [(x,.49,-.31),(x,.54,-.17),(x,.56,.16),
+                        (x,.56,.27),(x,.58,.35)])
+            self.tube("Coaming",coaming,.027,"c")
             self.box("Foot pedal",(side*.15,.213,-.40),(.15,.045,.20),"m")
-            self.tube("Harness",[(side*.105,.91,.48),(side*.11,.80,.425),
-                                 (side*.11,.65,.375),(side*.115,.58,.342)],.019,"a")
+            harness = ([(side*.105,.91,.48),(side*.11,.80,.425),
+                        (side*.11,.65,.375),(side*.115,.58,.342)]
+                       if self.component_profile is None else profile.harness_points(side))
+            self.tube("Harness",harness,.019,"a")
             self.tube("Exhaust",[(side*.19,.38,.72),(side*.19,.43,.94),
                                   (side*.12,.467,1.112)],.055,"m")
             self.box("Boost outlet",(side*.12,.467,1.122),(.087,.038,.015),"c")
             self.box("Rear brake lamp",(side*.242,.683,1.064),(.162,.045,.028),"b")
-        self.loft("Engine cover",[(.51,.31,.09,.465),(.65,.36,.12,.51),
-                  (.87,.37,.13,.54),(1.06,.31,.097,.575)],"c",power=.54)
+        cover = ([(.51,.31,.09,.465),(.65,.36,.12,.51),
+                  (.87,.37,.13,.54),(1.06,.31,.097,.575)]
+                 if self.component_profile is None else profile.COVER_ROWS)
+        self.loft("Engine cover",cover,"c",power=.54)
         for z in (.70,.79,.88,.97):
-            self.box("Cooling rib",(0,.654,z),(.42,.024,.031),"m",.009)
+            y = .654
+            if self.component_profile is not None:
+                row = profile.row_at(cover, z)
+                y = row[2] + row[3] + .012
+            self.box("Cooling rib",(0,y,z),(.42,.024,.031),"m",.009)
 
     def sides(self, width, height, mat="p", power=.70):
         for s in (-1,1):
@@ -480,10 +497,14 @@ def make_showroom(c):
         a,b=Vector((s*.19,.43,.94)),Vector((s*.12,.467,1.112))
         for j,mat in enumerate(heat):
             k.tube("Titanium weld",[a.lerp(b,.38+j*.16),a.lerp(b,.50+j*.16)],.0554,mat,group,16)
-        for j in range(7):
-            y=.63+j*.036
-            k.tube("Seat topstitch",[(s*.16,y,.375+(y-.63)*.28),
-                   (s*.16,y+.018,.376+(y-.63)*.28)],.003,c.mats["a"],group,5)
+        if c.component_profile is None:
+            for j in range(7):
+                y=.63+j*.036
+                k.tube("Seat topstitch",[(s*.16,y,.375+(y-.63)*.28),
+                       (s*.16,y+.018,.376+(y-.63)*.28)],.003,c.mats["a"],group,5)
+        else:
+            for a, b in profile.stitch_segments(s):
+                k.tube("Seat topstitch",[a,b],.003,c.mats["a"],group,5)
     k.apply_modifiers(group)
     k.batch_assembly(group)
     group.children[0].name="ShowroomDetail"
@@ -529,11 +550,22 @@ def render(c,output,samples):
 
 
 def build(design,args):
+    profile_path = getattr(args, "component_profile", None)
+    output_root = Path(getattr(args, "output_root", None) or k.ROOT)
+    component_profile = profile.load_profile(profile_path) if profile_path else None
+    if component_profile is not None and design != "kupferpfeil":
+        raise ValueError("The component candidate is limited to Kupferpfeil")
+    if component_profile is not None:
+        target, source = output_root.resolve(), k.ROOT.resolve()
+        if target == source or source in target.parents or args.flutter:
+            raise ValueError("Candidate output must be outside the source repository, without a Flutter write")
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    c=Coachwork(design)
+    c=Coachwork(design, component_profile)
     c.cockpit()
     BUILD[design](c)
     k.apply_modifiers(c.root)
+    if component_profile is not None:
+        profile.cut_seat_passage(c, k)
     station_markers(c)
     k.batch_assembly(c.root)
     body=next(o for o in c.root.children if o.type=="MESH")
@@ -550,15 +582,29 @@ def build(design,args):
         bpy.ops.object.modifier_apply(modifier=dec.name)
         levels.append(reduced)
     make_showroom(c)
-    model_dir=k.ROOT/"assets/kart/production/fleet"
-    model_dir.mkdir(exist_ok=True)
+    model_dir=output_root/"assets/kart/production/fleet"
+    model_dir.mkdir(parents=True, exist_ok=True)
     export(model_dir/(design+".glb"),c.root)
     for reduced in levels:
         reduced.hide_render=True
-    portrait=k.ROOT/"assets/kart/menu/fleet"/(design+".webp")
-    render(c,portrait,args.samples)
+    portrait=output_root/"assets/kart/menu/fleet"/(design+".webp")
+    if not getattr(args, "skip_preview", False):
+        portrait.parent.mkdir(parents=True, exist_ok=True)
+        render(c,portrait,args.samples)
     if args.flutter:
         shutil.copyfile(portrait,Path(args.flutter)/"assets/lumo_design/karts"/portrait.name)
+    if component_profile is not None:
+        evidence = {"status": "AUTHORED_CANDIDATE_UNVERIFIED", "design": design,
+                    "production_registered": False,
+                    "model_sha256": profile.digest(model_dir/(design+".glb")),
+                    "profile_sha256": profile.digest(profile_path),
+                    "generator_sha256": profile.digest(__file__),
+                    "component_module_sha256": profile.digest(profile.__file__),
+                    "source_skin_provenance": component_profile["provenance"],
+                    "driver_or_mechanical_anchor_changes": False,
+                    "cosmetic_surface_mounts_recomputed": True,
+                    "remaining_gates": component_profile["remaining_gates"]}
+        (output_root/"candidate-authoring.json").write_text(json.dumps(evidence,indent=2)+"\n")
     print("FLEET COMPLETE",design,flush=True)
 
 
@@ -567,6 +613,18 @@ if __name__=="__main__":
     cli.add_argument("--only", choices=DESIGNS, action="append")
     cli.add_argument("--samples",type=int,default=20)
     cli.add_argument("--flutter",type=Path)
+    cli.add_argument("--component-profile",type=Path)
+    cli.add_argument("--output-root",type=Path)
+    cli.add_argument("--skip-preview",action="store_true")
     args=cli.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
+    if args.component_profile:
+        if args.only != ["kupferpfeil"] or args.output_root is None or args.flutter:
+            cli.error("The component candidate requires --only kupferpfeil and a separate --output-root; no Flutter write")
+        target=args.output_root.resolve()
+        source=k.ROOT.resolve()
+        if target == source or source in target.parents:
+            cli.error("Candidate output must be outside the source repository")
+    if args.skip_preview and args.flutter:
+        cli.error("--flutter requires the actual rendered preview")
     for design in (args.only or DESIGNS):
         build(design,args)

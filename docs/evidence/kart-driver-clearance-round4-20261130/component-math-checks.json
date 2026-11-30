@@ -1,0 +1,125 @@
+{
+  "status": "MATHEMATICAL_AUTHORING_CHECKS_PASS",
+  "checks": [
+    {
+      "name": "nine_pinned_original_skins",
+      "passed": true,
+      "detail": {
+        "poses": 9,
+        "tail_triangles": 2463,
+        "full_skin_triangles": 34320
+      }
+    },
+    {
+      "name": "profile_binds_current_authoring_code",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "operand_closed_edge_topology",
+      "passed": true,
+      "detail": {
+        "vertices": 2304,
+        "faces": 2242,
+        "edges": 4544
+      }
+    },
+    {
+      "name": "operand_has_no_float32_round7_vertex_collapse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual_tail_axis_reserve_samples",
+      "passed": true,
+      "detail": {
+        "evaluated_points": 465507,
+        "limit": "Sampled authoring containment only, not complete model BVH"
+      }
+    },
+    {
+      "name": "planned_back_cover_and_ribs_vertices_outside_operand",
+      "passed": true,
+      "detail": {
+        "cover_vertices": {
+          "samples": 240,
+          "inside_tail_operand": 0
+        },
+        "bolster_-1_carbon": {
+          "samples": 504,
+          "inside_tail_operand": 0
+        },
+        "bolster_-1_pad": {
+          "samples": 504,
+          "inside_tail_operand": 0
+        },
+        "bolster_1_carbon": {
+          "samples": 504,
+          "inside_tail_operand": 0
+        },
+        "bolster_1_pad": {
+          "samples": 504,
+          "inside_tail_operand": 0
+        },
+        "rib_bounding_samples": {
+          "samples": 48,
+          "inside_tail_operand": 0
+        }
+      }
+    },
+    {
+      "name": "invalid_section_resolution_fails",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicate_z_station_fails",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one_mutated_original_skin_byte_fails",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original_generator_baseline_pin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "default_cockpit_authoring_calls_are_identical",
+      "passed": true,
+      "detail": {
+        "original_calls": 22,
+        "current_calls": 22
+      }
+    },
+    {
+      "name": "candidate_sources_compile",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "check_count": 12,
+  "profile_sha256": "ab9d84a2f7dd9cf23f2f22bc7ed6d07c7a86eff6810096bd59e4f56a08804afc",
+  "generator_sha256": "3b23ab610a9d674e9a94a3dff276dfbce318aa44d9c3924678bf6aa25cb99542",
+  "component_module_sha256": "ae18162b004f4360126277c80758bbe9fb7e3f3003d3542a876c3b9c27e42059",
+  "section_generator_sha256": "78591783f7c4e9152899deb8a66d8159486e02638a4affa186c45d05b4d8fa11",
+  "checker_sha256": "4462dc7c756d297019f9a15ad07307737a09abaa512ceadc1e521dbff6e1425a",
+  "source_skin_sha256": {
+    "kupferpfeil_seated_lod0": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66",
+    "kupferpfeil_left_lod0": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678",
+    "kupferpfeil_right_lod0": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5",
+    "kupferpfeil_drift_lod0": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033",
+    "kupferpfeil_boost_lod0": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c",
+    "kupferpfeil_jump_lod0": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660",
+    "kupferpfeil_landing_lod0": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db",
+    "kupferpfeil_hit_lod0": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198",
+    "kupferpfeil_celebrate_lod0": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0"
+  },
+  "blender_started": false,
+  "godot_started": false,
+  "production_registered": false,
+  "limits": "No actual candidate GLB, full-surface BVH, seat support, render or fleet acceptance. Vertex containment is a pre-export diagnostic only."
+}
