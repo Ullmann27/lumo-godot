@@ -1,0 +1,338 @@
+{
+  "schema": "lumo.kupferpfeil.original-reed-transfer/v1",
+  "source_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "source_path": "assets/kart/production/fleet/kupferpfeil.glb",
+  "source_sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+  "donor_node": "LOD1",
+  "target_node": "LOD2",
+  "material": "BrushedAluminium",
+  "expected_donor_triangles": 84,
+  "expected_removed_triangles": 14,
+  "original_lod2_triangles": 2554,
+  "candidate_lod2_triangles": 2624,
+  "parts": [
+    {
+      "authored_name": "Radiator reed",
+      "center_x_m": -0.09000000730156898,
+      "donor_source_triangle_indices": [
+        1955,
+        1956,
+        1957,
+        1958,
+        1959,
+        2730,
+        2731,
+        2733,
+        2734,
+        2737,
+        2738,
+        2739
+      ],
+      "target_source_triangle_indices": [
+        1086,
+        1087
+      ],
+      "original_donor_bounds": {
+        "min": [
+          -0.09284217655658722,
+          0.4022163674235344,
+          -1.2784583233296871
+        ],
+        "max": [
+          -0.08715783804655075,
+          0.5537836030125618,
+          -1.2687416430562735
+        ]
+      },
+      "original_target_bounds": {
+        "min": [
+          -0.09007447212934494,
+          0.40163499116897583,
+          -1.278964975848794
+        ],
+        "max": [
+          -0.08992553502321243,
+          0.5543649792671204,
+          -1.2682349905371666
+        ]
+      }
+    },
+    {
+      "authored_name": "Radiator reed",
+      "center_x_m": -0.06000000052154064,
+      "donor_source_triangle_indices": [
+        1960,
+        1961,
+        1962,
+        1963,
+        1964,
+        2735,
+        2736,
+        2740,
+        2741,
+        2744,
+        2745,
+        2746
+      ],
+      "target_source_triangle_indices": [
+        1088,
+        1089
+      ],
+      "original_donor_bounds": {
+        "min": [
+          -0.06284216791391373,
+          0.38721635937690735,
+          -1.2832582853734493
+        ],
+        "max": [
+          -0.05715783312916756,
+          0.5687836110591888,
+          -1.2735416032373905
+        ]
+      },
+      "original_target_bounds": {
+        "min": [
+          -0.060074467211961746,
+          0.3866349831223488,
+          -1.2837649434804916
+        ],
+        "max": [
+          -0.05992553010582924,
+          0.5693649873137474,
+          -1.2730349469929934
+        ]
+      }
+    },
+    {
+      "authored_name": "Radiator reed",
+      "center_x_m": -0.03000000212341547,
+      "donor_source_triangle_indices": [
+        1965,
+        1966,
+        1967,
+        1968,
+        1969,
+        2742,
+        2743,
+        2747,
+        2748,
+        2751,
+        2752,
+        2753
+      ],
+      "target_source_triangle_indices": [
+        1090,
+        1091
+      ],
+      "original_donor_bounds": {
+        "min": [
+          -0.03284217044711113,
+          0.3722163662314415,
+          -1.288058366626501
+        ],
+        "max": [
+          -0.02715783379971981,
+          0.5837836042046547,
+          -1.2783416844904423
+        ]
+      },
+      "original_target_bounds": {
+        "min": [
+          -0.03007446601986885,
+          0.37163498997688293,
+          -1.288565021008253
+        ],
+        "max": [
+          -0.029925530776381493,
+          0.5843649804592133,
+          -1.2778350319713354
+        ]
+      }
+    },
+    {
+      "authored_name": "Radiator reed",
+      "center_x_m": 0.0,
+      "donor_source_triangle_indices": [
+        1970,
+        1971,
+        1972,
+        1973,
+        1974,
+        2749,
+        2750,
+        2754,
+        2755,
+        2758,
+        2759,
+        2760
+      ],
+      "target_source_triangle_indices": [
+        1092,
+        1093
+      ],
+      "original_donor_bounds": {
+        "min": [
+          -0.002842167392373085,
+          0.35721637308597565,
+          -1.2928583286702633
+        ],
+        "max": [
+          0.002842167392373085,
+          0.5987835973501205,
+          -1.2831416502594948
+        ]
+      },
+      "original_target_bounds": {
+        "min": [
+          -7.446732342941687e-05,
+          0.3566349968314171,
+          -1.2933649830520153
+        ],
+        "max": [
+          7.44673379813321e-05,
+          0.5993649736046791,
+          -1.2826349958777428
+        ]
+      }
+    },
+    {
+      "authored_name": "Radiator reed",
+      "center_x_m": 0.03000000212341547,
+      "donor_source_triangle_indices": [
+        1975,
+        1976,
+        1977,
+        1978,
+        1979,
+        2756,
+        2757,
+        2761,
+        2762,
+        2765,
+        2766,
+        2767
+      ],
+      "target_source_triangle_indices": [
+        1094,
+        1095
+      ],
+      "original_donor_bounds": {
+        "min": [
+          0.02715783379971981,
+          0.3722163662314415,
+          -1.288058366626501
+        ],
+        "max": [
+          0.03284217044711113,
+          0.5837836042046547,
+          -1.2783416844904423
+        ]
+      },
+      "original_target_bounds": {
+        "min": [
+          0.029925530776381493,
+          0.37163498997688293,
+          -1.288565021008253
+        ],
+        "max": [
+          0.03007446601986885,
+          0.5843649804592133,
+          -1.2778350319713354
+        ]
+      }
+    },
+    {
+      "authored_name": "Radiator reed",
+      "center_x_m": 0.06000000052154064,
+      "donor_source_triangle_indices": [
+        1980,
+        1981,
+        1982,
+        1983,
+        1984,
+        2763,
+        2764,
+        2768,
+        2769,
+        2772,
+        2773,
+        2774
+      ],
+      "target_source_triangle_indices": [
+        1096,
+        1097
+      ],
+      "original_donor_bounds": {
+        "min": [
+          0.05715783312916756,
+          0.38721635937690735,
+          -1.2832582853734493
+        ],
+        "max": [
+          0.06284216791391373,
+          0.5687836110591888,
+          -1.2735416032373905
+        ]
+      },
+      "original_target_bounds": {
+        "min": [
+          0.05992553010582924,
+          0.3866349831223488,
+          -1.2837649434804916
+        ],
+        "max": [
+          0.060074467211961746,
+          0.5693649873137474,
+          -1.2730349469929934
+        ]
+      }
+    },
+    {
+      "authored_name": "Radiator reed",
+      "center_x_m": 0.09000000730156898,
+      "donor_source_triangle_indices": [
+        1985,
+        1986,
+        1987,
+        1988,
+        1989,
+        2770,
+        2771,
+        2775,
+        2776,
+        2777,
+        2778,
+        2779
+      ],
+      "target_source_triangle_indices": [
+        1098,
+        1099
+      ],
+      "original_donor_bounds": {
+        "min": [
+          0.08715783804655075,
+          0.4022163674235344,
+          -1.2784583233296871
+        ],
+        "max": [
+          0.09284217655658722,
+          0.5537836030125618,
+          -1.2687416430562735
+        ]
+      },
+      "original_target_bounds": {
+        "min": [
+          0.08992553502321243,
+          0.40163499116897583,
+          -1.2789649777114391
+        ],
+        "max": [
+          0.09007447212934494,
+          0.5543649792671204,
+          -1.2682349905371666
+        ]
+      }
+    }
+  ],
+  "scope": "Only the seven collapsed original radiator reed components. Every donor attribute is copied from the pinned original LOD1. No global decimation or inferred replacement geometry."
+}
