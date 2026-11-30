@@ -97,6 +97,23 @@ class CandidateContract(unittest.TestCase):
             with self.assertRaisesRegex(producer.provenance.GateError, "existing candidate work"):
                 producer.export_locations(custom)
 
+    def test_distinct_ram_filesystems_cannot_each_spend_the_same_process_memory(self):
+        gib = 1024 ** 3
+        observations = {
+            "tools": {"device": "7", "free_bytes": 2 * gib, "filesystem_type": "ext4", "ram_backed": False},
+            "work": {"device": "40", "free_bytes": 3 * gib, "filesystem_type": "tmpfs", "ram_backed": True},
+            "output": {"device": "41", "free_bytes": 3 * gib, "filesystem_type": "tmpfs", "ram_backed": True},
+        }
+        grouped = candidate.group_filesystems(observations, {"tools": gib, "work": 2 * gib, "output": 2 * gib})
+        self.assertTrue(all(row["free_bytes"] >= row["required_growth_bytes"] for row in grouped))
+        plan = candidate.memory_requirement({"memory_available_bytes": 4 * gib}, grouped)
+        self.assertEqual(plan["total_required_available_bytes"], 8 * gib)
+        blockers = candidate.assess_resources({"memory_available_bytes": 6 * gib}, {"memory_available_bytes": plan["total_required_available_bytes"]})
+        self.assertEqual(blockers[0]["category"], "resource")
+        self.assertEqual(blockers[0]["required_bytes"], 8 * gib)
+        with self.assertRaisesRegex(ValueError, "grouped once"):
+            candidate.memory_requirement({"memory_available_bytes": 4 * gib}, grouped + [grouped[0]])
+
     def test_filesystem_probe_uses_actual_existing_ancestor_without_creating_paths(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "new" / "unused"

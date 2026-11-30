@@ -69,7 +69,7 @@ the APK's embedded bytes. This native adapter does not authorize APK publication
 The read-only doctor reports Linux architecture, CPU count, actual filesystem
 capacity, available memory and cgroup memory limits when visible. It performs no
 cloud API call and no build. The default native reservation is 8 GiB of additional
-disk capacity and 4 GiB of available memory. Disk capacity is allocated across
+disk capacity and 4 GiB of process memory. Disk capacity is allocated across
 tools/work/output with the committed 1:5:2 weights, then summed once per actual
 filesystem device. Already present engine/Python files do not reserve a second
 installation footprint. The exact engine hash and version remain mandatory at
@@ -95,7 +95,11 @@ These three roots must be separate and may reside on different filesystems.
 The doctor follows the actual mount/device for each location and never counts
 one filesystem's free bytes twice. It explicitly reports `tmpfs`/`ramfs` storage
 and its planned growth because those files consume available RAM during the
-build. Capacities are observed, not preallocated; rerun the doctor after other
+build. The additional growth of all RAM-backed filesystems is added once per
+actual device to the process memory reservation, then compared with effective
+available RAM. Several tmpfs mounts cannot each reuse the same free memory.
+The report and candidate retain the process, storage and combined requirement.
+Capacities are observed, not preallocated; rerun the doctor after other
 jobs or downloads have changed them. The Android toolchain footprint is separate.
 
 The two provider manifests retain their original fixed directories. The existing
@@ -134,6 +138,12 @@ about available workspace capacity.
 explicitly selected sibling paths under `/run`, with a reasoned 3 GiB disk
 reservation. It created no build directory and ran no engine. Its success, if
 recorded, means only that the observed capacities met that reservation.
+
+`relocated-memory-observation.json` preserves a subsequent probe with the combined
+RAM calculation. It correctly blocked before a build when the selected tmpfs
+capacity fit but available memory did not cover process reserve plus file growth.
+`memory-test-observation.json` and its original log record the 24 contract tests,
+including this failure case and duplicate-device rejection. No engine was run.
 
 Failures preserve their logs and remain separate: disk/memory evidence is a
 resource blocker; quota and billing diagnostics are quota blockers; observed

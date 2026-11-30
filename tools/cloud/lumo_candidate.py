@@ -153,6 +153,15 @@ def group_filesystems(observations: dict[str, dict], role_budgets: dict[str, int
     return list(grouped.values())
 
 
+def memory_requirement(reservation: dict, filesystems: list[dict]) -> dict:
+    if len({item["device"] for item in filesystems}) != len(filesystems):
+        raise ValueError("Filesystem devices must be grouped once before reserving RAM")
+    ram_growth = sum(item["required_growth_bytes"] for item in filesystems if item["ram_backed"])
+    process = reservation["memory_available_bytes"]
+    return {"process_reservation_bytes": process, "ram_backed_growth_bytes": ram_growth,
+            "total_required_available_bytes": process + ram_growth}
+
+
 def doctor(root: Path = ROOT, *, work_directory: Path | None = None, tools_directory: Path | None = None,
            output_directory: Path | None = None, disk_budget_mib: int | None = None,
            memory_budget_mib: int | None = None, budget_reason: str | None = None) -> dict:
@@ -174,7 +183,9 @@ def doctor(root: Path = ROOT, *, work_directory: Path | None = None, tools_direc
     if tools_present:
         role_budgets["tools"] = 0  # Already allocated bytes are excluded from free space; no duplicate reservation.
     filesystems = group_filesystems(storage, role_budgets)
-    blockers = assess_resources({"memory_available_bytes": memory["effective_available_bytes"]}, {"memory_available_bytes": reservation["memory_available_bytes"]})
+    memory_plan = memory_requirement(reservation, filesystems)
+    blockers = assess_resources({"memory_available_bytes": memory["effective_available_bytes"]},
+                                {"memory_available_bytes": memory_plan["total_required_available_bytes"]})
     for filesystem in filesystems:
         for blocker in assess_resources({"disk_free_bytes": filesystem["free_bytes"]}, {"disk_free_bytes": filesystem["required_growth_bytes"]}):
             blockers.append({**blocker, "device": filesystem["device"], "roles": filesystem["roles"]})
@@ -190,8 +201,9 @@ def doctor(root: Path = ROOT, *, work_directory: Path | None = None, tools_direc
     return {"schema": "game.build-environment/v1", "observed_at": datetime.now(timezone.utc).isoformat(),
             "environment": environment, "system": system, "machine": machine, "cpu_count": os.cpu_count(),
             "storage_locations": storage, "filesystems": filesystems, "memory": memory,
-            "ram_backed_reserved_growth_bytes": sum(item["required_growth_bytes"] for item in filesystems if item["ram_backed"]),
-            "ram_storage_note": "RAM-backed filesystem growth consumes available memory during the build; the selected budget is not a measured peak or preallocated space.",
+            "memory_requirement": memory_plan,
+            "ram_backed_reserved_growth_bytes": memory_plan["ram_backed_growth_bytes"],
+            "ram_storage_note": "Additional RAM-backed filesystem growth is added once per device to the process reservation; neither budget is a measured minimum or preallocated space.",
             "tools": tools, "prepared_native_tools_present": tools_present, "role_budgets": role_budgets,
             "reservation": reservation, "blockers": blockers,
             "resource_preflight_passed": not blockers, "cloud_budget_verified": False,
@@ -307,6 +319,7 @@ def build_pck(expected_commit: str, output: Path, *, work_directory: Path | None
     record = {"schema": "game.native-candidate/v1", "status": "blocked", "release_accepted": False,
               "requested_commit": expected_commit, "environment": observed["environment"], "engine": policy["engine"],
               "resource_reservation": observed.get("reservation"), "storage_locations": observed.get("storage_locations"),
+              "memory_requirement": observed.get("memory_requirement"),
               "environment_evidence": {"path": "environment.json", "sha256": digest(output / "environment.json"),
                                        "bytes": (output / "environment.json").stat().st_size},
               "full_acceptance": full_acceptance(policy), "minimum_runtime": {"executed": False, "status": "not_run"},
@@ -352,7 +365,7 @@ def add_location_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--work-directory", type=Path, help="New unused absolute directory for the fresh export worktree and profile")
     parser.add_argument("--tools-directory", type=Path, help="Absolute location of the policy-verified engine and Python tools")
     parser.add_argument("--disk-budget-mib", type=int, help="Explicit total additional disk reservation across tool/work/output roles")
-    parser.add_argument("--memory-budget-mib", type=int, help="Explicit required available memory; RAM-backed storage also consumes memory")
+    parser.add_argument("--memory-budget-mib", type=int, help="Explicit process memory reservation; additional RAM-backed disk growth is added separately")
     parser.add_argument("--budget-reason", help="Specific recorded reason required when choosing a non-default resource budget")
 
 
