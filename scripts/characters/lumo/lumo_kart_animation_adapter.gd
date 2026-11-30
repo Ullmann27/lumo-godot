@@ -25,6 +25,8 @@ var elapsed := 0.0
 var maximum_contact_error := 0.0
 var _tick := 0.0
 var _seated_leg_rotations: Dictionary = {}
+var _seated_root_bone := -1
+var _seated_root_position := Vector3.ZERO
 var _menu_gesture := false
 var _attention_enabled := false
 var _attention_target := Vector3.ZERO
@@ -65,6 +67,10 @@ func bind_visual(review_kart: Node3D) -> bool:
 	actor.player.advance(0.0)
 	actor.player.seek(0.3, true)
 	actor.skeleton.force_update_all_bone_transforms()
+	_seated_root_bone = actor.skeleton.find_bone("Root")
+	if _seated_root_bone < 0:
+		return false
+	_seated_root_position = actor.skeleton.get_bone_pose_position(_seated_root_bone)
 	for side in ["L", "R"]:
 		for part in ["Thigh.", "Shin.", "Foot.", "Toe.", "ToeTip."]:
 			var index: int = actor.skeleton.find_bone(part + side)
@@ -84,6 +90,20 @@ func release_for_rebuild() -> void:
 		actor.queue_free()
 	actor = null
 	_seated_leg_rotations.clear()
+	_seated_root_bone = -1
+	_seated_root_position = Vector3.ZERO
+
+
+func _restore_seated_root_translation() -> void:
+	if actor == null or _seated_root_bone < 0:
+		return
+	var skeleton: Skeleton3D = actor.skeleton
+	if skeleton.get_bone_pose_position(_seated_root_bone) == _seated_root_position:
+		return
+	# The standalone cheer lifts Root. This adapter keeps the seated origin
+	# while preserving the authored upper-body gesture and existing limb IK.
+	skeleton.set_bone_pose_position(_seated_root_bone, _seated_root_position)
+	skeleton.force_update_all_bone_transforms()
 
 
 func _behavior_finished(behavior: String) -> void:
@@ -133,6 +153,7 @@ func celebrate_finished_race(place: int = 1) -> void:
 	_menu_gesture = false
 	celebration_clip = "celebrate" if place <= 3 else "agree_nod"
 	actor.play_behavior(celebration_clip)
+	_restore_seated_root_translation()
 
 
 ## Reuses existing clips and the same seated-leg/wheel constraints in menus.
@@ -145,7 +166,9 @@ func play_menu_behavior(behavior: String) -> bool:
 	_menu_gesture = true
 	victory = true
 	celebration_clip = behavior
-	return actor.play_behavior(behavior)
+	var accepted: bool = actor.play_behavior(behavior)
+	_restore_seated_root_translation()
+	return accepted
 
 
 func clear_celebration() -> void:
@@ -153,6 +176,7 @@ func clear_celebration() -> void:
 	_menu_gesture = false
 	if actor != null and not suspended:
 		actor.play_behavior("kart_seated")
+		_restore_seated_root_translation()
 
 
 func set_reduced_motion(value: bool) -> void:
@@ -169,6 +193,7 @@ func set_reduced_motion(value: bool) -> void:
 		_boost_pitch = 0.0
 	if actor != null:
 		actor.set_reduced_motion(value)
+		_restore_seated_root_translation()
 
 
 func set_suspended(value: bool) -> void:
@@ -189,6 +214,7 @@ func advance_tick(delta: float) -> void:
 		return
 	_tick += delta
 	if _tick + TICK_EPSILON_SECONDS < VISUAL_TICK_SECONDS:
+		_restore_seated_root_translation()
 		# Bone clips update at 30 Hz, but wheel contact follows every visual
 		# frame. Otherwise a 60 Hz steering change separates hand and rim.
 		# Nodding keeps both hands on the wheel. It uses the same two-hand
@@ -225,6 +251,7 @@ func advance_visual(delta: float) -> void:
 		if not reduced_motion:
 			actor.player.advance(delta)
 			already_advanced = true
+		_restore_seated_root_translation()
 		# The existing stand-up cheer provides the upper body; preserve the
 		# actual seated legs instead of dropping boots through the chassis.
 		for index in _seated_leg_rotations:
@@ -250,6 +277,7 @@ func advance_visual(delta: float) -> void:
 		actor.player.seek(0.3, true)
 	elif not already_advanced:
 		actor.player.advance(delta)
+	_restore_seated_root_translation()
 	var skeleton: Skeleton3D = actor.skeleton
 	var chest: int = skeleton.find_bone("Chest")
 	var head: int = skeleton.find_bone("Head")
