@@ -1,0 +1,166 @@
+{
+  "ndk_directories": [
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358",
+      "size_kib": 2259372
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/simpleperf",
+      "size_kib": 39800
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/prebuilt",
+      "size_kib": 7492
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/python-packages",
+      "size_kib": 220
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/sources",
+      "size_kib": 20340
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/build",
+      "size_kib": 676
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains",
+      "size_kib": 2170652
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/wrap.sh",
+      "size_kib": 8
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/shader-tools",
+      "size_kib": 18844
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/meta",
+      "size_kib": 12
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin",
+      "size_kib": 764240
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+      "size_kib": 260788
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/python3",
+      "size_kib": 39732
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/include",
+      "size_kib": 84
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/libexec",
+      "size_kib": 44
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/prebuilt_include",
+      "size_kib": 148
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib",
+      "size_kib": 1009488
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/share",
+      "size_kib": 280
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/musl",
+      "size_kib": 95672
+    }
+  ],
+  "large_tool_files": [
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-19",
+      "bytes": 135276024
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-check",
+      "bytes": 75759408
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-scan-deps",
+      "bytes": 75664920
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/libclang-cpp.so",
+      "bytes": 205854640
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/liblldb.so",
+      "bytes": 175571880
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/libclang.so",
+      "bytes": 124555440
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/musl/lib/libclang.so",
+      "bytes": 90656128
+    }
+  ],
+  "candidate_logs": [
+    {
+      "path": "/workspace/scratch/2c007901863c/runtime/lumo-chess-native-boot.log",
+      "bytes": 784,
+      "memory_lines": []
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/recovery-proofs/pck-preflight-before-tool-placement.json",
+      "bytes": 4167,
+      "memory_lines": []
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/lumo-host-current/config/nextgen-catalog-export.json",
+      "bytes": 160,
+      "memory_lines": []
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/lumo-native-current/evidence/driver-clearance/export-verifier-contracts.json",
+      "bytes": 4231,
+      "memory_lines": []
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/lumo-native-current/evidence/driver-clearance/export-verifier-contracts.log",
+      "bytes": 2488,
+      "memory_lines": []
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/lumo-native-current/evidence/driver-clearance/export-verifier-r03-contracts.log",
+      "bytes": 3684,
+      "memory_lines": []
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/lumo-native-current/evidence/driver-clearance/export-verifier-r03-contracts.json",
+      "bytes": 1988,
+      "memory_lines": []
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/lumo-native-current/evidence/lumo_kart_art/karts/export_validation.json",
+      "bytes": 38249,
+      "memory_lines": []
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/lumo-native-current/evidence/lumo_kart_art/karts/rabbit_boot_clearance.json",
+      "bytes": 35636,
+      "memory_lines": []
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/lumo-native-current/evidence/jungle_emerald_3600/road_export.json",
+      "bytes": 604,
+      "memory_lines": []
+    }
+  ],
+  "/workspace_free_bytes": 1215762432,
+  "/tmp_free_bytes": 2741739520,
+  "/run_free_bytes": 5225713664,
+  "mem_available_kib": 4042396
+}

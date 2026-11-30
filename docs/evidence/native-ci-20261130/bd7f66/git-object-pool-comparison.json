@@ -1,0 +1,95 @@
+{
+  "canonical_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "all_old_combined_shared_object_count": 4800,
+  "current_compressed_extents_shared_with_all_old_bytes": 145612083,
+  "qualification": "Read-only v2 Git pack-index object identity and compressed-extent comparison. Extents are not a validated repack size or an authorization to delete packs. Loose objects and alternates are not included.",
+  "repositories": [
+    {
+      "repo": "/workspace/scratch/a419059a55eb/lumo-native-current",
+      "common_git_dir": "/workspace/scratch/a419059a55eb/lumo-native-current/.git",
+      "head": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "packed_objects": 10940,
+      "pack_bytes": 992846925,
+      "packs": [
+        {
+          "path": "/workspace/scratch/a419059a55eb/lumo-native-current/.git/objects/pack/pack-394ad0e78a33c9e13def336bcb8dcaa9406c49a4.pack",
+          "bytes": 992457753,
+          "objects": 9594,
+          "index_sha256": "066ad66ed6a681520576e04ac5775c93301196fe7b794a68d4d7f7de9a752084"
+        },
+        {
+          "path": "/workspace/scratch/a419059a55eb/lumo-native-current/.git/objects/pack/pack-4ea4d51ee2ba49f5ef9f67bb418db0319057b527.pack",
+          "bytes": 389172,
+          "objects": 1346,
+          "index_sha256": "760d60dd7e92ce3f867764e39ad9a83eab9eb125dbd0452f7caea1799d99828e"
+        }
+      ],
+      "objects_shared_with_current": 10940,
+      "current_compressed_extents_of_shared_objects_bytes": 992846861
+    },
+    {
+      "repo": "/workspace/scratch/2c007901863c/lumo-godot-completion",
+      "common_git_dir": "/workspace/scratch/2c007901863c/lumo-godot-completion/.git",
+      "head": "a7f281d132ea09a545e23280e225e848b225156c",
+      "packed_objects": 5289,
+      "pack_bytes": 162559968,
+      "packs": [
+        {
+          "path": "/workspace/scratch/2c007901863c/lumo-godot-completion/.git/objects/pack/pack-340d34cabf6c10fd5fee1bc7f2c11d2603ecb244.pack",
+          "bytes": 54,
+          "objects": 1,
+          "index_sha256": "e29391bf12b5d9289bc539e5373936d13c04f890a9457fe451f2bf4a75c3a11d"
+        },
+        {
+          "path": "/workspace/scratch/2c007901863c/lumo-godot-completion/.git/objects/pack/pack-703dcd81e735ee39aec4c4ae5a914eacb7eb097b.pack",
+          "bytes": 85,
+          "objects": 1,
+          "index_sha256": "89f4cde05bfb7b3bf7afafe9472af8855be78b79af63b1aeecb83f0308ce2cad"
+        },
+        {
+          "path": "/workspace/scratch/2c007901863c/lumo-godot-completion/.git/objects/pack/pack-7e1e399bccddf67bd8053afd3c92e8f6367a4f09.pack",
+          "bytes": 283800,
+          "objects": 1111,
+          "index_sha256": "32ee60c3561fd4c8392bbbb743bef45584c31a63b6e0cc47c82df0a950988d0c"
+        },
+        {
+          "path": "/workspace/scratch/2c007901863c/lumo-godot-completion/.git/objects/pack/pack-bea958045e5193be68cd80ccfbb19e2208122502.pack",
+          "bytes": 162276029,
+          "objects": 4176,
+          "index_sha256": "d622b06ee6c28f0a2421f2afeac8903360f54b01a442327dcce43f2e25634c6b"
+        }
+      ],
+      "objects_shared_with_current": 4800,
+      "current_compressed_extents_of_shared_objects_bytes": 145612083
+    },
+    {
+      "repo": "/workspace/scratch/2c007901863c/lumo-godot",
+      "common_git_dir": "/workspace/scratch/2c007901863c/lumo-godot/.git",
+      "head": "85b0b600091eca320116468186a02d151b04e67b",
+      "packed_objects": 4902,
+      "pack_bytes": 153496941,
+      "packs": [
+        {
+          "path": "/workspace/scratch/2c007901863c/lumo-godot/.git/objects/pack/pack-39cdbf3ca84873b30eb0c126981856cd594a8dd4.pack",
+          "bytes": 4424398,
+          "objects": 1617,
+          "index_sha256": "e45b17a1001037e6ed86f2aeaa201e3da59e5c2144949af4951e0e61140a27f2"
+        },
+        {
+          "path": "/workspace/scratch/2c007901863c/lumo-godot/.git/objects/pack/pack-731012fa93b913154d99f7286cb6b57620ca4d87.pack",
+          "bytes": 275432,
+          "objects": 1097,
+          "index_sha256": "15211a3fc9f0502dd4ef9eeee229b7074882ade746bd36f0700f5a840bac0cff"
+        },
+        {
+          "path": "/workspace/scratch/2c007901863c/lumo-godot/.git/objects/pack/pack-b2802040c936eae96326db0894849ee7d6d1f300.pack",
+          "bytes": 148797111,
+          "objects": 2188,
+          "index_sha256": "81f061515ff1c605b989fe60ff8f0315314f1dd5abbfe109edb330c3f00f9294"
+        }
+      ],
+      "objects_shared_with_current": 4464,
+      "current_compressed_extents_of_shared_objects_bytes": 137451620
+    }
+  ]
+}

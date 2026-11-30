@@ -1,0 +1,93 @@
+{
+  "lib_children": [
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/aarch64-unknown-linux-musl",
+      "kib": 6780
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/arm-unknown-linux-musleabihf",
+      "kib": 5588
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang",
+      "kib": 392900
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/i386-unknown-linux-gnu",
+      "kib": 5060
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/i686-unknown-linux-musl",
+      "kib": 5444
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/i686-w64-windows-gnu",
+      "kib": 3008
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/libear",
+      "kib": 36
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/libscanbuild",
+      "kib": 144
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/python3",
+      "kib": 136
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/python3.11",
+      "kib": 860
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/x86_64-unknown-linux-gnu",
+      "kib": 42512
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/x86_64-unknown-linux-musl",
+      "kib": 6340
+    },
+    {
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/x86_64-w64-windows-gnu",
+      "kib": 33648
+    }
+  ],
+  "sysroot_links": [],
+  "elf_dynamic": {
+    "libclang-cpp.so": {
+      "exit": 0,
+      "needed_rpaths": [
+        "0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN:$ORIGIN/../lib/x86_64-unknown-linux-gnu:$ORIGIN/../lib]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libpthread.so.0]",
+        "0x0000000000000001 (NEEDED)             Shared library: [librt.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libdl.so.2]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]"
+      ]
+    },
+    "liblldb.so": {
+      "exit": 0,
+      "needed_rpaths": [
+        "0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN:$ORIGIN/../lib/x86_64-unknown-linux-gnu:$ORIGIN/../lib]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libpython3.11.so.1.0]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libncurses.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libform.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libpanel.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libxml2.so.2]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libedit.so.0]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libdl.so.2]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libpthread.so.0]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [librt.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]"
+      ]
+    }
+  }
+}

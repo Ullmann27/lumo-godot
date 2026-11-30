@@ -1,0 +1,62 @@
+{
+  "meminfo": {
+    "MemTotal": "10206472 kB",
+    "MemAvailable": "3509264 kB",
+    "SwapTotal": "0 kB",
+    "SwapFree": "0 kB",
+    "Shmem": "4077384 kB",
+    "SReclaimable": "406644 kB"
+  },
+  "cgroup": {},
+  "mounts": [
+    {
+      "path": "/",
+      "filesystem": "tmpfs",
+      "source": "tmpfs",
+      "device": 34,
+      "free_bytes": 5224493056,
+      "total_bytes": 5225713664
+    },
+    {
+      "path": "/tmp",
+      "filesystem": "tmpfs",
+      "source": "tmpfs",
+      "device": 39,
+      "free_bytes": 2259374080,
+      "total_bytes": 5225713664
+    },
+    {
+      "path": "/run",
+      "filesystem": "tmpfs",
+      "source": "tmpfs",
+      "device": 40,
+      "free_bytes": 5225713664,
+      "total_bytes": 5225713664
+    },
+    {
+      "path": "/workspace",
+      "filesystem": "ext4",
+      "source": "/dev/vdb",
+      "device": 65040,
+      "free_bytes": 1931776000,
+      "total_bytes": 20957446144
+    }
+  ],
+  "directories": {
+    "/run": [],
+    "/tmp": [
+      "lumo-android-tools-20261130"
+    ],
+    "/workspace/scratch/a419059a55eb": [
+      "lumo-host-current",
+      "lumo-profile-candidate-20261130",
+      "lumo-native-current"
+    ],
+    "/workspace/scratch/2c007901863c": [
+      "lumo-godot-completion",
+      "lumo-godot",
+      "lumo-lernen",
+      "runtime"
+    ]
+  }
+}
