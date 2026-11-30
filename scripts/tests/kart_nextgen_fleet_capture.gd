@@ -248,10 +248,18 @@ func _feedback_record(kart: LumoRaceKart) -> Dictionary:
 	var projected_triangles: Array = []
 	var mounts: Array = []
 	var unmounted: Array = []
+	var materials: Array[String] = []
+	var surface_bindings: Array[Dictionary] = []
+	var prepared: bool = not kart.production_vehicle.meshy_lod_meshes.is_empty()
+	var level: int = int(kart.production_vehicle.lod_level)
+	var authored: MeshInstance3D = kart.production_vehicle.asset_root.find_child("LOD%d" % level, true, false) as MeshInstance3D
 	for candidate: Node in kart.production_vehicle.find_children("*", "MeshInstance3D", true, false):
 		var carrier: MeshInstance3D = candidate as MeshInstance3D
-		if not carrier.is_visible_in_tree() or carrier.mesh == null \
-			or not carrier.has_meta("fleet_feedback_only"):
+		if not carrier.is_visible_in_tree() or carrier.mesh == null:
+			continue
+		if prepared and not carrier.has_meta("fleet_feedback_only"):
+			continue
+		if not prepared and carrier != authored:
 			continue
 		for entry: Dictionary in carrier.mesh.get_meta("feedback_mounts", []):
 			var length_scale: Vector2 = entry.length_scale
@@ -265,6 +273,19 @@ func _feedback_record(kart: LumoRaceKart) -> Dictionary:
 		for entry: Dictionary in carrier.mesh.get_meta("feedback_unmounted", []):
 			unmounted.append({"material": str(entry.material), "source_center": _vector(entry.source_center)})
 		for surface: int in range(carrier.mesh.get_surface_count()):
+			var source: Material = carrier.mesh.surface_get_material(surface)
+			if source == null or not PRODUCTION.FEEDBACK_SURFACE_MATERIALS.has(source.resource_name):
+				continue
+			var active: Material = carrier.get_active_material(surface)
+			if not _require(active != null, "Visible feedback surface has no active material"):
+				return {}
+			if not materials.has(source.resource_name):
+				materials.append(source.resource_name)
+			surface_bindings.append({"material": source.resource_name, "carrier_surface": surface,
+				"active_material_id": active.get_instance_id()})
+			if source.resource_name == "RearBrakeLens" and not _require(active == finish,
+				"Visible rear lens is disconnected from its vehicle-owned brake material"):
+				return {}
 			if carrier.get_active_material(surface) != finish:
 				continue
 			var arrays: Array = carrier.mesh.surface_get_arrays(surface)
@@ -299,12 +320,17 @@ func _feedback_record(kart: LumoRaceKart) -> Dictionary:
 					triangle.append(projected[vertex_index].x)
 					triangle.append(projected[vertex_index].y)
 				projected_triangles.append(triangle)
-	if not _require(not regions.is_empty() and not mounts.is_empty() and unmounted.is_empty(),
-		"Feedback capture requires mounted production brake and neon surfaces"):
+	materials.sort()
+	if not _require(not regions.is_empty() and materials.has("RearBrakeLens")
+		and unmounted.is_empty() and (not mounts.is_empty() if prepared else mounts.is_empty()),
+		"Feedback capture requires the actual prepared or authored brake surfaces"):
 		return {}
 	return {"braking": kart.motion_brake, "emission_energy": finish.emission_energy_multiplier,
 		"emission_enabled": finish.emission_enabled, "brake_regions_px": regions,
 		"brake_triangles_px": projected_triangles,
+		"binding_kind": "prepared_meshy" if prepared else "authored_surface",
+		"source_lod": 0 if prepared else level, "materials": materials,
+		"surface_bindings": surface_bindings, "brake_material_owner_id": finish.get_instance_id(),
 		"mounts": mounts, "unmounted": unmounted,
 		"scope": "Actual projected production surfaces and mount metadata; final visibility is checked in paired rasters."}
 
@@ -441,7 +467,7 @@ func _capture_design(design: String) -> bool:
 			pose_signature, mechanics_signature):
 			kart.queue_free()
 			return false
-	if not meshy_path.is_empty() and not await _capture_feedback_views(kart, design,
+	if not await _capture_feedback_views(kart, design,
 		pose_signature, mechanics_signature):
 		kart.queue_free()
 		return false
@@ -543,7 +569,7 @@ func _run() -> void:
 			quit(1)
 			return
 	var report: Dictionary = {
-		"schema_version": 3, "result": "PASS", "product_source_commit": product_sha,
+		"schema_version": 4, "result": "PASS", "product_source_commit": product_sha,
 		"harness_source_commit": harness_sha, "harness_script_sha256": FileAccess.get_sha256(get_script().resource_path),
 		"engine": version, "renderer": RenderingServer.get_current_rendering_method(),
 		"adapter": RenderingServer.get_video_adapter_name(), "display_server": DisplayServer.get_name(),
@@ -556,7 +582,7 @@ func _run() -> void:
 		"stage": "kart_stage.gd lights; plain diagnostic floor and opaque background; no vehicle material overrides",
 		"source_files": source_files, "designs": designs, "captures": captures,
 		"feedback_captures": feedback_captures, "feedback_capture_count": feedback_captures.size(),
-		"feedback_scope": "14 Meshy designs at three actual LODs; identical rear and side views with production brake amount 0 and 1. Frozen animation; no input-routing or device-performance claim.",
+		"feedback_scope": "All 24 designs (14 prepared Meshy and 10 authored-only) at three actual LODs; identical rear and side views with production brake amount 0 and 1. Frozen animation; no input-routing or device-performance claim.",
 		"background_frames": backgrounds, "capture_count": captures.size(),
 	}
 	var output: FileAccess = FileAccess.open(output_dir.path_join("fleet-capture.json"), FileAccess.WRITE)

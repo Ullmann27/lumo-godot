@@ -74,4 +74,3 @@ jobs:
             capture.log
             artifacts/sonnenhafen-flight/
           retention-days: 30
-

@@ -1,0 +1,252 @@
+diff --git a/tools/lumo_kart_art/review/build_driver_clearance_fleet.py b/tools/lumo_kart_art/review/build_driver_clearance_fleet.py
+index 7a0185b1c..0065cec89 100644
+--- a/tools/lumo_kart_art/review/build_driver_clearance_fleet.py
++++ b/tools/lumo_kart_art/review/build_driver_clearance_fleet.py
+@@ -20,7 +20,8 @@ import numpy as np
+ from mathutils import Matrix, Vector
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+-from build_tail_passage import build_mesh, captured_transform, node_transforms, tangents, INNER_MATERIAL
++from build_tail_passage import (build_mesh, build_authored_components, captured_transform,
++                                node_transforms, tangents, INNER_MATERIAL)
+ from gltf_mesh_geometry import StaticGLB
+ from meshy_surface_clearance import build_surface, SCHEMA as SURFACE_RECIPE
+ 
+@@ -181,14 +182,14 @@ def fleet_family(root, output_root, design, spec, spec_sha):
+         # Millimetre-scale lip bevels are retained in the close/showroom view.
+         # They are below a pixel at distance and needlessly multiply far-LOD faces.
+         bevel = 0.002 if node["name"] in ("LOD0", "ShowroomDetail") else 0.0
+-        replacements[node["mesh"]], facts = build_mesh(asset, node["mesh"], transforms[node_index],
+-            scoped_spec(spec, design), False, solid_rim_bevel_m=bevel)
++        replacements[node["mesh"]], facts = build_authored_components(asset, node["mesh"], transforms[node_index],
++            scoped_spec(spec, design), solid_rim_bevel_m=bevel)
+         facts["node"] = node["name"]
+         report.append(facts)
+     if {row["node"] for row in report} != {"LOD0", "LOD1", "LOD2", "ShowroomDetail"}:
+         raise ValueError("Incomplete authored fleet geometry")
+     return emit(asset, output, replacements, INNER_MATERIAL,
+-                revision(spec, spec_sha, asset, -1, "indexed solid difference; close lip only"), report)
++                revision(spec, spec_sha, asset, -1, "independent closed solids and bounded original open panels"), report)
+ 
+ 
+ def meshy_family(root, output_root, design, spec, spec_sha, lod_entry, levels=(0, 1, 2)):
+diff --git a/tools/lumo_kart_art/review/build_tail_passage.py b/tools/lumo_kart_art/review/build_tail_passage.py
+index 2579edfc3..671bdd99c 100644
+--- a/tools/lumo_kart_art/review/build_tail_passage.py
++++ b/tools/lumo_kart_art/review/build_tail_passage.py
+@@ -8,7 +8,7 @@ The clearance envelope is versioned beside the assets with its capture provenanc
+ """
+ 
+ import argparse
+-from collections import defaultdict
++from collections import Counter, defaultdict
+ import hashlib
+ import json
+ import math
+@@ -551,6 +551,206 @@ def build_mesh(asset, mesh_index, transform, spec, thin_panel,
+     return result, report
+ 
+ 
++def authored_components(asset, mesh_index):
++    """Separate authored solids from open panels without joining touching shells.
++
++    A far LOD can contain genuine, single-sided grille panels alongside closed
++    body parts. Feeding that mixture to a solid Boolean with self-intersection
++    handling corrupts otherwise valid shells. UV/render seams are welded only
++    for this topology classification; delivered attributes stay independent.
++    """
++    primitives = asset.document["meshes"][mesh_index]["primitives"]
++    positions, faces, references, unique = [], [], [], {}
++    for primitive_index, primitive in enumerate(primitives):
++        if primitive.get("mode", 4) != 4:
++            raise ValueError("Authored component is not a triangle primitive")
++        points = asset.array(primitive["attributes"]["POSITION"])
++        if not np.isfinite(points).all():
++            raise ValueError("Non-finite authored component position")
++        welded = []
++        for point in points:
++            key = tuple(float(value) for value in np.asarray(point, dtype="<f4"))
++            if key not in unique:
++                unique[key] = len(positions)
++                positions.append(key)
++            welded.append(unique[key])
++        indices = asset.array(primitive["indices"]).reshape(-1, 3).astype(int)
++        for face_index, face in enumerate(indices):
++            if np.any(face < 0) or np.any(face >= len(points)):
++                raise ValueError("Out-of-range authored component index")
++            ids = tuple(welded[index] for index in face)
++            triangle = np.asarray([positions[index] for index in ids])
++            area = np.linalg.norm(np.cross(triangle[1] - triangle[0], triangle[2] - triangle[0])) * 0.5
++            if len(set(ids)) != 3 or area <= 1e-14:
++                raise ValueError("Degenerate authored component triangle")
++            faces.append(ids)
++            references.append((primitive_index, face_index))
++    parent = list(range(len(faces)))
++
++    def root(index):
++        while parent[index] != index:
++            parent[index] = parent[parent[index]]
++            index = parent[index]
++        return index
++
++    edges = defaultdict(list)
++    for index, face in enumerate(faces):
++        for a, b in zip(face, face[1:] + face[:1]):
++            edges[tuple(sorted((a, b)))].append(index)
++    for linked in edges.values():
++        if len(linked) == 2:
++            parent[root(linked[1])] = root(linked[0])
++    groups = defaultdict(list)
++    for index in range(len(faces)):
++        groups[root(index)].append(index)
++    boundaries = defaultdict(list)
++    for edge, linked in edges.items():
++        counts = Counter(root(index) for index in linked)
++        for group, count in counts.items():
++            if count == 2:
++                continue
++            if count != 1 or len(linked) != 1:
++                raise ValueError("Authored source has a non-manifold component junction")
++            boundaries[group].append(edge)
++    result = []
++    for group, indices in sorted(groups.items(), key=lambda item: min(item[1])):
++        boundary = boundaries[group]
++        if boundary:
++            degrees = Counter(vertex for edge in boundary for vertex in edge)
++            if any(count != 2 for count in degrees.values()):
++                raise ValueError("Authored open panel has a branched boundary")
++        result.append({"references": [references[index] for index in indices],
++                       "source_triangles": len(indices), "closed": not boundary,
++                       "boundary_edges": len(boundary)})
++    if not result:
++        raise ValueError("Authored source has no nondegenerate components")
++    return result
++
++
++class _AuthoredMeshSubset:
++    """An immutable accessor view over exactly one original component."""
++
++    def __init__(self, source, mesh_index, references):
++        self.document = {"materials": source.document.get("materials", []),
++                         "meshes": [{"primitives": []}]}
++        self.arrays = []
++        selected = defaultdict(list)
++        for primitive, face in references:
++            selected[primitive].append(face)
++        for primitive_index, face_indices in sorted(selected.items()):
++            original = source.document["meshes"][mesh_index]["primitives"][primitive_index]
++            indices = source.array(original["indices"]).reshape(-1, 3).astype(int)[face_indices]
++            used, inverse = np.unique(indices.reshape(-1), return_inverse=True)
++            attributes = {}
++            for name, accessor in original["attributes"].items():
++                attributes[name] = len(self.arrays)
++                self.arrays.append(source.array(accessor, normalized=name != "POSITION")[used])
++            index_accessor = len(self.arrays)
++            self.arrays.append(inverse.astype("<u4"))
++            self.document["meshes"][0]["primitives"].append(
++                {**original, "attributes": attributes, "indices": index_accessor})
++
++    def array(self, accessor, normalized=False):
++        return self.arrays[accessor]
++
++
++def build_authored_components(asset, mesh_index, transform, spec, solid_rim_bevel_m=0.002):
++    """Cut closed parts independently and close original open panels inward.
++
++    This is candidate authoring, not production registration. The unchanged
++    source, the 4-mm bounded inner-panel recipe and every component's strict
++    closure checks are recorded. An open input never enters a solid Boolean.
++    """
++    components = authored_components(asset, mesh_index)
++    groups, reports = {}, []
++    original_positions = []
++    for component_index, component in enumerate(components):
++        subset = _AuthoredMeshSubset(asset, mesh_index, component["references"])
++        component_positions = []
++        for primitive in subset.document["meshes"][0]["primitives"]:
++            component_positions.extend(subset.array(primitive["attributes"]["POSITION"]))
++        original_positions.extend(component_positions)
++        points = np.asarray([tuple(transform @ Vector(point)) for point in component_positions])
++        containing_volume = None
++        for volume_index, volume in enumerate(spec.get("volumes", [spec])):
++            planes = np.asarray(volume["planes"])
++            if np.all(points @ planes[:, :3].T - planes[:, 3] <= 0.0):
++                containing_volume = volume_index
++                break
++        if containing_volume is not None:
++            # A convex cutter containing every original vertex contains every
++            # triangle and the whole solid. Its empty difference is expected,
++            # and this proof prevents unexplained deletion of a source part.
++            reports.append({"component": component_index, "source_closed": component["closed"],
++                            "source_boundary_edges": component["boundary_edges"],
++                            "source_triangles": component["source_triangles"], "output_triangles": 0,
++                            "fully_containing_clearance_volume": containing_volume,
++                            "method": "complete source component inside one convex clearance volume"})
++            continue
++        try:
++            parts, report = build_mesh(subset, 0, transform, spec, not component["closed"],
++                solid_rim_bevel_m=solid_rim_bevel_m if component["closed"] else 0.0,
++                bounds_tolerance_m=0.0041 if not component["closed"] else None)
++        except ValueError as error:
++            raise ValueError("Authored component %d (%s): %s" %
++                             (component_index, "solid" if component["closed"] else "open panel", error)) from error
++        report.update({"component": component_index, "source_closed": component["closed"],
++                       "source_boundary_edges": component["boundary_edges"],
++                       "bounded_inner_panel_thickness_m": 0.0 if component["closed"] else 0.004})
++        reports.append(report)
++        for part in parts:
++            key = (part["material"], tuple(sorted(part["attributes"])))
++            if key not in groups:
++                groups[key] = {"material": part["material"],
++                               "attributes": {name: [] for name in part["attributes"]},
++                               "indices": [], "vertices": 0}
++            group = groups[key]
++            group["indices"].extend(int(index) + group["vertices"] for index in part["indices"])
++            for name, values in part["attributes"].items():
++                group["attributes"][name].append(values)
++            group["vertices"] += len(part["attributes"]["POSITION"])
++    if not groups:
++        raise ValueError("Clearance would remove the complete authored hull")
++    output = [{"material": group["material"], "indices": group["indices"],
++               "attributes": {name: np.concatenate(values) for name, values in group["attributes"].items()}}
++              for _, group in sorted(groups.items())]
++    original = np.asarray(original_positions)
++    generated = np.concatenate([part["attributes"]["POSITION"] for part in output])
++    bound_changes = np.maximum(np.abs(original.min(axis=0) - generated.min(axis=0)),
++                               np.abs(original.max(axis=0) - generated.max(axis=0)))
++    vehicle_changes = np.abs(np.asarray(transform.to_3x3())) @ bound_changes
++    original_vehicle = np.asarray([tuple(transform @ Vector(point)) for point in original])
++    generated_vehicle = np.asarray([tuple(transform @ Vector(point)) for point in generated])
++    original_low, original_high = original_vehicle.min(axis=0), original_vehicle.max(axis=0)
++    generated_low, generated_high = generated_vehicle.min(axis=0), generated_vehicle.max(axis=0)
++    expansion = np.maximum(original_low - generated_low, generated_high - original_high)
++    if expansion.max() > 2e-6:
++        raise ValueError("Component authoring expanded the original outer fit bounds: %s" % expansion.tolist())
++    # Removing a seat top actually intersecting the measured driver can shrink
++    # that axis. Do not substitute a looser centimetre tolerance: prove every
++    # removed extent came from the measured clearance, and protect all other
++    # original vertices. The runtime retains the original authored transform.
++    inside_clearance = np.zeros(len(original_vehicle), dtype=bool)
++    for volume in spec.get("volumes", [spec]):
++        planes = np.asarray(volume["planes"])
++        inside_clearance |= np.all(original_vehicle @ planes[:, :3].T - planes[:, 3] <= EPSILON, axis=1)
++    outside_generated_bounds = np.any((original_vehicle < generated_low - 2e-6)
++                                      | (original_vehicle > generated_high + 2e-6), axis=1)
++    if np.any(outside_generated_bounds & ~inside_clearance):
++        raise ValueError("Component authoring removed original bounds outside the measured clearance")
++    return output, {"mesh": mesh_index, "source_triangles": sum(row["source_triangles"] for row in components),
++                    "output_triangles": sum(len(part["indices"]) // 3 for part in output),
++                    "source_closed_components": sum(row["closed"] for row in components),
++                    "source_open_panels": sum(not row["closed"] for row in components),
++                    "vehicle_bounds_axis_change_m": vehicle_changes.tolist(),
++                    "maximum_unaffected_outer_fit_change_m": 2e-6,
++                    "removed_extent_vertices_inside_measured_clearance": int(outside_generated_bounds.sum()),
++                    "original_vehicle_bounds": [original_low.tolist(), original_high.tolist()],
++                    "generated_vehicle_bounds": [generated_low.tolist(), generated_high.tolist()],
++                    "components": reports,
++                    "method": "independent original solids; bounded original open-panel inner wall"}
++
++
+ def build_asset(source_root, output_root, design, category, spec, spec_sha):
+     if "platform_volumes" in spec:
+         tail = {key: spec[key] for key in ("vertices", "faces", "planes")}

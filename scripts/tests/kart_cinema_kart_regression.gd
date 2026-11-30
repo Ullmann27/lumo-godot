@@ -19,8 +19,10 @@ func _check_imported_material_binding(
 	assert(bool(mesh.get_meta("meshy_visual_only", false)), "Only installed Meshy shells use the paint adapter")
 	var source: StandardMaterial3D = production.meshy_close_mesh.mesh.surface_get_material(surface) as StandardMaterial3D
 	assert(source != null, "Every Meshy detail level binds the original material")
+	assert(production._owned_meshy_materials.has(active), "Every Meshy LOD retains its vehicle-owned material until child teardown")
 	if active is ShaderMaterial:
 		var finish := active as ShaderMaterial
+		assert(MESHY_FINISH._supports_finish(source), "Rich authored PBR must remain outside the albedo-only adapter")
 		assert(finish.shader == MESHY_FINISH.PAINT_SHADER, "Only the exact Meshy paint shader may replace an eligible shell finish")
 		assert(source.albedo_texture != null, "The Meshy paint shader retains a real original atlas")
 		assert(source.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED and source.albedo_color.a >= 1.0)
@@ -57,36 +59,8 @@ func _check_imported_finish(kart: LumoRaceKart) -> void:
 			for surface in range(meshes[index].mesh.get_surface_count()):
 				var active := meshes[index].get_active_material(surface)
 				_check_imported_material_binding(kart.production_vehicle, meshes[index], surface, active)
-				if active is ShaderMaterial:
-					# Prepared LODs deliberately share the original close-shell material.
-					var source: StandardMaterial3D = kart.production_vehicle.meshy_close_mesh.mesh.surface_get_material(surface)
-					_check_meshy_source_contract(source, active as ShaderMaterial)
 				assert(active == originals[index][surface], "Quality cannot replace authored material resources")
 	assert(meshes.size() >= 30, "All three imported LODs retain their material families")
-
-
-## Only the deliberately narrow Meshy paint adapter may replace an imported
-## material. Its source texture, coordinates and PBR operands remain exact.
-func _check_meshy_source_contract(source: StandardMaterial3D, active: ShaderMaterial) -> void:
-	assert(active.shader == MESHY_FINISH.PAINT_SHADER,
-		"Imported surfaces may use only the explicitly supported Meshy shader")
-	assert(source != null, "Meshy finish retains its real imported source material")
-	assert(MESHY_FINISH._supports_finish(source),
-		"Rich authored PBR must not be converted to the albedo-only paint adapter")
-	assert(active.get_shader_parameter("original_albedo") == source.albedo_texture,
-		"Meshy finish retains the actual original albedo texture")
-	var factor: Color = active.get_shader_parameter("original_albedo_factor")
-	var scale: Vector3 = active.get_shader_parameter("source_uv_scale")
-	var offset: Vector3 = active.get_shader_parameter("source_uv_offset")
-	assert(factor.is_equal_approx(source.albedo_color), "Imported albedo factor is preserved")
-	assert(scale.is_equal_approx(source.uv1_scale), "Imported UV scale is preserved")
-	assert(offset.is_equal_approx(source.uv1_offset), "Imported UV offset is preserved")
-	assert(is_equal_approx(float(active.get_shader_parameter("factory_roughness")), source.roughness),
-		"Imported roughness remains the paint shader source operand")
-	assert(is_equal_approx(float(active.get_shader_parameter("factory_metallic")), source.metallic),
-		"Imported metallic remains the paint shader source operand")
-	assert(is_equal_approx(float(active.get_shader_parameter("factory_specular")), source.metallic_specular),
-		"Imported specular remains the paint shader source operand")
 
 func _run() -> void:
 	for identity in FLEET.ids():
@@ -146,4 +120,3 @@ func _run() -> void:
 	PRODUCTION.fallback_only = false
 	print("[KartCinemaKart] PASS: live coachwork finish, high/mobile switches, unchanged pigments/mesh/brakes and workshop rebuild")
 	quit(0)
-

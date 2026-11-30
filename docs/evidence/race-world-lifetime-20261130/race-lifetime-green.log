@@ -1,0 +1,31 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[KartRaceLifetime] SAMPLE {"label":"before_game","node_count":23,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":115482624,"VmRSS_bytes":115482624,"available":true},"resource_count":36,"static_memory_bytes":26803525,"static_memory_peak_bytes":37913412,"wall_ticks_usec":235283}
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Perf] quality_profile:low
+[Kart] race_world_ready: apex_lagune mode=race
+[KartRaceLifetime] SAMPLE {"label":"initial_world_settled","node_count":3145,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":657825792,"VmRSS_bytes":657825792,"available":true},"resource_count":1778,"static_memory_bytes":432438722,"static_memory_peak_bytes":478788456,"wall_ticks_usec":6763676}
+[KartRaceLifetime] SAMPLE {"label":"restart:before","node_count":3145,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":657825792,"VmRSS_bytes":657825792,"available":true},"resource_count":1778,"static_memory_bytes":432441234,"static_memory_peak_bytes":478788456,"wall_ticks_usec":6763882}
+[KartRaceLifetime] SAMPLE {"label":"restart:new_root_entry","node_count":104,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":657825792,"VmRSS_bytes":657825792,"available":true},"resource_count":1777,"static_memory_bytes":389042575,"static_memory_peak_bytes":478788456,"wall_ticks_usec":6780129}
+[Kart] race_world_ready: apex_lagune mode=race
+[KartRaceLifetime] SAMPLE {"label":"restart:returned","node_count":3145,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":657825792,"VmRSS_bytes":657825792,"available":true},"resource_count":1778,"static_memory_bytes":431232810,"static_memory_peak_bytes":478788456,"wall_ticks_usec":8151939}
+[KartRaceLifetime] SAMPLE {"label":"restart:frame_1","node_count":3145,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":657825792,"VmRSS_bytes":657825792,"available":true},"resource_count":1778,"static_memory_bytes":432468186,"static_memory_peak_bytes":478788456,"wall_ticks_usec":8214900}
+[KartRaceLifetime] SAMPLE {"label":"restart:frame_2","node_count":3145,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":657825792,"VmRSS_bytes":657825792,"available":true},"resource_count":1778,"static_memory_bytes":432471422,"static_memory_peak_bytes":478788456,"wall_ticks_usec":8216160}
+[KartRaceLifetime] SAMPLE {"label":"graphics:before","node_count":3162,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":657829888,"VmRSS_bytes":657829888,"available":true},"resource_count":1778,"static_memory_bytes":433445978,"static_memory_peak_bytes":478788456,"wall_ticks_usec":8234017}
+[Perf] quality_profile:medium
+[KartRaceLifetime] SAMPLE {"label":"graphics:new_root_entry","node_count":121,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":657829888,"VmRSS_bytes":657829888,"available":true},"resource_count":1777,"static_memory_bytes":390052215,"static_memory_peak_bytes":478788456,"wall_ticks_usec":8256255}
+[KartRaceLifetime] SAMPLE {"label":"graphics:returned","node_count":3398,"orphan_node_count":17,"process_memory":{"VmHWM_bytes":657850368,"VmRSS_bytes":657850368,"available":true},"resource_count":1887,"static_memory_bytes":455019770,"static_memory_peak_bytes":478788456,"wall_ticks_usec":9796898}
+[KartRaceLifetime] SAMPLE {"label":"graphics:frame_1","node_count":3398,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":657850368,"VmRSS_bytes":657850368,"available":true},"resource_count":1887,"static_memory_bytes":455895010,"static_memory_peak_bytes":478788456,"wall_ticks_usec":9870618}
+[KartRaceLifetime] SAMPLE {"label":"graphics:frame_2","node_count":3398,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":657850368,"VmRSS_bytes":657850368,"available":true},"resource_count":1887,"static_memory_bytes":455898378,"static_memory_peak_bytes":478788456,"wall_ticks_usec":9871294}
+[KartRaceLifetime] SAMPLE {"label":"after_game_release","node_count":23,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":657854464,"VmRSS_bytes":657854464,"available":true},"resource_count":1882,"static_memory_bytes":407624447,"static_memory_peak_bytes":478788456,"wall_ticks_usec":9903590}
+[KartRaceLifetime] PASS 46 checks; no leak or device-performance claim

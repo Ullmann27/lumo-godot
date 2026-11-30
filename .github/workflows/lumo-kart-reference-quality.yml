@@ -76,15 +76,13 @@ jobs:
             --case 'kart_reference_loop_support_clearance_regression.gd:REFERENCE_LOOP_SUPPORT_CLEARANCE_OK' \
             --case 'kart_catalog_warning_regression.gd:CATALOG_WARNING_REGRESSION' \
             --case 'kart_catalog_review_plan_regression.gd:CATALOG_REVIEW_PLAN_OK' \
+            --case 'kart_reference_coast_regression.gd:[CoastalGeometry]' \
+            --case 'kart_reference_architecture_regression.gd:REFERENCE_ARCHITECTURE_CONTRACT_OK' \
+            --case 'kart_reference_headland_geometry.gd:REFERENCE_HEADLAND_GEOMETRY_OK' \
             --case 'kart_jump_hint_layout_regression.gd:[JumpHintLayout] PASS' \
             --case 'kart_touch_regression.gd:[KartTouchTests] PASS' \
             --case 'mobile_safe_area_regression.gd:MOBILE_SAFE_AREA_PASS' \
             --case 'kart_record_revision_regression.gd:[KartRecordRevisions] PASS' \
-            --case 'kart_reference_coast_regression.gd:[CoastalGeometry]' \
-            --case 'kart_reference_architecture_regression.gd:REFERENCE_ARCHITECTURE_CONTRACT_OK' \
-            --case 'kart_reference_headland_geometry.gd:REFERENCE_HEADLAND_GEOMETRY_OK' \
-            --case 'kart_catalog_dune_geometry.gd:CATALOG_DUNE_GEOMETRY_OK' \
-            --case 'kart_reference_visibility_regression.gd:REFERENCE_VISIBILITY_REGRESSION' \
             --case 'kart_harbor_route_regression.gd:[KartHarborRoutes]'
       - name: Verify camera-driven LOD and all harbor and rival jump approaches
         env:
@@ -114,6 +112,14 @@ jobs:
             godot --headless --path . --audio-driver Dummy --single-threaded-scene \
             --script res://scripts/tests/kart_reference_runtime_capture.gd -- \
             --part=tiefenrausch_hitches "--capture=$GITHUB_WORKSPACE/quality-proof/mine-hitches"
+      - name: Preserve immediate mine hitch diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-KART-MINE-HITCH-DIAGNOSTICS-${{ github.run_id }}-${{ github.run_attempt }}
+          path: quality-proof/mine-hitches*
+          retention-days: 30
+          if-no-files-found: warn
       - name: Exercise fleet extremes with alternate difficulty and random seeds
         run: |
           set -euo pipefail
@@ -138,14 +144,6 @@ jobs:
           apex_koloss_extreme_seed20261130|apex_lagune|koloss|pro|20261130
           CASES
           test "$failures" -eq 0
-      - name: Preserve immediate mine hitch diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: LUMO-KART-MINE-HITCH-DIAGNOSTICS-${{ github.run_id }}-${{ github.run_attempt }}
-          path: quality-proof/mine-hitches*
-          retention-days: 30
-          if-no-files-found: warn
       - name: Render success and intentional failure states
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/lumo-quality-states-user

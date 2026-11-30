@@ -1,0 +1,99 @@
+{
+  "schema": "game.build-environment/v1",
+  "observed_at": "2026-11-30T08:47:54.577688+00:00",
+  "environment": "local-or-other-runner",
+  "system": "Linux",
+  "machine": "x86_64",
+  "cpu_count": 9,
+  "storage_locations": {
+    "tools": {
+      "requested_path": "/run/lumo-candidate-preflight-20261130/tools",
+      "resolved_path": "/run/lumo-candidate-preflight-20261130/tools",
+      "observed_existing_path": "/run",
+      "device": "40",
+      "filesystem_type": "tmpfs",
+      "mountpoint": "/run",
+      "ram_backed": true,
+      "total_bytes": 5225713664,
+      "used_bytes": 0,
+      "free_bytes": 5225713664
+    },
+    "work": {
+      "requested_path": "/run/lumo-candidate-preflight-20261130/work",
+      "resolved_path": "/run/lumo-candidate-preflight-20261130/work",
+      "observed_existing_path": "/run",
+      "device": "40",
+      "filesystem_type": "tmpfs",
+      "mountpoint": "/run",
+      "ram_backed": true,
+      "total_bytes": 5225713664,
+      "used_bytes": 0,
+      "free_bytes": 5225713664
+    },
+    "output": {
+      "requested_path": "/run/lumo-candidate-preflight-20261130/output",
+      "resolved_path": "/run/lumo-candidate-preflight-20261130/output",
+      "observed_existing_path": "/run",
+      "device": "40",
+      "filesystem_type": "tmpfs",
+      "mountpoint": "/run",
+      "ram_backed": true,
+      "total_bytes": 5225713664,
+      "used_bytes": 0,
+      "free_bytes": 5225713664
+    }
+  },
+  "filesystems": [
+    {
+      "device": "40",
+      "free_bytes": 5225713664,
+      "filesystem_type": "tmpfs",
+      "ram_backed": true,
+      "roles": [
+        "tools",
+        "work",
+        "output"
+      ],
+      "required_growth_bytes": 3221225472
+    }
+  ],
+  "memory": {
+    "host_total_bytes": 10451427328,
+    "host_available_bytes": 9368248320,
+    "cgroup_limit_bytes": null,
+    "cgroup_current_bytes": null,
+    "effective_available_bytes": 9368248320
+  },
+  "ram_backed_reserved_growth_bytes": 3221225472,
+  "ram_storage_note": "RAM-backed filesystem growth consumes available memory during the build; the selected budget is not a measured peak or preallocated space.",
+  "tools": {
+    "git": "/usr/local/bin/git",
+    "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "java": "/usr/bin/java",
+    "flutter": null,
+    "sdkmanager": null,
+    "apksigner": null,
+    "claude": null,
+    "render": null
+  },
+  "prepared_native_tools_present": false,
+  "role_budgets": {
+    "tools": 402653184,
+    "work": 2013265920,
+    "output": 805306368
+  },
+  "reservation": {
+    "disk_free_bytes": 3221225472,
+    "memory_available_bytes": 4294967296,
+    "meaning": "Conservative requested workspace budget, not a measured minimum or a guarantee that the complete build fits. APK toolchain capacity is checked by the existing LUMO host builder.",
+    "override": true,
+    "reason": "Native PCK-only reservation after an earlier successful export below the conservative default; this probe does not measure peak use.",
+    "default_disk_free_bytes": 8589934592,
+    "default_memory_available_bytes": 4294967296
+  },
+  "blockers": [],
+  "resource_preflight_passed": true,
+  "cloud_budget_verified": false,
+  "cost_scope": "This read-only probe cannot inspect subscriptions, remaining provider quotas or spending limits. No remote build is scheduled.",
+  "release_accepted": false
+}

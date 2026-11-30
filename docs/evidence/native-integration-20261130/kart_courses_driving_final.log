@@ -1,0 +1,92 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 55 ms
+[Kart] completed: mode=race track=sonnenhafen stars=3 place=1
+[KartCourseDriving] sonnenhafen: two laps, 69.22s, no resets, place1, seed 20261118
+[Kart] race_world_ready: zauberwald mode=race
+[KartDetail] zauberwald low {"facade":0,"life":8,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":16,"props":5468},"wear":8} 3 ms
+[Kart] completed: mode=race track=zauberwald stars=3 place=2
+[KartCourseDriving] zauberwald: two laps, 72.25s, no resets, place2, seed 20261118
+[Kart] race_world_ready: bergwelt mode=race
+[KartDetail] bergwelt low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":7,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+[Kart] completed: mode=race track=bergwelt stars=3 place=3
+[KartCourseDriving] bergwelt: two laps, 74.22s, no resets, place3, seed 20261118
+[Kart] race_world_ready: holo_city mode=race
+[KartDetail] holo_city low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 4 ms
+[Kart] completed: mode=race track=holo_city stars=3 place=2
+[KartCourseDriving] holo_city: two laps, 72.03s, no resets, place2, seed 20261118
+[Kart] race_world_ready: crystal_canyon mode=race
+[KartDetail] crystal_canyon low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+[Kart] completed: mode=race track=crystal_canyon stars=3 place=3
+[KartCourseDriving] crystal_canyon: two laps, 71.80s, no resets, place3, seed 20261118
+[Kart] race_world_ready: jungle_temple mode=race
+[KartDetail] jungle_temple low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 4 ms
+[Kart] completed: mode=race track=jungle_temple stars=3 place=2
+[KartCourseDriving] jungle_temple: two laps, 73.65s, no resets, place2, seed 20261118
+[Kart] race_world_ready: candy_cloud mode=race
+[KartDetail] candy_cloud low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 4 ms
+[Kart] completed: mode=race track=candy_cloud stars=3 place=2
+[KartCourseDriving] candy_cloud: two laps, 73.13s, no resets, place2, seed 20261118
+[Kart] race_world_ready: volcano_night mode=race
+[KartDetail] volcano_night low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":16,"props":15436},"wear":8} 4 ms
+[Kart] completed: mode=race track=volcano_night stars=3 place=2
+[KartCourseDriving] volcano_night: two laps, 73.32s, no resets, place2, seed 20261118
+[Kart] race_world_ready: winter_sprint mode=race
+[KartDetail] winter_sprint low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":18,"props":15436},"wear":9} 4 ms
+[Kart] completed: mode=race track=winter_sprint stars=3 place=1
+[KartCourseDriving] winter_sprint: two laps, 76.85s, no resets, place1, seed 20261118
+[Kart] race_world_ready: galaxy_ringway mode=race
+[KartDetail] galaxy_ringway low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 4 ms
+[Kart] completed: mode=race track=galaxy_ringway stars=3 place=2
+[KartCourseDriving] galaxy_ringway: two laps, 73.77s, no resets, place2, seed 20261118
+[Kart] race_world_ready: desert_drift mode=race
+[KartDetail] desert_drift low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 6 ms
+[Kart] completed: mode=race track=desert_drift stars=3 place=1
+[KartCourseDriving] desert_drift: two laps, 76.32s, no resets, place1, seed 20261118
+[Kart] race_world_ready: learning_lab mode=race
+[KartDetail] learning_lab low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 4 ms
+[Kart] completed: mode=race track=learning_lab stars=3 place=3
+[KartCourseDriving] learning_lab: two laps, 75.07s, no resets, place3, seed 20261118
+[Kart] race_world_ready: jungle_emerald_3600 mode=race
+[KartDetail] jungle_emerald_3600 low {"facade":0,"life":16,"light":0,"props":0,"scenery_skips":17,"stage":5,"triangles":{"banner":4,"decal":24,"props":10596},"wear":12} 5 ms
+[Kart] completed: mode=race track=jungle_emerald_3600 stars=3 place=1
+[KartCourseDriving] jungle_emerald_3600: two laps, 137.38s, no resets, place1, seed 20261118
+[Kart] race_world_ready: riesengarten_2400 mode=race
+[KartDetail] riesengarten_2400 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 4 ms
+[Kart] completed: mode=race track=riesengarten_2400 stars=3 place=1
+[KartCourseDriving] riesengarten_2400: two laps, 96.08s, no resets, place1, seed 20261118
+[Kart] race_world_ready: windwerk_3000 mode=race
+[KartDetail] windwerk_3000 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":28,"props":15436},"wear":14} 4 ms
+[Kart] completed: mode=race track=windwerk_3000 stars=3 place=2
+[KartCourseDriving] windwerk_3000: two laps, 118.17s, no resets, place2, seed 20261118
+[Kart] race_world_ready: vulkanexpress_3100 mode=race
+[KartDetail] vulkanexpress_3100 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15436},"wear":12} 4 ms
+[Kart] completed: mode=race track=vulkanexpress_3100 stars=3 place=2
+[KartCourseDriving] vulkanexpress_3100: two laps, 121.10s, no resets, place2, seed 20261118
+[Kart] race_world_ready: wolkensturm_3300 mode=race
+[KartDetail] wolkensturm_3300 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 4 ms
+[Kart] completed: mode=race track=wolkensturm_3300 stars=3 place=1
+[KartCourseDriving] wolkensturm_3300: two laps, 128.82s, no resets, place1, seed 20261118
+[Kart] race_world_ready: kristallflut_2800 mode=race
+[KartDetail] kristallflut_2800 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15436},"wear":12} 4 ms
+[Kart] completed: mode=race track=kristallflut_2800 stars=3 place=1
+[KartCourseDriving] kristallflut_2800: two laps, 111.25s, no resets, place1, seed 20261118
+[Kart] race_world_ready: apex_lagune mode=race
+[Kart] completed: mode=race track=apex_lagune stars=3 place=4
+[KartCourseDriving] apex_lagune: two laps, 152.03s, no resets, place4, seed 20261118
+[Kart] race_world_ready: tiefenrausch mode=race
+[Kart] completed: mode=race track=tiefenrausch stars=3 place=3
+[KartCourseDriving] tiefenrausch: two laps, 206.72s, no resets, place3, seed 20261118
+[KartCourseDriving] PASS: 20 selected courses completed through physical steering

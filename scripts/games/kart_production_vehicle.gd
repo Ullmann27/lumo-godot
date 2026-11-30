@@ -309,10 +309,6 @@ func _install_feedback_surfaces(
 	_apply_appearance(feedback, look, stock)
 	if _brake_finish == null:
 		return false
-	# Keep the off-state red channel below clipping and the active lamp red.
-	# This material belongs to this kart; imported sources and geometry stay intact.
-	_brake_finish.albedo_color = FEEDBACK_BRAKE_LENS
-	_brake_finish.emission = FEEDBACK_BRAKE_EMISSION
 	return true
 
 
@@ -620,6 +616,10 @@ func _apply_appearance(mesh: MeshInstance3D, look: Dictionary, stock: Dictionary
 			finish.emission = finish.albedo_color
 		elif material_name == "RearBrakeLens":
 			finish = original.duplicate() as StandardMaterial3D
+			# All 24 designs share this owner, including the ten authored-only bodies.
+			# Preserve red-channel headroom without mutating imported source materials.
+			finish.albedo_color = FEEDBACK_BRAKE_LENS
+			finish.emission = FEEDBACK_BRAKE_EMISSION
 			_brake_finish = finish
 		if finish != null:
 			_materials[key] = finish

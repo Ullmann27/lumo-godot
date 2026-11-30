@@ -65,3 +65,15 @@ Der abschließende Prüfer `tools/verify_dual_platform_provenance.py` und `ci/du
 Die aktuelle führende GitHub-Revision besitzt keine `.gitlab-ci.yml`. Der ergänzende Include liegt zur verlustfreien Einbindung in die bestehende GitLab-Buildkonfiguration bereit. Die bestehende GitLab-Konfiguration muss über den laufenden Rückführungs-/Integrationsprozess erhalten werden; hier wird keine allein grüne Ersatzpipeline erstellt. Bis der Include dort tatsächlich eingebunden und derselbe Git-Commit übertragen ist, besteht keine automatische GitLab-Ausführung dieses Vorabchecks.
 
 Die gespeicherten 24 lokalen Negativtests betreffen ausschließlich den zusätzlichen Quellenprüfer. Sie bescheinigen keine neue Spielprüfung oder APK. Ein fehlender Runner oder Providerzugriff bleibt als tatsächlicher Infrastrukturblocker offen.
+
+## Konsolidierter nativer Producer und separater GitLab-Ausführungscommit
+
+Der Integrationsstand ergänzt jetzt `.gitlab-ci.yml` mit dem vollständigen Include `.gitlab/ci/dual-native.yml`. Dieser führt 48 tatsächliche native Zellen und den PCK-Export/Boot als 49. Pflichtprüfung aus. Er ist keine Ersatzpipeline, die nur eine Quellenquittung erzeugt. Die bestehenden Migrationszweige samt ursprünglicher CI bleiben erhalten.
+
+Dieser neue Lauf verwendet die ausdrücklich geprüfte Transportart `fresh-canonical-checkout`: Der GitLab-Runner lädt nach dem abgeschlossenen erfolgreichen GitHub-Lauf exakt dessen kanonischen GitHub-Produktcommit in einen neuen Checkout. Produkt-SHA/Tree und GitLab-Ausführungs-SHA/Tree werden getrennt belegt. Daraus folgt keine Behauptung, beide Repositoryzweige hätten denselben SHA.
+
+Der oben beschriebene ergänzende `.gitlab/ci/dual-platform-provenance.yml`-Job setzt dagegen identische Repository-SHAs voraus. Er wird deshalb nicht blind in den abweichenden Bootstrap-Kontext eingebunden. Für eine zusätzliche Ausführung des Quellenwerkzeugs in diesem Kontext muss dessen Arbeitsverzeichnis der frische kanonische Produktcheckout sein und dessen erwartete Revision `LUMO_PRODUCT_COMMIT`, während `CI_COMMIT_SHA` weiterhin ausschließlich den Ausführungscommit benennt. Die Quellenquittung allein ersetzt weiterhin keine native Prüfung.
+
+Maßgeblich bleiben die gemeinsame Policy und `tools/verify_dual_platform_provenance.py`: Der neue Modus wird darin ausdrücklich freigeschaltet und prüft zusätzlich die originalen GitLab-Pipelinevariablen, den echten Ausführungscommit, den tatsächlichen Proof-Job, den vollständigen kanonischen GitHub-Dateibaum sowie sämtliche Ressourcen und installierten Buildabhängigkeiten. Bei Policies ohne diese ausdrückliche Transportart gilt unverändert der strengere identische Repository-SHA-Vertrag.
+
+Der abschließende native Handoff wird erst in einem dritten, separaten Workflow nach beiden erfolgreich abgeschlossenen Anbietern erzeugt. Details und Artefaktgrenzen stehen in `docs/DUAL_PLATFORM_STANDARD.md`.

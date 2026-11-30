@@ -1189,4 +1189,3 @@ func _run() -> void:
 	if failures.is_empty():
 		print("[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props")
 	quit(0 if failures.is_empty() else 1)
-

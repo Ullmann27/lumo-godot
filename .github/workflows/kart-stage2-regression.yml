@@ -499,6 +499,7 @@ jobs:
           ):
               with (snapshot / filename).open('wb') as diagnostic:
                   subprocess.run(['git', '--no-pager', *arguments], stdout=diagnostic, check=True)
+          subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--'], check=True)
           output = Path('exports/character-review')
           import_evidence = output / 'learning-actor-import'
           import_evidence.mkdir(parents=True, exist_ok=True)
@@ -683,4 +684,3 @@ jobs:
             exports/kart-loading/**
           if-no-files-found: warn
           retention-days: 14
-

@@ -58,3 +58,11 @@ dist/
 # Mitspieler-Tiere: .blend wird von tools/lumo_kart_art/drivers/build_animal_drivers.py
 # reproduzierbar erzeugt (je ~1,6 MB) und nicht versioniert.
 art/lumo_kart/blender/drivers/*.blend
+
+# Independent native CI outputs; no imported resource cache transport.
+/.native-ci/
+/.native-tools/
+/.native-cache/
+/native-proof/
+/dual-proof/
+/.dual-native/

@@ -539,12 +539,14 @@ func speed_measurement_report() -> Dictionary:
 		"normal_maximum_window": normal_maximum_window.duplicate(true),
 		"peak_maximum_window": peak_maximum_window.duplicate(true),
 		"raw_instantaneous_normal_candidate": raw_normal_candidate_maximum.duplicate(true),
-		"normal_excludes": "boost, catch-up/item/dive speed modifiers, contact, drift, braking, landing, flight, rescue; then 250ms settling",
+		"normal_excludes": "boost, catch-up/item/dive speed modifiers, contact, drift, braking, landing, authored ramps, flight, rescue; then 250ms settling",
 		"formula": "maximum complete 250ms sum of actual per-substep world path / actual summed simulation seconds; same method for peak and normal"}
 
 
 func telemetry() -> Dictionary:
 	return {"reference_mps": measured_normal_mps, "reference_samples": _reference_samples,
+		"normal_maximum_window": normal_maximum_window.duplicate(true),
+		"measurement": speed_measurement_report(),
 		"peak_measured_mps": measured_peak_mps, "peak_measured_ratio": measured_peak_ratio,
 		"events": evidence.duplicate(true)}
 

@@ -1,0 +1,96 @@
+name: Additional current-source native acceptance
+jobs:
+  native:
+    timeout-minutes: 60
+    steps:
+      - name: Complete source, Python and existing native regression suite
+        run: |
+          set -euo pipefail
+          mkdir -p dual-extra
+          python3 tools/validate_project.py | tee dual-extra/source-validation.log
+          python3 -m unittest discover -s tools/tests -v > dual-extra/python-tests.log 2>&1
+          python3 -m unittest discover -s ci/dual_native -p test_contract.py -v > dual-extra/producer-contract-tests.log 2>&1
+          bash tools/validate_project.sh > dual-extra/native-tests.log 2>&1
+      - name: Verify all 24 actual brake and neon designs at every detail level
+        run: |
+          set -euo pipefail
+          python3 tools/run_godot_probe.py --timeout 600 \
+            --required '[FleetFeedback] PASS designs=24 lods=3 variants=2 assertions=' \
+            --log dual-extra/fleet-feedback.log -- \
+            godot --headless --single-threaded-scene --path . \
+            --script res://scripts/tests/kart_fleet_feedback_regression.gd -- \
+            "--output-dir=$GITHUB_WORKSPACE/dual-extra"
+      - name: Verify real saved garage, race, profile and sampled-engine continuity
+        run: |
+          set -euo pipefail
+          python3 tools/run_godot_probe.py --timeout 600 --required '[KartContinuity] PASS' \
+            --log dual-extra/vehicle-continuity.log -- \
+            godot --headless --single-threaded-scene --path . --audio-driver Dummy \
+            --script res://scripts/tests/kart_vehicle_persistence_audio_regression.gd
+      - name: Verify durable profile lifetime and retain actual check results
+        run: |
+          set -euo pipefail
+          python3 tools/run_godot_probe.py --timeout 300 --required '[ProgressProfileLifetime] checks=' \
+            --log dual-extra/profile-lifetime.log -- \
+            godot --headless --single-threaded-scene --path . --audio-driver Dummy \
+            --script res://scripts/tests/progress_profile_lifetime_regression.gd -- \
+            "--output=$GITHUB_WORKSPACE/dual-extra/profile-lifetime.json"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          value = json.loads(Path('dual-extra/profile-lifetime.json').read_text())
+          assert value['failure_count'] == 0 and value['checks'], value
+          PY
+      - name: Verify current Sonnenhafen, Sternenstadt, Waldheim and shared support
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          cases = [
+              ('lumo_world_sonnenhafen_mission_regression', '[SonnenhafenMissions] PASS'),
+              ('lumo_world_sonnenhafen_npc_regression', '[SonnenhafenNpc] PASS'),
+              ('lumo_world_sonnenhafen_save_regression', '[SonnenhafenSaves] PASS'),
+              ('lumo_world_sternenstadt_regression', '[SternenstadtRegression] PASS'),
+              ('lumo_world_waldheim_regression', '[WaldheimRegression] PASS'),
+              ('lumo_world_support_integration_regression', '[WorldSupport] PASS'),
+          ]
+          failed = []
+          for name, marker in cases:
+              env = dict(os.environ, XDG_DATA_HOME=str(Path(os.environ['RUNNER_TEMP']) / name))
+              code = subprocess.call(['python3', 'tools/run_godot_probe.py', '--timeout', '360', '--required', marker,
+                                      '--log', f'dual-extra/{name}.log', '--', 'godot', '--headless', '--single-threaded-scene',
+                                      '--audio-driver', 'Dummy', '--path', '.', '--script', f'res://scripts/tests/{name}.gd'], env=env)
+              if code:
+                  failed.append(name)
+          if failed:
+              raise SystemExit('World module failures: ' + ', '.join(failed))
+          PY
+      - name: Verify race-world ownership during a live profile replacement
+        run: |
+          set -euo pipefail
+          python3 tools/run_godot_probe.py --timeout 180 --required '[KartRaceLifetime] PASS' \
+            --log dual-extra/race-world-lifetime.log -- \
+            godot --headless --single-threaded-scene --path . --audio-driver Dummy \
+            --script res://scripts/tests/kart_race_world_lifetime_regression.gd -- \
+            --graphics-profile=low --replacement-profile=medium \
+            "--output=$GITHUB_WORKSPACE/dual-extra/race-world-lifetime.json"
+      - name: Decode the actual introduction into four real rendered frames
+        run: |
+          set -euo pipefail
+          python3 tools/run_godot_probe.py --timeout 600 --required '[KartIntro] PASS' \
+            --log dual-extra/intro.log -- \
+            xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy \
+            --rendering-method gl_compatibility --single-threaded-scene \
+            --script res://scripts/tests/kart_intro_regression.gd -- \
+            "$GITHUB_WORKSPACE/dual-extra/intro-contact.png"
+          test -s dual-extra/intro-contact.png
+          test "$(grep -cF '[KartIntro] Dekodiertes Filmbild' dual-extra/intro.log)" -eq 4
+      - name: Retain all additional integration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-additional-integration
+          path: dual-extra/
+          if-no-files-found: error

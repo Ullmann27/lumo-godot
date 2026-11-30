@@ -1,0 +1,13 @@
+# Preparation only: approving the first sync starts a metered build. Check the
+# actual included quota and zero-spend limit before approval. No existing LUMO
+# proxy, paid relay, database, disk, worker or Workflow is adopted or changed.
+previews:
+  generation: 'off'
+services:
+  - type: web
+    name: lumo-native-test-candidate
+    runtime: static
+    repo: https://github.com/Ullmann27/lumo-godot
+    autoDeployTrigger: 'off'
+    buildCommand: bash tools/cloud/render_build.sh
+    staticPublishPath: dist/lumo-native-candidate

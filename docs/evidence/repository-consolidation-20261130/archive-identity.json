@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-30",
+  "source": "Successful GitLab create-branch responses; archive commit identities checked against complete baseline branch enumeration.",
+  "repositories_deleted": false,
+  "existing_refs_overwritten": false,
+  "records": [
+    {
+      "original_branch": "migration/lumo-brake-material-candidate-20261130",
+      "original_commit": "3159f32b18d34bdcd0d54a2b79d20b8130005993",
+      "archive_branch": "archive/20261130/lumo-brake-material-candidate-20261130",
+      "archive_commit": "3159f32b18d34bdcd0d54a2b79d20b8130005993",
+      "archive_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot/-/tree/archive/20261130/lumo-brake-material-candidate-20261130",
+      "project_id": 88341388
+    },
+    {
+      "original_branch": "migration/lumo-feedback-binding-diagnosis-20261130",
+      "original_commit": "66f715dd6065271b00968922977615455d9db57a",
+      "archive_branch": "archive/20261130/lumo-feedback-binding-diagnosis-20261130",
+      "archive_commit": "66f715dd6065271b00968922977615455d9db57a",
+      "archive_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot/-/tree/archive/20261130/lumo-feedback-binding-diagnosis-20261130",
+      "project_id": 88341388
+    },
+    {
+      "original_branch": "migration/lumo-fleet-artifact-recovery-20261130",
+      "original_commit": "f7cfad20f4b24429f87b26f9b8fd42c43fc95b40",
+      "archive_branch": "archive/20261130/lumo-fleet-artifact-recovery-20261130",
+      "archive_commit": "f7cfad20f4b24429f87b26f9b8fd42c43fc95b40",
+      "archive_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot/-/tree/archive/20261130/lumo-fleet-artifact-recovery-20261130",
+      "project_id": 88341388
+    },
+    {
+      "original_branch": "migration/lumo-gitlab-fleet-bootstrap-20261130",
+      "original_commit": "1c0da7b0e49f30a439105ea3b8ec3a06fe4a698b",
+      "archive_branch": "archive/20261130/lumo-gitlab-fleet-bootstrap-20261130",
+      "archive_commit": "1c0da7b0e49f30a439105ea3b8ec3a06fe4a698b",
+      "archive_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot/-/tree/archive/20261130/lumo-gitlab-fleet-bootstrap-20261130",
+      "project_id": 88341388
+    },
+    {
+      "original_branch": "migration/lumo-gitlab-port-20261130",
+      "original_commit": "835f1d787b9f57f0233e76c2688e624b92820242",
+      "archive_branch": "archive/20261130/lumo-gitlab-port-20261130",
+      "archive_commit": "835f1d787b9f57f0233e76c2688e624b92820242",
+      "archive_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot/-/tree/archive/20261130/lumo-gitlab-port-20261130",
+      "project_id": 88341388
+    }
+  ]
+}
