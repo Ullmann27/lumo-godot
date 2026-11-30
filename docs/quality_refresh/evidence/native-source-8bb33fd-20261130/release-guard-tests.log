@@ -1,0 +1,10 @@
+test_actual_signed_payload_is_bound_to_native_acceptance (test_native_release_guard.NativeReleaseTests.test_actual_signed_payload_is_bound_to_native_acceptance) ... ok
+test_archive_extraction_rejects_untrusted_member_paths (test_native_release_guard.NativeReleaseTests.test_archive_extraction_rejects_untrusted_member_paths) ... ok
+test_changed_export_and_mismatched_embedded_pack_block (test_native_release_guard.NativeReleaseTests.test_changed_export_and_mismatched_embedded_pack_block) ... ok
+test_missing_incomplete_or_stale_acceptance_blocks (test_native_release_guard.NativeReleaseTests.test_missing_incomplete_or_stale_acceptance_blocks) ... ok
+test_signature_is_rechecked_on_actual_apk (test_native_release_guard.NativeReleaseTests.test_signature_is_rechecked_on_actual_apk) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK

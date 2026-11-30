@@ -1,0 +1,132 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen medium {"facade":0,"facade_skips":{"boxes":10263,"dark":0,"distance":0,"size":10263,"tilt":0},"life":70,"light":38,"props":62,"scenery_skips":20,"stage":20,"triangles":{"banner":20,"decal":356,"glow":1252,"props":84044},"wear":178} 68 ms
+[ReferenceRuntime] sonnenhafen t=30.0 d=1382.3 cp=5 speed=48.04 resets=0
+[ReferenceRuntime] sonnenhafen t=60.0 d=2876.7 cp=12 speed=50.22 resets=0
+[Kart] completed: mode=race track=sonnenhafen stars=3 place=2
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":77.0499999999969,"track":"sonnenhafen"}
+[Kart] race_world_ready: zauberwald mode=race
+[KartDetail] zauberwald medium {"edge_skips":7,"facade":0,"facade_skips":{"boxes":5519,"dark":0,"distance":0,"size":5519,"tilt":0},"life":36,"light":35,"props":32,"scenery_skips":48,"stage":11,"triangles":{"banner":10,"decal":302,"glow":976,"props":34096},"wear":151} 46 ms
+[ReferenceRuntime] zauberwald t=30.0 d=1397.7 cp=5 speed=51.33 resets=0
+[ReferenceRuntime] zauberwald t=60.0 d=2893.8 cp=11 speed=51.33 resets=0
+[Kart] completed: mode=race track=zauberwald stars=3 place=6
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":81.73333333333,"track":"zauberwald"}
+[Kart] race_world_ready: bergwelt mode=race
+[KartDetail] bergwelt medium {"edge_skips":2,"facade":0,"facade_skips":{"boxes":4087,"dark":0,"distance":0,"size":4087,"tilt":0},"life":71,"light":73,"props":98,"scenery_skips":14,"stage":22,"triangles":{"banner":20,"decal":204,"glow":2088,"props":99760},"wear":102} 51 ms
+[ReferenceRuntime] bergwelt t=30.0 d=1414.3 cp=5 speed=49.99 resets=0
+[ReferenceRuntime] bergwelt t=60.0 d=2838.3 cp=11 speed=49.99 resets=0
+[Kart] completed: mode=race track=bergwelt stars=3 place=6
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":84.2333333333298,"track":"bergwelt"}
+[Kart] race_world_ready: holo_city mode=race
+[KartDetail] holo_city medium {"edge_skips":3,"facade":0,"facade_skips":{"boxes":9083,"dark":0,"distance":0,"size":9083,"tilt":0},"life":69,"light":80,"props":99,"scenery_skips":4,"stage":21,"triangles":{"banner":18,"decal":214,"glow":2160,"props":86230},"wear":107} 53 ms
+[ReferenceRuntime] holo_city t=30.0 d=1427.9 cp=5 speed=15.40 resets=0
+[ReferenceRuntime] holo_city t=60.0 d=2916.0 cp=11 speed=49.99 resets=0
+[Kart] completed: mode=race track=holo_city stars=3 place=5
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":80.7666666666634,"track":"holo_city"}
+[Kart] race_world_ready: crystal_canyon mode=race
+[KartDetail] crystal_canyon medium {"edge_skips":1,"facade":0,"facade_skips":{"boxes":5438,"dark":0,"distance":0,"size":5438,"tilt":0},"life":67,"light":65,"props":83,"scenery_skips":5,"stage":21,"triangles":{"banner":18,"decal":304,"glow":3340,"props":87572},"wear":152} 68 ms
+[ReferenceRuntime] crystal_canyon t=30.0 d=1416.5 cp=5 speed=49.99 resets=0
+[ReferenceRuntime] crystal_canyon t=60.0 d=2932.4 cp=11 speed=51.33 resets=0
+[Kart] completed: mode=race track=crystal_canyon stars=3 place=6
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":79.4666666666634,"track":"crystal_canyon"}
+[Kart] race_world_ready: jungle_temple mode=race
+[KartDetail] jungle_temple medium {"edge_skips":2,"facade":0,"facade_skips":{"boxes":5930,"dark":0,"distance":0,"size":5930,"tilt":0},"life":69,"light":68,"props":78,"scenery_skips":7,"stage":21,"triangles":{"banner":20,"decal":328,"glow":1644,"props":82574},"wear":164} 46 ms
+[ReferenceRuntime] jungle_temple t=30.0 d=1369.7 cp=5 speed=43.63 resets=0
+[ReferenceRuntime] jungle_temple t=60.0 d=2870.1 cp=11 speed=50.66 resets=0
+[Kart] completed: mode=race track=jungle_temple stars=3 place=6
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":83.4166666666632,"track":"jungle_temple"}
+[Kart] race_world_ready: candy_cloud mode=race
+[KartDetail] candy_cloud medium {"edge_skips":2,"facade":0,"facade_skips":{"boxes":7857,"dark":0,"distance":0,"size":7857,"tilt":0},"life":71,"light":49,"props":70,"scenery_skips":6,"stage":21,"triangles":{"banner":20,"decal":212,"glow":1452,"props":79768},"wear":106} 49 ms
+[ReferenceRuntime] candy_cloud t=30.0 d=1451.9 cp=5 speed=50.66 resets=0
+[ReferenceRuntime] candy_cloud t=60.0 d=2967.0 cp=11 speed=50.66 resets=0
+[Kart] completed: mode=race track=candy_cloud stars=3 place=4
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":79.5499999999968,"track":"candy_cloud"}
+[Kart] race_world_ready: volcano_night mode=race
+[KartDetail] volcano_night medium {"facade":0,"facade_skips":{"boxes":5950,"dark":0,"distance":0,"size":5950,"tilt":0},"life":66,"light":68,"props":81,"scenery_skips":7,"stage":21,"triangles":{"banner":24,"decal":328,"glow":2108,"props":90300},"wear":164} 44 ms
+[ReferenceRuntime] volcano_night t=30.0 d=1441.6 cp=5 speed=51.33 resets=0
+[ReferenceRuntime] volcano_night t=60.0 d=2945.2 cp=11 speed=51.33 resets=0
+[Kart] completed: mode=race track=volcano_night stars=3 place=5
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":81.1999999999967,"track":"volcano_night"}
+[Kart] race_world_ready: winter_sprint mode=race
+[KartDetail] winter_sprint medium {"edge_skips":4,"facade":0,"facade_skips":{"boxes":5682,"dark":0,"distance":0,"size":5682,"tilt":0},"life":66,"light":66,"props":86,"scenery_skips":3,"stage":22,"triangles":{"banner":22,"decal":312,"glow":2024,"props":87324},"wear":156} 43 ms
+[ReferenceRuntime] winter_sprint t=30.0 d=1392.0 cp=5 speed=43.17 resets=0
+[ReferenceRuntime] winter_sprint t=60.0 d=2861.7 cp=11 speed=47.97 resets=0
+[Kart] completed: mode=race track=winter_sprint stars=3 place=2
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":82.9666666666632,"track":"winter_sprint"}
+[Kart] race_world_ready: galaxy_ringway mode=race
+[KartDetail] galaxy_ringway medium {"edge_skips":4,"facade":0,"facade_skips":{"boxes":5611,"dark":0,"distance":0,"size":5611,"tilt":0},"life":69,"light":52,"props":65,"scenery_skips":4,"stage":21,"triangles":{"banner":20,"decal":216,"glow":1328,"props":71324},"wear":108} 42 ms
+[ReferenceRuntime] galaxy_ringway t=30.0 d=1458.8 cp=5 speed=51.33 resets=0
+[ReferenceRuntime] galaxy_ringway t=60.0 d=2976.7 cp=11 speed=50.66 resets=0
+[Kart] completed: mode=race track=galaxy_ringway stars=3 place=4
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":81.1166666666633,"track":"galaxy_ringway"}
+[Kart] race_world_ready: desert_drift mode=race
+[KartDetail] desert_drift medium {"edge_skips":2,"facade":0,"facade_skips":{"boxes":6049,"dark":0,"distance":0,"size":6049,"tilt":0},"life":71,"light":69,"props":82,"scenery_skips":2,"stage":21,"triangles":{"banner":20,"decal":336,"glow":2216,"props":87428},"wear":168} 46 ms
+[ReferenceRuntime] desert_drift t=30.0 d=1441.8 cp=5 speed=50.75 resets=0
+[ReferenceRuntime] desert_drift t=60.0 d=2931.2 cp=11 speed=49.99 resets=0
+[Kart] completed: mode=race track=desert_drift stars=3 place=5
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":82.9499999999966,"track":"desert_drift"}
+[Kart] race_world_ready: learning_lab mode=race
+[KartDetail] learning_lab medium {"edge_skips":1,"facade":0,"facade_skips":{"boxes":5952,"dark":0,"distance":0,"size":5952,"tilt":0},"life":71,"light":75,"props":96,"scenery_skips":3,"stage":21,"triangles":{"banner":24,"decal":208,"glow":2392,"props":114860},"wear":104} 49 ms
+[ReferenceRuntime] learning_lab t=30.0 d=1456.3 cp=5 speed=50.97 resets=0
+[ReferenceRuntime] learning_lab t=60.0 d=2971.2 cp=12 speed=49.33 resets=0
+[Kart] completed: mode=race track=learning_lab stars=3 place=4
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":80.4499999999967,"track":"learning_lab"}
+[Kart] race_world_ready: jungle_emerald_3600 mode=race
+[KartDetail] jungle_emerald_3600 medium {"edge_skips":1,"facade":0,"facade_skips":{"boxes":9048,"dark":0,"distance":0,"size":9048,"tilt":0},"life":52,"light":188,"props":229,"scenery_skips":78,"stage":19,"triangles":{"banner":34,"decal":638,"glow":3852,"props":181014},"wear":319} 110 ms
+[ReferenceRuntime] jungle_emerald_3600 t=30.0 d=1381.6 cp=3 speed=49.49 resets=0
+[ReferenceRuntime] jungle_emerald_3600 t=60.0 d=2784.2 cp=6 speed=49.61 resets=0
+[ReferenceRuntime] jungle_emerald_3600 t=90.0 d=4282.2 cp=9 speed=47.97 resets=0
+[ReferenceRuntime] jungle_emerald_3600 t=120.0 d=5775.1 cp=12 speed=48.25 resets=0
+[Kart] completed: mode=race track=jungle_emerald_3600 stars=3 place=2
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":149.966666666678,"track":"jungle_emerald_3600"}
+[Kart] race_world_ready: riesengarten_2400 mode=race
+[KartDetail] riesengarten_2400 medium {"edge_skips":11,"facade":0,"facade_skips":{"boxes":171,"dark":0,"distance":0,"size":171,"tilt":0},"life":70,"light":39,"props":125,"stage":22,"triangles":{"banner":22,"decal":480,"glow":4516,"props":129666},"wear":240} 55 ms
+[ReferenceRuntime] riesengarten_2400 t=30.0 d=1320.6 cp=4 speed=50.66 resets=0
+[ReferenceRuntime] riesengarten_2400 t=60.0 d=2706.6 cp=8 speed=50.95 resets=0
+[ReferenceRuntime] riesengarten_2400 t=90.0 d=4110.5 cp=13 speed=49.85 resets=0
+[Kart] completed: mode=race track=riesengarten_2400 stars=3 place=3
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":105.616666666662,"track":"riesengarten_2400"}
+[Kart] race_world_ready: windwerk_3000 mode=race
+[KartDetail] windwerk_3000 medium {"facade":0,"facade_skips":{"boxes":3410,"dark":0,"distance":0,"size":3410,"tilt":0},"life":70,"light":45,"props":171,"stage":20,"triangles":{"banner":16,"decal":372,"glow":3020,"props":155632},"wear":186} 58 ms
+[ReferenceRuntime] windwerk_3000 t=30.0 d=1376.8 cp=3 speed=49.58 resets=0
+[ReferenceRuntime] windwerk_3000 t=60.0 d=2862.5 cp=7 speed=50.27 resets=0
+[ReferenceRuntime] windwerk_3000 t=90.0 d=4313.9 cp=11 speed=49.14 resets=0
+[ReferenceRuntime] windwerk_3000 t=120.0 d=5750.1 cp=15 speed=49.99 resets=0
+[Kart] completed: mode=race track=windwerk_3000 stars=3 place=3
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":124.949999999994,"track":"windwerk_3000"}
+[Kart] race_world_ready: vulkanexpress_3100 mode=race
+[KartDetail] vulkanexpress_3100 medium {"edge_skips":2,"facade":0,"facade_skips":{"boxes":2063,"dark":0,"distance":0,"size":2063,"tilt":0},"life":70,"light":154,"props":267,"stage":22,"triangles":{"banner":42,"decal":604,"glow":4510,"props":245060},"wear":302} 110 ms
+[ReferenceRuntime] vulkanexpress_3100 t=30.0 d=1377.4 cp=3 speed=50.69 resets=0
+[ReferenceRuntime] vulkanexpress_3100 t=60.0 d=2852.9 cp=7 speed=50.87 resets=0
+[ReferenceRuntime] vulkanexpress_3100 t=90.0 d=4313.2 cp=10 speed=49.96 resets=0
+[ReferenceRuntime] vulkanexpress_3100 t=120.0 d=5809.4 cp=14 speed=45.02 resets=0
+[Kart] completed: mode=race track=vulkanexpress_3100 stars=3 place=3
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":129.999999999996,"track":"vulkanexpress_3100"}
+[Kart] race_world_ready: wolkensturm_3300 mode=race
+[KartDetail] wolkensturm_3300 medium {"edge_skips":3,"facade":0,"facade_skips":{"boxes":502,"dark":0,"distance":0,"size":502,"tilt":0},"life":68,"light":146,"props":291,"stage":22,"triangles":{"banner":36,"decal":432,"glow":3000,"props":234392},"wear":216} 107 ms
+[ReferenceRuntime] wolkensturm_3300 t=30.0 d=1392.3 cp=3 speed=20.73 resets=0
+[ReferenceRuntime] wolkensturm_3300 t=60.0 d=2833.4 cp=6 speed=51.33 resets=0
+[ReferenceRuntime] wolkensturm_3300 t=90.0 d=4297.3 cp=10 speed=49.92 resets=0
+[ReferenceRuntime] wolkensturm_3300 t=120.0 d=5696.3 cp=13 speed=50.57 resets=0
+[Kart] completed: mode=race track=wolkensturm_3300 stars=3 place=4
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":138.783333333336,"track":"wolkensturm_3300"}
+[Kart] race_world_ready: kristallflut_2800 mode=race
+[KartDetail] kristallflut_2800 medium {"edge_skips":2,"facade":0,"facade_skips":{"boxes":186,"dark":0,"distance":0,"size":186,"tilt":0},"life":70,"light":127,"props":210,"stage":22,"triangles":{"banner":32,"decal":546,"decal_wall":36,"glow":3848,"props":178196},"wear":291} 84 ms
+[ReferenceRuntime] kristallflut_2800 t=30.0 d=1432.2 cp=4 speed=48.94 resets=0
+[ReferenceRuntime] kristallflut_2800 t=60.0 d=2884.2 cp=8 speed=49.80 resets=0
+[ReferenceRuntime] kristallflut_2800 t=90.0 d=4373.5 cp=12 speed=49.60 resets=0
+[Kart] completed: mode=race track=kristallflut_2800 stars=3 place=3
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":116.949999999995,"track":"kristallflut_2800"}
+[ReferenceRuntime] PASS

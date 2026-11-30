@@ -1,0 +1,110 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[KartFleet] comet: 41 surfaces, 74078 vertices
+[KartFleet] gecko_velo: 41 surfaces, 73565 vertices
+[KartFleet] boru_rally: 41 surfaces, 75871 vertices
+[KartFleet] glider: 40 surfaces, 71956 vertices
+[KartFleet] nala_comet: 41 surfaces, 74042 vertices
+[KartFleet] noa_tide: 41 surfaces, 73551 vertices
+[KartFleet] iva_aurora: 40 surfaces, 74046 vertices
+[KartFleet] turbo: 41 surfaces, 74252 vertices
+[KartFleet] zuri_volt: 41 surfaces, 73460 vertices
+[KartFleet] blitz: 40 surfaces, 73674 vertices
+[KartFleet] terra: 41 surfaces, 73001 vertices
+[KartFleet] koloss: 41 surfaces, 73551 vertices
+[KartFleet] phantom: 41 surfaces, 77601 vertices
+[KartFleet] stella: 41 surfaces, 73372 vertices
+[KartFleet] kupferpfeil: 46 surfaces, 66361 vertices
+[KartFleet] duenenspur: 46 surfaces, 65946 vertices
+[KartFleet] schneewacht: 46 surfaces, 66662 vertices
+[KartFleet] kristallfalter: 46 surfaces, 63033 vertices
+[KartFleet] hafenflitzer: 46 surfaces, 64767 vertices
+[KartFleet] glutstrom: 46 surfaces, 64790 vertices
+[KartFleet] wolkenkurier: 46 surfaces, 64075 vertices
+[KartFleet] mooslaeufer: 46 surfaces, 65482 vertices
+[KartFleet] mondsprint: 46 surfaces, 63400 vertices
+[KartFleet] werkmeister: 46 surfaces, 66854 vertices
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 59 ms
+[KartFleet] road test comet: 43.71 m/s after 38.95 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test gecko_velo: 45.73 m/s after 40.99 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test boru_rally: 46.07 m/s after 42.71 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test glider: 43.69 m/s after 40.25 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test nala_comet: 46.75 m/s after 41.26 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test noa_tide: 45.83 m/s after 42.11 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test iva_aurora: 44.62 m/s after 37.67 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test turbo: 44.62 m/s after 37.52 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test zuri_volt: 46.92 m/s after 42.32 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test blitz: 47.08 m/s after 43.28 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test terra: 43.72 m/s after 39.08 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test koloss: 42.36 m/s after 35.39 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test phantom: 46.75 m/s after 41.33 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test stella: 48.82 m/s after 43.27 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test kupferpfeil: 44.75 m/s after 39.31 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test duenenspur: 46.07 m/s after 42.79 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test schneewacht: 42.67 m/s after 38.74 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test kristallfalter: 44.32 m/s after 37.72 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test hafenflitzer: 44.87 m/s after 41.64 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 3 ms
+[KartFleet] road test glutstrom: 47.82 m/s after 42.68 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test wolkenkurier: 42.72 m/s after 39.82 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test mooslaeufer: 44.87 m/s after 41.58 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test mondsprint: 46.13 m/s after 39.47 m
+[Kart] race_world_ready: sonnenhafen mode=training
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartFleet] road test werkmeister: 42.26 m/s after 35.44 m
+[KartFleet] PASS: 24 designs, animated chassis, LOD, budgets, garage views, scenery and actual race starts

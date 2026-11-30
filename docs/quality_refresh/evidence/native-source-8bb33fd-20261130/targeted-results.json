@@ -1,0 +1,62 @@
+[
+  {
+    "test": "kart_catalog_manifest",
+    "exit_code": 0,
+    "seconds": 0.491
+  },
+  {
+    "test": "kart_reference_speed_measurement_regression",
+    "exit_code": 0,
+    "seconds": 0.508
+  },
+  {
+    "test": "kart_speed_measurement_regression",
+    "exit_code": 0,
+    "seconds": 0.3
+  },
+  {
+    "test": "kart_meshy_assets_regression",
+    "exit_code": 0,
+    "seconds": 7.749
+  },
+  {
+    "test": "kart_cinema_kart_regression",
+    "exit_code": 0,
+    "seconds": 3.893
+  },
+  {
+    "test": "star_collect_durchspiel_regression",
+    "exit_code": 0,
+    "seconds": 12.842
+  },
+  {
+    "test": "jump_regression",
+    "exit_code": 0,
+    "seconds": 4.826
+  },
+  {
+    "test": "host_bridge_regression",
+    "exit_code": 0,
+    "seconds": 8.749
+  },
+  {
+    "test": "kart_production_menu_regression",
+    "exit_code": 0,
+    "seconds": 18.921
+  },
+  {
+    "test": "kart_start_hero_regression",
+    "exit_code": 0,
+    "seconds": 20.558
+  },
+  {
+    "test": "kart_fleet_regression",
+    "exit_code": 0,
+    "seconds": 45.574
+  },
+  {
+    "test": "kart_track_selection_regression",
+    "exit_code": 0,
+    "seconds": 121.334
+  }
+]

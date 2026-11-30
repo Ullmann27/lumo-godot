@@ -1,0 +1,204 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] track_selected: volcano_night mode=race
+[Kart] race_world_ready: volcano_night mode=race
+[KartDetail] volcano_night low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":16,"props":15436},"wear":8} 35 ms
+[KartTrackSelection] A Streckenbild → Rennen gewählt=volcano_night geladen=volcano_night modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] track_selected: jungle_emerald_3600 mode=race
+[Kart] race_world_ready: jungle_emerald_3600 mode=race
+[KartDetail] jungle_emerald_3600 low {"facade":0,"life":16,"light":0,"props":0,"scenery_skips":17,"stage":5,"triangles":{"banner":4,"decal":24,"props":10596},"wear":12} 5 ms
+[KartTrackSelection] A Streckenbild → Rennen gewählt=jungle_emerald_3600 geladen=jungle_emerald_3600 modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] track_selected: desert_drift mode=race
+[Kart] race_world_ready: desert_drift mode=race
+[KartDetail] desert_drift low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 4 ms
+[KartTrackSelection] A Streckenbild → Rennen gewählt=desert_drift geladen=desert_drift modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] track_selected: sonnenhafen mode=race
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartTrackSelection] A Streckenbild → Rennen gewählt=sonnenhafen geladen=sonnenhafen modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartTrackSelection] B angezeigtes Highlight → Rennen gewählt=sonnenhafen geladen=sonnenhafen modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] track_selected: volcano_night mode=race
+[Kart] track_selected: volcano_night mode=race
+[Kart] race_world_ready: volcano_night mode=race
+[KartDetail] volcano_night low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":16,"props":15436},"wear":8} 4 ms
+[KartTrackSelection] C Highlight-Kachel → START gewählt=volcano_night geladen=volcano_night modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] track_selected: jungle_emerald_3600 mode=race
+[Kart] track_selected: jungle_emerald_3600 mode=race
+[Kart] race_world_ready: jungle_emerald_3600 mode=race
+[KartDetail] jungle_emerald_3600 low {"facade":0,"life":16,"light":0,"props":0,"scenery_skips":17,"stage":5,"triangles":{"banner":4,"decal":24,"props":10596},"wear":12} 5 ms
+[KartTrackSelection] C Highlight-Kachel → START gewählt=jungle_emerald_3600 geladen=jungle_emerald_3600 modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] track_selected: sonnenhafen mode=race
+[Kart] track_selected: sonnenhafen mode=race
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartTrackSelection] C Highlight-Kachel → START gewählt=sonnenhafen geladen=sonnenhafen modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=race
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=sonnenhafen geladen=sonnenhafen modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: zauberwald mode=race
+[KartDetail] zauberwald low {"facade":0,"life":8,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":16,"props":5468},"wear":8} 3 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=zauberwald geladen=zauberwald modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: bergwelt mode=race
+[KartDetail] bergwelt low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":7,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 4 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=bergwelt geladen=bergwelt modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: holo_city mode=race
+[KartDetail] holo_city low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 4 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=holo_city geladen=holo_city modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: crystal_canyon mode=race
+[KartDetail] crystal_canyon low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 4 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=crystal_canyon geladen=crystal_canyon modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: jungle_temple mode=race
+[KartDetail] jungle_temple low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 4 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=jungle_temple geladen=jungle_temple modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: candy_cloud mode=race
+[KartDetail] candy_cloud low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 6 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=candy_cloud geladen=candy_cloud modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: volcano_night mode=race
+[KartDetail] volcano_night low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":16,"props":15436},"wear":8} 4 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=volcano_night geladen=volcano_night modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: winter_sprint mode=race
+[KartDetail] winter_sprint low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":18,"props":15436},"wear":9} 4 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=winter_sprint geladen=winter_sprint modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: galaxy_ringway mode=race
+[KartDetail] galaxy_ringway low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 4 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=galaxy_ringway geladen=galaxy_ringway modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: desert_drift mode=race
+[KartDetail] desert_drift low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 4 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=desert_drift geladen=desert_drift modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: learning_lab mode=race
+[KartDetail] learning_lab low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 5 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=learning_lab geladen=learning_lab modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: jungle_emerald_3600 mode=race
+[KartDetail] jungle_emerald_3600 low {"facade":0,"life":16,"light":0,"props":0,"scenery_skips":17,"stage":5,"triangles":{"banner":4,"decal":24,"props":10596},"wear":12} 5 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=jungle_emerald_3600 geladen=jungle_emerald_3600 modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: riesengarten_2400 mode=race
+[KartDetail] riesengarten_2400 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 5 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=riesengarten_2400 geladen=riesengarten_2400 modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: windwerk_3000 mode=race
+[KartDetail] windwerk_3000 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":28,"props":15436},"wear":14} 4 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=windwerk_3000 geladen=windwerk_3000 modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: vulkanexpress_3100 mode=race
+[KartDetail] vulkanexpress_3100 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15436},"wear":12} 4 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=vulkanexpress_3100 geladen=vulkanexpress_3100 modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: wolkensturm_3300 mode=race
+[KartDetail] wolkensturm_3300 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 4 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=wolkensturm_3300 geladen=wolkensturm_3300 modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: kristallflut_2800 mode=race
+[KartDetail] kristallflut_2800 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15436},"wear":12} 4 ms
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=kristallflut_2800 geladen=kristallflut_2800 modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: apex_lagune mode=race
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=apex_lagune geladen=apex_lagune modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: tiefenrausch mode=race
+[KartTrackSelection] D Leiste Strecken → Karte → START gewählt=tiefenrausch geladen=tiefenrausch modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] track_selected: volcano_night mode=race
+[Kart] race_world_ready: volcano_night mode=time_trial
+[KartDetail] volcano_night low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":16,"props":15436},"wear":8} 4 ms
+[KartTrackSelection] E Streckenbild → Rennart time_trial → START gewählt=volcano_night geladen=volcano_night modus=time_trial
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] track_selected: jungle_emerald_3600 mode=race
+[Kart] race_world_ready: jungle_emerald_3600 mode=time_trial
+[KartDetail] jungle_emerald_3600 low {"facade":0,"life":16,"light":0,"props":0,"scenery_skips":17,"stage":5,"triangles":{"banner":4,"decal":24,"props":10596},"wear":12} 5 ms
+[KartTrackSelection] E Streckenbild → Rennart time_trial → START gewählt=jungle_emerald_3600 geladen=jungle_emerald_3600 modus=time_trial
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] track_selected: volcano_night mode=race
+[Kart] race_world_ready: volcano_night mode=training
+[KartDetail] volcano_night low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":16,"props":15436},"wear":8} 4 ms
+[KartTrackSelection] E Streckenbild → Rennart training → START gewählt=volcano_night geladen=volcano_night modus=training
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] track_selected: jungle_emerald_3600 mode=race
+[Kart] race_world_ready: jungle_emerald_3600 mode=training
+[KartDetail] jungle_emerald_3600 low {"facade":0,"life":16,"light":0,"props":0,"scenery_skips":17,"stage":5,"triangles":{"banner":4,"decal":24,"props":10596},"wear":12} 5 ms
+[KartTrackSelection] E Streckenbild → Rennart training → START gewählt=jungle_emerald_3600 geladen=jungle_emerald_3600 modus=training
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] track_selected: volcano_night mode=race
+[Kart] race_world_ready: volcano_night mode=race
+[KartDetail] volcano_night low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":16,"props":15436},"wear":8} 4 ms
+[KartTrackSelection] F erster Start gewählt=volcano_night geladen=volcano_night modus=race
+[Kart] race_world_ready: volcano_night mode=race
+[KartDetail] volcano_night low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":16,"props":15436},"wear":8} 4 ms
+[KartTrackSelection] F zweiter Start nach Menü gewählt=volcano_night geladen=volcano_night modus=race
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: sonnenhafen mode=cup
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 4 ms
+[KartTrackSelection] G Turnier beginnt mit Strecke 1 gewählt=sonnenhafen geladen=sonnenhafen modus=cup
+[Kart] track_selected: jungle_emerald_3600 mode=race
+[Kart] track_selected: jungle_emerald_3600 mode=race
+[Kart] race_world_ready: jungle_emerald_3600 mode=race
+[KartDetail] jungle_emerald_3600 low {"facade":0,"life":16,"light":0,"props":0,"scenery_skips":17,"stage":5,"triangles":{"banner":4,"decal":24,"props":10596},"wear":12} 5 ms
+[KartTrackSelection] G nach Turnier: Strecke gewählt → START gewählt=jungle_emerald_3600 geladen=jungle_emerald_3600 modus=race
+[KartTrackSelection] 192 Prüfungen, 0 Fehler, 36 Starts, 20 verschiedene geladene Strecken, 73 Touch, 29 Signal
+[KartTrackSelection] PASS: 192 checks; the selected course loads on 36 starts across 20 courses

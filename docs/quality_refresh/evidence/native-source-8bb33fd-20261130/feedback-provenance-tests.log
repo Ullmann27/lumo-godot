@@ -1,0 +1,11 @@
+test_corrupt_or_unknown_compression_profiles_fail_closed (test_refresh_meshy_feedback_provenance.ProvenanceRefreshTests.test_corrupt_or_unknown_compression_profiles_fail_closed) ... ok
+test_digest_crossing_a_compression_block_preserves_other_blocks (test_refresh_meshy_feedback_provenance.ProvenanceRefreshTests.test_digest_crossing_a_compression_block_preserves_other_blocks) ... ok
+test_exact_block_multiple_keeps_the_empty_terminal_frame (test_refresh_meshy_feedback_provenance.ProvenanceRefreshTests.test_exact_block_multiple_keeps_the_empty_terminal_frame) ... ok
+test_missing_wrong_or_ambiguous_metadata_is_rejected (test_refresh_meshy_feedback_provenance.ProvenanceRefreshTests.test_missing_wrong_or_ambiguous_metadata_is_rejected) ... ok
+test_only_the_typed_runtime_digest_changes (test_refresh_meshy_feedback_provenance.ProvenanceRefreshTests.test_only_the_typed_runtime_digest_changes) ... ok
+test_source_inventory_and_replacement_value_remain_strict (test_refresh_meshy_feedback_provenance.ProvenanceRefreshTests.test_source_inventory_and_replacement_value_remain_strict) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK

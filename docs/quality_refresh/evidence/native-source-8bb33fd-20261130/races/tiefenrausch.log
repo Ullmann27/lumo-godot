@@ -1,0 +1,23 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: tiefenrausch mode=race
+[ReferenceRuntime] tiefenrausch t=30.0 d=1331.3 cp=1 speed=39.00 resets=0
+[ReferenceRuntime] tiefenrausch t=60.0 d=4020.2 cp=5 speed=49.24 resets=0
+[ReferenceRuntime] tiefenrausch t=90.0 d=5518.8 cp=7 speed=49.64 resets=0
+[ReferenceRuntime] tiefenrausch t=120.0 d=6995.7 cp=9 speed=46.33 resets=0
+[ReferenceRuntime] tiefenrausch t=150.0 d=9568.7 cp=12 speed=74.19 resets=0
+[ReferenceRuntime] tiefenrausch t=180.0 d=11087.5 cp=14 speed=50.04 resets=0
+[Kart] completed: mode=race track=tiefenrausch stars=3 place=3
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":205.283333333375,"track":"tiefenrausch"}
+[ReferenceRuntime] PASS

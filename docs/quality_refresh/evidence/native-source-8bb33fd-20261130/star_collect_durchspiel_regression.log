@@ -1,0 +1,70 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[Lumo] character_ready
+behavior:greeting_wave
+[StarCollect] paused:false elapsed:0.0
+[StarCollect] wave:1 stars:5
+[StarCollect] scene_loaded
+behavior:idle_bounce
+[StarCollect] paused:true elapsed:0.6
+[StarCollect] paused:false elapsed:0.6
+[StarCollect] collected:1 wave:1
+[StarCollect] collected:2 wave:1
+[StarCollect] collected:3 wave:1
+[StarCollect] collected:4 wave:1
+[StarCollect] collected:5 wave:1
+behavior:celebrate
+[StarCollect] paused:true elapsed:1.1
+[StarCollect] paused:false elapsed:1.1
+behavior:idle
+[StarCollect] wave:2 stars:7
+[StarCollect] paused:true elapsed:1.1
+[StarCollect] paused:false elapsed:1.1
+[StarCollect] paused:false elapsed:1.1
+[StarCollect] wave:1 stars:5
+[StarCollect] collected:1 wave:1
+[StarCollect] collected:2 wave:1
+[StarCollect] collected:3 wave:1
+[StarCollect] collected:4 wave:1
+[StarCollect] collected:5 wave:1
+behavior:celebrate
+behavior:idle
+[StarCollect] wave:2 stars:7
+[StarCollect] collected:6 wave:2
+[StarCollect] collected:7 wave:2
+[StarCollect] collected:8 wave:2
+[StarCollect] collected:9 wave:2
+[StarCollect] collected:10 wave:2
+[StarCollect] collected:11 wave:2
+[StarCollect] collected:12 wave:2
+behavior:celebrate
+behavior:idle
+[StarCollect] wave:3 stars:9
+[StarCollect] collected:13 wave:3
+[StarCollect] collected:14 wave:3
+[StarCollect] collected:15 wave:3
+[StarCollect] collected:16 wave:3
+[StarCollect] collected:17 wave:3
+[StarCollect] collected:18 wave:3
+[StarCollect] collected:19 wave:3
+[StarCollect] collected:20 wave:3
+[StarCollect] collected:21 wave:3
+behavior:celebrate
+[StarCollect] finished seconds:1.3 record:true
+[Lumo] character_ready
+behavior:greeting_wave
+[StarCollect] paused:false elapsed:0.0
+[StarCollect] wave:1 stars:5
+[StarCollect] scene_loaded
+behavior:idle_bounce
+[StarDurchspiel] audio teardown tracked=6 audio_released=true elapsed_ms=100
+STAR_DURCHSPIEL_PASS checks=23 failures=0 shots=0

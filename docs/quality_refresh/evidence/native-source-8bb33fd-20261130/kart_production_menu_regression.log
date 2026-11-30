@@ -1,0 +1,28 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[KartProductionMenu] CASE (360, 800) density=1.0 checks=62 failures=0
+[KartProductionMenu] CASE (640, 360) density=1.0 checks=121 failures=0
+[KartProductionMenu] CASE (1280, 720) density=1.0 checks=181 failures=0
+[KartProductionMenu] CASE (1200, 896) density=1.0 checks=241 failures=0
+[KartProductionMenu] CASE (2176, 1812) density=2.25 checks=301 failures=0
+[KartProductionMenu] CASE (2316, 904) density=2.5 checks=360 failures=0
+[KartProductionMenu] CASE (640, 320) density=1.0 checks=419 failures=0
+[KartProductionMenu] CASE (1280, 720) density=1.0 checks=479 failures=0
+[KartProductionMenu] CASE (640, 320) density=1.0 checks=538 failures=0
+[KartProductionMenu] CASE (1920, 1080) density=1.875 checks=597 failures=0
+[KartProductionMenu] CASE (1920, 1080) density=2.75 checks=656 failures=0
+[Kart] race_world_ready: sonnenhafen mode=time_trial
+[KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15148},"wear":11} 27 ms
+[KartProductionMenu] {"checks":661,"failures":0}
+[KartProductionMenu] PASS real factory, 11 density/layout cases, 48dp and accessible modes

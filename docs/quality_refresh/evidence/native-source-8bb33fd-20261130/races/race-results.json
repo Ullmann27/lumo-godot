@@ -1,0 +1,17 @@
+[
+  {
+    "test": "legacy",
+    "exit_code": 0,
+    "seconds": 289.077
+  },
+  {
+    "test": "apex_lagune",
+    "exit_code": 0,
+    "seconds": 33.884
+  },
+  {
+    "test": "tiefenrausch",
+    "exit_code": 0,
+    "seconds": 45.533
+  }
+]

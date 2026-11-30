@@ -1,0 +1,22 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Kart] race_world_ready: apex_lagune mode=race
+[ReferenceRuntime] apex_lagune t=30.0 d=1341.2 cp=3 speed=38.60 resets=0
+[ReferenceRuntime] apex_lagune t=60.0 d=2693.0 cp=6 speed=50.66 resets=0
+[ReferenceRuntime] apex_lagune t=90.0 d=4102.8 cp=9 speed=39.61 resets=0
+[ReferenceRuntime] apex_lagune t=120.0 d=5304.8 cp=11 speed=49.99 resets=0
+[ReferenceRuntime] apex_lagune t=150.0 d=6797.3 cp=15 speed=51.02 resets=0
+[Kart] completed: mode=race track=apex_lagune stars=3 place=3
+[ReferenceRuntime] race {"checkpoints":16,"finished":true,"resets":0,"seconds":156.500000000017,"track":"apex_lagune"}
+[ReferenceRuntime] PASS

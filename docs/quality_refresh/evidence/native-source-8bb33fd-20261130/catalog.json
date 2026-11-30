@@ -1,0 +1,131 @@
+{
+	"catalog_source": "res://scripts/games/kart_catalog.gd",
+	"count": 20,
+	"engine": "4.6.3-stable (official)",
+	"failures": [],
+	"passed": true,
+	"schema": 1,
+	"scope": "Active catalog, definitions and record namespaces; no played-lap or device claim",
+	"tracks": [
+		{
+			"course_revision": "20261129-r2",
+			"id": "sonnenhafen",
+			"name": "Sonnenhafen",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "",
+			"id": "zauberwald",
+			"name": "Zauberwald",
+			"record_revision": "p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "bergwelt",
+			"name": "Himmelsinseln",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "holo_city",
+			"name": "Holo City",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "crystal_canyon",
+			"name": "Kristall-Canyon",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "jungle_temple",
+			"name": "Dschungel-Tempel",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "candy_cloud",
+			"name": "Candy Cloud Circuit",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "volcano_night",
+			"name": "Volcano Night Run",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "winter_sprint",
+			"name": "Winter-Sprint",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "galaxy_ringway",
+			"name": "Galaxy Ringway",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "desert_drift",
+			"name": "Desert Dune Drift",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "learning_lab",
+			"name": "Funkel-Labor",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "jungle_emerald_3600",
+			"name": "Dschungelherz",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "",
+			"id": "riesengarten_2400",
+			"name": "Riesengarten",
+			"record_revision": "p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "windwerk_3000",
+			"name": "Lumos Windwerk",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "vulkanexpress_3100",
+			"name": "Vulkanexpress",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "wolkensturm_3300",
+			"name": "Wolkensturm",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "kristallflut_2800",
+			"name": "Kristallflut",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r3",
+			"id": "apex_lagune",
+			"name": "Apex-Lagune",
+			"record_revision": "c20261129-r3_p20261129-r2"
+		},
+		{
+			"course_revision": "20261129-r2",
+			"id": "tiefenrausch",
+			"name": "Tiefenrausch",
+			"record_revision": "c20261129-r2_p20261129-r2"
+		}
+	]
+}

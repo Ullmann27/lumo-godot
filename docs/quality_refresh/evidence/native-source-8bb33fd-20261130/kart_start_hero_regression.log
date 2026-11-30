@@ -1,0 +1,48 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[StartHero] touch journey (1280, 720) step=0
+[StartHero] touch journey (1280, 720) step=1
+[StartHero] touch journey (1280, 720) step=2
+[StartHero] touch journey (1280, 720) step=3
+[StartHero] touch journey (1280, 720) step=4
+[StartHero] touch journey (800, 480) step=0
+[StartHero] touch journey (800, 480) step=1
+[StartHero] touch journey (800, 480) step=2
+[StartHero] touch journey (800, 480) step=3
+[StartHero] touch journey (800, 480) step=4
+[StartHero] touch journey (412, 915) step=0
+[StartHero] touch journey (412, 915) step=1
+[StartHero] touch journey (412, 915) step=2
+[StartHero] touch journey (412, 915) step=3
+[StartHero] touch journey (412, 915) step=4
+[StartHero] touch journey (320, 568) step=0
+[StartHero] touch journey (320, 568) step=1
+[StartHero] touch journey (320, 568) step=2
+[StartHero] touch journey (320, 568) step=3
+[StartHero] touch journey (320, 568) step=4
+[StartHero] touch journey (900, 1360) step=0
+[StartHero] touch journey (900, 1360) step=1
+[StartHero] touch journey (900, 1360) step=2
+[StartHero] touch journey (900, 1360) step=3
+[StartHero] touch journey (900, 1360) step=4
+[StartHero] touch journey (320, 568) step=0
+[StartHero] touch journey (320, 568) step=1
+[StartHero] touch journey (320, 568) step=2
+[StartHero] touch journey (320, 568) step=3
+[StartHero] touch journey (320, 568) step=4
+[StartHero] touch journey (320, 568) step=0
+[StartHero] touch journey (320, 568) step=1
+[StartHero] touch journey (320, 568) step=2
+[StartHero] touch journey (320, 568) step=3
+[StartHero] touch journey (320, 568) step=4
+[StartHero] checks=222 failures=0
+[StartHero] PASS: live hero, touch race entry, saved resume, selected modes and calm camera
