@@ -111,16 +111,38 @@ def validate_boot_log(text: str) -> None:
     provenance.require(not BOOT_LEAK_PATTERN.search(text), "Pack boot retained instances or resources at engine shutdown")
 
 
+def export_locations(manifest: dict) -> tuple[Path, Path, Path, Path]:
+    """Keep provider locations unchanged; permit explicit fresh candidate roots."""
+    checkout = Path(manifest["checkout_root"]).resolve()
+    custom = any(key in manifest for key in ("candidate_work_root", "candidate_tools_root"))
+    provenance.require(not custom or manifest.get("execution_provider") not in ("github", "gitlab"),
+                       "Candidate location overrides cannot alter a provider acceptance manifest")
+
+    def absolute_location(key: str, fallback: Path) -> Path:
+        if key not in manifest:
+            return fallback
+        value = manifest[key]
+        provenance.require(isinstance(value, str) and bool(value), "Invalid candidate location: " + key)
+        path = Path(value)
+        provenance.require(path.is_absolute() and path.resolve() == path, "Candidate location must be absolute and canonical: " + key)
+        return path
+
+    work_root = absolute_location("candidate_work_root", checkout / ".native-ci")
+    tools_root = absolute_location("candidate_tools_root", checkout / ".native-tools")
+    if "candidate_work_root" in manifest:
+        provenance.require(not work_root.exists(), "Refusing an existing candidate work directory")
+    return tools_root / "bin" / run_job.ENGINE_NAME, work_root, work_root / "pck-export", work_root / "pck-profile"
+
+
 def export_and_boot(manifest: dict, output: Path) -> dict:
     checkout = Path(manifest["checkout_root"])
-    engine = checkout / ".native-tools/bin" / run_job.ENGINE_NAME
+    engine, work_root, workspace, profile = export_locations(manifest)
     provenance.require(run_job.sha256(engine) == manifest["engine"]["binary_sha256"], "Export engine binary changed")
     provenance.require(subprocess.check_output([str(engine), "--version"], text=True).strip() == manifest["engine"]["version"], "Export engine version changed")
-    workspace = checkout / ".native-ci/pck-export"
-    workspace.parent.mkdir(exist_ok=True)
+    work_root.mkdir(parents=True, exist_ok="candidate_work_root" not in manifest)
     run_job.create_worktree(checkout, workspace, manifest["product_commit"])
     provenance.require(not (workspace / ".godot").exists(), "PCK export would reuse an import cache")
-    env = dict(os.environ, XDG_DATA_HOME=str(checkout / ".native-ci/pck-profile"), LIBGL_ALWAYS_SOFTWARE="1")
+    env = dict(os.environ, XDG_DATA_HOME=str(profile), LIBGL_ALWAYS_SOFTWARE="1")
     logs = output / "checks/pck-export-boot"
     logs.mkdir(parents=True)
     imported = checked_engine([str(engine), "--headless", "--single-threaded-scene", "--path", str(workspace), "--editor", "--import", "--quit"], workspace, env, logs / "import.log", 900)

@@ -10,6 +10,7 @@
     "memory_available_bytes": 4294967296,
     "meaning": "Conservative requested workspace budget, not a measured minimum or a guarantee that the complete build fits. APK toolchain capacity is checked by the existing LUMO host builder."
   },
+  "disk_role_weights": {"tools": 1, "work": 5, "output": 2},
   "host_repository": "Ullmann27/lumo-lernen",
   "host_entrypoint": "scripts/build_unified_apk.sh",
   "host_native_checkout_option": "--repo",

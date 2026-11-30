@@ -5,29 +5,30 @@ No system packages, renderer, Android SDK, paid service or imported assets are
 installed here. Existing valid immutable tools may be reused; Godot imports may not.
 """
 from __future__ import annotations
+import argparse
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import urllib.request
 import zipfile
-from lumo_candidate import ROOT, digest, doctor, read_json
+from lumo_candidate import ROOT, add_location_arguments, digest, doctor, location_options, read_json
 
 
-def install() -> None:
-    observed = doctor()
+def install(*, output_directory: Path | None = None, **options) -> None:
+    observed = doctor(output_directory=output_directory, **options)
     if observed["blockers"]:
         raise RuntimeError("Candidate resource preflight failed; run tools/cloud/lumo_candidate.py doctor for evidence")
     config = read_json(ROOT / "ci/cloud/native-candidate.json")
     policy = read_json(ROOT / "ci/dual-platform-policy.json")
     if config["repository"] != policy["repository"] or policy["repository"] != "Ullmann27/lumo-godot":
         raise ValueError("Only the reviewed LUMO repository is supported")
-    tools = ROOT / ".native-tools"
+    tools = options.get("tools_directory") or ROOT / ".native-tools"
     binary = tools / "bin" / config["engine_binary"]
     if binary.exists() and (binary.is_symlink() or digest(binary) != policy["engine"]["binary_sha256"]):
         raise ValueError("Existing engine differs from the committed policy; it was not overwritten")
     if not binary.exists():
-        cache = ROOT / ".native-cache/cloud-native"
+        cache = tools / "cache/cloud-native"
         cache.mkdir(parents=True, exist_ok=True)
         archive = cache / (config["engine_binary"] + ".zip")
         if archive.exists() and digest(archive) != config["engine_archive_sha256"]:
@@ -72,4 +73,8 @@ def install() -> None:
 
 
 if __name__ == "__main__":
-    install()
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_location_arguments(parser)
+    parser.add_argument("--candidate-output-directory", type=Path)
+    arguments = parser.parse_args()
+    install(output_directory=arguments.candidate_output_directory, **location_options(arguments))

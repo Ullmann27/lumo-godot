@@ -68,16 +68,72 @@ the APK's embedded bytes. This native adapter does not authorize APK publication
 
 The read-only doctor reports Linux architecture, CPU count, actual filesystem
 capacity, available memory and cgroup memory limits when visible. It performs no
-cloud API call and no build. The committed native budget reserves 8 GiB free disk
-and 4 GiB available memory. These are conservative execution reservations, not
-measured minimum requirements or a promise that a complete build fits. Review the
-reservation and actual process peaks before changing it. Android toolchain peaks
-must be measured separately.
+cloud API call and no build. The default native reservation is 8 GiB of additional
+disk capacity and 4 GiB of available memory. Disk capacity is allocated across
+tools/work/output with the committed 1:5:2 weights, then summed once per actual
+filesystem device. Already present engine/Python files do not reserve a second
+installation footprint. The exact engine hash and version remain mandatory at
+execution; file presence in the doctor is not engine verification.
+
+These are conservative reservations, not measured minimum requirements or a
+promise that the build fits. A previously successful smaller build must not be
+declared impossible solely from a conservative default. The doctor, installer
+and PCK command therefore accept explicit positive integer
+`--disk-budget-mib` / `--memory-budget-mib` values with a mandatory specific
+`--budget-reason`. The report retains both defaults and the selected values. The
+candidate binds that environment file by SHA256 and bytes and repeats the
+selection in `resource_reservation`. This changes no source, engine, import,
+runtime, geometry, signing or full-acceptance requirement. An actual exhaustion,
+missing dependency or failed engine test still stops the candidate.
+
+`--work-directory` selects a new unused absolute directory for the existing
+exporter's detached worktree and isolated profile. `--tools-directory` selects
+the policy-verified engine/Python directory, including its download cache.
+`--output` on the PCK command selects the artifact directory; the doctor and
+installer use `--candidate-output-directory` to inspect that same location.
+These three roots must be separate and may reside on different filesystems.
+The doctor follows the actual mount/device for each location and never counts
+one filesystem's free bytes twice. It explicitly reports `tmpfs`/`ramfs` storage
+and its planned growth because those files consume available RAM during the
+build. Capacities are observed, not preallocated; rerun the doctor after other
+jobs or downloads have changed them. The Android toolchain footprint is separate.
+
+The two provider manifests retain their original fixed directories. The existing
+exporter rejects candidate-only root overrides on a `github` or `gitlab`
+acceptance manifest. In every mode it keeps the same exact engine check, fresh
+detached source, rejection of an existing import cache, original source integrity
+verification and actual PCK boot. The invoking source checkout must itself be
+fresh and clean; relocating build work does not waive that source prerequisite.
+
+For a relocated run, use the same selected options on all three commands. For
+example, an operator can choose new sibling paths under an already authorized
+build volume, set a reviewed budget and a factual reason, and run:
+
+    python3 tools/cloud/lumo_candidate.py doctor \
+      --work-directory "$LUMO_WORK_DIRECTORY" --tools-directory "$LUMO_TOOLS_DIRECTORY" \
+      --candidate-output-directory "$LUMO_CANDIDATE_OUTPUT" \
+      --disk-budget-mib "$LUMO_DISK_BUDGET_MIB" --memory-budget-mib "$LUMO_MEMORY_BUDGET_MIB" \
+      --budget-reason "$LUMO_BUDGET_REASON"
+    python3 tools/cloud/install_tools.py \
+      --work-directory "$LUMO_WORK_DIRECTORY" --tools-directory "$LUMO_TOOLS_DIRECTORY" \
+      --candidate-output-directory "$LUMO_CANDIDATE_OUTPUT" \
+      --disk-budget-mib "$LUMO_DISK_BUDGET_MIB" --memory-budget-mib "$LUMO_MEMORY_BUDGET_MIB" \
+      --budget-reason "$LUMO_BUDGET_REASON"
+    "$LUMO_TOOLS_DIRECTORY/python/bin/python" tools/cloud/lumo_candidate.py pck \
+      --commit "$(git rev-parse HEAD)" --output "$LUMO_CANDIDATE_OUTPUT" \
+      --work-directory "$LUMO_WORK_DIRECTORY" --tools-directory "$LUMO_TOOLS_DIRECTORY" \
+      --disk-budget-mib "$LUMO_DISK_BUDGET_MIB" --memory-budget-mib "$LUMO_MEMORY_BUDGET_MIB" \
+      --budget-reason "$LUMO_BUDGET_REASON"
 
 `local-environment-observation.json` is an actual observation from this session.
 The doctor returned exit 2 before any engine execution because free disk was below
 the configured reservation. The report is a dated snapshot, not a permanent claim
 about available workspace capacity.
+
+`relocated-environment-observation.json` records a later read-only probe of
+explicitly selected sibling paths under `/run`, with a reasoned 3 GiB disk
+reservation. It created no build directory and ran no engine. Its success, if
+recorded, means only that the observed capacities met that reservation.
 
 Failures preserve their logs and remain separate: disk/memory evidence is a
 resource blocker; quota and billing diagnostics are quota blockers; observed
@@ -141,6 +197,16 @@ unapproved until actual included quota and a zero-spend boundary have been
 verified. Approving the first sync starts a build that can consume metered minutes
 despite the static runtime being free. This repository contains no fabricated
 account approval or environment flag that claims such verification.
+
+A real unapplied Blueprint plan was subsequently created from the tested
+checkpoint `68931cf0a7f379f45558bcf609850c15b6203fb8`:
+`exs-dc6ja3u7bikc73el1mog`, sync `exe-dc6ja3u7bikc73el1n7g`.
+The provider readback reported `created`, `autoSync: false`, and `resources: []`;
+the service inventory stayed at 74 with only the original LUMO proxy. The exact
+response is preserved in `render-blueprint-plan.json`. This is configuration
+planning, not a deployed service or a build. Before any activation, replan the
+reviewed final integration branch and verify account quota and zero-spend limits;
+the earlier checkpoint plan is not a current product pin.
 
 ## Claude Code cloud compatibility
 

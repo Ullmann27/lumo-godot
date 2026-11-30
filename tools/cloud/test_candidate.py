@@ -50,6 +50,67 @@ class CandidateContract(unittest.TestCase):
             root = Path(temporary)
             self.assertIsNone(candidate.memory_observation(root / "missing", root)["effective_available_bytes"])
 
+    def test_explicit_budget_requires_reason_and_keeps_defaults_visible(self):
+        config = candidate.read_json(candidate.ROOT / "ci/cloud/native-candidate.json")
+        with self.assertRaisesRegex(ValueError, "recorded reason"):
+            candidate.selected_budget(config, disk_mib=3072)
+        with self.assertRaisesRegex(ValueError, "positive integer"):
+            candidate.selected_budget(config, disk_mib=0, reason="Previously measured local candidate footprint")
+        selected = candidate.selected_budget(config, disk_mib=3072, reason="Previously measured local candidate footprint")
+        self.assertTrue(selected["override"])
+        self.assertEqual(selected["disk_free_bytes"], 3072 * 1024 * 1024)
+        self.assertEqual(selected["memory_available_bytes"], config["reservation"]["memory_available_bytes"])
+        self.assertEqual(selected["default_disk_free_bytes"], config["reservation"]["disk_free_bytes"])
+
+    def test_shared_filesystem_is_counted_once_with_combined_role_growth(self):
+        observations = {role: {"device": "42", "free_bytes": 1000, "filesystem_type": "tmpfs", "ram_backed": True} for role in ("tools", "work", "output")}
+        grouped = candidate.group_filesystems(observations, {"tools": 100, "work": 600, "output": 200})
+        self.assertEqual(len(grouped), 1)
+        self.assertEqual(grouped[0]["free_bytes"], 1000)
+        self.assertEqual(grouped[0]["required_growth_bytes"], 900)
+        self.assertTrue(grouped[0]["ram_backed"])
+        observations["output"] = {"device": "7", "free_bytes": 150, "filesystem_type": "ext4", "ram_backed": False}
+        grouped = candidate.group_filesystems(observations, {"tools": 100, "work": 600, "output": 200})
+        self.assertEqual(len(grouped), 2)
+        self.assertEqual(next(row for row in grouped if row["device"] == "7")["required_growth_bytes"], 200)
+
+    def test_custom_work_and_tools_locations_preserve_provider_defaults(self):
+        producer = candidate.load_existing_producer()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            basic = {"checkout_root": str(root)}
+            engine, work, exported, profile = producer.export_locations(basic)
+            self.assertEqual(work, root / ".native-ci")
+            self.assertEqual(engine, root / ".native-tools/bin" / producer.run_job.ENGINE_NAME)
+            self.assertEqual(exported, work / "pck-export")
+            self.assertEqual(profile, work / "pck-profile")
+            custom = {**basic, "candidate_work_root": str(root / "fresh"), "candidate_tools_root": str(root / "tools")}
+            engine, work, exported, profile = producer.export_locations(custom)
+            self.assertEqual(work, root / "fresh")
+            self.assertEqual(engine, root / "tools/bin" / producer.run_job.ENGINE_NAME)
+            self.assertFalse(work.exists())
+            with self.assertRaisesRegex(producer.provenance.GateError, "provider acceptance"):
+                producer.export_locations({**custom, "execution_provider": "github"})
+            with self.assertRaisesRegex(producer.provenance.GateError, "absolute"):
+                producer.export_locations({**basic, "candidate_work_root": "relative"})
+            work.mkdir()
+            with self.assertRaisesRegex(producer.provenance.GateError, "existing candidate work"):
+                producer.export_locations(custom)
+
+    def test_filesystem_probe_uses_actual_existing_ancestor_without_creating_paths(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "new" / "unused"
+            value = candidate.filesystem_observation(path)
+            self.assertFalse(path.exists())
+            self.assertEqual(value["device"], str(Path(temporary).stat().st_dev))
+            self.assertGreater(value["free_bytes"], 0)
+
+    def test_source_output_and_tools_must_not_overlap(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            with self.assertRaisesRegex(ValueError, "non-overlapping"):
+                candidate.doctor(work_directory=root / "work", tools_directory=root / "work/tools", output_directory=root / "out")
+
     def test_provider_labels_are_not_acceptance_identities(self):
         self.assertEqual(candidate.environment_name({"RENDER": "true"}), "render")
         self.assertEqual(candidate.environment_name({"CLAUDE_CODE_REMOTE": "true"}), "claude-code-cloud")
@@ -93,6 +154,18 @@ class CandidateContract(unittest.TestCase):
                 result = candidate.build_pck("a" * 40, Path(temporary) / "proof")
             producer.assert_not_called()
             self.assertEqual(result["failure"]["category"], "source-integrity")
+
+    def test_budget_selection_is_bound_to_the_actual_environment_record(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "proof"
+            reservation = {"override": True, "reason": "Explicit local candidate workspace reservation", "disk_free_bytes": 1024}
+            observed = {"blockers": [{"category": "resource", "code": "disk"}], "environment": "local-or-other-runner", "reservation": reservation}
+            with patch.object(candidate, "doctor", return_value=observed):
+                result = candidate.build_pck("a" * 40, output)
+            self.assertEqual(result["resource_reservation"], reservation)
+            self.assertEqual(result["environment_evidence"]["sha256"], candidate.digest(output / "environment.json"))
+            self.assertEqual(result["environment_evidence"]["bytes"], (output / "environment.json").stat().st_size)
+            self.assertFalse(result["release_accepted"])
 
     def test_existing_output_is_preserved(self):
         with tempfile.TemporaryDirectory() as temporary:

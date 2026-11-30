@@ -84,8 +84,10 @@ def environment_name(env: dict[str, str]) -> str:
 
 def assess_resources(observed: dict, reservation: dict) -> list[dict]:
     blockers = []
-    for key, minimum in (("disk_free_bytes", reservation["disk_free_bytes"]),
-                         ("memory_available_bytes", reservation["memory_available_bytes"])):
+    for key in ("disk_free_bytes", "memory_available_bytes"):
+        if key not in reservation:
+            continue
+        minimum = reservation[key]
         value = observed.get(key)
         if type(value) is not int:
             blockers.append({"category": "infrastructure", "code": key + "_unknown", "required_bytes": minimum})
@@ -94,12 +96,88 @@ def assess_resources(observed: dict, reservation: dict) -> list[dict]:
     return blockers
 
 
-def doctor(root: Path = ROOT) -> dict:
+def selected_budget(config: dict, disk_mib: int | None = None, memory_mib: int | None = None, reason: str | None = None) -> dict:
+    changed = disk_mib is not None or memory_mib is not None
+    if changed and (not isinstance(reason, str) or len(reason.strip()) < 16):
+        raise ValueError("An explicit resource budget needs a specific recorded reason of at least 16 characters")
+    result = dict(config["reservation"])
+    for key, value in (("disk_free_bytes", disk_mib), ("memory_available_bytes", memory_mib)):
+        if value is not None:
+            if type(value) is not int or value <= 0:
+                raise ValueError("Resource budgets must be positive integer MiB values")
+            result[key] = value * 1024 * 1024
+    result["override"] = changed
+    result["reason"] = reason.strip() if changed else None
+    result["default_disk_free_bytes"] = config["reservation"]["disk_free_bytes"]
+    result["default_memory_available_bytes"] = config["reservation"]["memory_available_bytes"]
+    return result
+
+
+def canonical_absolute(path: Path, name: str) -> Path:
+    if not path.is_absolute() or path.resolve() != path:
+        raise ValueError(name + " must be an absolute canonical path without symlink ancestors")
+    return path
+
+
+def filesystem_observation(path: Path) -> dict:
+    requested = path.resolve()
+    existing = requested
+    while not existing.exists() and existing != existing.parent:
+        existing = existing.parent
+    stat = existing.stat()
+    disk = shutil.disk_usage(existing)
+    fs_type, mountpoint = "unknown", None
+    try:
+        for line in Path("/proc/self/mountinfo").read_text().splitlines():
+            before, after = line.split(" - ", 1)
+            encoded = before.split()[4]
+            mount = Path(re.sub(r"\\([0-7]{3})", lambda match: chr(int(match.group(1), 8)), encoded))
+            if requested.is_relative_to(mount) and (mountpoint is None or len(str(mount)) > len(str(mountpoint))):
+                fs_type, mountpoint = after.split()[0], mount
+    except (OSError, ValueError, IndexError):
+        pass
+    return {"requested_path": str(path), "resolved_path": str(requested), "observed_existing_path": str(existing),
+            "device": str(stat.st_dev), "filesystem_type": fs_type, "mountpoint": str(mountpoint) if mountpoint else None,
+            "ram_backed": fs_type in {"tmpfs", "ramfs"}, "total_bytes": disk.total, "used_bytes": disk.used, "free_bytes": disk.free}
+
+
+def group_filesystems(observations: dict[str, dict], role_budgets: dict[str, int]) -> list[dict]:
+    grouped = {}
+    for role, observed in observations.items():
+        key = observed["device"]
+        group = grouped.setdefault(key, {"device": key, "free_bytes": observed["free_bytes"], "filesystem_type": observed["filesystem_type"],
+                                        "ram_backed": observed["ram_backed"], "roles": [], "required_growth_bytes": 0})
+        group["free_bytes"] = min(group["free_bytes"], observed["free_bytes"])
+        group["roles"].append(role)
+        group["required_growth_bytes"] += role_budgets[role]
+    return list(grouped.values())
+
+
+def doctor(root: Path = ROOT, *, work_directory: Path | None = None, tools_directory: Path | None = None,
+           output_directory: Path | None = None, disk_budget_mib: int | None = None,
+           memory_budget_mib: int | None = None, budget_reason: str | None = None) -> dict:
     config = read_json(root / "ci/cloud/native-candidate.json")
+    reservation = selected_budget(config, disk_budget_mib, memory_budget_mib, budget_reason)
+    work = canonical_absolute(work_directory, "Work directory") if work_directory is not None else root.resolve() / ".native-ci"
+    tool_root = canonical_absolute(tools_directory, "Tools directory") if tools_directory is not None else root.resolve() / ".native-tools"
+    output = (output_directory or root / "dist/lumo-native-candidate").resolve()
+    locations = {"tools": tool_root, "work": work, "output": output}
+    for first, second in (("tools", "work"), ("tools", "output"), ("work", "output")):
+        if locations[first].is_relative_to(locations[second]) or locations[second].is_relative_to(locations[first]):
+            raise ValueError("Candidate tool, work and output directories must be separate, non-overlapping locations")
     memory = memory_observation()
-    disk = shutil.disk_usage(root)
-    observations = {"disk_free_bytes": disk.free, "memory_available_bytes": memory["effective_available_bytes"]}
-    blockers = assess_resources(observations, config["reservation"])
+    storage = {role: filesystem_observation(path) for role, path in locations.items()}
+    weights = config["disk_role_weights"]
+    total_weight = sum(weights.values())
+    role_budgets = {role: reservation["disk_free_bytes"] * weight // total_weight for role, weight in weights.items()}
+    tools_present = (tool_root / "bin" / config["engine_binary"]).is_file() and (tool_root / "python/bin/python").is_file()
+    if tools_present:
+        role_budgets["tools"] = 0  # Already allocated bytes are excluded from free space; no duplicate reservation.
+    filesystems = group_filesystems(storage, role_budgets)
+    blockers = assess_resources({"memory_available_bytes": memory["effective_available_bytes"]}, {"memory_available_bytes": reservation["memory_available_bytes"]})
+    for filesystem in filesystems:
+        for blocker in assess_resources({"disk_free_bytes": filesystem["free_bytes"]}, {"disk_free_bytes": filesystem["required_growth_bytes"]}):
+            blockers.append({**blocker, "device": filesystem["device"], "roles": filesystem["roles"]})
     system, machine = platform.system(), platform.machine()
     if system != "Linux" or machine not in ("x86_64", "AMD64"):
         blockers.append({"category": "infrastructure", "code": "unreviewed_engine_platform", "system": system, "machine": machine})
@@ -111,8 +189,11 @@ def doctor(root: Path = ROOT) -> dict:
     environment = environment_name(dict(os.environ))
     return {"schema": "game.build-environment/v1", "observed_at": datetime.now(timezone.utc).isoformat(),
             "environment": environment, "system": system, "machine": machine, "cpu_count": os.cpu_count(),
-            "disk": {"total_bytes": disk.total, "used_bytes": disk.used, "free_bytes": disk.free}, "memory": memory,
-            "tools": tools, "reservation": config["reservation"], "blockers": blockers,
+            "storage_locations": storage, "filesystems": filesystems, "memory": memory,
+            "ram_backed_reserved_growth_bytes": sum(item["required_growth_bytes"] for item in filesystems if item["ram_backed"]),
+            "ram_storage_note": "RAM-backed filesystem growth consumes available memory during the build; the selected budget is not a measured peak or preallocated space.",
+            "tools": tools, "prepared_native_tools_present": tools_present, "role_budgets": role_budgets,
+            "reservation": reservation, "blockers": blockers,
             "resource_preflight_passed": not blockers, "cloud_budget_verified": False,
             "cost_scope": "This read-only probe cannot inspect subscriptions, remaining provider quotas or spending limits. No remote build is scheduled.",
             "release_accepted": False}
@@ -209,18 +290,25 @@ def package_candidate(output: Path, record: dict, result: dict) -> None:
         ("lumo3d.pck", "lumo_game_source.json", "candidate.json", "SHA256SUMS", "runtime-proof.zip")) + "</ul></html>\n", encoding="utf-8")
 
 
-def build_pck(expected_commit: str, output: Path) -> dict:
+def build_pck(expected_commit: str, output: Path, *, work_directory: Path | None = None, tools_directory: Path | None = None,
+              disk_budget_mib: int | None = None, memory_budget_mib: int | None = None, budget_reason: str | None = None) -> dict:
     if not re.fullmatch(r"[0-9a-f]{40}", expected_commit):
         raise ValueError("An exact 40-character expected commit is required")
     output = output.resolve()
     if output.exists():
         raise ValueError("Refusing an existing candidate output directory")
-    observed = doctor()
+    if work_directory is not None and canonical_absolute(work_directory, "Work directory").exists():
+        raise ValueError("Refusing an existing candidate work directory")
+    observed = doctor(work_directory=work_directory, tools_directory=tools_directory, output_directory=output,
+                      disk_budget_mib=disk_budget_mib, memory_budget_mib=memory_budget_mib, budget_reason=budget_reason)
     output.mkdir(parents=True)
     write_json(output / "environment.json", observed)
     policy = read_json(ROOT / "ci/dual-platform-policy.json")
     record = {"schema": "game.native-candidate/v1", "status": "blocked", "release_accepted": False,
               "requested_commit": expected_commit, "environment": observed["environment"], "engine": policy["engine"],
+              "resource_reservation": observed.get("reservation"), "storage_locations": observed.get("storage_locations"),
+              "environment_evidence": {"path": "environment.json", "sha256": digest(output / "environment.json"),
+                                       "bytes": (output / "environment.json").stat().st_size},
               "full_acceptance": full_acceptance(policy), "minimum_runtime": {"executed": False, "status": "not_run"},
               "started_at": datetime.now(timezone.utc).isoformat()}
     try:
@@ -239,6 +327,10 @@ def build_pck(expected_commit: str, output: Path) -> dict:
         write_json(output / "build-dependencies.json", capture_dependencies(policy))
         record["build_dependencies_sha256"] = digest(output / "build-dependencies.json")
         manifest = {"checkout_root": str(ROOT), "product_commit": source["commit"], "product_tree": source["tree"], "engine": policy["engine"]}
+        if work_directory is not None:
+            manifest["candidate_work_root"] = str(work_directory)
+        if tools_directory is not None:
+            manifest["candidate_tools_root"] = str(tools_directory)
         result = producer.export_and_boot(manifest, output)
         unchanged, after = producer.provenance.collect_source(ROOT, policy)
         if unchanged != source or after != inventory:
@@ -256,24 +348,39 @@ def build_pck(expected_commit: str, output: Path) -> dict:
         write_json(output / "candidate.json", record)
 
 
+def add_location_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--work-directory", type=Path, help="New unused absolute directory for the fresh export worktree and profile")
+    parser.add_argument("--tools-directory", type=Path, help="Absolute location of the policy-verified engine and Python tools")
+    parser.add_argument("--disk-budget-mib", type=int, help="Explicit total additional disk reservation across tool/work/output roles")
+    parser.add_argument("--memory-budget-mib", type=int, help="Explicit required available memory; RAM-backed storage also consumes memory")
+    parser.add_argument("--budget-reason", help="Specific recorded reason required when choosing a non-default resource budget")
+
+
+def location_options(args: argparse.Namespace) -> dict:
+    return {key: getattr(args, key) for key in ("work_directory", "tools_directory", "disk_budget_mib", "memory_budget_mib", "budget_reason")}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     probe = sub.add_parser("doctor")
     probe.add_argument("--output", type=Path)
+    probe.add_argument("--candidate-output-directory", type=Path)
+    add_location_arguments(probe)
     candidate = sub.add_parser("pck")
     candidate.add_argument("--commit", required=True)
     candidate.add_argument("--output", type=Path, required=True)
+    add_location_arguments(candidate)
     args = parser.parse_args()
     if args.command == "doctor":
-        result = doctor()
+        result = doctor(output_directory=args.candidate_output_directory, **location_options(args))
         if args.output:
             if args.output.exists():
                 raise ValueError("Refusing an existing environment observation")
             write_json(args.output, result)
         print(json.dumps(result, indent=2))
         return 0 if result["resource_preflight_passed"] else 2
-    result = build_pck(args.commit, args.output)
+    result = build_pck(args.commit, args.output, **location_options(args))
     print(json.dumps({key: result.get(key) for key in ("schema", "status", "source", "artifact", "failure", "release_accepted")}, indent=2))
     return 0 if result["status"] == "candidate_available" else 2
 
