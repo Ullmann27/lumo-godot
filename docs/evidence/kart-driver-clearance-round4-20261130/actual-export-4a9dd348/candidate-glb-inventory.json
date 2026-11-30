@@ -1,0 +1,48 @@
+{
+  "bytes": 770680,
+  "sha256": "ff2ac63750eeda9eea1fea7d50c910176e38a871dc64bcfeec7e30b7f6ba68b7",
+  "asset": {
+    "generator": "Khronos glTF Blender I/O v4.3.47",
+    "version": "2.0"
+  },
+  "extensionsUsed": [
+    "KHR_materials_clearcoat"
+  ],
+  "extensionsRequired": [],
+  "meshes": [
+    {
+      "name": "Sphere.002",
+      "primitives": 8,
+      "triangles": 18448
+    },
+    {
+      "name": "Sphere.007",
+      "primitives": 8,
+      "triangles": 7932
+    },
+    {
+      "name": "Sphere.008",
+      "primitives": 8,
+      "triangles": 3122
+    },
+    {
+      "name": "Cube.019",
+      "primitives": 5,
+      "triangles": 960
+    }
+  ],
+  "materials": [
+    "GraphiteComposite",
+    "WovenSeatUpholstery",
+    "BrushedAluminium",
+    "SatinAccent",
+    "RearBrakeLens",
+    "Fleet_kupferpfeil_paint",
+    "InsetCyanLens",
+    "CeramicPearl",
+    "LampGlass",
+    "Titanium_bbb29d",
+    "Titanium_847199",
+    "Titanium_697998"
+  ]
+}

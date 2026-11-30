@@ -1,0 +1,636 @@
+{
+  "status": "READ_ONLY_EXACT_TRIANGLE_COMPARISON",
+  "method": "Counter multiset of all original triangle vertex attribute bytes; cyclic rotation only; winding preserved; no tolerance or filters.",
+  "source_commit": "4a9dd3485c441fbeb14559d53f904078d9eebedf",
+  "script_sha256": "222f9cd7f2aaafa65068fccbf66f668abc7ac997d3a304b6c037390157d2468f",
+  "model_sha256": {
+    "original": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+    "default": "04f91279ce47ada61cbea8bff4abb0bcd25fa2491f75bd7608781d770a8081fb",
+    "candidate": "ff2ac63750eeda9eea1fea7d50c910176e38a871dc64bcfeec7e30b7f6ba68b7"
+  },
+  "default_against_original": {
+    "LOD0": {
+      "node_transform_identical": true,
+      "surfaces": {
+        "BrushedAluminium": {
+          "triangles_original": 4292,
+          "triangles_other": 4292,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "CeramicPearl": {
+          "triangles_original": 28,
+          "triangles_other": 28,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "Fleet_kupferpfeil_paint": {
+          "triangles_original": 3676,
+          "triangles_other": 3676,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "GraphiteComposite": {
+          "triangles_original": 2568,
+          "triangles_other": 2568,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "InsetCyanLens": {
+          "triangles_original": 1056,
+          "triangles_other": 1056,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "RearBrakeLens": {
+          "triangles_original": 376,
+          "triangles_other": 376,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "SatinAccent": {
+          "triangles_original": 1968,
+          "triangles_other": 1968,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "WovenSeatUpholstery": {
+          "triangles_original": 1148,
+          "triangles_other": 1148,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        }
+      }
+    },
+    "LOD1": {
+      "node_transform_identical": true,
+      "surfaces": {
+        "BrushedAluminium": {
+          "triangles_original": 1386,
+          "triangles_other": 1386,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 175,
+          "other_only_triangles_all_attributes": 175,
+          "original_only_triangles_positions": 8,
+          "other_only_triangles_positions": 8
+        },
+        "CeramicPearl": {
+          "triangles_original": 24,
+          "triangles_other": 24,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "Fleet_kupferpfeil_paint": {
+          "triangles_original": 1812,
+          "triangles_other": 1812,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "GraphiteComposite": {
+          "triangles_original": 1328,
+          "triangles_other": 1328,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 146,
+          "other_only_triangles_all_attributes": 146,
+          "original_only_triangles_positions": 26,
+          "other_only_triangles_positions": 26
+        },
+        "InsetCyanLens": {
+          "triangles_original": 320,
+          "triangles_other": 320,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 109,
+          "other_only_triangles_all_attributes": 109,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "RearBrakeLens": {
+          "triangles_original": 88,
+          "triangles_other": 88,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "SatinAccent": {
+          "triangles_original": 1024,
+          "triangles_other": 1024,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "WovenSeatUpholstery": {
+          "triangles_original": 516,
+          "triangles_other": 516,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 235,
+          "other_only_triangles_all_attributes": 235,
+          "original_only_triangles_positions": 68,
+          "other_only_triangles_positions": 68
+        }
+      }
+    },
+    "LOD2": {
+      "node_transform_identical": true,
+      "surfaces": {
+        "BrushedAluminium": {
+          "triangles_original": 516,
+          "triangles_other": 516,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 180,
+          "other_only_triangles_all_attributes": 180,
+          "original_only_triangles_positions": 48,
+          "other_only_triangles_positions": 48
+        },
+        "CeramicPearl": {
+          "triangles_original": 10,
+          "triangles_other": 10,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "Fleet_kupferpfeil_paint": {
+          "triangles_original": 768,
+          "triangles_other": 768,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "GraphiteComposite": {
+          "triangles_original": 510,
+          "triangles_other": 508,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 132,
+          "other_only_triangles_all_attributes": 130,
+          "original_only_triangles_positions": 40,
+          "other_only_triangles_positions": 38
+        },
+        "InsetCyanLens": {
+          "triangles_original": 118,
+          "triangles_other": 118,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 60,
+          "other_only_triangles_all_attributes": 60,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "RearBrakeLens": {
+          "triangles_original": 24,
+          "triangles_other": 24,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "SatinAccent": {
+          "triangles_original": 412,
+          "triangles_other": 414,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 28,
+          "other_only_triangles_all_attributes": 30,
+          "original_only_triangles_positions": 6,
+          "other_only_triangles_positions": 8
+        },
+        "WovenSeatUpholstery": {
+          "triangles_original": 196,
+          "triangles_other": 196,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 161,
+          "other_only_triangles_all_attributes": 161,
+          "original_only_triangles_positions": 61,
+          "other_only_triangles_positions": 61
+        }
+      }
+    },
+    "ShowroomDetail": {
+      "node_transform_identical": true,
+      "surfaces": {
+        "LampGlass": {
+          "triangles_original": 376,
+          "triangles_other": 376,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "SatinAccent": {
+          "triangles_original": 224,
+          "triangles_other": 224,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "Titanium_697998": {
+          "triangles_original": 120,
+          "triangles_other": 120,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "Titanium_847199": {
+          "triangles_original": 120,
+          "triangles_other": 120,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "Titanium_bbb29d": {
+          "triangles_original": 120,
+          "triangles_other": 120,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        }
+      }
+    }
+  },
+  "candidate_against_original": {
+    "LOD0": {
+      "node_transform_identical": true,
+      "surfaces": {
+        "BrushedAluminium": {
+          "triangles_original": 4292,
+          "triangles_other": 4292,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 762,
+          "other_only_triangles_all_attributes": 762,
+          "original_only_triangles_positions": 752,
+          "other_only_triangles_positions": 752
+        },
+        "CeramicPearl": {
+          "triangles_original": 28,
+          "triangles_other": 28,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "Fleet_kupferpfeil_paint": {
+          "triangles_original": 3676,
+          "triangles_other": 3676,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "GraphiteComposite": {
+          "triangles_original": 2568,
+          "triangles_other": 4734,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 1420,
+          "other_only_triangles_all_attributes": 3586,
+          "original_only_triangles_positions": 1392,
+          "other_only_triangles_positions": 3558
+        },
+        "InsetCyanLens": {
+          "triangles_original": 1056,
+          "triangles_other": 1056,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "RearBrakeLens": {
+          "triangles_original": 376,
+          "triangles_other": 376,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "SatinAccent": {
+          "triangles_original": 1968,
+          "triangles_other": 1968,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 152,
+          "other_only_triangles_all_attributes": 152,
+          "original_only_triangles_positions": 152,
+          "other_only_triangles_positions": 152
+        },
+        "WovenSeatUpholstery": {
+          "triangles_original": 1148,
+          "triangles_other": 2318,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 1148,
+          "other_only_triangles_all_attributes": 2318,
+          "original_only_triangles_positions": 1148,
+          "other_only_triangles_positions": 2318
+        }
+      }
+    },
+    "LOD1": {
+      "node_transform_identical": true,
+      "surfaces": {
+        "BrushedAluminium": {
+          "triangles_original": 1386,
+          "triangles_other": 1668,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 974,
+          "other_only_triangles_all_attributes": 1256,
+          "original_only_triangles_positions": 563,
+          "other_only_triangles_positions": 845
+        },
+        "CeramicPearl": {
+          "triangles_original": 24,
+          "triangles_other": 28,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 22,
+          "other_only_triangles_all_attributes": 26,
+          "original_only_triangles_positions": 11,
+          "other_only_triangles_positions": 15
+        },
+        "Fleet_kupferpfeil_paint": {
+          "triangles_original": 1812,
+          "triangles_other": 2116,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 1642,
+          "other_only_triangles_all_attributes": 1946,
+          "original_only_triangles_positions": 802,
+          "other_only_triangles_positions": 1106
+        },
+        "GraphiteComposite": {
+          "triangles_original": 1328,
+          "triangles_other": 1926,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 1309,
+          "other_only_triangles_all_attributes": 1907,
+          "original_only_triangles_positions": 1006,
+          "other_only_triangles_positions": 1604
+        },
+        "InsetCyanLens": {
+          "triangles_original": 320,
+          "triangles_other": 372,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 305,
+          "other_only_triangles_all_attributes": 357,
+          "original_only_triangles_positions": 145,
+          "other_only_triangles_positions": 197
+        },
+        "RearBrakeLens": {
+          "triangles_original": 88,
+          "triangles_other": 120,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 88,
+          "other_only_triangles_all_attributes": 120,
+          "original_only_triangles_positions": 80,
+          "other_only_triangles_positions": 112
+        },
+        "SatinAccent": {
+          "triangles_original": 1024,
+          "triangles_other": 1116,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 855,
+          "other_only_triangles_all_attributes": 947,
+          "original_only_triangles_positions": 432,
+          "other_only_triangles_positions": 524
+        },
+        "WovenSeatUpholstery": {
+          "triangles_original": 516,
+          "triangles_other": 586,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 516,
+          "other_only_triangles_all_attributes": 586,
+          "original_only_triangles_positions": 516,
+          "other_only_triangles_positions": 586
+        }
+      }
+    },
+    "LOD2": {
+      "node_transform_identical": true,
+      "surfaces": {
+        "BrushedAluminium": {
+          "triangles_original": 516,
+          "triangles_other": 594,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 471,
+          "other_only_triangles_all_attributes": 549,
+          "original_only_triangles_positions": 256,
+          "other_only_triangles_positions": 334
+        },
+        "CeramicPearl": {
+          "triangles_original": 10,
+          "triangles_other": 10,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "Fleet_kupferpfeil_paint": {
+          "triangles_original": 768,
+          "triangles_other": 890,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 718,
+          "other_only_triangles_all_attributes": 840,
+          "original_only_triangles_positions": 347,
+          "other_only_triangles_positions": 469
+        },
+        "GraphiteComposite": {
+          "triangles_original": 510,
+          "triangles_other": 754,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 436,
+          "other_only_triangles_all_attributes": 680,
+          "original_only_triangles_positions": 379,
+          "other_only_triangles_positions": 623
+        },
+        "InsetCyanLens": {
+          "triangles_original": 118,
+          "triangles_other": 126,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 99,
+          "other_only_triangles_all_attributes": 107,
+          "original_only_triangles_positions": 21,
+          "other_only_triangles_positions": 29
+        },
+        "RearBrakeLens": {
+          "triangles_original": 24,
+          "triangles_other": 40,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 24,
+          "other_only_triangles_all_attributes": 40,
+          "original_only_triangles_positions": 24,
+          "other_only_triangles_positions": 40
+        },
+        "SatinAccent": {
+          "triangles_original": 412,
+          "triangles_other": 482,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 380,
+          "other_only_triangles_all_attributes": 450,
+          "original_only_triangles_positions": 179,
+          "other_only_triangles_positions": 249
+        },
+        "WovenSeatUpholstery": {
+          "triangles_original": 196,
+          "triangles_other": 226,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 196,
+          "other_only_triangles_all_attributes": 226,
+          "original_only_triangles_positions": 196,
+          "other_only_triangles_positions": 226
+        }
+      }
+    },
+    "ShowroomDetail": {
+      "node_transform_identical": true,
+      "surfaces": {
+        "LampGlass": {
+          "triangles_original": 376,
+          "triangles_other": 376,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "SatinAccent": {
+          "triangles_original": 224,
+          "triangles_other": 224,
+          "identical_oriented_triangle_attributes": false,
+          "identical_oriented_triangle_positions": false,
+          "original_only_triangles_all_attributes": 224,
+          "other_only_triangles_all_attributes": 224,
+          "original_only_triangles_positions": 224,
+          "other_only_triangles_positions": 224
+        },
+        "Titanium_697998": {
+          "triangles_original": 120,
+          "triangles_other": 120,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "Titanium_847199": {
+          "triangles_original": 120,
+          "triangles_other": 120,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        },
+        "Titanium_bbb29d": {
+          "triangles_original": 120,
+          "triangles_other": 120,
+          "identical_oriented_triangle_attributes": true,
+          "identical_oriented_triangle_positions": true,
+          "original_only_triangles_all_attributes": 0,
+          "other_only_triangles_all_attributes": 0,
+          "original_only_triangles_positions": 0,
+          "other_only_triangles_positions": 0
+        }
+      }
+    }
+  },
+  "production_registered": false
+}

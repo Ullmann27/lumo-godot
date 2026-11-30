@@ -1,0 +1,14 @@
+{
+  "status": "IMAGES_COMPLETE_WRAPPER_RECEIPT_FAILED_ENOSPC",
+  "wrapper_exit_code": 1,
+  "child_exit_code": null,
+  "child_exit_code_note": "The monitoring process failed while saving its final receipt; the numeric child exit was not persisted.",
+  "renderer_completion_marker_present": false,
+  "validated_images": 8,
+  "complete_image_hashes_verified": true,
+  "original_sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+  "candidate_sha256": "ff2ac63750eeda9eea1fea7d50c910176e38a871dc64bcfeec7e30b7f6ba68b7",
+  "render_script_sha256": "6f015e55b8f3725fe39c8aee1d8021b18cdda62b1a2e1b6cc6ee9cb58bec8c28",
+  "godot_render_acceptance": false,
+  "production_registered": false
+}

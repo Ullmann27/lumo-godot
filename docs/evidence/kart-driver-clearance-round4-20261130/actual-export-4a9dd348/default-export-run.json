@@ -1,0 +1,34 @@
+{
+  "source_commit": "4a9dd3485c441fbeb14559d53f904078d9eebedf",
+  "command": [
+    "/usr/bin/blender",
+    "-b",
+    "--factory-startup",
+    "-t",
+    "2",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "/workspace/scratch/a419059a55eb/lumo-profile-candidate-20261130/tools/lumo_kart_art/karts/build_fleet.py",
+    "--",
+    "--only",
+    "kupferpfeil",
+    "--output-root",
+    "/run/lumo-kupferpfeil-default-control-20261130",
+    "--skip-preview"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 1.855008479999924,
+  "peak_rss_bytes": 240984064,
+  "minimum_available_memory_bytes": 4011843584,
+  "actual_os_thread_peak": 13,
+  "configured_blender_threads": 2,
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "abort": null,
+  "output_path": "/run/lumo-kupferpfeil-default-control-20261130",
+  "blender_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "production_registered": false
+}

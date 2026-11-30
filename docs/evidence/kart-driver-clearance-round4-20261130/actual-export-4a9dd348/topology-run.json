@@ -1,0 +1,28 @@
+{
+  "source_commit": "4a9dd3485c441fbeb14559d53f904078d9eebedf",
+  "command": [
+    "/usr/bin/blender",
+    "-b",
+    "--factory-startup",
+    "-t",
+    "2",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "/workspace/scratch/a419059a55eb/lumo-profile-candidate-20261130/evidence/inspect_actual_glb.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 2.211254611000186,
+  "peak_rss_bytes": 244613120,
+  "minimum_available_memory_bytes": 3802603520,
+  "actual_os_thread_peak": 13,
+  "configured_blender_threads": 2,
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "abort": null,
+  "output_path": "/run/lumo-kupferpfeil-profile-v1-20261130",
+  "blender_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "production_registered": false
+}

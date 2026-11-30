@@ -1,0 +1,45 @@
+{
+  "source_commit": "4a9dd3485c441fbeb14559d53f904078d9eebedf",
+  "source_package": "/workspace/scratch/a419059a55eb/lumo-profile-candidate-20261130",
+  "files": [
+    {
+      "path": "tools/lumo_kart_art/karts/build_fleet.py",
+      "sha256": "891b3271f4d401dac57e221b6c7bb4549534a77f32cf0b911510804c01e1bbbe"
+    },
+    {
+      "path": "tools/lumo_kart_art/karts/component_seat_profile.py",
+      "sha256": "dc2e3b4319d719d9c744a663749e04615d5b46ea1ab1b71b0dc2edb15213b6c1"
+    },
+    {
+      "path": "tools/lumo_kart_art/karts/profiles/kupferpfeil_component_v1.json",
+      "sha256": "0a22b8fa0d79de6b2194265a87087b248ff01792377890caee226b5d5c3047c4"
+    },
+    {
+      "path": "tools/lumo_kart_art/review/derive_kupferpfeil_sections.py",
+      "sha256": "78591783f7c4e9152899deb8a66d8159486e02638a4affa186c45d05b4d8fa11"
+    },
+    {
+      "path": "tools/lumo_kart_art/karts/build_karts.py",
+      "sha256": "33d9ac7a959580e29bb12fa7599d0c54d1de03ce3c3fded5996f4aa6dc48ddca"
+    },
+    {
+      "path": "tools/lumo_kart_art/karts/console_fleet.py",
+      "sha256": "b45f9259d098cd1d83a5c9acf12d9132ee39378abea3603ff6901533c4c95c6f"
+    }
+  ],
+  "disk_available_bytes": 483266560,
+  "memory": {
+    "MemTotal": 10451427328,
+    "MemAvailable": 5865603072
+  },
+  "blender_path": "/usr/bin/blender",
+  "blender_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "output_path": "/run/lumo-kupferpfeil-profile-v1-20261130",
+  "output_exists": false,
+  "output_filesystem_free_bytes": 5225713664,
+  "planned_maximum_process_rss_bytes": 1610612736,
+  "planned_maximum_output_growth_bytes": 134217728,
+  "preserved_memory_floor_bytes": 2147483648,
+  "required_combined_available_memory_bytes": 3892314112,
+  "status": "PASS_FOR_ONE_ISOLATED_BLENDER_EXPORT"
+}

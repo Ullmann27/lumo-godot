@@ -1,0 +1,259 @@
+{
+  "schema": "game.body-model-comparison/v1",
+  "engine": "4.3.2",
+  "renderer": "Cycles CPU",
+  "scope": "Body-shell engineering review with original GLB materials; LOD0 plus showroom detail, no driver or mechanical platform.",
+  "godot_render_acceptance": false,
+  "full_acceptance": false,
+  "source_script_sha256": "6f015e55b8f3725fe39c8aee1d8021b18cdda62b1a2e1b6cc6ee9cb58bec8c28",
+  "renders": [
+    {
+      "variant": "original",
+      "source_path": "/workspace/scratch/a419059a55eb/lumo-profile-candidate-20261130/evidence/original-kupferpfeil.glb",
+      "source_sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+      "mesh_names": [
+        "LOD0",
+        "LOD1",
+        "LOD2",
+        "ShowroomDetail"
+      ],
+      "view": "front_three_quarter",
+      "camera_godot_m": [
+        3.1,
+        2.25,
+        -3.7
+      ],
+      "target_godot_m": [
+        0,
+        0.54,
+        0
+      ],
+      "lens_mm": 48,
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "path": "original_front_three_quarter.png",
+      "bytes": 531932,
+      "sha256": "80ee1a7c5c4754978979ba04b778c166a7094b89734904020c098dc9af5f5a53"
+    },
+    {
+      "variant": "original",
+      "source_path": "/workspace/scratch/a419059a55eb/lumo-profile-candidate-20261130/evidence/original-kupferpfeil.glb",
+      "source_sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+      "mesh_names": [
+        "LOD0",
+        "LOD1",
+        "LOD2",
+        "ShowroomDetail"
+      ],
+      "view": "rear_three_quarter",
+      "camera_godot_m": [
+        -3.2,
+        2.0,
+        3.9
+      ],
+      "target_godot_m": [
+        0,
+        0.54,
+        0
+      ],
+      "lens_mm": 48,
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "path": "original_rear_three_quarter.png",
+      "bytes": 509966,
+      "sha256": "a79a2ebe1c0e2d733e72a693f861e55a32894cf30b91f884a4ed9761facb4b4a"
+    },
+    {
+      "variant": "original",
+      "source_path": "/workspace/scratch/a419059a55eb/lumo-profile-candidate-20261130/evidence/original-kupferpfeil.glb",
+      "source_sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+      "mesh_names": [
+        "LOD0",
+        "LOD1",
+        "LOD2",
+        "ShowroomDetail"
+      ],
+      "view": "seat_controls",
+      "camera_godot_m": [
+        1.8,
+        2.6,
+        -1.1
+      ],
+      "target_godot_m": [
+        0,
+        0.82,
+        -0.06
+      ],
+      "lens_mm": 58,
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "path": "original_seat_controls.png",
+      "bytes": 610141,
+      "sha256": "cbeaa6b6405c754e7addffbb0430252af16e8f9d80f70782a1e354ff978eea67"
+    },
+    {
+      "variant": "original",
+      "source_path": "/workspace/scratch/a419059a55eb/lumo-profile-candidate-20261130/evidence/original-kupferpfeil.glb",
+      "source_sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+      "mesh_names": [
+        "LOD0",
+        "LOD1",
+        "LOD2",
+        "ShowroomDetail"
+      ],
+      "view": "side_profile",
+      "camera_godot_m": [
+        4.7,
+        1.15,
+        0
+      ],
+      "target_godot_m": [
+        0,
+        0.54,
+        0
+      ],
+      "lens_mm": 55,
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "path": "original_side_profile.png",
+      "bytes": 511050,
+      "sha256": "357ebed7d1563cfc95d999dd86fba8ecad26d21f60546e17700929322250e803"
+    },
+    {
+      "variant": "candidate",
+      "source_path": "/workspace/scratch/a419059a55eb/lumo-profile-candidate-20261130/evidence/candidate-component-v1.glb",
+      "source_sha256": "ff2ac63750eeda9eea1fea7d50c910176e38a871dc64bcfeec7e30b7f6ba68b7",
+      "mesh_names": [
+        "LOD0",
+        "LOD1",
+        "LOD2",
+        "ShowroomDetail"
+      ],
+      "view": "front_three_quarter",
+      "camera_godot_m": [
+        3.1,
+        2.25,
+        -3.7
+      ],
+      "target_godot_m": [
+        0,
+        0.54,
+        0
+      ],
+      "lens_mm": 48,
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "path": "candidate_front_three_quarter.png",
+      "bytes": 532429,
+      "sha256": "bc6e75c47214d60c66c52b8b50413583077402cb8c375785dd056936e6d8c9a5"
+    },
+    {
+      "variant": "candidate",
+      "source_path": "/workspace/scratch/a419059a55eb/lumo-profile-candidate-20261130/evidence/candidate-component-v1.glb",
+      "source_sha256": "ff2ac63750eeda9eea1fea7d50c910176e38a871dc64bcfeec7e30b7f6ba68b7",
+      "mesh_names": [
+        "LOD0",
+        "LOD1",
+        "LOD2",
+        "ShowroomDetail"
+      ],
+      "view": "rear_three_quarter",
+      "camera_godot_m": [
+        -3.2,
+        2.0,
+        3.9
+      ],
+      "target_godot_m": [
+        0,
+        0.54,
+        0
+      ],
+      "lens_mm": 48,
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "path": "candidate_rear_three_quarter.png",
+      "bytes": 507889,
+      "sha256": "b405dd7cb5fd310ad64485f77b817d35aba0c27972e2c583b2b3245ea3da89bc"
+    },
+    {
+      "variant": "candidate",
+      "source_path": "/workspace/scratch/a419059a55eb/lumo-profile-candidate-20261130/evidence/candidate-component-v1.glb",
+      "source_sha256": "ff2ac63750eeda9eea1fea7d50c910176e38a871dc64bcfeec7e30b7f6ba68b7",
+      "mesh_names": [
+        "LOD0",
+        "LOD1",
+        "LOD2",
+        "ShowroomDetail"
+      ],
+      "view": "seat_controls",
+      "camera_godot_m": [
+        1.8,
+        2.6,
+        -1.1
+      ],
+      "target_godot_m": [
+        0,
+        0.82,
+        -0.06
+      ],
+      "lens_mm": 58,
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "path": "candidate_seat_controls.png",
+      "bytes": 606625,
+      "sha256": "2f7969145c284dbec09148c2696cc5f6accc11d1d4b6236f79b729993b5bd17e"
+    },
+    {
+      "variant": "candidate",
+      "source_path": "/workspace/scratch/a419059a55eb/lumo-profile-candidate-20261130/evidence/candidate-component-v1.glb",
+      "source_sha256": "ff2ac63750eeda9eea1fea7d50c910176e38a871dc64bcfeec7e30b7f6ba68b7",
+      "mesh_names": [
+        "LOD0",
+        "LOD1",
+        "LOD2",
+        "ShowroomDetail"
+      ],
+      "view": "side_profile",
+      "camera_godot_m": [
+        4.7,
+        1.15,
+        0
+      ],
+      "target_godot_m": [
+        0,
+        0.54,
+        0
+      ],
+      "lens_mm": 55,
+      "samples": 16,
+      "resolution": [
+        640,
+        480
+      ],
+      "path": "candidate_side_profile.png",
+      "bytes": 508175,
+      "sha256": "d570bfaa235d2e60a008624144b598043b3de5a1a5bb8f2eb3bc01e69a1f12f5"
+    }
+  ]
+}

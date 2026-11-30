@@ -1,0 +1,218 @@
+{
+  "source_commit": "4a9dd3485c441fbeb14559d53f904078d9eebedf",
+  "source_tree": "ee43ff3da5c320f4f3f2119cbc829b0263047d11",
+  "status": "DEVELOPMENT_EVIDENCE_NO_PRODUCTION_ACCEPTANCE",
+  "files": [
+    {
+      "name": "candidate-authoring.json",
+      "bytes": 3098,
+      "sha256": "ed31e076cafba65fb347a95f8c9537a022b7ab79dfe85a5f7212643d4b65aca1",
+      "git_blob_sha1": "f12cdc3edca791a85bde2621ae6248ee04cbb21b"
+    },
+    {
+      "name": "actual-glb-topology.json",
+      "bytes": 77791,
+      "sha256": "415a3c67b1aba941452c20d882c9f401acc1e83e6e8bf94ba84844ee98107d0b",
+      "git_blob_sha1": "9b8e3c93c1fffb6eeadaf1c21c2f632cdc99c9a3"
+    },
+    {
+      "name": "default-control-structure-comparison.json",
+      "bytes": 6058,
+      "sha256": "04046e53c9581ebc89f64d10002f9d5adba376dca320dec2171b93d8514dfc52",
+      "git_blob_sha1": "0ffb71e0c736fdc9d675fca5478b2ede98059d9a"
+    },
+    {
+      "name": "default-control-byte-comparison.json",
+      "bytes": 234,
+      "sha256": "49ec6190bc682b58d0c2579f9a881e458fdb0e322d93c251309d974bb9801655",
+      "git_blob_sha1": "ee841282f87f3ce4696434be8bb620d06907ffe3"
+    },
+    {
+      "name": "candidate-glb-inventory.json",
+      "bytes": 942,
+      "sha256": "0b06dc694d90ae74a277ecc6427dd3bb9edc5898414525f5c5565bc13332db54",
+      "git_blob_sha1": "d8b960c2ba4b64897deb56f02fdc838bb4f3964f"
+    },
+    {
+      "name": "export-run.json",
+      "bytes": 1066,
+      "sha256": "94e9a8fff4dad55cb207cc330d4c91d0a7996645e8318ae9a14a9a3d502c6d8f",
+      "git_blob_sha1": "41eca2774b08c6da5e21a442ea55666603f1c2d3"
+    },
+    {
+      "name": "export.stdout.log",
+      "bytes": 749,
+      "sha256": "82c954e7f713dbb6c244187b59ef465188ce15ee9f077310865268d952d8266c",
+      "git_blob_sha1": "532fc0e357c39d887556d4a7fc70f8258149a3e6"
+    },
+    {
+      "name": "export-preflight.json",
+      "bytes": 1783,
+      "sha256": "1fe288597f96031b2c39979b82ab50c815e4efedc7b68eaedcf0b8e8d1073b73",
+      "git_blob_sha1": "69e3f833f6bf6c8ac089aaced71c243def8d0789"
+    },
+    {
+      "name": "export-preflight-workspace-blocked.json",
+      "bytes": 1505,
+      "sha256": "3284ef2edf28828137bfb50568d47684b075299cbf05503fb65834f143f50682",
+      "git_blob_sha1": "78c939f03435a457d6ebcbbeb9ff9f0eb2fb5294"
+    },
+    {
+      "name": "default-export-run.json",
+      "bytes": 913,
+      "sha256": "e48b4061945b4752ace4f7ab1680ce5557fe0beb2a530bbeb85fcc069a1e2817",
+      "git_blob_sha1": "6d3e68018b656b83933b05576f25687682e7b6bc"
+    },
+    {
+      "name": "default-export.stdout.log",
+      "bytes": 749,
+      "sha256": "ab56bcccae6114ba55919eea78fd11deb18362d520a6866d25fbdebc2545cd62",
+      "git_blob_sha1": "a96f387f90bb9f75e582036f68a65311b34692cc"
+    },
+    {
+      "name": "topology-run.json",
+      "bytes": 758,
+      "sha256": "2505f015c111b44722ac54279b6654a40a7579478a4ae4d57c947b109cf7fb0a",
+      "git_blob_sha1": "86262a5db5130c3495f3c5aa45b3554bb60ffd9d"
+    },
+    {
+      "name": "topology.stdout.log",
+      "bytes": 1653,
+      "sha256": "4146cb75d49f4c60bea90c889e201535065c317f736db0ab34a18008d3b51175",
+      "git_blob_sha1": "fd0157fd5d4416cd15e8bf484baca8956684fa2b"
+    },
+    {
+      "name": "render-recovery.json",
+      "bytes": 707,
+      "sha256": "c7aecf6b8b4acfafaa4cd84d598aea82785cea280d2b081f0eae2e761d6b22ca",
+      "git_blob_sha1": "408cb9b86e26f3e17b535c58ccbbc7539349f9c3"
+    },
+    {
+      "name": "render.stdout.log",
+      "bytes": 4096,
+      "sha256": "892c0e3215fa36a31cc85e264f39d03f93f54ba4be1e505ce5815ac0f4fb6b1c",
+      "git_blob_sha1": "a9cd90469e6f04cc0fcf661014b2e9f96a70a490"
+    },
+    {
+      "name": "render-run.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "name": "run_first_export.py",
+      "bytes": 3065,
+      "sha256": "685c30849766397a7934df2d44a41a7c67fa856fa5b040d88f93386bcfa2e688",
+      "git_blob_sha1": "dafc8d8bee2c770fb4f862e5470a834cf5c453ca"
+    },
+    {
+      "name": "run_default_control.py",
+      "bytes": 3239,
+      "sha256": "9895cbf67f2b0b3c10ba3ce538e7d8f69cc93a65ceffb288f48811af5e82e1d4",
+      "git_blob_sha1": "e7a497fda894a1a373070e9c6d2594978c0b09ac"
+    },
+    {
+      "name": "run_topology.py",
+      "bytes": 3087,
+      "sha256": "25320d51ed8b7d53cbe4efc88cd0b960d446765e92c1ea857a5af181210bad18",
+      "git_blob_sha1": "32f852950982ca4754164ec16cf2f4d26e86c879"
+    },
+    {
+      "name": "inspect_actual_glb.py",
+      "bytes": 6114,
+      "sha256": "3fb64950a25eff0576a0748d9f31906a18b4bb5c1d83d8823ff9adfa1ca036a8",
+      "git_blob_sha1": "ec1989d874c456086ada77f6e1157f5e081de84a"
+    },
+    {
+      "name": "run_model_review.py",
+      "bytes": 3360,
+      "sha256": "3b1e1442f2dd2eb4986eb422a05fd34fa903bcd38747c771880cdda37880da70",
+      "git_blob_sha1": "91d2e5fd5a21064fd6f7419a8545f26c0c55588b"
+    },
+    {
+      "name": "candidate-component-v1.glb",
+      "bytes": 770680,
+      "sha256": "ff2ac63750eeda9eea1fea7d50c910176e38a871dc64bcfeec7e30b7f6ba68b7",
+      "git_blob_sha1": "05e8651fc0a048aaeca990fc4c1aec53c4b50e78"
+    },
+    {
+      "name": "default-control-kupferpfeil.glb",
+      "bytes": 644528,
+      "sha256": "04f91279ce47ada61cbea8bff4abb0bcd25fa2491f75bd7608781d770a8081fb",
+      "git_blob_sha1": "7bdca5f43c63fd4d4371fbad0708db4834cb1428"
+    },
+    {
+      "name": "compare_triangle_attributes.py",
+      "bytes": 7647,
+      "sha256": "222f9cd7f2aaafa65068fccbf66f668abc7ac997d3a304b6c037390157d2468f",
+      "git_blob_sha1": "8947f899b4a59f1dc9384a7e3fd91a5cf5f8f9b2"
+    },
+    {
+      "name": "triangle-attribute-comparison.json",
+      "bytes": 26627,
+      "sha256": "f463cef0de45a9db23ff077e60b7e6750c46e73d1bd455ae040196fe9e0d3d45",
+      "git_blob_sha1": "8e3e5ecd20e3530d628311d4e328c03825ddb1d2"
+    },
+    {
+      "name": "FIRST_ACTUAL_EXPORT.md",
+      "bytes": 7301,
+      "sha256": "603f26c40c363721e5ff6d5a797255d846b08d15867b2c50675377350f0e660a",
+      "git_blob_sha1": "63430e2d8661e825bcfe9b55920c98259f0b3991"
+    },
+    {
+      "name": "visuals/candidate_front_three_quarter.png",
+      "bytes": 532429,
+      "sha256": "bc6e75c47214d60c66c52b8b50413583077402cb8c375785dd056936e6d8c9a5",
+      "git_blob_sha1": "6fa5d4608de281cb108f09e2402995c5320eb1a3"
+    },
+    {
+      "name": "visuals/candidate_rear_three_quarter.png",
+      "bytes": 507889,
+      "sha256": "b405dd7cb5fd310ad64485f77b817d35aba0c27972e2c583b2b3245ea3da89bc",
+      "git_blob_sha1": "9fc8138729ad87a47b5465c83523e3c48d9f1d4a"
+    },
+    {
+      "name": "visuals/candidate_seat_controls.png",
+      "bytes": 606625,
+      "sha256": "2f7969145c284dbec09148c2696cc5f6accc11d1d4b6236f79b729993b5bd17e",
+      "git_blob_sha1": "333fe96a267c4d91d33d3fdb15ad8c08b9712a7f"
+    },
+    {
+      "name": "visuals/candidate_side_profile.png",
+      "bytes": 508175,
+      "sha256": "d570bfaa235d2e60a008624144b598043b3de5a1a5bb8f2eb3bc01e69a1f12f5",
+      "git_blob_sha1": "2b2e3b866b6fd2f7085e23c018c596da08488488"
+    },
+    {
+      "name": "visuals/model-review.json",
+      "bytes": 6726,
+      "sha256": "7b96dcd83fb66a02087dfb05437ad74569f43df6f566c268647933cc3182fb92",
+      "git_blob_sha1": "a3c002d7e117ab66ce7da7e2b6b973f3f8d4011e"
+    },
+    {
+      "name": "visuals/original_front_three_quarter.png",
+      "bytes": 531932,
+      "sha256": "80ee1a7c5c4754978979ba04b778c166a7094b89734904020c098dc9af5f5a53",
+      "git_blob_sha1": "40101cd9d93fe28845b52bab3ccb27a0d333836f"
+    },
+    {
+      "name": "visuals/original_rear_three_quarter.png",
+      "bytes": 509966,
+      "sha256": "a79a2ebe1c0e2d733e72a693f861e55a32894cf30b91f884a4ed9761facb4b4a",
+      "git_blob_sha1": "2a6f05da8b7683f4085f3b1ade9240ef395f33dc"
+    },
+    {
+      "name": "visuals/original_seat_controls.png",
+      "bytes": 610141,
+      "sha256": "cbeaa6b6405c754e7addffbb0430252af16e8f9d80f70782a1e354ff978eea67",
+      "git_blob_sha1": "afcf75ac7740e6afc089ffa4fd805ff67c8980ee"
+    },
+    {
+      "name": "visuals/original_side_profile.png",
+      "bytes": 511050,
+      "sha256": "357ebed7d1563cfc95d999dd86fba8ecad26d21f60546e17700929322250e803",
+      "git_blob_sha1": "a34d775b934325081a30f249a2e5734b60403407"
+    }
+  ],
+  "original_model_source": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf:assets/kart/production/fleet/kupferpfeil.glb"
+}

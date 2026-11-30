@@ -1,0 +1,17 @@
+ERROR Draco mesh compression is not available because library could not be found at /usr/bin/4.3/python/lib/python3.13/site-packages/libextern_draco.so
+11:16:59 | INFO: Starting glTF 2.0 export
+11:16:59 | INFO: Extracting primitive: Sphere.002
+11:16:59 | INFO: Primitives created: 8
+11:16:59 | INFO: Extracting primitive: Sphere.007
+11:16:59 | INFO: Primitives created: 8
+11:16:59 | WARNING: Mesh Sphere.008 is not valid, and may be exported wrongly
+11:16:59 | INFO: Extracting primitive: Sphere.008
+11:16:59 | INFO: Primitives created: 8
+11:16:59 | INFO: Extracting primitive: Cube.019
+11:16:59 | INFO: Primitives created: 5
+11:16:59 | INFO: Finished glTF 2.0 export in 0.04822659492492676 s
+
+FLEET COMPLETE kupferpfeil
+Blender 4.3.2
+
+Blender quit

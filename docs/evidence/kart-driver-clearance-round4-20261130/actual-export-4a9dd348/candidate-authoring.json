@@ -1,0 +1,63 @@
+{
+  "status": "AUTHORED_CANDIDATE_UNVERIFIED",
+  "design": "kupferpfeil",
+  "production_registered": false,
+  "blender_version": [
+    4,
+    3,
+    2
+  ],
+  "blender_version_string": "4.3.2",
+  "blender_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "model_sha256": "ff2ac63750eeda9eea1fea7d50c910176e38a871dc64bcfeec7e30b7f6ba68b7",
+  "profile_sha256": "0a22b8fa0d79de6b2194265a87087b248ff01792377890caee226b5d5c3047c4",
+  "generator_sha256": "891b3271f4d401dac57e221b6c7bb4549534a77f32cf0b911510804c01e1bbbe",
+  "component_module_sha256": "dc2e3b4319d719d9c744a663749e04615d5b46ea1ab1b71b0dc2edb15213b6c1",
+  "source_skin_provenance": {
+    "authoring_base_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+    "capture_source_base_commit": "e38f94dd00ae93eeb2323dd77e3e4c43d9d1d41e",
+    "capture_fix_commit": "2c35597d8c0bf4c85ac7f78e814c4922efdf1c7d",
+    "capture_evidence_commit": "4083bb8492bffca150d8fce1f66bbf36fdecb7b6",
+    "capture_source_kind": "base_with_explicitly_hashed_capture_overlays",
+    "capture_sha256": "955fbe1687a05b5e091f7355bf39ab1829acfbfa68364b29226a459fa4dc1aa7",
+    "r03_spec_sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00",
+    "skin_sha256": {
+      "kupferpfeil_seated_lod0": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66",
+      "kupferpfeil_left_lod0": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678",
+      "kupferpfeil_right_lod0": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5",
+      "kupferpfeil_drift_lod0": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033",
+      "kupferpfeil_boost_lod0": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c",
+      "kupferpfeil_jump_lod0": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660",
+      "kupferpfeil_landing_lod0": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db",
+      "kupferpfeil_hit_lod0": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198",
+      "kupferpfeil_celebrate_lod0": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0"
+    },
+    "phases": [
+      "seated",
+      "left",
+      "right",
+      "drift",
+      "boost",
+      "jump",
+      "landing",
+      "hit",
+      "celebrate"
+    ],
+    "original_complete_skin_triangles": 34320,
+    "authoring_tail_triangles_per_pose": 2463,
+    "generator_sha256": "78591783f7c4e9152899deb8a66d8159486e02638a4affa186c45d05b4d8fa11",
+    "component_module_sha256": "dc2e3b4319d719d9c744a663749e04615d5b46ea1ab1b71b0dc2edb15213b6c1"
+  },
+  "driver_or_mechanical_anchor_changes": false,
+  "cosmetic_surface_mounts_recomputed": true,
+  "boolean_scope": "Seat base + Seat squab only; one joint exact difference",
+  "remaining_gates": [
+    "actual Blender export",
+    "fresh Godot ResourceLoader import",
+    "unchanged complete-skin BVH for 27 observations",
+    "actual seat support",
+    "material and LOD provenance",
+    "original/candidate model render review",
+    "complete 24-design and dual-provider acceptance"
+  ]
+}
