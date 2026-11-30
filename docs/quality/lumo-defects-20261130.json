@@ -81,9 +81,9 @@
       "status": "open",
       "requirement": "Black opening, animated logo, three-second black, original action film, skip after six action seconds, seamless offline menu image/audio",
       "evidence": "Historical film6s/720p24fps has no audio; old fallback4.4s and immediate skip do not meet assignment.",
-      "repair_commit": "a427dbc279f47343109e1c79eb0e66a550a4f661",
+      "repair_commit": "e6dfc3ee34820e87455e0c09e6931263af199ad3",
       "host_candidate_commit": "3b180b0e0f02fc0e893f2c04c1a6adf96714b7a3",
-      "actual_narrow_tests": "At 4f8e06, 33 native source/sequence/lifecycle checks passed; subsequent snapshot had 9 TextMesh errors and strictly failed despite engine exit 0. The later a427db transfer repair has 10 Python tests and 3 syntax checks; Godot execution remains open.",
+      "actual_narrow_tests": "At 4f8e06, 33 native source/sequence/lifecycle checks passed; subsequent snapshot had 9 TextMesh errors and strictly failed despite engine exit 0. The later a427db transfer repair has 10 Python tests and 3 syntax checks; Godot execution remains open. Subsequent e6df TextServer/translation/font corrections were checked against the actual4.6.3API; engine/render execution remains pending.",
       "remaining": [
         "faithful original shader/texture/custom-instance transfer",
         "render action film and audio",
@@ -121,20 +121,22 @@
       "category": "product",
       "status": "open",
       "requirement": "Complete Austrian primary school grades 1–4 workshop beyond 40 stations/120 steps",
-      "evidence": "40stations/120steps are a historical intermediate count, not evidence of complete curriculum coverage.",
+      "evidence": "Actual pure-Dart inventory of host2f8:40 guides,120 authored steps,8 connected models;198 of238 existing grade/subject/unit combinations have no authored guide. This is code coverage, not an official complete curriculum assessment. Source-only checkpointd079 adds original place-value-model integration, alternative-method UI and answer-specific explanations. New53 Math guides are in progress and not in APK2110.",
       "remaining": [
         "compare original topic specifications with actual lesson content",
         "complete missing explanations, alternative methods and error feedback",
         "offline visual/video content and progress",
         "subject-matter verification of all added lessons"
-      ]
+      ],
+      "repair_commit": "d079573df7c4b25fe2483c765596c943a852ac3e",
+      "content_review_commit": "c01a5e70ea2b4e04ce60f1905a5f8bbf8b99ddb8"
     },
     {
       "id": "LUMO-TUTOR-001",
       "category": "product",
       "status": "open",
       "requirement": "Original Baby Lumo, speech-dependent mouth motion and correct natural tutor support",
-      "evidence": "Existing original resources are retained; complete integrated tutoring acceptance is missing.",
+      "evidence": "Actual host2f8 source comparison confirms original PR557 BabyLumo avatar/2D rig and two motion/lifecycle tests retained. Current voice ownership and complete-answer handling are preserved. This is an audio-envelope-controlled2D rig; no3D skeletal or phoneme-viseme acceptance is claimed.",
       "remaining": [
         "actual loaded original Baby Lumo verification",
         "speech/viseme timing and natural reactions",
@@ -158,13 +160,14 @@
       "category": "integration",
       "status": "open",
       "requirement": "Current exact-source signed APK with actual embedded PCK verification",
-      "evidence": "Actual2109 APK exists with apksigner, package/ABI and1,088-entry ZIP/PCK verification. Old e0a pre-Gradle run stopped for proven request/source mismatch; corrected2f8 is now source-gate verified. No2110 APK yet.",
+      "evidence": "Actual2110 complete original APK:738346182 bytes, SHA2561ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608; original verify_unified_apk.py and arm64-package checks exit0. Actual extracted PCK matches native9616/4437edc5. Original overall builder exit1 after Gradle disappeared; no Android installation/start performed. Historical2109 remains unchanged.",
       "remaining": [
-        "complete2110 original build",
-        "verify actual2110 PCK/signature/package/version/size/hash",
-        "preserve original authorized signer"
+        "resolve and rerun the complete original producer under a verified resource plan",
+        "actual Android installation/start/save compatibility",
+        "complete product/provider acceptance"
       ],
-      "production_signature_changed": false
+      "production_signature_changed": false,
+      "evidence_commit": "4231478f1659b253d1cda8d0fe2ef79798cf8bd7"
     },
     {
       "id": "LUMO-DEVICE-001",
@@ -184,7 +187,7 @@
       "category": "infrastructure",
       "status": "open",
       "requirement": "Working downloadable APK with observed size and SHA-256",
-      "evidence": "PrivateDrive proof ZIP stored; APK transfer blocked by512MiB uploader limit. Separate owner-private Site exists but is not published or an accepted download.",
+      "evidence": "Actual entire2110 APK reconstructed through production browser-stream core and independent full-file SHA256:89 parts,738346182 bytes, matching digest, observedextraRSS35065856bytes. All47 existing protocol tests passed on unchanged core. Site full Git push failedHTTP413; smaller ordinary Git transmissions are in progress with remote-ref readback. Owner-private Site still not published; no verified HTTPS download yet.",
       "remaining": [
         "complete authorized single-file delivery route",
         "read back download bytes/size/hash"
@@ -288,15 +291,32 @@
       "category": "product_source_contract",
       "status": "narrow_fix_verified",
       "requirement": "Buildrequest versions and native reference must match actual reserved2110 source",
-      "evidence": "Original source gate on e0a actually failed Test-APK request version differs from pubspec.yaml. Two existing request JSONs stillnamed2108 and one old native pin. Independently repaired8e1264 is merged in2f8; actual regular Git FF and unchanged source gate+18 existing regressions passed.",
+      "evidence": "Original source gate on e0a actually failed Test-APK request version differs from pubspec.yaml. Two existing request JSONs stillnamed2108 and one old native pin. Independently repaired8e1264 is merged in2f8; actual regular Git FF and unchanged source gate+18 existing regressions passed. Subsequent original2110 package and extractedPCK checks passed on2f8; overall producer still exited1.",
       "repair_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
       "remaining": [
-        "fresh original APK build bound to corrected2f8",
-        "actual signature/PCK/device/provider checks"
+        "overall producer completion after verified APK packaging",
+        "device and independent provider checks"
       ],
       "old_pre_gradle_run_stopped": true,
       "gradle_had_started": false,
       "old_artifacts_relabelled": false
+    },
+    {
+      "id": "LUMO-BUILD-OUTPUT-001",
+      "category": "infrastructure_unresolved_cause",
+      "status": "open",
+      "requirement": "Complete original local APK producer, including all output copies, inside verified resource limits",
+      "evidence": "Actual Gradle disappeared after363.1s; original APK738346182bytes passed all original package checks; subsequent Flutter copy stopped at499965952bytes. Every incomplete byte matched the original prefix; ZIP end directory absent. Own incomplete copy removed only after complete hash/inode/prefix evidence. No cgroupOOM counters or JVM crash report available; an OOM cause is not proven.",
+      "evidence_commit": "4231478f1659b253d1cda8d0fe2ef79798cf8bd7",
+      "remaining": [
+        "review actual original Flutter doLast output-copy overlap",
+        "correct existing resource plan for measured process/file peaks and enforce reserve",
+        "perform a later uniquely versioned full original build when resources allow"
+      ],
+      "compiler_error_proven": false,
+      "complete_package_verification_passed": true,
+      "overall_builder_passed": false,
+      "product_failure_waived": false
     }
   ]
 }

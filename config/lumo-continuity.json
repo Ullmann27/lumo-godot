@@ -27,8 +27,11 @@
       "tree": "c2825b70a8151a597210f31257bacedbb9753edb",
       "version": "0.15.23",
       "build": 2110,
-      "apk_proven": false,
-      "source_request_fix": "8e126427eba231945fd5434fe63c06f49d12f4e7"
+      "apk_proven": true,
+      "source_request_fix": "8e126427eba231945fd5434fe63c06f49d12f4e7",
+      "package_verification_passed": true,
+      "overall_builder_passed": false,
+      "device_verification_passed": false
     }
   },
   "artifacts": {
@@ -77,6 +80,36 @@
       "durable_artifact_save_confirmed": true,
       "complete_provider_jobs_supplied": 0,
       "complete_provider_jobs_required": 49,
+      "release_accepted": false
+    },
+    "apk_2110": {
+      "bytes": 738346182,
+      "sha256": "1ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608",
+      "host_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+      "host_tree": "c2825b70a8151a597210f31257bacedbb9753edb",
+      "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "native_tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+      "version": "0.15.23",
+      "build": 2110,
+      "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "abi": [
+        "arm64-v8a"
+      ],
+      "min_sdk": 24,
+      "target_sdk": 36,
+      "signer_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+      "apksigner_passed": true,
+      "pck_bytes": 479107220,
+      "pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+      "original_package_verifier_exit": 0,
+      "original_arm64_identity_verifier_exit": 0,
+      "overall_builder_exit": 1,
+      "overall_builder_error": "Gradle build daemon disappeared unexpectedly",
+      "source": "original complete packaging output; subsequent incomplete Flutter copy excluded",
+      "device_installation": "not_executed",
+      "device_start": "not_executed",
+      "verified_download_url": null,
+      "evidence_commit": "4231478f1659b253d1cda8d0fe2ef79798cf8bd7",
       "release_accepted": false
     }
   },
@@ -181,9 +214,9 @@
         "offline audio and visual transition",
         "actual Flutter-to-Godot start path"
       ],
-      "return_commit": "a427dbc279f47343109e1c79eb0e66a550a4f661",
+      "return_commit": "e6dfc3ee34820e87455e0c09e6931263af199ad3",
       "return_format": "commit plus source diff, runtime evidence and film frames",
-      "current_result": "At 4f8e06, 33 source/sequence checks passed but original-material CPU export strictly failed with 9 TextMesh errors despite engine exit 0. The a427db text-transfer repair has 10 Python tests and 3 syntax checks, but has not run in Godot and has no accepted rendered frame."
+      "current_result": "Godot4.6.3 API review and transfer corrections preserved; engine snapshot and real CPU frame still unexecuted for e6df"
     },
     {
       "task_id": "LUMO-20261130-HOST-2110",
@@ -204,6 +237,33 @@
       "return_format": "original APK, provenance, checksums and logs",
       "current_result": "Olde0a preflight passed native import/notices/pub-get but original full source gate failed request versions; stopped before Gradle. Corrected2f8 fetched and fast-forwarded by regular Git, original source gate and18 existing regressions pass; new original build not completed.",
       "previous_base_commit": "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13"
+    },
+    {
+      "task_id": "LUMO-20261130-WORKSHOP-MATH",
+      "project_id": "host",
+      "base_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+      "branch": "feature/lumo-workshop-continuity-20261130",
+      "allowed_paths": [
+        "lib/features/learning/lab/learning_workshop_catalog.dart",
+        "lib/features/learning/lab/learning_workshop_guides.dart",
+        "lib/features/learning/lab/learning_workshop_model_definitions.dart",
+        "lib/features/learning/lab/learning_workshop_visuals.dart",
+        "lib/features/learning/lab/learning_workshop_guide_screen.dart",
+        "lib/features/learning/lab/learning_workshop_continuity_guides.dart",
+        "test/learning/",
+        "docs/evidence/"
+      ],
+      "scope": "Preserve existing40 guides, reuse original local place-value model and complete53 missing current Math guide topics with authored alternatives and answer-specific feedback",
+      "required_checks": [
+        "original guide/answer regression",
+        "all53 arithmetic and factual answer oracles",
+        "narrow/nontouch layouts and model interaction/reset/keepalive",
+        "profile and reward non-mutation",
+        "actual host integration"
+      ],
+      "return_format": "commit and original test evidence",
+      "return_commit": "d079573df7c4b25fe2483c765596c943a852ac3e",
+      "current_result": "Five-file source checkpoint fully read back; widget/engine tests pending; new53 guides still being authored; not included in APK2110"
     }
   ],
   "implementation_pull_requests": {

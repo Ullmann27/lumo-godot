@@ -52,10 +52,24 @@ aber am anschließend reproduzierten vollständigen Quellenprüfer: zwei Bauauft
 verwendeten noch 2108 beziehungsweise einen alten nativen Pin. Der wartende Lauf
 wurde vor Gradle beendet. Der veröffentlichte enge Requestfix ist in 2f8 enthalten;
 dieser Stand wurde über reguläres Git per Fast-Forward übernommen. Original-
-Quellengate und 18 vorhandene Regressionen bestanden. Der nächste Originalbau
-muss 2f8 verwenden; die native Quelle bleibt unverändert. Eine fertige 2110-APK
-ist weiterhin nicht belegt. Isolierte neue Intro- und Sitzfixes
-sind kein Bestandteil der hier beschriebenen Artefakte.
+Quellengate und 18 vorhandene Regressionen bestanden. Der Originalbau auf 2f8
+erzeugte anschließend eine vollständige APK 0.15.23+2110 mit 738.346.182 Byte
+und SHA-256 `1ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608`.
+Der unveränderte Paketprüfer und der zusätzliche ARM64-Herkunftsprüfer bestanden.
+Das tatsächlich aus dieser APK gelesene PCK entspricht dem obigen 9616-PCK;
+Testpaket, Testsignatur, minSdk und targetSdk bleiben erhalten.
+
+Der gesamte Originalproduzent endete trotzdem mit Exit 1: Der Gradle-Daemon
+verschwand beim nachfolgenden Flutter-Kopiervorgang. Die unvollständige Kopie
+enthielt 499.965.952 Byte, sämtlich identisch mit dem Präfix der vollständigen
+Original-APK. Ihr ZIP-Endverzeichnis fehlte. Nur diese reproduzierbare Teilkopie
+wurde nach vollständigem Hash-, Inode- und Inhaltsnachweis entfernt. Die fertige
+Original-Paketstufe bleibt unverändert erhalten. Ein OOM als Ursache ist nicht
+nachgewiesen; ein erfolgreicher Gesamtbau wird nicht behauptet.
+Die Belege liegen im Host-Commit
+`4231478f1659b253d1cda8d0fe2ef79798cf8bd7`. Installation, Start, Spielstände
+und Gesamtfreigabe bleiben offen. Isolierte neue Intro-, Sitz- und
+Lernwerkstattänderungen sind kein Bestandteil dieser APK.
 
 ## Vorhandenen lokalen Produktionsweg erhalten
 
@@ -68,7 +82,8 @@ Build Tools 36, NDK 28.2.13676358, Gradle 9.1.0 und Godot 4.6.3 stable.
 Ein anderer System-PATH-Pin darf diese Zuordnung nicht ersetzen.
 
 Vor einer schweren Phase freien Plattenplatz und verfügbaren Speicher
-einschließlich tmpfs, Imports, Gradle-Zwischenständen und beiden APK-Kopien
+einschließlich tmpfs, Imports, Gradle-Zwischenständen, roher APK, interner
+Flutter-Kopie und späterer dist-Kopie
 rechnen. Bestehende gültige Builds nicht unterbrechen. Nur eigene reproduzierbare
 Caches nach Quell-/Hashnachweis entfernen, keine Originalressourcen oder
 parallelen Arbeitsstände.
@@ -226,4 +241,36 @@ Seine 63 bestandenen Prüfungen ersetzen nicht die vollständige Flottengeometri
 Die Introprobe bei 4f8e06 bestand 33 enge Laufzeittests, lieferte aber anschließend
 neun echte TextMesh-Fehler. Dieser Export ist trotz Engine-Exit 0 fehlgeschlagen.
 Der folgende TextServer-Transfer bei a427db ist in Python und syntaktisch geprüft;
-seine tatsächliche Godot-Ausführung und ein akzeptierter Filmframe sind noch offen.
+der spätere Commit `e6dfc3ee34820e87455e0c09e6931263af199ad3` erhält zusätzliche
+Korrekturen anhand der tatsächlichen Godot-4.6.3-API. Seine tatsächliche
+Godot-Ausführung und ein akzeptierter Filmframe sind noch offen.
+
+## Fortgesetzte Lernwerkstatt
+
+Eine tatsächlich ausgeführte reine Dart-Inventur des Hosts 2f8 erfasst 40 Guides,
+120 Hauptschritte und acht angebundene Modelle. Bei 198 von 238 vorhandenen
+Kombinationen aus Klasse, Fach und Übungsthema fehlt ein eigener Guide. Diese
+Messung beschreibt den vorhandenen Code; sie ist keine vollständige offizielle
+Lehrplanbewertung. Der Quellvergleich aller 1.840 lib/assets/test-Dateien bestätigt,
+dass die untersuchten NextGen-Arbeiten bereits im gemeinsamen Host enthalten
+sind (Belegcommit `c01a5e70ea2b4e04ce60f1905a5f8bbf8b99ddb8` im nativen Repository).
+
+Auf `feature/lumo-workshop-continuity-20261130` ist
+`d079573df7c4b25fe2483c765596c943a852ac3e` als überprüfbar zurückgelesener
+Quellcheckpoint gespeichert. Er bindet die bereits vorhandene interaktive
+Zehnerwerkstatt ohne gemeinsame Profil-/Belohnungsschreibzugriffe in den
+Guide ein und ergänzt alternative Lösungswege und konkrete Antwort-Hinweise.
+53 weitere Mathematik-Guides werden separat verfasst und fachlich geprüft.
+Widgetausführung, vollständige Integration und alle übrigen fehlenden Themen
+sind damit noch nicht bestanden.
+
+## Stand der APK-Übertragung
+
+Der tatsächliche gesamte 2110-Dateistrom bestand die Produktionsprotokollprüfung:
+89 geprüfte Teile, 738.346.182 Byte, identische vollständige SHA-256 und
+35.065.856 Byte zusätzlich beobachteter RSS. Der unveränderte Protokollkern
+hat 47 bestandene gezielte Tests. Das ist keine Browser- oder Geräteprüfung.
+Der private Site-Server lehnte den großen Git-Push mit HTTP 413 ab. Kleinere
+reguläre Git-Übertragungen mit jeweiligem Remote-Ref-Rücklesen sind in Arbeit.
+Bis vollständige Veröffentlichung und HTTP-Inhaltsprüfung tatsächlich vorliegen,
+ist kein funktionierender Download nachgewiesen.
