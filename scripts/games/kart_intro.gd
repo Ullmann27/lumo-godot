@@ -57,6 +57,7 @@ var _focused := true
 var _application_focused := true
 var _reported_media_error := false
 var _menu_wait_seconds := 0.0
+var _menu_wait_notice_shown := false
 var _menu_notice: Label
 var _return_button: Button
 
@@ -418,7 +419,7 @@ func _process(delta: float) -> void:
 				_begin_menu("missing_media")
 	if sequence.phase == &"menu_wait" and not _presentation_paused():
 		_menu_wait_seconds += minf(maxf(delta, 0.0), 0.25)
-		if _menu_wait_seconds >= 30.0 and not _menu_ready():
+		if _menu_wait_seconds >= 30.0 and not _menu_ready() and not _menu_wait_notice_shown:
 			show_handoff_error("Die Spielansicht ist noch nicht bereit. Du kannst warten oder zur Spielewelt zurückkehren.")
 	_skip_button.visible = sequence.can_skip() and MobileRuntime.safe_area_is_ready()
 	_skip_button.disabled = not sequence.can_skip()
@@ -591,6 +592,8 @@ func _menu_ready() -> bool:
 
 func show_handoff_error(message: String) -> void:
 	# Retain the actual save/readiness error above the full-viewport cover.
+	# A later frame of the generic timeout must never overwrite a real save error.
+	_menu_wait_notice_shown = true
 	_menu_notice.text = message
 	_menu_notice.show()
 	_return_button.show()

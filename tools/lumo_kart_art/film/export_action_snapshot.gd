@@ -33,7 +33,7 @@ func _capture() -> void:
 	rows.append(row)
 	var transfer_script: Script = load(get_script().resource_path.get_base_dir().path_join("scene_snapshot.gd"))
 	var transfer = transfer_script.new()
-	var snapshot: Node3D = transfer.build(world)
+	var snapshot: Node3D = transfer.build(world, float(sample_frame) / float(story.FPS), camera.global_transform)
 	var view := Camera3D.new()
 	view.name = "OpeningCamera"
 	view.transform = camera.global_transform
@@ -60,6 +60,7 @@ func _capture() -> void:
 		"mesh_instances": transfer.node_count, "multimesh_instances": transfer.instance_count,
 		"actual_skinned_vertices": transfer.skinned_vertices, "unique_geometry_triangles": transfer.triangle_count,
 		"nonmesh_visual_nodes_not_transferred": transfer.unsupported_nodes,
+		"text_transfers": transfer.text_rows, "shader_time": transfer.shader_time,
 		"native_raster_equivalent": false, "complete_film_accepted": false,
 		"glb_sha256": FileAccess.get_sha256(path) if FileAccess.file_exists(path) else "",
 		"exporter_sha256": FileAccess.get_sha256(get_script().resource_path),

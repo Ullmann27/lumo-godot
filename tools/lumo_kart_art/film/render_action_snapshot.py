@@ -9,6 +9,8 @@ import resource
 import sys
 import time
 import bpy
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from blender_material_transfer import apply_transfers
 
 def sha256(path):
     h = hashlib.sha256()
@@ -51,6 +53,7 @@ def main():
     if len(cameras) != 1:
         raise ValueError("Exactly one source camera required")
     scene.camera = cameras[0]
+    material_transfers = apply_transfers(bpy, receipt, scene.camera, a.width * 9 // 16)
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.samples = a.samples
@@ -90,6 +93,9 @@ def main():
         "samples": a.samples, "threads": a.threads,
         "mesh_objects": sum(o.type == "MESH" for o in scene.objects),
         "materials": len(bpy.data.materials),
+        "shader_transfers": material_transfers,
+        "material_transfer_script_sha256": sha256(Path(__file__).with_name("blender_material_transfer.py")),
+        "text_transfers": receipt.get("text_transfers", []),
         "elapsed_seconds": time.monotonic() - started,
         "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         "image": output.name, "image_sha256": sha256(output),
