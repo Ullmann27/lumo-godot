@@ -1,0 +1,576 @@
+{
+  "schema": "lumo.host-content-source-review/v1",
+  "observed_at_utc": "2026-11-30T13:09:24Z",
+  "reviewed_repository": "Ullmann27/lumo-lernen",
+  "reviewed_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "reviewed_tree": "c2825b70a8151a597210f31257bacedbb9753edb",
+  "scope": "Read-only current source inventory and targeted source review; no Flutter, Android, Godot or behavioral execution.",
+  "discovery": {
+    "queries": [
+      "Baby Lumo",
+      "Lernwerkstatt",
+      "Lumo Lernatelier"
+    ],
+    "branch_queries": [
+      "baby",
+      "werkstatt",
+      "workshop",
+      "nextgen"
+    ],
+    "all_repository_branches_claimed": false,
+    "selected_refs": [
+      "pr557",
+      "pr520",
+      "pr558",
+      "recovery-models",
+      "recovery-audio"
+    ]
+  },
+  "method": {
+    "comparison": "Direct recursive Git trees, matching path + mode + Git blob SHA. Ancestry compare API is used only for commit relationships, not file comparison.",
+    "all_selected_trees_truncated": false,
+    "current_product_scope_count": 1840,
+    "pr558_product_scope_count": 1840,
+    "product_path_sets_equal": true,
+    "product_blob_and_mode_sets_equal": true
+  },
+  "references": [
+    {
+      "id": "pr557",
+      "commit": "ebffaf2efad0c31fa169c7d9a1d784d94dceb131",
+      "tree": "dad4188e893314e90b6284f0a8bc195acf21b2c3",
+      "commit_date": "2026-11-27T16:35:39Z",
+      "tree_entries": 10522,
+      "tree_truncated": false,
+      "tree_api": "https://api.github.com/repos/Ullmann27/lumo-lernen/git/trees/ebffaf2efad0c31fa169c7d9a1d784d94dceb131?recursive=1",
+      "ancestry_only": {
+        "status": "diverged",
+        "current_ahead_by": 184,
+        "current_behind_by": 3,
+        "merge_base": "6574b19f92abb4f6421fd3074cec09738dc0974a"
+      },
+      "compared_scope": "all current PR changed paths",
+      "compared_paths": 8,
+      "counts": {
+        "identical": 5,
+        "different": 3
+      },
+      "selected_path_comparisons": [
+        {
+          "path": "docs/baby_lumo_live_conversation_20261127.md",
+          "candidate_sha": "a3ddf63434dda8393e4ebba0c52bd9a9ca092507",
+          "current_sha": "a3ddf63434dda8393e4ebba0c52bd9a9ca092507",
+          "status": "identical"
+        },
+        {
+          "path": "lib/core/lumo_conversation_controller.dart",
+          "candidate_sha": "74cf765a2cd096564cca354e569fb9380d5ea17f",
+          "current_sha": "cf239948dc1025c95bad00bd386c71f4d001fa45",
+          "status": "different"
+        },
+        {
+          "path": "lib/features/agent/lumo_agent_content.dart",
+          "candidate_sha": "0b9ef3c1066f8f4751430c5bdd7ed798da62de47",
+          "current_sha": "aa342037fe26bef0c6239e1c12a2f206ce8e6331",
+          "status": "different"
+        },
+        {
+          "path": "lib/widgets/fox/lumo_animated_fox.dart",
+          "candidate_sha": "22717297d3feeb694b40dcedcfc6e80bd3658b4b",
+          "current_sha": "22717297d3feeb694b40dcedcfc6e80bd3658b4b",
+          "status": "identical"
+        },
+        {
+          "path": "lib/widgets/fox/lumo_baby_conversation_avatar.dart",
+          "candidate_sha": "7cd6ee94445ac916a8e27c893f35930209bb36a5",
+          "current_sha": "7cd6ee94445ac916a8e27c893f35930209bb36a5",
+          "status": "identical"
+        },
+        {
+          "path": "test/design/lumo_agent_hologlass_layout_test.dart",
+          "candidate_sha": "b010377a59dda78189e9ca89781360f83de2c820",
+          "current_sha": "387342fc552b35cefe1045adbf6344937ac01f24",
+          "status": "different"
+        },
+        {
+          "path": "test/lumo_animated_fox_motion_test.dart",
+          "candidate_sha": "888846ea5772a532c1230411d80e9d84431742e4",
+          "current_sha": "888846ea5772a532c1230411d80e9d84431742e4",
+          "status": "identical"
+        },
+        {
+          "path": "test/lumo_conversation_owner_lifecycle_test.dart",
+          "candidate_sha": "c084c5a6a3c58009cbacdb3f78baa3846c31db1b",
+          "current_sha": "c084c5a6a3c58009cbacdb3f78baa3846c31db1b",
+          "status": "identical"
+        }
+      ]
+    },
+    {
+      "id": "pr520",
+      "commit": "fd8b90c9ac4819530164e529462e33d07b9ff464",
+      "tree": "288c348bf32ba42ecf07d0ceb6e2a1ff19ac0a73",
+      "commit_date": "2026-11-16T12:00:25Z",
+      "tree_entries": 5900,
+      "tree_truncated": false,
+      "tree_api": "https://api.github.com/repos/Ullmann27/lumo-lernen/git/trees/fd8b90c9ac4819530164e529462e33d07b9ff464?recursive=1",
+      "ancestry_only": {
+        "status": "diverged",
+        "current_ahead_by": 1003,
+        "current_behind_by": 50,
+        "merge_base": "90781d26788bbfe7ed92b58edfee1aeec1acacdc"
+      },
+      "compared_scope": "all current PR changed paths",
+      "compared_paths": 4,
+      "counts": {
+        "absent_in_2f8": 1,
+        "different": 2,
+        "identical": 1
+      },
+      "selected_path_comparisons": [
+        {
+          "path": ".github/workflows/lumo-learning-workshop-qa.yml",
+          "candidate_sha": "5a2fd4958bab9e831129e790b23b5d8b90afb9ef",
+          "status": "absent_in_2f8"
+        },
+        {
+          "path": "lib/domain/tutoring/native_learning_activity.dart",
+          "candidate_sha": "772abe9161a55be30db020e05fed52f03702d74c",
+          "current_sha": "35bd3e3cde023c23e8425beaec5a8f2849096606",
+          "status": "different"
+        },
+        {
+          "path": "lib/features/lumo3d/lumo3d_launcher.dart",
+          "candidate_sha": "d369f5dfc713d4a25a62a1662d6491150aa41c9e",
+          "current_sha": "6ba4eee11c4f65b1dd7daa44b47a723c8912910d",
+          "status": "different"
+        },
+        {
+          "path": "test/native_learning_workshop_relevance_test.dart",
+          "candidate_sha": "5d55c7a5146bc000f19de1168b78e76412da15fa",
+          "current_sha": "5d55c7a5146bc000f19de1168b78e76412da15fa",
+          "status": "identical"
+        }
+      ]
+    },
+    {
+      "id": "pr558",
+      "commit": "f2ced55480bf893e5422dc5fd10e303be5e67ddc",
+      "tree": "f367ff82e3ef99aa0027bf6e91446bb5c9f7f6a3",
+      "commit_date": "2026-11-29T16:52:32Z",
+      "tree_entries": 10725,
+      "tree_truncated": false,
+      "tree_api": "https://api.github.com/repos/Ullmann27/lumo-lernen/git/trees/f2ced55480bf893e5422dc5fd10e303be5e67ddc?recursive=1",
+      "ancestry_only": {
+        "status": "ahead",
+        "current_ahead_by": 36,
+        "current_behind_by": 0,
+        "merge_base": "f2ced55480bf893e5422dc5fd10e303be5e67ddc"
+      },
+      "compared_scope": "all blob paths under lib/, assets/, test/",
+      "compared_paths": 1840,
+      "counts": {
+        "identical": 1840
+      },
+      "selected_path_comparisons": [
+        {
+          "path": "lib/core/lumo_conversation_controller.dart",
+          "candidate_sha": "cf239948dc1025c95bad00bd386c71f4d001fa45",
+          "current_sha": "cf239948dc1025c95bad00bd386c71f4d001fa45",
+          "status": "identical"
+        },
+        {
+          "path": "lib/core/lumo_voice.dart",
+          "candidate_sha": "081a03b0f3f9b9ee158bc3ccbff67d0a84b38366",
+          "current_sha": "081a03b0f3f9b9ee158bc3ccbff67d0a84b38366",
+          "status": "identical"
+        },
+        {
+          "path": "lib/core/lumo_voice_clips.dart",
+          "candidate_sha": "81bf621b9be72b18f92c9701537c9a1b77f6896b",
+          "current_sha": "81bf621b9be72b18f92c9701537c9a1b77f6896b",
+          "status": "identical"
+        },
+        {
+          "path": "lib/core/lumo_voice_policy.dart",
+          "candidate_sha": "58c69f341ded28823f79d5a2170ebd9fb4db38ea",
+          "current_sha": "58c69f341ded28823f79d5a2170ebd9fb4db38ea",
+          "status": "identical"
+        },
+        {
+          "path": "lib/features/agent/lumo_agent_content.dart",
+          "candidate_sha": "aa342037fe26bef0c6239e1c12a2f206ce8e6331",
+          "current_sha": "aa342037fe26bef0c6239e1c12a2f206ce8e6331",
+          "status": "identical"
+        },
+        {
+          "path": "lib/features/learning/lab/learning_workshop_catalog.dart",
+          "candidate_sha": "0b27a2785bd977db8851d9d6129617f2e9f70907",
+          "current_sha": "0b27a2785bd977db8851d9d6129617f2e9f70907",
+          "status": "identical"
+        },
+        {
+          "path": "lib/features/learning/lab/learning_workshop_guide_screen.dart",
+          "candidate_sha": "bfec905e46b51edb3d1d350106cf2ff9ad0adb9d",
+          "current_sha": "bfec905e46b51edb3d1d350106cf2ff9ad0adb9d",
+          "status": "identical"
+        },
+        {
+          "path": "lib/features/learning/lab/learning_workshop_guides.dart",
+          "candidate_sha": "661f855a7721c12d93636f8bc36aba5c3113f937",
+          "current_sha": "661f855a7721c12d93636f8bc36aba5c3113f937",
+          "status": "identical"
+        },
+        {
+          "path": "lib/features/learning/lab/learning_workshop_model_definitions.dart",
+          "candidate_sha": "5548d065b63eb674fdd89cccf7e62465abeb40e3",
+          "current_sha": "5548d065b63eb674fdd89cccf7e62465abeb40e3",
+          "status": "identical"
+        },
+        {
+          "path": "lib/features/learning/lab/learning_workshop_visuals.dart",
+          "candidate_sha": "90672ef81741ff529c0bd3c63420029aef23f686",
+          "current_sha": "90672ef81741ff529c0bd3c63420029aef23f686",
+          "status": "identical"
+        },
+        {
+          "path": "lib/features/learning/widgets/lumo_place_value_workshop.dart",
+          "candidate_sha": "487df569eb863d453703cd6ab581798a41ed794d",
+          "current_sha": "487df569eb863d453703cd6ab581798a41ed794d",
+          "status": "identical"
+        },
+        {
+          "path": "lib/features/settings/lumo_voice_diagnostics_card.dart",
+          "candidate_sha": "fc0acfa51f46999ad543a235e1718433d2ad3376",
+          "current_sha": "fc0acfa51f46999ad543a235e1718433d2ad3376",
+          "status": "identical"
+        },
+        {
+          "path": "lib/widgets/fox/lumo_animated_fox.dart",
+          "candidate_sha": "22717297d3feeb694b40dcedcfc6e80bd3658b4b",
+          "current_sha": "22717297d3feeb694b40dcedcfc6e80bd3658b4b",
+          "status": "identical"
+        },
+        {
+          "path": "lib/widgets/fox/lumo_baby_conversation_avatar.dart",
+          "candidate_sha": "7cd6ee94445ac916a8e27c893f35930209bb36a5",
+          "current_sha": "7cd6ee94445ac916a8e27c893f35930209bb36a5",
+          "status": "identical"
+        },
+        {
+          "path": "test/design/learning_workshop_capture_test.dart",
+          "candidate_sha": "7f56af45c93db3a89e4e5f89aa8340441cdd7837",
+          "current_sha": "7f56af45c93db3a89e4e5f89aa8340441cdd7837",
+          "status": "identical"
+        },
+        {
+          "path": "test/design/learning_workshop_models_capture_test.dart",
+          "candidate_sha": "dc47c4348565a1bc2ea025eb06ee2dcfb820f089",
+          "current_sha": "dc47c4348565a1bc2ea025eb06ee2dcfb820f089",
+          "status": "identical"
+        },
+        {
+          "path": "test/helpers/learning_workshop_model_harness.dart",
+          "candidate_sha": "41b4c3d16a99052c0085e06fb7fffd919b4799f0",
+          "current_sha": "41b4c3d16a99052c0085e06fb7fffd919b4799f0",
+          "status": "identical"
+        },
+        {
+          "path": "test/home_3d_workshop_entry_test.dart",
+          "candidate_sha": "214e14c13620614e6d2a9451ce5287ec917c7b87",
+          "current_sha": "214e14c13620614e6d2a9451ce5287ec917c7b87",
+          "status": "identical"
+        },
+        {
+          "path": "test/learning/learning_workshop_catalog_test.dart",
+          "candidate_sha": "16c578b9485ced4c8968d55094afcb3a1ce9de55",
+          "current_sha": "16c578b9485ced4c8968d55094afcb3a1ce9de55",
+          "status": "identical"
+        },
+        {
+          "path": "test/learning/learning_workshop_models_test.dart",
+          "candidate_sha": "5d8bb5f114b05b3e740b241edac74c8e6fd0441e",
+          "current_sha": "5d8bb5f114b05b3e740b241edac74c8e6fd0441e",
+          "status": "identical"
+        },
+        {
+          "path": "test/learning/learning_workshop_navigation_test.dart",
+          "candidate_sha": "b7e82e1ca717db24797fc69c36dea287fe4f2ab8",
+          "current_sha": "b7e82e1ca717db24797fc69c36dea287fe4f2ab8",
+          "status": "identical"
+        },
+        {
+          "path": "test/learning/lumo_place_value_workshop_test.dart",
+          "candidate_sha": "0146667bd14e8feac2dbdf3fbd367264235731e3",
+          "current_sha": "0146667bd14e8feac2dbdf3fbd367264235731e3",
+          "status": "identical"
+        },
+        {
+          "path": "test/lumo_agent_half_duplex_completion_test.dart",
+          "candidate_sha": "3554b2308101c4851fb32c23680efc5bbc6b080c",
+          "current_sha": "3554b2308101c4851fb32c23680efc5bbc6b080c",
+          "status": "identical"
+        },
+        {
+          "path": "test/lumo_animated_fox_motion_test.dart",
+          "candidate_sha": "888846ea5772a532c1230411d80e9d84431742e4",
+          "current_sha": "888846ea5772a532c1230411d80e9d84431742e4",
+          "status": "identical"
+        },
+        {
+          "path": "test/lumo_conversation_owner_lifecycle_test.dart",
+          "candidate_sha": "c084c5a6a3c58009cbacdb3f78baa3846c31db1b",
+          "current_sha": "c084c5a6a3c58009cbacdb3f78baa3846c31db1b",
+          "status": "identical"
+        },
+        {
+          "path": "test/lumo_conversation_playback_ownership_test.dart",
+          "candidate_sha": "822ea897afea2c74963dae6fd54cb30460f42040",
+          "current_sha": "822ea897afea2c74963dae6fd54cb30460f42040",
+          "status": "identical"
+        },
+        {
+          "path": "test/lumo_voice_clips_test.dart",
+          "candidate_sha": "840606ea2488f4db8997ee5cfba3b9bd3f4fdfaa",
+          "current_sha": "840606ea2488f4db8997ee5cfba3b9bd3f4fdfaa",
+          "status": "identical"
+        },
+        {
+          "path": "test/lumo_voice_dialogue_variation_test.dart",
+          "candidate_sha": "df02d0890744ba2580ba2cb7fc4c1ebb4f9e287c",
+          "current_sha": "df02d0890744ba2580ba2cb7fc4c1ebb4f9e287c",
+          "status": "identical"
+        },
+        {
+          "path": "test/lumo_voice_policy_test.dart",
+          "candidate_sha": "973fc6037fb3c04396b3656ff005d4b2ebdc16d4",
+          "current_sha": "973fc6037fb3c04396b3656ff005d4b2ebdc16d4",
+          "status": "identical"
+        },
+        {
+          "path": "test/lumo_voice_request_ownership_test.dart",
+          "candidate_sha": "a0dc68a568e53e1aec83809cfe55a8d2badcf98a",
+          "current_sha": "a0dc68a568e53e1aec83809cfe55a8d2badcf98a",
+          "status": "identical"
+        },
+        {
+          "path": "test/lumo_voice_settings_capture_test.dart",
+          "candidate_sha": "b93c0729a61f8d872e7f1cdd0a2a39321658ef27",
+          "current_sha": "b93c0729a61f8d872e7f1cdd0a2a39321658ef27",
+          "status": "identical"
+        },
+        {
+          "path": "test/lumo_voice_word_boundary_test.dart",
+          "candidate_sha": "0e857d21e4e7bb41f0e0927a9ac7960400fc2f73",
+          "current_sha": "0e857d21e4e7bb41f0e0927a9ac7960400fc2f73",
+          "status": "identical"
+        },
+        {
+          "path": "test/native_learning_workshop_relevance_test.dart",
+          "candidate_sha": "5d55c7a5146bc000f19de1168b78e76412da15fa",
+          "current_sha": "5d55c7a5146bc000f19de1168b78e76412da15fa",
+          "status": "identical"
+        }
+      ]
+    },
+    {
+      "id": "recovery-models",
+      "commit": "2f9877b70df442e8e1b0e61bec114356b71df775",
+      "tree": "c61355b8639bfbea2e54da9de4ae5280c7e9128e",
+      "commit_date": "2026-11-29T14:29:26Z",
+      "tree_entries": 10684,
+      "tree_truncated": false,
+      "tree_api": "https://api.github.com/repos/Ullmann27/lumo-lernen/git/trees/2f9877b70df442e8e1b0e61bec114356b71df775?recursive=1",
+      "ancestry_only": {
+        "status": "diverged",
+        "current_ahead_by": 44,
+        "current_behind_by": 1,
+        "merge_base": "af6bdda7eeeb26b54bfaac198298fd033a7640af"
+      },
+      "compared_scope": "all blob paths under lib/, assets/, test/",
+      "compared_paths": 1836,
+      "counts": {
+        "identical": 1827,
+        "different": 9
+      },
+      "selected_path_comparisons": [
+        {
+          "path": "lib/core/lumo_conversation_controller.dart",
+          "candidate_sha": "b774234ea14de76e2c5a8bd13960ce0882008dd2",
+          "current_sha": "cf239948dc1025c95bad00bd386c71f4d001fa45",
+          "status": "different"
+        },
+        {
+          "path": "lib/core/lumo_voice.dart",
+          "candidate_sha": "2c4fb770444313cd3d5ffcec13f1525f722e1f8c",
+          "current_sha": "081a03b0f3f9b9ee158bc3ccbff67d0a84b38366",
+          "status": "different"
+        },
+        {
+          "path": "lib/features/agent/lumo_agent_content.dart",
+          "candidate_sha": "1f6783b889edbfa485d190ac175f717938e27548",
+          "current_sha": "aa342037fe26bef0c6239e1c12a2f206ce8e6331",
+          "status": "different"
+        },
+        {
+          "path": "lib/features/learning/lab/learning_workshop_model_definitions.dart",
+          "candidate_sha": "9ea9902e663e6d5e5c7a3544c2d6b9860a495e7c",
+          "current_sha": "5548d065b63eb674fdd89cccf7e62465abeb40e3",
+          "status": "different"
+        },
+        {
+          "path": "lib/features/learning/lab/learning_workshop_visuals.dart",
+          "candidate_sha": "c468a9021f5126420471a83f90311dbee159dea9",
+          "current_sha": "90672ef81741ff529c0bd3c63420029aef23f686",
+          "status": "different"
+        },
+        {
+          "path": "test/design/lumo_agent_hologlass_layout_test.dart",
+          "candidate_sha": "b010377a59dda78189e9ca89781360f83de2c820",
+          "current_sha": "387342fc552b35cefe1045adbf6344937ac01f24",
+          "status": "different"
+        },
+        {
+          "path": "test/design/lumo_refresh_baby_capture_test.dart",
+          "candidate_sha": "f6650a107ce690402ae9679d47d637998a9d8691",
+          "current_sha": "8b503dfa9a6376f222e38c31ec5c2a9d26338369",
+          "status": "different"
+        },
+        {
+          "path": "test/helpers/lumo_native_audio_harness.dart",
+          "candidate_sha": "137c269d737265e7d57e8fd84e69ce857a954494",
+          "current_sha": "69c315293dc823ec68a6dbb8010c534a94b7ec6c",
+          "status": "different"
+        },
+        {
+          "path": "test/lumo_conversation_playback_ownership_test.dart",
+          "candidate_sha": "f089176202fb276a9d3634738c0fbd2f59022f76",
+          "current_sha": "822ea897afea2c74963dae6fd54cb30460f42040",
+          "status": "different"
+        }
+      ]
+    },
+    {
+      "id": "recovery-audio",
+      "commit": "9e7fb15e5f2c85f3cd2511a5d2cf9743bf29fd69",
+      "tree": "f0fd7f8abefd0260d34f56ebead81027b8273300",
+      "commit_date": "2026-11-29T14:28:31Z",
+      "tree_entries": 10683,
+      "tree_truncated": false,
+      "tree_api": "https://api.github.com/repos/Ullmann27/lumo-lernen/git/trees/9e7fb15e5f2c85f3cd2511a5d2cf9743bf29fd69?recursive=1",
+      "ancestry_only": {
+        "status": "diverged",
+        "current_ahead_by": 44,
+        "current_behind_by": 1,
+        "merge_base": "af6bdda7eeeb26b54bfaac198298fd033a7640af"
+      },
+      "compared_scope": "all blob paths under lib/, assets/, test/",
+      "compared_paths": 1835,
+      "counts": {
+        "identical": 1826,
+        "different": 9
+      },
+      "selected_path_comparisons": [
+        {
+          "path": "lib/core/lumo_voice.dart",
+          "candidate_sha": "49ea3e63af9c29fc45e3e7f7a5c7285b34429989",
+          "current_sha": "081a03b0f3f9b9ee158bc3ccbff67d0a84b38366",
+          "status": "different"
+        },
+        {
+          "path": "lib/features/agent/lumo_agent_content.dart",
+          "candidate_sha": "32e7eef1726c27ad074c836c19edaad3812a5c4e",
+          "current_sha": "aa342037fe26bef0c6239e1c12a2f206ce8e6331",
+          "status": "different"
+        },
+        {
+          "path": "lib/features/learning/lab/learning_workshop_catalog.dart",
+          "candidate_sha": "2c61720f8c6bbeaf46ae4f2f38f3508bfa30bf1c",
+          "current_sha": "0b27a2785bd977db8851d9d6129617f2e9f70907",
+          "status": "different"
+        },
+        {
+          "path": "lib/features/learning/lab/learning_workshop_guide_screen.dart",
+          "candidate_sha": "6bad9c3ace7f4abed1291dcfd10603e2b9c8e3fd",
+          "current_sha": "bfec905e46b51edb3d1d350106cf2ff9ad0adb9d",
+          "status": "different"
+        },
+        {
+          "path": "lib/features/learning/lab/learning_workshop_guides.dart",
+          "candidate_sha": "5ce766fed86492052f5c552b39567f29204ee3d0",
+          "current_sha": "661f855a7721c12d93636f8bc36aba5c3113f937",
+          "status": "different"
+        },
+        {
+          "path": "test/design/lumo_agent_hologlass_layout_test.dart",
+          "candidate_sha": "b010377a59dda78189e9ca89781360f83de2c820",
+          "current_sha": "387342fc552b35cefe1045adbf6344937ac01f24",
+          "status": "different"
+        },
+        {
+          "path": "test/design/lumo_refresh_baby_capture_test.dart",
+          "candidate_sha": "f6650a107ce690402ae9679d47d637998a9d8691",
+          "current_sha": "8b503dfa9a6376f222e38c31ec5c2a9d26338369",
+          "status": "different"
+        },
+        {
+          "path": "test/lumo_agent_half_duplex_completion_test.dart",
+          "candidate_sha": "cc7571f56dc970b7467fde957ec4e14339a34cad",
+          "current_sha": "3554b2308101c4851fb32c23680efc5bbc6b080c",
+          "status": "different"
+        },
+        {
+          "path": "test/lumo_conversation_playback_ownership_test.dart",
+          "candidate_sha": "f443920a1651e97daefe5b128f8ba42fdd8baa16",
+          "current_sha": "822ea897afea2c74963dae6fd54cb30460f42040",
+          "status": "different"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "pr558-already-contained",
+      "status": "source_confirmed",
+      "detail": "All 1840 lib/assets/test files and modes are identical between PR558 and current2f8. PR558 is an ancestor with 36 subsequent commits."
+    },
+    {
+      "id": "baby-original-preserved",
+      "status": "source_confirmed",
+      "detail": "PR557 original LumoAnimatedFox and LumoBabyConversationAvatar plus the motion and owner-lifecycle tests are blob-identical. Current controller and header add playback ownership, whole-answer completion, explicit continuous-conversation opt-in and a calmer header."
+    },
+    {
+      "id": "baby-3d-visemes",
+      "status": "not_implemented_in_reviewed_widget_path",
+      "detail": "LumoBabyConversationAvatar builds LumoAnimatedFox and passes actual owned audio-envelope amplitude as mouthOverride. This is the existing articulated2D rig, not a 3D skeleton or phoneme-to-viseme implementation."
+    },
+    {
+      "id": "workshop-clock-relevance",
+      "status": "source_confirmed",
+      "detail": "Current NativeLearningActivity retains bounded hour/minute and matching-answer validation; launchLumo3D rejects task_card. The relevance test is identical to PR520."
+    },
+    {
+      "id": "historical-workflow",
+      "status": "absent",
+      "detail": "PR520's individual lumo-learning-workshop-qa.yml is absent in current2f8. It targets the 20261116 repair/base branches; this review makes no claim about execution coverage by other workflows."
+    },
+    {
+      "id": "model-recovery-incorporated",
+      "status": "source_confirmed",
+      "detail": "The recovered model definitions and visual widgets exist in current2f8 with added positive denominator validation, explicit clock target explanation and reachable quarter-hour target, stable reset identity, no reset on unchanged fraction denominator, accessible action sizing and responsive clock controls."
+    },
+    {
+      "id": "audio-recovery-incorporated",
+      "status": "source_confirmed",
+      "detail": "Current LumoVoice differs from recovery-audio's production voice file only by two added lastError.value==null conditions before successful completion. The same current controller matches recovery-audio at tree level."
+    }
+  ],
+  "limits": {
+    "new_test_execution": false,
+    "historical_test_claims_revalidated": false,
+    "android_behavior_accepted": false,
+    "apk_accepted": false,
+    "full_release_accepted": false,
+    "all_other_branches_audited": false
+  }
+}
