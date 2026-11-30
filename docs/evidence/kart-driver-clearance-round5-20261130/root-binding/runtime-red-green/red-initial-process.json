@@ -1,0 +1,33 @@
+{
+  "label": "red-initial",
+  "argv": [
+    "/workspace/scratch/a419059a55eb/native-tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/run/lumo-pck-9616e292-20261130/pck-export",
+    "--script",
+    "res://scripts/tests/kart_seated_root_regression.gd",
+    "--",
+    "--output=/run/lumo-kupferpfeil-seat-binding-20261130/red-initial.json"
+  ],
+  "cwd": "/run/lumo-pck-9616e292-20261130/pck-export",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "exit_code": 1,
+  "termination_reason": null,
+  "wall_seconds": 0.5038011540000298,
+  "observed_cpu_seconds": 0.36,
+  "sampled_peak_rss_bytes": 148512768,
+  "sampled_min_available_memory_bytes": 5180952576,
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "adapter_sha256": "e7ee9141f00e7db3e90c2af79b8c3841ac63127e927046fdc4de00a21f9d0e1a",
+  "test_sha256": "25e0a2c1b2f2bd9d751b98345d4c6328a4e8ce059c669fc3cd58e6dc26cae568",
+  "fixture_sha256": "bfefab274edac0caa73161d32ac073fd05735dac16aa1704d1794d13aac2cdb7",
+  "model_sha256": "e14aea79eb9918f5184c8ded64e8c1343bf71f553772a4f59298ada6862d9524",
+  "log_sha256": "63d785bffb4dea06c1cdbcde59880bd7c5b965699a1b26ea2135ec4d0aff96eb",
+  "report_exists": true,
+  "report_sha256": "0ee880ac67ee904153a272641a1aca36603ceb5cae45248b1eeec224029b2191",
+  "scope": "Targeted actual Original-Lumo Root/clip/hand fixture only; cached prior source import, not a new complete build or fleet acceptance."
+}

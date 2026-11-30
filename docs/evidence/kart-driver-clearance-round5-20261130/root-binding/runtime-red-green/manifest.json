@@ -1,0 +1,221 @@
+{
+  "schema": "lumo.kart-root-binding-runtime-evidence/v1",
+  "base_native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "candidate_adapter_source_checkpoint": "53efecd1f41f7ee4ee3e76d3e1332d5f23cffbc1",
+  "note": "The final tested regression differs from the preliminary checkpoint; exact tested bytes are included in this directory.",
+  "confirmed": {
+    "red": {
+      "label": "red-confirmed",
+      "argv": [
+        "/workspace/scratch/a419059a55eb/native-tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/run/lumo-pck-9616e292-20261130/pck-export",
+        "--script",
+        "res://scripts/tests/kart_seated_root_regression.gd",
+        "--",
+        "--output=/run/lumo-kupferpfeil-seat-binding-20261130/red-confirmed.json"
+      ],
+      "cwd": "/run/lumo-pck-9616e292-20261130/pck-export",
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "exit_code": 1,
+      "termination_reason": null,
+      "wall_seconds": 0.5041753650002647,
+      "observed_cpu_seconds": 0.33,
+      "sampled_peak_rss_bytes": 146722816,
+      "sampled_min_available_memory_bytes": 4024348672,
+      "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+      "adapter_sha256": "e7ee9141f00e7db3e90c2af79b8c3841ac63127e927046fdc4de00a21f9d0e1a",
+      "test_sha256": "fdc1b78cfcf77b457df225276c543431ea74a34e81fbefe46f2590884278acad",
+      "fixture_sha256": "41bd9d32488ae05a4f2cda9047508f765aaa45c31d174ac261c46abf3044a3b8",
+      "model_sha256": "e14aea79eb9918f5184c8ded64e8c1343bf71f553772a4f59298ada6862d9524",
+      "log_sha256": "9278ccd18e396ddb22f3f556d78d5a59b40e05c56d9ee943ec5af3e878878276",
+      "report_exists": true,
+      "report_sha256": "5a9d7be863605b541566f03b27051f7b4c5bf6f6cde91f47bb3a6bd4fd6e876b",
+      "scope": "Targeted actual Original-Lumo Root/clip/hand fixture only; cached prior source import, not a new complete build or fleet acceptance."
+    },
+    "green": {
+      "label": "green-confirmed",
+      "argv": [
+        "/workspace/scratch/a419059a55eb/native-tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/run/lumo-pck-9616e292-20261130/pck-export",
+        "--script",
+        "res://scripts/tests/kart_seated_root_regression.gd",
+        "--",
+        "--output=/run/lumo-kupferpfeil-seat-binding-20261130/green-confirmed.json"
+      ],
+      "cwd": "/run/lumo-pck-9616e292-20261130/pck-export",
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "exit_code": 0,
+      "termination_reason": null,
+      "wall_seconds": 0.5037479189995793,
+      "observed_cpu_seconds": 0.35,
+      "sampled_peak_rss_bytes": 145514496,
+      "sampled_min_available_memory_bytes": 4001144832,
+      "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+      "adapter_sha256": "a89b7709689d9589554880863c6750c867a0d64e3261a0ae1908b716b5aacff5",
+      "test_sha256": "fdc1b78cfcf77b457df225276c543431ea74a34e81fbefe46f2590884278acad",
+      "fixture_sha256": "41bd9d32488ae05a4f2cda9047508f765aaa45c31d174ac261c46abf3044a3b8",
+      "model_sha256": "e14aea79eb9918f5184c8ded64e8c1343bf71f553772a4f59298ada6862d9524",
+      "log_sha256": "365a70240f1e3d1c9a0ce07767ed2096c3391cc1f9a6fc8f38dcff264088f706",
+      "report_exists": true,
+      "report_sha256": "b9420c91b17063ec7f792ae18bfd443d56fe3d65bd7edeb14dff2411e7e0bf70",
+      "scope": "Targeted actual Original-Lumo Root/clip/hand fixture only; cached prior source import, not a new complete build or fleet acceptance."
+    }
+  },
+  "scope": "Targeted Root translation, original clip preservation and supporting-hand fixture only. No full fleet, seat upholstery, BVH, renderer or provider acceptance.",
+  "files": [
+    {
+      "name": "after-restore.json",
+      "bytes": 16334,
+      "sha256": "08f599886b86e25309c7a078a336aec11a9e52b3b7043c8adf40f570962d4104",
+      "git_blob_sha1": "59e2b0e891ce252622ce84d0f7423c211e7677ae"
+    },
+    {
+      "name": "before-red.json",
+      "bytes": 16261,
+      "sha256": "22d3f0c122fac2b2b9941702a51945611cdb1b3eda2805428c4f3e75421ca536",
+      "git_blob_sha1": "4f7eee2e24259acf29d7ee2d6573e9b5067bf3b4"
+    },
+    {
+      "name": "green-confirmed-process.json",
+      "bytes": 1464,
+      "sha256": "50cd631f714f887b75d9856285bfe1f122e78a5fcd63961478b188877379e44c",
+      "git_blob_sha1": "fcb4dc2e745a9cbd832eb1db0e34b0ac7691508d"
+    },
+    {
+      "name": "green-confirmed.json",
+      "bytes": 2928,
+      "sha256": "b9420c91b17063ec7f792ae18bfd443d56fe3d65bd7edeb14dff2411e7e0bf70",
+      "git_blob_sha1": "45a69f5a3387998ebdb26ffd49a78d16d8bb7283"
+    },
+    {
+      "name": "green-confirmed.log",
+      "bytes": 521,
+      "sha256": "365a70240f1e3d1c9a0ce07767ed2096c3391cc1f9a6fc8f38dcff264088f706",
+      "git_blob_sha1": "26bd187bea89cf3d1c2ad3eca4e118e64aeb92e1"
+    },
+    {
+      "name": "inspect_original_root_channels.py",
+      "bytes": 3929,
+      "sha256": "ef954e991078261f6758e7da1f13d35733e1d007af2f7d72c3643d54d5fe1f3f",
+      "git_blob_sha1": "0da2db2f41b249d72d177b640fc5c32be084526b"
+    },
+    {
+      "name": "kart_seated_root_regression.gd",
+      "bytes": 9737,
+      "sha256": "fdc1b78cfcf77b457df225276c543431ea74a34e81fbefe46f2590884278acad",
+      "git_blob_sha1": "61f725917ec5ed31064c9ad432ca78f7056ff1e8"
+    },
+    {
+      "name": "kart_seated_root_regression.guard-corrected.gd",
+      "bytes": 9397,
+      "sha256": "7b0c6daf5d3fee8eb3b056dbd71a1666f092cf967212139357ec95aee5e3b239",
+      "git_blob_sha1": "ec2607bff0a722117530d91de80819792ac24cfc"
+    },
+    {
+      "name": "kart_seated_root_regression.initial.gd",
+      "bytes": 9142,
+      "sha256": "25e0a2c1b2f2bd9d751b98345d4c6328a4e8ce059c669fc3cd58e6dc26cae568",
+      "git_blob_sha1": "c1a2179dd690dd5bb759bf4a29af0cacf45dfe0a"
+    },
+    {
+      "name": "lumo_kart_animation_adapter.candidate.gd",
+      "bytes": 15785,
+      "sha256": "a89b7709689d9589554880863c6750c867a0d64e3261a0ae1908b716b5aacff5",
+      "git_blob_sha1": "c8c8a0a8596bfa5252a4300ef0dab3c9075dfb10"
+    },
+    {
+      "name": "lumo_kart_animation_adapter.original.gd",
+      "bytes": 14684,
+      "sha256": "e7ee9141f00e7db3e90c2af79b8c3841ac63127e927046fdc4de00a21f9d0e1a",
+      "git_blob_sha1": "64d649ed6150505e1a76fa5146b57e497b1a0ab8"
+    },
+    {
+      "name": "lumo_seated_root_reference.json",
+      "bytes": 1183,
+      "sha256": "41bd9d32488ae05a4f2cda9047508f765aaa45c31d174ac261c46abf3044a3b8",
+      "git_blob_sha1": "e1d3ebf31a2a8b8ee6b955b018f52cda7d5fd263"
+    },
+    {
+      "name": "red-confirmed-process.json",
+      "bytes": 1460,
+      "sha256": "da548a4ca57df733471cc90fac9f5c67264bf12ff2446bd51c4d8c73fa827fef",
+      "git_blob_sha1": "10b3066673b5e023cd2160e9a94e22b63026681b"
+    },
+    {
+      "name": "red-confirmed.json",
+      "bytes": 3525,
+      "sha256": "5a9d7be863605b541566f03b27051f7b4c5bf6f6cde91f47bb3a6bd4fd6e876b",
+      "git_blob_sha1": "f308760b37ba8fdb43f0fbd96c48c6d91a1a1732"
+    },
+    {
+      "name": "red-confirmed.log",
+      "bytes": 3103,
+      "sha256": "9278ccd18e396ddb22f3f556d78d5a59b40e05c56d9ee943ec5af3e878878276",
+      "git_blob_sha1": "0ce54061c6eb06de8006774c642d884e171bd8cf"
+    },
+    {
+      "name": "red-final-process.json",
+      "bytes": 1452,
+      "sha256": "af10e7f6da70a1bb7b67b91484db6381551735c7c82f83ed8e563b76f27ecc24",
+      "git_blob_sha1": "70f5a40fb894050429b360205fac34db25f6fa41"
+    },
+    {
+      "name": "red-final.json",
+      "bytes": 3589,
+      "sha256": "b9fd9468db8bc639c594f59aebf0fbf6bb51ce1b07b0b323e3859b7c82473c5b",
+      "git_blob_sha1": "a62d3e0d994bcc1ea11fcdf8b756ab71e913764f"
+    },
+    {
+      "name": "red-final.log",
+      "bytes": 3513,
+      "sha256": "ac6953818cd44581b1912bf5fbd52c24c2ab07d39619111cc8406f52ad60dc4b",
+      "git_blob_sha1": "ffcb1f2e0c428cd000ca4c917af884f8b3699066"
+    },
+    {
+      "name": "red-initial-process.json",
+      "bytes": 1456,
+      "sha256": "58b8f3f45266562b46fe6887950fe810258d9dc33a829a69a458b145968a53cb",
+      "git_blob_sha1": "8677653ee7d78aa9266ef94835f4352d49a9fa17"
+    },
+    {
+      "name": "red-initial.json",
+      "bytes": 3640,
+      "sha256": "0ee880ac67ee904153a272641a1aca36603ceb5cae45248b1eeec224029b2191",
+      "git_blob_sha1": "6ca1597125369efe6692858c5e1aa19989ee1758"
+    },
+    {
+      "name": "red-initial.log",
+      "bytes": 3910,
+      "sha256": "63d785bffb4dea06c1cdbcde59880bd7c5b965699a1b26ea2135ec4d0aff96eb",
+      "git_blob_sha1": "1977b12114b9356a0e51f2bf4193bfd1bb39764b"
+    },
+    {
+      "name": "root-adapter-applied.patch",
+      "bytes": 3490,
+      "sha256": "fb71b4843459e29178d5da2cfdbd52952f7255587924b7076b15bcfc3590d2d2",
+      "git_blob_sha1": "8c6d0e2a8f382e1663eede6d261b92f068491362"
+    },
+    {
+      "name": "root-channel-inspection.json",
+      "bytes": 27317,
+      "sha256": "0e270c6928f9c478598cbb0998264f6552812ec04ce5f4c4816e164228e44557",
+      "git_blob_sha1": "a8fdff12b66d1e814cda9cd7683f87141f64bc33"
+    },
+    {
+      "name": "run_root_probe.py",
+      "bytes": 3551,
+      "sha256": "6d6752be4ae9510733a23c31f04085f438f5a7974bdc8b90464db7e28705395f",
+      "git_blob_sha1": "2e66504ae345307759f8819089589a8bbc26a141"
+    }
+  ]
+}
