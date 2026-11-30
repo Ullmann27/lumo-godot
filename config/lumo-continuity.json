@@ -23,11 +23,12 @@
       "shallow_boundary": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf"
     },
     "host_next": {
-      "commit": "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13",
-      "tree": "b7a986b03b8c5b696ffb0c740879a3ea32a46201",
+      "commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+      "tree": "c2825b70a8151a597210f31257bacedbb9753edb",
       "version": "0.15.23",
       "build": 2110,
-      "apk_proven": false
+      "apk_proven": false,
+      "source_request_fix": "8e126427eba231945fd5434fe63c06f49d12f4e7"
     }
   },
   "artifacts": {
@@ -108,7 +109,13 @@
     "render_account_remaining_free_quota": null,
     "claude_code_local_session_proven": false,
     "claude_remote_control_connected": false,
-    "paid_resources_started": false
+    "paid_resources_started": false,
+    "android_adb_discovery": {
+      "exit_code": 0,
+      "observed_at_utc": "2026-11-30T12:43:42.352715+00:00",
+      "connected_devices": 0,
+      "installation_performed": false
+    }
   },
   "final_passes": [
     {
@@ -174,14 +181,14 @@
         "offline audio and visual transition",
         "actual Flutter-to-Godot start path"
       ],
-      "return_commit": "039fae6dfcbd378b3141f6f8cc914e6620bf5bd0",
+      "return_commit": "a427dbc279f47343109e1c79eb0e66a550a4f661",
       "return_format": "commit plus source diff, runtime evidence and film frames",
-      "current_result": "29 focused sequence checks passed; film material transfer blocked; no rendered film/frame acceptance"
+      "current_result": "At 4f8e06, 33 source/sequence checks passed but original-material CPU export strictly failed with 9 TextMesh errors despite engine exit 0. The a427db text-transfer repair has 10 Python tests and 3 syntax checks, but has not run in Godot and has no accepted rendered frame."
     },
     {
       "task_id": "LUMO-20261130-HOST-2110",
       "project_id": "host",
-      "base_commit": "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13",
+      "base_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
       "branch": "integration/lumo-portable-apk-20261130",
       "allowed_paths": [
         "existing generated build outputs only"
@@ -195,7 +202,13 @@
         "device start separately"
       ],
       "return_format": "original APK, provenance, checksums and logs",
-      "current_result": "original importer, notices and actual pub get passed; controlled pause before Gradle; no APK2110 completion yet"
+      "current_result": "Olde0a preflight passed native import/notices/pub-get but original full source gate failed request versions; stopped before Gradle. Corrected2f8 fetched and fast-forwarded by regular Git, original source gate and18 existing regressions pass; new original build not completed.",
+      "previous_base_commit": "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13"
     }
-  ]
+  ],
+  "implementation_pull_requests": {
+    "native_procedure": 247,
+    "host_procedure": 573,
+    "seated_root_repair": 248
+  }
 }

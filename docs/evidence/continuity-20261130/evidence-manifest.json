@@ -1,5 +1,5 @@
 {
-  "scope": "Actual9616 PCK and focused audio, actual2110 pre-Gradle import; no full acceptance",
+  "scope": "Actual 9616 PCK and focused audio; old e0a pre-Gradle import, later failed full source gate; observed device discovery and preserved exact tools. No full acceptance.",
   "source_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
   "release_accepted": false,
   "files": [
@@ -78,6 +78,28 @@
       "sha256": "8fda62fc1147aff5b609f9128b61da945adba4074a24ea02d8151a8778c059b9",
       "uncompressed_bytes": 635084,
       "uncompressed_sha256": "03d25c85d9dbeee63bbef49eb99c906fc752ab79d3c97fdc7f03d3c1a467911c"
+    },
+    {
+      "path": "adb-result.json",
+      "bytes": 369,
+      "sha256": "858eb49ce8cd83b36e9f90a14b6fcf310bcfafba6fcc0cd475d9f11dc7b2f68d"
+    },
+    {
+      "path": "adb-stdout.txt",
+      "bytes": 26,
+      "sha256": "36f15c2fe32964a6fbe902e914a47739d4e6304b0d3e812bf08096ff0419b7ae"
+    },
+    {
+      "path": "adb-stderr.txt",
+      "bytes": 77,
+      "sha256": "d84aaa3222b49c6dfc6c07666347890c6ad2ff255b911fa83525c5814e54963c"
+    },
+    {
+      "path": "exact-tool-reuse.json",
+      "bytes": 718,
+      "sha256": "3463a0e0cd66ceb9ce3c272bbbec452fedf49c0d64d5656f4df484a991d69091"
     }
-  ]
+  ],
+  "host_import_receipt_applies_to": "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13",
+  "host_import_receipt_is_complete_source_validation": false
 }

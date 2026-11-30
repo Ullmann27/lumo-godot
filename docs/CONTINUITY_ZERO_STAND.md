@@ -46,9 +46,15 @@ Gesamtprozess 229,2107 Sekunden; maximaler Kindprozess-RSS 1.087.420 KiB;
 diesen PCK bestand in 14,5648 Sekunden. Sie verwendet Dummy-Audio und ist kein
 Hörtest am Zielgerät.
 
-Host `e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13` für Build 2110 bindet diesen
-PCK. Bei Erstellung dieses Kontrollpunkts läuft erst der tatsächliche Vorlauf;
-eine fertige 2110-APK ist noch nicht belegt. Isolierte neue Intro- und Sitzfixes
+Der aktuelle Host `2f8c667041303768eedf3cf308c98bc511a7101e` für Build 2110
+bindet diesen PCK. Der alte e0a-Vorlauf bestand Import/Notices/pub-get, scheiterte
+aber am anschließend reproduzierten vollständigen Quellenprüfer: zwei Bauaufträge
+verwendeten noch 2108 beziehungsweise einen alten nativen Pin. Der wartende Lauf
+wurde vor Gradle beendet. Der veröffentlichte enge Requestfix ist in 2f8 enthalten;
+dieser Stand wurde über reguläres Git per Fast-Forward übernommen. Original-
+Quellengate und 18 vorhandene Regressionen bestanden. Der nächste Originalbau
+muss 2f8 verwenden; die native Quelle bleibt unverändert. Eine fertige 2110-APK
+ist weiterhin nicht belegt. Isolierte neue Intro- und Sitzfixes
 sind kein Bestandteil der hier beschriebenen Artefakte.
 
 ## Vorhandenen lokalen Produktionsweg erhalten
@@ -195,3 +201,29 @@ Agentenreviews bleiben als solche bezeichnet. Neue Fehler werden repariert und
 betroffene Prüfungen wiederholt. Ein lokaler Zwischenkandidat darf bereitgestellt
 werden; Nullstand und Gesamtfreigabe bleiben bis zur vollständigen Erfüllung
 aller verbindlichen Anforderungen gesperrt.
+
+## Nachgeführte Geräte- und Werkzeugprüfung
+
+Die tatsächlich ausgeführte originale ADB-Geräteliste endete am 30.11.2026
+um 12:43:42 UTC mit Exit 0 und ohne angeschlossene Geräte. Es wurde keine
+Installation ausgeführt. Die eigene duplizierte Godot-/Python-Umgebung wurde
+verlustfrei archiviert (81.668.815 Byte, SHA256
+`4669b7d30bb5007025075d61d892fbc6ff17297a21ef3ee922e990637c52c90a`),
+jedes Archivmitglied gegen Datei/Modus/Symlink geprüft und dauerhaft gesichert.
+Danach wurde nur die eigene Kopie durch einen Verweis auf die bereits vorhandene
+Original-LUMO-Toolchain ersetzt. Das 4.6.3-Programm ist unabhängig bytegleich
+bestätigt; Pythonpakete sind gleich, während erzeugte Bytecodes und 8 venv-Pfad-
+Dateien abweichen. Keine Version, Signatur oder Originaltool-Datei wurde geändert.
+
+## Veröffentlichtes Integrationsreview
+
+Die Verfahren und Git-Helfer liegen im nativen Draft-PR 247 und im Host-Draft-PR
+573. Der Host-Verfahrenszweig hat den parallelen Requestfix verlustfrei über einen
+Commit mit beiden Eltern übernommen; die gemeinsame Hostquelle 2f8 bleibt erhalten.
+Der separat reproduzierte Sitzanimationsfehler liegt als enger Draft-PR 248 vor.
+Seine 63 bestandenen Prüfungen ersetzen nicht die vollständige Flottengeometrie.
+
+Die Introprobe bei 4f8e06 bestand 33 enge Laufzeittests, lieferte aber anschließend
+neun echte TextMesh-Fehler. Dieser Export ist trotz Engine-Exit 0 fehlgeschlagen.
+Der folgende TextServer-Transfer bei a427db ist in Python und syntaktisch geprüft;
+seine tatsächliche Godot-Ausführung und ein akzeptierter Filmframe sind noch offen.

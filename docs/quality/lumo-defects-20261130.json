@@ -20,7 +20,8 @@
         "renew both required provider checks"
       ],
       "thresholds_relaxed": false,
-      "production_model_replaced": false
+      "production_model_replaced": false,
+      "repair_pull_request": "https://github.com/Ullmann27/lumo-godot/pull/248"
     },
     {
       "id": "LUMO-GEO-002",
@@ -80,9 +81,9 @@
       "status": "open",
       "requirement": "Black opening, animated logo, three-second black, original action film, skip after six action seconds, seamless offline menu image/audio",
       "evidence": "Historical film6s/720p24fps has no audio; old fallback4.4s and immediate skip do not meet assignment.",
-      "repair_commit": "039fae6dfcbd378b3141f6f8cc914e6620bf5bd0",
+      "repair_commit": "a427dbc279f47343109e1c79eb0e66a550a4f661",
       "host_candidate_commit": "3b180b0e0f02fc0e893f2c04c1a6adf96714b7a3",
-      "actual_narrow_tests": "29 native sequence/lifecycle checks passed; full original source restored after independent review found a truncated draft.",
+      "actual_narrow_tests": "At 4f8e06, 33 native source/sequence/lifecycle checks passed; subsequent snapshot had 9 TextMesh errors and strictly failed despite engine exit 0. The later a427db transfer repair has 10 Python tests and 3 syntax checks; Godot execution remains open.",
       "remaining": [
         "faithful original shader/texture/custom-instance transfer",
         "render action film and audio",
@@ -119,7 +120,7 @@
       "id": "LUMO-LEARN-001",
       "category": "product",
       "status": "open",
-      "requirement": "Complete Austrian primary school grades1\u20134 workshop beyond40stations/120steps",
+      "requirement": "Complete Austrian primary school grades 1–4 workshop beyond 40 stations/120 steps",
       "evidence": "40stations/120steps are a historical intermediate count, not evidence of complete curriculum coverage.",
       "remaining": [
         "compare original topic specifications with actual lesson content",
@@ -157,7 +158,7 @@
       "category": "integration",
       "status": "open",
       "requirement": "Current exact-source signed APK with actual embedded PCK verification",
-      "evidence": "Actual2109APK exists with apksigner, package/ABI and1,088-entry ZIP/PCK verification.2110 pre-Gradle source import completed; no2110 completion yet.",
+      "evidence": "Actual2109 APK exists with apksigner, package/ABI and1,088-entry ZIP/PCK verification. Old e0a pre-Gradle run stopped for proven request/source mismatch; corrected2f8 is now source-gate verified. No2110 APK yet.",
       "remaining": [
         "complete2110 original build",
         "verify actual2110 PCK/signature/package/version/size/hash",
@@ -170,7 +171,7 @@
       "category": "verification_access",
       "status": "blocked",
       "requirement": "Installation, application start, principal games, saves and Android compatibility",
-      "evidence": "No actual Android installation/start/device proof for current APK is available.",
+      "evidence": "Actual original adb devices -l on2026-11-30T12:43:42Z exited0 and reported no connected devices. No installation/start/device proof exists.",
       "remaining": [
         "authorized target device or emulator",
         "install and capture logs",
@@ -250,10 +251,9 @@
       "category": "capability",
       "status": "open",
       "requirement": "Provider-independent exact-base Git and scoped code handoff; optional existing Claude RemoteControl",
-      "evidence": "Project-bound bridge and three-way transport independently reviewed; hidden-index and replace/graft/identity-environment cases fixed.30 actual integration/negative tests plus9 unchanged vendor tests passed. No local Claude session or RemoteControl connection is established.",
+      "evidence": "Project-bound bridge and three-way transport independently reviewed; hidden-index and replace/graft/identity-environment cases fixed.30 actual integration/negative tests plus9 unchanged vendor tests passed. No local Claude session or RemoteControl connection is established. Both repositories now have isolated published procedure/helper branches and draft PRs; no main modification.",
       "remaining": [
-        "finish reviewed Git helper fixes and real negative tests",
-        "publish instructions in both repositories",
+        "merge and rerun reviewed procedure/helper PRs 247 and 573 through the existing integration gates",
         "actual authorized agent connection if available"
       ],
       "paid_subscription_created": false
@@ -282,6 +282,21 @@
         "fix newly found defects and repeat affected checks"
       ],
       "nullstand_allowed": false
+    },
+    {
+      "id": "LUMO-HOST-REQUEST-001",
+      "category": "product_source_contract",
+      "status": "narrow_fix_verified",
+      "requirement": "Buildrequest versions and native reference must match actual reserved2110 source",
+      "evidence": "Original source gate on e0a actually failed Test-APK request version differs from pubspec.yaml. Two existing request JSONs stillnamed2108 and one old native pin. Independently repaired8e1264 is merged in2f8; actual regular Git FF and unchanged source gate+18 existing regressions passed.",
+      "repair_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+      "remaining": [
+        "fresh original APK build bound to corrected2f8",
+        "actual signature/PCK/device/provider checks"
+      ],
+      "old_pre_gradle_run_stopped": true,
+      "gradle_had_started": false,
+      "old_artifacts_relabelled": false
     }
   ]
 }
