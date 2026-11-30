@@ -1,0 +1,35 @@
+{
+  "scope": "Actual Python fixtures and Bash/YAML/Python syntax only; Godot render/parser acceptance is pending CI",
+  "status": "PASS",
+  "tests": 8,
+  "unit_exit_code": 0,
+  "unit_log_sha256": "bc4df227af6c9433229cececb0e05c7f0a91c3dc3f668bc524ab9162ccee7a15",
+  "shell_commands_parsed": 4,
+  "python_sources_parsed": 2,
+  "pipeline_jobs": 1,
+  "targeted_designs": [
+    "nala_comet"
+  ],
+  "targeted_lods": [
+    0,
+    1,
+    2
+  ],
+  "generated_capture_sha256": "5c264a24f198d0c9c8d9a70a319efb387a7e41a21ece8bef9557dfb73d85b29b",
+  "payload_raw_byte_limit": 2300000,
+  "original_runtime_sha256": "ea6d24d8875c354facdebb8898c836834a43cc79b882ca2edb9c618faa49d4d7",
+  "candidate_runtime_sha256": "4c11b020c41e7e9408f9af4f475f2420202e3ec6b977a11946e4ca4e00b1279b",
+  "local_engine_attempt": {
+    "kind": "minimal two-GLB fresh import",
+    "exit_code": -9,
+    "passed": false,
+    "renderer_available": false,
+    "repeat_attempts": 0
+  },
+  "ci_parent": "1c0da7b0e49f30a439105ea3b8ec3a06fe4a698b",
+  "process_local_material_id_contract": {
+    "kind": "nonzero signed int64",
+    "actual_medium_nala_fixture": -9223371865425180424,
+    "bool_zero_out_of_range_or_wrong_count": "rejected"
+  }
+}

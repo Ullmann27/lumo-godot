@@ -1,0 +1,18 @@
+{
+  "source_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+  "original_validator_git_blob": "26cfe2ce7be1afd97fee0488c9c2c708065dbe9f",
+  "status": "MATERIAL_CONTRACT_FIXED; FULL_RASTER_QA_REMAINS_FAIL",
+  "pixel_pair_mask_and_threshold_block_byte_identical": true,
+  "read_image_function_byte_identical": true,
+  "unit_tests": 6,
+  "unit_test_exit_code": 0,
+  "unit_log_sha256": "f0980a26e706c754fc4b67b2146a311896a2dd079781e33b0c356ed246594214",
+  "all_original_feedback_images_hash_verified": 168,
+  "rear_pairs": 42,
+  "actual_remaining_failed_rear_pairs": 1,
+  "first_remaining_failure": "nala_comet LOD0, changed=747, brighter_red=3",
+  "production_sources_changed": false,
+  "no_threshold_relaxation": true,
+  "renderer_reexecuted": false,
+  "gate_scope": "No complete raster PASS is asserted; original Medium images are used unchanged."
+}
