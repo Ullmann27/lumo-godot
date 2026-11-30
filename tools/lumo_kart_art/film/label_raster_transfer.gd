@@ -9,6 +9,7 @@ var failures: Array[String] = []
 var _ts: TextServer
 var _atlases := {}
 var _atlas_rows: Array[Dictionary] = []
+var _source_font_rids: Array[RID] = []
 
 
 func _fail(message: String) -> void:
@@ -17,6 +18,9 @@ func _fail(message: String) -> void:
 
 func make(label: Label3D, path: String) -> Dictionary:
 	_ts = TextServerManager.get_primary_interface()
+	if _ts == null:
+		_fail("Actual TextServer interface unavailable: " + path)
+		return {}
 	if label.fixed_size or label.no_depth_test:
 		_fail("Screen-size/depth-override text needs separate projection transfer: " + path)
 		return {}
@@ -26,22 +30,20 @@ func make(label: Label3D, path: String) -> Dictionary:
 	if label.structured_text_bidi_override == TextServer.STRUCTURED_TEXT_CUSTOM:
 		_fail("Custom text-shaping callback is not transferred: " + path)
 		return {}
-	var font: Font = label.font
-	if font == null:
-		# This project has no custom theme. Do not guess a font for other projects.
-		if ThemeDB.get_project_theme() != null:
-			_fail("Project-themed Label3D font requires explicit resolution: " + path)
-			return {}
-		font = ThemeDB.get_default_theme().get_font("font", "")
+	var font: Font = _original_font(label)
 	if font == null:
 		_fail("Actual Label3D font unavailable: " + path)
 		return {}
-	var language := label.language if not label.language.is_empty() else TranslationServer.get_locale()
+	_source_font_rids = font.get_rids()
+	if _source_font_rids.is_empty():
+		_fail("Actual Label3D font has no valid resource handles: " + path)
+		return {}
+	var language := _language(label)
 	var text: String = label.atr(label.text)
 	if label.uppercase:
 		text = _ts.string_to_upper(text, language)
 	var main := _ts.create_shaped_text(label.text_direction)
-	if not _ts.shaped_text_add_string(main, text, font.get_rids(), label.font_size, font.get_opentype_features(), language):
+	if not _ts.shaped_text_add_string(main, text, _source_font_rids, label.font_size, font.get_opentype_features(), language):
 		_ts.free_rid(main)
 		_fail("Actual font shaping failed: " + path)
 		return {}
@@ -119,7 +121,9 @@ func make(label: Label3D, path: String) -> Dictionary:
 	if size.x < 1 or size.y < 1 or size.x > MAX_IMAGE_SIDE or size.y > MAX_IMAGE_SIDE:
 		_fail("Label raster exceeds explicit bounded dimensions: " + path)
 		return {}
-	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+	# Original Label3D uses source-color texture/vertex inputs. Composite in
+	# linear color for the Cycles transfer, then encode the exported sRGB image.
+	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBAF)
 	image.fill(Color.TRANSPARENT)
 	for row in draws:
 		var glyph: Image = _glyph_image(row, path)
@@ -133,8 +137,12 @@ func make(label: Label3D, path: String) -> Dictionary:
 		if last.x <= first.x or last.y <= first.y:
 			_fail("Nonempty glyph collapsed during raster transfer: " + path)
 			return {}
-		glyph.resize(last.x - first.x, last.y - first.y, Image.INTERPOLATE_LANCZOS)
+		glyph.resize(last.x - first.x, last.y - first.y, Image.INTERPOLATE_BILINEAR)
 		image.blend_rect(glyph, Rect2i(Vector2i.ZERO, glyph.get_size()), first)
+	for row_index in range(image.get_height()):
+		for column in range(image.get_width()):
+			image.set_pixel(column, row_index, image.get_pixel(column, row_index).linear_to_srgb())
+	image.convert(Image.FORMAT_RGBA8)
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	var left := top_left.x * label.pixel_size
@@ -168,8 +176,42 @@ func make(label: Label3D, path: String) -> Dictionary:
 		"source_outline_pixels": label.outline_size, "outline_raster_transferred": true,
 		"image_sha256": _hash(image.get_data()), "image_width": size.x, "image_height": size.y,
 		"raster_scale": RASTER_SCALE, "atlas_sources": _atlas_rows,
-		"msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_Lanczos_resample",
+		"resolved_language": language, "explicit_font_resource_count": _source_font_rids.size(),
+		"color_compositing": "linear_sRGB_then_sRGB_image",
+		"msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
 		"native_raster_equivalent": false}}
+
+
+func _original_font(label: Label3D) -> Font:
+	if label.font != null:
+		return label.font
+	# Match Label3D::_get_font_or_default and the default ThemeContext: the
+	# project's theme first, then the actual engine theme, each native type.
+	var themes: Array[Theme] = [ThemeDB.get_project_theme(), ThemeDB.get_default_theme()]
+	for theme in themes:
+		if theme == null:
+			continue
+		var type_name := StringName(label.get_class())
+		while not type_name.is_empty():
+			if theme.has_font("font", type_name):
+				return theme.get_font("font", type_name)
+			type_name = ClassDB.get_parent_class(type_name)
+	var fallback := ThemeDB.get_default_theme()
+	return fallback.get_font("font", "") if fallback != null else null
+
+
+func _language(label: Label3D) -> String:
+	if not label.language.is_empty():
+		return label.language
+	# Match Object::_get_locale(), including an existing domain override.
+	var domain_name := label.get_translation_domain()
+	if TranslationServer.has_domain(domain_name):
+		var domain := TranslationServer.get_or_add_domain(domain_name)
+		if domain != null:
+			var locale_override := domain.get_locale_override()
+			if not locale_override.is_empty():
+				return locale_override
+	return TranslationServer.get_locale()
 
 
 func _append_glyphs(draws: Array[Dictionary], glyphs: Array[Dictionary], offset: Vector2,
@@ -183,6 +225,9 @@ func _append_glyphs(draws: Array[Dictionary], glyphs: Array[Dictionary], offset:
 			continue
 		if not font.is_valid():
 			_fail("Missing original glyph/font (no replacement box): " + path)
+			return
+		if not _source_font_rids.has(font):
+			_fail("System fallback glyph is outside the original font resources: " + path)
 			return
 		var size := Vector2i(int(glyph.font_size), outline)
 		_ts.font_render_glyph(font, size, int(glyph.index))
@@ -206,15 +251,16 @@ func _append_glyphs(draws: Array[Dictionary], glyphs: Array[Dictionary], offset:
 
 
 func _glyph_image(row: Dictionary, path: String) -> Image:
-	var key := str(row.font) + ":" + str(row.size) + ":" + str(row.texture_index)
+	var cache_size: Vector2i = row["size"]
+	var key := str(row.font) + ":" + str(cache_size) + ":" + str(row.texture_index)
 	if not _atlases.has(key):
-		var atlas := _ts.font_get_texture_image(row.font, row.size, row.texture_index)
+		var atlas := _ts.font_get_texture_image(row.font, cache_size, row.texture_index)
 		if atlas == null or atlas.is_empty() or atlas.is_compressed():
 			_fail("CPU original font atlas unavailable: " + path)
 			return null
 		_atlases[key] = atlas
 		_atlas_rows.append({"sha256": _hash(atlas.get_data()), "width": atlas.get_width(),
-			"height": atlas.get_height(), "format": atlas.get_format(), "size": [row.size.x, row.size.y],
+			"height": atlas.get_height(), "format": atlas.get_format(), "size": [cache_size.x, cache_size.y],
 			"texture_index": row.texture_index, "msdf": row.msdf, "msdf_range": row.range})
 	var atlas: Image = _atlases[key]
 	var uv: Rect2 = row.uv
@@ -226,8 +272,12 @@ func _glyph_image(row: Dictionary, path: String) -> Image:
 		_fail("Glyph cache rectangle outside original atlas: " + path)
 		return null
 	var glyph := atlas.get_region(rectangle)
-	glyph.convert(Image.FORMAT_RGBA8)
-	var color: Color = row.color
+	glyph.convert(Image.FORMAT_RGBAF)
+	var source_color: Color = row.color
+	var color := source_color.srgb_to_linear()
+	if row.msdf and float(row.range) < 2.0:
+		_fail("MSDF range is too small for the original outline equation: " + path)
+		return null
 	for y in range(glyph.get_height()):
 		for x in range(glyph.get_width()):
 			var pixel := glyph.get_pixel(x, y)
@@ -241,6 +291,10 @@ func _glyph_image(row: Dictionary, path: String) -> Image:
 				else:
 					alpha = clampf((distance - 0.5) * pixel_range + 0.5, 0.0, 1.0)
 				pixel = Color(1, 1, 1, alpha)
+			# The shader reverses texture sRGB conversion before the MSDF median;
+			# cache pixels above are already raw. Color glyphs use sRGB texture data.
+			else:
+				pixel = pixel.srgb_to_linear()
 			glyph.set_pixel(x, y, pixel * color)
 	return glyph
 

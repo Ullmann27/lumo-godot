@@ -1,0 +1,124 @@
+{
+  "schema": "lumo.kart-label-static-api-review/v1",
+  "target_commit": "a427dbc279f47343109e1c79eb0e66a550a4f661",
+  "engine": "4.6.3-stable",
+  "method_checks": [
+    {
+      "class": "TextServer",
+      "method": "create_shaped_text",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "font_get_glyph_offset",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "font_get_glyph_size",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "font_get_glyph_texture_idx",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "font_get_glyph_uv_rect",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "font_get_msdf_pixel_range",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "font_get_texture_image",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "font_is_multichannel_signed_distance_field",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "font_render_glyph",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "free_rid",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "parse_structured_text",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "shaped_text_add_string",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "shaped_text_fit_to_width",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "shaped_text_get_ascent",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "shaped_text_get_descent",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "shaped_text_get_glyphs",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "shaped_text_get_line_breaks",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "shaped_text_get_size",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "shaped_text_get_width",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "shaped_text_has_visible_chars",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "shaped_text_set_bidi_override",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "shaped_text_substr",
+      "documented_in_exact_engine": true
+    },
+    {
+      "class": "TextServer",
+      "method": "string_to_upper",
+      "documented_in_exact_engine": true
+    }
+  ],
+  "engine_execution": false,
+  "render_execution": false
+}
