@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "status": "GENERATOR_REGRESSION_PASS_CANDIDATE_NOT_BUILT",
+  "parent_source": "137ab494353b6e146ecfe20067367f4ac98c9b72",
+  "production_assets_changed": false,
+  "tests": {
+    "engine": "Blender 4.3.2",
+    "command": "blender -b -t 1 --python-exit-code 1 --python tools/lumo_kart_art/review/test_authored_clearance_components.py",
+    "checks": 15,
+    "passed": 15,
+    "exit_code": 0,
+    "unittest_elapsed_seconds": 0.607
+  },
+  "source_files": [
+    {
+      "path": "tools/lumo_kart_art/review/build_tail_passage.py",
+      "sha256": "7beebd5bee662b0b0e862f9075b1edfe3a3e6d982f06ea03e95d786a9e1a9f97"
+    },
+    {
+      "path": "tools/lumo_kart_art/review/build_driver_clearance_fleet.py",
+      "sha256": "34a9369db4054b4bf8fcb28b5aa7953e2be09976e95af8f2823b35e55fe65685"
+    },
+    {
+      "path": "tools/lumo_kart_art/review/test_authored_clearance_components.py",
+      "sha256": "7a1574c649633e41ef6619b5abbd421b6da709515f98ffc81f09676e0e25f977"
+    }
+  ],
+  "unchanged_verifier_sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c",
+  "original_kupferpfeil_sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+  "r03_spec_sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00",
+  "limits": [
+    "No new candidate GLB has yet been emitted.",
+    "No new Godot import, actual-skin capture, strict 27-pose BVH result or render result is claimed."
+  ]
+}

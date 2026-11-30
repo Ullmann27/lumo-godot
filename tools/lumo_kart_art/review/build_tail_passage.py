@@ -696,7 +696,7 @@ def authored_components(asset, mesh_index):
 
 
 class _AuthoredMeshSubset:
-    """An immutable accessor view over exactly one original component."""
+    """An immutable accessor view over selected original component triangles."""
 
     def __init__(self, source, mesh_index, references):
         self.document = {"materials": source.document.get("materials", []),
@@ -722,16 +722,81 @@ class _AuthoredMeshSubset:
         return self.arrays[accessor]
 
 
+def separated_from_clearance(points, spec):
+    """Prove a source component is outside every measured convex operand.
+
+    One supporting plane separating all component vertices also separates
+    their convex hull, including every triangle and any enclosed solid.
+    Absence of this sufficient witness never means that a part is unaffected.
+    """
+    witnesses = []
+    for volume_index, volume in enumerate(spec.get("volumes", [spec])):
+        planes = np.asarray(volume["planes"], dtype=float)
+        distances = points @ planes[:, :3].T - planes[:, 3]
+        minimum = distances.min(axis=0)
+        plane_index = int(np.argmax(minimum))
+        if minimum[plane_index] <= EPSILON:
+            return None
+        witnesses.append({"volume": volume_index, "plane": plane_index,
+                          "minimum_signed_distance_m": float(minimum[plane_index])})
+    return witnesses
+
+
+def unchanged_component_parts(subset):
+    """Retain all supplied render values and triangles of an untouched part.
+
+    Generate a tangent only when the original has none, matching the derived
+    primitives' rendering layout without reorienting or rebuilding the source.
+    """
+    parts = []
+    for primitive in subset.document["meshes"][0]["primitives"]:
+        if primitive.get("mode", 4) != 4 or primitive.get("targets") or primitive.get("extensions"):
+            raise ValueError("Unexpected untouched production mesh primitive")
+        attributes = primitive["attributes"]
+        if set(attributes) - SUPPORTED_ATTRIBUTES:
+            raise ValueError("Unsupported untouched production geometry attributes")
+        values = {name: subset.array(accessor).copy() for name, accessor in attributes.items()}
+        indices = subset.array(primitive["indices"]).reshape(-1).copy()
+        if "TANGENT" not in values:
+            values["TANGENT"] = tangents(values["POSITION"], values["NORMAL"],
+                                          values["TEXCOORD_0"], indices)
+        parts.append({"material": primitive.get("material", 0),
+                      "attributes": values, "indices": indices})
+    return parts
+
+
+def strict_export_components(parts):
+    """Apply the unmodified runtime verifier to delivered float32 triangles."""
+    from verify_tail_fleet import components as verified_components
+
+    points, faces = [], []
+    for part in parts:
+        offset = len(points)
+        points.extend(Vector(point) for point in np.asarray(part["attributes"]["POSITION"], dtype="<f4"))
+        faces.extend(tuple(int(index) + offset for index in face)
+                     for face in np.asarray(part["indices"]).reshape(-1, 3))
+    result = verified_components(points, faces)
+    opened = [row for row in result if not row["closed"]]
+    if not result or opened:
+        raise ValueError("Delivered authored geometry fails the unchanged component verifier: "
+                         + json.dumps({"components": len(result), "open_components": len(opened),
+                                       "open_triangle_counts": [len(row["faces"]) for row in opened]}))
+    return {"components": len(result), "open_components": 0,
+            "verifier_sha256": hashlib.sha256(Path(__file__).with_name("verify_tail_fleet.py").read_bytes()).hexdigest()}
+
+
 def build_authored_components(asset, mesh_index, transform, spec, solid_rim_bevel_m=0.002):
-    """Cut closed parts independently and close original open panels inward.
+    """Jointly cut affected solids; preserve separated parts and close panels.
 
     This is candidate authoring, not production registration. The unchanged
     source, the 4-mm bounded inner-panel recipe and every component's strict
     closure checks are recorded. An open input never enters a solid Boolean.
+    Overlapping solids must share one difference operation, otherwise their
+    identical new cap faces create non-manifold exported component junctions.
     """
     components = authored_components(asset, mesh_index)
     groups, reports = {}, []
-    original_positions = []
+    original_positions, affected, separated, panels = [], [], [], []
     for component_index, component in enumerate(components):
         subset = _AuthoredMeshSubset(asset, mesh_index, component["references"])
         component_positions = []
@@ -755,17 +820,52 @@ def build_authored_components(asset, mesh_index, transform, spec, solid_rim_beve
                             "fully_containing_clearance_volume": containing_volume,
                             "method": "complete source component inside one convex clearance volume"})
             continue
-        try:
-            parts, report = build_mesh(subset, 0, transform, spec, not component["closed"],
-                solid_rim_bevel_m=solid_rim_bevel_m if component["closed"] else 0.0,
-                bounds_tolerance_m=0.0041 if not component["closed"] else None)
-        except ValueError as error:
-            raise ValueError("Authored component %d (%s): %s" %
-                             (component_index, "solid" if component["closed"] else "open panel", error)) from error
-        report.update({"component": component_index, "source_closed": component["closed"],
-                       "source_boundary_edges": component["boundary_edges"],
-                       "bounded_inner_panel_thickness_m": 0.0 if component["closed"] else 0.004})
+        witness = separated_from_clearance(points, spec) if component["closed"] else None
+        selected = {"index": component_index, "source": component, "subset": subset}
+        if witness is not None:
+            selected["separation_witnesses"] = witness
+            separated.append(selected)
+        elif component["closed"]:
+            affected.append(selected)
+        else:
+            panels.append(selected)
+
+    batches = []
+    if affected:
+        subset = _AuthoredMeshSubset(asset, mesh_index,
+            [reference for item in affected for reference in item["source"]["references"]])
+        parts, report = build_mesh(subset, 0, transform, spec, False,
+                                   solid_rim_bevel_m=solid_rim_bevel_m)
+        report.update({"source_components": [item["index"] for item in affected],
+                       "source_closed": True, "source_boundary_edges": 0,
+                       "bounded_inner_panel_thickness_m": 0.0,
+                       "method": "joint difference of affected original closed solids"})
         reports.append(report)
+        batches.append(parts)
+    for item in separated:
+        component = item["source"]
+        parts = unchanged_component_parts(item["subset"])
+        reports.append({"component": item["index"], "source_closed": True,
+                        "source_boundary_edges": 0,
+                        "source_triangles": component["source_triangles"],
+                        "output_triangles": sum(len(part["indices"]) // 3 for part in parts),
+                        "separation_witnesses": item["separation_witnesses"],
+                        "supplied_render_attributes_preserved": True,
+                        "method": "unchanged original component with convex separation proof"})
+        batches.append(parts)
+    for item in panels:
+        component, component_index = item["source"], item["index"]
+        try:
+            parts, report = build_mesh(item["subset"], 0, transform, spec, True,
+                                       solid_rim_bevel_m=0.0, bounds_tolerance_m=0.0041)
+        except ValueError as error:
+            raise ValueError("Authored component %d (open panel): %s" % (component_index, error)) from error
+        report.update({"component": component_index, "source_closed": False,
+                       "source_boundary_edges": component["boundary_edges"],
+                       "bounded_inner_panel_thickness_m": 0.004})
+        reports.append(report)
+        batches.append(parts)
+    for parts in batches:
         for part in parts:
             key = (part["material"], tuple(sorted(part["attributes"])))
             if key not in groups:
@@ -806,17 +906,21 @@ def build_authored_components(asset, mesh_index, transform, spec, solid_rim_beve
                                       | (original_vehicle > generated_high + 2e-6), axis=1)
     if np.any(outside_generated_bounds & ~inside_clearance):
         raise ValueError("Component authoring removed original bounds outside the measured clearance")
+    strict_topology = strict_export_components(output)
     return output, {"mesh": mesh_index, "source_triangles": sum(row["source_triangles"] for row in components),
                     "output_triangles": sum(len(part["indices"]) // 3 for part in output),
                     "source_closed_components": sum(row["closed"] for row in components),
                     "source_open_panels": sum(not row["closed"] for row in components),
+                    "jointly_cut_original_closed_components": len(affected),
+                    "unchanged_separated_components": len(separated),
+                    "strict_export_topology": strict_topology,
                     "vehicle_bounds_axis_change_m": vehicle_changes.tolist(),
                     "maximum_unaffected_outer_fit_change_m": 2e-6,
                     "removed_extent_vertices_inside_measured_clearance": int(outside_generated_bounds.sum()),
                     "original_vehicle_bounds": [original_low.tolist(), original_high.tolist()],
                     "generated_vehicle_bounds": [generated_low.tolist(), generated_high.tolist()],
                     "components": reports,
-                    "method": "independent original solids; bounded original open-panel inner wall"}
+                    "method": "joint affected solids; proven unchanged separated parts; bounded original open-panel inner wall"}
 
 
 def build_asset(source_root, output_root, design, category, spec, spec_sha):

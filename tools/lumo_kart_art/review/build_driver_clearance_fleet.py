@@ -189,7 +189,8 @@ def fleet_family(root, output_root, design, spec, spec_sha):
     if {row["node"] for row in report} != {"LOD0", "LOD1", "LOD2", "ShowroomDetail"}:
         raise ValueError("Incomplete authored fleet geometry")
     return emit(asset, output, replacements, INNER_MATERIAL,
-                revision(spec, spec_sha, asset, -1, "independent closed solids and bounded original open panels"), report)
+                revision(spec, spec_sha, asset, -1,
+                    "joint affected solids, proven unchanged separated parts, bounded original open panels"), report)
 
 
 def meshy_family(root, output_root, design, spec, spec_sha, lod_entry, levels=(0, 1, 2)):
