@@ -1,0 +1,117 @@
+{
+  "schema": "lumo.intro-source-restoration/v1",
+  "base": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "rejected_checkpoint": "3833f6537da2ceeba1b60b82cdbde4181f83e9ee",
+  "cause": "A unified-exec output was truncated inside a JSON source string. Matching GitHub readback to that corrupted string did not establish equality to the original source.",
+  "island_intended_hunk_count": 5,
+  "island_inverse_replacements_exact_original": true,
+  "files": [
+    {
+      "path": "scripts/games/kart_island.gd",
+      "base_blob": "42dcbe1cdf294fee7012f72c27a1fdf9993dd3df",
+      "base_bytes": 316426,
+      "working_bytes": 316759,
+      "base_lines": 7436,
+      "working_lines": 7442,
+      "truncation_marker": false,
+      "removed_functions": [],
+      "new_functions": [],
+      "changed_functions": [
+        "_show_garage",
+        "_intro_wanted",
+        "_notification"
+      ]
+    },
+    {
+      "path": "scripts/app/app_boot.gd",
+      "base_blob": "c8a1245789affb25dd2a4c4d879086cc294b0956",
+      "base_bytes": 20211,
+      "working_bytes": 21676,
+      "base_lines": 468,
+      "working_lines": 509,
+      "truncation_marker": false,
+      "removed_functions": [],
+      "new_functions": [
+        "_wants_kart_opening",
+        "_sync_opening_cover",
+        "_restore_clear_color"
+      ],
+      "changed_functions": [
+        "_set_phase",
+        "_finish_loading",
+        "_show_cover",
+        "_exit_tree"
+      ]
+    },
+    {
+      "path": "scripts/app/scene_router.gd",
+      "base_blob": "e2dcb58bebb34ea041f344a48b4e9e91465b5074",
+      "base_bytes": 5275,
+      "working_bytes": 5404,
+      "base_lines": 131,
+      "working_lines": 133,
+      "truncation_marker": false,
+      "removed_functions": [],
+      "new_functions": [],
+      "changed_functions": [
+        "_commit_loaded_scene"
+      ]
+    },
+    {
+      "path": "scripts/games/kart_intro.gd",
+      "base_blob": "07ed75f248b4bcb695a110f070c0b48c4e64d9da",
+      "base_bytes": 15301,
+      "working_bytes": 20461,
+      "base_lines": 424,
+      "working_lines": 577,
+      "truncation_marker": false,
+      "removed_functions": [
+        "_show_film",
+        "_film_layout"
+      ],
+      "new_functions": [
+        "_prepare_film",
+        "_prepare_live_stage",
+        "_layout_live",
+        "_start_action",
+        "_presentation_paused",
+        "_apply_media_state",
+        "_film_finished",
+        "_report_media_error",
+        "request_skip",
+        "_begin_menu",
+        "_prepare_menu_transition",
+        "_notification",
+        "_exit_tree"
+      ],
+      "changed_functions": [
+        "_ready",
+        "_build_logo",
+        "_layout",
+        "_process",
+        "leave",
+        "_gui_input",
+        "_unhandled_key_input"
+      ]
+    },
+    {
+      "path": "scripts/games/kart_audio.gd",
+      "base_blob": "25f30e43257015d3e300581f75e6af3e43a29940",
+      "base_bytes": 21750,
+      "working_bytes": 22049,
+      "base_lines": 607,
+      "working_lines": 612,
+      "truncation_marker": false,
+      "removed_functions": [],
+      "new_functions": [
+        "play_intro_music"
+      ],
+      "changed_functions": [
+        "play_menu",
+        "_play_music"
+      ]
+    }
+  ],
+  "engine_validation": "not_supplied",
+  "media": "not_supplied"
+}

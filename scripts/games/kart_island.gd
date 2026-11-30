@@ -802,8 +802,8 @@ func _set_ghost_materials(node: Node) -> void:
 
 func _show_garage() -> void:
 	menu_active = true
-	_update_audio()
 	var opening_requested := not intro_done and _intro_wanted()
+	_update_audio()
 	if is_instance_valid(kart_audio):
 		kart_audio.set_paused(false)
 		if not opening_requested:
@@ -1225,7 +1225,4395 @@ func _begin_race() -> void:
 	else:
 		if is_instance_valid(world) and str(world.track_id) != track_id:
 			push_error("[Kart] Gewählte Strecke %s, gebaute Welt %s" % [track_id, world.track_id])
-		print("[Kart] race…51930 tokens truncated…ES)
+		print("[Kart] race_world_ready: ", track_id, " mode=", mode)
+
+
+func _resume_saved_race() -> void:
+	# _ready already parsed SESSION into session_config. A second disk load can
+	# fail while that in-memory copy is still valid (tmp-dir collision, tear
+	# during queue_free). Falling through silently left the garage up, so tests
+	# saw paused=false and a freshly minted result_id.
+	if session_config.load(SESSION) != OK:
+		if (
+			not saved_session_available
+			or int(session_config.get_value("race", "version", 0)) not in SESSION_VERSIONS
+		):
+			return
+	mode = _known_mode(str(session_config.get_value("race", "mode", "race")))
+	setup_snapshot = session_config.get_value("race", "setup_snapshot", {})
+	track_id = str(session_config.get_value("race", "track_id", "sonnenhafen"))
+	selected_driver = str(session_config.get_value("race", "selected_driver", "fox"))
+	selected_kart = str(session_config.get_value("race", "selected_kart", "comet"))
+	_refresh_kart_factors()
+	_close_garage_for_race()
+	menu_active = false
+	hud_content.show()
+	_build_world()
+	_apply_responsive_layout()
+	_apply_responsive_layout.call_deferred()
+	if _restore_session():
+		if completed_race and not finished:
+			# A pre-version-4 learning cup could be saved after the finish line while its
+			# question was open. The race is complete, so show and award the result now.
+			_finish(false)
+			return
+		if is_instance_valid(kart_audio):
+			kart_audio.play_track("arena" if mode == "arena" else track_id)
+		_pause()
+		# _pause() no-ops when finished, already paused, or menu_active. A
+		# restored unfinished race must still report paused so resume identity
+		# cannot fall through to a freshly minted _ready result_id check.
+		if not finished and not paused:
+			paused = true
+		if not finished:
+			message.text = "Deine Fahrt ist gespeichert. Fahre weiter, wenn du bereit bist."
+	else:
+		_begin_race()
+		var revisions = preload("res://scripts/games/kart_record_revision.gd")
+		var saved_complete: bool = bool(session_config.get_value("race", "finished", false)) or bool(session_config.get_value("race", "completed_race", false))
+		if not revisions.can_resume(str(session_config.get_value("race", "track_revision", "")), world.definition, saved_complete):
+			message.text = "Die Strecke wurde umgebaut. Dein neues Rennen beginnt an der Startlinie."
+
+
+func _forward(d: float) -> Vector3:
+	return world.forward(d)
+
+
+func _track_position(d: float, offset: float) -> Vector3:
+	return world.position_at(d, offset)
+
+
+func _heading(d: float) -> float:
+	var ahead: Vector3 = _forward(d)
+	return atan2(-ahead.x, -ahead.z)
+
+
+func _style(color: Color, radius: int = 18) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.045, 0.10, 0.18, 0.96) if color.r > 0.75 and color.g > 0.65 else color
+	style.border_color = Color(0.43, 0.77, 0.94, 0.42)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(radius)
+	style.set_content_margin_all(14)
+	style.shadow_color = Color(0.07, 0.16, 0.24, 0.22)
+	style.shadow_size = 6
+	style.shadow_offset = Vector2(0, 4)
+	return style
+
+
+func _label(text: String, size: int = 23) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_font_size_override("font_size", size)
+	label.add_theme_font_override("font", UI.HEADING)
+	label.add_theme_color_override("font_color", Color("f4f8ff"))
+	return label
+
+
+func _button(text: String, callback: Callable, color: Color = Color("153757")) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(80, 58)
+	button.add_theme_font_size_override("font_size", 21)
+	button.add_theme_color_override("font_color", Color("f4f8ff"))
+	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	button.add_theme_color_override("font_pressed_color", Color.WHITE)
+	button.add_theme_color_override("font_disabled_color", Color("8ca8c7"))
+	button.add_theme_stylebox_override("normal", _style(color))
+	button.add_theme_stylebox_override("hover", _style(color.lightened(0.12)))
+	button.add_theme_stylebox_override("pressed", _style(color.darkened(0.15)))
+	button.add_theme_stylebox_override("disabled", _style(Color("708287")))
+	button.pressed.connect(callback)
+	return button
+
+
+func _action(text: String, callback: Callable, color: Color, diameter: float) -> Control:
+	var button: Control = TOUCH_ACTION.new()
+	button.text = text
+	button.accent = color
+	button.custom_minimum_size = Vector2.ONE * diameter
+	button.pressed.connect(callback)
+	return button
+
+
+## Right-hand cluster like a handheld kart racer: big GAS under the thumb, BREMSE beside it,
+## DRIFT and BOOST above, ITEM to the left. Every button tracks its own finger.
+func _build_pedal_pad() -> Control:
+	var pad := Control.new()
+	pad.name = "PedalPad"
+	pad.custom_minimum_size = PEDAL_PAD_BASE_SIZE
+	pad.size_flags_vertical = Control.SIZE_SHRINK_END
+	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pedal_pad = pad
+	gas_button = _action("GAS", func(): pass, Color("7cf29c"), 156)
+	gas_button.name = "GasPedal"
+	gas_button.icon_id = "gas"
+	gas_button.button_down.connect(func(): gas_held = true)
+	gas_button.button_up.connect(func(): gas_held = false)
+	brake_button = _action("BREMSE", func(): pass, Color("ff8a7a"), 116)
+	brake_button.name = "BrakePedal"
+	brake_button.icon_id = "brake"
+	brake_button.button_down.connect(func(): control_brake = 1.0)
+	brake_button.button_up.connect(func(): control_brake = 0.0)
+	drift_button = _action("DRIFT\nHALTEN", func(): pass, Color("bc8eff"), 106)
+	drift_button.name = "DriftAction"
+	drift_button.icon_id = "drift"
+	drift_button.button_down.connect(_press_drift)
+	drift_button.button_up.connect(_release_drift)
+	boost_button = _action("SPEED\n◆ 1", _boost, Color("66f7e8"), 112)
+	boost_button.name = "BoostAction"
+	boost_button.icon_id = "boost"
+	item_button = _action("TAKTIK\n◇", _use_item, Color("a7c5ff"), 112)
+	item_button.name = "ItemAction"
+	item_button.icon_id = "item"
+	var layout: Array = [
+		[gas_button, Vector2(361, 222), 156],
+		[brake_button, Vector2(222, 242), 116],
+		[drift_button, Vector2(228, 108), 106],
+		[boost_button, Vector2(370, 66), 112],
+		[item_button, Vector2(96, 226), 112]
+	]
+	for entry in layout:
+		var button: Control = entry[0]
+		var centre: Vector2 = entry[1]
+		button.set_meta("kart_base_centre", centre)
+		button.set_meta("kart_base_diameter", entry[2])
+		pad.add_child(button)
+		button.size = button.custom_minimum_size
+		button.position = centre - button.custom_minimum_size * 0.5
+	return pad
+
+
+func _build_ui() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	safe_ui = Control.new()
+	safe_ui.name = "RaceSafeArea"
+	safe_ui.theme = UI.create()
+	safe_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	safe_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(safe_ui)
+	var safe := MarginContainer.new()
+	hud_content = safe
+	safe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right", "top", "bottom"]:
+		safe.add_theme_constant_override("margin_" + side, 22)
+	safe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	safe_ui.add_child(safe)
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_theme_constant_override("separation", 12)
+	safe.add_child(column)
+	var top := HBoxContainer.new()
+	column.add_child(top)
+	top_menu_button = _button("‹ Menü", _pause, Color(0.035, 0.085, 0.16, 0.82))
+	top.add_child(top_menu_button)
+	top_reset_button = _button("↺", _reset_kart, Color(0.035, 0.085, 0.16, 0.82))
+	top.add_child(top_reset_button)
+	var hud_panel := PanelContainer.new()
+	hud_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hud_panel.add_theme_stylebox_override("panel", _style(Color(0.035, 0.085, 0.16, 0.76)))
+	top.add_child(hud_panel)
+	hud = _label("SONNENHAFEN", 23)
+	hud.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hud.autowrap_mode = TextServer.AUTOWRAP_OFF
+	hud.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	hud_panel.add_child(hud)
+	top_pause_button = _button("Ⅱ Pause", _pause, Color(0.035, 0.085, 0.16, 0.82))
+	top.add_child(top_pause_button)
+	message = _label("", 21)
+	message.add_theme_color_override("font_color", Color("f4f8ff"))
+	message.add_theme_color_override("font_shadow_color", Color("203f58"))
+	message.add_theme_constant_override("shadow_offset_x", 1)
+	message.add_theme_constant_override("shadow_offset_y", 2)
+	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(message)
+	jump_hint = JUMP_HINT.new()
+	column.add_child(jump_hint)
+	call_deferred("_build_start_lights")
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(spacer)
+	controls_row = HBoxContainer.new()
+	controls_row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	controls_row.add_theme_constant_override("separation", 20)
+	column.add_child(controls_row)
+	joystick = JOYSTICK.new()
+	joystick.custom_minimum_size = Vector2(200, 200)
+	joystick.size_flags_vertical = Control.SIZE_SHRINK_END
+	# The stick only steers; braking has its own pedal on the right.
+	joystick.axis_changed.connect(func(value: Vector2): steering = value.x)
+	controls_row.add_child(joystick)
+	controls_gap = Control.new()
+	controls_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	controls_gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	controls_row.add_child(controls_gap)
+	pedal_pad = _build_pedal_pad()
+	controls_row.add_child(pedal_pad)
+	map_panel = PanelContainer.new()
+	# The settled HUD and pedal rectangles determine the available map space.
+	map_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	map_panel.add_theme_stylebox_override("panel", _style(Color(0.025, 0.065, 0.13, 0.78)))
+	map_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	safe_ui.add_child(map_panel)
+	map = MINIMAP.new()
+	map.custom_minimum_size = Vector2(160, 128)
+	map.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map_panel.add_child(map)
+	for control in [top, message, jump_hint, joystick, pedal_pad]:
+		control.item_rect_changed.connect(_queue_minimap_layout)
+		control.visibility_changed.connect(_queue_minimap_layout)
+	for action in pedal_pad.get_children():
+		action.item_rect_changed.connect(_queue_minimap_layout)
+		action.visibility_changed.connect(_queue_minimap_layout)
+	hud_content.visibility_changed.connect(_queue_minimap_layout)
+	modal_backdrop = ColorRect.new()
+	modal_backdrop.color = Color(0.015, 0.045, 0.09, 0.46)
+	modal_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	modal_backdrop.hide()
+	safe_ui.add_child(modal_backdrop)
+	modal = PanelContainer.new()
+	modal.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	modal.offset_left = -310
+	modal.offset_right = 310
+	modal.offset_top = -260
+	modal.offset_bottom = 260
+	modal.add_theme_stylebox_override("panel", _style(Color("0b1b32"), 24))
+	safe_ui.add_child(modal)
+	modal.visibility_changed.connect(_on_modal_visibility_changed)
+	modal.draw.connect(_draw_result_plate)
+	modal_column = VBoxContainer.new()
+	modal_column.add_theme_constant_override("separation", 10)
+	# Settings and result buttons pass touch drags to their ScrollContainer.
+	# Its scroll-begin notification cancels the Button's pending click.
+	modal_column.child_entered_tree.connect(
+		func(child: Node):
+			if child is Button:
+				child.mouse_filter = Control.MOUSE_FILTER_PASS
+	)
+	var modal_body := VBoxContainer.new()
+	modal_body.add_theme_constant_override("separation", 10)
+	modal.add_child(modal_body)
+	modal_scroll = ScrollContainer.new()
+	modal_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	modal_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	modal_body.add_child(modal_scroll)
+	modal_padding = MarginContainer.new()
+	modal_padding.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side in ["left", "right", "top", "bottom"]:
+		modal_padding.add_theme_constant_override("margin_" + side, 8)
+	modal_scroll.add_child(modal_padding)
+	modal_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	modal_padding.add_child(modal_column)
+	modal_column.sort_children.connect(modal.queue_redraw)
+	# Return actions stay outside the scrolling settings on compact landscapes.
+	pause_navigation = HBoxContainer.new()
+	pause_navigation.name = "PauseNavigation"
+	pause_navigation.add_theme_constant_override("separation", 10)
+	modal_body.add_child(pause_navigation)
+	var games := _button("Zur Spieleauswahl", _return_to_world)
+	games.name = "ReturnToGames"
+	var learn := _button("Zum Lernen", func(): _return_to_app("learn"))
+	learn.name = "ReturnToLearning"
+	for button in [games, learn]:
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size.y = 76
+		pause_navigation.add_child(button)
+	pause_navigation.hide()
+	menu_settings_navigation = HBoxContainer.new()
+	menu_settings_navigation.name = "MenuSettingsNavigation"
+	var settings_close := _button("Zurück zum Kart-Menü", _close_menu_settings, Color("166580"))
+	settings_close.name = "CloseKartSettings"
+	settings_close.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	menu_settings_navigation.add_child(settings_close)
+	modal_body.add_child(menu_settings_navigation)
+	menu_settings_navigation.hide()
+	modal.hide()
+	RACE_HUD.dress(self)
+	get_viewport().size_changed.connect(_on_viewport_size_changed)
+	MobileRuntime.safe_area_changed.connect(_on_viewport_size_changed)
+	_update_safe_area()
+
+
+static func _scaled_safe_insets(
+	insets: Rect2, physical_size: Vector2, logical_size: Vector2
+) -> Rect2:
+	if physical_size.x <= 0 or physical_size.y <= 0:
+		return Rect2()
+	var scale: Vector2 = logical_size / physical_size
+	return Rect2(
+		Vector2(maxf(0, insets.position.x), maxf(0, insets.position.y)) * scale,
+		Vector2(maxf(0, insets.size.x), maxf(0, insets.size.y)) * scale
+	)
+
+
+func _apply_safe_area(insets: Rect2, physical_size: Vector2) -> void:
+	var logical_size: Vector2 = get_viewport().get_visible_rect().size
+	var scaled: Rect2 = _scaled_safe_insets(insets, physical_size, logical_size)
+	safe_ui.offset_left = scaled.position.x
+	safe_ui.offset_top = scaled.position.y
+	safe_ui.offset_right = -scaled.size.x
+	safe_ui.offset_bottom = -scaled.size.y
+	# Dim the entire viewport; preserve safe insets for dialog and controls.
+	modal_backdrop.offset_left = -scaled.position.x
+	modal_backdrop.offset_top = -scaled.position.y
+	modal_backdrop.offset_right = scaled.size.x
+	modal_backdrop.offset_bottom = scaled.size.y
+	safe_ui.set_meta("kart_safe_insets_applied", true)
+	call_deferred("_apply_responsive_layout")
+
+
+func _on_viewport_size_changed() -> void:
+	if not is_inside_tree():
+		return
+	_update_safe_area()
+	_apply_responsive_layout()
+
+
+func _update_safe_area() -> void:
+	if not is_inside_tree() or not is_instance_valid(safe_ui):
+		return
+	safe_ui.visible = MobileRuntime.safe_area_is_ready()
+	var insets := Rect2()
+	if OS.has_feature("android") or OS.has_feature("ios") or MobileRuntime.requires_safe_area_observation():
+		insets = MobileRuntime.get_safe_area_insets()
+		# Usable screen bounds alone can omit camera cutouts in immersive mode.
+		var screen: Vector2i = DisplayServer.screen_get_size()
+		var unobscured: Rect2i = DisplayServer.get_display_safe_area()
+		if not MobileRuntime.requires_safe_area_observation() and screen.x > 0 and screen.y > 0 and unobscured.has_area():
+			insets.position.x = maxf(insets.position.x, unobscured.position.x)
+			insets.position.y = maxf(insets.position.y, unobscured.position.y)
+			insets.size.x = maxf(insets.size.x, screen.x - unobscured.end.x)
+			insets.size.y = maxf(insets.size.y, screen.y - unobscured.end.y)
+	_apply_safe_area(insets, Vector2(get_window().size))
+	_apply_responsive_layout()
+
+
+func _apply_responsive_layout() -> void:
+	if (
+		not is_inside_tree()
+		or not is_instance_valid(safe_ui)
+		or not is_instance_valid(controls_row)
+	):
+		return
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+	var window_size: Vector2 = Vector2(get_window().size) / MobileRuntime.get_ui_density()
+	if (
+		viewport_size.x <= 0.0
+		or viewport_size.y <= 0.0
+		or window_size.x <= 0.0
+		or window_size.y <= 0.0
+	):
+		return
+	var ui_scale: float = maxf(viewport_size.x / window_size.x, viewport_size.y / window_size.y)
+	var display_size: Vector2 = window_size
+	var compact: bool = display_size.x < 900.0 or display_size.x < display_size.y
+	var compact_portrait: bool = display_size.x < display_size.y
+	var short_landscape: bool = RACE_HUD.compact_landscape(display_size, safe_ui.size.y / ui_scale)
+	var margin_dp: float = clampf(minf(display_size.x, display_size.y) * 0.025, 10.0, 22.0)
+	if short_landscape:
+		margin_dp = 8.0
+	_apply_ui_scale(safe_ui, ui_scale)
+	hud_content.get_child(0).add_theme_constant_override("separation", roundi(2.0 * ui_scale) if short_landscape else 12)
+	message.autowrap_mode = TextServer.AUTOWRAP_OFF if short_landscape else TextServer.AUTOWRAP_WORD_SMART
+	message.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var message_font: int = roundi((14.0 if short_landscape else 21.0) * ui_scale)
+	message.add_theme_font_size_override("font_size", message_font)
+	# Mit Auslassungspunkten meldet ein Label nur 1 px Mindesthöhe; der Spalten-
+	# Abstandshalter nahm ihm dann den ganzen Platz und Countdown, „LOS!“ und
+	# Rennhinweise waren unsichtbar. Eine (schmal) bzw. zwei Zeilen reservieren.
+	message.custom_minimum_size.y = ceilf(message_font * (1.4 if short_landscape else 2.8))
+	for side in ["left", "right", "top", "bottom"]:
+		hud_content.add_theme_constant_override("margin_" + side, roundi(margin_dp * ui_scale))
+	var available_width: float = maxf(1.0, safe_ui.size.x / ui_scale - margin_dp * 2.0)
+	# Near-square inner displays need a proper large control deck. Use the current
+	# available surface, not a Samsung model name or the fixed 1280x720 canvas.
+	var shortest: float = minf(display_size.x, display_size.y)
+	var expanded_controls: bool = shortest >= 600.0 and maxf(display_size.x, display_size.y) / shortest <= 1.65
+	if expanded_controls:
+		# Leave the chase camera's central driver visible on inner Fold displays.
+		# The right actions form a narrower two-column deck; touch targets still
+		# grow with the short edge rather than filling the entire lower screen.
+		var deck_scale: float = minf(shortest / 760.0, available_width / 596.0)
+		deck_scale = clampf(deck_scale, 0.70, 2.65)
+		joystick.custom_minimum_size = Vector2.ONE * 200.0 * deck_scale * ui_scale
+		# Keep a real inset around every target, including scaled floating-point
+		# bounds when a Fold display resizes and the safe area is reapplied.
+		pedal_pad.custom_minimum_size = Vector2(288, 304) * deck_scale * ui_scale
+		controls_row.add_theme_constant_override("separation", roundi(20.0 * deck_scale * ui_scale))
+		controls_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		controls_gap.custom_minimum_size = Vector2.ZERO
+		var fold_actions: Dictionary = {
+			"DriftAction": [Vector2(54, 54), 100.0],
+			"BoostAction": [Vector2(210, 56), 104.0],
+			"ItemAction": [Vector2(54, 156), 88.0],
+			"BrakePedal": [Vector2(54, 256), 92.0],
+			"GasPedal": [Vector2(210, 222), 144.0]
+		}
+		for child in pedal_pad.get_children():
+			if child is Control:
+				var spec: Array = fold_actions[child.name]
+				child.custom_minimum_size = Vector2.ONE * float(spec[1]) * deck_scale * ui_scale
+				child.size = child.custom_minimum_size
+				child.position = Vector2(spec[0]) * deck_scale * ui_scale - child.size * 0.5
+	elif compact_portrait:
+		# Fixed-height thumb rows leave the road and the kart unobscured on tall screens.
+		var gap: float = 4.0
+		var pad_width: float = clampf(available_width * 0.59, 152.0, 200.0)
+		var stick_size: float = clampf(available_width - pad_width - gap * 2.0, 48.0, 138.0)
+		joystick.custom_minimum_size = Vector2.ONE * stick_size * ui_scale
+		pedal_pad.custom_minimum_size = Vector2(pad_width, 132.0) * ui_scale
+		controls_row.add_theme_constant_override("separation", roundi(gap * ui_scale))
+		controls_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		controls_gap.custom_minimum_size = Vector2.ZERO
+		var phone_actions: Dictionary = {
+			"DriftAction": [Vector2(25.0, 25.0), 48.0],
+			"BoostAction": [Vector2(pad_width * 0.5, 25.0), 48.0],
+			"ItemAction": [Vector2(pad_width - 25.0, 25.0), 48.0],
+			"BrakePedal": [Vector2(36.0, 93.0), 64.0],
+			"GasPedal": [Vector2(pad_width - 41.0, 93.0), 76.0],
+		}
+		for action in pedal_pad.get_children():
+			if action is Control:
+				var spec: Array = phone_actions[action.name]
+				action.custom_minimum_size = Vector2.ONE * float(spec[1]) * ui_scale
+				action.size = action.custom_minimum_size
+				action.position = Vector2(spec[0]) * ui_scale - action.size * 0.5
+	elif short_landscape:
+		# A short landscape needs two rows of thumb actions, not a scaled-down
+		# 300dp-tall cluster. Every action remains at least 48 dp.
+		var deck_scale: float = ui_scale * (1.10 if safe_ui.size.y / ui_scale > 360.0 else 1.0)
+		joystick.custom_minimum_size = Vector2.ONE * 96.0 * deck_scale
+		pedal_pad.custom_minimum_size = Vector2(180, 100) * deck_scale
+		controls_row.add_theme_constant_override("separation", roundi(8.0 * deck_scale))
+		controls_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		controls_gap.custom_minimum_size = Vector2.ZERO
+		var short_actions: Dictionary = {
+			"DriftAction": [Vector2(84, 24), 48.0],
+			"BoostAction": [Vector2(148, 24), 48.0],
+			"ItemAction": [Vector2(24, 74), 48.0],
+			"BrakePedal": [Vector2(84, 74), 48.0],
+			"GasPedal": [Vector2(148, 74), 52.0]
+		}
+		for child in pedal_pad.get_children():
+			if child is Control:
+				var spec: Array = short_actions[child.name]
+				child.custom_minimum_size = Vector2.ONE * float(spec[1]) * deck_scale
+				child.size = child.custom_minimum_size
+				child.position = Vector2(spec[0]) * deck_scale - child.size * 0.5
+	else:
+		var size_scale: float = clampf(
+			minf(display_size.y / 720.0, available_width / 700.0), 0.64, 1.0
+		)
+		# Keep every action available to mouse and touch, but reserve the centre
+		# and lower road for the actual kart rather than oversized idle controls.
+		joystick.custom_minimum_size = Vector2.ONE * 148.0 * size_scale * ui_scale
+		pedal_pad.custom_minimum_size = Vector2(330.0, 225.0) * size_scale * ui_scale
+		controls_row.add_theme_constant_override("separation", roundi(20.0 * size_scale * ui_scale))
+		controls_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		controls_gap.custom_minimum_size = Vector2.ZERO
+		for child in pedal_pad.get_children():
+			if not child is Control:
+				continue
+			var button: Control = child
+			var base_centre: Vector2 = button.get_meta("kart_base_centre") * 0.75
+			var button_size: float = maxf(48.0, float(button.get_meta("kart_base_diameter")) * size_scale * 0.75)
+			button.custom_minimum_size = Vector2.ONE * button_size * ui_scale
+			button.size = button.custom_minimum_size
+			button.position = base_centre * size_scale * ui_scale - button.size * 0.5
+	for action in pedal_pad.get_children():
+		if action.has_method("_apply_label_size"):
+			action._apply_label_size()
+	# Menü and Pause invoked the same dialog; one clear, full-sized entry is enough.
+	top_menu_button.visible = false
+	top_reset_button.visible = not compact
+	top_pause_button.visible = true
+	var top_button_size: Vector2 = Vector2(112, 56) if compact else Vector2(80, 58)
+	if short_landscape:
+		top_button_size = Vector2(92, 48)
+	hud.add_theme_font_size_override(
+		"font_size", roundi((15.0 if compact_portrait or short_landscape else (18.0 if compact else 23.0)) * ui_scale)
+	)
+	var modal_width: float = minf(
+		620.0 * ui_scale, maxf(1.0, safe_ui.size.x - margin_dp * 2.0 * ui_scale)
+	)
+	# Hochformat (Fold offen): Pause und Einstellungen ohne abgeschnittene Zeilen.
+	var modal_height: float = minf(
+		(780.0 if compact_portrait else 560.0) * ui_scale, maxf(1.0, safe_ui.size.y - margin_dp * 2.0 * ui_scale)
+	)
+	for side in ["left", "right", "top", "bottom"]:
+		modal_padding.add_theme_constant_override("margin_" + side, roundi(8.0 * ui_scale))
+	for button in [top_menu_button, top_reset_button, top_pause_button]:
+		button.custom_minimum_size = top_button_size * ui_scale
+		button.add_theme_font_size_override("font_size", roundi((15.0 if short_landscape else 21.0) * ui_scale))
+	for button in pause_navigation.get_children():
+		if button is Button:
+			button.custom_minimum_size.y = (48.0 if compact else 76.0) * ui_scale
+			button.custom_minimum_size.x = maxf(
+				48.0 * ui_scale, (modal_width - 24.0 * ui_scale) * 0.5
+			)
+			button.add_theme_font_size_override(
+				"font_size", roundi((15.0 if compact else 18.0) * ui_scale)
+			)
+			if compact:
+				button.text = "Spiele" if button.name == "ReturnToGames" else "Lernen"
+			else:
+				button.text = (
+					"Zur Spieleauswahl"
+					if button.name == "ReturnToGames"
+					else "Zum Lernen"
+				)
+	if result_view:
+		_layout_result(ui_scale, margin_dp, display_size)
+	else:
+		modal.offset_left = -modal_width * 0.5
+		modal.offset_right = modal_width * 0.5
+		modal.offset_top = -modal_height * 0.5
+		modal.offset_bottom = modal_height * 0.5
+	RACE_HUD.relayout(self, ui_scale, short_landscape)
+	_layout_jump_hint(ui_scale, available_width * ui_scale)
+	# A Container can grow its offsets while an old minimum size is being
+	# rescaled. Restore the anchored rectangle after all new minimums are set.
+	hud_content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_queue_minimap_layout()
+
+
+## Give jump guidance a real header slot instead of covering the landing view.
+## A very narrow surface uses the first short row below the header; captions
+## never wait behind the taller general-message row or steal a touch target.
+func _layout_jump_hint(ui_scale: float, available_width: float) -> void:
+	if not is_instance_valid(jump_hint):
+		return
+	var top: HBoxContainer = top_pause_button.get_parent()
+	var column: VBoxContainer = top.get_parent()
+	var fixed_width: float = 0.0
+	var button_count: int = 0
+	for button in [top_menu_button, top_reset_button, top_pause_button]:
+		if button.visible:
+			fixed_width += button.get_combined_minimum_size().x
+			button_count += 1
+	# The hint, the race panel and all visible buttons are separate HBox slots.
+	var gaps: float = float(top.get_theme_constant("separation") * (button_count + 1))
+	var inline_width: float = available_width - fixed_width - gaps - JUMP_HINT.RACE_BAR_MIN_WIDTH_DP * ui_scale
+	var wide: Vector2 = jump_hint.required_size(ui_scale, false)
+	var narrow: Vector2 = jump_hint.required_size(ui_scale, true)
+	var inline_hint: bool = inline_width >= narrow.x
+	var use_stacked: bool = not inline_hint or inline_width < wide.x
+	jump_hint.apply_layout(ui_scale, use_stacked, available_width)
+	if inline_hint:
+		if jump_hint.get_parent() != top:
+			jump_hint.reparent(top, false)
+			top.move_child(jump_hint, hud.get_parent().get_index())
+	else:
+		if jump_hint.get_parent() != column:
+			jump_hint.reparent(column, false)
+		column.move_child(jump_hint, top.get_index() + 1)
+	jump_hint.set_meta("kart_header_inline", inline_hint)
+
+
+## Liegt die Meldung des Rennens unter Lumos Sprechblase (flaches Querformat am Handy), zeigt
+## die Einführung sie direkt unter der Blase; das Original bleibt so lange unsichtbar. Das
+## übrige Layout (Leiste, Stick, Pedale) bleibt unberührt.
+func _sync_guide_notice() -> void:
+	if not is_instance_valid(first_run_guide) or not is_instance_valid(message):
+		return
+	var covered: bool = (
+		first_run_guide.bubble.is_visible_in_tree()
+		and not message.text.strip_edges().is_empty()
+		and first_run_guide.bubble.get_global_rect().intersects(message.get_global_rect())
+	)
+	message.self_modulate.a = 0.0 if covered else 1.0
+	first_run_guide.show_notice(message.text if covered else "", message.modulate.a)
+
+
+func _queue_minimap_layout() -> void:
+	if _minimap_layout_pending or not is_inside_tree():
+		return
+	_minimap_layout_pending = true
+	_apply_minimap_layout.call_deferred()
+
+
+func _apply_minimap_layout() -> void:
+	_minimap_layout_pending = false
+	if not is_inside_tree() or not is_instance_valid(map_panel):
+		return
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+	var display_size: Vector2 = Vector2(get_window().size) / MobileRuntime.get_ui_density()
+	if minf(viewport_size.x, viewport_size.y) <= 0.0 or minf(display_size.x, display_size.y) <= 0.0:
+		map_panel.hide()
+		return
+	var ui_scale: float = maxf(viewport_size.x / display_size.x, viewport_size.y / display_size.y)
+	var compact: bool = display_size.x < 900.0 or display_size.x < display_size.y
+	var short_landscape: bool = RACE_HUD.compact_landscape(display_size, safe_ui.size.y / ui_scale)
+	if mode == "arena" or compact or short_landscape or not hud_content.is_visible_in_tree():
+		map_panel.hide()
+		return
+	# Container sorting can finish after _apply_responsive_layout. Observe its
+	# final rectangles, including changed instructions and a live jump hint.
+	var safe_rect: Rect2 = safe_ui.get_global_rect()
+	var gap: float = 6.0 * ui_scale
+	var safe_left: float = safe_rect.position.x + maxf(gap, float(hud_content.get_theme_constant("margin_left")))
+	var safe_right: float = safe_rect.end.x - maxf(gap, float(hud_content.get_theme_constant("margin_right")))
+	var safe_bottom: float = safe_rect.end.y - maxf(gap, float(hud_content.get_theme_constant("margin_bottom")))
+	var top_bar: Control = top_pause_button.get_parent()
+	var top: float = maxf(safe_rect.position.y + gap, top_bar.get_global_rect().end.y + gap)
+	for notice in [message, jump_hint]:
+		if notice.is_visible_in_tree():
+			top = maxf(top, notice.get_global_rect().end.y + gap)
+	if is_instance_valid(first_run_guide) and first_run_guide.bubble.is_visible_in_tree():
+		top = maxf(top, first_run_guide.occupied_rect().end.y + gap)
+	var padding: Vector2 = map_panel.get_theme_stylebox("panel").get_minimum_size()
+	var preferred_content: Vector2 = Vector2(160.0, 128.0) * ui_scale
+	var occupied_rects: Array[Rect2] = []
+	var candidate_rights: Array[float] = [safe_right]
+	var controls: Array = [top_menu_button, top_reset_button, top_pause_button, joystick]
+	controls.append_array(pedal_pad.get_children())
+	for control in controls:
+		if not control.is_visible_in_tree():
+			continue
+		var occupied: Rect2 = control.get_global_rect()
+		if control.get_parent() == pedal_pad:
+			# The production action artwork is 1.12 times the hit rectangle.
+			occupied = occupied.grow(maxf(occupied.size.x, occupied.size.y) * 0.06)
+		occupied_rects.append(occupied)
+		if occupied.end.y + gap > top:
+			candidate_rights.append(minf(safe_right, occupied.position.x - gap))
+	if is_instance_valid(item_hud) and item_hud.is_visible_in_tree():
+		var hud_transform: Transform2D = item_hud.get_global_transform()
+		for painted: Rect2 in item_hud.compass_occupied_rects():
+			var occupied: Rect2 = hud_transform * painted
+			occupied_rects.append(occupied)
+			if occupied.end.y + gap > top:
+				candidate_rights.append(minf(safe_right, occupied.position.x - gap))
+	# Try the right edge first, then the actual control and compass edges.
+	# The map uses the available space without shrinking any driving target.
+	candidate_rights.sort()
+	candidate_rights.reverse()
+	for right in candidate_rights:
+		var left: float = maxf(safe_left, right - preferred_content.x - padding.x)
+		var bottom: float = safe_bottom
+		for occupied in occupied_rects:
+			if occupied.end.y + gap <= top:
+				continue
+			if occupied.end.x + gap > left and occupied.position.x - gap < right:
+				bottom = minf(bottom, occupied.position.y - gap)
+		var available: Vector2 = Vector2(right - left, bottom - top) - padding
+		var fit: float = minf(1.0, minf(available.x / preferred_content.x, available.y / preferred_content.y))
+		# Keep a readable passive overview; never shrink a driving control.
+		if fit < 0.5:
+			continue
+		var content_size: Vector2 = preferred_content * fit
+		map.custom_minimum_size = content_size
+		map_panel.custom_minimum_size = Vector2.ZERO
+		map_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		map_panel.position = Vector2(right - content_size.x - padding.x, top) - safe_rect.position
+		map_panel.size = content_size + padding
+		map_panel.show()
+		return
+	map_panel.hide()
+
+## Zieleinlauf-Tafel: quer rechts angedockt (rund 45 % der sicheren Breite),
+## hoch und fast quadratisch unten. Der Inhalt ist ein Entwurf von 560 Einheiten
+## Breite, der mit der Tafel skaliert. Reicht die Höhe nicht, weicht zuerst die
+## Schlusszeile, dann schrumpft der Maßstab; Knöpfe bleiben mindestens 48 dp hoch.
+## Passt selbst der kleinste Maßstab nicht (sehr flache Fenster, viele
+## Zusatzzeilen), rücken die Aktionen direkt unter die Wertzeilen: Sie bleiben
+## ohne Scrollen erreichbar, nur die Zusatzzeilen liegen dann im Scrollbereich.
+func _layout_result(ui_scale: float, margin_dp: float, display_size: Vector2) -> void:
+	var margin: float = margin_dp * ui_scale
+	var area: Vector2 = safe_ui.size
+	var landscape: bool = display_size.x >= display_size.y * 1.3
+	var panel_width: float = area.x - margin * 2.0
+	var available: float = area.y - margin * 2.0
+	if landscape:
+		panel_width = minf(panel_width, area.x * 0.45)
+	else:
+		panel_width = minf(panel_width, 660.0 * ui_scale)
+		# Über der Tafel bleibt Platz für Lumo im Kart.
+		available = minf(available, maxf(area.y * 0.6, 340.0 * ui_scale))
+	var factor: float = clampf(panel_width / (RESULT_KIT.DESIGN_WIDTH * ui_scale), 0.42, 2.2)
+	var cheer: Control = modal_column.get_node_or_null("ResultCheer")
+	if cheer != null:
+		cheer.visible = true
+	var needed: float = _apply_result_scale(factor * ui_scale, ui_scale, panel_width)
+	for stage in range(6):
+		if needed <= available:
+			break
+		if stage == 0 and cheer != null:
+			cheer.visible = false
+		else:
+			factor = maxf(0.42, factor * clampf(available / needed, 0.7, 0.97))
+		needed = _apply_result_scale(factor * ui_scale, ui_scale, panel_width)
+	if not landscape:
+		var fitted_width: float = minf(panel_width, RESULT_KIT.DESIGN_WIDTH * factor * ui_scale * 1.14)
+		if fitted_width < panel_width:
+			panel_width = fitted_width
+			needed = _apply_result_scale(factor * ui_scale, ui_scale, panel_width)
+	var height: float = minf(needed, area.y - margin * 2.0)
+	_order_result_actions(needed > height)
+	if landscape:
+		modal.offset_right = area.x * 0.5 - margin
+		modal.offset_left = modal.offset_right - panel_width
+		modal.offset_top = -height * 0.5
+		modal.offset_bottom = height * 0.5
+	else:
+		modal.offset_left = -panel_width * 0.5
+		modal.offset_right = panel_width * 0.5
+		modal.offset_bottom = area.y * 0.5 - margin
+		modal.offset_top = modal.offset_bottom - height
+	# Freie Fläche für das Kart: links neben bzw. über der Tafel.
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+	var origin: Vector2 = safe_ui.global_position
+	if landscape:
+		var free_right: float = origin.x + area.x * 0.5 + modal.offset_left
+		result_free = Vector2(clampf(free_right / viewport_size.x, 0.2, 1.0), 1.0)
+		result_focus = Vector2(result_free.x * 0.5, 0.52)
+	else:
+		var free_bottom: float = origin.y + area.y * 0.5 + modal.offset_top
+		result_free = Vector2(1.0, clampf(free_bottom / viewport_size.y, 0.2, 1.0))
+		result_focus = Vector2(0.5, result_free.y * 0.57)
+	modal.queue_redraw()
+
+
+## Setzt den Maßstab aller Bausteine und liefert die Höhe, die die Tafel bei
+## dieser Breite braucht (Rahmen, Inhalt, Aktionen).
+func _apply_result_scale(unit: float, dp: float, panel_width: float) -> float:
+	result_scale = unit
+	var frame := StyleBoxEmpty.new()
+	frame.content_margin_left = 14.0 * unit
+	frame.content_margin_right = 14.0 * unit
+	frame.content_margin_top = 2.0 * unit
+	frame.content_margin_bottom = 14.0 * unit
+	modal.add_theme_stylebox_override("panel", frame)
+	for side in ["left", "right", "top", "bottom"]:
+		modal_padding.add_theme_constant_override("margin_" + side, 0)
+	modal_column.add_theme_constant_override("separation", roundi(8.0 * unit))
+	var inner: float = maxf(1.0, panel_width - frame.get_minimum_size().x)
+	var total: float = frame.get_minimum_size().y
+	var rows: int = 0
+	for child in modal_column.get_children():
+		if not (child is Control) or child.is_queued_for_deletion():
+			continue
+		var height: float = _scale_result_node(child, unit, dp, inner)
+		if child.visible:
+			total += height
+			rows += 1
+	total += float(maxi(0, rows - 1) * modal_column.get_theme_constant("separation"))
+	# Ein Pixel Luft, damit Rundungen keinen Scrollbalken erzeugen.
+	return ceilf(total) + 2.0
+
+
+## Normal stehen die Aktionen am Ende der Tafel. Bei Platzmangel (`early`)
+## folgen sie direkt auf die Wertzeilen, vor Streckenpass, Bestzeit und Cup-Wertung.
+func _order_result_actions(early: bool) -> void:
+	var rows: Array[Node] = []
+	for row_name in ["ResultMainActions", "ResultMoreActions", "ResultCheer"]:
+		if modal_column.has_node(row_name):
+			rows.append(modal_column.get_node(row_name))
+	var stats: Node = modal_column.get_node_or_null("ResultStats")
+	var first: int = modal_column.get_child_count() - rows.size()
+	if early and stats != null:
+		first = stats.get_index() + 1
+	for index in range(rows.size()):
+		if rows[index].get_index() != first + index:
+			modal_column.move_child(rows[index], first + index)
+
+
+func _scale_result_node(node: Control, unit: float, dp: float, width: float) -> float:
+	if node is BoxContainer and not node.has_method("apply_result_scale"):
+		# Aktionszeile: zwei Knöpfe nebeneinander, auf sehr schmalen Tafeln gestapelt.
+		node.add_theme_constant_override("separation", roundi(10.0 * unit))
+		node.vertical = width < 300.0 * dp
+		var tallest: float = 0.0
+		var stacked: float = 0.0
+		for child in node.get_children():
+			child.apply_result_scale(unit, dp)
+			tallest = maxf(tallest, child.custom_minimum_size.y)
+			stacked += child.custom_minimum_size.y
+		if node.vertical:
+			return stacked + float(maxi(0, node.get_child_count() - 1) * node.get_theme_constant("separation"))
+		return tallest
+	if node.has_method("apply_result_scale"):
+		node.apply_result_scale(unit, dp)
+		return node.result_height(width)
+	if node is Label:
+		if not node.has_meta("kart_result_font_size"):
+			node.set_meta("kart_result_font_size", node.get_theme_font_size("font_size"))
+		var font_size: int = RESULT_KIT.font_size(float(node.get_meta("kart_result_font_size")), unit, dp)
+		node.add_theme_font_size_override("font_size", font_size)
+		return ceilf(node.get_theme_font("font").get_multiline_string_size(
+			node.text, HORIZONTAL_ALIGNMENT_LEFT, width, font_size
+		).y) + 2.0
+	return node.get_combined_minimum_size().y
+
+
+func _draw_result_plate() -> void:
+	if not result_view:
+		return
+	var top: float = 0.0
+	var badge: Control = modal_column.get_node_or_null("ResultTitle")
+	if badge != null:
+		# Die Zahl ragt über die Tafelkante hinaus, wie in Heinz' Zielbildern.
+		top = clampf(
+			badge.global_position.y - modal.global_position.y + badge.size.y * 0.5, 0.0, modal.size.y * 0.5
+		)
+	modal.draw_style_box(
+		RESULT_KIT.plate_style(result_scale), Rect2(0, top, modal.size.x, modal.size.y - top)
+	)
+
+
+func _on_modal_visibility_changed() -> void:
+	if not modal.visible and result_view:
+		_end_result_view()
+	modal_backdrop.visible = modal.visible and not result_view
+
+
+func _end_result_view() -> void:
+	# Result widgets own their already-scaled fonts and minimum sizes. Retire
+	# them before the ordinary modal scaler resumes, including a direct Cup
+	# transition while the previous result is still awaiting its next frame.
+	_clear_column(modal_column)
+	result_view = false
+	if is_instance_valid(player):
+		var animator = player.get("lumo_animation")
+		if is_instance_valid(animator):
+			animator.clear_attention_target()
+	modal.add_theme_stylebox_override("panel", _style(Color("0b1b32"), 24))
+	modal_column.add_theme_constant_override("separation", 10)
+	modal.queue_redraw()
+
+
+func _apply_ui_scale(control: Node, ui_scale: float) -> void:
+	# These controls own their device-dp layout. In particular, the minimap
+	# fits its child minimum to the actual gap between the HUD and pedals.
+	# Recursing here would restore a larger cached minimum after a resize.
+	if control == garage or control == reference_landing or control == map_panel or control == jump_hint:
+		return
+	# Die Ergebnistafel skaliert ihre Bausteine selbst (_apply_result_scale).
+	if result_view and control == modal_column:
+		return
+	if control is Control:
+		var ui_control: Control = control
+		if not ui_control.has_meta("kart_base_minimum_size"):
+			ui_control.set_meta("kart_base_minimum_size", ui_control.custom_minimum_size)
+		ui_control.custom_minimum_size = (
+			ui_control.get_meta("kart_base_minimum_size") * ui_scale
+		)
+		if ui_control is Label or ui_control is Button:
+			if not ui_control.has_meta("kart_base_font_size"):
+				ui_control.set_meta("kart_base_font_size", ui_control.get_theme_font_size("font_size"))
+			ui_control.add_theme_font_size_override(
+				"font_size", roundi(float(ui_control.get_meta("kart_base_font_size")) * ui_scale)
+			)
+	for child in control.get_children():
+		_apply_ui_scale(child, ui_scale)
+
+
+## Per-course contact width; every legacy track keeps its original values.
+func _road_width_at(at: float) -> float:
+	return world.road_width_at(at) if is_instance_valid(world) else ROAD_WIDTH
+
+
+func _wall_lateral_at(at: float) -> float:
+	return world.wall_lateral_at(at) if is_instance_valid(world) else WORLD.WALL_LATERAL
+
+
+func _advance_jungle_world(delta: float) -> void:
+	if track_id != "jungle_emerald_3600" or not is_instance_valid(world):
+		return
+	if is_instance_valid(kart_audio):
+		kart_audio.update_course_state(
+			delta, distance, track_length, distance >= track_length * float(TOTAL_LAPS - 1),
+			finished, player.global_position
+		)
+	var jungle_environment = world.get_node_or_null("DschungelherzEnvironment")
+	if jungle_environment != null and jungle_environment.has_method("advance"):
+		jungle_environment.advance(delta, player.global_position, not paused, reduced_motion)
+
+
+## Signatur-Strecken (scripts/games/kart_signature/): Ereignisse, Licht und Klang der Welt.
+func _advance_signature_world(delta: float) -> void:
+	if not is_instance_valid(world):
+		return
+	var scenery = world.get_node_or_null("SignatureEnvironment")
+	if scenery != null:
+		scenery.advance_race(self, delta)
+
+
+## Lumos Riesengarten: Rennereignisse der Strecke (Ringe, Tropfen, Gartenbahn, Sprenger).
+func _advance_garden_world(delta: float) -> void:
+	if track_id != "riesengarten_2400" or not is_instance_valid(world):
+		return
+	var garden = world.get_node_or_null("RiesengartenEnvironment")
+	if garden != null:
+		garden.advance_race(self, delta)
+
+
+func _physics_process(delta: float) -> void:
+	if not is_finite(delta) or delta < 0.0:
+		return
+	if delta == 0.0:
+		# Restore/rebuild callers may request a visual refresh with no time
+		# advance. Keep it separate from all movement, events and timers.
+		_sync_frozen_race_visuals()
+		return
+	if is_instance_valid(reference_runtime) and racing and not paused and not finished:
+		# Bound physical travel, not the wall clock: every elapsed second is
+		# simulated. This preserves swept lips, collisions and ordered gates at
+		# x5, including a 100-ms rendering hitch, without accepting teleports.
+		var maximum: float = maxf(absf(speed), physical_velocity.length())
+		var acceleration_bound: float = POWERTRAIN.acceleration(kart_factors, false) * BOOST_ACCELERATION_MULTIPLIER
+		if not spatial_flight.is_empty():
+			maximum = maxf(maximum, (spatial_flight.velocity as Vector3).length())
+		for rival: LumoRaceKart in opponents:
+			maximum = maxf(maximum, absf(rival.motion_speed))
+			var flight: Variant = rival.get_meta(RIVAL_FLIGHT.STATE_KEY) if rival.has_meta(RIVAL_FLIGHT.STATE_KEY) else null
+			if flight is Dictionary and bool(flight.get("spatial", false)) and bool(flight.get("active", false)):
+				maximum = maxf(maximum, (flight.velocity as Vector3).length())
+		# Bound this frame's possible acceleration/contact impulse. Normal road
+		# driving remains one tick; x5 and delayed frames receive smaller steps.
+		maximum += acceleration_bound * delta + CONTACT_IMPULSE * 2.0 + 18.0 * delta
+		var steps: int = maxi(1, ceili(delta / REFERENCE_RULES.simulation_step(maximum)))
+		for _step in range(steps):
+			_race_physics_step(delta / float(steps))
+	else:
+		_race_physics_step(delta)
+
+
+func _sync_frozen_race_visuals() -> void:
+	if menu_active or not is_instance_valid(player) or track_length <= 0.0:
+		return
+	if mode != "arena":
+		var lap: int = int(distance / track_length)
+		for index in range(gems.size()):
+			gems[index].visible = not collected.has(_gem_key(lap, index))
+		_sync_item_box_visibility()
+	if is_instance_valid(reference_runtime):
+		reference_runtime.sync_visuals(self)
+	_update_hud()
+
+
+func _race_physics_step(delta: float) -> void:
+	if menu_active or not is_instance_valid(player):
+		return
+	_advance_jungle_world(delta)
+	_advance_garden_world(delta)
+	_advance_signature_world(delta)
+	if finished and finish_cine_left > 0.0:
+		if not paused:
+			_update_finish_cine(delta)
+		return
+	if preview_left > 0.0:
+		if countdown > 0.0 and not finished:
+			if not paused:
+				_update_preview(delta)
+			return
+		# Countdown wurde von außen beendet (Tests): Vorschau entfällt, von außen
+		# gesetzte Lage und Blickrichtung bleiben erhalten.
+		_end_preview(false)
+	if not paused and not finished and countdown > 0:
+		countdown = maxf(0, countdown - delta)
+		var tick: int = ceili(countdown)
+		if tick != last_countdown_tick:
+			last_countdown_tick = tick
+			_sound_effect("start" if tick == 0 else "countdown")
+		# Die große Zahl steht an der Startampel; darunter bleibt der Steuerungshinweis.
+		if countdown == 0:
+			message.text = "LOS! Finde deinen Weg."
+		if countdown == 0:
+			start_green_left = START_GREEN_SECONDS
+			racing = true
+			_update_audio()
+	if racing and not paused and not finished:
+		elapsed += delta
+		var axis: float = Input.get_axis("ui_left", "ui_right")
+		if Input.is_physical_key_pressed(KEY_A):
+			axis -= 1
+		if Input.is_physical_key_pressed(KEY_D):
+			axis += 1
+		if absf(axis) < 0.01:
+			axis = steering
+			if joystick.touch_id >= 0:
+				axis = CHILD_ASSIST.touch_axis(axis, speed, difficulty)
+		axis = clampf(axis, -1, 1)
+		var braking: float = maxf(brake, control_brake)
+		if Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN):
+			braking = 1.0
+		brake_visual_amount = braking
+		_drive_player(delta, axis, braking)
+		boost_time = maxf(0, boost_time - delta)
+		hit_timer = maxf(0, hit_timer - delta)
+		shield_time = maxf(0, shield_time - delta)
+		rival_contact_timer = maxf(0, rival_contact_timer - delta)
+		wall_sound_timer = maxf(0, wall_sound_timer - delta)
+		if mode == "arena":
+			_update_arena(delta)
+			if elapsed >= arena_time_limit():
+				_finish()
+		else:
+			_drive_opponents(delta)
+			if is_instance_valid(reference_runtime):
+				reference_runtime.advance_race(self, delta)
+			_update_gameplay_layer(delta)
+			_track_events()
+			_update_passages(delta)
+			_fade_stale_message(delta)
+			_sync_guide_notice()
+			TRACK_PIECES.race_tick(self, delta)
+			if is_instance_valid(roadside_lasso):
+				roadside_lasso.advance(self, delta)
+			if is_instance_valid(windwerk_trials):
+				windwerk_trials.advance(self, delta)
+			darkride_event.tick(distance, track_length, delta, reduced_motion)
+			_update_checkpoints()
+			if mode == "time_trial":
+				records.capture(delta, elapsed, player.position, player.rotation, axis, speed)
+				_update_ghost()
+				friend_duel.tick(self, delta)
+			if mode != "training" and distance >= track_length * TOTAL_LAPS and checkpoint_index >= TOTAL_LAPS * 8:
+				_finish()
+		save_timer += delta
+		if save_timer >= 5 or (first_active_snapshot_pending and elapsed >= 1.0):
+			save_timer = 0
+			first_active_snapshot_pending = false
+			_save_session()
+	if is_instance_valid(world):
+		var attraction = world.get_node_or_null("SonnenhafenHarborAttraction")
+		if attraction != null:
+			attraction.advance(delta, player.position, racing and not paused and not finished, reduced_motion)
+		var streetfronts = world.get_node_or_null("SonnenhafenStreetfronts")
+		if streetfronts != null:
+			streetfronts.advance(delta, player.position, racing and not paused and not finished, reduced_motion)
+	for i in range(gems.size()):
+		if mode != "arena":
+			var key: int = _gem_key(int(distance / track_length), i)
+			gems[i].visible = not collected.has(key)
+		if gems[i].visible and not paused and not reduced_motion:
+			gems[i].rotation.y += delta * 1.7
+	if mode != "arena":
+		_sync_item_box_visibility()
+		for i in range(item_boxes.size()):
+			if item_boxes[i].visible:
+				RESONANCE.advance_ring(item_boxes[i], elapsed + float(i) * 0.37, reduced_motion)
+		for i in range(catalog_boxes.size()):
+			if catalog_boxes[i].visible and player.position.distance_squared_to(catalog_boxes[i].position) < 95.0 * 95.0 and catalog_boxes[i].has_method("advance_managed"):
+				catalog_boxes[i].advance_managed(0.0 if paused else delta, reduced_motion)
+	if is_instance_valid(shield_visual):
+		shield_visual.reduced_motion = reduced_motion
+		shield_visual.advance(0.0 if paused else delta, shield_time)
+	_update_item_hud(0.0 if paused else delta)
+	if is_instance_valid(pulse_visual):
+		if not paused:
+			pulse_age += delta
+		pulse_visual.visible = pulse_age < 0.65
+		pulse_visual.scale = Vector3.ONE * (1.0 + pulse_age * 22.0)
+	if is_instance_valid(world) and mode != "arena":
+		PASSAGE_ART.update_visuals(world, elapsed)
+	_update_vehicles(delta)
+	_update_camera(delta)
+	_update_hud()
+	_update_start_lights(delta)
+
+
+## Werkstatt des aktuellen Kindes (einmal anlegen; die Sterne kommen aus dem Fortschritt).
+func _ensure_workshop():
+	if workshop == null:
+		# The owner is captured at scene entry, not read again after a profile switch.
+		var child: String = track_pass.child_key if track_pass != null else str(HostBridge.launch_options().get("childKey", "standalone"))
+		workshop = TUNING.new(child, ProgressStore.lifetime_stars())
+	workshop.report_lifetime(ProgressStore.lifetime_stars())
+	return workshop
+
+
+## Fünf verschiedene Karts für die Gegner: nie das eigene, je Strecke eine andere Mischung.
+func _rival_karts() -> Array[String]:
+	var pool: Array[String] = []
+	for id in FLEET.ids():
+		if id != selected_kart:
+			pool.append(id)
+	var result: Array[String] = []
+	var offset: int = absi(hash(track_id)) % pool.size()
+	for index in range(5):
+		result.append(pool[(offset + index) % pool.size()])
+	return result
+
+
+## Fahrfaktoren des gewählten Karts samt Tuning (Comet ohne Tuning ist überall 1,0).
+func _refresh_kart_factors() -> void:
+	kart_factors = _ensure_workshop().multipliers(selected_kart)
+
+
+func _factor(name: String, fallback: float = 1.0) -> float:
+	if kart_factors.is_empty():
+		_refresh_kart_factors()
+	return float(kart_factors.get(name, fallback))
+
+
+func _rival_part_boost(index: int) -> Dictionary:
+	return RIVAL_RACECRAFT.part_boost(opponents[index].kart_style, index, difficulty)
+
+
+## Boost-Dauer des Karts: ein starker Turbo hält länger.
+func _boost_for(seconds: float) -> float:
+	return seconds * _factor("boost_time")
+
+
+func _drive_player(delta: float, axis: float, braking: float) -> void:
+	if is_instance_valid(reference_runtime) and reference_runtime.holding_player(elapsed):
+		return
+	if not spatial_flight.is_empty():
+		_advance_spatial_flight(delta, axis)
+		return
+	if player_spin_time > 0.0:
+		# A friendly spin: steering is muted for a moment, the kart keeps rolling.
+		axis *= 0.25
+		drifting = false
+		drift_charge = 0.0
+	if mode != "arena" and not open_edge_fall and _drive_loop(delta, axis, braking):
+		return
+	var rules: Dictionary = CATALOG.entry(CATALOG.DIFFICULTIES, difficulty)
+	if kart_factors.is_empty():
+		_refresh_kart_factors()
+	var target: float = POWERTRAIN.top_speed(kart_factors, float(rules.speed))
+	if is_instance_valid(windwerk_trials):
+		target *= windwerk_trials.speed_factor(-1, elapsed)
+	target *= clampf(float(player.get_meta("roadside_speed_factor", 1.0)), 0.0, 1.0)
+	if mode != "arena":
+		target *= world.dive_factor(previous_road_distance)
+	var manual_gas: bool = _manual_gas_active()
+	var throttle: float = 1.0 if auto_gas or manual_gas else 0.0
+	if mode == "arena":
+		target *= 0.68
+		if difficulty == "gemuetlich":
+			target *= 1.0 - absf(axis) * 0.24
+	# A precision flight keeps the launch momentum used by its speed hint.
+	# Boost remains available on the road and resumes after touchdown.
+	var boost_active: bool = boost_time > 0 and precision_kicker.is_empty()
+	if boost_active:
+		target *= POWERTRAIN.boost_scale(kart_factors)
+	# Explicit gas prevents accidental reverse; passive Auto-Gas must not block it.
+	if braking > 0.5 and not airborne and not manual_gas:
+		if speed <= 0.9:
+			reverse_hold_time += delta
+		else:
+			reverse_hold_time = 0.0
+		# At a LUMO passage a held brake means "wait here", never "roll backwards".
+		var hold_still: bool = mode != "arena" and not PASSAGES.zone_at(world, previous_road_distance).is_empty()
+		if speed < -0.1 or (reverse_hold_time >= REVERSE_ENGAGE_SECONDS and not hold_still):
+			target = -REVERSE_SPEED
+		else:
+			target = 0.0
+	else:
+		reverse_hold_time = 0.0
+		target *= throttle
+		target *= 1.0 - braking
+		target = _passage_creep_target(target, manual_gas)
+	if hit_timer > 0:
+		target *= _factor("stability", 0.45)
+	if target > 0.0:
+		target *= _gameplay_speed_factor()
+	if is_instance_valid(reference_runtime) and target > 0.0 and REFERENCE_RULES.speed_factor(world, previous_road_distance) > 1.00001:
+		target = REFERENCE_RULES.speed_target(world, previous_road_distance, kart_factors, target) * throttle * (1.0 - braking)
+	var road: Dictionary = {}
+	if mode != "arena":
+		road = world.sample_road(player.position, previous_road_distance)
+		lane = float(road.lateral)
+		if absf(lane) > _road_width_at(float(road.distance)) * 0.48:
+			target *= _factor("offroad", 0.54)
+		# Beginner assistance nudges the steering at the shoulder; movement stays physical.
+		if difficulty == "gemuetlich":
+			axis = CHILD_ASSIST.edge_assist(
+				axis, lane, _road_width_at(float(road.distance)),
+				angle_difference(player_heading, _heading(float(road.distance))),
+				physical_velocity.dot((road.basis as Basis).x)
+			)
+		axis = _passage_steer_assist(axis, road)
+	var precision_limit: float = STUNT.SPEED_ZONE.speed_limit(world, previous_road_distance, kart_factors) if mode != "arena" and not airborne else INF
+	var approach_braking: bool = is_finite(precision_limit) and speed > precision_limit
+	target = minf(target, precision_limit)
+	var acceleration: float = POWERTRAIN.acceleration(kart_factors, braking > 0.1 or approach_braking)
+	if is_instance_valid(reference_runtime) and not airborne and speed > target and REFERENCE_RULES.speed_factor(world, previous_road_distance) > 1.001:
+		acceleration = POWERTRAIN.acceleration(kart_factors, true)
+	if approach_braking:
+		message.text = "Präzisionssprung: Bremshilfe hält den Tunnel frei."
+	if hit_timer > 0.0 and braking <= 0.1 and not approach_braking and target >= 0.0 and target < speed:
+		acceleration = POWERTRAIN.contact_deceleration(kart_factors)
+	if boost_active and target > speed:
+		acceleration *= BOOST_ACCELERATION_MULTIPLIER
+	if not airborne or boost_active:
+		speed = move_toward(speed, target, delta * acceleration)
+	# Lenkrate, Haftung, Drift-Ladung und Landung aus kart_powertrain.gd (wie der Prüfstand).
+	var turn_rate: float = POWERTRAIN.turn_rate(kart_factors, speed, drifting, airborne)
+	if is_instance_valid(reference_runtime):
+		# Constant lateral steering sensitivity in the wide x5 section. Steering
+		# still belongs to the player; it is not an automatic path follower.
+		turn_rate /= sqrt(maxf(1.0, REFERENCE_RULES.speed_factor(world, previous_road_distance)))
+	if landing_settle > 0.0:
+		turn_rate *= lerpf(1.0, 0.62, clampf(landing_settle / 0.32, 0.0, 1.0))
+		landing_settle = maxf(0.0, landing_settle - delta)
+	if is_instance_valid(item_ext):
+		turn_rate *= item_ext.turn_factor(-1)
+	player_heading -= axis * turn_rate * delta
+	var forward := Vector3(-sin(player_heading), 0, -cos(player_heading))
+	var grip: float = POWERTRAIN.grip_rate(kart_factors, drifting)
+	var surface_grip: float = 1.0
+	if not airborne and mode != "arena":
+		surface_grip = ROAD_SURFACES.get_surface_grip(world, float(road.distance), lane, -1)
+		if is_instance_valid(reference_runtime):
+			surface_grip *= REFERENCE_RULES.water_grip(world, float(road.distance), lane, elapsed)
+	if is_instance_valid(item_ext):
+		grip *= item_ext.grip_factor(-1)
+	var drive_velocity := forward * speed
+	if not airborne and not road.is_empty() and mode != "arena":
+		drive_velocity = world.surface_velocity(road, forward, speed)
+	physical_velocity = ROAD_SURFACES.blend_velocity(physical_velocity, drive_velocity, grip, surface_grip, delta)
+	# Child-friendly precision flight: velocity-only boundary, measured from
+	# the SAME curving road frame as the game's lane value. The lip frame alone
+	# cannot constrain a long curved flight (it drifted 2.98 m in CI).
+	# Clip the next *velocity* before integration, never teleport the player
+	# or alter vertical ballistics / the landing rescue.
+	if airborne and not precision_kicker.is_empty():
+		var next_position: Vector3 = player.position + physical_velocity * delta
+		var next_road: Dictionary = world.sample_road(next_position, previous_road_distance)
+		var moved_sideways: float = float(next_road.lateral) - precision_launch_lateral
+		var excess: float = moved_sideways - clampf(
+			moved_sideways, -PRECISION_AIR_LATERAL_M, PRECISION_AIR_LATERAL_M
+		)
+		if absf(excess) > 0.0001:
+			var side: Vector3 = (next_road.basis as Basis).x
+			physical_velocity -= side * (excess / maxf(delta, 0.0001))
+	var before_horizontal: Vector3 = player.position
+	reference_step_origin = before_horizontal
+	player.position += physical_velocity * delta
+	if _cross_reference_loop(before_horizontal, delta, axis, braking):
+		return
+	_constrain_tunnel_motion(before_horizontal)
+	if drifting and speed > 6 and not airborne:
+		drift_charge = minf(3, drift_charge + delta * POWERTRAIN.drift_charge_rate(kart_factors, axis))
+	if mode == "arena":
+		player.position.y = 0.035
+		var radius: float = Vector2(player.position.x, player.position.z).length()
+		if radius > ARENA.RADIUS - 1.0:
+			var normal: Vector3 = Vector3(player.position.x, 0, player.position.z).normalized()
+			player.position = normal * (ARENA.RADIUS - 1.0) + Vector3.UP * 0.035
+			physical_velocity = physical_velocity.bounce(normal) * 0.45
+			speed *= 0.6
+		for obstacle in arena.obstacles:
+			var away: Vector3 = player.position - obstacle
+			away.y = 0
+			if away.length() < 3.0:
+				player.position = obstacle + away.normalized() * 3.0 + Vector3.UP * 0.035
+				physical_velocity = physical_velocity.bounce(away.normalized()) * 0.4
+				speed *= 0.6
+		player.rotation = Vector3(0, player_heading, 0)
+		return
+	road = world.sample_road(player.position, previous_road_distance)
+	lane = float(road.lateral)
+	if not open_edge_fall and absf(lane) > _wall_lateral_at(float(road.distance)) and world.open_edge_side(float(road.distance)) != signf(lane) and not PASSAGES.void_at(world, float(road.distance)):
+		_collide_with_rail(road)
+		road = world.sample_road(player.position, previous_road_distance)
+		lane = float(road.lateral)
+	_update_wrong_way(road, delta)
+	_update_action_course(road)
+	var road_distance: float = float(road.distance)
+	var travel: float = fposmod(road_distance - previous_road_distance + track_length * 0.5, track_length) - track_length * 0.5
+	# An einer offenen Kante gibt es neben der Fahrbahn keinen Boden: dort beginnt der Sturz sofort.
+	var edge_margin: float = 0.3 if mode != "arena" and world.open_edge_side(road_distance) == signf(lane) else 2.0
+	var passage_void: bool = mode != "arena" and PASSAGES.void_at(world, road_distance)
+	if passage_void:
+		edge_margin = PASSAGES.DECK_FALL_MARGIN
+	if not open_edge_fall and absf(lane) < _road_width_at(road_distance) * 0.5 + edge_margin:
+		var before_vertical: Vector3 = player.position
+		if not _move_vertically(road, road_distance, delta):
+			return
+		_constrain_tunnel_motion(before_vertical)
+		offroad_seconds = 0
+		if absf(travel) <= maxf(3.0, speed * delta * 2.5):
+			distance = maxf(0.0, distance + travel)
+	else:
+		# A fast kart can pass the end of an open section before its fall timer
+		# expires. Once over the void, the next rail must not lift it onto road.
+		if world.open_edge_side(road_distance) != 0.0 and world.open_edge_side(road_distance) == signf(lane):
+			open_edge_fall = true
+		if passage_void:
+			if not open_edge_fall or passage_fall_respawn < 0.0:
+				passage_fall_respawn = PASSAGES.respawn_for(world, road_distance)
+			open_edge_fall = true
+		if passage_fall_respawn >= 0.0:
+			# Into the gap, not over it: the kart loses its forward run while it drops.
+			physical_velocity = physical_velocity.lerp(Vector3.ZERO, minf(1.0, delta * 2.5))
+		offroad_seconds += delta
+		player.position.y -= offroad_seconds * delta * 10.0
+		if offroad_seconds > 1.15:
+			_reset_kart()
+			return
+	previous_road_distance = road_distance
+	var normal: Vector3 = (road.basis as Basis).y
+	var right: Vector3 = forward.cross(normal).normalized()
+	var ground_forward: Vector3 = normal.cross(right).normalized()
+	player.basis = Basis(right, normal, -ground_forward).orthonormalized()
+	var pitch: float = 0.0
+	if airborne:
+		pitch = clampf(vertical_speed * 0.05, -0.32, 0.32)
+	elif world.ramp_height(road_distance) > 0.0:
+		pitch = world.ramp_pitch(road_distance)
+	else:
+		pitch = world.alternate_route_pitch(road_distance, lane)
+	if pitch != 0.0:
+		player.basis = player.basis.rotated(right, pitch).orthonormalized()
+	if airborne and not air_trick.is_empty() and not reduced_motion:
+		player.basis = (
+			player.basis * Basis.from_euler(AIR_TRICK.visual_euler(air_trick))
+		).orthonormalized()
+
+
+## Collection key of a course star. The 24 classic stars keep their saved keys;
+## extra stunt stars use their own range so laps never collide.
+static func _gem_key(lap: int, index: int) -> int:
+	if index < 24:
+		return lap * 24 + index
+	return 1000000 + lap * 256 + index
+
+
+func _cross_reference_loop(from: Vector3, delta: float, axis: float, braking: float) -> bool:
+	if mode == "arena" or airborne or open_edge_fall or not bool(world.loop_layout.get("mandatory", false)):
+		return false
+	var layout: Dictionary = world.loop_layout
+	var lead: float = float(layout.start) - previous_road_distance
+	if lead < -0.10 or lead > maxf(3.0, physical_velocity.length() * delta + 1.0):
+		return false
+	var crossing: Dictionary = PHYSICAL_LOOP.entry_crossing(world, layout, from, player.position)
+	if crossing.is_empty():
+		return false
+	if speed < float(layout.min_entry_speed) or physical_velocity.dot(crossing.forward) < 8.0 \
+			or absf(float(crossing.lateral)) > float(layout.lane_tolerance):
+		_reference_loop_recover(layout)
+		return true
+	loop_state.enter(layout, speed, distance + lead, float(crossing.lateral), 0.0, kart_factors)
+	if is_instance_valid(reference_runtime):
+		reference_runtime.evidence.append({"event": "loop_entry", "time": elapsed,
+			"speed": speed, "lateral": crossing.lateral, "fraction": crossing.fraction})
+	_drive_loop(delta * (1.0 - float(crossing.fraction)), axis, braking)
+	return true
+
+
+func _drive_loop(delta: float, axis: float, braking: float) -> bool:
+	if not is_instance_valid(world) or world.loop_layout.is_empty():
+		loop_state.active = false
+		return false
+	var layout: Dictionary = world.loop_layout
+	if not loop_state.active:
+		var road: Dictionary = world.sample_road(player.position, previous_road_distance)
+		var entry_offset: float = float(road.distance) - float(layout.start)
+		var window: float = float(layout.get("entry_window", 1.0))
+		var lane_tolerance: float = float(layout.get("lane_tolerance", 0.9))
+		var min_speed: float = float(layout.get("min_entry_speed", 16.0))
+		var off_lane: bool = absf(float(road.lateral) - float(layout.lane)) > lane_tolerance
+		var too_slow: bool = speed < min_speed or physical_velocity.dot(road.forward) < 8
+		if bool(layout.get("mandatory", false)) and entry_offset >= 0.0 and entry_offset <= maxf(window, speed * delta + 0.2) and (too_slow or off_lane) and not airborne:
+			_reference_loop_recover(layout)
+			return true
+		# Enter only after reaching the lip. The old symmetric window pulled the
+		# kart forward before entry and discarded its lateral position.
+		if entry_offset < 0.0 or entry_offset > maxf(window, speed * delta + 0.2) or off_lane or too_slow or airborne:
+			return false
+		if kart_factors.is_empty():
+			_refresh_kart_factors()
+		loop_state.enter(layout, speed, distance - entry_offset, float(road.lateral) - float(layout.lane), entry_offset, kart_factors)
+		airborne = false
+		message.text = "Loop! Halte deinen Schwung."
+	player.transform = loop_state.advance(world, delta, axis, braking, _gas_active())
+	speed = loop_state.speed
+	if loop_state.active:
+		previous_road_distance = PHYSICAL_LOOP.road_distance_at(layout, loop_state.progress)
+		distance = maxf(distance, loop_state.entry_progress + PHYSICAL_LOOP.road_distance_at(layout, loop_state.progress) - float(layout.start))
+		lane = (
+			PHYSICAL_LOOP.lane_at(layout, loop_state.progress)
+			+ loop_state.lateral
+		)
+		physical_velocity = -player.basis.z * speed
+		return true
+	var exit_distance: float = float(layout.start) + (0 if loop_state.failed else PHYSICAL_LOOP.advance_of(layout))
+	distance = loop_state.entry_progress + (0 if loop_state.failed else PHYSICAL_LOOP.advance_of(layout))
+	previous_road_distance = exit_distance
+	player_heading = _heading(exit_distance)
+	var exit_lane: float = float(layout.get("fail_lane", layout.lane)) if loop_state.failed else PHYSICAL_LOOP.exit_lane(layout) + loop_state.lateral
+	player.transform = world.reset_transform(exit_distance, exit_lane)
+	lane = exit_lane
+	if loop_state.failed:
+		if bool(layout.get("mandatory", false)):
+			_reference_loop_recover(layout)
+			return true
+		speed = 8
+		ghost_valid = false
+		message.text = "Wieder sicher auf der Straße. Mit mehr Schwung klappt der Loop!"
+	else:
+		loop_count += 1
+		if is_instance_valid(reference_runtime):
+			reference_runtime.evidence.append({"event": "loop_exit", "time": elapsed,
+				"distance": distance, "speed": speed, "progress": loop_state.progress})
+		boost_time = maxf(boost_time, _boost_for(1.5))
+		message.text = "Loop geschafft! Sternenturbo!"
+	physical_velocity = Vector3(-sin(player_heading), 0, -cos(player_heading)) * speed
+	return true
+
+
+## Ground contact, ramp, take-off, flight, landing and the cloud rescue over the gap.
+## Returns false when the kart was rescued (the caller then stops this physics step).
+func _reference_loop_recover(layout: Dictionary) -> void:
+	var local: float = fposmod(distance, track_length)
+	var target: float = float(layout.get("fail_distance", float(layout.start) - 100.0))
+	distance = distance - local + target
+	previous_road_distance = target
+	player.transform = world.reset_transform(target)
+	player_heading = _heading(target)
+	lane = 0.0
+	speed = minf(REFERENCE_RULES.reference_speed(kart_factors), 35.0)
+	physical_velocity = -player.basis.z * speed
+	airborne = false
+	spatial_flight = {}
+	precision_kicker = {}
+	loop_state.active = false
+	reset_count += 1
+	ghost_valid = false
+	shield_time = maxf(shield_time, 2.0)
+	message.text = "Mehr Schwung für den Loop! Hier kannst du sicher neu anfahren."
+	if is_instance_valid(reference_runtime):
+		reference_runtime.previous_sample_valid = false
+		reference_runtime.evidence.append({"event": "loop_low_speed_reset", "time": elapsed, "distance": target})
+
+
+func _start_spatial_flight(kicker: Dictionary, road_distance: float, delta: float, launch_lane: float) -> void:
+	var lip: float = float(kicker.take_off)
+	var ramp_basis: Basis = world.frame(lip)
+	var forward: Vector3 = Vector3(-ramp_basis.z.x, 0.0, -ramp_basis.z.z).normalized()
+	var centre: Vector3 = world.position_at(lip)
+	var before: float = (reference_step_origin - centre).dot(forward)
+	var after: float = (player.position - centre).dot(forward)
+	var fraction: float = clampf(-before / maxf(0.000001, after - before), 0.0, 1.0)
+	launch_lane = (reference_step_origin.lerp(player.position, fraction) - centre).dot(ramp_basis.x)
+	var origin: Vector3 = world.position_at(lip, launch_lane) + Vector3.UP * (float(kicker.height) + 0.035)
+	var velocity: Vector3 = PRECISION.spatial_launch_velocity(physical_velocity, ramp_basis, kicker)
+	var landing: Transform3D = REFERENCE_RULES.landing_frame(world, kicker)
+	var forecast: Dictionary = PRECISION.spatial_prediction(origin, velocity, float(kicker.flight_gravity), landing,
+		float(kicker.landing_half_width), (float(kicker.landing_max) - float(kicker.landing_min)) * 0.5)
+	spatial_flight = {"kicker": kicker, "velocity": velocity, "landing": landing, "forecast": forecast}
+	precision_kicker = kicker
+	precision_launch_lateral = launch_lane
+	airborne = true
+	air_trick = {}
+	action_kicker_jumps += 1
+	air_time = 0.0
+	current_jump_gravity = float(kicker.flight_gravity)
+	vertical_speed = velocity.y
+	player.position = origin
+	var remainder: float = (1.0 - fraction) * delta
+	# The take-off occurs inside this tick. Consume only the time after the
+	# actual lip crossing so a coarse tick cannot add fictitious flight height.
+	distance += lip - previous_road_distance
+	previous_road_distance = lip
+	if is_instance_valid(reference_runtime):
+		reference_runtime.evidence.append({"event": "spatial_takeoff", "time": elapsed,
+			"origin": origin, "velocity": velocity, "forecast": forecast})
+	if remainder > 0.000001:
+		_advance_spatial_flight(remainder, 0.0)
+
+
+func _advance_spatial_flight(delta: float, axis: float) -> void:
+	if spatial_flight.is_empty():
+		return
+	var kicker: Dictionary = spatial_flight.kicker
+	var velocity: Vector3 = spatial_flight.velocity
+	# Small genuine air steering remains available. A corrected input changes
+	# the actual trajectory; the approach marker predicts unchanged input.
+	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
+	horizontal = horizontal.rotated(Vector3.UP, -axis * delta * 0.32 * _factor("air_turn"))
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
+	var gravity: float = float(kicker.flight_gravity)
+	var landing: Transform3D = spatial_flight.landing
+	var impact: Dictionary = PRECISION.spatial_prediction(player.position, velocity, gravity, landing,
+		float(kicker.landing_half_width), (float(kicker.landing_max) - float(kicker.landing_min)) * 0.5)
+	var contact: bool = float(impact.time) > 0.0 and float(impact.time) <= delta
+	var consumed: float = float(impact.time) if contact else delta
+	player.position = PRECISION.spatial_position(player.position, velocity, gravity, consumed)
+	velocity.y -= gravity * consumed
+	spatial_flight.velocity = velocity
+	physical_velocity = Vector3(velocity.x, 0.0, velocity.z)
+	speed = horizontal.length()
+	vertical_speed = velocity.y
+	air_time += consumed
+	var road: Dictionary = world.sample_road(player.position, previous_road_distance)
+	var next_distance: float = float(road.distance)
+	var travel: float = fposmod(next_distance - previous_road_distance + track_length * 0.5, track_length) - track_length * 0.5
+	if absf(travel) < maxf(3.0, speed * delta * 2.5):
+		distance += travel
+	previous_road_distance = next_distance
+	lane = float(road.lateral)
+	player_heading = atan2(-velocity.x, -velocity.z)
+	player.basis = Basis(Vector3.UP, player_heading).rotated(Vector3(cos(player_heading), 0, -sin(player_heading)), clampf(vertical_speed * 0.025, -0.32, 0.32))
+	_update_air_trick(delta)
+	if contact:
+		var classification: String = str(impact.classification)
+		if is_instance_valid(reference_runtime):
+			reference_runtime.evidence.append({"event": "spatial_landing", "time": elapsed,
+				"classification": classification, "actual_position": player.position,
+				"launch_forecast": spatial_flight.forecast})
+		_record_precision_landing(classification, next_distance)
+		spatial_flight = {}
+		if classification != PRECISION.LANDING_ZONE:
+			_rescue_reference_jump(kicker, classification)
+			return
+		airborne = false
+		air_trick = {}
+		precision_kicker = {}
+		landing_count += 1
+		player.position = world.position_at(next_distance, lane) + Vector3.UP * 0.035
+		player.basis = world.frame(next_distance)
+		current_jump_gravity = JUMP_GRAVITY
+		vertical_speed = 0.0
+		physical_velocity = world.surface_velocity(road, horizontal.normalized(), speed)
+		if is_instance_valid(drive_feedback):
+			drive_feedback.landed(absf(velocity.y), true, race_root.global_basis * player.basis)
+		if is_instance_valid(drive_fx):
+			drive_fx.landed(absf(velocity.y), race_root.global_basis * player.basis)
+		message.text = "Präzise gelandet! Weiter geht's."
+		_sound_effect("drift")
+		air_time = 0.0
+	elif air_time > 8.0 or player.position.y < landing.origin.y - 20.0:
+		_record_precision_landing(PRECISION.LANDING_SHORT, next_distance)
+		spatial_flight = {}
+		_rescue_reference_jump(kicker, PRECISION.LANDING_SHORT)
+
+
+func _rescue_reference_jump(kicker: Dictionary, classification: String) -> void:
+	var target: float = float(kicker.take_off) + float(kicker.landing_max) + 12.0
+	var bay: Dictionary = REFERENCE_RULES.data(world).get("shark_bay", {})
+	if not bay.is_empty():
+		target = maxf(target, float(bay.respawn))
+	distance = distance - fposmod(distance, track_length) + target
+	previous_road_distance = target
+	player.transform = world.reset_transform(target)
+	player_heading = _heading(target)
+	lane = 0.0
+	speed = 8.0
+	physical_velocity = -player.basis.z * speed
+	airborne = false
+	air_trick = {}
+	spatial_flight = {}
+	precision_kicker = {}
+	vertical_speed = 0.0
+	air_time = 0.0
+	gap_falls += 1
+	reset_count += 1
+	ghost_valid = false
+	shield_time = maxf(shield_time, 2.5)
+	player_grace_time = maxf(player_grace_time, 2.5)
+	hit_timer = maxf(hit_timer, 0.7)
+	var reason: String = "Zu kurz" if classification == PRECISION.LANDING_SHORT else ("Zu weit" if classification == PRECISION.LANDING_LONG else "Seitlich vorbei")
+	message.text = "%s! Die Wolke setzt dich sicher auf die Strecke." % reason
+	if is_instance_valid(reference_runtime):
+		reference_runtime.previous_sample_valid = false
+		reference_runtime.contact_cooldowns[-1] = elapsed + 3.0
+
+
+func _move_vertically(road: Dictionary, road_distance: float, delta: float) -> bool:
+	var ground: float = float(road.height) + 0.035 + world.ramp_height(road_distance) + world.alternate_route_height(road_distance, lane)
+	if not airborne and is_instance_valid(reference_runtime) and speed > 6.0:
+		for spatial: Dictionary in world.action.get("kickers", []):
+			if not bool(spatial.get("spatial_jump", false)):
+				continue
+			var lip: float = float(spatial.take_off)
+			var basis: Basis = world.frame(lip)
+			var flat_forward := Vector3(-basis.z.x, 0.0, -basis.z.z).normalized()
+			var centre: Vector3 = world.position_at(lip)
+			var before: float = (reference_step_origin - centre).dot(flat_forward)
+			var after: float = (player.position - centre).dot(flat_forward)
+			if before <= 0.0001 and after >= 0.0 and after - before > 0.000001 and absf(previous_road_distance - lip) < 12.0:
+				_start_spatial_flight(spatial, road_distance, delta, lane)
+				return false
+	var jump: Dictionary = world.jump
+	if not airborne and not jump.is_empty():
+		var leaving_ramp: bool = (
+			previous_road_distance >= jump.ramp_start
+			and previous_road_distance < jump.take_off
+			and road_distance >= jump.take_off
+			and road_distance < jump.gap_end
+		)
+		if leaving_ramp:
+			airborne = true
+			air_trick = {}
+			jump_count += 1
+			air_time = 0.0
+			current_jump_gravity = JUMP_GRAVITY
+			vertical_speed = minf(
+				speed * sin(float(jump.angle)) * float(jump.get("lift_scale", 1.0)),
+				float(jump.get("max_lift", JUMP_MAX_LIFT))
+			)
+			message.text = "Sprung!"
+	var leap_gap: bool = mode != "arena" and THRILLS.lane_gap(world, road_distance, lane)
+	if not airborne:
+		_leap_take_off(road, road_distance)
+	if not airborne:
+		var kicker: Dictionary = ACTION.kicker_crossed(
+			world.action, fposmod(previous_road_distance, track_length), fposmod(road_distance, track_length)
+		)
+		if not kicker.is_empty() and not bool(kicker.get("spatial_jump", false)) and speed > 6.0:
+			# Sprungschanze: abheben, kurz fliegen und mit Turbo landen.
+			airborne = true
+			air_trick = {}
+			action_kicker_jumps += 1
+			air_time = 0.0
+			player.position.y = ground + float(kicker.height)
+			current_jump_gravity = float(kicker.get("flight_gravity", JUMP_GRAVITY))
+			if bool(kicker.get("precision_jump", false)):
+				# Same numbers as the speed hint; nothing is corrected in flight.
+				precision_kicker = kicker
+				precision_launch_lateral = lane
+				vertical_speed = PRECISION.launch_vertical(speed, kicker)
+				message.text = "Sprung! Ziel: die grüne Landezone."
+				return true
+			var lift: float = speed * sin(float(kicker.angle)) + float(kicker.get("lift_bonus", 1.6))
+			vertical_speed = minf(lift, float(kicker.get("max_lift", JUMP_MAX_LIFT)))
+			message.text = "Panorama-Flug!" if bool(kicker.get("hero_flight", false)) else "Schanze!"
+			return true
+	# Swept ramp take-off above takes priority when one normal physics step
+	# crosses BOTH the lip and the first0.5m of the road gap. Only a kart that
+	# did not leave a ramp should fall into the opening without launch momentum.
+	if not airborne and (world.in_gap(road_distance) or leap_gap):
+		if bool(world.loop_layout.get("mandatory", false)) \
+				and road_distance > float(world.loop_layout.start) \
+				and road_distance < float(world.loop_layout.start) + PHYSICAL_LOOP.advance_of(world.loop_layout):
+			# No invisible road and no repeated generic jump rescue inside the
+			# removed base interval: a missed entry returns to its safe run-up.
+			_reference_loop_recover(world.loop_layout)
+			return false
+		# Rolled or reversed into a gap without take-off: there is no road here.
+		airborne = true
+		air_trick = {}
+		current_jump_gravity = JUMP_GRAVITY
+		vertical_speed = 0.0
+		air_time = 0.0
+	if not airborne:
+		player.position.y = ground
+		return true
+	vertical_speed -= current_jump_gravity * delta
+	player.position.y += vertical_speed * delta
+	air_time += delta
+	_update_air_trick(delta)
+	if world.in_gap(road_distance) or leap_gap:
+		if player.position.y < float(road.height) - 2.5:
+			_record_precision_landing(PRECISION.LANDING_SHORT, road_distance)
+			_rescue_from_gap()
+			return false
+	elif (
+		(
+			not precision_kicker.is_empty()
+			or (mode != "arena" and THRILLS.far_edge(world, road_distance, lane))
+		)
+		and player.position.y < ground - 0.5
+	):
+		# Strecken 2.0: also too short over a leap gap (meets the far wall below the road).
+		# Too short: the kart meets the far edge of the gap below the road.
+		# It is not lifted onto the road; it falls and the cloud takes over.
+		_record_precision_landing(PRECISION.LANDING_SHORT, road_distance)
+		_rescue_from_gap()
+		return false
+	elif player.position.y <= ground:
+		var impact: float = maxf(0.0, -vertical_speed)
+		player.position.y = ground
+		airborne = false
+		current_jump_gravity = JUMP_GRAVITY
+		landing_count += 1
+		var precision_result: String = ""
+		if not precision_kicker.is_empty():
+			var flown: float = fposmod(road_distance - float(precision_kicker.take_off), track_length)
+			precision_result = PRECISION.classify_landing(flown, precision_kicker)
+			_record_precision_landing(precision_result, road_distance)
+		if precision_result == PRECISION.LANDING_LONG:
+			# Overshot the zone: a hard landing costs speed and gives no turbo.
+			speed *= 0.6
+			physical_velocity *= 0.6
+			message.text = "Zu weit geflogen! Nächstes Mal etwas bremsen."
+			_sound_effect("collision")
+		elif precision_result == PRECISION.LANDING_ZONE:
+			boost_time = maxf(boost_time, _boost_for(1.2))
+			message.text = "Perfekt in der Landezone! Turbo!"
+			_sound_effect("drift")
+		elif air_time > 0.35:
+			boost_time = maxf(boost_time, _boost_for(1.2))
+			message.text = "Super gelandet! Turbo!"
+			_sound_effect("drift")
+		var trick_reward: Dictionary = AIR_TRICK.landing_bonus(air_trick, precision_result)
+		if bool(trick_reward.get("rewarded", false)):
+			boost_time += _boost_for(float(trick_reward.boost))
+			message.text = str(trick_reward.label)
+			_sound_effect("boost")
+			_stat("tricks")
+			_award_boost("trick_landing", 0.0, "")
+		if is_instance_valid(drive_feedback):
+			drive_feedback.landed(
+				impact,
+				precision_result == PRECISION.LANDING_ZONE
+				or (precision_result != PRECISION.LANDING_LONG and air_time > 0.35),
+				race_root.global_basis * (road.basis as Basis)
+			)
+		# Hook kart_fx: Staubring, Funken und Federstoß bei der echten Landung.
+		if is_instance_valid(drive_fx):
+			drive_fx.landed(impact, race_root.global_basis * (road.basis as Basis))
+		air_trick = {}
+		# Settle sideways slide after a firm landing. Precision zone/long
+		# outcomes already apply their own speed rules and stay untouched.
+		if (
+			impact > 4.5
+			and precision_result != PRECISION.LANDING_ZONE
+			and precision_result != PRECISION.LANDING_LONG
+		):
+			landing_settle = maxf(landing_settle, POWERTRAIN.landing_settle(kart_factors, impact))
+			var along := Vector3(-sin(player_heading), 0, -cos(player_heading))
+			var sideways: Vector3 = physical_velocity - along * physical_velocity.dot(along)
+			physical_velocity -= sideways * 0.42
+		air_time = 0.0
+		vertical_speed = 0.0
+	return true
+
+
+## Strecken 2.0 Spalt-Schanze: real take-off from the brave half of the road.
+func _leap_take_off(road: Dictionary, road_distance: float) -> bool:
+	if mode == "arena" or speed <= 6.0:
+		return false
+	var leap: Dictionary = THRILLS.leap_crossed(
+		world, previous_road_distance, road_distance, lane
+	)
+	if leap.is_empty():
+		return false
+	airborne = true
+	air_trick = {}
+	action_kicker_jumps += 1
+	air_time = 0.0
+	player.position.y = float(road.height) + 0.035 + float(leap.height)
+	current_jump_gravity = float(leap.flight_gravity)
+	vertical_speed = minf(
+		speed * sin(float(leap.angle)) + float(leap.lift_bonus), float(leap.max_lift)
+	)
+	message.text = "%s! Flieg!" % str(leap.get("name", "Sprung"))
+	return true
+
+
+## The race integrates position itself; imported tunnel bodies therefore need
+## the same swept collision query for horizontal movement and ballistic lift.
+func _constrain_tunnel_motion(previous_position: Vector3) -> void:
+	if mode == "arena" or not is_instance_valid(world):
+		return
+	var contact: Dictionary = world.resolve_tunnel_motion(previous_position, player.position, previous_road_distance)
+	player.position = contact.position
+	if not bool(contact.collided):
+		return
+	var normal: Vector3 = contact.normal
+	var impact: float = maxf(0.0, -physical_velocity.dot(normal))
+	physical_velocity = physical_velocity.slide(normal)
+	if str(contact.get("kind", "")) == "harbor_island" and is_instance_valid(reference_runtime):
+		reference_runtime.harbor_contact(self, impact)
+	if vertical_speed > 0.0 and normal.y < -0.25:
+		vertical_speed = 0.0
+
+
+func _record_precision_landing(result: String, road_distance: float) -> void:
+	if precision_kicker.is_empty():
+		return
+	last_precision_landing = result
+	last_precision_flown = fposmod(road_distance - float(precision_kicker.take_off), track_length)
+	precision_results[result] = int(precision_results.get(result, 0)) + 1
+	precision_kicker = {}
+
+
+func _reset_action_course() -> void:
+	action_pads_used.clear()
+	action_gates_hit = 0
+	action_gates_passed = 0
+	action_slaloms_cleared = 0
+	action_pads_triggered = 0
+	action_kicker_jumps = 0
+	action_edge_falls = 0
+	action_in_dive = false
+	_update_dive_tint()
+
+
+## Turbo-Felder, Slalom-Tore und Tauchstrecke des Action-Parcours (Schanze: _move_vertically).
+func _update_action_course(road: Dictionary) -> void:
+	var course: Dictionary = world.action
+	if course.is_empty():
+		return
+	var current: float = float(road.distance)
+	var lap: int = int(distance / maxf(track_length, 1.0))
+	var pad: int = ACTION.pad_at(course, current, lane)
+	if pad >= 0 and not airborne:
+		var key: String = "%d:%d" % [lap, pad]
+		if not action_pads_used.has(key):
+			action_pads_used[key] = true
+			action_pads_triggered += 1
+			boost_time = maxf(boost_time, _boost_for(ACTION.PAD_BOOST_SECONDS))
+			message.text = "Turbo-Feld!"
+			_sound_effect("boost")
+	for gate in ACTION.gates_crossed(course, previous_road_distance, current):
+		if int(gate.index) == 0:
+			action_gates_passed = 0
+		var hit: bool = false
+		for pylon in ACTION.pylon_laterals(gate):
+			if absf(lane - pylon) < ACTION.PYLON_RADIUS + 0.35:
+				hit = true
+		if hit:
+			action_gates_hit += 1
+			speed *= 0.86
+			message.text = "Hütchen erwischt!"
+			_sound_effect("collision")
+		elif absf(lane - float(gate.lateral)) < ACTION.GATE_HALF_WIDTH:
+			action_gates_passed += 1
+		if int(gate.index) == ACTION.GATE_COUNT - 1:
+			if action_gates_passed == ACTION.GATE_COUNT:
+				action_slaloms_cleared += 1
+				boost_time = maxf(boost_time, _boost_for(ACTION.SLALOM_BOOST_SECONDS))
+				message.text = "Slalom perfekt! Turbo!"
+				_sound_effect("boost")
+			else:
+				message.text = "Slalom: %d von %d Toren" % [action_gates_passed, ACTION.GATE_COUNT]
+	var diving: bool = ACTION.dive_at(course, current)
+	if diving != action_in_dive:
+		action_in_dive = diving
+		if diving:
+			message.text = "Abgetaucht! Durch den Unterwasser-Tunnel."
+		_update_dive_tint()
+
+
+## Leicht blaues Bild, solange das Kart durch den Unterwasser-Tunnel fährt.
+func _update_dive_tint() -> void:
+	if not is_instance_valid(safe_ui):
+		return
+	if not is_instance_valid(dive_tint):
+		if not action_in_dive:
+			return
+		dive_tint = ColorRect.new()
+		dive_tint.name = "DiveTint"
+		dive_tint.color = Color(0.06, 0.38, 0.72, 0.16)
+		dive_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		dive_tint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var layer: Node = safe_ui.get_parent()
+		layer.add_child(dive_tint)
+		layer.move_child(dive_tint, 0)
+	dive_tint.visible = action_in_dive
+
+
+func _update_air_trick(delta: float) -> void:
+	if not airborne:
+		return
+	if air_trick.is_empty() and drifting and air_time > 0.05:
+		air_trick = AIR_TRICK.start(steering)
+		if not reduced_motion:
+			message.text = "Rolle!" if str(air_trick.get("kind", "")) == AIR_TRICK.KIND_ROLL else "Salto!"
+	if not air_trick.is_empty():
+		air_trick = AIR_TRICK.advance(air_trick, delta)
+
+
+func _rescue_from_gap() -> void:
+	# A cloud carries the kart just past the gap: no repeated falls, no shortcut.
+	var precision: bool = world.jump.is_empty() and last_precision_landing == PRECISION.LANDING_SHORT
+	var target: float = world.gap_exit_distance(previous_road_distance)
+	distance += fposmod(target - previous_road_distance, track_length)
+	previous_road_distance = target
+	player.transform = world.reset_transform(target)
+	player_heading = _heading(target)
+	speed = 8.0
+	physical_velocity = Vector3(-sin(player_heading), 0, -cos(player_heading)) * speed
+	airborne = false
+	air_trick = {}
+	vertical_speed = 0.0
+	air_time = 0.0
+	gap_falls += 1
+	reset_count += 1
+	# Schonzeit nach dem Rücksetzer: keine Treffer gleich nach dem Neustart.
+	player_grace_time = maxf(player_grace_time, float(_lock_rules().grace))
+	ghost_valid = false
+	message.text = (
+		"Zu kurz! Eine Wolke trägt dich rüber. Nächstes Mal mehr Gas!" if precision
+		else "Eine Wolke trägt dich weiter. Mehr Schwung beim nächsten Sprung!"
+	)
+
+
+## Who stopped on a bridge plaza is rolled over gently by Auto-Gas (creep speed) until
+## the deck ends. Gas held by hand or a boost overrides it; a flying start is untouched.
+func _passage_creep_target(target: float, manual_gas: bool) -> float:
+	if mode == "arena" or not is_instance_valid(world):
+		return target
+	var entry: Dictionary = PASSAGES.zone_at(world, previous_road_distance)
+	if entry.is_empty() or str(entry.kind) != "bridge":
+		passage_creep = ""
+		return target
+	var local: float = fposmod(previous_road_distance, track_length)
+	if local > float(entry.deck_end):
+		passage_creep = ""
+		return target
+	if absf(speed) < 1.0 and local < float(entry.deck_start):
+		passage_creep = str(entry.id)
+	if passage_creep == str(entry.id) and not manual_gas and boost_time <= 0.0:
+		return minf(target, PASSAGES.CREEP_SPEED)
+	return target
+
+
+## Entdecken (Fahrhilfe): on the plaza run-up and on the deck the steering is gently
+## pulled onto the centre line. The child still steers; the help never drives alone.
+func _passage_steer_assist(axis: float, road: Dictionary) -> float:
+	if difficulty != "gemuetlich" or airborne or not is_instance_valid(world):
+		return axis
+	var d: float = float(road.distance)
+	var local: float = fposmod(d, track_length)
+	# Die Hilfe beginnt rund 1,7 s vor dem Deck (bei vollem Tempo gut 80 m): Wer weit
+	# außen anfährt, wird rechtzeitig zur Mitte geführt statt erst am Rand der Brücke.
+	var reach: float = maxf(26.0, absf(speed) * 1.7)
+	var entry: Dictionary = {}
+	for candidate in PASSAGES.of(world):
+		if str(candidate.kind) != "bridge":
+			continue
+		if local <= float(candidate.deck_end) and float(candidate.deck_start) - local <= reach:
+			entry = candidate
+			break
+	if entry.is_empty():
+		return axis
+	var correction: float = angle_difference(player_heading, _heading(d + 4.0))
+	if absf(lane) < 0.15 and absf(correction) < 0.03:
+		return axis
+	return clampf(axis - correction * 0.9 - clampf(lane * 0.55, -0.6, 0.6), -1.0, 1.0)
+
+
+## Hinweise bleiben nicht über Runden stehen: Nach MESSAGE_SECONDS blendet die Zeile
+## aus, bis ein neuer Text kommt (Gerätefund 19.11.: Rettungstext stand dauerhaft im Bild).
+func _fade_stale_message(delta: float) -> void:
+	if message.text != _message_seen:
+		_message_seen = message.text
+		_message_age = 0.0
+		message.modulate.a = 1.0
+		return
+	_message_age += delta
+	if _message_age > MESSAGE_SECONDS:
+		message.modulate.a = move_toward(message.modulate.a, 0.0, delta * 2.0)
+
+
+## Announcements, Kiri's call and the swing hit. Rivals get the same rules.
+func _update_passages(delta: float) -> void:
+	_passage_hit_cooldown = maxf(0.0, _passage_hit_cooldown - delta)
+	var local: float = fposmod(previous_road_distance, track_length)
+	var lap: int = int(distance / maxf(track_length, 1.0))
+	# Only the next spoken Strecken-2.0 element is announced, so a jump hint is never
+	# overwritten by the curve or hill right behind it.
+	var thrill: Dictionary = THRILLS.next_announced(world, local)
+	if not thrill.is_empty():
+		var thrill_key: String = "%s:%d" % [str(thrill.id), lap]
+		var ahead: float = float(thrill.start) - local
+		var lead: float = maxf(70.0, absf(speed) * 3.0)
+		if ahead < lead and not passage_announced.has(thrill_key):
+			passage_announced[thrill_key] = true
+			message.text = THRILLS.approach_text(thrill)
+	for entry in PASSAGES.of(world):
+		var key: String = "%s:%d" % [str(entry.id), lap]
+		var before: float = float(entry.zone_start) - local
+		var announce_at: float = maxf(70.0, absf(speed) * PASSAGES.ANNOUNCE_SECONDS)
+		if before > 0.0 and before < announce_at and not passage_announced.has(key):
+			passage_announced[key] = true
+			message.text = str(entry.approach_text)
+		if str(entry.kind) not in ["swing", "gate"]:
+			continue
+		var state: Dictionary = PASSAGES.swing_state(entry, elapsed)
+		var phase: String = str(state.phase)
+		if phase == "warn" and str(_passage_last_phase.get(entry.id, "")) != "warn":
+			if absf(float(entry.plane) - local) < 160.0:
+				_sound_effect(str(entry.get("cue", "monkey_call")))
+				if before < 0.0 and local < float(entry.plane):
+					message.text = str(entry.get("warn_text", "Uh-uh-AAH! Kiri holt Schwung. Kurz warten!"))
+		if phase == "open" and str(_passage_last_phase.get(entry.id, "")) == "swing":
+			# The waiting child learns that green means "go" (the old warning stayed on screen).
+			if before < 0.0 and local < float(entry.plane):
+				message.text = str(entry.get("go_text", "Grün! Jetzt vorbei."))
+		_passage_last_phase[entry.id] = phase
+		if (
+			PASSAGES.blocker_hits(world, entry, previous_road_distance, lane, elapsed, absf(speed))
+			and _passage_hit_cooldown <= 0.0 and shield_time <= 0.0 and not open_edge_fall
+		):
+			_passage_hit_cooldown = 1.6
+			passage_hits += 1
+			if str(entry.get("effect", "bump")) == "reset":
+				# Into the lava pulse: the Lumo cloud lifts the kart back before the stream.
+				passage_fall_respawn = float(entry.respawn)
+				open_edge_fall = true
+				message.text = str(entry.get("hit_text", "Zu heiß! Die Lumo-Wolke holt dich zurück."))
+			else:
+				_spin_player(0.6)
+				speed = minf(speed, 3.0)
+				physical_velocity = physical_velocity.limit_length(3.0)
+				message.text = str(entry.get("hit_text", "Kiri hat dich angestupst! Bei Rot kurz warten."))
+			_sound_effect("collision")
+		for i in range(opponents.size()):
+			var rival_lane: float = opponent_lanes[i] if i < opponent_lanes.size() else 0.0
+			if PASSAGES.blocker_hits(
+				world, entry, opponent_distances[i], rival_lane, elapsed, absf(opponents[i].motion_speed)
+			):
+				opponent_stuns[i] = maxf(opponent_stuns[i], 0.8)
+
+
+func _manual_gas_active() -> bool:
+	return gas_held or Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP)
+
+
+func _gas_active() -> bool:
+	return auto_gas or _manual_gas_active()
+
+
+func _collide_with_rail(road: Dictionary) -> void:
+	# The rail is a wall: stay on its inner face and slide along it.
+	var road_basis: Basis = road.basis
+	var side: float = signf(lane)
+	player.position -= road_basis.x * (lane - side * _wall_lateral_at(float(road.distance)))
+	var into_wall: float = physical_velocity.dot(road_basis.x) * side
+	if into_wall <= 0.0:
+		return
+	wall_contacts += 1
+	# Hook kart_fx: Funken, Schleifspur, Kratzgeräusch und Stoß am echten Berührungspunkt.
+	if is_instance_valid(drive_fx):
+		drive_fx.rail_contact(player, race_root.global_basis * (road_basis.x * side), into_wall, speed)
+	# Slide along the curb instead of bouncing off it and spinning out.
+	physical_velocity -= road_basis.x * side * into_wall * 1.08
+	# Entdecken: the rail guides like a soft cushion and costs only half the speed.
+	var rail_loss: float = 0.011 if difficulty == "gemuetlich" else 0.022
+	speed *= clampf(1.0 - into_wall * rail_loss, 0.90 if difficulty == "gemuetlich" else 0.80, 0.99)
+	var along: float = _heading(float(road.distance))
+	if absf(angle_difference(player_heading, along)) > PI / 2:
+		along += PI
+	player_heading = lerp_angle(player_heading, along, minf(1.0, 0.38 + into_wall * 0.05))
+	if wall_sound_timer <= 0.0 and into_wall > 2.0:
+		wall_sound_timer = 0.4
+		_sound_effect("collision")
+
+
+func _update_wrong_way(road: Dictionary, delta: float) -> void:
+	var against: bool = speed > 4.0 and physical_velocity.dot(road.forward) < -2.0
+	wrong_way_seconds = wrong_way_seconds + delta if against else 0.0
+	var now_wrong: bool = wrong_way_seconds > 1.5
+	if now_wrong and not wrong_way:
+		message.text = "Falsche Richtung! Dreh um."
+	elif wrong_way and not now_wrong:
+		message.text = "Richtig unterwegs. Weiter so!"
+	wrong_way = now_wrong
+
+
+func _opponent_place(index: int) -> int:
+	if index < 0 or index >= opponent_distances.size():
+		return 6
+	var progress: float = opponent_distances[index]
+	var place: int = 1
+	if distance > progress:
+		place += 1
+	for other in range(opponent_distances.size()):
+		if other != index and opponent_distances[other] > progress:
+			place += 1
+	return clampi(place, 1, 6)
+
+
+func _sync_rival_item_fx(index: int) -> void:
+	if index < 0 or index >= opponent_item_fx.size():
+		return
+	var fx = opponent_item_fx[index]
+	fx.set_item(opponent_items[index] if index < opponent_items.size() else "")
+	fx.set_shield(opponent_shield_times[index] if index < opponent_shield_times.size() else 0.0)
+	fx.set_pulse_warning(
+		opponent_pulse_warning_times[index] if index < opponent_pulse_warning_times.size() else 0.0,
+		RIVAL_PULSE_WARNING_SECONDS
+	)
+	fx.set_stunned(maxf(
+		opponent_stuns[index] if index < opponent_stuns.size() else 0.0,
+		opponent_spin_times[index] if index < opponent_spin_times.size() else 0.0
+	))
+
+
+func _update_rival_item_tactics(index: int, local_gap: Vector3, delta: float) -> void:
+	if index >= opponent_items.size() or index >= opponent_pulse_warning_times.size():
+		return
+	opponent_item_cooldowns[index] = maxf(0.0, opponent_item_cooldowns[index] - delta)
+	opponent_boost_times[index] = maxf(0.0, opponent_boost_times[index] - delta)
+	opponent_shield_times[index] = maxf(0.0, opponent_shield_times[index] - delta)
+
+	# AI pulse is fair and readable: warn first, then resolve against the player's
+	# *current* distance/shield. Moving out of range during the warning dodges it.
+	var warning_before: float = opponent_pulse_warning_times[index]
+	if warning_before > 0.0:
+		opponent_pulse_warning_times[index] = maxf(0.0, warning_before - delta)
+		if warning_before > 0.0 and opponent_pulse_warning_times[index] <= 0.0:
+			if index < opponent_item_fx.size():
+				opponent_item_fx[index].fire_pulse()
+			# The same telegraphed pulse hits every nearby unshielded racer,
+			# not a coordinated AI-only attack against the child.
+			for other in range(opponents.size()):
+				if other == index or opponent_shield_times[other] > 0.0:
+					continue
+				if opponents[index].position.distance_to(opponents[other].position) <= RIVAL_PULSE_RADIUS:
+					opponent_stuns[other] = maxf(opponent_stuns[other], 0.38)
+			if local_gap.length() <= RIVAL_PULSE_RADIUS:
+				if shield_time > 0.0:
+					message.text = "Sternenschild blockt den Rivalen-Impuls!"
+					_sound_effect("item")
+				else:
+					hit_timer = maxf(hit_timer, 0.38)
+					message.text = "Rivalen-Impuls trifft – kurz gebremst!"
+					_sound_effect("collision")
+		_sync_rival_item_fx(index)
+		return
+
+	if opponent_items[index].is_empty() and opponent_item_cooldowns[index] <= 0.0:
+		var local_distance: float = fposmod(opponent_distances[index], track_length)
+		for box_distance in item_box_distances:
+			var offset: float = (
+				fposmod(local_distance - box_distance + track_length * 0.5, track_length)
+				- track_length * 0.5
+			)
+			if (
+				absf(offset) < 1.4
+				and absf(opponents[index].motion_speed) >= RESONANCE.MIN_PICKUP_SPEED
+				and opponents[index].position.distance_to(
+					item_boxes[item_box_distances.find(box_distance)].position
+				) < 2.65
+			):
+				var rival_road: Dictionary = world.sample_road(
+					opponents[index].position, local_distance
+				)
+				var rival_score: Dictionary = RESONANCE.award(
+					absf(opponents[index].motion_speed), RIVAL_RACECRAFT.cruise_speed(
+						opponents[index].kart_style, CATALOG.entry(CATALOG.DIFFICULTIES, difficulty), index
+					),
+					float(rival_road.lateral) - item_box_laterals[item_box_distances.find(box_distance)],
+					float(opponents[index].get_meta("racecraft_drift_charge", 0.0)),
+					opponent_stuns[index] > 0.0
+				)
+				opponent_items[index] = str(rival_score.item)
+				opponent_item_cooldowns[index] = 1.8
+				break
+
+	if opponent_items[index].is_empty() and opponent_item_cooldowns[index] <= 0.0:
+		_rival_collect_catalog_box(index)
+	if opponent_items[index].is_empty():
+		_sync_rival_item_fx(index)
+		return
+
+	match opponent_items[index]:
+		"boost":
+			if _rival_can_boost(index):
+				opponent_boost_times[index] = 2.2
+				opponent_items[index] = ""
+		"pulse":
+			if _rival_target_near(index, RIVAL_PULSE_RADIUS + 1.5):
+				opponent_pulse_warning_times[index] = RIVAL_PULSE_WARNING_SECONDS
+				opponent_items[index] = ""
+				if local_gap.length() < 30.0:
+					message.text = "Rivale lädt Lichtimpuls – Abstand oder Schild!"
+					_sound_effect("item")
+		"shield":
+			if _rival_target_near(index, 7.0) or _rival_threatened(index):
+				opponent_shield_times[index] = 5.0
+				opponent_items[index] = ""
+		_:
+			_rival_use_catalog_item(index, local_gap)
+	_sync_rival_item_fx(index)
+
+
+func _rival_target_near(index: int, radius: float) -> bool:
+	var origin: Vector3 = opponents[index].position
+	if origin.distance_to(player.position) < radius:
+		return true
+	for other in range(opponents.size()):
+		if other == index:
+			continue
+		if origin.distance_to(opponents[other].position) < radius:
+			return true
+	return false
+
+
+func _update_rival_drift(index: int, road: Dictionary, pace: float, delta: float) -> bool:
+	var rival: LumoRaceKart = opponents[index]
+	var charge: float = float(rival.get_meta("racecraft_drift_charge", 0.0))
+	var at: float = float(road.distance)
+	var now_forward: Vector3 = world.forward(at)
+	var next_forward: Vector3 = world.forward(at + 3.0)
+	var turn_rate: float = absf(angle_difference(
+		atan2(now_forward.x, now_forward.z), atan2(next_forward.x, next_forward.z)
+	)) * pace / 3.0
+	var aligned: bool = absf(angle_difference(opponent_headings[index], _heading(at))) < 0.30
+	var controlled: bool = aligned and absf(float(road.lateral)) < 4.0 and opponent_stuns[index] <= 0.0
+	var drifting_now: bool = difficulty != "gemuetlich" and controlled and pace >= 10.0 and turn_rate > 0.09
+	if drifting_now:
+		charge = minf(2.2, charge + delta * POWERTRAIN.PACE_SCALE * clampf(turn_rate * 3.2, 0.0, 1.0))
+	else:
+		# Same time tiers as the player's held drift. Charge is earned only by
+		# a sustained controlled turn, and a collision cancels it completely.
+		if controlled and pace >= 8.0 and charge >= DRIFT_TIERS[0] and _rival_can_boost(index):
+			var tier: int = 1 if charge >= DRIFT_TIERS[1] else 0
+			opponent_boost_times[index] = maxf(
+				opponent_boost_times[index],
+				DRIFT_BOOST_SECONDS[tier] * float(_rival_part_boost(index).time)
+			)
+		charge = 0.0
+	rival.set_meta("racecraft_drift_charge", charge)
+	return drifting_now
+
+
+func _rival_traffic(index: int, road: Dictionary) -> PackedVector3Array:
+	var traffic := PackedVector3Array()
+	var origin: Vector3 = opponents[index].position
+	var basis: Basis = road.basis
+	for other in range(opponents.size()):
+		if other == index:
+			continue
+		var gap: Vector3 = opponents[other].position - origin
+		if gap.length_squared() < 10000.0 and absf(gap.dot(basis.y)) < 3.0:
+			traffic.append(Vector3(gap.dot(-basis.z), float(road.lateral) + gap.dot(basis.x), absf(opponents[other].motion_speed)))
+	var player_gap: Vector3 = player.position - origin
+	_traffic_player_entry = -1
+	if player_gap.length_squared() < 10000.0 and absf(player_gap.dot(basis.y)) < 3.0:
+		_traffic_player_entry = traffic.size()
+		traffic.append(Vector3(player_gap.dot(-basis.z), float(road.lateral) + player_gap.dot(basis.x), maxf(0.0, speed)))
+	_traffic_kart_entries = traffic.size()
+	for obstacle in world.action_obstacles:
+		var gap: Vector3 = obstacle - origin
+		if gap.length_squared() < 10000.0 and absf(gap.dot(basis.y)) < 3.0:
+			traffic.append(Vector3(gap.dot(-basis.z), float(road.lateral) + gap.dot(basis.x), 0.0))
+	return traffic
+
+
+func _rival_can_boost(index: int) -> bool:
+	var road: Dictionary = world.sample_road(opponents[index].position, fposmod(opponent_distances[index], track_length))
+	var road_distance: float = float(road.distance)
+	var rules: Dictionary = CATALOG.entry(CATALOG.DIFFICULTIES, difficulty)
+	var cruise: float = RIVAL_RACECRAFT.cruise_speed(opponents[index].kart_style, rules, index)
+	var precision_ahead: bool = false
+	for kicker in world.action.get("kickers", []):
+		if bool(kicker.get("precision_jump", false)):
+			var remaining: float = float(kicker.take_off) - road_distance
+			if remaining >= -5.0 and remaining < cruise * 3.2:
+				precision_ahead = true
+	var heading_error: float = angle_difference(opponent_headings[index], _heading(road_distance + 10.0))
+	return RIVAL_RACECRAFT.may_boost(
+		RIVAL_RACECRAFT.curvature(world, road_distance), heading_error,
+		float(road.lateral), _rival_traffic(index, road), cruise,
+		precision_ahead, opponent_stuns[index] > 0.0
+	)
+
+
+func _rival_profile() -> Dictionary:
+	# Entdecken / Abenteuer / Extrem. Speed still comes only from the
+	# catalog multipliers — never from the gap to the player.
+	match difficulty:
+		"gemuetlich":
+			return {
+				"look_ahead": 6.5,
+				"turn_rate": 1.08 * POWERTRAIN.PACE_SCALE,
+				"wobble": 1.15,
+				"wobble_hz": 0.55,
+				"mistake": 0.85,
+				"mistake_hz": 0.31,
+				"overtake": 11.0,
+				"lane_spread": 1.15,
+			}
+		"pro":
+			return {
+				"look_ahead": 18.0,
+				"turn_rate": 2.45 * POWERTRAIN.PACE_SCALE,
+				"wobble": 0.025,
+				"wobble_hz": 2.1,
+				"mistake": 0.0,
+				"mistake_hz": 1.0,
+				"overtake": 36.0,
+				"lane_spread": 1.55,
+			}
+		_:
+			return {
+				"look_ahead": 10.0,
+				"turn_rate": 1.55 * POWERTRAIN.PACE_SCALE,
+				"wobble": 0.32,
+				"wobble_hz": 0.35,
+				"mistake": 0.22,
+				"mistake_hz": 0.62,
+				"overtake": 20.0,
+				"lane_spread": 1.35,
+			}
+
+
+func _drive_opponents(delta: float) -> void:
+	var rules: Dictionary = CATALOG.entry(CATALOG.DIFFICULTIES, difficulty)
+	var profile: Dictionary = _rival_profile()
+	for i in range(opponents.size()):
+		var rival: LumoRaceKart = opponents[i]
+		if REFERENCE_RIVALS.guard_loop_entry(self, i, delta):
+			continue
+		if RIVAL_STUNTS.update_loop(self, i, delta):
+			continue
+		if REFERENCE_RIVALS.advance_spatial_flight(self, i, delta):
+			continue
+		if RIVAL_FLIGHT.update(self, i, delta):
+			continue
+		var sampled: Dictionary = world.sample_road(rival.position, fposmod(opponent_distances[i], track_length))
+		var reference_plan: Dictionary = REFERENCE_RIVALS.update_before_drive(self, i, delta, sampled)
+		var bend: float = RIVAL_RACECRAFT.curvature(world, float(sampled.distance))
+		var target_lane: float = -2.8 + float(i) * 1.35
+		target_lane += sin(elapsed * float(profile.wobble_hz) + float(i)) * float(profile.wobble)
+		if float(profile.mistake) > 0.0:
+			target_lane += sin(elapsed * float(profile.mistake_hz) + float(i) * 2.3) * float(profile.mistake)
+		# A small measured apex bias improves the line without cutting across
+		# the verge. Every driver keeps an individual risk/clearance preference.
+		if difficulty != "gemuetlich":
+			target_lane -= clampf(bend * 35.0, -1.0, 1.0) * float(RIVAL_RACECRAFT.style(i).line)
+		if difficulty != "gemuetlich" and opponent_items[i].is_empty():
+			# Earn the next resonance gate by actually driving through it. Traffic
+			# safety still wins over a pickup, and stunt lane choice is applied later.
+			for ring in range(item_box_distances.size()):
+				var ahead: float = fposmod(item_box_distances[ring] - float(sampled.distance), track_length)
+				if ahead > 1.0 and ahead < maxf(26.0, absf(rival.motion_speed) * 1.35):
+					target_lane = item_box_laterals[ring]
+					break
+		if opponent_items[i].is_empty():
+			# Sammelzonen: auch Rivalen fahren das nächste Zufallsprisma an.
+			var prism_lane: float = ITEM_ZONES.rival_lane(
+				catalog_box_distances, catalog_box_laterals, float(sampled.distance),
+				float(sampled.lateral), rival.motion_speed, track_length
+			)
+			if prism_lane < INF:
+				target_lane = prism_lane
+		# Strecken 2.0: brave rivals line up for a leap ramp, the others keep the safe line;
+		# traffic and rocks are still avoided by choose_lane below.
+		var thrill_lane: float = THRILLS.rival_lane(
+			world, float(sampled.distance), absf(rival.motion_speed), i
+		)
+		if thrill_lane < INF:
+			target_lane = thrill_lane
+		if is_instance_valid(windwerk_trials):
+			target_lane = windwerk_trials.rival_lane(opponent_distances[i], absf(rival.motion_speed), elapsed, i, target_lane)
+		target_lane = ROAD_SURFACES.rival_lane(world, float(sampled.distance), i, difficulty, target_lane)
+		var traffic: PackedVector3Array = _rival_traffic(i, sampled)
+		target_lane = RIVAL_RACECRAFT.choose_lane(
+			float(sampled.lateral), target_lane, traffic, float(profile.overtake) + 10.0, i
+		)
+		if is_instance_valid(item_ext):
+			target_lane += item_ext.rival_lane_bias(i)
+		# Entdecken: make room for the child coming from behind. All levels: a
+		# planned small mistake at some corners (runs wide or lifts off).
+		var courtesy: float = RIVAL_DRIVING.yield_lane(self, i, float(sampled.lateral), target_lane)
+		if courtesy < INF:
+			target_lane = courtesy
+		var slip: Dictionary = RIVAL_DRIVING.mistake(self, i, float(sampled.distance), delta)
+		if not slip.is_empty():
+			var edge: float = _wall_lateral_at(float(sampled.distance)) - 0.45
+			target_lane = clampf(target_lane + float(slip.lane), -edge, edge)
+		var local_gap: Vector3 = player.position - rival.position
+		_update_rival_item_tactics(i, local_gap, delta)
+		RIVAL_DRIVING.update_slipstream(self, i, delta)
+		target_lane = RIVAL_STUNTS.planned_loop_lane(self, i, float(sampled.distance), target_lane)
+		var passage_rule: Dictionary = PASSAGES.rival_control(
+			world, float(sampled.distance), absf(rival.motion_speed), elapsed, traffic, _traffic_player_entry,
+			float(sampled.lateral), _traffic_kart_entries
+		)
+		if float(passage_rule.lane) < INF:
+			target_lane = float(passage_rule.lane)
+		target_lane = THRILLS.rival_gap_guard(world, float(sampled.distance), target_lane, i)
+		var traffic_limit: float = RIVAL_RACECRAFT.traffic_speed(float(sampled.lateral), traffic, INF)
+		var look_ahead: float = float(profile.look_ahead)
+		if is_finite(float(reference_plan.lane)):
+			target_lane = float(reference_plan.lane)
+		if is_finite(float(reference_plan.look_ahead)):
+			look_ahead = float(reference_plan.look_ahead)
+		if absf(rival.motion_speed) < 4.0 and absf(target_lane - float(sampled.lateral)) > 0.6:
+			look_ahead = 1.5
+			if traffic_limit < 0.1 and float(passage_rule.lane) == INF and float(passage_rule.speed) > 0.0:
+				look_ahead = 0.0  # Steer laterally out of the blocked lane before moving forward.
+		var aim: Vector3 = world.position_at(float(sampled.distance) + look_ahead, target_lane)
+		var desired_heading: float = atan2(-(aim.x - rival.position.x), -(aim.z - rival.position.z))
+		var angle: float = angle_difference(opponent_headings[i], desired_heading)
+		var turn_cap: float = float(profile.turn_rate) * delta
+		if is_instance_valid(item_ext):
+			turn_cap *= item_ext.turn_factor(i)
+		opponent_headings[i] += clampf(angle, -turn_cap, turn_cap)
+		# Same fleet performance figures as the human kart, without tuning or
+		# a player-gap multiplier. Strong drivers brake for actual upcoming bends.
+		var target_speed: float = RIVAL_RACECRAFT.cruise_speed(rival.kart_style, rules, i)
+		if opponent_boost_times[i] > 0.0:
+			# Leistungsteile der Rivalen (Turbo) wirken wie beim Kind; ohne Teile genau 1,32.
+			target_speed *= 1.0 + 0.32 * float(_rival_part_boost(i).power)
+		# Read the road ahead: brake in time for every corner, not at its entry.
+		target_speed = minf(
+			target_speed,
+			RIVAL_DRIVING.approach_speed(world, float(sampled.distance), difficulty, rival.kart_style, i)
+		)
+		if not slip.is_empty():
+			target_speed *= float(slip.speed)
+		if courtesy < INF:
+			target_speed *= 0.97
+		target_speed *= clampf(1.0 - absf(angle) * 0.33, 0.58, 1.0)
+		# Die Rampenplanung beschleunigt vom zuletzt GEPLANTEN Tempo aus, nicht vom
+		# gefahrenen: Gummiband/Nordlicht wirken unten genau einmal je Takt. Vorher
+		# wurden sie vor einer Rampe Takt für Takt aufmultipliziert (Sonnenhafen:
+		# 45 -> 273 m/s, Rivale flog rund 1.000 m weit).
+		target_speed = RIVAL_RAMP_PLAN.target_speed(
+			world, float(sampled.distance), rival.kart_style, float(rules.speed),
+			float(rival.get_meta(&"racecraft_planned_speed", absf(rival.motion_speed))),
+			target_speed, opponent_boost_times[i] > 0.0, delta, i, difficulty
+		)
+		if is_finite(float(reference_plan.speed)):
+			target_speed = float(reference_plan.speed)
+		target_speed = minf(target_speed, traffic_limit)
+		rival.set_meta(&"racecraft_planned_speed", target_speed)
+		opponent_stuns[i] = maxf(0, opponent_stuns[i] - delta)
+		_sync_rival_item_fx(i)
+		if opponent_stuns[i] > 0:
+			target_speed *= 0.3
+		if is_instance_valid(windwerk_trials):
+			target_speed *= windwerk_trials.speed_factor(i, elapsed)
+		target_speed *= clampf(float(rival.get_meta("roadside_speed_factor", 1.0)), 0.0, 1.0)
+		var rival_gameplay: float = _rival_gameplay_factor(i)
+		target_speed *= minf(1.0, rival_gameplay) if REFERENCE_RULES.speed_factor(world, float(sampled.distance)) > 1.00001 else rival_gameplay
+		var rival_drifting: bool = _update_rival_drift(i, sampled, target_speed, delta)
+		var forward := Vector3(-sin(opponent_headings[i]), 0, -cos(opponent_headings[i]))
+		if opponent_stuns[i] <= 0.0:
+			target_speed = RIVAL_RACECRAFT.manoeuvre_speed(
+				float(sampled.lateral), target_lane, traffic, target_speed,
+				Vector2(forward.dot(-(sampled.basis as Basis).z), forward.dot((sampled.basis as Basis).x)), delta
+			)
+		if float(passage_rule.lane) < INF or float(passage_rule.speed) < INF or bool(passage_rule.smooth):
+			# Brake, wait and pull away again smoothly at a LUMO passage.
+			target_speed = minf(target_speed, float(passage_rule.speed))
+			target_speed = minf(target_speed, absf(rival.motion_speed) + 30.0 * delta)
+		var precision_factors: Dictionary = RIVAL_RACECRAFT.factors(rival.kart_style, i, difficulty)
+		var contact_state: Dictionary = rival.get_meta(&"surface_contact_velocity", {})
+		var has_contact_state: bool = int(contact_state.get("world", -1)) == world.get_instance_id() \
+			and elapsed - float(contact_state.get("time", -1.0)) <= delta * 2.1 \
+			and rival.position.distance_squared_to(contact_state.get("position", rival.position)) < 9.0
+		# Keep the drivetrain's scalar speed and the tyre-contact velocity apart,
+		# exactly as `speed` and `physical_velocity` are kept for the player.
+		# Feeding the grip-filtered vector back into the acceleration envelope
+		# every tick multiplied acceleration by the grip response again: a rival
+		# leaving the shark waiting line could only reach 13--16 m/s at the lip.
+		var drive_speed_before: float = float(contact_state.get("drive_speed", absf(rival.motion_speed))) if has_contact_state else absf(rival.motion_speed)
+		var precision_limit: float = STUNT.SPEED_ZONE.speed_limit(world, float(sampled.distance), precision_factors)
+		if is_finite(precision_limit):
+			var limited_target: float = minf(target_speed, precision_limit)
+			var braking_now: bool = drive_speed_before > limited_target
+			target_speed = move_toward(drive_speed_before, limited_target, POWERTRAIN.acceleration(precision_factors, braking_now) * delta)
+		# Speed follows the kart's own drivetrain (no instant jumps); the brake
+		# lights show where a rival brakes.
+		var paced: Vector2 = RIVAL_DRIVING.envelope(
+			drive_speed_before, target_speed, precision_factors, delta
+		)
+		target_speed = paced.x
+		var drive_speed_after: float = paced.x
+		rival.set_braking(paced.y)
+		var drive_velocity: Vector3 = world.surface_velocity(sampled, forward, target_speed)
+		var surface_grip: float = ROAD_SURFACES.get_surface_grip(world, float(sampled.distance), float(sampled.lateral), i)
+		if is_instance_valid(reference_runtime):
+			surface_grip *= REFERENCE_RULES.water_grip(world, float(sampled.distance), float(sampled.lateral), elapsed)
+		var grip: float = POWERTRAIN.grip_rate(precision_factors, rival_drifting)
+		if is_instance_valid(item_ext):
+			grip *= item_ext.grip_factor(i)
+		var prior_velocity: Vector3 = world.surface_velocity(sampled, -rival.basis.z, absf(rival.motion_speed))
+		if has_contact_state:
+			prior_velocity = contact_state.velocity
+		# The AI keeps its actual lateral inertia on ice and wet asphalt. The
+		# same rate and exponential integrator also govern the human vehicle.
+		drive_velocity = ROAD_SURFACES.blend_velocity(prior_velocity, drive_velocity, grip, surface_grip, delta)
+		target_speed = drive_velocity.length()
+		var rival_before: Vector3 = rival.position
+		rival.position += drive_velocity * delta
+		RIVAL_RACECRAFT.apply_contact_push(rival, delta)
+		if is_instance_valid(reference_runtime):
+			var contact: Dictionary = world.resolve_tunnel_motion(rival_before, rival.position, float(sampled.distance))
+			rival.position = contact.position
+			if bool(contact.collided):
+				drive_velocity = drive_velocity.slide(contact.normal)
+				target_speed *= 0.82
+				drive_speed_after *= 0.82
+		var next: Dictionary = world.sample_road(rival.position, float(sampled.distance))
+		# Store the same authoritative 3D contact coordinate that the next tick
+		# will use. Subtracting a freshly reprojected 'sampled' value instead of
+		# the last stored coordinate accumulated ramp/bank projection errors.
+		var travel: float = fposmod(float(next.distance) - fposmod(opponent_distances[i], track_length) + track_length * 0.5, track_length) - track_length * 0.5
+		if absf(travel) <= maxf(3.0, drive_velocity.length() * delta * 2.5):
+			opponent_distances[i] += travel
+		else:
+			travel = 0.0
+		opponent_lanes[i] = float(next.lateral)
+		if RIVAL_STUNTS.cross_reference_entry(self, i, rival_before, delta, target_speed, travel):
+			continue
+		if REFERENCE_RIVALS.prepare_spatial_launch(self, i, reference_plan.kicker, delta):
+			continue
+		if RIVAL_FLIGHT.try_launch(self, i, sampled, next, target_speed):
+			continue
+		if is_instance_valid(reference_runtime) and world.in_gap(float(next.distance)):
+			# A reference gap has no invisible road for computer drivers. If an
+			# approach misses its real launch plane, apply the same explicit miss
+			# consequence instead of snapping the wheels to the absent base deck.
+			var missed_jump: Dictionary = REFERENCE_RULES.data(world).precision_jump
+			if float(next.distance) > float(missed_jump.gap_start) and float(next.distance) < float(missed_jump.gap_end):
+				REFERENCE_RIVALS._rescue(self, i, missed_jump, PRECISION.LANDING_SHORT)
+				continue
+		if THRILLS.lane_gap(world, float(next.distance), float(next.lateral)):
+			# Rolled into a leap gap without take-off: the cloud carries it past the gap.
+			RIVAL_FLIGHT.rescue_to(self, i, float(next.distance))
+			continue
+		var rival_lateral: float = float(next.lateral)
+		if absf(rival_lateral) > _wall_lateral_at(float(next.distance)) and absf(rival_lateral) <= _road_width_at(float(next.distance)) * 0.5 + 1:
+			# Rivals respect the same rail wall as the player.
+			var rail_side: float = signf(rival_lateral)
+			var overlap: float = rival_lateral - rail_side * _wall_lateral_at(float(next.distance))
+			rival.position -= (next.basis as Basis).x * overlap
+			# Hook kart_fx: auch Rivalen sprühen Funken, wenn sie an der Planke entlangschrammen.
+			if is_instance_valid(drive_fx) and absf(overlap) > 0.01:
+				drive_fx.rail_contact(rival, race_root.global_basis * ((next.basis as Basis).x * rail_side), absf(overlap) / maxf(delta, 0.001), target_speed)
+			opponent_lanes[i] = rail_side * _wall_lateral_at(float(next.distance))
+		rival.position.y = (
+			float(next.height)
+			+ 0.035
+			+ world.ramp_height(float(next.distance))
+			+ world.alternate_route_height(float(next.distance), rival_lateral)
+		)
+		if absf(float(next.lateral)) > _road_width_at(float(next.distance)) * 0.5 + 1:
+			# Steer back onto the asphalt. Never teleport with reset_transform.
+			var overflow: float = absf(float(next.lateral)) - (_road_width_at(float(next.distance)) * 0.5 + 0.85)
+			var recover: float = minf(overflow, maxf(target_speed, 8.0) * delta * 1.15)
+			rival.position -= (next.basis as Basis).x * signf(float(next.lateral)) * recover
+			opponent_lanes[i] = float(next.lateral) - signf(float(next.lateral)) * recover
+			opponent_headings[i] = lerp_angle(
+				opponent_headings[i], _heading(opponent_distances[i]), minf(1.0, 2.6 * delta)
+			)
+			var recovered: Dictionary = world.sample_road(rival.position, float(next.distance))
+			rival.position.y = (
+				float(recovered.height)
+				+ 0.035
+				+ world.ramp_height(float(recovered.distance))
+				+ world.alternate_route_height(float(recovered.distance), float(recovered.lateral))
+			)
+			var rec_forward := Vector3(-sin(opponent_headings[i]), 0, -cos(opponent_headings[i]))
+			var rec_normal: Vector3 = (recovered.basis as Basis).y
+			var rec_right: Vector3 = rec_forward.cross(rec_normal).normalized()
+			if rec_right.length() > 0.001:
+				rival.basis = Basis(rec_right, rec_normal, -rec_normal.cross(rec_right)).orthonormalized()
+		else:
+			var normal: Vector3 = (next.basis as Basis).y
+			var right: Vector3 = forward.cross(normal).normalized()
+			var rival_basis: Basis = Basis(right, normal, -normal.cross(right)).orthonormalized()
+			var route_pitch: float = world.ramp_pitch(float(next.distance))
+			if absf(route_pitch) < 0.001:
+				route_pitch = world.alternate_route_pitch(float(next.distance), rival_lateral)
+			if absf(route_pitch) > 0.001:
+				rival_basis = rival_basis.rotated(right, route_pitch).orthonormalized()
+			rival.basis = rival_basis
+		rival.set_motion(
+			target_speed,
+			clampf(-angle, -1, 1),
+			opponent_boost_times[i] > 0.0,
+			rival_drifting
+		)
+		rival.set_meta(&"surface_contact_velocity", {"world": world.get_instance_id(),
+			"time": elapsed, "velocity": drive_velocity, "drive_speed": drive_speed_after,
+			"position": rival.position})
+
+
+func _reset_kart() -> void:
+	loop_state.active = false
+	precision_kicker = {}
+	spatial_flight = {}
+	if menu_active or not is_instance_valid(player) or finished:
+		return
+	var fell_from_edge: bool = (
+		open_edge_fall or (
+			mode != "arena" and world.open_edge_side(previous_road_distance) != 0.0
+			and absf(lane) > _road_width_at(previous_road_distance) * 0.5
+		)
+	)
+	open_edge_fall = false
+	var passage_reset: float = -1.0
+	if mode != "arena":
+		passage_reset = PASSAGES.respawn_for(world, previous_road_distance)
+		if passage_fall_respawn >= 0.0:
+			passage_reset = passage_fall_respawn
+			# The kart drifted while falling: count from the passage, not from where it fell.
+			distance = distance - fposmod(distance, track_length) + passage_reset + 6.0
+			previous_road_distance = passage_reset
+	passage_fall_respawn = -1.0
+	if mode == "arena":
+		player.position = Vector3(0, 0.035, 28)
+		player_heading = 0
+	else:
+		var checkpoint_floor: float = float(checkpoint_index) * track_length / 8.0
+		var checkpoint_ceiling: float = (checkpoint_index + 1) * track_length / 8.0 - 1.0
+		var candidate: float = maxf(checkpoint_floor, distance - 6.0)
+		distance = world.safe_respawn_distance(candidate, checkpoint_floor, checkpoint_ceiling)
+		lane = 0
+		player.transform = world.reset_transform(distance)
+		player_heading = _heading(distance)
+		previous_road_distance = fposmod(distance, track_length)
+	speed = 0
+	physical_velocity = Vector3.ZERO
+	offroad_seconds = 0
+	airborne = false
+	air_trick = {}
+	vertical_speed = 0.0
+	air_time = 0.0
+	reset_count += 1
+	ghost_valid = false
+	message.text = "Wieder sicher auf der Strecke. Du schaffst das!"
+	if fell_from_edge:
+		# Faire Rettung nach einem Sturz von der offenen Kante: etwas Schwung und kurzer Schutz.
+		action_edge_falls += 1
+		speed = 6.0
+		physical_velocity = Vector3(-sin(player_heading), 0, -cos(player_heading)) * speed
+		shield_time = maxf(shield_time, 2.0)
+		message.text = "Die Lumo-Wolke hat dich aufgefangen. Weiter geht’s!"
+	if mode != "arena" and passage_reset >= 0.0:
+		# LUMO-Passage: calmly back on the level plaza, centred, standing, aligned.
+		speed = 0.0
+		physical_velocity = Vector3.ZERO
+		shield_time = maxf(shield_time, 1.5)
+		if fell_from_edge:
+			passage_falls += 1
+		message.text = "Die Lumo-Wolke bringt dich zurück. Ausrichten und langsam hinüber!"
+		_sound_effect("whoosh")
+
+
+func _update_ghost() -> void:
+	if not is_instance_valid(ghost):
+		return
+	var frame: Dictionary = records.sample(elapsed)
+	ghost.visible = not frame.is_empty()
+	if not frame.is_empty():
+		ghost.position = frame.position
+		ghost.rotation = frame.rotation
+		ghost.set_motion(float(frame.speed), float(frame.steer), false, false)
+
+
+func _update_hud() -> void:
+	var place: int = _place()
+	var display_speed: int = 0 if finished else int(speed * 3.6)
+	if mode == "arena":
+		var left := ceili(maxf(0, arena_time_limit() - elapsed))
+		hud.text = "%s    %02d:%02d    ◆ %d    PLATZ %d / 6" % ["TREFFERJAGD" if is_instance_valid(battle) else "KRISTALL-ARENA", left / 60, left % 60, arena_scores, place]
+	elif mode == "training":
+		hud.text = "FREIES TRAINING    %d km/h    ★ %d    PAUSE → BEENDEN" % [display_speed, collected.size()]
+	elif mode == "time_trial":
+		hud.text = "ZEITFAHREN    RUNDE %d / %d    %.2f s    %d km/h" % [mini(TOTAL_LAPS, int(distance / track_length) + 1), TOTAL_LAPS, elapsed, display_speed]
+	else:
+		hud.text = "RUNDE %d / %d    PLATZ %d / 6    %d km/h    ★ %d" % [mini(TOTAL_LAPS, int(distance / track_length) + 1), TOTAL_LAPS, place, display_speed, collected.size()]
+	var enabled: bool = racing and not paused and not finished
+	boost_button.text = "SPEED\n◆ %d" % boosts
+	boost_button.disabled = boosts == 0 or not enabled
+	var drift_state: String = RACE_RULES.drift_label(drift_charge)
+	if airborne and air_trick.is_empty():
+		drift_state = "TRICK!"
+	drift_button.text = "DRIFT\n" + drift_state
+	drift_button.disabled = not enabled
+	if item.is_empty() or item in ["shield", "pulse", "boost"]:
+		item_button.text = {"": "TAKTIK\n◇", "shield": "SCHILD\n◎", "pulse": "IMPULS\n✧", "boost": "SCHUB\n➜"}.get(item, "TAKTIK")
+	else:
+		item_button.text = ITEM_CATALOG.label(item)
+	if is_instance_valid(battle) and not item.is_empty():
+		item_button.text = "RAKETE\nFEUERN" if item == ROCKET_ID else "METEOR\nZIELKREIS"
+	if item_charges > 1:
+		item_button.text += " ×%d" % item_charges
+	item_button.item_kind = item
+	item_button.disabled = item.is_empty() or not enabled
+	joystick.set_enabled(enabled)
+	var grid_rev := countdown > 0.0 and preview_left <= 0.0 and not paused and not finished
+	gas_button.disabled = not (enabled or grid_rev)
+	brake_button.disabled = not enabled
+	RACE_HUD.push(self, place, display_speed)
+	_update_jump_hint(enabled)
+
+
+## Speed hint on the run-up to a precision jump (prediction only, no assist).
+func _update_jump_hint(enabled: bool) -> void:
+	if not is_instance_valid(jump_hint):
+		return
+	var kicker: Dictionary = {}
+	if enabled and mode != "arena" and is_instance_valid(world) and not airborne and not loop_state.active:
+		var d: float = fposmod(previous_road_distance, track_length)
+		for candidate in world.action.get("kickers", []):
+			if not bool(candidate.get("precision_jump", false)):
+				continue
+			if d >= float(candidate.start) - JUMP_HINT_LEAD_M and d < float(candidate.take_off):
+				kicker = candidate
+	if kicker.is_empty():
+		jump_hint.hide_hint()
+	else:
+		if bool(kicker.get("spatial_jump", false)):
+			jump_hint.show_prediction(REFERENCE_RULES.jump_prediction(world, kicker, player.position, physical_velocity), kicker)
+		else:
+			jump_hint.show_for(speed, kicker)
+
+
+func arena_time_limit() -> float:
+	return ARENA_BATTLE.SECONDS if is_instance_valid(battle) else 90.0
+
+
+func _place() -> int:
+	var place: int = 1
+	if mode == "arena":
+		for score in opponent_scores:
+			if score > arena_scores:
+				place += 1
+	else:
+		for i in range(opponents.size()):
+			if opponent_distances[i] > distance:
+				place += 1
+	return place
+
+
+func _track_events() -> void:
+	for obstacle in world.action_obstacles:
+		var separation: Vector3 = player.position - obstacle
+		if absf(separation.y) > 1.8:
+			continue
+		separation.y = 0.0
+		if separation.length() < 0.9 and hit_timer <= 0.0 and shield_time <= 0.0:
+			hit_timer = 0.15
+			speed *= 0.88
+			message.text = (
+				"Hindernis! Weiche zur freien Spur aus."
+				if ADVENTURE_DRAMA.has(track_id) and track_id != "sonnenhafen"
+				else "Hütchen! Lenke durch die freie Mitte."
+			)
+			_sound_effect("collision")
+	for i in range(opponents.size()):
+		var away: Vector3 = player.position - opponents[i].position
+		# Stacked spiral decks and a kart overhead in the loop are separate
+		# physical spaces. Resolve only actual nearby vehicle volumes.
+		var player_centre: Vector3 = player.position + player.basis.y * 0.70
+		var rival_centre: Vector3 = opponents[i].position + opponents[i].basis.y * 0.70
+		if player_centre.distance_squared_to(rival_centre) > 1.65 * 1.65:
+			continue
+		away.y = 0
+		if rival_contact_timer <= 0 and away.length() < 1.45:
+			rival_contact_timer = 0.6
+			_sound_effect("collision")
+			# Kart-to-kart contact pushes both karts apart through their velocity
+			# (no positional jump); kart_fx adds the bump, sparks when they rub at speed.
+			var rival_heading: float = opponent_headings[i] if i < opponent_headings.size() else player_heading
+			var rival_velocity := Vector3(-sin(rival_heading), 0, -cos(rival_heading)) * absf(opponents[i].motion_speed)
+			var relative: Vector3 = physical_velocity - rival_velocity
+			relative.y = 0.0
+			var rubbing: bool = minf(absf(speed), absf(opponents[i].motion_speed)) > 8.0
+			var closing: float = maxf(relative.length(), 3.5 if rubbing else 0.0)
+			var apart: Vector3 = away.normalized() if away.length() > 0.01 else (player.basis.x as Vector3)
+			if is_instance_valid(drive_fx):
+				drive_fx.kart_contact(player, opponents[i], race_root.global_basis * apart, closing)
+			if shield_time <= 0:
+				hit_timer = maxf(hit_timer, 0.25)
+				var push: Vector3 = apart * CONTACT_IMPULSE
+				if not PASSAGES.zone_at(world, previous_road_distance).is_empty():
+					# Waiting zone / deck: a rival never shoves the child sideways into danger.
+					var along: Vector3 = world.forward(previous_road_distance)
+					push = along * minf(0.0, push.dot(along))
+				physical_velocity += push
+			opponents[i].set_meta(&"contact_push", -apart * CONTACT_IMPULSE * 0.8)
+	var lap: int = int(distance / track_length)
+	for i in range(gems.size()):
+		var key: int = _gem_key(lap, i)
+		if not collected.has(key) and player.position.distance_to(gems[i].position) < _gem_pickup_radius():
+			collected[key] = true
+			if magnet_time > 0.0 and is_instance_valid(item_status_fx):
+				item_status_fx.pull_star(gems[i] as MeshInstance3D)
+			if collected.size() % 3 == 0:
+				boosts = mini(3, boosts + 1)
+			# Gem collection rewards the existing boost charges, never random weapons.
+			# All tactical items come from a measured resonance-ring crossing.
+	for i in range(item_boxes.size()):
+		var item_key: int = lap * item_boxes.size() + i
+		if (
+			not item_box_collected.has(item_key)
+			and item.is_empty() and speed >= RESONANCE.MIN_PICKUP_SPEED
+			and not airborne
+			and player.position.distance_to(item_boxes[i].position) < 2.65
+		):
+			# Every lap offers the same rings. No ranking, RNG or unknown loot.
+			var reference_speed: float = POWERTRAIN.top_speed(
+				kart_factors, float(CATALOG.entry(CATALOG.DIFFICULTIES, difficulty).speed)
+			)
+			var reward: Dictionary = RESONANCE.award(
+				speed, reference_speed, lane - item_box_laterals[i],
+				drift_charge, hit_timer > 0.0
+			)
+			item_box_collected[item_key] = true
+			item_boxes[i].visible = false
+			item = str(reward.item)
+			if is_instance_valid(drive_feedback):
+				drive_feedback.collect_item(item_boxes[i].global_position, item)
+			message.text = "Resonanz %d%%: %s!" % [
+				roundi(float(reward.score) * 100.0),
+				"Impuls" if item == "pulse" else "Schild" if item == "shield" else "Schub"
+			]
+			_sound_effect("item")
+	_collect_catalog_boxes(lap)
+	for fraction in ADVENTURE_DRAMA.turbo_fractions(track_id):
+		var pad_at: float = _clear_at(float(fraction) * track_length)
+		if absf(fposmod(distance, track_length) - pad_at - 1.1) < 1.2 and absf(lane) < 2.1:
+			_trigger_once("pad_%d" % int(float(fraction) * 1000.0), "boost_pad")
+			boost_time = maxf(boost_time, _boost_for(1.0))
+
+
+func _use_item() -> void:
+	if item_roulette_time > 0.0 and not item.is_empty() and racing and not paused and not finished:
+		# Tipp während der Ziehung: Ergebnis sofort zeigen, aber nichts benutzen.
+		_finish_item_roulette(true)
+		return
+	if item.is_empty() or not racing or paused or finished or item_roulette_time > 0.0:
+		return
+	if is_instance_valid(battle):
+		battle.fire(self, 0, item)
+		return
+	if item == ROCKET_ID:
+		if rocket_phase != "armed":
+			_arm_rockets()
+		else:
+			_fire_player_rockets()
+		return
+	_sound_effect("item")
+	if item not in ["boost", "shield", "pulse"]:
+		_use_catalog_item()
+		return
+	match item:
+		"boost":
+			boost_time = maxf(boost_time, _boost_for(3.0))
+			camera_punch = maxf(camera_punch, 0.30)
+			message.text = "Rückenwind!"
+			# Vorher nur der allgemeine Item-Ton: jetzt Schub-Funken und Turbo-Klang.
+			_fx("boost_pad", player.global_position + Vector3.UP * 0.6)
+		"shield":
+			shield_time = 6.0
+			camera_punch = maxf(camera_punch, 0.0 if reduced_motion else 0.14)
+			message.text = "Sternenschild: sechs Sekunden geschützt."
+			_sound_effect("shield_up")
+			_fx("shield_up", player.global_position + Vector3.UP * 0.6)
+			_mark_item_hint_seen("shield")
+		"pulse":
+			pulse_age = 0
+			camera_punch = maxf(camera_punch, 0.36)
+			pulse_visual.position = player.position + Vector3.UP * 0.15
+			for i in range(opponents.size()):
+				if (
+					player.position.distance_to(opponents[i].position) < 13
+					and opponent_shield_times[i] <= 0.0
+				):
+					opponent_stuns[i] = 2.3
+			message.text = "Lichtimpuls: Rivalen in deiner Nähe werden kurz langsamer."
+	item = ""
+	item_charges = 0
+	_sync_player_rocket_phase()
+
+
+func _update_arena(delta: float) -> void:
+	if is_instance_valid(battle):
+		battle.tick(self, delta)
+		return
+	for i in range(gems.size()):
+		arena_pickup_timers[i] = maxf(0, arena_pickup_timers[i] - delta)
+		gems[i].visible = arena_pickup_timers[i] <= 0
+		if gems[i].visible and player.position.distance_to(gems[i].position) < 1.85:
+			arena_scores += 1
+			arena_pickup_timers[i] = 8.0
+			if arena_scores % 3 == 0:
+				boosts = mini(3, boosts + 1)
+			if arena_scores % 2 == 0 and item.is_empty():
+				# Arena rewards now follow actual gems secured, not a roulette.
+				item = ["boost", "shield", "pulse"][(arena_scores / 2 - 1) % 3]
+	var rules: Dictionary = CATALOG.entry(CATALOG.DIFFICULTIES, difficulty)
+	for i in range(opponents.size()):
+		var rival: LumoRaceKart = opponents[i]
+		var target_index: int = opponent_targets[i]
+		if arena_pickup_timers[target_index] > 0:
+			var closest: float = INF
+			for candidate in range(gems.size()):
+				var d: float = rival.position.distance_squared_to(gems[candidate].position)
+				if arena_pickup_timers[candidate] <= 0 and d < closest:
+					closest = d
+					target_index = candidate
+			opponent_targets[i] = target_index
+		var target_position: Vector3 = gems[target_index].position
+		var delta_position: Vector3 = target_position - rival.position
+		var desired: float = atan2(-delta_position.x, -delta_position.z)
+		opponent_headings[i] = rotate_toward(opponent_headings[i], desired, delta * 1.9)
+		opponent_stuns[i] = maxf(0, opponent_stuns[i] - delta)
+		var rival_speed: float = (9.5 + i * 0.3) * float(rules.rival) * (0.3 if opponent_stuns[i] > 0 else 1.0)
+		var forward := Vector3(-sin(opponent_headings[i]), 0, -cos(opponent_headings[i]))
+		rival.position += forward * rival_speed * delta
+		rival.position.y = 0.035
+		for obstacle in arena.obstacles:
+			var away: Vector3 = rival.position - obstacle
+			away.y = 0
+			if away.length() < 3.0:
+				rival.position = obstacle + away.normalized() * 3.05 + Vector3.UP * 0.035
+				opponent_headings[i] += delta * 2.5
+		if Vector2(rival.position.x, rival.position.z).length() > ARENA.RADIUS - 1:
+			rival.position = Vector3(rival.position.x, 0, rival.position.z).normalized() * (ARENA.RADIUS - 1) + Vector3.UP * 0.035
+		rival.rotation.y = opponent_headings[i]
+		rival.set_motion(rival_speed, 0, false, false)
+		if arena_pickup_timers[target_index] <= 0 and rival.position.distance_to(target_position) < 1.9:
+			opponent_scores[i] += 1
+			arena_pickup_timers[target_index] = 8.0
+		var away_from_player: Vector3 = player.position - rival.position
+		away_from_player.y = 0
+		if away_from_player.length() < 1.5 and rival_contact_timer <= 0:
+			rival_contact_timer = 0.6
+			_sound_effect("collision")
+			if shield_time <= 0:
+				hit_timer = 0.4
+				player.position += away_from_player.normalized() * 0.25
+
+
+func _update_checkpoints() -> void:
+	if not loop_state.active and absf(lane) > _road_width_at(distance) * 0.5 + 0.8:
+		return
+	var spacing: float = track_length / 8.0
+	var target: float = (checkpoint_index + 1) * spacing
+	# Ordered gates only advance when crossed locally, preventing shortcut laps.
+	if distance >= target and distance < target + maxf(4.0, speed * 0.3):
+		checkpoint_index += 1
+		if checkpoint_index % 8 == 0:
+			if lap_started_at >= 0.0:
+				lap_times.append(elapsed - lap_started_at)
+			lap_started_at = elapsed
+			message.text = "Runde geschafft! Weiter so." if mode == "training" else "Letzte Runde!"
+
+
+func _update_vehicles(_delta: float) -> void:
+	if not is_instance_valid(player):
+		return
+	var enabled: bool = racing and not paused and not finished
+	player.set_motion(speed if enabled else 0, steering, boost_time > 0 and enabled, drifting and enabled)
+	var spark_tier := 0
+	if drifting and enabled:
+		if drift_charge >= DRIFT_TIERS[1]:
+			spark_tier = 2
+		elif drift_charge >= DRIFT_TIERS[0]:
+			spark_tier = 1
+	player.set_drift_spark_tier(spark_tier)
+	player.set_braking(brake_visual_amount if enabled else 0.0)
+	player.set_driver_runtime_state(airborne, hit_timer > 0.0, paused)
+	if is_instance_valid(drive_feedback):
+		drive_feedback.advance(
+			_delta, racing and not finished and not menu_active, paused, airborne, reduced_motion
+		)
+	# Hook kart_fx: ein Takt Fahrgefühl-Effekte aus dem echten Fahrzustand.
+	if is_instance_valid(drive_fx):
+		drive_fx.advance(_delta)
+	if not enabled:
+		for kart in opponents:
+			kart.set_motion(0, 0, false, false)
+	for i in range(opponents.size()):
+		var kart: LumoRaceKart = opponents[i]
+		var flight: Variant = kart.get_meta(RIVAL_FLIGHT.STATE_KEY) if kart.has_meta(RIVAL_FLIGHT.STATE_KEY) else null
+		var rival_airborne: bool = flight != null and bool(flight.active)
+		var rival_stunned: bool = (
+			(i < opponent_stuns.size() and opponent_stuns[i] > 0.0)
+			or (i < opponent_spin_times.size() and opponent_spin_times[i] > 0.0)
+		)
+		kart.set_driver_runtime_state(rival_airborne, rival_stunned, paused)
+	for fx in opponent_item_fx:
+		if is_instance_valid(fx):
+			fx.advance(_delta, paused or not racing or finished, reduced_motion)
+
+
+func _update_camera(delta: float, snap: bool = false) -> void:
+	if not is_instance_valid(camera):
+		return
+	if result_view and finished and finish_cine_left <= 0.0:
+		camera_follow.reset()
+		_update_result_camera(delta, snap)
+		return
+	if is_instance_valid(reference_runtime) and reference_runtime.holding_player(elapsed):
+		_update_reference_catch_camera(delta, snap)
+		return
+	# Heinz' racing references keep the kart large in frame and put the horizon/
+	# setpiece directly ahead. Speed stretches the view; boost never teleports it.
+	if loop_state.active:
+		if bool(world.loop_layout.get("reference_loop", false)):
+			# A real chase camera follows the continuous contact frame through
+			# the complete loop. Avoid the legacy exterior cut through cave walls.
+			var loop_up: Vector3 = player.basis.y
+			var follow: Vector3 = player.position + player.basis.z * 7.2 + loop_up * 3.5
+			var focus: Vector3 = player.position - player.basis.z * 12.0 + loop_up * 1.1
+			var desired_basis: Basis = Basis.looking_at(focus - follow, loop_up)
+			var weight: float = 1.0 if snap else 1.0 - exp(-delta * 12.0)
+			camera.position = camera_follow.position(camera.position, follow,
+				player.position, player.get_instance_id(), delta, 12.0, snap,
+				maxf(32.0, absf(speed) * delta * 2.0))
+			camera.quaternion = camera.quaternion.slerp(desired_basis.get_rotation_quaternion(), weight)
+			_update_camera_speed_effects(delta, snap, 1.0)
+			return
+		camera_follow.reset()
+		var origin: Vector3 = world.position_at(float(world.loop_layout.start), float(world.loop_layout.lane))
+		var entry_basis: Basis = world.frame(float(world.loop_layout.start))
+		var radius: float = PHYSICAL_LOOP.radius_of(world.loop_layout)
+		var desired_loop: Vector3 = player.position + player.basis.z * 9.0 + Vector3.UP * 5.0 if bool(world.loop_layout.get("branch", false)) else origin + entry_basis.x * 12 + entry_basis.z * 15 + Vector3.UP * 11
+		var focus: Vector3 = player.position + Vector3.UP * 0.6
+		if (bool(world.loop_layout.get("stunt", false)) or bool(world.loop_layout.get("branch", false))) and loop_state.progress >= 0.25 and loop_state.progress <= 0.75:
+			# Cinematic side view through the open ring: the kart stays visible
+			# on the inner deck all the way round, also upside down at the top.
+			var hub: Vector3 = (
+				PHYSICAL_LOOP.ring_center(world, world.loop_layout)
+			)
+			desired_loop = (
+				hub - entry_basis.x * radius * 2.7 + entry_basis.z * radius * 0.45
+				- entry_basis.y * radius * 0.15
+			)
+			focus = focus.lerp(hub, 0.35)
+		camera.position = (
+			desired_loop if snap else camera.position.lerp(desired_loop, 1.0 - exp(-delta * 4.0))
+		)
+		camera.look_at(focus)
+		# The loop camera must not freeze boost FOV, speed streaks or reduced-motion preferences.
+		_update_camera_speed_effects(delta, snap, clampf(absf(speed) / 25.0, 0.0, 1.0))
+		return
+	var ahead := Vector3(-sin(player_heading), 0, -cos(player_heading))
+	var right := Vector3(-ahead.z, 0, ahead.x)
+	var speed_ratio: float = clampf(absf(speed) / 25.0, 0.0, 1.0)
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	# From a narrow cover display show more of the next curve from a higher,
+	# steadier angle. Wide and square screens keep their authored chase view.
+	var upright: float = clampf((0.82 - view.x / maxf(view.y, 1.0)) / 0.44, 0.0, 1.0)
+	var chase_distance: float = VISUAL_GRADE.camera_distance(speed_ratio) + upright * 0.5
+	var reference_extra: float = 0.0
+	if is_instance_valid(reference_runtime):
+		reference_extra = clampf(absf(speed) / maxf(1.0, REFERENCE_RULES.reference_speed(kart_factors)) - 1.0, 0.0, 4.0)
+		chase_distance += reference_extra * 0.8
+	var air_lift: float = 0.28 if airborne and not reduced_motion else 0.0
+	var lateral_lead: float = 0.0 if reduced_motion else clampf(steering, -1.0, 1.0) * 0.24
+	lateral_lead *= 1.0 - upright * 0.45
+	var desired: Vector3 = (
+		player.position
+		- ahead * chase_distance
+		+ right * lateral_lead
+		+ Vector3.UP * (VISUAL_GRADE.CAMERA_HEIGHT + air_lift + upright * 0.66)
+	)
+	var target: Vector3 = (
+		player.position
+		+ ahead * (VISUAL_GRADE.CAMERA_LOOK_AHEAD + speed_ratio * 1.8)
+		+ Vector3.UP * VISUAL_GRADE.CAMERA_TARGET_HEIGHT
+	)
+	if reference_extra > 0.0:
+		target += ahead * reference_extra * 5.0
+		desired.y += reference_extra * 0.65
+	if mode != "arena" and not airborne and is_instance_valid(world):
+		var road_ahead: Vector3 = world.forward(previous_road_distance)
+		var slope := clampf(road_ahead.y * ahead.dot(road_ahead), -0.35, 0.35)
+		target.y += slope * VISUAL_GRADE.CAMERA_LOOK_AHEAD
+		desired.y -= slope * chase_distance
+	camera.position = camera_follow.position(camera.position, desired,
+		player.position, player.get_instance_id(), delta, VISUAL_GRADE.CAMERA_LERP,
+		snap, maxf(32.0, absf(speed) * delta * 2.0))
+	if finished:
+		target = player.position + Vector3.UP * 1.25
+		camera.position = _clear_finish_camera(camera.position, target)
+	if mode != "arena" and is_instance_valid(world):
+		camera.position = world.clip_tunnel_camera(player.position + Vector3.UP, camera.position, previous_road_distance)
+	camera.look_at(target)
+	if not reduced_motion:
+		var roll: float = (
+			-clampf(steering, -1.0, 1.0)
+			* VISUAL_GRADE.CAMERA_ROLL_MAX
+			* (0.35 + speed_ratio * 0.65)
+		)
+		if mode != "arena" and not airborne and is_instance_valid(world):
+			var road_roll: float = world.frame(previous_road_distance).x.y
+			roll = clampf(roll + road_roll * 0.08, -VISUAL_GRADE.CAMERA_ROLL_MAX, VISUAL_GRADE.CAMERA_ROLL_MAX)
+		camera.rotate_object_local(Vector3(0, 0, 1), roll * (1.0 - upright * 0.48))
+	_update_camera_speed_effects(delta, snap, speed_ratio)
+
+
+## The visible shark hit briefly owns the player's already interrupted view.
+## The same chase-camera owner frames both participants from the open sea side.
+## This changes no hit volume, held position, timer, input or safe restart.
+func _update_reference_catch_camera(delta: float, snap: bool) -> void:
+	var bay: Dictionary = REFERENCE_RULES.data(world).shark_bay
+	var attack_frame: Basis = world.frame(float(bay.attack_distance))
+	var anchor: Vector3 = player.position
+	var desired: Vector3 = anchor + attack_frame.x * 8.6 + attack_frame.z * 6.0 + Vector3.UP * 4.0
+	var focus: Vector3 = anchor + Vector3.UP * 1.1
+	var immediate: bool = snap or reduced_motion
+	camera.position = camera_follow.position(camera.position, desired, anchor,
+		player.get_instance_id(), delta, 16.0, immediate, 32.0)
+	camera.look_at(focus)
+	_update_camera_speed_effects(delta, immediate, 0.0)
+
+
+## Ergebnisbild: Kamera vorn rechts vor dem Kart, so gedreht, dass Lumo in der
+## freien Fläche neben bzw. über der Tafel steht. Gilt nur, solange das Ergebnis
+## sichtbar ist; die Rennkamera bleibt unverändert.
+func _update_result_camera(delta: float, snap: bool) -> void:
+	var immediate: bool = snap or reduced_motion
+	result_camera_time += delta
+	var blend: float = 1.0 if immediate else smoothstep(0.0, 1.0, result_camera_time / 0.9)
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+	var aspect: float = viewport_size.x / maxf(1.0, viewport_size.y)
+	var target_fov: float = clampf(_resize_compensated_fov(48.0, aspect), 48.0, 76.0)
+	camera.fov = target_fov if immediate else lerpf(camera.fov, target_fov, 1.0 - exp(-delta * 4.0))
+	var tan_vertical: float = tan(deg_to_rad(target_fov) * 0.5)
+	var tan_horizontal: float = tan_vertical * aspect
+	# Kart mit Lumo (schräg von vorn, mit Perspektive etwa 3,6 m breit und
+	# 2,5 m hoch) füllt die freie Fläche; hoch steht es ohne Tafel daneben.
+	var subject_width: float = 3.6 if result_free.x < 1.0 else 3.0
+	var view_distance: float = clampf(maxf(
+		subject_width / (2.0 * tan_horizontal * result_free.x * 0.92),
+		2.5 / (2.0 * tan_vertical * result_free.y * 0.86)
+	), 2.8, 9.5)
+	var target: Vector3 = player.position + Vector3.UP * 1.0
+	var desired: Vector3 = _result_camera_position(view_distance, target)
+	if not immediate:
+		desired = camera.position.lerp(desired, 1.0 - exp(-delta * 4.5))
+	camera.position = _clear_finish_camera(desired, target)
+	if mode != "arena" and is_instance_valid(world):
+		camera.position = world.clip_tunnel_camera(player.position + Vector3.UP, camera.position, previous_road_distance)
+	camera.look_at(target)
+	# Nach rechts bzw. unten schwenken: Das Kart rückt in die freie Fläche.
+	camera.rotate_object_local(Vector3.UP, -atan((0.5 - result_focus.x) * 2.0 * tan_horizontal) * blend)
+	camera.rotate_object_local(Vector3.RIGHT, -atan((0.5 - result_focus.y) * 2.0 * tan_vertical) * blend)
+	if is_instance_valid(speed_fx):
+		speed_fx.set_motion(0.0, false, reduced_motion)
+	_keep_result_cheer()
+
+
+## Bevorzugt vorn rechts vor dem Kart. Steht dort eine Leitplanke oder ein
+## Gebäude im Weg (das Kart rollt oft am Rand aus), folgt die nächste freie
+## Richtung: vorn links, gerade von vorn, dann seitlich.
+func _result_camera_position(view_distance: float, target: Vector3) -> Vector3:
+	_cache_finish_camera_boxes()
+	var ahead := Vector3(-sin(player_heading), 0, -cos(player_heading))
+	var side := Vector3(-ahead.z, 0, ahead.x)
+	var best: Vector3 = target
+	var best_clear: float = -1.0
+	for angle in [0.62, -0.62, 0.0, 1.25, -1.25]:
+		var candidate: Vector3 = (
+			player.position
+			+ (ahead * cos(angle) + side * sin(angle)) * view_distance
+			+ Vector3.UP * (0.6 + view_distance * 0.2)
+		)
+		var clear: float = _finish_camera_segment_fraction(target, candidate)
+		if clear >= 0.9:
+			return candidate
+		if clear > best_clear:
+			best_clear = clear
+			best = candidate
+	return best
+
+
+## Lumo schaut zur Kamera und jubelt, solange das Ergebnis eines Treppchenplatzes
+## (oder einer Fahrt ohne Rang) zu sehen ist: Die vorhandene Jubelbewegung beginnt
+## nach ihrem Ende neu. Bei ruhiger Bewegung bleibt Lumo ruhig sitzen.
+func _keep_result_cheer() -> void:
+	if reduced_motion or paused or not is_instance_valid(player):
+		return
+	var place: int = int(result_payload.get("place", 1)) if _ranked() else 1
+	for animator in [player.get("lumo_animation"), player.get("production_driver")]:
+		if not is_instance_valid(animator):
+			continue
+		if animator.has_method("set_attention_target"):
+			animator.set_attention_target(camera.global_position)
+		if place <= 3 and not bool(animator.victory):
+			animator.celebrate_finished_race(place)
+
+
+func _update_camera_speed_effects(delta: float, snap: bool, speed_ratio: float) -> void:
+	var baseline_fov: float = VISUAL_GRADE.camera_fov(
+		speed_ratio, boost_time > 0.0 and not paused, reduced_motion
+	)
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+	var aspect: float = viewport_size.x / maxf(1.0, viewport_size.y)
+	var target_fov: float = _resize_compensated_fov(baseline_fov, aspect)
+	# The eased base value is kept apart from the short kicks: easing from a
+	# value that already contains a kick lets the kicks pile up frame by frame
+	# until the field of view leaves its valid range.
+	camera_base_fov = (
+		target_fov
+		if snap or camera_base_fov <= 0.0
+		else lerpf(camera_base_fov, target_fov, 1.0 - exp(-delta * VISUAL_GRADE.FOV_LERP))
+	)
+	var kicked_fov: float = camera_base_fov
+	if camera_punch > 0.0 and not reduced_motion:
+		kicked_fov += camera_punch * 9.5
+		camera_punch = maxf(0.0, camera_punch - delta * 2.2)
+	if is_instance_valid(fx) and not snap:
+		# Drive-through push: brief FOV punch and a tiny shake (both off in reduced motion).
+		kicked_fov += fx.camera_fov_kick()
+		camera.position += camera.basis * fx.camera_shake()
+	if is_instance_valid(drive_fx) and not snap:
+		kicked_fov += drive_fx.camera_fov_kick()  # Hook kart_fx: Turbo-FOV-Schub
+	camera.fov = clampf(kicked_fov, 20.0, 140.0)
+	if is_instance_valid(speed_fx):
+		speed_fx.set_motion(speed_ratio, boost_time > 0.0 and not paused, reduced_motion)
+
+
+static func _resize_compensated_fov(vertical_fov: float, aspect: float) -> float:
+	var reference_aspect: float = 16.0 / 9.0
+	var horizontal_span: float = tan(deg_to_rad(vertical_fov) * 0.5) * reference_aspect
+	# Wide cover displays gain horizontal visibility instead of cropping the
+	# driver's kart by shrinking the vertical field of view below its baseline.
+	var compensated: float = rad_to_deg(2.0 * atan(horizontal_span / maxf(aspect, 0.1)))
+	return clampf(maxf(vertical_fov, compensated), 40.0, 110.0)
+
+
+func _boost() -> void:
+	if boosts > 0 and racing and not paused and not finished:
+		boosts -= 1
+		boost_time = _boost_for(3.2)
+		message.text = "Lumo-Boost!"
+		_sound_effect("boost")
+
+
+func _release_drift() -> void:
+	drifting = false
+	if racing and not paused and not finished and drift_charge >= DRIFT_TIERS[0]:
+		var tier: int = RACE_RULES.drift_tier(drift_charge)
+		drift_tier_count[tier] += 1
+		boost_time = maxf(boost_time, _boost_for(DRIFT_BOOST_SECONDS[tier]))
+		camera_punch = maxf(camera_punch, [0.20, 0.34, 0.45][tier])
+		message.text = ["Blauer Drift-Turbo!", "Oranger Drift-Turbo!", "Lila Mega-Drift-Turbo!"][tier]
+		_sound_effect("drift")
+		if is_instance_valid(drive_feedback):
+			drive_feedback.boost_release(tier + 1)
+		_award_boost(["drift_blue", "drift_orange", "drift_purple"][tier], 0.0, "")
+	drift_charge = 0
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Ein Tippen oder Klick überspringt Streckenvorschau bzw. Zielfahrt.
+	var tap: bool = (
+		(event is InputEventScreenTouch and event.pressed)
+		or (event is InputEventMouseButton and event.pressed)
+	)
+	if not tap or paused:
+		return
+	if preview_left > 0.0:
+		_end_preview()
+		get_viewport().set_input_as_handled()
+	elif finished and finish_cine_left > 0.0:
+		_skip_finish_cine()
+		get_viewport().set_input_as_handled()
+
+
+func _track_entry(id: String) -> Dictionary:
+	for track in CATALOG.TRACKS:
+		if str(track.id) == id:
+			return track
+	return {}
+
+
+func _update_preview(delta: float) -> void:
+	preview_left = maxf(0.0, preview_left - delta)
+	var t: float = 1.0 - preview_left / maxf(preview_total, 0.001)
+	_show_preview_card(t)
+	# Die Titelkarte ersetzt während der Kamerafahrt die Hinweiszeile.
+	message.visible = false
+	# Flug über den Großteil der Runde bis kurz hinter die Startlinie.
+	var fly: float = clampf(t / (1.0 - PREVIEW_BLEND_SECONDS / PREVIEW_SECONDS), 0.0, 1.0)
+	var eased: float = fly * fly * (3.0 - 2.0 * fly)
+	var along: float = track_length * lerpf(0.18, 0.97, eased)
+	var basis: Basis = world.frame(along)
+	var swing: float = sin(eased * PI * 2.0) * 7.0
+	var from: Vector3 = world.position_at(along) + basis.x * swing + basis.z * 9.0 + Vector3.UP * (6.5 + sin(eased * PI) * 4.0)
+	var look: Vector3 = world.position_at(along + 16.0) + Vector3.UP * 1.2
+	var flight := Transform3D(Basis(), from).looking_at(look, Vector3.UP)
+	# Letzte gut eine Sekunde: weich in die Verfolgerkamera hinter Lumo gleiten.
+	var blend: float = clampf((t - (1.0 - PREVIEW_BLEND_SECONDS / PREVIEW_SECONDS)) / (PREVIEW_BLEND_SECONDS / PREVIEW_SECONDS), 0.0, 1.0)
+	if blend > 0.0:
+		_update_camera(1.0, true)
+		var chase: Transform3D = camera.global_transform
+		camera.global_transform = flight.interpolate_with(chase, blend * blend * (3.0 - 2.0 * blend))
+	else:
+		camera.global_transform = flight
+	_roll_grid(1.0 - preview_left / GRID_ROLL_SECONDS)
+	_update_vehicles(0)
+	if preview_left <= 0.0:
+		_end_preview()
+
+
+func _end_preview(snap_all: bool = true) -> void:
+	preview_left = 0.0
+	message.visible = true
+	if is_instance_valid(preview_card):
+		preview_card.hide()
+	if snap_all:
+		_roll_grid(1.0)
+	else:
+		# Nur Karts, die noch in ihrer Einroll-Lage stehen, auf den Startplatz.
+		var karts: Array = [player] + opponents
+		for i in range(mini(karts.size(), mini(grid_to.size(), grid_last.size()))):
+			if is_instance_valid(karts[i]) and karts[i].transform.is_equal_approx(grid_last[i]):
+				karts[i].transform = grid_to[i]
+				karts[i].set_motion(0.0, 0.0, false, false)
+	grid_from.clear()
+	grid_last.clear()
+	_update_camera(1.0, true)
+
+
+## Merkt sich die echten Startplätze und setzt die Karts dahinter, sofern eine
+## Vorschau läuft; sonst stehen sie sofort richtig.
+func _prepare_grid_roll() -> void:
+	grid_from.clear()
+	grid_to.clear()
+	grid_last.clear()
+	if mode == "arena" or not is_instance_valid(player):
+		return
+	var karts: Array = [player] + opponents
+	for kart in karts:
+		grid_to.append(kart.transform)
+	# Nur während einer laufenden Vorschau rollen; Fortsetzen und Grafikwechsel
+	# behalten die gespeicherten Positionen.
+	if preview_left <= 0.0:
+		return
+	var lanes: Array = [lane]
+	lanes.append_array(opponent_lanes)
+	var distances: Array = [distance]
+	distances.append_array(opponent_distances)
+	for i in range(karts.size()):
+		var back: Transform3D = world.reset_transform(float(distances[i]) - GRID_ROLL_DISTANCE, float(lanes[i]))
+		back.origin.y = grid_to[i].origin.y
+		grid_from.append(back)
+	_roll_grid(0.0)
+
+
+## 0 = alle Karts hinter der Linie, 1 = auf ihren Startplätzen (exakt).
+func _roll_grid(progress: float) -> void:
+	if grid_from.is_empty() or grid_to.is_empty():
+		return
+	var p: float = clampf(progress, 0.0, 1.0)
+	var eased: float = 1.0 - pow(1.0 - p, 3.0)
+	var karts: Array = [player] + opponents
+	grid_last.clear()
+	for i in range(mini(karts.size(), grid_to.size())):
+		if not is_instance_valid(karts[i]):
+			grid_last.append(Transform3D())
+			continue
+		karts[i].transform = grid_to[i] if p >= 1.0 else grid_from[i].interpolate_with(grid_to[i], eased)
+		grid_last.append(karts[i].transform)
+		# Räder drehen sich passend zum Ausrollen; danach stehen sie still.
+		var rolling: float = 0.0 if p >= 1.0 else 3.0 * GRID_ROLL_DISTANCE / GRID_ROLL_SECONDS * pow(1.0 - p, 2.0)
+		karts[i].set_motion(rolling, 0.0, false, false)
+	if p >= 1.0:
+		player_heading = _heading(distance)
+
+
+func _build_start_lights() -> void:
+	start_lights = PanelContainer.new()
+	start_lights.name = "StartLights"
+	start_lights.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	start_lights.add_theme_stylebox_override("panel", _style(Color(0.02, 0.05, 0.11, 0.88), 30))
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 14)
+	start_lights.add_child(row)
+	for i in range(3):
+		var lamp := Panel.new()
+		lamp.name = "StartLamp%d" % (i + 1)
+		lamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lamp.custom_minimum_size = Vector2(46, 46)
+		lamp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(lamp)
+		start_lamps.append(lamp)
+	countdown_label = Label.new()
+	countdown_label.name = "CountdownNumber"
+	countdown_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	countdown_label.add_theme_font_override("font", UI.HEADING)
+	countdown_label.add_theme_color_override("font_color", Color("f7fbff"))
+	countdown_label.add_theme_color_override("font_outline_color", Color("0a2a55"))
+	countdown_label.add_theme_constant_override("outline_size", 8)
+	countdown_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	countdown_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(countdown_label)
+	start_lights.hide()
+	safe_ui.add_child(start_lights)
+	preview_card = PanelContainer.new()
+	preview_card.name = "PreviewTitleCard"
+	preview_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	preview_card.add_theme_stylebox_override("panel", _style(Color(0.02, 0.06, 0.13, 0.82), 26))
+	var card := VBoxContainer.new()
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_theme_constant_override("separation", 2)
+	preview_card.add_child(card)
+	preview_name = Label.new()
+	preview_name.add_theme_font_override("font", UI.HEADING)
+	preview_name.add_theme_color_override("font_color", Color("f7fbff"))
+	preview_tag = Label.new()
+	preview_tag.add_theme_font_override("font", UI.BODY)
+	preview_tag.add_theme_color_override("font_color", Color("8fe8ff"))
+	preview_skip = Label.new()
+	preview_skip.add_theme_font_override("font", UI.BODY)
+	preview_skip.add_theme_color_override("font_color", Color(0.78, 0.86, 0.98, 0.8))
+	preview_skip.text = "Tippen zum Überspringen"
+	for label in [preview_name, preview_tag, preview_skip]:
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		card.add_child(label)
+	preview_card.hide()
+	safe_ui.add_child(preview_card)
+
+
+## Titelkarte blendet zu Beginn der Kamerafahrt ein und vor der Startaufstellung aus.
+func _show_preview_card(t: float) -> void:
+	if not is_instance_valid(preview_card):
+		return
+	var entry := _track_entry(track_id)
+	preview_name.text = str(entry.get("name", world.track_name if is_instance_valid(world) else ""))
+	preview_tag.text = str(entry.get("tag", ""))
+	var area: Vector2 = safe_ui.size
+	var unit: float = minf(area.y, area.x * 0.56)
+	preview_name.add_theme_font_size_override("font_size", int(clampf(unit * 0.085, 26.0, 72.0)))
+	preview_tag.add_theme_font_size_override("font_size", int(clampf(unit * 0.034, 14.0, 30.0)))
+	preview_skip.add_theme_font_size_override("font_size", int(clampf(unit * 0.026, 12.0, 24.0)))
+	var fade_in: float = clampf(t / 0.08, 0.0, 1.0)
+	var fade_out: float = clampf((0.72 - t) / 0.08, 0.0, 1.0)
+	preview_card.modulate.a = minf(fade_in, fade_out)
+	preview_card.visible = preview_card.modulate.a > 0.01
+	preview_card.reset_size()
+	preview_card.position = Vector2((area.x - preview_card.size.x) * 0.5, area.y * 0.16)
+
+
+func _lamp_style(color: Color, lit: bool, diameter: float) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color if lit else Color(0.10, 0.13, 0.20, 0.95)
+	style.set_corner_radius_all(int(diameter * 0.5))
+	style.set_border_width_all(3)
+	style.border_width_top = 5
+	style.border_width_bottom = 2
+	style.border_color = color.lightened(0.35) if lit else Color(0.25, 0.32, 0.44, 0.9)
+	if lit:
+		style.shadow_color = Color(color, 0.65)
+		style.shadow_size = int(diameter * 0.35)
+	return style
+
+
+## Rot leuchten nacheinander auf (3, 2, 1), bei LOS alle grün – zeitgleich mit
+## den Countdown-Tönen.
+func _update_start_lights(delta: float) -> void:
+	if not is_instance_valid(start_lights):
+		return
+	if not paused:
+		start_green_left = maxf(0.0, start_green_left - delta)
+	var counting: bool = countdown > 0.0 and preview_left <= 0.0
+	var visible_now: bool = (
+		not paused and not menu_active and not finished and mode != "arena" and (counting or start_green_left > 0.0)
+	)
+	start_lights.visible = visible_now
+	if not visible_now:
+		return
+	var area: Vector2 = safe_ui.size
+	var diameter: float = clampf(minf(area.x, area.y) * 0.085, 30.0, 70.0)
+	var red_lit: int = 3 if countdown <= 0.0 else clampi(4 - ceili(countdown), 0, 3)
+	var state: int = 4 if countdown <= 0.0 else red_lit
+	# Materials change only on a countdown beat or viewport resize.
+	# No per-frame StyleBox allocation on the Android render loop.
+	var refresh: bool = state != start_light_state or not is_equal_approx(diameter, start_light_diameter)
+	start_light_state = state
+	start_light_diameter = diameter
+	countdown_label.text = "LOS!" if countdown <= 0.0 else str(ceili(countdown))
+	countdown_label.add_theme_font_size_override("font_size", int(diameter * 0.95))
+	countdown_label.custom_minimum_size = Vector2(diameter * (2.3 if countdown <= 0.0 else 1.1), diameter)
+	for i in range(start_lamps.size()):
+		start_lamps[i].custom_minimum_size = Vector2(diameter, diameter)
+		var green: bool = countdown <= 0.0
+		var color: Color = Color("44f08a") if green else Color("ff4b55")
+		if refresh:
+			start_lamps[i].add_theme_stylebox_override("panel", _lamp_style(color, green or i < red_lit, diameter))
+	start_lights.reset_size()
+	start_lights.position = Vector2((area.x - start_lights.size.x) * 0.5, area.y * 0.2)
+	start_lights.pivot_offset = start_lights.size * 0.5
+	# One small settling motion per beat, never a repeating ambient animation.
+	var beat_age: float = ceili(countdown) - countdown if counting else START_GREEN_SECONDS - start_green_left
+	var pulse: float = 0.0 if reduced_motion else maxf(0.0, 1.0 - beat_age / 0.22)
+	start_lights.scale = Vector2.ONE * (1.0 + 0.045 * pulse * pulse)
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and not event.echo:
+		if preview_left > 0.0 and event.pressed and not paused:
+			_end_preview()
+			return
+		if finished and finish_cine_left > 0.0 and event.pressed:
+			_skip_finish_cine()
+			return
+		if menu_active:
+			return
+		if event.keycode == KEY_SHIFT:
+			if not event.pressed:
+				_release_drift()
+			else:
+				_press_drift()
+		elif event.pressed and event.keycode == KEY_SPACE:
+			_boost()
+		elif event.pressed and event.keycode == KEY_E:
+			_use_item()
+		elif event.pressed and event.keycode == KEY_R:
+			_reset_kart()
+		elif event.pressed and event.keycode == KEY_ESCAPE:
+			if finished:
+				_return_to_world()
+			elif paused:
+				_resume()
+			else:
+				_pause()
+
+
+func _clear_column(column: VBoxContainer) -> void:
+	for child in column.get_children():
+		column.remove_child(child)
+		child.queue_free()
+
+
+func _pause() -> void:
+	if finished or paused or menu_active:
+		return
+	if preview_left > 0.0:
+		# Pause während der Vorschau: Karts sofort auf ihre Plätze, nichts halb Gerolltes speichern.
+		_end_preview()
+	paused = true
+	_update_audio()
+	if is_instance_valid(kart_audio):
+		kart_audio.set_paused(true)
+	steering = 0
+	lateral_velocity = 0
+	brake = 0
+	drifting = false
+	drift_charge = 0
+	_update_vehicles(0.0)
+	_save_session()
+	_clear_column(modal_column)
+	modal_scroll.scroll_vertical = 0
+	menu_settings_navigation.hide()
+	pause_navigation.show()
+	modal_column.add_child(_label("Eine kleine Pause", 28))
+	modal_column.add_child(_label("Dein Rennen wartet. Du kannst später hier weiterfahren.", 19))
+	var resume := _button("Weiterfahren", _resume)
+	resume.name = "PauseResume"
+	resume.custom_minimum_size.y = 72
+	resume.add_theme_font_size_override("font_size", 26)
+	modal_column.add_child(resume)
+	if mode == "training":
+		var finish_training := _button("Training abschließen", _finish)
+		finish_training.name = "FinishTraining"
+		modal_column.add_child(finish_training)
+	# Die Wege aus der Pause stehen direkt unter „Weiterfahren“, die Einstellungen danach.
+	var new_drive := _button("Neue Fahrt auswählen", _leave_race_for_menu)
+	new_drive.name = "PauseNewDrive"
+	modal_column.add_child(new_drive)
+	var abandon := _button("Rennen abbrechen", _abandon, Color("3a4577"))
+	abandon.name = "PauseAbandon"
+	modal_column.add_child(abandon)
+	_append_preferences()
+	MODAL_STYLE.dress(modal, _modal_dp_scale())
+	modal.show()
+	_apply_responsive_layout()
+	call_deferred("_apply_responsive_layout")
+
+
+func _append_preferences() -> void:
+	var motion := _button(
+		"Ruhige Bewegung: an (App)" if host_reduce_motion else ("Ruhige Bewegung: an" if reduced_motion else "Ruhige Bewegung: aus"), func(): pass
+	)
+	motion.pressed.connect(
+		func():
+			preferred_reduced_motion = not preferred_reduced_motion
+			reduced_motion = preferred_reduced_motion or host_reduce_motion
+			if is_instance_valid(world):
+				WORLD.SPECTACLE.set_reduced_motion(world, reduced_motion)
+			if is_instance_valid(player):
+				player.reduced_motion = reduced_motion
+			if is_instance_valid(garage):
+				garage.reduced_motion = reduced_motion
+				if is_instance_valid(garage.preview_kart):
+					garage.preview_kart.reduced_motion = reduced_motion
+			motion.text = "Ruhige Bewegung: an" if reduced_motion else "Ruhige Bewegung: aus"
+			_save_preferences()
+	)
+	motion.name = "MotionToggle"
+	motion.disabled = host_reduce_motion
+	modal_column.add_child(motion)
+	# Hook kart-garage: Linkshänder-Schalter; Spiegelung macht RACE_HUD.apply_handedness.
+	var hand := _button(RACE_HUD.handedness_text(left_handed), func(): pass)
+	hand.name = "HandednessToggle"
+	# Langer Text: auf schmalen Handys umbrechen statt das Pausenfenster zu verbreitern.
+	hand.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hand.pressed.connect(
+		func():
+			left_handed = not left_handed
+			hand.text = RACE_HUD.handedness_text(left_handed)
+			_save_preferences()
+			_apply_responsive_layout()
+	)
+	modal_column.add_child(hand)
+	var sound := _button("Ton: aus (App)" if not host_sound_enabled else ("Ton: aus" if muted else "Ton: an"), func(): pass)
+	sound.pressed.connect(
+		func():
+			muted = not muted
+			sound.text = "Ton: aus" if muted else "Ton: an"
+			_save_preferences()
+	)
+	sound.name = "AudioToggle"
+	sound.disabled = not host_sound_enabled
+	modal_column.add_child(sound)
+	var detail := _button("Grafik: " + LumoQuality.GRAPHICS_LABELS[_graphics_choice()], func(): pass)
+	detail.pressed.connect(
+		func():
+			var choices := LumoQuality.TIERS if PerformanceManager.software_rendered_mobile() else LumoQuality.GRAPHICS_CHOICES
+			var next_choice: String = choices[(choices.find(_graphics_choice()) + 1) % choices.size()]
+			graphics_profile = LumoQuality.base_tier(next_choice)
+			lightweight = graphics_profile == "low"
+			LumoQuality.set_graphics_choice(next_choice)
+			_save_preferences()
+			detail.text = "Grafik: " + LumoQuality.GRAPHICS_LABELS[next_choice]
+			if menu_active:
+				garage.graphics_profile = graphics_profile
+				garage.preview_signature = ""
+				garage._refresh_preview()
+			else:
+				_save_session()
+				_rebuild_graphics()
+	)
+	detail.name = "GraphicsProfileToggle"
+	modal_column.add_child(detail)
+	# Alle drei Stufen des Katalogs (Entdecken → Abenteuer → Extrem) der Reihe nach.
+	var challenge := _button(_level_toggle_text(), func(): pass)
+	challenge.pressed.connect(
+		func():
+			var ids: Array[String] = []
+			for level in CATALOG.DIFFICULTIES:
+				ids.append(str(level.id))
+			difficulty = ids[posmod(ids.find(known_level(difficulty)) + 1, ids.size())]
+			if menu_active:
+				garage.setup.difficulty = difficulty
+			challenge.text = _level_toggle_text()
+			_save_preferences()
+	)
+	challenge.name = "DifficultyToggle"
+	modal_column.add_child(challenge)
+	var gas_mode := _button("Gas: automatisch" if auto_gas else "Gas: GAS-Taste halten", func(): pass)
+	gas_mode.name = "GasModeToggle"
+	gas_mode.pressed.connect(
+		func():
+			auto_gas = not auto_gas
+			gas_held = false
+			gas_mode.text = "Gas: automatisch" if auto_gas else "Gas: GAS-Taste halten"
+			_save_preferences()
+	)
+	modal_column.add_child(gas_mode)
+	modal_column.add_child(_volume_row("Musik", music_volume, func(value: float):
+		music_volume = value
+		_apply_volumes()))
+	modal_column.add_child(_volume_row("Effekte", effects_volume, func(value: float):
+		effects_volume = value
+		_apply_volumes()))
+
+func _level_toggle_text() -> String:
+	return "Stufe: " + str(CATALOG.entry(CATALOG.DIFFICULTIES, known_level(difficulty)).name)
+
+
+## Pixel je dp wie in _apply_responsive_layout (für Rahmen und Ecken des Fensters).
+func _modal_dp_scale() -> float:
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+	var window_size: Vector2 = Vector2(get_window().size) / MobileRuntime.get_ui_density()
+	if window_size.x <= 0.0 or window_size.y <= 0.0:
+		return 1.0
+	return maxf(viewport_size.x / window_size.x, viewport_size.y / window_size.y)
+
+
+func _resume() -> void:
+	if menu_active:
+		return
+	paused = false
+	_update_vehicles(0.0)
+	_update_audio()
+	if is_instance_valid(kart_audio):
+		kart_audio.set_paused(false)
+	modal.hide()
+
+
+func _return_to_world() -> void:
+	_return_to_app("games")
+
+
+func _host_return_payload() -> Dictionary:
+	if finished:
+		return result_payload.duplicate(true)
+	return {
+		"game": "kart", "status": "abandoned" if abandoned else "paused",
+		"resultId": result_id, "stars": 0, "solved": 0
+	}
+
+
+func _return_to_app(destination: String) -> void:
+	_save_session()
+	if finished:
+		HostBridge.reward(result_payload)
+		if mode != "cup" and HostBridge.reward_is_recoverable(result_id):
+			DirAccess.remove_absolute(SESSION)
+	var payload: Dictionary = _host_return_payload()
+	if HostBridge.is_embedded():
+		if not HostBridge.return_to_app(destination, payload):
+			_show_host_save_failure()
+		elif finished and mode != "cup" and HostBridge.reward_is_recoverable(result_id):
+			# A durable completed handoff must survive the host freeing this scene.
+			_session_handed_off = true
+		elif abandoned:
+			DirAccess.remove_absolute(SESSION)
+		return
+	if abandoned:
+		DirAccess.remove_absolute(SESSION)
+	if finished and mode != "cup" and HostBridge.reward_is_recoverable(result_id):
+		_session_handed_off = true
+	SceneRouter.goto("learn" if destination == "learn" else "games")
+
+
+func _show_host_save_failure() -> void:
+	message.text = HostBridge.SAVE_FAILURE
+	if not modal_column.has_node("HostSaveFailure"):
+		var label: Control
+		if result_view:
+			# Im Ergebnis ist die obere Meldungszeile ausgeblendet: Hinweis in der Tafel.
+			label = RESULT_WIDGETS.Row.new().setup("notice", HostBridge.SAVE_FAILURE, "", 0, Color("ffb648"))
+		else:
+			label = _label(HostBridge.SAVE_FAILURE, 20)
+			label.add_theme_color_override("font_color", Color("3a4577"))
+		label.name = "HostSaveFailure"
+		modal_column.add_child(label)
+		modal_column.move_child(label, 1)
+		if result_view:
+			_apply_responsive_layout()
+
+
+func _abandon() -> void:
+	_save_session()
+	abandoned = true
+	_return_to_app("games")
+
+
+## [param cinematic] false: Ergebnis sofort zeigen (z. B. gespeichertes Rennen
+## nach dem Ziel wieder geöffnet), ohne Zielfahrt.
+func _finish(cinematic: bool = true) -> void:
+	if finished or menu_active:
+		return
+	if is_instance_valid(drive_feedback):
+		drive_feedback.reset()
+	# Hook kart_fx: im Ziel keine Spuren/Funken mehr aus dem Rennen.
+	if is_instance_valid(drive_fx):
+		drive_fx.reset()
+	completed_race = true
+	racing = false
+	_update_audio()
+	paused = false
+	finished = true
+	if is_instance_valid(kart_audio):
+		kart_audio.set_paused(false)
+	_sound_effect("finish")
+	if track_id == "jungle_emerald_3600" and is_instance_valid(world):
+		var jungle_environment = world.get_node_or_null("DschungelherzEnvironment")
+		if jungle_environment != null and jungle_environment.has_method("celebrate_finish"):
+			jungle_environment.celebrate_finish()
+	if track_id == "riesengarten_2400" and is_instance_valid(world):
+		var garden = world.get_node_or_null("RiesengartenEnvironment")
+		if garden != null:
+			garden.celebrate_finish()
+	if is_instance_valid(world) and world.get_node_or_null("SignatureEnvironment") != null:
+		world.get_node("SignatureEnvironment").celebrate_finish()
+	var place: int = _place()
+	var earned: int = 3
+	if mode == "training":
+		earned = 1 if elapsed >= 45 else 0
+	if earned > 0:
+		ProgressStore.add_stars(earned)
+	result_payload = {
+		"game": "kart", "sessionId": str(SceneRouter.launch_options.get("sessionId", "")),
+		# The Flutter host requires an integer "solved"; Kart has no learning tasks.
+		"resultId": result_id, "status": "completed", "stars": earned,
+		"solved": 0, "elapsedSeconds": snappedf(elapsed, 0.001), "place": place,
+		"mode": mode, "track": track_id, "driver": selected_driver, "kart": selected_kart,
+		"checkpoints": checkpoint_index, "resets": reset_count
+	}
+	if mode == "arena":
+		if is_instance_valid(battle):
+			result_payload["arenaRule"] = "battle"
+			result_payload["hits"] = arena_scores
+		else:
+			result_payload["crystals"] = arena_scores
+	if mode == "time_trial":
+		best_record = records.finish(elapsed, ghost_valid)
+		friend_duel.on_finish(self)
+	if mode == "cup":
+		var ranking: Array[Dictionary] = [{"id": 0, "distance": distance}]
+		for i in range(opponents.size()):
+			ranking.append({"id": i + 1, "distance": opponent_distances[i]})
+		ranking.sort_custom(func(a: Dictionary, b: Dictionary): return float(a.distance) > float(b.distance))
+		for rank in range(ranking.size()):
+			cup_points[int(ranking[rank].id)] += CATALOG.CUP_POINTS[rank]
+		cup_results.append({"track": track_id, "place": place, "time": elapsed, "result_id": result_id})
+		pending_cup_next = cup_index < CATALOG.TRACKS.size() - 1
+		result_payload["cupRound"] = cup_index + 1
+		result_payload["cupPoints"] = cup_points[0]
+	if lap_started_at >= 0.0 and (lap_times.is_empty() or elapsed - lap_started_at > 1.0):
+		lap_times.append(elapsed - lap_started_at)
+	result_payload["bestLapSeconds"] = snappedf(_best_lap(), 0.001)
+	result_payload["starTokens"] = collected.size()
+	var pass_result := result_payload.duplicate(true)
+	pass_result["difficulty"] = difficulty
+	# Legacy race checkpoints had no child owner. Keep those races resumable,
+	# but never attribute their objectives to the next child who opens Kart.
+	if _track_pass_owner == track_pass.child_key.sha256_text():
+		result_payload["trackPass"] = track_pass.complete(pass_result, distance, track_length)
+	# Belohnung und Ergebnis-ID gehen sofort an der Linie raus; die Zielfahrt ist nur Bild.
+	var reward_accepted: bool = HostBridge.reward(result_payload)
+	_save_session()
+	_celebrate_opponents()
+	var save_failed: bool = HostBridge.is_embedded() and not reward_accepted
+	if cinematic and not save_failed:
+		_start_finish_cine(place)
+	else:
+		# Speicherproblem oder Wiederaufnahme: Ergebnis sofort, nichts verdecken.
+		if is_instance_valid(player) and player.has_method("celebrate"):
+			player.celebrate(place if _ranked() else 1)
+		_show_result()
+	if save_failed:
+		_show_host_save_failure()
+	print("[Kart] completed: mode=%s track=%s stars=%d place=%d" % [mode, track_id, earned, place])
+
+
+func _celebrate_opponents() -> void:
+	for i in range(opponents.size()):
+		var rival: LumoRaceKart = opponents[i]
+		var place: int = _opponent_place(i)
+		if mode == "arena" and i < opponent_scores.size():
+			place = 1 + int(arena_scores > opponent_scores[i])
+			for j in range(opponent_scores.size()):
+				if j != i and opponent_scores[j] > opponent_scores[i]:
+					place += 1
+		rival.celebrate(place)
+
+
+
+func _rival_display_name(index: int) -> String:
+	if index < 0 or index >= opponents.size():
+		return "Rivale"
+	var rival: LumoRaceKart = opponents[index]
+	var rival_id: String = str(rival.animal)
+	for entry: Dictionary in OPPONENT_ROSTER.all():
+		if str(entry.get("id", "")) == rival_id:
+			return str(entry.get("name", "Rivale"))
+	# Preserve the old procedural fallback identities if a race is running
+	# without the validated production roster.
+	var legacy_names: Dictionary = {
+		"otter": "Milo",
+		"rabbit": "Nova",
+		"badger": "Borin",
+		"cat": "Yuki",
+		"fox": "Fynn",
+	}
+	if legacy_names.has(rival_id):
+		return str(legacy_names[rival_id])
+	return rival_id.capitalize() if not rival_id.is_empty() else "Rivale"
+
+
+func _show_result() -> void:
+	if is_instance_valid(controls_row):
+		controls_row.hide()
+	_update_hud()
+	message.text = _place_title(int(result_payload.get("place", 1))) if _ranked() else "Ziel!"
+	_clear_column(modal_column)
+	modal_scroll.scroll_vertical = 0
+	pause_navigation.hide()
+	menu_settings_navigation.hide()
+	var title: String = "Ziel erreicht!"
+	if mode == "training":
+		title = "Gut trainiert!"
+	elif mode == "arena":
+		title = "Trefferjagd beendet!" if is_instance_valid(battle) else "Kristall-Arena geschafft!"
+	elif mode == "cup":
+		title = (
+			"Rennen %d von %d geschafft!" % [cup_index + 1, CATALOG.TRACKS.size()]
+			if pending_cup_next
+			else "Dein Sternen-Cup ist geschafft!"
+		)
+	var ranked: bool = _ranked()
+	var place_now: int = int(result_payload.get("place", 1))
+	var cup_final: bool = ranked and mode == "cup" and not pending_cup_next
+	# Abzeichen: große Platzzahl mit „PLATZ von 6“; ohne Rang die Überschrift.
+	var badge := RESULT_BADGE.new()
+	badge.place = place_now
+	badge.ranked = ranked
+	badge.title = title
+	badge.subline = "von 6" if ranked else ""
+	badge.reduced_motion = reduced_motion
+	modal_column.add_child(badge)
+	if cup_final:
+		var headline: Label = _label(title, 24)
+		headline.name = "ResultHeadline"
+		headline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		headline.add_theme_color_override("font_color", _place_color(place_now))
+		modal_column.add_child(headline)
+	var stats := RESULT_WIDGETS.Stats.new()
+	stats.text = _result_stats_text()
+	modal_column.add_child(stats)
+	var mastery: Variant = result_payload.get("trackPass", {})
+	if mastery is Dictionary and bool(mastery.get("eligible", false)):
+		var mastery_text := "Streckenpass · %d/3 Ziele\n%s" % [int(mastery.get("stage", 0)), TRACK_PASS.goal_text(int(mastery.get("stage", 0)))]
+		var mastery_icon: String = "pass"
+		if not bool(mastery.get("saved", true)):
+			mastery_text = "Der Streckenpass konnte nicht gespeichert werden. Dein Rennergebnis bleibt erhalten."
+			mastery_icon = "notice"
+		var mastery_row := RESULT_WIDGETS.Row.new().setup(mastery_icon, mastery_text)
+		mastery_row.name = "TrackPassResult"
+		modal_column.add_child(mastery_row)
+	if mode == "arena":
+		var crystals := RESULT_WIDGETS.Row.new().setup("crystal", "Treffer erzielt" if is_instance_valid(battle) else "Kristalle gesammelt", str(arena_scores))
+		crystals.name = "ResultCrystals"
+		modal_column.add_child(crystals)
+	if mode == "time_trial":
+		var record_text: String = "Deine neue Bestzeit – Geisterfahrt gespeichert!" if best_record else ("Bestzeit: %.2f Sekunden" % records.previous_best if records.previous_best > 0 else "Erste Trainingszeit. Ohne Zurücksetzen wird deine Geisterfahrt gespeichert.")
+		var record_row := RESULT_WIDGETS.Row.new().setup("record", record_text)
+		record_row.name = "ResultRecord"
+		modal_column.add_child(record_row)
+		friend_duel.add_result_rows(self, modal_column)
+	var primary: Button
+	var secondary: Button
+	if mode == "cup":
+		var names: Array[String] = [str(CATALOG.entry(CATALOG.DRIVERS, selected_driver).name)]
+		for rival_index in range(opponents.size()):
+			names.append(_rival_display_name(rival_index))
+		var standings: Array[Dictionary] = []
+		for i in range(cup_points.size()):
+			var standing_name := names[i] if i < names.size() else "Rivale"
+			standings.append({"name": standing_name, "points": cup_points[i], "id": i, "me": i == 0})
+		standings.sort_custom(func(a: Dictionary, b: Dictionary): return int(a.points) > int(b.points))
+		modal_column.add_child(RESULT_WIDGETS.Standings.new().setup(standings))
+	if pending_cup_next:
+		primary = RESULT_WIDGETS.Action.new().setup(
+			"Weiter: " + str(CATALOG.TRACKS[cup_index + 1].name), _next_cup_race, "primary", "next"
+		)
+		secondary = RESULT_WIDGETS.Action.new().setup("Zur Spieleauswahl", _return_to_world, "secondary")
+	else:
+		# Die zwei nächsten Schritte groß (Auftrag 18.11.): gleich noch einmal oder eine
+		# andere Strecke wählen. Spielewelt und Lernen bleiben klein darunter.
+		primary = RESULT_WIDGETS.Action.new().setup("Noch einmal", _restart_setup, "primary", "replay")
+		secondary = RESULT_WIDGETS.Action.new().setup("Zur Streckenwahl", _leave_to_track_choice, "secondary", "next")
+	primary.name = "ResultPrimary"
+	secondary.name = "ResultSecondary"
+	var main_row := BoxContainer.new()
+	main_row.name = "ResultMainActions"
+	main_row.add_child(primary)
+	main_row.add_child(secondary)
+	modal_column.add_child(main_row)
+	var more_row := BoxContainer.new()
+	more_row.name = "ResultMoreActions"
+	if pending_cup_next:
+		more_row.add_child(RESULT_WIDGETS.Action.new().setup("Neue Fahrt auswählen", _leave_race_for_menu))
+	else:
+		more_row.add_child(RESULT_WIDGETS.Action.new().setup("Zur Spieleauswahl", _return_to_world))
+	more_row.add_child(RESULT_WIDGETS.Action.new().setup("Zum Lernen", func(): _return_to_app("learn")))
+	modal_column.add_child(more_row)
+	for row in [main_row, more_row]:
+		for action in row.get_children():
+			# Wie alle Dialogknöpfe: Ein Wischen, das auf dem Knopf beginnt, scrollt
+			# die Tafel und löst die Aktion nicht aus.
+			action.mouse_filter = Control.MOUSE_FILTER_PASS
+	if ranked:
+		modal_column.add_child(RESULT_WIDGETS.Tagline.new().setup(_place_cheer(place_now)))
+	result_view = true
+	result_camera_time = 0.0
+	# Das Ergebnis steht frei über der Szene: keine Renn-Anzeige, keine Abdunklung.
+	hud_content.hide()
+	modal.show()
+	modal_backdrop.hide()
+	_apply_responsive_layout()
+	call_deferred("_apply_responsive_layout")
+	_play_result_entrance(badge, stats)
+
+
+## Abzeichen ploppt auf, die Zeilen blenden nacheinander ein. Bei ruhiger
+## Bewegung steht alles sofort.
+func _play_result_entrance(badge: Control, stats: Control) -> void:
+	if reduced_motion:
+		badge.appear = 1.0
+		return
+	badge.play_in()
+	var rows: Array = stats.get_children()
+	for row_name in ["ResultMainActions", "ResultMoreActions", "ResultCheer"]:
+		if modal_column.has_node(row_name):
+			rows.append(modal_column.get_node(row_name))
+	for index in range(rows.size()):
+		var row: Control = rows[index]
+		row.modulate.a = 0.0
+		var fade: Tween = row.create_tween()
+		fade.tween_interval(0.12 + 0.07 * float(index))
+		fade.tween_property(row, "modulate:a", 1.0, 0.22)
+
+
+func _ranked() -> bool:
+	return mode not in ["training", "time_trial", "arena"]
+
+
+func _best_lap() -> float:
+	var best: float = 0.0
+	for lap in lap_times:
+		if lap > 0.5 and (best == 0.0 or lap < best):
+			best = lap
+	return best
+
+
+func _format_time(seconds: float) -> String:
+	var total_milliseconds: int = roundi(seconds * 1000.0)
+	var whole: int = total_milliseconds / 1000
+	return "%02d:%02d.%03d" % [whole / 60, whole % 60, total_milliseconds % 1000]
+
+
+func _result_stats_text() -> String:
+	var lines: PackedStringArray = ["Gesamtzeit   " + _format_time(elapsed)]
+	var best: float = _best_lap()
+	# Older completed saves retain their acknowledged best in the result payload,
+	# even though they never stored individual lap intervals. Display that known
+	# value without inventing history for an unfinished, partially measured lap.
+	if best == 0.0 and finished:
+		var saved_best = result_payload.get("bestLapSeconds", 0.0)
+		if typeof(saved_best) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(saved_best)):
+			if 0.0 < float(saved_best) and float(saved_best) <= elapsed + 0.001:
+				best = float(saved_best)
+	if best > 0.0 and mode not in ["arena", "training"]:
+		lines.append("Beste Runde   " + _format_time(best))
+	lines.append("Sterne gesammelt   %d" % collected.size())
+	lines.append("Belohnung   +%d Sterne" % int(result_payload.get("stars", 0)))
+	return "\n".join(lines)
+
+
+func _place_title(place: int) -> String:
+	match place:
+		1:
+			return "1. PLATZ!"
+		2:
+			return "2. Platz!"
+		3:
+			return "3. Platz!"
+	return "Platz %d" % place
+
+
+func _place_cheer(place: int) -> String:
+	match place:
+		1:
+			return "Lumo jubelt – du hast gewonnen!"
+		2:
+			return "Super gefahren – Silber für dich!"
+		3:
+			return "Stark – du stehst auf dem Treppchen!"
+	return "Gut gekämpft! Beim nächsten Mal geht es weiter nach vorn."
+
+
+func _place_color(place: int) -> Color:
+	match place:
+		1:
+			return Color("ffd86b")
+		2:
+			return Color("dfe8f2")
+		3:
+			return Color("e7a066")
+	return Color("9fe4ff")
+
+
+## Zieleinlauf: Eingaben sind aus, das Kart rollt aus, die Kamera schwenkt
+## seitlich nach vorn auf Lumo, Lumo reagiert auf den Platz. Danach erscheint
+## das Ergebnis über der weiterlaufenden 3D-Szene.
+func _start_finish_cine(place: int) -> void:
+	finish_place = place
+	finish_coast_reverse = speed < 0.0
+	finish_coast_speed = physical_velocity.length() * (-1.0 if finish_coast_reverse else 1.0)
+	finish_road_distance = previous_road_distance
+	modal.hide()
+	if is_instance_valid(controls_row):
+		controls_row.hide()
+	if is_instance_valid(player) and player.has_method("celebrate"):
+		player.celebrate(place if _ranked() else 1)
+	message.text = _place_title(place) if _ranked() else "Ziel!"
+	finish_cine_left = FINISH_CINE_REDUCED_SECONDS if reduced_motion else FINISH_CINE_SECONDS
+	if place == 1 and not reduced_motion and not lightweight and _ranked():
+		_spawn_finish_confetti()
+
+
+func _update_finish_cine(delta: float) -> void:
+	finish_cine_left = maxf(0.0, finish_cine_left - delta)
+	var total: float = FINISH_CINE_REDUCED_SECONDS if reduced_motion else FINISH_CINE_SECONDS
+	var t: float = clampf(1.0 - finish_cine_left / total, 0.0, 1.0)
+	_coast_finished_kart(delta)
+	var ahead := Vector3(-sin(player_heading), 0, -cos(player_heading))
+	if is_instance_valid(camera):
+		if reduced_motion:
+			_update_camera(delta)
+		else:
+			var blend: float = smoothstep(0.0, 1.0, t)
+			var side := Vector3(-ahead.z, 0, ahead.x)
+			var angle: float = lerpf(0.0, PI * 0.78, blend)
+			var radius: float = lerpf(6.6, 4.6, blend)
+			var offset: Vector3 = (-ahead * cos(angle) + side * sin(angle)) * radius
+			var target: Vector3 = player.position + Vector3.UP * 1.25
+			var desired: Vector3 = player.position + offset + Vector3.UP * lerpf(3.5, 1.7, blend)
+			desired = camera.position.lerp(desired, minf(1.0, delta * 6.0))
+			camera.position = _clear_finish_camera(desired, target)
+			if mode != "arena" and is_instance_valid(world):
+				camera.position = world.clip_tunnel_camera(player.position + Vector3.UP, camera.position, previous_road_distance)
+			camera.look_at(target)
+	_update_hud()
+	if finish_cine_left <= 0.0:
+		_show_result()
+
+
+## Keep the actual momentum and the same contact surface after the result is fixed.
+func _coast_finished_kart(delta: float) -> void:
+	var magnitude: float = physical_velocity.length()
+	var damped: float = move_toward(magnitude, 0.0, delta * maxf(6.0, magnitude * 0.55))
+	physical_velocity *= damped / magnitude if magnitude > 0.0 else 0.0
+	var before_horizontal: Vector3 = player.position
+	player.position += physical_velocity * delta
+	_constrain_tunnel_motion(before_horizontal)
+	if mode != "arena" and is_instance_valid(world):
+		var road: Dictionary = world.sample_road(player.position, finish_road_distance)
+		lane = float(road.lateral)
+		# Settle the existing contact projection and nearest-surface estimate.
+		# This does not steer or move the kart toward the centre of the lane.
+		for contact_step in range(4):
+			finish_road_distance = float(road.distance)
+			if not airborne and not world.in_gap(finish_road_distance):
+				# Banked road normals couple vertical contact to lateral contact.
+				# Resolve the ground before the rail so neither undoes the other.
+				player.position.y = (
+					float(road.height) + 0.035
+					+ world.ramp_height(finish_road_distance)
+					+ world.alternate_route_height(finish_road_distance, lane)
+				)
+				road = world.sample_road(player.position, finish_road_distance)
+				lane = float(road.lateral)
+			if absf(lane) > _wall_lateral_at(float(road.distance)):
+				_collide_with_rail(road)
+			road = world.sample_road(player.position, finish_road_distance)
+			lane = float(road.lateral)
+		finish_road_distance = float(road.distance)
+		var ground: float = (
+			float(road.height) + 0.035
+			+ world.ramp_height(finish_road_distance)
+			+ world.alternate_route_height(finish_road_distance, lane)
+		)
+		if airborne or world.in_gap(finish_road_distance):
+			airborne = true
+			vertical_speed -= JUMP_GRAVITY * delta
+			var before_vertical: Vector3 = player.position
+			player.position.y += vertical_speed * delta
+			_constrain_tunnel_motion(before_vertical)
+			if not world.in_gap(finish_road_distance) and player.position.y <= ground:
+				player.position.y = ground
+				airborne = false
+				vertical_speed = 0.0
+		# Grounded contact was already solved together with the rail above.
+		var normal: Vector3 = (road.basis as Basis).y
+		var forward := Vector3(-sin(player_heading), 0, -cos(player_heading))
+		var right: Vector3 = forward.cross(normal).normalized()
+		player.basis = Basis(right, normal, -normal.cross(right).normalized()).orthonormalized()
+	elif mode == "arena":
+		player.position.y = 0.035
+	finish_coast_speed = physical_velocity.length() * (-1.0 if finish_coast_reverse else 1.0)
+	speed = finish_coast_speed
+	player.set_motion(finish_coast_speed, 0.0, false, false)
+
+
+## Box props are GPU instances, not physics bodies. Use their drawn transforms.
+func _cache_finish_camera_boxes() -> void:
+	if not is_instance_valid(world) or finish_camera_world == world.get_instance_id():
+		return
+	finish_camera_world = world.get_instance_id()
+	finish_camera_boxes.clear()
+	for child in world.get_children():
+		if not child is MultiMeshInstance3D:
+			continue
+		var instances: MultiMesh = child.multimesh
+		if instances == null or not instances.mesh is BoxMesh:
+			continue
+		var bounds: AABB = instances.mesh.get_aabb()
+		for index in range(instances.instance_count):
+			var pose: Transform3D = child.global_transform * instances.get_instance_transform(index)
+			if pose.origin.distance_to(player.global_position) > 45.0 + pose.basis.get_scale().length():
+				continue
+			var scale_size: Vector3 = pose.basis.get_scale().abs()
+			var margin := Vector3(
+				0.15 / maxf(scale_size.x, 0.001),
+				0.15 / maxf(scale_size.y, 0.001),
+				0.15 / maxf(scale_size.z, 0.001)
+			)
+			finish_camera_boxes.append({
+				"inverse": pose.affine_inverse(),
+				"bounds": AABB(bounds.position - margin, bounds.size + margin * 2.0)
+			})
+
+
+func _finish_camera_segment_fraction(target: Vector3, desired: Vector3) -> float:
+	var nearest: float = 1.0
+	for box in finish_camera_boxes:
+		var inverse: Transform3D = box.inverse
+		var local_start: Vector3 = inverse * target
+		var local_end: Vector3 = inverse * desired
+		var ray: Vector3 = local_end - local_start
+		var bounds: AABB = box.bounds
+		var enter: float = 0.0
+		var leave: float = 1.0
+		for axis in range(3):
+			if absf(ray[axis]) < 0.000001:
+				if local_start[axis] < bounds.position[axis] or local_start[axis] > bounds.end[axis]:
+					enter = 2.0
+					break
+			else:
+				var first: float = (bounds.position[axis] - local_start[axis]) / ray[axis]
+				var last: float = (bounds.end[axis] - local_start[axis]) / ray[axis]
+				enter = maxf(enter, minf(first, last))
+				leave = minf(leave, maxf(first, last))
+		if enter <= leave and leave >= 0.0 and enter < nearest:
+			nearest = maxf(0.0, enter - 0.02)
+	return nearest
+
+
+func _clear_finish_camera(desired: Vector3, target: Vector3) -> Vector3:
+	_cache_finish_camera_boxes()
+	var result: Vector3 = target.lerp(desired, _finish_camera_segment_fraction(target, desired))
+	if result.distance_to(target) < 2.2 and is_instance_valid(world):
+		var road: Dictionary = world.sample_road(player.position, finish_road_distance)
+		var fallback: Vector3 = player.position - road.forward * 4.6 + (road.basis as Basis).y * 3.5
+		result = target.lerp(fallback, _finish_camera_segment_fraction(target, fallback))
+	return result
+
+
+func _skip_finish_cine() -> void:
+	if finished and finish_cine_left > 0.0:
+		finish_cine_left = 0.0
+		_show_result()
+
+
+func _spawn_finish_confetti() -> void:
+	if is_instance_valid(finish_confetti):
+		finish_confetti.queue_free()
+	var particles := CPUParticles3D.new()
+	particles.amount = 70
+	particles.lifetime = 2.4
+	particles.one_shot = true
+	particles.explosiveness = 0.85
+	particles.direction = Vector3.UP
+	particles.spread = 55.0
+	particles.initial_velocity_min = 5.0
+	particles.initial_velocity_max = 9.0
+	particles.gravity = Vector3(0, -7.5, 0)
+	particles.scale_amount_min = 0.6
+	particles.scale_amount_max = 1.1
+	# Quad with vertex colours: a plain QuadMesh drew single confetti pieces black.
+	var quad: ArrayMesh = preload("res://scripts/systems/particle_quad.gd").make(Vector2(0.12, 0.07))
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.vertex_color_use_as_albedo = true
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	quad.surface_set_material(0, mat)
+	particles.mesh = quad
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color("ffd86b"))
+	ramp.add_point(0.5, Color("53ddfd"))
+	ramp.set_color(1, Color("ff8be8"))
+	particles.color_initial_ramp = ramp
+	particles.position = player.position + Vector3.UP * 2.0
+	race_root.add_child(particles)
+	particles.emitting = true
+	finish_confetti = particles
+
+
+func _next_cup_race() -> void:
+	if not pending_cup_next or not finished:
+		return
+	cup_index += 1
+	track_id = str(CATALOG.TRACKS[cup_index].id)
+	_begin_race()
+
+
+func _restart_setup() -> void:
+	_start_selected_race(setup_snapshot)
+
+
+func _leave_race_for_menu() -> void:
+	if menu_active:
+		return
+	_save_session()
+	saved_session_available = not abandoned and (not finished or pending_cup_next)
+	_show_garage()
+
+
+## Ergebnis → „Zur Streckenwahl“: zurück ins Menü, direkt in die Rennwelten.
+func _leave_to_track_choice() -> void:
+	_leave_race_for_menu()
+	_reference_select_mode("world")
+
+
+func _rebuild_graphics() -> void:
+	var saved_transform: Transform3D = player.transform
+	var saved_heading: float = player_heading
+	var saved_item_boxes: Dictionary = item_box_collected.duplicate()
+	var saved_prisms: Dictionary = catalog_box_collected.duplicate()
+	var saved_rival_prisms: Dictionary = rival_catalog_collected.duplicate()
+	var rival_transforms: Array[Transform3D] = []
+	for rival in opponents:
+		rival_transforms.append(rival.transform)
+	var state: Dictionary = {}
+	for key in [
+		"opponent_headings",
+		"opponent_scores",
+		"opponent_targets",
+		"opponent_stuns",
+		"opponent_items",
+		"opponent_item_cooldowns",
+		"opponent_boost_times",
+		"opponent_shield_times",
+		"opponent_pulse_warning_times",
+		"arena_pickup_timers",
+	]:
+		state[key] = get(key).duplicate()
+	var saved_recording: Array = records.recording.duplicate(true)
+	var saved_replay_index: int = records.replay_index
+	var saved_battle_shots: Array = battle.save_shots() if is_instance_valid(battle) else []
+	var saved_battle_item := item
+	var saved_battle_charges := item_charges
+	var saved_item_ext: Dictionary = item_ext.save_state() if is_instance_valid(item_ext) else {}
+	_build_world()
+	if is_instance_valid(battle):
+		item = saved_battle_item
+		item_charges = saved_battle_charges
+		battle.restore_shots(saved_battle_shots)
+	if is_instance_valid(item_ext):
+		item_ext.restore_state(saved_item_ext)
+	player.transform = saved_transform
+	player_heading = saved_heading
+	for i in range(opponents.size()):
+		opponents[i].transform = rival_transforms[i]
+	for key in state:
+		var target: Array = get(key)
+		target.assign(state[key])
+	item_box_collected.assign(saved_item_boxes)
+	catalog_box_collected.assign(saved_prisms)
+	rival_catalog_collected.assign(saved_rival_prisms)
+	_sync_item_box_visibility()
+	for i in range(opponent_item_fx.size()):
+		_sync_rival_item_fx(i)
+	records.recording = saved_recording
+	records.replay_index = saved_replay_index
+	_update_camera(1, true)
+	paused = false
+	_pause()
+
+
+func _load_preferences() -> void:
+	var config := ConfigFile.new()
+	config.load(PREFERENCES)
 	preferred_reduced_motion = bool(config.get_value("race", "reduced_motion", false))
 	left_handed = bool(config.get_value("race", "left_handed", false))  # Hook kart-garage
 	var host_options: Dictionary = SceneRouter.launch_options.duplicate(true)

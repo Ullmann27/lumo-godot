@@ -43,3 +43,20 @@ Official API checks:
 - https://docs.godotengine.org/en/4.6/classes/class_videostreamplayer.html
 - https://docs.godotengine.org/en/4.6/classes/class_renderingserver.html
 - https://github.com/godotengine/godot/blob/4.6.3-stable/modules/gltf/gltf_document.cpp
+
+## Rejected first checkpoint and correction
+
+Checkpoint `3833f6537da2ceeba1b60b82cdbde4181f83e9ee` contains a truncated
+`kart_island.gd` copied from an oversized execution response. It must never be
+integrated. The follow-up reconstructs that file from the complete original
+9616 GitHub blob and reapplies exactly five explicit intro hunks. Reversing
+those hunks reproduces the full original byte-for-byte. The recorded source
+inspection covers every modified pre-existing product file. This corrects the
+source-transfer defect; it does not replace engine or media validation.
+
+The independent static review also identified remaining lifecycle work:
+orientation/safe-area can outlive the router's cover; the intro must retain a
+full-viewport black cover until its real visual surface is ready. Audio must
+pause for exactly the same focus/tree states as the film. Player time is a
+playback clock, not a count of successfully decoded images. These open points
+are not described as completed acceptance here.
