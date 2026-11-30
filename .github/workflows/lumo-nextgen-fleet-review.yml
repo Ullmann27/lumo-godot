@@ -14,6 +14,9 @@ on:
       - scripts/tests/kart_production_vehicle_regression.gd
       - scripts/tests/kart_fleet_regression.gd
       - scripts/tests/kart_nextgen_fleet_capture.gd
+      - scripts/tests/kart_tail_fleet_capture.gd
+      - scripts/tests/helpers/kart_visible_mesh_probe.gd
+      - scripts/tests/kart_visible_mesh_probe_regression.gd
       - tools/art/build_meshy_lods.py
       - tools/art/meshy_lod_*.py
       - tools/art/meshy_glider_position_locks.json
@@ -31,6 +34,9 @@ on:
       - scripts/games/kart_production_vehicle.gd
       - scripts/games/kart_meshy_feedback.gd
       - scripts/tests/kart_nextgen_fleet_capture.gd
+      - scripts/tests/kart_tail_fleet_capture.gd
+      - scripts/tests/helpers/kart_visible_mesh_probe.gd
+      - scripts/tests/kart_visible_mesh_probe_regression.gd
       - tools/art/build_meshy_lods.py
       - tools/art/meshy_lod_*.py
       - tools/art/meshy_glider_position_locks.json
@@ -110,13 +116,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for probe in kart_meshy_assets_regression kart_production_vehicle_regression kart_fleet_regression; do
+          for probe in kart_visible_mesh_probe_regression kart_meshy_assets_regression kart_production_vehicle_regression kart_fleet_regression; do
             timeout 600s godot --headless --single-threaded-scene --path "$GITHUB_WORKSPACE/production" --script "res://scripts/tests/$probe.gd" > "$RUNNER_TEMP/fleet-proof/$probe.log" 2>&1
             if grep -nE 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/fleet-proof/$probe.log"; then
               printf '%s\n' "Godot regression $probe reported an error." >&2
               exit 1
             fi
-            grep -E '\[(MeshyKart|ProductionKart|KartFleet)\] PASS' "$RUNNER_TEMP/fleet-proof/$probe.log"
+            grep -E '\[(VisibleMeshProbe|MeshyKart|ProductionKart|KartFleet)\] PASS' "$RUNNER_TEMP/fleet-proof/$probe.log"
           done
           cp production/evidence/lumo_kart_runtime/karts/runtime_contract.json "$RUNNER_TEMP/fleet-proof/runtime_contract.json"
       - name: Render the 24 stock production designs with frozen Original Lumo

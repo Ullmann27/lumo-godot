@@ -48,3 +48,7 @@ Für jede APK den tatsächlichen Hostcommit, nativen Commit, PCK-Hash, ARM64-Inh
 ## Zusätzlicher Quellen-Vorabcheck
 
 Die technische Ergänzung steht in `docs/engineering/SOURCE_PROVENANCE_CHECKS.md`; die Repository-Zuordnung in `config/dual-platform.json`. `tools/ci/source_parity.py` muss seine begrenzte Prüftiefe ausdrücklich ausweisen. Seine Metadatenquittung und lokalen Negativtests ersetzen weder den bestehenden Vertrag `game.dual-ci-provenance/v1` noch die Pflichtprüfungen und die endgültige Provider-/Artefaktabnahme. Vor einer Änderung aktuelle parallele Integrationszweige erneut lesen und erhalten.
+
+## Positionsgetreue Geometrieaufnahme
+
+Die quantitative Prüfung der tatsächlich sichtbaren Karosserieflächen verwendet `scripts/tests/helpers/kart_visible_mesh_probe.gd`: ursprüngliche Rendervertices und Indices jeder Oberfläche, einschließlich aller ursprünglichen Dreiecke. `Mesh.get_faces()` erzeugt in der gebundenen Godot-Version gerundete TriangleMesh-Hilfsdaten und darf diese Aufnahme nicht ersetzen. Die 16 echten Engine-Regressionsprüfungen laufen im bestehenden Fleet-Gate vor den Fahrzeugprüfungen. Der strenge BVH-/Komponentenprüfer bleibt unverändert. Ein geometrisch bestandener Modellversuch benötigt zusätzlich eine bestandene visuelle Prüfung und einen tatsächlichen Produktionsanschluss. Der bisherige V2-Kupferpfeil ist trotz 27 bestandener Geometriesamples wegen sichtbarer Sitz-/Haubenverluste nicht zur Produktion zugelassen.
