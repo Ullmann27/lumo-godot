@@ -1,0 +1,43 @@
+{
+  "schema": "lumo.kart-authoring-source-verification/v1",
+  "authoring_commit": "e6dfc3ee34820e87455e0c09e6931263af199ad3",
+  "product_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "verified_before_execution": true,
+  "files": [
+    {
+      "path": "tools/lumo_kart_art/film/action_storyboard.gd",
+      "sha256": "004eede0ae80d6a21a5691950f6fbf7fe6145cbe3f03bf7b8fd2f4de836b09ca",
+      "bytes": 2923
+    },
+    {
+      "path": "tools/lumo_kart_art/film/capture_action_section.gd",
+      "sha256": "5d5fd7cc02fd887b6a9d6e703631d9170688d95efd2a70749fa7ef3de8778869",
+      "bytes": 8601
+    },
+    {
+      "path": "tools/lumo_kart_art/film/scene_snapshot.gd",
+      "sha256": "7fe158e2a1dc707d2205c9e5658cfd03e48298631133d090262c2166669995bc",
+      "bytes": 26819
+    },
+    {
+      "path": "tools/lumo_kart_art/film/label_raster_transfer.gd",
+      "sha256": "8758a798dc4ba49f12460ed062d9585ceb22aeb2225da6b45aa36eba288eb494",
+      "bytes": 14524
+    },
+    {
+      "path": "tools/lumo_kart_art/film/export_action_snapshot.gd",
+      "sha256": "9b5217cc89153a90c1b76d9578557093b0e4545c75fd002d59a4870562921680",
+      "bytes": 4004
+    },
+    {
+      "path": "tools/lumo_kart_art/film/capture_cpu_snapshot.py",
+      "sha256": "5ba6fc1cb9260cbce45a1d99957d1d6edd20295372c675c90ec1a8f2eee5331d",
+      "bytes": 8629
+    },
+    {
+      "path": "tools/lumo_kart_art/film/snapshot_contract.py",
+      "sha256": "93cd283484d7218cf06a8fc9c8c2510d03fece3a959f055be62f7c78c6972ed3",
+      "bytes": 8013
+    }
+  ]
+}

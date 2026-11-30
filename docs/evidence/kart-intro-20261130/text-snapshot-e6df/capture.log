@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[KartDetail] windwerk_3000 medium {"facade":0,"facade_skips":{"boxes":3410,"dark":0,"distance":0,"size":3410,"tilt":0},"life":70,"light":45,"props":171,"stage":20,"triangles":{"banner":16,"decal":372,"glow":3020,"props":155632},"wear":186} 73 ms
+[KartActionCapture] SAMPLE track=windwerk_3000 frames=1

@@ -1,0 +1,172 @@
+{
+	"actual_action_frames": 1,
+	"capture_sha256": "9b5217cc89153a90c1b76d9578557093b0e4545c75fd002d59a4870562921680",
+	"elapsed_ms": 11633,
+	"failures": [],
+	"fps": 24,
+	"frames": [
+		{
+			"camera": {
+				"fov": 52.0,
+				"transform": [
+					-0.191209927201271,
+					0.130295380949974,
+					-0.972862720489502,
+					-0.030871145427227,
+					0.989861667156219,
+					0.138639584183693,
+					0.981063604354858,
+					0.0565426498651505,
+					-0.185249000787735,
+					163.037460327148,
+					40.652587890625,
+					-313.764434814453
+				]
+			},
+			"cars": [
+				{
+					"boost": false,
+					"brake": 0.36,
+					"distance": 62.4817307692308,
+					"drift": true,
+					"driver": "fox",
+					"lane": 0.545294673755596,
+					"motor": {
+						"body_db": -23.5998821258545,
+						"body_pitch": 1.45794916152954,
+						"downshifts": 0,
+						"gear": 2,
+						"load": 0.0,
+						"rpm": 0.694597495527728,
+						"style": "comet",
+						"upshifts": 1
+					},
+					"speed": 21.9615384615385,
+					"steer": 0.86,
+					"style": "comet",
+					"throttle": false,
+					"track_distance": 1332.48173076923,
+					"transform": [
+						-0.541065871715546,
+						0.129832327365875,
+						-0.830897927284241,
+						0.0486735887825489,
+						0.991189539432526,
+						0.123183399438858,
+						0.83957052230835,
+						0.0262075532227755,
+						-0.542618274688721,
+						154.618789672852,
+						39.3012657165527,
+						-313.586578369141
+					],
+					"yaw": 0.28
+				},
+				{
+					"boost": false,
+					"brake": 0.36,
+					"distance": 60.7979190243471,
+					"drift": true,
+					"driver": "rabbit",
+					"lane": -2.9,
+					"motor": {
+						"body_db": -23.0165138244629,
+						"body_pitch": 1.6837352514267,
+						"downshifts": 1,
+						"gear": 2,
+						"load": 0.0,
+						"rpm": 0.838371638701888,
+						"style": "gecko_velo",
+						"upshifts": 2
+					},
+					"speed": 26.5073385766038,
+					"steer": 0.473,
+					"style": "gecko_velo",
+					"throttle": false,
+					"track_distance": 1330.79791902435,
+					"transform": [
+						-0.426588177680969,
+						0.124386519193649,
+						-0.895851850509644,
+						0.0457751899957657,
+						0.992197751998901,
+						0.115966565907001,
+						0.903286874294281,
+						0.00846218224614859,
+						-0.428953647613525,
+						157.208068847656,
+						38.8511047363281,
+						-310.797241210938
+					],
+					"yaw": 0.154
+				},
+				{
+					"boost": false,
+					"brake": 0.36,
+					"distance": 62.5190114259251,
+					"drift": true,
+					"driver": "lion",
+					"lane": 2.9,
+					"motor": {
+						"body_db": -22.8672943115234,
+						"body_pitch": 1.59545457363129,
+						"downshifts": 1,
+						"gear": 1,
+						"load": 0.0,
+						"rpm": 0.876724852577127,
+						"style": "boru_rally",
+						"upshifts": 1
+					},
+					"speed": 18.38983837113,
+					"steer": 0.473,
+					"style": "boru_rally",
+					"throttle": false,
+					"track_distance": 1332.51901142593,
+					"transform": [
+						-0.431529462337494,
+						0.131226077675819,
+						-0.892503261566162,
+						0.0484469272196293,
+						0.99130654335022,
+						0.12232893705368,
+						0.900797069072723,
+						0.00954950880259275,
+						-0.434135496616364,
+						153.904159545898,
+						39.6099815368652,
+						-315.809356689453
+					],
+					"yaw": 0.154
+				}
+			],
+			"frame": 66,
+			"shot": "drift_and_pass",
+			"time_seconds": 2.75
+		}
+	],
+	"full_movie_accepted": false,
+	"motors": [
+		{
+			"downshifts": 0,
+			"style": "comet",
+			"upshifts": 1
+		},
+		{
+			"downshifts": 1,
+			"style": "gecko_velo",
+			"upshifts": 2
+		},
+		{
+			"downshifts": 1,
+			"style": "boru_rally",
+			"upshifts": 1
+		}
+	],
+	"renderer": "forward_plus",
+	"required_action_frames": 144,
+	"sample_only": true,
+	"schema": "lumo.kart-action-section/v1",
+	"section": 0,
+	"storyboard_sha256": "004eede0ae80d6a21a5691950f6fbf7fe6145cbe3f03bf7b8fd2f4de836b09ca",
+	"track": "windwerk_3000"
+}

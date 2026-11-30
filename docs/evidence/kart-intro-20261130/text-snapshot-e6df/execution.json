@@ -1,0 +1,128 @@
+{
+  "schema": "lumo.kart-cpu-snapshot-execution/v1",
+  "status": "captured",
+  "exit_code": 0,
+  "timed_out": false,
+  "failures": [],
+  "product_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+  "engine": {
+    "version": "4.6.3.stable.official.7d41c59c4",
+    "sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+  },
+  "section": 0,
+  "frame": 66,
+  "argv": [
+    "/workspace/library-files/lumo-production-a5882150/native-tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--single-threaded-scene",
+    "--audio-driver",
+    "Dummy",
+    "--max-fps",
+    "60",
+    "--main-pack",
+    "/run/lumo-native-candidate-9616e292/lumo3d.pck",
+    "--script",
+    "/run/lumo-intro-e6df-snapshot-20261130-v1/authoring/export_action_snapshot.gd",
+    "--",
+    "--output=/run/lumo-intro-e6df-snapshot-20261130-v1/scene",
+    "--section=0",
+    "--sample-frame=66",
+    "--source-commit=9616e292c468cea6022351d0eae527248b30d3bf"
+  ],
+  "finished_at": "2026-11-30T13:35:24.713887+00:00",
+  "elapsed_seconds": 13.426430233999781,
+  "children_peak_rss_kib": 643608,
+  "preflight": {
+    "available_memory_bytes": 3011153920,
+    "output_free_bytes": 2057965568
+  },
+  "input_sha256_before_and_after": {
+    "/run/lumo-native-candidate-9616e292/candidate.json": "0e5d8982d557ceb0f9c6177ff16f2a2e851a8945aa7ea88fcab7413cbbe7dfbf",
+    "/run/lumo-native-candidate-9616e292/lumo_game_source.json": "c8f44c91f60d3bfcc1d08d569731c0c79d20a0785b00d1bbaa8a3da5cc1eeaa6",
+    "/run/lumo-native-candidate-9616e292/source-files.json": "2e4e574facb1bfb57d88c35d5bc30fb19413864be4cdd3f9019c8456c6d9b21f",
+    "/run/lumo-native-candidate-9616e292/lumo3d.pck": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+    "/workspace/library-files/lumo-production-a5882150/native-tools/bin/Godot_v4.6.3-stable_linux.x86_64": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/action_storyboard.gd": "004eede0ae80d6a21a5691950f6fbf7fe6145cbe3f03bf7b8fd2f4de836b09ca",
+    "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_action_section.gd": "5d5fd7cc02fd887b6a9d6e703631d9170688d95efd2a70749fa7ef3de8778869",
+    "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/scene_snapshot.gd": "7fe158e2a1dc707d2205c9e5658cfd03e48298631133d090262c2166669995bc",
+    "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/label_raster_transfer.gd": "8758a798dc4ba49f12460ed062d9585ceb22aeb2225da6b45aa36eba288eb494",
+    "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/export_action_snapshot.gd": "9b5217cc89153a90c1b76d9578557093b0e4545c75fd002d59a4870562921680",
+    "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/capture_cpu_snapshot.py": "5ba6fc1cb9260cbce45a1d99957d1d6edd20295372c675c90ec1a8f2eee5331d",
+    "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/snapshot_contract.py": "93cd283484d7218cf06a8fc9c8c2510d03fece3a959f055be62f7c78c6972ed3"
+  },
+  "files": [
+    {
+      "path": "authoring/action_storyboard.gd",
+      "bytes": 2923,
+      "sha256": "004eede0ae80d6a21a5691950f6fbf7fe6145cbe3f03bf7b8fd2f4de836b09ca"
+    },
+    {
+      "path": "authoring/capture_action_section.gd",
+      "bytes": 8601,
+      "sha256": "5d5fd7cc02fd887b6a9d6e703631d9170688d95efd2a70749fa7ef3de8778869"
+    },
+    {
+      "path": "authoring/capture_cpu_snapshot.py",
+      "bytes": 8629,
+      "sha256": "5ba6fc1cb9260cbce45a1d99957d1d6edd20295372c675c90ec1a8f2eee5331d"
+    },
+    {
+      "path": "authoring/export_action_snapshot.gd",
+      "bytes": 4004,
+      "sha256": "9b5217cc89153a90c1b76d9578557093b0e4545c75fd002d59a4870562921680"
+    },
+    {
+      "path": "authoring/label_raster_transfer.gd",
+      "bytes": 14524,
+      "sha256": "8758a798dc4ba49f12460ed062d9585ceb22aeb2225da6b45aa36eba288eb494"
+    },
+    {
+      "path": "authoring/scene_snapshot.gd",
+      "bytes": 26819,
+      "sha256": "7fe158e2a1dc707d2205c9e5658cfd03e48298631133d090262c2166669995bc"
+    },
+    {
+      "path": "authoring/snapshot_contract.py",
+      "bytes": 8013,
+      "sha256": "93cd283484d7218cf06a8fc9c8c2510d03fece3a959f055be62f7c78c6972ed3"
+    },
+    {
+      "path": "capture.log",
+      "bytes": 790,
+      "sha256": "37cf69573fdb0cbc4069f7b860f147081a56074fb29328327981ddd3649bf124"
+    },
+    {
+      "path": "native-candidate.json",
+      "bytes": 11937,
+      "sha256": "0e5d8982d557ceb0f9c6177ff16f2a2e851a8945aa7ea88fcab7413cbbe7dfbf"
+    },
+    {
+      "path": "native-source-files.json",
+      "bytes": 2750158,
+      "sha256": "2e4e574facb1bfb57d88c35d5bc30fb19413864be4cdd3f9019c8456c6d9b21f"
+    },
+    {
+      "path": "native-source.json",
+      "bytes": 553,
+      "sha256": "c8f44c91f60d3bfcc1d08d569731c0c79d20a0785b00d1bbaa8a3da5cc1eeaa6"
+    },
+    {
+      "path": "scene/capture.json",
+      "bytes": 3794,
+      "sha256": "1e65bbf7a7d5a678f46ad85ccf5c50a68c94394ee9ce9f41fa6564e4ed80d1cf"
+    },
+    {
+      "path": "scene/original-scene.glb",
+      "bytes": 41084940,
+      "sha256": "705c52222c4d0d74e215635ab7f18879d1ca54a6b3871121672c65785eb1c0e6"
+    },
+    {
+      "path": "scene/snapshot.json",
+      "bytes": 297327,
+      "sha256": "7820c40fcdf6b5867a2f3b5c618e26ed7ae797b04c0eb40e49e2973da358ea8d"
+    }
+  ],
+  "native_raster_equivalent": false,
+  "full_film_accepted": false
+}

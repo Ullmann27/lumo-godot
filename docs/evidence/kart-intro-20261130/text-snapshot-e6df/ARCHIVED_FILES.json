@@ -1,0 +1,59 @@
+{
+  "schema": "lumo.kart-text-snapshot-archive/v1",
+  "authoring_commit": "e6dfc3ee34820e87455e0c09e6931263af199ad3",
+  "product_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "files": [
+    {
+      "path": "capture.json",
+      "bytes": 3794,
+      "sha256": "1e65bbf7a7d5a678f46ad85ccf5c50a68c94394ee9ce9f41fa6564e4ed80d1cf",
+      "git_blob": "ad4b9074a94387398d5207d87f87a48a53d87204",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "capture.log",
+      "bytes": 790,
+      "sha256": "37cf69573fdb0cbc4069f7b860f147081a56074fb29328327981ddd3649bf124",
+      "git_blob": "a6841f106ba276471a79b48215c8e17e5968f00f",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "execution.json",
+      "bytes": 5635,
+      "sha256": "4733b1750921bbd2c58e61ad3893b96737238a720b7b879ce4cdc6cc6d00b048",
+      "git_blob": "f717ec725fa157cfc72efd429273ef19cbf5cf01",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "native-candidate.json",
+      "bytes": 11937,
+      "sha256": "0e5d8982d557ceb0f9c6177ff16f2a2e851a8945aa7ea88fcab7413cbbe7dfbf",
+      "git_blob": "f8ff2cb14660be439fbff2fd4ac306eb2d7c4ade",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "native-source-files.json.gz",
+      "bytes": 773532,
+      "sha256": "c21d89f741bf9bcc5354ba19966088dcf13b75973c50c3802bc783b381d3be69",
+      "git_blob": "84606d14fcf4219dbb5428b32e71a1d0d882cd6e",
+      "encoding": "base64"
+    },
+    {
+      "path": "native-source.json",
+      "bytes": 553,
+      "sha256": "c8f44c91f60d3bfcc1d08d569731c0c79d20a0785b00d1bbaa8a3da5cc1eeaa6",
+      "git_blob": "d16060df8d075aa5f43d593c82bd2a42eb9f1c71",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "snapshot.json.gz",
+      "bytes": 45682,
+      "sha256": "417a27ae9cb5ac4140a83bb0cd350c45a911221bd13be085464194717461ec71",
+      "git_blob": "88e6e08013b2d5abcfc606f449d10d7126c68612",
+      "encoding": "base64"
+    }
+  ],
+  "glb_in_git": false,
+  "glb_sha256": "705c52222c4d0d74e215635ab7f18879d1ca54a6b3871121672c65785eb1c0e6",
+  "glb_bytes": 41084940
+}
