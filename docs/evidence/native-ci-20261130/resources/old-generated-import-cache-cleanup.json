@@ -1,0 +1,26 @@
+{
+  "schema": "game.generated-cache-cleanup/v1",
+  "started_at_unix": 1796035436.3317337,
+  "inventory_sha256": "8cdc9232543c1779549ddfde954c2c9fdf0f44beb61f229b6bbbf81e93034315",
+  "removed_files": 6232,
+  "removed_file_bytes": 530138694,
+  "repositories": [
+    {
+      "root": "/workspace/scratch/2c007901863c/lumo-godot",
+      "head": "85b0b600091eca320116468186a02d151b04e67b",
+      "tree": "d6b5a61e92f6ac32a2d79cb7a385cba47ddecb05",
+      "tracked_and_untracked_status_identical": true,
+      "all_mapped_source_bytes_reverified": true
+    },
+    {
+      "root": "/workspace/scratch/2c007901863c/lumo-godot-completion",
+      "head": "a7f281d132ea09a545e23280e225e848b225156c",
+      "tree": "1798f8b2a014851fdabc9f69882b2d3c0fb91e81",
+      "tracked_and_untracked_status_identical": true,
+      "all_mapped_source_bytes_reverified": true
+    }
+  ],
+  "scope": "Only mapped untracked generated Godot imports. All original sources, existing dirty work, Git objects, branches, tags, metadata and unrelated files retained.",
+  "finished_at_unix": 1796035436.9920883,
+  "workspace_free_after_bytes": 794779648
+}
