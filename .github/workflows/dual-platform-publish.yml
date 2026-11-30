@@ -1,0 +1,48 @@
+name: Verified native Android handoff
+on:
+  workflow_dispatch:
+    inputs:
+      github_acceptance_run:
+        description: Completed successful full native GitHub run for this exact selected commit
+        required: true
+        type: string
+      gitlab_acceptance_pipeline:
+        description: Subsequently completed independent full native GitLab pipeline
+        required: true
+        type: string
+      gitlab_acceptance_project:
+        description: Independent GitLab project ID
+        required: true
+        type: choice
+        options: ['89650561', '88341388']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verified-handoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GITLAB_TOKEN: ${{ secrets.LUMO_GITLAB_READ_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+      - name: Verify both completed runs and publish only the actual tested pack
+        env:
+          FIRST_RUN: ${{ inputs.github_acceptance_run }}
+          SECOND_PIPELINE: ${{ inputs.gitlab_acceptance_pipeline }}
+          SECOND_PROJECT: ${{ inputs.gitlab_acceptance_project }}
+        run: |
+          python3 ci/dual_native/publish.py --github-run "$FIRST_RUN" \
+            --gitlab-pipeline "$SECOND_PIPELINE" --gitlab-project "$SECOND_PROJECT" \
+            --output exports/native-android-handoff
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lumo-android-handoff-${{ github.sha }}
+          path: exports/native-android-handoff/
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,50 @@
+{
+  "schema": "lumo.native-producer-contract-validation/v1",
+  "scope": "Contract, source-command binding and publication failure paths; no complete native provider acceptance",
+  "unit_tests": {
+    "core_and_standalone_release": 30,
+    "portable_native_producer": 12,
+    "failed": 0
+  },
+  "static_validation": {
+    "bound_native_cells": 48,
+    "required_checks_including_actual_pck": 49,
+    "original_shell_run_blocks": 203,
+    "original_shell_syntax_errors": 0,
+    "new_yaml_files_parsed": 6,
+    "new_shell_blocks_parsed": 20,
+    "python_compile": "passed"
+  },
+  "independent_reviews": [
+    "current matrix and original command preservation",
+    "provider/PCK/host handoff and source immutability"
+  ],
+  "full_github_acceptance": "not_run",
+  "full_gitlab_acceptance": "not_run",
+  "release_accepted": false,
+  "files": {
+    ".github/workflows/dual-platform-acceptance.yml": "2dd68e507243301890fcafcb5c0d0a97d5c0af2200d2753cfdc09b6004dbca1e",
+    ".github/workflows/dual-platform-contract.yml": "ac9f70883493738edbbab1564efe2fa1bb0d5dd306b20c1d755643a51b22c0d1",
+    ".github/workflows/dual-platform-publish.yml": "6d3964edf8d42e79801ee16eb4dd77d9bfad52786c60a372ef60af459498bb3e",
+    ".github/workflows/lumo-nextgen-fleet-review.yml": "43883412a7b3ab52880951d213a7aaba8c2e4e348d0caea7923715379a431bd7",
+    ".gitignore": "e04375dcad90a49b8de74543678be73a367b2057e1edb1d9825d0eb0bf2b344f",
+    ".gitlab-ci.yml": "2d488ace7ec8f78adcadb87d4122727f663d91bf19d35e936f0e2d4c351fca68",
+    ".gitlab/ci/dual-native.yml": "ead89f92d0780fe5a5f374e3fd8eb5a7cf29a17c645bede1fd772e8c2f624558",
+    "ci/dual-platform-policy.json": "6419de11159015b3699c1ef9b5654930c3288040305dc3a57d4b4fc700a42874",
+    "ci/dual_native/additional-checks.yml": "791ed0a6e302b3303b304ebb24519289f8d81a7a1eacdfb48e6250cc4f0683de",
+    "ci/dual_native/aggregate.py": "b615c0e8d09f754b036d3e1841656e33a21ec1d6db3e5c7a1ed526541afddab8",
+    "ci/dual_native/bootstrap.sh": "4f6d3676260571593212ebf33aa85906bd644f60763a590af857ea298c997ed4",
+    "ci/dual_native/canonical_checkout.py": "838ff1d1389542904e22b990bab4bbc93683f0d5c62ae91911c79400325d71a3",
+    "ci/dual_native/plan.json": "8d69afef14a8116aedbcd1635945760998d2766b7750ad233adbfa989913a6aa",
+    "ci/dual_native/prepare.py": "4814df137b13208239a0975019e3c29e5cda3bcab61c325a66dcba6fd9d92034",
+    "ci/dual_native/publish.py": "df3cab1610438a230b8525ae99a42262f6be10a510ab3a7c39c668a79b9da389",
+    "ci/dual_native/run_job.py": "0d0b23a54b9eebc6d231fbb019fe0873efb574c7e664107667d717a8cf69a8cc",
+    "ci/dual_native/setup-bindings.json": "69f7916ff54d819fbd90f8679977eec3583754b6b519f49852807358b4ecce17",
+    "ci/dual_native/test_contract.py": "4df4dc9024e074943ce15646ddd1a3da510210f29748a409e3c3868fcdf0cfc2",
+    "docs/DUAL_PLATFORM_STANDARD.md": "0a944aa0d05f094b9b605b86bae93268b720d77769155a9781f6079d5de7ab6c",
+    "docs/engineering/SOURCE_PROVENANCE_CHECKS.md": "2d1462285a18ef37ae9013a8351b6216b3428347a463a8fd58c842b09144a3c3",
+    "tools/require_native_release.py": "32893605be55f3606ddb70815e0478e5dcca402a8b4b1a7c988fc9ae8c925e3b",
+    "tools/tests/test_dual_platform_provenance.py": "67e053e1a9322847339c647b78100b6ac0ab77fa69e60113334cdef49cfcadfd",
+    "tools/verify_dual_platform_provenance.py": "bf20e3f1e7a754c7bcb7fcaa1aa2d54e714472ea049470180e31729d65d89307"
+  }
+}

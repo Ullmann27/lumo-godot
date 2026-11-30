@@ -46,3 +46,39 @@ Ein endgültiger Freigabebeleg wird ausschließlich nach bestandenem Live-Provid
 Der vorhandene `build.yml`-Ablauf ruft vor beiden Veröffentlichungen (`softprops/action-gh-release` und GitHub Pages) zwingend `tools/require_native_release.py` auf. Er lädt die originalen Belege anhand der expliziten GitHub-Run-, GitLab-Pipeline- und Projekt-ID. Nach der doppelten Abnahme müssen der tatsächlich veröffentlichte PCK und der im tatsächlichen APK enthaltene `assets/lumo3d.pck` bytegleich zu einem der akzeptierten PCKs sein. Die tatsächliche APK-Signatur wird erneut gegen das Zertifikat aus dem zuvor SHA-geprüften bestehenden Keystore geprüft. Vorhandene interne Kandidaten bleiben für Tests baubar; ohne Belege ist Veröffentlichung gesperrt.
 
 Privater GitLab-Artefaktzugriff kann einen bereits eingerichteten lesenden `LUMO_GITLAB_READ_TOKEN` erfordern. Dieser Change legt keine Tokens an und erweitert keine Kontorechte. Fehlender Zugriff blockiert die Freigabe. Das ist kein Produktfehler. Das ursprüngliche Signiermaterial bleibt an seinem bestehenden Ort.
+
+## Ergänzender Quellen-Vorabcheck
+
+[Technische Einbindung und Wahrheitsgrenzen](engineering/SOURCE_PROVENANCE_CHECKS.md): `tools/ci/source_parity.py` ergänzt den unveränderten gemeinsamen Abnahmevertrag um unabhängigen GitHub-Commit-/Tree-Readback und prüfbare Ressourcenquittungen. Sein Metadatenjob ist keine Produkt- oder APK-Abnahme; bestehende finale Gates bleiben erforderlich.
+
+## Vollständig ausführbarer nativer Prüflauf
+
+### Bindung und Pflichtumfang
+
+`.github/workflows/dual-platform-acceptance.yml` erzeugt die erste vollständige Prüfung. `ci/dual_native/plan.json` bindet 48 echte native Zellen aus den aktuellen Workflowdateien; der anschließende Check `pck-export-boot` ergibt 49 Pflichtprüfungen. Der Plan enthält die ursprünglichen 30 GitLab-Portzellen, alle sechs eigentlichen Reference-Ausführungen einschließlich der immer ausgeführten Fahrerprüfung, aktuelle World-/Bauwelt-/Lern- und Menüprüfungen sowie reale Material-, Speicher-/Audio-, Profil-, Race-Lifetime-, Gebiets- und Introprüfungen. Der Introtest verlangt vier tatsächlich dekodierte Filmframes. Der Materialrastervertrag verlangt Schema 4 mit 288 Bildern für alle 24 Designs; die ursprünglichen 14 GLB-/LOD-Familienprüfungen bleiben erhalten.
+
+Vor Ausführung werden die aktuellen Workflowblobs und jeder Originalblock mit SHA256 gebunden. Der portable Runner erhält sämtliche Testblöcke. Nur ausdrücklich geprüfte Installations-/Provideranpassungen und die Umleitung alter Screenshotveröffentlichung in private Jobartefakte sind zulässig. Unbekannte Aktionen, mutierende historische Recovery-Jobs oder unaufgelöste Providerkontexte stoppen die Ausführung. Eine Änderung der Quellen erfordert einen neuen führenden Commit und beide Prüfungen erneut.
+
+Jede Zelle verwendet einen neuen detached Worktree mit vollständigen Ressourcen, die binär und anhand des Archivs geprüfte Godot-Version 4.6.3, ein neues Benutzerprofil und einen frischen vollständigen Import. Es wird kein `.godot`-Cache zwischen Zellen oder Anbietern geteilt. Bildprüfungen benötigen einen nachgewiesenen Xvfb-/Mesa-Kontext; ein fehlendes Display ist ein Infrastrukturfehler und erlaubt kein Überspringen. Direkt nach dem sauberen Import werden erzeugte UID-/Import-Sidecars und aus getrackten GLBs stammende Bilder einzeln inventarisiert. Nur unverändert beobachtete Importderivate bleiben erlaubt; Autorquellen, HEAD und Tree müssen unverändert bleiben.
+
+### Zweite Umgebung und genaue Commitzuordnung
+
+Die neue `.gitlab-ci.yml` lädt den vollständigen nativen Include. Eine API-/Webpipeline benötigt `LUMO_PRODUCT_COMMIT` und `LUMO_GITHUB_ACCEPTANCE_RUN`. Vor dem frischen kanonischen Clone prüft der GitLab-Runner den tatsächlich abgeschlossenen erfolgreichen ersten GitHub-Lauf auf genau diesem Produktcommit. Vorhandener lesender `LUMO_GITHUB_READ_TOKEN` ist nur für privat unzugängliche Quellen nötig. Signierschlüssel werden nicht übertragen.
+
+Die ausdrückliche Policyoption `gitlab_source_transport: fresh-canonical-checkout` erlaubt dabei einen separaten GitLab-Ausführungscommit. `source.commit`/`source.tree` benennen den tatsächlichen kanonischen Produktcheckout; `environment.execution_commit`/`execution_tree` benennen die unabhängige GitLab-CI-Revision. Live-Pipelinevariablen, Ausführungscommit und Original-Proof-Job werden später erneut geprüft. Das ist keine behauptete Repository-Spiegelung. Andere Policies behalten ohne diese Option den identischen Repository-SHA-Vertrag. Die ergänzende Source-Parity-Prüfung wird entsprechend den Hinweisen in `docs/engineering/SOURCE_PROVENANCE_CHECKS.md` behandelt.
+
+Beide Anbieter verwenden Ubuntu-24.04-Container. Die vollständigen installierten Paket- und Python-Versionen werden je Zelle erfasst und als `build-dependencies.json` gebunden. Abweichende installierte Buildabhängigkeiten verhindern die gemeinsame Abnahme und müssen konkret aufgelöst werden.
+
+### Originalbelege und tatsächlicher PCK-Export
+
+Die vollständigen Originalprotokolle, Bilder und JSON-Belege bleiben je nativer Zelle in ihrem gesonderten Providerartefakt `proof.zip` erhalten. Der Aggregator prüft diese Archive und ihre einzelnen Dateien vollständig gegen die gespeicherten Hashes. Das abschließende kompakte `dual-platform-proof`-Archiv bettet diese umfangreichen Roharchive nicht nochmals ein: Es enthält deren Prüfsummen und Ergebnis-/Dateimanifeste, die Source- und Abhängigkeitsinventare sowie den tatsächlichen PCK. Die originalen Einzelartefakte bleiben zusätzlich bis zu ihrer Provider-Ablauffrist erhalten.
+
+Erst nach allen 48 bestandenen Zellen importiert der Aggregator nochmals einen frischen Worktree, exportiert den tatsächlichen Android-PCK und bootet genau seine Bytes aus einem leeren Verzeichnis. Enginefehler trotz Exit 0, fehlende Startmarker oder geänderte Quellen verhindern den Proof. Eine abgeschlossene Einzelanbieterprüfung bezeichnet sich noch nicht als doppelte Freigabe.
+
+### Separater abschließender Handoff
+
+Nach erfolgreichem GitLab-Ende wird `.github/workflows/dual-platform-publish.yml` auf demselben kanonischen Commit mit `github_acceptance_run`, `gitlab_acceptance_pipeline` und `gitlab_acceptance_project` gestartet. Dieser dritte Lauf liest die beiden abgeschlossenen Providerzustände und originalen Archive erneut, prüft zeitliche Reihenfolge, Quellen-/Ressourcen-/Abhängigkeitsidentität sowie sämtliche Pflichtprüfungen und übernimmt ein tatsächlich geprüftes GitHub-PCK. Er baut keinen ungeprüften Ersatzpack.
+
+Die Android-Übergabe enthält `lumo_game.pck`, `lumo_game_source.json`, `godot-acceptance.json`, `native-dual-platform-policy.json`, `DUAL_PLATFORM_ACCEPTANCE.json` und `SHA256SUMS`. Der Vertrag `game.native-handoff/v1` benennt den kanonischen Sourcecommit und beide vollständigen Läufe. Die Source-JSON-Datei liegt später neben der PCK in der Host-APK; ihre tatsächliche PCK-Prüfsumme wird nicht selbstreferenziell in den Pack eingebettet. Der Host prüft seine tatsächlichen `assets/lumo_game.pck`/`assets/lumo_game_source.json`, Originalsignatur und Gerätefunktion gesondert. Native PCK-Abnahme ist keine APK- oder Geräte-Performancefreigabe.
+
+Der bestehende Standalone-Veröffentlichungsweg in `build.yml` bleibt durch `require_native_release.py` an das tatsächlich eingebettete `assets/lumo3d.pck` und den policygebundenen Originalsignierer gekoppelt. Ein fehlender abgeschlossener Anbieterbeleg, Billing-/Runnerblocker oder tatsächlicher Produktfehler hält beide Auslieferungswege geschlossen. Implementierte Producer und grüne Vertrags-Negativtests allein behaupten keinen erfolgten vollständigen Anbieter- oder Renderlauf.
