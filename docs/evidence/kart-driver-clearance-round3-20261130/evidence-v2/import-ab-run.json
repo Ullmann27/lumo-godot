@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/a419059a55eb/toolchain-godot-4.6.3/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/diagnostic-import",
+    "--script",
+    "res://capture_import.gd",
+    "--",
+    "--candidate=/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/candidate-v2/assets/kart/production/driver_clearance/fleet/kupferpfeil.glb",
+    "--sha256=22954b4ed58c9925542dc1255a46cda91a21dbaee445df89022fc46c6969191b",
+    "--output=/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/evidence-v2/import-ab"
+  ],
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "exit_code": 0,
+  "elapsed_seconds": 0.26486101799991957
+}
