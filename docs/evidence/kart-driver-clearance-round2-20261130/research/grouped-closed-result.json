@@ -1,0 +1,38 @@
+{
+  "status": "INCOMPLETE_RESEARCH_NOT_A_CANDIDATE_ACCEPTANCE",
+  "method": "A real Blender diagnostic jointly differenced all originally closed components and kept original open panels separate. No GLB was emitted and no27-pose/runtime/material/visual acceptance was performed for this prototype.",
+  "rows": [
+    {
+      "node": "LOD0",
+      "source_closed_parts": 45,
+      "source_open_parts": 0,
+      "triangles": 16498,
+      "strict_components": 12,
+      "strict_open_components": 0,
+      "remaining_open_sizes": [],
+      "elapsed_seconds": 19.357252850000805
+    },
+    {
+      "node": "LOD1",
+      "source_closed_parts": 45,
+      "source_open_parts": 0,
+      "triangles": 7418,
+      "strict_components": 12,
+      "strict_open_components": 0,
+      "remaining_open_sizes": [],
+      "elapsed_seconds": 9.962990138999885
+    },
+    {
+      "node": "LOD2",
+      "status": "FAIL",
+      "error": "Passage has unclosed or non-manifold edges",
+      "vertices": 1926,
+      "faces": 2260,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 2,
+      "location": "Two original opposite paint-face junctions around x=-0.75 and x=+0.75, away from the measured central clearance.",
+      "elapsed_seconds": 4.486533802999475
+    }
+  ],
+  "next_required": "Retain only provably untouched closed source components exactly, jointly cut affected closed solids, close open panels, then export/reimport and rerun the unchanged strict27-pose verifier."
+}

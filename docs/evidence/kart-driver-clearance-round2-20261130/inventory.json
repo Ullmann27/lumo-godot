@@ -1,0 +1,71 @@
+{
+  "schema": "lumo.checkpoint-file-inventory/v1",
+  "base_commit": "96a1a23f8668c93e38c54cfd34d831c9b3dc17f3",
+  "files": [
+    {
+      "path": "tools/lumo_kart_art/review/build_tail_passage.py",
+      "sha256": "8d72c3ac4e9d2c8d0a4239ba62f948aece3c0420e649ceb75c900f15fe0e0ded",
+      "utf8_bytes": 49863
+    },
+    {
+      "path": "tools/lumo_kart_art/review/build_driver_clearance_fleet.py",
+      "sha256": "a53973a39926d251d4b36580f1da6c2b0c2f1523fad7f285b557b55521acf747",
+      "utf8_bytes": 20130
+    },
+    {
+      "path": "tools/lumo_kart_art/review/test_authored_clearance_components.py",
+      "sha256": "1c367f779e503d1a0cb3ed26e0c4a416c6fd22e82e68a5ad3c893c878dbfc9a2",
+      "utf8_bytes": 9651
+    },
+    {
+      "path": "scripts/tests/kart_authored_clearance_candidate_capture.gd",
+      "sha256": "72500fe427f85b98b755225859a49ca1b79e918c573187ae95cf53d16ba848c2",
+      "utf8_bytes": 6958
+    },
+    {
+      "path": "scripts/tests/kart_authored_clearance_candidate_capture.gd.uid",
+      "sha256": "aa6887e5ccf9f8f31abab7188c14afb3d093878a61f7573041d0ca9d5cddf264",
+      "utf8_bytes": 20
+    },
+    {
+      "path": "docs/evidence/kart-driver-clearance-round2-20261130/observed-results.json",
+      "sha256": "ff67100af62f8282c9ddb48f2ab3b4d32587c0c86189b64882289ca81d5cb230",
+      "utf8_bytes": 7838
+    },
+    {
+      "path": "docs/evidence/kart-driver-clearance-round2-20261130/skin-identity.json",
+      "sha256": "29d7acb3283a1369eaebb824931636d26deb1593c465c4e9347f6f19561b955e",
+      "utf8_bytes": 6201
+    },
+    {
+      "path": "docs/evidence/kart-driver-clearance-round2-20261130/geometry-diagnosis.json",
+      "sha256": "13cf86e141ec941bb37703ecb8f0d487e95decc257ffe1f56dc4824fdf9897e4",
+      "utf8_bytes": 3803
+    },
+    {
+      "path": "docs/evidence/kart-driver-clearance-round2-20261130/component-tests.recovered.txt",
+      "sha256": "183aff196bf4383db0fcec0e694a67c0490243022ec8a9c1e0f972804a52b4f2",
+      "utf8_bytes": 930
+    },
+    {
+      "path": "docs/evidence/kart-driver-clearance-round2-20261130/research/grouped-closed-result.json",
+      "sha256": "c493a0c59aad69f61426b33b60ae1c78b54c4d1c1c8d80d11e8c38a6fb32fe08",
+      "utf8_bytes": 1461
+    },
+    {
+      "path": "docs/evidence/kart-driver-clearance-round2-20261130/research/import-compression-source.json",
+      "sha256": "e2b78c2eb1419218c601296d04e747cedfc41acb00b549ec2c8e86b3aca467b2",
+      "utf8_bytes": 855
+    },
+    {
+      "path": "docs/evidence/kart-driver-clearance-round2-20261130/README.md",
+      "sha256": "efed5ad62b542df45e169a7ed372dee96f0f13bfcc6259660e8ca7560b31c156",
+      "utf8_bytes": 5750
+    },
+    {
+      "path": "docs/evidence/kart-driver-clearance-round2-20261130/research/diagnose_closed_group.py.txt",
+      "sha256": "11c40f6c6054c811d33ae241409c227cb4e91c3a27dea662c850171057cb19c6",
+      "utf8_bytes": 2339
+    }
+  ]
+}

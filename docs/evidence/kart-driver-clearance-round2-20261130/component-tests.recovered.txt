@@ -1,0 +1,18 @@
+Recovered completed Blender4.3.2 unittest output, before environment loss.
+Source SHA-256: 1c367f779e503d1a0cb3ed26e0c4a416c6fd22e82e68a5ad3c893c878dbfc9a2
+
+test_accidental_shrink_outside_clearance_is_rejected ... ok
+test_actual_kupferpfeil_far_lod_exposes_seven_original_open_panels ... ok
+test_collinear_lip_is_retriangulated_without_moving_corners_or_uvs ... ok
+test_collinear_repair_cannot_cross_a_material_boundary ... ok
+test_complete_hull_deletion_is_rejected ... ok
+test_degenerate_source_is_rejected ... ok
+test_fully_removed_component_requires_one_containing_convex_volume ... ok
+test_mixed_source_routes_only_closed_parts_to_solid_boolean ... ok
+test_nonfinite_source_is_rejected ... ok
+test_open_panel_cannot_expand_the_original_outer_fit ... ok
+test_original_extent_can_shrink_only_inside_measured_clearance ... ok
+test_three_face_junction_is_rejected_instead_of_becoming_three_panels ... ok
+
+Ran12 tests in0.542s
+OK

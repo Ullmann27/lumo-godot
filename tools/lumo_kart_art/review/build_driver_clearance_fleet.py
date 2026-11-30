@@ -20,7 +20,8 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_tail_passage import build_mesh, captured_transform, node_transforms, tangents, INNER_MATERIAL
+from build_tail_passage import (build_mesh, build_authored_components, captured_transform,
+                                node_transforms, tangents, INNER_MATERIAL)
 from gltf_mesh_geometry import StaticGLB
 from meshy_surface_clearance import build_surface, SCHEMA as SURFACE_RECIPE
 
@@ -181,14 +182,14 @@ def fleet_family(root, output_root, design, spec, spec_sha):
         # Millimetre-scale lip bevels are retained in the close/showroom view.
         # They are below a pixel at distance and needlessly multiply far-LOD faces.
         bevel = 0.002 if node["name"] in ("LOD0", "ShowroomDetail") else 0.0
-        replacements[node["mesh"]], facts = build_mesh(asset, node["mesh"], transforms[node_index],
-            scoped_spec(spec, design), False, solid_rim_bevel_m=bevel)
+        replacements[node["mesh"]], facts = build_authored_components(asset, node["mesh"], transforms[node_index],
+            scoped_spec(spec, design), solid_rim_bevel_m=bevel)
         facts["node"] = node["name"]
         report.append(facts)
     if {row["node"] for row in report} != {"LOD0", "LOD1", "LOD2", "ShowroomDetail"}:
         raise ValueError("Incomplete authored fleet geometry")
     return emit(asset, output, replacements, INNER_MATERIAL,
-                revision(spec, spec_sha, asset, -1, "indexed solid difference; close lip only"), report)
+                revision(spec, spec_sha, asset, -1, "independent closed solids and bounded original open panels"), report)
 
 
 def meshy_family(root, output_root, design, spec, spec_sha, lod_entry, levels=(0, 1, 2)):

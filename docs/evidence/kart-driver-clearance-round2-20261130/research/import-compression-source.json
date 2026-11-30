@@ -1,0 +1,16 @@
+{
+  "repository": "godotengine/godot",
+  "ref": "4.6.3-stable",
+  "path": "modules/gltf/gltf_document.cpp",
+  "blob": "563d53d8b6dd9fb06c4b20ba226b0ec78a99ffae",
+  "url": "https://github.com/godotengine/godot/blob/4.6.3-stable/modules/gltf/gltf_document.cpp",
+  "verified_source_facts": {
+    "macro": "GLTF_IMPORT_FORCE_DISABLE_MESH_COMPRESSION",
+    "value": 64,
+    "append_from_file_sets": "state->force_disable_compression = p_flags & GLTF_IMPORT_FORCE_DISABLE_MESH_COMPRESSION",
+    "surface_flag_removed_when_true": "RS::ARRAY_FLAG_COMPRESS_ATTRIBUTES"
+  },
+  "implemented_in_this_checkpoint": false,
+  "controlled_ab_runtime_test_completed": false,
+  "required_product_followup": "Specific source-bound .glb.import meshes/force_disable_compression setting; independent fresh ResourceLoader scene import and actual captured geometry comparison."
+}

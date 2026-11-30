@@ -1,0 +1,30 @@
+import json,sys,time
+from pathlib import Path
+sys.path.insert(0,str(Path.cwd()/'tools/lumo_kart_art/review'))
+import bpy,numpy as np
+from mathutils import Vector
+from build_tail_passage import authored_components,_AuthoredMeshSubset,build_mesh,node_transforms
+from build_driver_clearance_fleet import scoped_spec
+from gltf_mesh_geometry import StaticGLB
+from verify_tail_fleet import components
+base=Path('/run/lumo-work-a419059a55eb/clearance-round2')
+asset=StaticGLB(Path('assets/kart/production/fleet/kupferpfeil.glb'));transforms=node_transforms(asset.document)
+spec=scoped_spec(json.loads(Path('assets/kart/production/tail_passage/r03_driver_clearance.json').read_text()),'kupferpfeil')
+report=[]
+for name in ['LOD0','LOD1','LOD2']:
+ start=time.monotonic();bpy.ops.wm.read_factory_settings(use_empty=True)
+ node_id,node=next((i,n) for i,n in enumerate(asset.document['nodes']) if n.get('name')==name)
+ original=authored_components(asset,node['mesh']);closed=[r for r in original if r['closed']];opened=[r for r in original if not r['closed']]
+ subset=_AuthoredMeshSubset(asset,node['mesh'],[reference for component in closed for reference in component['references']])
+ try:
+  parts,facts=build_mesh(subset,0,transforms[node_id],spec,False,solid_rim_bevel_m=.002 if name=='LOD0' else 0.0)
+  for component in opened:
+   panel=_AuthoredMeshSubset(asset,node['mesh'],component['references']);extra,_=build_mesh(panel,0,transforms[node_id],spec,True,bounds_tolerance_m=.0041);parts.extend(extra)
+  points,faces=[],[]
+  for part in parts:
+   offset=len(points);points.extend(Vector(p) for p in part['attributes']['POSITION']);faces.extend(tuple(int(v)+offset for v in f) for f in np.asarray(part['indices']).reshape(-1,3))
+  topology=components(points,faces)
+  row={'node':name,'source_closed_parts':len(closed),'source_open_parts':len(opened),'triangles':len(faces),'strict_components':len(topology),'strict_open_components':sum(not p['closed'] for p in topology),'remaining_open_sizes':[len(p['faces']) for p in topology if not p['closed']],'elapsed_seconds':time.monotonic()-start}
+ except Exception as error:row={'node':name,'error':str(error),'elapsed_seconds':time.monotonic()-start}
+ report.append(row);print(json.dumps(row),flush=True)
+(base/'kupferpfeil-grouped-closed-diagnosis.json').write_text(json.dumps(report,indent=2)+'\n')

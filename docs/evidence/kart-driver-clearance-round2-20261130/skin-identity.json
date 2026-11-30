@@ -1,0 +1,172 @@
+{
+  "schema": "lumo.measured-skin-identity/v1",
+  "status": "PASS_OBSERVED_BEFORE_ENVIRONMENT_LOSS",
+  "source_spec": "assets/kart/production/tail_passage/r03_driver_clearance.json",
+  "source_spec_sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00",
+  "rows": [
+    {
+      "key": "kupferpfeil_boost_lod0",
+      "expected_sha256": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_boost_lod1",
+      "expected_sha256": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_boost_lod2",
+      "expected_sha256": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_celebrate_lod0",
+      "expected_sha256": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_celebrate_lod1",
+      "expected_sha256": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_celebrate_lod2",
+      "expected_sha256": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_drift_lod0",
+      "expected_sha256": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_drift_lod1",
+      "expected_sha256": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_drift_lod2",
+      "expected_sha256": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_hit_lod0",
+      "expected_sha256": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_hit_lod1",
+      "expected_sha256": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_hit_lod2",
+      "expected_sha256": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_jump_lod0",
+      "expected_sha256": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_jump_lod1",
+      "expected_sha256": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_jump_lod2",
+      "expected_sha256": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_landing_lod0",
+      "expected_sha256": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_landing_lod1",
+      "expected_sha256": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_landing_lod2",
+      "expected_sha256": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_left_lod0",
+      "expected_sha256": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_left_lod1",
+      "expected_sha256": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_left_lod2",
+      "expected_sha256": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_right_lod0",
+      "expected_sha256": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_right_lod1",
+      "expected_sha256": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_right_lod2",
+      "expected_sha256": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_seated_lod0",
+      "expected_sha256": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_seated_lod1",
+      "expected_sha256": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66",
+      "baseline_matched": true,
+      "candidate_matched": true
+    },
+    {
+      "key": "kupferpfeil_seated_lod2",
+      "expected_sha256": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66",
+      "baseline_matched": true,
+      "candidate_matched": true
+    }
+  ],
+  "raw_skin_files_available": false,
+  "scope": "All27 actual baseline and candidate complete-skin files matched these original R03 digests. The assertions completed before both BVH runs; this records those observed comparisons, not replacement raw data."
+}

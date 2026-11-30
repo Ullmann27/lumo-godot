@@ -8,7 +8,7 @@ The clearance envelope is versioned beside the assets with its capture provenanc
 """
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import hashlib
 import json
 import math
@@ -361,6 +361,72 @@ def tangents(positions, normals, uv, indices):
     return np.column_stack((tangent, sign)).astype("<f4")
 
 
+def repair_collinear_export_faces(bm):
+    """Retriangulate a zero-area lip without moving or deleting its corners.
+
+    A Boolean can leave a redundant corner on an existing triangle edge.
+    Blender's constrained triangulation then emits a collinear triangle beside
+    that edge. Rotating its longest shared diagonal splits the neighbouring
+    real triangle at the redundant corner. The covered surface is identical;
+    the neighbour supplies its original affine UV field to both new triangles.
+    Material boundaries and genuinely non-collinear slivers remain errors.
+    """
+    uv_layers = list(bm.loops.layers.uv.values())
+
+    def delivered_area(face):
+        if len(face.verts) != 3:
+            raise ValueError("Export repair requires triangulated faces")
+        points = np.asarray([tuple(vertex.co) for vertex in face.verts], dtype="<f4")
+        return float(np.linalg.norm(np.cross(points[1] - points[0], points[2] - points[0])) * 0.5)
+
+    repaired = 0
+    while True:
+        face = next((item for item in bm.faces if delivered_area(item) <= 1e-14), None)
+        if face is None:
+            return repaired
+        choice = None
+        for edge in sorted(face.edges, key=lambda item: item.calc_length(), reverse=True):
+            if len(edge.link_faces) != 2:
+                continue
+            neighbour = next(item for item in edge.link_faces if item != face)
+            if neighbour.material_index != face.material_index or delivered_area(neighbour) <= 1e-14:
+                continue
+            a, c = edge.verts
+            b = next(vertex for vertex in face.verts if vertex not in edge.verts)
+            pa, pb, pc = (np.asarray(tuple(vertex.co), dtype=float) for vertex in (a, b, c))
+            direction = pc - pa
+            length_squared = float(direction @ direction)
+            if length_squared <= 1e-20:
+                continue
+            fraction = float((pb - pa) @ direction / length_squared)
+            if not 0.0 < fraction < 1.0 or np.linalg.norm(pb - (pa + fraction * direction)) > 1e-9:
+                continue
+            d = next(vertex for vertex in neighbour.verts if vertex not in edge.verts)
+            if any(item.other_vert(b) == d for item in b.link_edges):
+                continue
+            fields = {loop.vert: [loop[layer].uv.copy() for layer in uv_layers]
+                      for loop in neighbour.loops}
+            fields[b] = [first.lerp(last, fraction) for first, last in zip(fields[a], fields[c])]
+            choice = edge, neighbour.material_index, fields
+            break
+        if choice is None:
+            raise ValueError("A degenerate export triangle has no source-preserving collinear edge repair")
+        edge, material, fields = choice
+        rotated = bmesh.ops.rotate_edges(bm, edges=[edge], use_ccw=False)["edges"]
+        if len(rotated) != 1 or len(rotated[0].link_faces) != 2:
+            raise ValueError("Collinear export repair did not retain its two-face diagonal")
+        for triangle in rotated[0].link_faces:
+            if len(triangle.verts) != 3 or delivered_area(triangle) <= 1e-14:
+                raise ValueError("Collinear export repair failed to produce two positive-area triangles")
+            triangle.material_index = material
+            for loop in triangle.loops:
+                for layer, value in zip(uv_layers, fields[loop.vert]):
+                    loop[layer].uv = value
+        repaired += 1
+        if repaired > len(bm.faces):
+            raise ValueError("Collinear export repair did not converge")
+
+
 def export_mesh(obj, original_triangles, original_normals, transform, uv_count, liner_index):
     mesh = obj.data
     # Boolean geometry is evaluated in common vehicle coordinates. Returning
@@ -372,6 +438,7 @@ def export_mesh(obj, original_triangles, original_normals, transform, uv_count, 
     bm.from_mesh(mesh)
     bmesh.ops.dissolve_degenerate(bm, dist=1e-8, edges=list(bm.edges))
     bmesh.ops.triangulate(bm, faces=list(bm.faces), quad_method="BEAUTY", ngon_method="BEAUTY")
+    obj["export_collinear_edge_rotations"] = repair_collinear_export_faces(bm)
     bm.to_mesh(mesh)
     bm.free()
     mesh.update()
@@ -535,6 +602,7 @@ def build_mesh(asset, mesh_index, transform, spec, thin_panel,
               "output_triangles": sum(len(part["indices"]) // 3 for part in result),
               "before": before, "after": after, "source_bounds_max_change": bound_difference,
               "export_topology": mesh_topology(obj),
+              "export_collinear_edge_rotations": int(obj.get("export_collinear_edge_rotations", 0)),
               "protected_reduction": protected_reduction,
               "surface_orientation": orientation,
               "vehicle_bounds_axis_change_m": vehicle_bound_changes.tolist(),
@@ -549,6 +617,206 @@ def build_mesh(asset, mesh_index, transform, spec, thin_panel,
     for cutter in cutters:
         bpy.data.objects.remove(cutter, do_unlink=True)
     return result, report
+
+
+def authored_components(asset, mesh_index):
+    """Separate authored solids from open panels without joining touching shells.
+
+    A far LOD can contain genuine, single-sided grille panels alongside closed
+    body parts. Feeding that mixture to a solid Boolean with self-intersection
+    handling corrupts otherwise valid shells. UV/render seams are welded only
+    for this topology classification; delivered attributes stay independent.
+    """
+    primitives = asset.document["meshes"][mesh_index]["primitives"]
+    positions, faces, references, unique = [], [], [], {}
+    for primitive_index, primitive in enumerate(primitives):
+        if primitive.get("mode", 4) != 4:
+            raise ValueError("Authored component is not a triangle primitive")
+        points = asset.array(primitive["attributes"]["POSITION"])
+        if not np.isfinite(points).all():
+            raise ValueError("Non-finite authored component position")
+        welded = []
+        for point in points:
+            key = tuple(float(value) for value in np.asarray(point, dtype="<f4"))
+            if key not in unique:
+                unique[key] = len(positions)
+                positions.append(key)
+            welded.append(unique[key])
+        indices = asset.array(primitive["indices"]).reshape(-1, 3).astype(int)
+        for face_index, face in enumerate(indices):
+            if np.any(face < 0) or np.any(face >= len(points)):
+                raise ValueError("Out-of-range authored component index")
+            ids = tuple(welded[index] for index in face)
+            triangle = np.asarray([positions[index] for index in ids])
+            area = np.linalg.norm(np.cross(triangle[1] - triangle[0], triangle[2] - triangle[0])) * 0.5
+            if len(set(ids)) != 3 or area <= 1e-14:
+                raise ValueError("Degenerate authored component triangle")
+            faces.append(ids)
+            references.append((primitive_index, face_index))
+    parent = list(range(len(faces)))
+
+    def root(index):
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    edges = defaultdict(list)
+    for index, face in enumerate(faces):
+        for a, b in zip(face, face[1:] + face[:1]):
+            edges[tuple(sorted((a, b)))].append(index)
+    for linked in edges.values():
+        if len(linked) == 2:
+            parent[root(linked[1])] = root(linked[0])
+    groups = defaultdict(list)
+    for index in range(len(faces)):
+        groups[root(index)].append(index)
+    boundaries = defaultdict(list)
+    for edge, linked in edges.items():
+        counts = Counter(root(index) for index in linked)
+        for group, count in counts.items():
+            if count == 2:
+                continue
+            if count != 1 or len(linked) != 1:
+                raise ValueError("Authored source has a non-manifold component junction")
+            boundaries[group].append(edge)
+    result = []
+    for group, indices in sorted(groups.items(), key=lambda item: min(item[1])):
+        boundary = boundaries[group]
+        if boundary:
+            degrees = Counter(vertex for edge in boundary for vertex in edge)
+            if any(count != 2 for count in degrees.values()):
+                raise ValueError("Authored open panel has a branched boundary")
+        result.append({"references": [references[index] for index in indices],
+                       "source_triangles": len(indices), "closed": not boundary,
+                       "boundary_edges": len(boundary)})
+    if not result:
+        raise ValueError("Authored source has no nondegenerate components")
+    return result
+
+
+class _AuthoredMeshSubset:
+    """An immutable accessor view over exactly one original component."""
+
+    def __init__(self, source, mesh_index, references):
+        self.document = {"materials": source.document.get("materials", []),
+                         "meshes": [{"primitives": []}]}
+        self.arrays = []
+        selected = defaultdict(list)
+        for primitive, face in references:
+            selected[primitive].append(face)
+        for primitive_index, face_indices in sorted(selected.items()):
+            original = source.document["meshes"][mesh_index]["primitives"][primitive_index]
+            indices = source.array(original["indices"]).reshape(-1, 3).astype(int)[face_indices]
+            used, inverse = np.unique(indices.reshape(-1), return_inverse=True)
+            attributes = {}
+            for name, accessor in original["attributes"].items():
+                attributes[name] = len(self.arrays)
+                self.arrays.append(source.array(accessor, normalized=name != "POSITION")[used])
+            index_accessor = len(self.arrays)
+            self.arrays.append(inverse.astype("<u4"))
+            self.document["meshes"][0]["primitives"].append(
+                {**original, "attributes": attributes, "indices": index_accessor})
+
+    def array(self, accessor, normalized=False):
+        return self.arrays[accessor]
+
+
+def build_authored_components(asset, mesh_index, transform, spec, solid_rim_bevel_m=0.002):
+    """Cut closed parts independently and close original open panels inward.
+
+    This is candidate authoring, not production registration. The unchanged
+    source, the 4-mm bounded inner-panel recipe and every component's strict
+    closure checks are recorded. An open input never enters a solid Boolean.
+    """
+    components = authored_components(asset, mesh_index)
+    groups, reports = {}, []
+    original_positions = []
+    for component_index, component in enumerate(components):
+        subset = _AuthoredMeshSubset(asset, mesh_index, component["references"])
+        component_positions = []
+        for primitive in subset.document["meshes"][0]["primitives"]:
+            component_positions.extend(subset.array(primitive["attributes"]["POSITION"]))
+        original_positions.extend(component_positions)
+        points = np.asarray([tuple(transform @ Vector(point)) for point in component_positions])
+        containing_volume = None
+        for volume_index, volume in enumerate(spec.get("volumes", [spec])):
+            planes = np.asarray(volume["planes"])
+            if np.all(points @ planes[:, :3].T - planes[:, 3] <= 0.0):
+                containing_volume = volume_index
+                break
+        if containing_volume is not None:
+            # A convex cutter containing every original vertex contains every
+            # triangle and the whole solid. Its empty difference is expected,
+            # and this proof prevents unexplained deletion of a source part.
+            reports.append({"component": component_index, "source_closed": component["closed"],
+                            "source_boundary_edges": component["boundary_edges"],
+                            "source_triangles": component["source_triangles"], "output_triangles": 0,
+                            "fully_containing_clearance_volume": containing_volume,
+                            "method": "complete source component inside one convex clearance volume"})
+            continue
+        try:
+            parts, report = build_mesh(subset, 0, transform, spec, not component["closed"],
+                solid_rim_bevel_m=solid_rim_bevel_m if component["closed"] else 0.0,
+                bounds_tolerance_m=0.0041 if not component["closed"] else None)
+        except ValueError as error:
+            raise ValueError("Authored component %d (%s): %s" %
+                             (component_index, "solid" if component["closed"] else "open panel", error)) from error
+        report.update({"component": component_index, "source_closed": component["closed"],
+                       "source_boundary_edges": component["boundary_edges"],
+                       "bounded_inner_panel_thickness_m": 0.0 if component["closed"] else 0.004})
+        reports.append(report)
+        for part in parts:
+            key = (part["material"], tuple(sorted(part["attributes"])))
+            if key not in groups:
+                groups[key] = {"material": part["material"],
+                               "attributes": {name: [] for name in part["attributes"]},
+                               "indices": [], "vertices": 0}
+            group = groups[key]
+            group["indices"].extend(int(index) + group["vertices"] for index in part["indices"])
+            for name, values in part["attributes"].items():
+                group["attributes"][name].append(values)
+            group["vertices"] += len(part["attributes"]["POSITION"])
+    if not groups:
+        raise ValueError("Clearance would remove the complete authored hull")
+    output = [{"material": group["material"], "indices": group["indices"],
+               "attributes": {name: np.concatenate(values) for name, values in group["attributes"].items()}}
+              for _, group in sorted(groups.items())]
+    original = np.asarray(original_positions)
+    generated = np.concatenate([part["attributes"]["POSITION"] for part in output])
+    bound_changes = np.maximum(np.abs(original.min(axis=0) - generated.min(axis=0)),
+                               np.abs(original.max(axis=0) - generated.max(axis=0)))
+    vehicle_changes = np.abs(np.asarray(transform.to_3x3())) @ bound_changes
+    original_vehicle = np.asarray([tuple(transform @ Vector(point)) for point in original])
+    generated_vehicle = np.asarray([tuple(transform @ Vector(point)) for point in generated])
+    original_low, original_high = original_vehicle.min(axis=0), original_vehicle.max(axis=0)
+    generated_low, generated_high = generated_vehicle.min(axis=0), generated_vehicle.max(axis=0)
+    expansion = np.maximum(original_low - generated_low, generated_high - original_high)
+    if expansion.max() > 2e-6:
+        raise ValueError("Component authoring expanded the original outer fit bounds: %s" % expansion.tolist())
+    # Removing a seat top actually intersecting the measured driver can shrink
+    # that axis. Do not substitute a looser centimetre tolerance: prove every
+    # removed extent came from the measured clearance, and protect all other
+    # original vertices. The runtime retains the original authored transform.
+    inside_clearance = np.zeros(len(original_vehicle), dtype=bool)
+    for volume in spec.get("volumes", [spec]):
+        planes = np.asarray(volume["planes"])
+        inside_clearance |= np.all(original_vehicle @ planes[:, :3].T - planes[:, 3] <= EPSILON, axis=1)
+    outside_generated_bounds = np.any((original_vehicle < generated_low - 2e-6)
+                                      | (original_vehicle > generated_high + 2e-6), axis=1)
+    if np.any(outside_generated_bounds & ~inside_clearance):
+        raise ValueError("Component authoring removed original bounds outside the measured clearance")
+    return output, {"mesh": mesh_index, "source_triangles": sum(row["source_triangles"] for row in components),
+                    "output_triangles": sum(len(part["indices"]) // 3 for part in output),
+                    "source_closed_components": sum(row["closed"] for row in components),
+                    "source_open_panels": sum(not row["closed"] for row in components),
+                    "vehicle_bounds_axis_change_m": vehicle_changes.tolist(),
+                    "maximum_unaffected_outer_fit_change_m": 2e-6,
+                    "removed_extent_vertices_inside_measured_clearance": int(outside_generated_bounds.sum()),
+                    "original_vehicle_bounds": [original_low.tolist(), original_high.tolist()],
+                    "generated_vehicle_bounds": [generated_low.tolist(), generated_high.tolist()],
+                    "components": reports,
+                    "method": "independent original solids; bounded original open-panel inner wall"}
 
 
 def build_asset(source_root, output_root, design, category, spec, spec_sha):

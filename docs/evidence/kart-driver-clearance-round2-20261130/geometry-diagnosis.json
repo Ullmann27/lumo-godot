@@ -1,0 +1,135 @@
+{
+  "status": "FAIL_REPAIR_IN_PROGRESS",
+  "canonical_rounding_decimals": 7,
+  "lods": [
+    {
+      "level": 0,
+      "glb": {
+        "open_components": 40,
+        "total_components": 82,
+        "exact": {
+          "unique_positions": 9419,
+          "collapsed_triangles": 0,
+          "edge_degrees": {
+            "2": 28002,
+            "4": 54
+          }
+        },
+        "rounded": {
+          "unique_positions": 9417,
+          "collapsed_triangles": 2,
+          "edge_degrees": {
+            "2": 27997,
+            "4": 55
+          }
+        }
+      },
+      "godot": {
+        "open_components": 59,
+        "total_components": 91,
+        "exact_and_rounded": {
+          "unique_positions": 9336,
+          "collapsed_triangles": 449,
+          "edge_degrees": {
+            "1": 563,
+            "2": 27009,
+            "3": 12,
+            "4": 64
+          }
+        }
+      },
+      "same_float32_triangles": false
+    },
+    {
+      "level": 1,
+      "glb": {
+        "open_components": 40,
+        "total_components": 82,
+        "exact": {
+          "unique_positions": 3631,
+          "collapsed_triangles": 0,
+          "edge_degrees": {
+            "2": 10638,
+            "4": 54
+          }
+        },
+        "rounded": {
+          "unique_positions": 3630,
+          "collapsed_triangles": 0,
+          "edge_degrees": {
+            "2": 10636,
+            "4": 55
+          }
+        }
+      },
+      "godot": {
+        "open_components": 55,
+        "total_components": 82,
+        "exact_and_rounded": {
+          "unique_positions": 3754,
+          "collapsed_triangles": 4,
+          "edge_degrees": {
+            "1": 452,
+            "2": 10404,
+            "4": 55
+          }
+        }
+      },
+      "same_float32_triangles": false
+    },
+    {
+      "level": 2,
+      "glb": {
+        "open_components": 40,
+        "total_components": 84,
+        "exact": {
+          "unique_positions": 1855,
+          "collapsed_triangles": 0,
+          "edge_degrees": {
+            "2": 5312,
+            "4": 56
+          }
+        },
+        "rounded": {
+          "unique_positions": 1854,
+          "collapsed_triangles": 0,
+          "edge_degrees": {
+            "2": 5310,
+            "4": 57
+          }
+        }
+      },
+      "godot": {
+        "open_components": 61,
+        "total_components": 86,
+        "exact_and_rounded": {
+          "unique_positions": 1974,
+          "collapsed_triangles": 8,
+          "edge_degrees": {
+            "1": 444,
+            "2": 5076,
+            "4": 57
+          }
+        }
+      },
+      "same_float32_triangles": false
+    }
+  ],
+  "source_caps": {
+    "original_lod0_duplicate_triangles": 0,
+    "original_lod1_duplicate_triangles": 0,
+    "original_lod2_opposite_paint_pairs": 2,
+    "original_lod2_open_panels": 7,
+    "candidate_new_coincident_cap_pairs_each_lod": 19,
+    "new_cap_material_index": 12,
+    "new_cap_pairs_same_orientation": true,
+    "hypothetical_removal_of_opposite_new_cap_faces": 0,
+    "closed_gate_after_that_hypothesis": false
+  },
+  "conclusions": [
+    "The7-decimal component weld alone does not explain the imported59/55/61 failures: exact imported positions already have the same counts.",
+    "Separately cutting overlapping original solids creates19 same-facing coincident cut-cap pairs. They must not be deleted as opposite internal interfaces.",
+    "The default Godot import changes source Float32 triangle positions and creates additional edge defects. Compression is a primary-source-supported cause hypothesis; the controlled flags=64 comparison was not yet executed.",
+    "A later product fix must bind the appropriate specific .glb.import settings and recheck the actual ResourceLoader-imported scene. A direct GLTFDocument diagnostic alone is insufficient."
+  ]
+}
