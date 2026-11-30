@@ -2,6 +2,7 @@ extends SceneTree
 ## Surface projection, seam and geometry contracts required by free driving.
 const SKY_ISLANDS=preload("res://scripts/games/kart_sky_islands.gd")
 const GARDEN = preload("res://scripts/games/garden/kart_garden_course.gd")
+const REFERENCE_COURSES = preload("res://scripts/games/kart_reference_courses.gd")
 
 func _check_garden_wall(world) -> void:
 	for apex in GARDEN.HOSE_APEXES:
@@ -42,6 +43,66 @@ func _check_banked_track(world) -> void:
 	assert(steepest > sin(deg_to_rad(29.0)), "%s: mindestens 29 Grad Überhöhung" % bank.id)
 	print("[KartBank] %s %s %.0f–%.0f m, maximal %.1f Grad" % [
 		world.track_id, bank.id, bank.start, bank.end, rad_to_deg(asin(steepest))])
+
+
+func _check_reference_banks(world) -> void:
+	# The authored bridge/spiral bank lives in the same course plan as the road.
+	# Exercise World's actual frame, projected contact and velocity, instead of
+	# forcing the legacy THRILLS layout and its distinct centrifugal-slip rule.
+	var id: String = str(world.track_id)
+	var data: Dictionary = REFERENCE_COURSES.plan(id)
+	var checked_sections: int = 0
+	var checked_samples: int = 0
+	for section: Dictionary in data.sections:
+		var expected_peak: float = 0.0
+		var actual_peak: float = 0.0
+		var section_samples: int = 0
+		for metre in range(ceili(float(section.start)), floori(float(section.end)), 2):
+			var ahead: Vector3 = world.forward(metre)
+			var horizontal_right: Vector3 = ahead.cross(Vector3.UP).normalized()
+			var bend: float = horizontal_right.dot(world.forward(metre + 5.0) - ahead)
+			var authored: float = REFERENCE_COURSES.bank_angle(id, metre, bend)
+			if absf(authored) < 0.0001:
+				continue
+			var target_roll: float = clampf(-bend * 0.68, -0.14, 0.14) + authored
+			var basis: Basis = world.frame(metre)
+			var actual_roll: float = horizontal_right.signed_angle_to(basis.x, ahead)
+			assert(absf(angle_difference(actual_roll, target_roll)) < 0.0001,
+				"%s/%s: actual road bank follows the authored course plan at %dm" % [id, section.id, metre])
+			assert((-basis.z).dot(ahead) > 0.9999 and absf(basis.determinant() - 1.0) < 0.001,
+				"%s: bank preserves a continuous orthonormal driving frame" % id)
+			var left: Vector3 = world.position_at(metre, -3.0)
+			var right: Vector3 = world.position_at(metre, 3.0)
+			assert((right - left).dot(basis.x) > 5.99,
+				"%s: visible lane width follows the same banked frame" % id)
+			for lateral: float in [-3.0, 0.0, 3.0]:
+				var position: Vector3 = world.position_at(metre, lateral)
+				var road: Dictionary = world.sample_road(position, metre)
+				assert(road.on_road and absf(float(road.lateral) - lateral) < 0.12,
+					"%s: three-dimensional bank contact stays on its driving lane" % id)
+				assert(absf(float(road.height) - position.y) < 0.08,
+					"%s: projected contact retains the banked lane height" % id)
+				for speed: float in [2.0, 45.0, 220.0]:
+					var velocity: Vector3 = world.surface_velocity(road, -basis.z, speed)
+					assert(absf(velocity.dot(road.basis.y)) < 0.002,
+						"%s: reference adhesion remains in the actual bank plane" % id)
+					assert(absf(velocity.length() - speed) < 0.002,
+						"%s: banked reference movement preserves measured world speed" % id)
+			expected_peak = maxf(expected_peak, absf(target_roll))
+			actual_peak = maxf(actual_peak, absf(actual_roll))
+			section_samples += 1
+		if section_samples > 0:
+			assert(absf(actual_peak - expected_peak) < 0.0001,
+				"%s: peak bank must match the course's own authored value" % id)
+			checked_sections += 1
+			checked_samples += section_samples
+			print("[KartReferenceBank] %s/%s samples=%d actual_peak=%.2f authored_peak=%.2f degrees" %
+				[id, section.id, section_samples, rad_to_deg(actual_peak), rad_to_deg(expected_peak)])
+	assert(checked_sections > 0 and checked_samples > 20,
+		"%s: meaningful authored banking is present and was exercised" % id)
+	var lip: float = float(data.precision_jump.take_off)
+	assert(is_zero_approx(REFERENCE_COURSES.bank_angle(id, lip, 0.1)),
+		"%s: precision launch remains outside the authored bank transition" % id)
 
 
 func _check_relief(world) -> void:
@@ -99,6 +160,8 @@ func _run() -> void:
 			assert(world.alternate_route_pitch(float(split.end)-2.0,-3.0)<0.0)
 		if id == GARDEN.ID:
 			_check_garden_wall(world)
+		elif REFERENCE_COURSES.has(id):
+			_check_reference_banks(world)
 		else:
 			_check_banked_track(world)
 		assert(world.position_at(0).distance_to(world.position_at(world.length))<0.001)

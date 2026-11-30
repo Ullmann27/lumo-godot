@@ -44,7 +44,13 @@ static func _busy(world) -> Array:
 	for marker in authored:
 		var piece: Dictionary = PIECES.resolve(world, marker)
 		if not piece.is_empty():
-			result.append(Vector2(float(piece.start) - 34.0, float(piece.end) + 10.0))
+			result.append(Vector2(float(piece.start) - PIECES.warning_lead_m(piece), float(piece.end) + 10.0))
+	# The thematic experience owns its actual warning, execution and recovery
+	# corridor. Optional generic features may use the remaining road only.
+	for entry: Dictionary in THRILLS.of(world):
+		var begin: float = float(entry.get("start", 0.0))
+		var finish: float = float(entry.get("end", begin))
+		result.append(Vector2(minf(begin, float(entry.get("sign_at", begin))), finish + 14.0))
 	result.append(Vector2(0.0, 80.0))
 	result.append(Vector2(float(world.length) - 80.0, float(world.length)))
 	for kicker in world.action.get("kickers", []):
@@ -123,7 +129,7 @@ static func plan(world) -> void:
 		if str(world.track_id) == "riesengarten_2400":
 			kind = "turbo"
 		var span: float = 88.0 if kind == "crest" else (28.0 if kind == "narrow" else 32.0)
-		var lead: float = 18.0 if kind == "turbo" else 34.0
+		var lead: float = 18.0 if kind == "turbo" else PIECES.warning_lead_m({})
 		var chosen: float = _choose(world, wish, span, busy, kind == "crest", lead)
 		if chosen < 0.0:
 			kind = "turbo"
@@ -241,6 +247,8 @@ static func _action_gate(world, entry: Dictionary, theme: Array) -> void:
 	var sign_center: Vector3 = world.position_at(at) + basis.y * 7.2
 	world._prop("box", sign_center + basis.z * 0.37, Vector3(9.0, 0.9, 0.08), Color("152c43"), basis)
 	world._sign(sign_center + basis.z * 0.43, basis, label, 0.014)
+	if str(entry.kind) == "crest":
+		PIECES._warning_sign(world, float(entry.start) - lead, "SPRUNG!\nTempo halten", Color("41dcff"))
 	var count: int = 3 if lead < 12.0 else 6
 	for n in range(count):
 		var d: float = lerpf(float(entry.start) - lead + 1.0, float(entry.start) - 1.0, float(n) / float(count - 1))

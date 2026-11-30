@@ -1,0 +1,28 @@
+{
+  "exit_code": 0,
+  "seconds": 10.67,
+  "sources_unchanged": true,
+  "bound_source_count": 612,
+  "renderer_observed": false,
+  "command": [
+    "python3",
+    "tools/run_godot_probe.py",
+    "--timeout",
+    "150",
+    "--log",
+    "/workspace/scratch/017f2851f019/host-hud-review/headless-final/probe.log",
+    "--required",
+    "[JumpHintLayout] PASS:",
+    "--",
+    "/tmp/lumo-shared-godot-20261129/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/017f2851f019/native-work",
+    "--script",
+    "res://scripts/tests/kart_jump_hint_layout_regression.gd",
+    "--",
+    "--report=/workspace/scratch/017f2851f019/host-hud-review/headless-final/observations.json"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/tmp/lumo-nextgen-godot-4.6.3/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--single-threaded-scene",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/tmp/lumo-kart-quality-godot",
+    "--editor",
+    "--import",
+    "--quit"
+  ],
+  "returncode": -9,
+  "seconds": 2.019
+}

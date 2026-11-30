@@ -2,6 +2,7 @@ name: Lumo B6 genuine before-after obstruction screenshots
 on:
   push:
     branches:
+      - integration/lumo-four-chat-zero-20261129
       - chatgpt/lumo-b6-clear-sonnenhafen-road-2026-10-17
   pull_request:
     paths:
@@ -34,7 +35,7 @@ jobs:
       - name: Import repaired 1.85km world
         run: |
           set -euo pipefail
-          timeout 240s godot --headless --path . --editor --import --quit \
+          timeout 600s godot --headless --path . --single-threaded-scene --editor --import --quit \
             2>&1 | tee "$RUNNER_TEMP/import-after.log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/import-after.log"
       - name: Render five actual post-fix Sonnenhafen driving camera frames

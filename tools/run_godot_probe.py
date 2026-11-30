@@ -74,8 +74,9 @@ def main():
     if timed_out.is_set():
         print(f'[ProbeRunner] timeout after {args.timeout:g}s', file=sys.stderr)
     if failed or timed_out.is_set() or result != 0 or not passed:
-        print('[ProbeRunner] FAIL: clean exit and required success marker were not both present',
-              file=sys.stderr)
+        print('[ProbeRunner] FAIL: clean exit and required success marker were not both present; '
+              f'exit_code={result} engine_error={failed} timed_out={timed_out.is_set()} '
+              f'required_marker_seen={passed}', file=sys.stderr)
         return 1
     return 0
 

@@ -4,6 +4,7 @@ on:
     branches:
       - fix/kart-distinct-engine-audio-20261129
       - integration/lumo-fleet-audio-20261129
+      - integration/lumo-four-chat-zero-20261129
   pull_request:
     paths:
       - 'scripts/games/kart_audio.gd'
@@ -11,6 +12,7 @@ on:
       - 'assets/audio/kart/motors/**'
       - 'assets/audio/kart/music_refresh/**'
       - 'scripts/tests/kart_sample_motor_regression.gd'
+      - 'scripts/tests/kart_motor_loop_bounds.gd'
       - 'scripts/tests/kart_music_refresh_regression.gd'
       - 'tools/tests/test_kart_motor_samples.py'
       - 'tools/run_kart_audio_checks.py'

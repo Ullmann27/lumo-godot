@@ -118,3 +118,4 @@ func _run() -> void:
 	PRODUCTION.fallback_only = false
 	print("[KartCinemaKart] PASS: live coachwork finish, high/mobile switches, unchanged pigments/mesh/brakes and workshop rebuild")
 	quit(0)
+

@@ -48,7 +48,7 @@ static func stopping_distance(factors: Dictionary, initial_speed: float = 20.0) 
 	var brake: float = acceleration(factors, true)
 	if brake <= 0.0:
 		return INF
-	var grip: float = clampf(9.0 * float(factors.get("grip", 1.0)) * PACE_SCALE * step, 0.0, 1.0)
+	var grip: float = grip_response(grip_rate(factors, false), step)
 	var scalar_speed: float = initial_speed
 	var velocity: float = initial_speed
 	var distance: float = 0.0
@@ -104,6 +104,12 @@ static func grip_rate(factors: Dictionary, drifting: bool) -> float:
 	if drifting:
 		return DRIFT_GRIP * float(factors.get("drift_grip", 1.0)) * PACE_SCALE
 	return 9.0 * float(factors.get("grip", 1.0)) * PACE_SCALE
+
+
+## Shared response in seconds: the workshop, player and AI all use the same
+## grip integration, including subdivided high-speed or delayed physics ticks.
+static func grip_response(rate: float, delta: float) -> float:
+	return 1.0 - exp(-maxf(rate, 0.0) * maxf(delta, 0.0))
 
 
 ## Drift-Ladung pro Sekunde bei Lenkausschlag axis.

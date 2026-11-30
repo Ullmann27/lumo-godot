@@ -1,0 +1,19 @@
+{
+  "candidate_sha256": "6a98871de941ea9002afe6473b98b314aafc0b0b492c12a3c54cb3d3398c468e",
+  "original_sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+  "source_triangles": 19053,
+  "fully_removed_source_triangles": 729,
+  "partially_intersected_source_triangles": 341,
+  "original_area_m2": 13.869547933258529,
+  "expected_preserved_original_area_m2": 12.937661813995982,
+  "exported_original_area_m2": 12.937661825558454,
+  "sum_signed_area_error_m2": 1.1562469434204433e-08,
+  "sum_absolute_area_error_m2": 9.87002932577221e-08,
+  "maximum_per_source_area_error_m2": 2.541846937792469e-09,
+  "largest_error_source_triangle": 13912,
+  "missing_positive_area_original_triangles": [],
+  "maximum_pair_overlap_m2": 7.954581029446581e-10,
+  "total_pair_overlap_m2": 3.8328272365399225e-09,
+  "seconds": 0.231,
+  "method": "source-face planar intersection inclusion/exclusion; pairwise output intersection"
+}

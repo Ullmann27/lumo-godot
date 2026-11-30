@@ -1,0 +1,19 @@
+{
+  "commit": "30084654b195343b04e13c83da9e2666c7663c96",
+  "run": 46298966609,
+  "artifact": 15325820229,
+  "artifact_zip_bytes": 38572,
+  "artifact_zip_sha256": "4367d80131116b64dbe6ecb26a8eb7ade186ea00648ca99e8e92515af68f0a0c",
+  "observed": "36 failed neon preconditions in the new regression; other cases executed, total 2929 checks",
+  "cause": "The new fixture wrote paid neon/rim IDs into looks without buying them. Production chosen() correctly rejected unowned items and returned stock.",
+  "repair": "Use the actual buy_option/choose path with isolated earned stars, retain a negative locked-option assertion. No production ownership gate or geometry changed.",
+  "fresh_complete_runtime_result": {
+    "status": "PASS",
+    "checks": 2958,
+    "failures": 0,
+    "engine": "4.6.3.stable.official.7d41c59c4",
+    "evidence": "../root_kart_meshy_assets_regression/report.json",
+    "source_changed_during_run": false,
+    "scope": "Actual current imported native checkout and exact hashes in report; subsequent remote CI still required"
+  }
+}

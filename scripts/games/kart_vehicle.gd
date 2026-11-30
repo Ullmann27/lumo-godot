@@ -2613,7 +2613,7 @@ func _update_lumo_visual(delta: float) -> void:
 	driver_hit_pending = false
 	lumo_animation.advance_tick(delta)
 	if is_instance_valid(production_lumo_seat):
-		production_lumo_seat.advance_tick()
+		production_lumo_seat.advance_tick(delta)
 
 
 func _process(delta: float) -> void:

@@ -40,6 +40,10 @@ static func try_launch(
 	# so that this reprojection cannot skip the lip between two physics ticks.
 	if ramp.is_empty():
 		ramp = ACTION.kicker_crossed(game.world.action, previous_contact, float(after.distance))
+	if bool(ramp.get("spatial_jump", false)):
+		# One flight owner: reference courses use their actual spatial lip
+		# plane and the shared 3D predictor in kart_reference_rivals.gd.
+		return false
 	var jump: Dictionary = game.world.jump
 	if (
 		ramp.is_empty()

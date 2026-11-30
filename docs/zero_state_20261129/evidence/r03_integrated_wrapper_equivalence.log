@@ -1,0 +1,5 @@
+{"design": "comet", "lod": 0, "attempt": 1, "surface_ratio": 1.0, "exported_triangles": 19427, "triangle_budget": null, "vehicle_bounds_axis_change_m": [0.0, 0.020464929827440432, 0.0]}
+{"status": "PASS", "geometry_differences": [], "integrated_sha256": "15636652e175623ffad496e51dd22b993efb3b8021813287362df9f304fdca71"}
+Blender 4.3.2
+
+Blender quit

@@ -2,6 +2,7 @@ name: Lumo B4 exact road index and coastal terrain performance
 on:
   push:
     branches:
+      - integration/lumo-four-chat-zero-20261129
       - chatgpt/lumo-b4-road-nearest-kd-2026-10-17
   pull_request:
     paths:
@@ -30,7 +31,7 @@ jobs:
       - name: Import all scripts and original assets
         run: |
           set -euo pipefail
-          timeout 220s godot --headless --path . --editor --import --quit \
+          timeout 600s godot --headless --path . --single-threaded-scene --editor --import --quit \
             2>&1 | tee "$RUNNER_TEMP/import.log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/import.log"
       - name: Compare all KD matches with 7500+ exact original linear distances

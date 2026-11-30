@@ -1,0 +1,12 @@
+{
+  "status": "REAL_CAPTURE_INPUT_CONTRACTS_PASS",
+  "archive_sha256": "0ed3239548d4d3673fc67c12ab2e8266c2694311947ad48957a0e81f0c3b19ec",
+  "capture_sha256": "92a67f1df7eecf1699ad7fff0f20cd61e3f5b3275ffa996df3ef7f6ef9cc0975",
+  "spec_sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00",
+  "real_capture_samples_checked": 648,
+  "real_skin_point_count_transformed": 24027,
+  "selected_comet_lod0_keys": 18,
+  "complete_matrix_keys": 1026,
+  "full_bvh_executed": false,
+  "actual_exported_fleet_accepted": false
+}

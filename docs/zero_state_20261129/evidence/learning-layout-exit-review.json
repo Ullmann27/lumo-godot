@@ -1,0 +1,46 @@
+{
+  "schema": "lumo-learning-layout-lifecycle-review-v1",
+  "status": "IMPLEMENTED_REMOTE_EXECUTION_PENDING",
+  "base_commit": "9b6aa0a68200891326888cd5f17ea4dcf855e4f9",
+  "failure": {
+    "workflow_run": 46310676466,
+    "job": 141496118459,
+    "engine": "Godot 4.6.3",
+    "function": "_update_director_view",
+    "source_line": 383,
+    "caller": "_layout",
+    "caller_source_line": 267,
+    "engine_error": true,
+    "exit_code": -15,
+    "success_marker_seen": false,
+    "log_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46310676466/job/141496118459"
+  },
+  "source_bindings": {
+    "scripts/lumo_next/learning_world_next.gd": {
+      "before": "e183d2d01c2131561c2f228f3acc7b0cd434fd02",
+      "after": "59e20b0e5cb12439d140bd9db004fc08931ba534"
+    },
+    "scripts/tests/mobile_safe_area_regression.gd": {
+      "before": "d153b6abe814265dda5405208828d5db7a3379ca",
+      "after": "4c8c12feef9e1bd72309ea6d916600643e2aafa7"
+    },
+    "scripts/learning/learning_world.gd": {
+      "unchanged": "2cb2d4b3f8baae954e585853925f8e15e25a9400"
+    },
+    "scripts/learning/learning_wonder_world.gd": {
+      "unchanged": "d83df5dff13132b22bd8273400ff2e735eac82b1"
+    },
+    "scripts/lumo_next/avatar_director.gd": {
+      "unchanged": "836bba8a2b27c612e41545aa67c1843847d10221"
+    },
+    "scripts/lumo_next/learning_lumo_actor.gd": {
+      "unchanged": "763eaae4a9c1c4349072be45d8d60aac275a2464"
+    }
+  },
+  "cause": "The base layout's early return after scene removal does not return from the derived NextGen override. Retained child objects still pass instance validity, while the detached scene has no Viewport.",
+  "fix": "Preserve super._layout() to clear its pending flag, then stop the override outside the scene tree or without required camera/header/footer. Guard the separately callable director view update against a detached scene and invalid camera.",
+  "regression_assertions_added": 7,
+  "existing_safe_area_assertions_removed": 0,
+  "new_case_scope": "Existing instantiated production learning scene, real camera/director/header/footer, actual deferred callbacks queued while attached, actual remove_child, post-exit platform signal and deferred director call. Only the existing Android inset boundary is a fixture.",
+  "execution_after_patch": "Not executed locally: executor unavailable. Full existing mobile_safe_area_regression CI gate remains mandatory."
+}

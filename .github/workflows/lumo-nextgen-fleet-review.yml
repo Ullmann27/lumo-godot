@@ -2,7 +2,7 @@ name: Lumo NextGen actual 24-design fleet review
 
 on:
   push:
-    branches: [refresh/lumo-nextgen-20261129, integration/lumo-fleet-audio-20261129]
+    branches: [refresh/lumo-nextgen-20261129, integration/lumo-fleet-audio-20261129, integration/lumo-four-chat-zero-20261129]
     paths:
       - .github/workflows/lumo-nextgen-fleet-review.yml
       - assets/kart/production/meshy_lods/**
@@ -349,3 +349,4 @@ jobs:
           path: ${{ runner.temp }}/fleet-proof/
           retention-days: 30
           if-no-files-found: error
+

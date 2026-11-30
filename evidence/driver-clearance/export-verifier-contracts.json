@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "PURE_CONTRACTS_PASS",
+  "tested_verifier_blob": "7af78c337650a92c6a35387b73bc1d3c5c3c29da",
+  "tested_verifier_sha256": "917c0d6ca98f67cd6dc4d2672ad1d1285853e6d04dc567cd94d5198580584688",
+  "tested_contract_blob": "b899b633c384cf4adfce3debef64a38b6e9351b7",
+  "writer_blob": "bb1b926c615ce4dbb555cc40f1bf6ea276148355",
+  "specification_blob": "c74329ccf6e7eddd58f50b695ebf8d4064c3175f",
+  "specification_sha256": "d002c89c8a4cc542d09c8e704e04bbdf9e8f9074a7cb38f314cee6c5ed1c6613",
+  "lod_manifest_blob": "c7364097307b380db387a45000a844417cb55211",
+  "lod_manifest_sha256": "183f3de94d9fbf805cf677b40074169e604081c363e02a885813d989398aca12",
+  "required_original_archive_sha256": "1ee9c875bc1da7956567b838b04cb55367b3a460fd082958a47f5917c1a4d464",
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m unittest discover -s tools/lumo_kart_art/review -p test_driver_clearance_export.py -v",
+  "exit_code": 0,
+  "tests_passed": 13,
+  "tests_seconds": 0.026,
+  "observed_tool_wall_seconds": 0.051738495,
+  "fixes": [
+    "Pin the reviewed R02 specification, entire original skin ZIP, and original 14-family Meshy LOD manifest; reject unbound compact repacks.",
+    "Independently verify every original fleet/Meshy source before accepting candidate source/spec/level metadata.",
+    "Require exact unique selected matrix keys and compare against a separate complete 1026-key matrix. Subsets report PARTIAL and exit 2; failures exit 1.",
+    "Re-read actual exported float32 geometry: finite attributes, unit orthogonal normal/tangent frames, UVs, unsigned index bounds, nondegenerate faces and material bindings. Preserve only the established Meshy LOD1/2 limits (8000/3000, strictly decreasing). Report authored counts against independently pinned original sources without imposing a new threshold.",
+    "Preserve original scene/texture/sampler/image declarations and material definitions, allowing only the known exterior/interior additions.",
+    "Replace an old result report with explicit FAIL when invocation raises an error."
+  ],
+  "evidence_scope": "Small pure-Python provenance and serialized-GLB mutation contracts. Fixtures are synthetic contract inputs; original project specification and LOD manifest are real pinned repository files.",
+  "expected_negative_log_line": "[DriverClearanceExport] FAIL bad source comes from the passing stale-report rejection test.",
+  "actual_bvh_matrix_executed": false,
+  "actual_exported_fleet_accepted": false,
+  "godot_reimport_accepted": false,
+  "visual_or_device_accepted": false,
+  "remaining": [
+    "Execute the complete 1026-case BVH matrix against actual exported candidates and the exact original capture archive.",
+    "Obtain a new full-skin Godot capture and validate seat/pedal/tail contact, source-surface/render comparison and device performance separately.",
+    "Ensure this pure-Python test is invoked by the final native CI gate; this blob delivery does not modify workflows or register runtime assets."
+  ],
+  "supersedes_verifier_blob": "b38df3563329b312af4d1e5d43a0f5377fa43311",
+  "budget_scope_correction": {
+    "previous_error": "The first verifier extended the existing Meshy-only 8000/3000 limits to authored hulls without an established production contract.",
+    "current_contract": "Absolute 8000/3000 limits and strictly decreasing distance counts apply only to Meshy, matching scripts/games/kart_production_vehicle.gd MESHY_LOD_TRIANGLE_BUDGETS and scripts/tests/kart_meshy_assets_regression.gd.",
+    "authored_policy": "Validate original bindings, exported render buffers, index integrity, finite nondegenerate geometry and actual BVH; report source triangles, output triangles and delta. No invented authored absolute threshold.",
+    "original_count_evidence": "docs/zero_state_20261129/evidence/authored-fleet-original-triangles.json",
+    "source_examples": [
+      {
+        "id": "koloss",
+        "LOD0": 23520,
+        "LOD1": 10112,
+        "LOD2": 3998
+      },
+      {
+        "id": "boru_rally",
+        "LOD0": 19240,
+        "LOD1": 8272,
+        "LOD2": 3270
+      },
+      {
+        "id": "comet",
+        "LOD0": 10700,
+        "LOD1": 4600,
+        "LOD2": 1818
+      }
+    ]
+  }
+}

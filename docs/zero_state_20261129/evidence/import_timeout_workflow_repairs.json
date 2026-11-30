@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "scope": "YAML load and bash -n for modified workflows; no new CI execution implied",
+  "repairs": "Only current candidate imports increased from 240 to 600 seconds with single-threaded scene import. NextGen job budget 28 minutes accommodates bounded imports plus existing independent checks. Historical baseline imports and failure gates retained.",
+  "workflows": [
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-hero-coast.yml",
+      "bash_steps": 7,
+      "sha256": "d18ed14d70e5ed54ce6a9ed2f53c8096494056e9e3210e3914c64958868cedb7"
+    },
+    {
+      "path": ".github/workflows/lumo-nextgen-design-smoke.yml",
+      "bash_steps": 7,
+      "sha256": "9b9260fa5098f2539824b463a21aa440f1d2b01d7861b02b4064d97513231cba"
+    },
+    {
+      "path": ".github/workflows/kart-rival-feedback.yml",
+      "bash_steps": 6,
+      "sha256": "840cfc4abade4ae16fa4f35fbbe9a1efbd655b9aa16047ec7679f9877cd714c7"
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-viaduct.yml",
+      "bash_steps": 6,
+      "sha256": "7f06e67562af58a936d79182df3284fcd6e2a16ddeaf0350b2d7705a4156fca8"
+    },
+    {
+      "path": ".github/workflows/lumo-kart-complete-race-1977.yml",
+      "bash_steps": 3,
+      "sha256": "a9443ac7d164faf190cf23ba62c8f6891000c6106d6b173936dd07e51bd0cbea"
+    }
+  ]
+}

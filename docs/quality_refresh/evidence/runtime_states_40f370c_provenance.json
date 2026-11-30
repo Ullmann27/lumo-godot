@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-11-29T16:17:47.180692+00:00",
+  "source_commit": "40f370c43177765c317f13e2a62093428bdf0520",
+  "workflow_run": "https://github.com/Ullmann27/lumo-godot/actions/runs/46281277601",
+  "artifact_id": 15318566777,
+  "archive_sha256": "160edb954f081e44257fdbc75556ae91e8ba88b4416f96e5aceaea51fa3edd9e",
+  "copied_report": "runtime_states_40f370c.json",
+  "copied_report_sha256": "b5bfe949c4e2c1a4ab61239257e295b5dd45371276bb27afdb2a632b2fd916dc",
+  "images": 32,
+  "resolution": [
+    1280,
+    720
+  ],
+  "renderer_actual": "OpenGL Compatibility/opengl3; Mesa llvmpipe",
+  "metadata_correction": "Original report rendering_method reads the project default forward_plus; CLI command and actual driver identify gl_compatibility/opengl3. Original report bytes preserved.",
+  "status": "FAIL: complete loop state did not complete, 22 resets; other listed hazard state fixtures passed",
+  "device_performance_measurement": false,
+  "human_playtest": false
+}

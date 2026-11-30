@@ -15,8 +15,23 @@ func configure(game: Node3D) -> void:
 		return
 	var minimum := Vector2(INF, INF)
 	var maximum := Vector2(-INF, -INF)
+	var loop: Dictionary = race.world.loop_layout
+	var mandatory: bool = bool(loop.get("mandatory", false))
+	var loop_added: bool = false
+	var physical_loop = preload("res://scripts/games/kart_physical_loop.gd")
 	for i in range(181):
-		var p: Vector3 = race._track_position(float(i) * race.track_length / 180, 0)
+		var at: float = float(i) * race.track_length / 180.0
+		if mandatory and at >= float(loop.start) and not loop_added:
+			for step in range(97):
+				var p3: Vector3 = physical_loop.point(race.world, loop, float(step) / 96.0)
+				var point := Vector2(p3.x, p3.z)
+				path.append(point)
+				minimum = minimum.min(point)
+				maximum = maximum.max(point)
+			loop_added = true
+		if mandatory and at >= float(loop.start) and at <= float(loop.start) + physical_loop.advance_of(loop):
+			continue
+		var p: Vector3 = race._track_position(at, 0)
 		path.append(Vector2(p.x, p.z))
 		minimum = minimum.min(Vector2(p.x, p.z))
 		maximum = maximum.max(Vector2(p.x, p.z))

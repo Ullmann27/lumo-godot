@@ -1,0 +1,13 @@
+test_every_delivered_triangle_is_separated_from_reserved_convex_space (test_meshy_surface_clearance.SurfaceClearanceTests.test_every_delivered_triangle_is_separated_from_reserved_convex_space) ... ok
+test_float32_cut_edge_rounding_cannot_erase_the_physical_return (test_meshy_surface_clearance.SurfaceClearanceTests.test_float32_cut_edge_rounding_cannot_erase_the_physical_return) ... ok
+test_nonuniform_original_fit_preserves_source_uv_and_local_geometry (test_meshy_surface_clearance.SurfaceClearanceTests.test_nonuniform_original_fit_preserves_source_uv_and_local_geometry) ... ok
+test_only_measured_square_is_removed_and_uv_stays_on_original_paint (test_meshy_surface_clearance.SurfaceClearanceTests.test_only_measured_square_is_removed_and_uv_stays_on_original_paint) ... ok
+test_return_exists_only_within_four_millimetres_of_actual_cut_edges (test_meshy_surface_clearance.SurfaceClearanceTests.test_return_exists_only_within_four_millimetres_of_actual_cut_edges) ... ok
+test_shared_plane_vertices_belong_to_both_halves (test_meshy_surface_clearance.SurfaceClearanceTests.test_shared_plane_vertices_belong_to_both_halves) ... ok
+test_unbounded_partition_line_cannot_create_trim (test_meshy_surface_clearance.SurfaceClearanceTests.test_unbounded_partition_line_cannot_create_trim) ... ok
+test_uncut_paint_is_exact_and_no_whole_body_inner_wall_is_added (test_meshy_surface_clearance.SurfaceClearanceTests.test_uncut_paint_is_exact_and_no_whole_body_inner_wall_is_added) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.048s
+
+OK

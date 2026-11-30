@@ -857,7 +857,10 @@ func _test_corrupt_saves() -> void:
 	_check(SESSION.load_valid(path, identity, plan).is_empty(), "a save with one flipped bit is rejected")
 	# Garbage on disk: the game starts fresh and removes the file.
 	var file := FileAccess.open(path, FileAccess.WRITE)
-	file.store_string("\u0000\u0001 this is { not a [save file\n\n===")
+	# Write corrupt bytes directly: a NUL in a GDScript string literal is
+	# replaced during parsing and would not exercise the intended disk input.
+	file.store_buffer(PackedByteArray([0, 1]))
+	file.store_string(" this is { not a [save file\n\n===")
 	file.close()
 	_check(SESSION.load_valid(path, identity, plan).is_empty(), "garbage is rejected")
 	_check(SESSION.peek(path, game_identity(1)) == -1, "garbage is not offered as a saved run")

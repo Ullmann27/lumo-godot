@@ -1,0 +1,1742 @@
+{
+  "check_count": 104,
+  "checks": [
+    {
+      "actual": {
+        "checkpoint_index": 0,
+        "distance": 0.0,
+        "elapsed": 0.0,
+        "lap_started_at": 0.0,
+        "lap_times": [],
+        "result_id": "recovered-lap-continuity-1795981423837-27425165"
+      },
+      "expected": {
+        "lap_started_at": 0.0,
+        "lap_times": []
+      },
+      "name": "new race starts with empty known lap timing",
+      "passed": true
+    },
+    {
+      "actual": [
+        {
+          "distance": 232.223197543062,
+          "gate": 1,
+          "seconds": 5.58333333333332
+        },
+        {
+          "distance": 463.189574542921,
+          "gate": 2,
+          "seconds": 9.91666666666674
+        },
+        {
+          "distance": 694.440013654064,
+          "gate": 3,
+          "seconds": 14.1166666666669
+        },
+        {
+          "distance": 926.158418780658,
+          "gate": 4,
+          "seconds": 18.1666666666669
+        },
+        {
+          "distance": 1157.5161645324,
+          "gate": 5,
+          "seconds": 23.3333333333333
+        },
+        {
+          "distance": 1389.63274808601,
+          "gate": 6,
+          "seconds": 28.233333333333
+        },
+        {
+          "distance": 1621.31772055849,
+          "gate": 7,
+          "seconds": 32.4999999999994
+        },
+        {
+          "distance": 1852.46518372744,
+          "gate": 8,
+          "seconds": 36.4499999999992
+        },
+        {
+          "distance": 2084.0553175403,
+          "gate": 9,
+          "seconds": 41.1666666666656
+        },
+        {
+          "distance": 2314.64465102286,
+          "gate": 10,
+          "seconds": 45.4499999999987
+        }
+      ],
+      "expected": true,
+      "name": "physical driving reaches the first lap boundary",
+      "passed": true
+    },
+    {
+      "actual": {
+        "checkpoint_index": 10,
+        "finished": false
+      },
+      "expected": {
+        "checkpoint_index": 10,
+        "finished": false
+      },
+      "name": "physical driving reaches lap two before saving",
+      "passed": true
+    },
+    {
+      "actual": [
+        36.4499999999992
+      ],
+      "expected": [
+        36.4499999999992
+      ],
+      "name": "the first completed lap is measured from gate eight",
+      "passed": true
+    },
+    {
+      "actual": 36.4499999999992,
+      "expected": 36.4499999999992,
+      "name": "the current lap starts exactly at gate eight",
+      "passed": true
+    },
+    {
+      "actual": {
+        "checkpoint_index": 10,
+        "distance": 2314.64465102286,
+        "elapsed": 45.4499999999987,
+        "lap_started_at": 36.4499999999992,
+        "lap_times": [
+          36.4499999999992
+        ],
+        "result_id": "recovered-lap-continuity-1795981423837-27425165"
+      },
+      "expected": {
+        "checkpoint_index": 10,
+        "distance": 2314.64465102286,
+        "elapsed": 45.4499999999987,
+        "lap_started_at": 36.4499999999992,
+        "lap_times": [
+          36.4499999999992
+        ],
+        "result_id": "recovered-lap-continuity-1795981423837-27425165"
+      },
+      "name": "pause freezes both lap timing and race state",
+      "passed": true
+    },
+    {
+      "actual": {
+        "checkpoint_index": 10,
+        "distance": 2314.64465102286,
+        "elapsed": 45.4499999999987,
+        "lap_started_at": 36.4499999999992,
+        "lap_times": [
+          36.4499999999992
+        ],
+        "result_id": "recovered-lap-continuity-1795981423837-27425165"
+      },
+      "expected": {
+        "checkpoint_index": 10,
+        "distance": 2314.64465102286,
+        "elapsed": 45.4499999999987,
+        "lap_started_at": 36.4499999999992,
+        "lap_times": [
+          36.4499999999992
+        ],
+        "result_id": "recovered-lap-continuity-1795981423837-27425165"
+      },
+      "name": "quality rebuild preserves lap timing",
+      "passed": true
+    },
+    {
+      "actual": "recovered-lap-continuity-1795981423837-27425165",
+      "expected": "recovered-lap-continuity-1795981423837-27425165",
+      "name": "quality rebuild preserves race result ID",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "name": "lap-two atomic ConfigFile exists",
+      "passed": true
+    },
+    {
+      "actual": {
+        "lap_started_at": 36.4499999999992,
+        "lap_times": [
+          36.4499999999992
+        ]
+      },
+      "expected": {
+        "checkpoint_index": 10,
+        "distance": 2314.64465102286,
+        "elapsed": 45.4499999999987,
+        "lap_started_at": 36.4499999999992,
+        "lap_times": [
+          36.4499999999992
+        ],
+        "result_id": "recovered-lap-continuity-1795981423837-27425165"
+      },
+      "name": "ConfigFile stores completed laps and current start",
+      "passed": true
+    },
+    {
+      "actual": {
+        "checkpoint_index": 10,
+        "result_id": "recovered-lap-continuity-1795981423837-27425165"
+      },
+      "expected": {
+        "checkpoint_index": 10,
+        "result_id": "recovered-lap-continuity-1795981423837-27425165"
+      },
+      "name": "lap-two save retains legitimate gate progress and identity",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "a new instance offers the saved lap-two race",
+      "passed": true
+    },
+    {
+      "actual": {
+        "checkpoint_index": 10,
+        "distance": 2314.64465102286,
+        "elapsed": 45.4499999999987,
+        "lap_started_at": 36.4499999999992,
+        "lap_times": [
+          36.4499999999992
+        ],
+        "result_id": "recovered-lap-continuity-1795981423837-27425165"
+      },
+      "expected": {
+        "checkpoint_index": 10,
+        "distance": 2314.64465102286,
+        "elapsed": 45.4499999999987,
+        "lap_started_at": 36.4499999999992,
+        "lap_times": [
+          36.4499999999992
+        ],
+        "result_id": "recovered-lap-continuity-1795981423837-27425165"
+      },
+      "name": "new-instance resume restores frozen progress and identity",
+      "passed": true
+    },
+    {
+      "actual": {
+        "checkpoint_index": 10,
+        "distance": 2314.64465102286,
+        "elapsed": 45.4499999999987,
+        "lap_started_at": 36.4499999999992,
+        "lap_times": [
+          36.4499999999992
+        ],
+        "result_id": "recovered-lap-continuity-1795981423837-27425165"
+      },
+      "expected": {
+        "checkpoint_index": 10,
+        "distance": 2314.64465102286,
+        "elapsed": 45.4499999999987,
+        "lap_started_at": 36.4499999999992,
+        "lap_times": [
+          36.4499999999992
+        ],
+        "result_id": "recovered-lap-continuity-1795981423837-27425165"
+      },
+      "name": "new-instance resume restores both lap timing fields",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "name": "a paused resume never awards a result",
+      "passed": true
+    },
+    {
+      "actual": 45.4499999999987,
+      "expected": 45.4499999999987,
+      "name": "resume itself does not advance elapsed time",
+      "passed": true
+    },
+    {
+      "actual": 16,
+      "expected": 16,
+      "name": "resumed physical driving completes sixteen gates",
+      "passed": true
+    },
+    {
+      "actual": [
+        {
+          "distance": 232.223197543062,
+          "gate": 1,
+          "seconds": 5.58333333333332
+        },
+        {
+          "distance": 463.189574542921,
+          "gate": 2,
+          "seconds": 9.91666666666674
+        },
+        {
+          "distance": 694.440013654064,
+          "gate": 3,
+          "seconds": 14.1166666666669
+        },
+        {
+          "distance": 926.158418780658,
+          "gate": 4,
+          "seconds": 18.1666666666669
+        },
+        {
+          "distance": 1157.5161645324,
+          "gate": 5,
+          "seconds": 23.3333333333333
+        },
+        {
+          "distance": 1389.63274808601,
+          "gate": 6,
+          "seconds": 28.233333333333
+        },
+        {
+          "distance": 1621.31772055849,
+          "gate": 7,
+          "seconds": 32.4999999999994
+        },
+        {
+          "distance": 1852.46518372744,
+          "gate": 8,
+          "seconds": 36.4499999999992
+        },
+        {
+          "distance": 2084.0553175403,
+          "gate": 9,
+          "seconds": 41.1666666666656
+        },
+        {
+          "distance": 2314.64465102286,
+          "gate": 10,
+          "seconds": 45.4499999999987
+        },
+        {
+          "distance": 2546.36340325617,
+          "gate": 11,
+          "seconds": 49.6999999999985
+        },
+        {
+          "distance": 2778.08203370974,
+          "gate": 12,
+          "seconds": 53.7499999999982
+        },
+        {
+          "distance": 3009.36018061743,
+          "gate": 13,
+          "seconds": 58.599999999998
+        },
+        {
+          "distance": 3240.45579102554,
+          "gate": 14,
+          "seconds": 63.4499999999977
+        },
+        {
+          "distance": 3472.77428270795,
+          "gate": 15,
+          "seconds": 67.7333333333308
+        },
+        {
+          "distance": 3703.68660540425,
+          "gate": 16,
+          "seconds": 71.7166666666639
+        }
+      ],
+      "expected": true,
+      "name": "all physically crossed gates are ordered and monotonic",
+      "passed": true
+    },
+    {
+      "actual": [
+        36.4499999999992,
+        35.2666666666647
+      ],
+      "expected": [
+        36.4499999999992,
+        35.2666666666647
+      ],
+      "name": "two completed laps equal independently measured gate intervals",
+      "passed": true
+    },
+    {
+      "actual": 35.267,
+      "expected": 35.267,
+      "name": "published best lap agrees with the two measured laps",
+      "passed": true
+    },
+    {
+      "actual": {
+        "elapsedSeconds": 71.717,
+        "text": "Gesamtzeit   01:11.717\nBeste Runde   00:35.267\nSterne gesammelt   24\nBelohnung   +3 Sterne"
+      },
+      "expected": {
+        "elapsedSeconds": 71.717,
+        "line": "Gesamtzeit   01:11.717"
+      },
+      "name": "published milliseconds and the visible total agree with gate sixteen",
+      "passed": true
+    },
+    {
+      "actual": {
+        "bestLapSeconds": 35.267,
+        "checkpoints": 16,
+        "driver": "fox",
+        "elapsedSeconds": 71.717,
+        "game": "kart",
+        "kart": "comet",
+        "mode": "race",
+        "place": 1,
+        "resets": 0,
+        "resultId": "recovered-lap-continuity-1795981423837-27425165",
+        "sessionId": "",
+        "solved": 0,
+        "starTokens": 24,
+        "stars": 3,
+        "status": "completed",
+        "track": "sonnenhafen",
+        "trackPass": {
+          "advanced": true,
+          "eligible": true,
+          "previous": 0,
+          "saved": true,
+          "stage": 3
+        }
+      },
+      "expected": {
+        "resets": 0,
+        "resultId": "recovered-lap-continuity-1795981423837-27425165",
+        "solved": 0,
+        "stars": 3
+      },
+      "name": "the legitimate race keeps ID, integer solved zero, three stars and zero resets",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "name": "the driven race awards exactly one host reward",
+      "passed": true
+    },
+    {
+      "actual": {
+        "lap_started_at": 71.7166666666639,
+        "lap_times": [
+          36.4499999999992,
+          35.2666666666647
+        ]
+      },
+      "expected": {
+        "checkpoint_index": 16,
+        "distance": 3703.68660540425,
+        "elapsed": 71.7166666666639,
+        "lap_started_at": 71.7166666666639,
+        "lap_times": [
+          36.4499999999992,
+          35.2666666666647
+        ],
+        "result_id": "recovered-lap-continuity-1795981423837-27425165"
+      },
+      "name": "finished ConfigFile retains both completed laps",
+      "passed": true
+    },
+    {
+      "actual": {
+        "bestLapSeconds": 35.267,
+        "checkpoints": 16,
+        "driver": "fox",
+        "elapsedSeconds": 71.717,
+        "game": "kart",
+        "kart": "comet",
+        "mode": "race",
+        "place": 1,
+        "resets": 0,
+        "resultId": "recovered-lap-continuity-1795981423837-27425165",
+        "sessionId": "",
+        "solved": 0,
+        "starTokens": 24,
+        "stars": 3,
+        "status": "completed",
+        "track": "sonnenhafen",
+        "trackPass": {
+          "advanced": true,
+          "eligible": true,
+          "previous": 0,
+          "saved": true,
+          "stage": 3
+        }
+      },
+      "expected": {
+        "bestLapSeconds": 35.267,
+        "checkpoints": 16,
+        "driver": "fox",
+        "elapsedSeconds": 71.717,
+        "game": "kart",
+        "kart": "comet",
+        "mode": "race",
+        "place": 1,
+        "resets": 0,
+        "resultId": "recovered-lap-continuity-1795981423837-27425165",
+        "sessionId": "",
+        "solved": 0,
+        "starTokens": 24,
+        "stars": 3,
+        "status": "completed",
+        "track": "sonnenhafen",
+        "trackPass": {
+          "advanced": true,
+          "eligible": true,
+          "previous": 0,
+          "saved": true,
+          "stage": 3
+        }
+      },
+      "name": "finished reopen retains the original public payload",
+      "passed": true
+    },
+    {
+      "actual": {
+        "text": "Gesamtzeit   01:11.717\nBeste Runde   00:35.267\nSterne gesammelt   24\nBelohnung   +3 Sterne",
+        "visible": true
+      },
+      "expected": {
+        "best": "00:35.267",
+        "total": "01:11.717",
+        "visible": true
+      },
+      "name": "finished reopen visibly retains both best and total result lines",
+      "passed": true
+    },
+    {
+      "actual": {
+        "host_rewards": 1,
+        "local_stars": 3
+      },
+      "expected": {
+        "host_rewards": 1,
+        "local_stars": 3
+      },
+      "name": "finished reopen never awards another local or host reward",
+      "passed": true
+    },
+    {
+      "actual": [
+        false,
+        false
+      ],
+      "expected": [
+        false,
+        false
+      ],
+      "name": "saved finished result hides driving controls immediately and after tick",
+      "passed": true
+    },
+    {
+      "actual": [
+        "1. PLATZ!",
+        "1. PLATZ!"
+      ],
+      "expected": [
+        "1. PLATZ!",
+        "1. PLATZ!"
+      ],
+      "name": "saved finished result shows the result heading immediately and after tick",
+      "passed": true
+    },
+    {
+      "actual": {
+        "after_tick": {
+          "action_disabled": {
+            "boost": true,
+            "brake": true,
+            "drift": true,
+            "gas": true,
+            "item": true
+          },
+          "controls_visible": false,
+          "displayed_speed_kmh": 0,
+          "expected_message_text": "1. PLATZ!",
+          "hud_text": "RUNDE 2 / 2    PLATZ 1 / 6    0 km/h    ★ 24",
+          "message_text": "1. PLATZ!",
+          "raw_speed": 47.97
+        },
+        "immediate": {
+          "action_disabled": {
+            "boost": true,
+            "brake": true,
+            "drift": true,
+            "gas": true,
+            "item": true
+          },
+          "controls_visible": false,
+          "displayed_speed_kmh": 0,
+          "expected_message_text": "1. PLATZ!",
+          "hud_text": "RUNDE 2 / 2    PLATZ 1 / 6    0 km/h    ★ 24",
+          "message_text": "1. PLATZ!",
+          "raw_speed": 47.97
+        }
+      },
+      "expected": {
+        "action_disabled": {
+          "boost": true,
+          "brake": true,
+          "drift": true,
+          "gas": true,
+          "item": true
+        },
+        "displayed_speed_kmh": 0
+      },
+      "name": "saved finished result disables every driving action and displays stopped speed immediately",
+      "passed": true
+    },
+    {
+      "actual": {
+        "returns": [
+          {
+            "bestLapSeconds": 35.267,
+            "checkpoints": 16.0,
+            "driver": "fox",
+            "elapsedSeconds": 71.717,
+            "game": "kart",
+            "kart": "comet",
+            "mode": "race",
+            "place": 1.0,
+            "resets": 0.0,
+            "resultId": "recovered-lap-continuity-1795981423837-27425165",
+            "sessionId": "recovered-lap-continuity",
+            "solved": 0.0,
+            "starTokens": 24.0,
+            "stars": 3.0,
+            "status": "completed",
+            "track": "sonnenhafen",
+            "trackPass": {
+              "advanced": true,
+              "eligible": true,
+              "previous": 0.0,
+              "saved": true,
+              "stage": 3.0
+            }
+          }
+        ],
+        "save_exists": false
+      },
+      "expected": {
+        "resultId": "recovered-lap-continuity-1795981423837-27425165",
+        "save_exists": false,
+        "status": "completed"
+      },
+      "name": "completed ACK removes the durable save without a duplicate award",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: valid measured pair",
+      "passed": true
+    },
+    {
+      "actual": [
+        [
+          30.0
+        ],
+        30.0
+      ],
+      "expected": [
+        [
+          30.0
+        ],
+        30.0
+      ],
+      "name": "validated timing pair: valid measured pair",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: both timing keys absent",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: both timing keys absent",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: history key absent",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: history key absent",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: start key absent",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: start key absent",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: history is a string",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: history is a string",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: start is a string",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: start is a string",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: start is a boolean",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: start is a boolean",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: interval is a boolean",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: interval is a boolean",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: interval is a string",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: interval is a string",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: zero interval",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: zero interval",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: negative interval",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: negative interval",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: NaN interval",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: NaN interval",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: infinite interval",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: infinite interval",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: NaN start",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: NaN start",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: infinite start",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: infinite start",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: invalid negative start",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: invalid negative start",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: future start",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: future start",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: history exceeds start",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: history exceeds start",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: more history than completed gates",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: more history than completed gates",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "optional timing data still restores: later lap cannot begin at race start zero",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "validated timing pair: later lap cannot begin at race start zero",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "legacy lap-two duration stays explicitly unknown",
+      "passed": true
+    },
+    {
+      "actual": -1.0,
+      "expected": -1.0,
+      "name": "resave stores the unknown sentinel",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "new-instance resave round-trip keeps the unknown sentinel",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        60.0
+      ],
+      "expected": [
+        [],
+        60.0
+      ],
+      "name": "the unknown partial lap is skipped at its legitimate boundary",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        60.0
+      ],
+      "expected": [
+        [],
+        60.0
+      ],
+      "name": "a new known boundary can be saved without invented history",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        60.0
+      ],
+      "expected": [
+        [],
+        60.0
+      ],
+      "name": "known start with shorter legacy history restores",
+      "passed": true
+    },
+    {
+      "actual": [
+        [
+          30.0
+        ],
+        90.0
+      ],
+      "expected": [
+        [
+          30.0
+        ],
+        90.0
+      ],
+      "name": "only the subsequent full legacy lap is recorded",
+      "passed": true
+    },
+    {
+      "actual": [
+        [
+          30.0
+        ],
+        90.0
+      ],
+      "expected": [
+        [
+          30.0
+        ],
+        90.0
+      ],
+      "name": "the subsequently measured legacy lap survives another restore",
+      "passed": true
+    },
+    {
+      "actual": {
+        "bestLapSeconds": 0.0,
+        "lap_times": []
+      },
+      "expected": {
+        "bestLapSeconds": 0.0,
+        "lap_times": []
+      },
+      "name": "finishing an unknown partial legacy lap never invents a best time",
+      "passed": true
+    },
+    {
+      "actual": {
+        "gate": 10,
+        "restored": true
+      },
+      "expected": {
+        "gate": 10,
+        "restored": true
+      },
+      "name": "legacy gate correction precedes timing: v1",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "legacy later lap remains unmeasured: v1",
+      "passed": true
+    },
+    {
+      "actual": {
+        "gate": 10,
+        "restored": true
+      },
+      "expected": {
+        "gate": 10,
+        "restored": true
+      },
+      "name": "legacy gate correction precedes timing: v2",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "legacy later lap remains unmeasured: v2",
+      "passed": true
+    },
+    {
+      "actual": {
+        "gate": 10,
+        "restored": true
+      },
+      "expected": {
+        "gate": 10,
+        "restored": true
+      },
+      "name": "legacy gate correction precedes timing: v3",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "legacy later lap remains unmeasured: v3",
+      "passed": true
+    },
+    {
+      "actual": {
+        "gate": 10,
+        "restored": true
+      },
+      "expected": {
+        "gate": 10,
+        "restored": true
+      },
+      "name": "legacy gate correction precedes timing: v4",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        -1.0
+      ],
+      "expected": [
+        [],
+        -1.0
+      ],
+      "name": "legacy later lap remains unmeasured: v4",
+      "passed": true
+    },
+    {
+      "actual": {
+        "lap_times": [],
+        "text": "Gesamtzeit   00:58.000\nBeste Runde   00:28.000\nSterne gesammelt   0\nBelohnung   +3 Sterne"
+      },
+      "expected": {
+        "has_best": true,
+        "line": "00:28.000"
+      },
+      "name": "legacy result displays only a valid known payload best: 28.0",
+      "passed": true
+    },
+    {
+      "actual": {
+        "lap_times": [],
+        "text": "Gesamtzeit   00:58.000\nSterne gesammelt   0\nBelohnung   +3 Sterne"
+      },
+      "expected": {
+        "has_best": false,
+        "line": ""
+      },
+      "name": "legacy result displays only a valid known payload best: 0.0",
+      "passed": true
+    },
+    {
+      "actual": {
+        "lap_times": [],
+        "text": "Gesamtzeit   00:58.000\nSterne gesammelt   0\nBelohnung   +3 Sterne"
+      },
+      "expected": {
+        "has_best": false,
+        "line": ""
+      },
+      "name": "legacy result displays only a valid known payload best: -1.0",
+      "passed": true
+    },
+    {
+      "actual": {
+        "lap_times": [],
+        "text": "Gesamtzeit   00:58.000\nSterne gesammelt   0\nBelohnung   +3 Sterne"
+      },
+      "expected": {
+        "has_best": false,
+        "line": ""
+      },
+      "name": "legacy result displays only a valid known payload best: 28",
+      "passed": true
+    },
+    {
+      "actual": {
+        "lap_times": [],
+        "text": "Gesamtzeit   00:58.000\nSterne gesammelt   0\nBelohnung   +3 Sterne"
+      },
+      "expected": {
+        "has_best": false,
+        "line": ""
+      },
+      "name": "legacy result displays only a valid known payload best: true",
+      "passed": true
+    },
+    {
+      "actual": {
+        "lap_times": [],
+        "text": "Gesamtzeit   00:58.000\nSterne gesammelt   0\nBelohnung   +3 Sterne"
+      },
+      "expected": {
+        "has_best": false,
+        "line": ""
+      },
+      "name": "legacy result displays only a valid known payload best: inf",
+      "passed": true
+    },
+    {
+      "actual": {
+        "lap_times": [],
+        "text": "Gesamtzeit   00:58.000\nSterne gesammelt   0\nBelohnung   +3 Sterne"
+      },
+      "expected": {
+        "has_best": false,
+        "line": ""
+      },
+      "name": "legacy result displays only a valid known payload best: nan",
+      "passed": true
+    },
+    {
+      "actual": {
+        "lap_times": [],
+        "text": "Gesamtzeit   00:58.000\nSterne gesammelt   0\nBelohnung   +3 Sterne"
+      },
+      "expected": {
+        "has_best": false,
+        "line": ""
+      },
+      "name": "legacy result displays only a valid known payload best: 1000.0",
+      "passed": true
+    },
+    {
+      "actual": {
+        "lap_times": [],
+        "text": "Gesamtzeit   00:58.000\nSterne gesammelt   0\nBelohnung   +3 Sterne"
+      },
+      "expected": {
+        "has_best": false,
+        "line": ""
+      },
+      "name": "legacy result displays only a valid known payload best: 100000000000000001097906362944045541740492309677311846336810682903157585404911491537163328978494688899061249669721172515611590283743140088328307009198146046031271664502933027185697489699588559043338384466165001178426897626212945177628091195786707458122783970171784415105291802893207873272974885715430223118336.0",
+      "passed": true
+    },
+    {
+      "actual": [
+        [],
+        0.0
+      ],
+      "expected": [
+        [],
+        0.0
+      ],
+      "name": "first-lap legacy retains the known original start",
+      "passed": true
+    },
+    {
+      "actual": [
+        [
+          30.0
+        ],
+        60.0
+      ],
+      "expected": [
+        [
+          30.0
+        ],
+        60.0
+      ],
+      "name": "known later start accepts shorter history after legacy gaps",
+      "passed": true
+    },
+    {
+      "actual": [
+        [
+          30.0,
+          20.0
+        ],
+        30.0
+      ],
+      "expected": [
+        [
+          30.0,
+          20.0
+        ],
+        30.0
+      ],
+      "name": "finished training retains its deliberately completed partial lap",
+      "passed": true
+    },
+    {
+      "actual": {
+        "after_tick": {
+          "action_disabled": {
+            "boost": true,
+            "brake": true,
+            "drift": true,
+            "gas": true,
+            "item": true
+          },
+          "controls_visible": false,
+          "displayed_speed_kmh": 0,
+          "expected_message_text": "Ziel!",
+          "hud_text": "ZEITFAHREN    RUNDE 1 / 2    0.00 s    0 km/h",
+          "message_text": "Ziel!",
+          "raw_speed": 12.0
+        },
+        "driving": {
+          "action_disabled": {
+            "boost": false,
+            "brake": false,
+            "drift": false,
+            "gas": false,
+            "item": true
+          },
+          "controls_visible": true,
+          "displayed_speed_kmh": 43,
+          "expected_message_text": "Ziel!",
+          "hud_text": "ZEITFAHREN    RUNDE 1 / 2    0.00 s    43 km/h",
+          "message_text": "W: Gas · S: Bremse · A/D: lenken · Umschalt: Drift · Leertaste: Boost · E: Taktik",
+          "raw_speed": 12.0
+        },
+        "finished": {
+          "action_disabled": {
+            "boost": true,
+            "brake": true,
+            "drift": true,
+            "gas": true,
+            "item": true
+          },
+          "controls_visible": false,
+          "displayed_speed_kmh": 0,
+          "expected_message_text": "Ziel!",
+          "hud_text": "ZEITFAHREN    RUNDE 1 / 2    0.00 s    0 km/h",
+          "message_text": "Ziel!",
+          "raw_speed": 12.0
+        },
+        "paused": {
+          "action_disabled": {
+            "boost": true,
+            "brake": true,
+            "drift": true,
+            "gas": true,
+            "item": true
+          },
+          "controls_visible": true,
+          "displayed_speed_kmh": 43,
+          "expected_message_text": "Ziel!",
+          "hud_text": "ZEITFAHREN    RUNDE 1 / 2    0.00 s    43 km/h",
+          "message_text": "W: Gas · S: Bremse · A/D: lenken · Umschalt: Drift · Leertaste: Boost · E: Taktik",
+          "raw_speed": 12.0
+        }
+      },
+      "expected": {
+        "after_tick": 0,
+        "driving": 43,
+        "finished": 0,
+        "paused": 43,
+        "raw_speed": 12.0
+      },
+      "name": "time-trial HUD only changes finished display without mutating speed",
+      "passed": true
+    },
+    {
+      "actual": [
+        false,
+        false
+      ],
+      "expected": [
+        false,
+        false
+      ],
+      "name": "direct noncinematic result hides driving controls immediately and after tick",
+      "passed": true
+    },
+    {
+      "actual": [
+        "Ziel!",
+        "Ziel!"
+      ],
+      "expected": [
+        "Ziel!",
+        "Ziel!"
+      ],
+      "name": "direct noncinematic result shows the result heading immediately and after tick",
+      "passed": true
+    },
+    {
+      "actual": {
+        "after_tick": {
+          "action_disabled": {
+            "boost": true,
+            "brake": true,
+            "drift": true,
+            "gas": true,
+            "item": true
+          },
+          "controls_visible": false,
+          "displayed_speed_kmh": 0,
+          "expected_message_text": "Ziel!",
+          "hud_text": "FREIES TRAINING    0 km/h    ★ 0    PAUSE → BEENDEN",
+          "message_text": "Ziel!",
+          "raw_speed": 40.0
+        },
+        "immediate": {
+          "action_disabled": {
+            "boost": true,
+            "brake": true,
+            "drift": true,
+            "gas": true,
+            "item": true
+          },
+          "controls_visible": false,
+          "displayed_speed_kmh": 0,
+          "expected_message_text": "Ziel!",
+          "hud_text": "FREIES TRAINING    0 km/h    ★ 0    PAUSE → BEENDEN",
+          "message_text": "Ziel!",
+          "raw_speed": 40.0
+        }
+      },
+      "expected": {
+        "action_disabled": {
+          "boost": true,
+          "brake": true,
+          "drift": true,
+          "gas": true,
+          "item": true
+        },
+        "displayed_speed_kmh": 0
+      },
+      "name": "direct noncinematic result disables every driving action and displays stopped speed immediately",
+      "passed": true
+    }
+  ],
+  "direct_result_ui": {
+    "action_disabled": {
+      "boost": true,
+      "brake": true,
+      "drift": true,
+      "gas": true,
+      "item": true
+    },
+    "after_tick": {
+      "action_disabled": {
+        "boost": true,
+        "brake": true,
+        "drift": true,
+        "gas": true,
+        "item": true
+      },
+      "controls_visible": false,
+      "displayed_speed_kmh": 0,
+      "expected_message_text": "Ziel!",
+      "hud_text": "FREIES TRAINING    0 km/h    ★ 0    PAUSE → BEENDEN",
+      "message_text": "Ziel!",
+      "raw_speed": 40.0
+    },
+    "controls_visible": false,
+    "displayed_speed_kmh": 0,
+    "expected_message_text": "Ziel!",
+    "hud_text": "FREIES TRAINING    0 km/h    ★ 0    PAUSE → BEENDEN",
+    "message_text": "Ziel!",
+    "raw_speed": 40.0
+  },
+  "display_server": "headless",
+  "driven_frames": 4303,
+  "engine": "4.6.3-stable (official)",
+  "expected_laps": [
+    36.4499999999992,
+    35.2666666666647
+  ],
+  "failed_checks": 0,
+  "finished_elapsed_seconds": 71.7166666666639,
+  "finished_payload": {
+    "bestLapSeconds": 35.267,
+    "checkpoints": 16,
+    "driver": "fox",
+    "elapsedSeconds": 71.717,
+    "game": "kart",
+    "kart": "comet",
+    "mode": "race",
+    "place": 1,
+    "resets": 0,
+    "resultId": "recovered-lap-continuity-1795981423837-27425165",
+    "sessionId": "",
+    "solved": 0,
+    "starTokens": 24,
+    "stars": 3,
+    "status": "completed",
+    "track": "sonnenhafen",
+    "trackPass": {
+      "advanced": true,
+      "eligible": true,
+      "previous": 0,
+      "saved": true,
+      "stage": 3
+    }
+  },
+  "fixture_probe_sha256": "b9155b5ddb7332875d96a7785f0ea3fb7749a7670fac18562815f88bc88a2ff9",
+  "fixture_scope": "20 ConfigFile pair fixtures and legacy/UI state fixtures are assigned; ordered_gates alone records actual driven progress",
+  "historical_unrecovered_probe_sha256": "a6f17131675e84a7576e8db770a02823f66623b062164287908866b802a4e8a3",
+  "lap2_before": {
+    "checkpoint_index": 10,
+    "distance": 2314.64465102286,
+    "elapsed": 45.4499999999987,
+    "lap_started_at": 36.4499999999992,
+    "lap_times": [
+      36.4499999999992
+    ],
+    "result_id": "recovered-lap-continuity-1795981423837-27425165"
+  },
+  "lap2_restored": {
+    "checkpoint_index": 10,
+    "distance": 2314.64465102286,
+    "elapsed": 45.4499999999987,
+    "lap_started_at": 36.4499999999992,
+    "lap_times": [
+      36.4499999999992
+    ],
+    "result_id": "recovered-lap-continuity-1795981423837-27425165"
+  },
+  "ordered_gates": [
+    {
+      "distance": 232.223197543062,
+      "gate": 1,
+      "seconds": 5.58333333333332
+    },
+    {
+      "distance": 463.189574542921,
+      "gate": 2,
+      "seconds": 9.91666666666674
+    },
+    {
+      "distance": 694.440013654064,
+      "gate": 3,
+      "seconds": 14.1166666666669
+    },
+    {
+      "distance": 926.158418780658,
+      "gate": 4,
+      "seconds": 18.1666666666669
+    },
+    {
+      "distance": 1157.5161645324,
+      "gate": 5,
+      "seconds": 23.3333333333333
+    },
+    {
+      "distance": 1389.63274808601,
+      "gate": 6,
+      "seconds": 28.233333333333
+    },
+    {
+      "distance": 1621.31772055849,
+      "gate": 7,
+      "seconds": 32.4999999999994
+    },
+    {
+      "distance": 1852.46518372744,
+      "gate": 8,
+      "seconds": 36.4499999999992
+    },
+    {
+      "distance": 2084.0553175403,
+      "gate": 9,
+      "seconds": 41.1666666666656
+    },
+    {
+      "distance": 2314.64465102286,
+      "gate": 10,
+      "seconds": 45.4499999999987
+    },
+    {
+      "distance": 2546.36340325617,
+      "gate": 11,
+      "seconds": 49.6999999999985
+    },
+    {
+      "distance": 2778.08203370974,
+      "gate": 12,
+      "seconds": 53.7499999999982
+    },
+    {
+      "distance": 3009.36018061743,
+      "gate": 13,
+      "seconds": 58.599999999998
+    },
+    {
+      "distance": 3240.45579102554,
+      "gate": 14,
+      "seconds": 63.4499999999977
+    },
+    {
+      "distance": 3472.77428270795,
+      "gate": 15,
+      "seconds": 67.7333333333308
+    },
+    {
+      "distance": 3703.68660540425,
+      "gate": 16,
+      "seconds": 71.7166666666639
+    }
+  ],
+  "physical_device_performance": "NOT EXECUTED",
+  "probe_sha256": "a50e210ee6d34b1e91708483b9c44c7b1ad38edda3678366ad302235bb44c88c",
+  "provenance": "NEW_TEST_IMPLEMENTATION_AFTER_WORKSPACE_LOSS",
+  "renderer_setting": "forward_plus",
+  "rendering_method": "forward_plus",
+  "reopened_result_elapsed_seconds": 71.7166666666639,
+  "reopened_result_payload": {
+    "bestLapSeconds": 35.267,
+    "checkpoints": 16,
+    "driver": "fox",
+    "elapsedSeconds": 71.717,
+    "game": "kart",
+    "kart": "comet",
+    "mode": "race",
+    "place": 1,
+    "resets": 0,
+    "resultId": "recovered-lap-continuity-1795981423837-27425165",
+    "sessionId": "",
+    "solved": 0,
+    "starTokens": 24,
+    "stars": 3,
+    "status": "completed",
+    "track": "sonnenhafen",
+    "trackPass": {
+      "advanced": true,
+      "eligible": true,
+      "previous": 0,
+      "saved": true,
+      "stage": 3
+    }
+  },
+  "reopened_result_stats_text": "Gesamtzeit   01:11.717\nBeste Runde   00:35.267\nSterne gesammelt   24\nBelohnung   +3 Sterne",
+  "reopened_result_stats_visible": true,
+  "reopened_result_ui": {
+    "action_disabled": {
+      "boost": true,
+      "brake": true,
+      "drift": true,
+      "gas": true,
+      "item": true
+    },
+    "after_tick": {
+      "action_disabled": {
+        "boost": true,
+        "brake": true,
+        "drift": true,
+        "gas": true,
+        "item": true
+      },
+      "controls_visible": false,
+      "displayed_speed_kmh": 0,
+      "expected_message_text": "1. PLATZ!",
+      "hud_text": "RUNDE 2 / 2    PLATZ 1 / 6    0 km/h    ★ 24",
+      "message_text": "1. PLATZ!",
+      "raw_speed": 47.97
+    },
+    "controls_visible": false,
+    "displayed_speed_kmh": 0,
+    "expected_message_text": "1. PLATZ!",
+    "hud_text": "RUNDE 2 / 2    PLATZ 1 / 6    0 km/h    ★ 24",
+    "message_text": "1. PLATZ!",
+    "raw_speed": 47.97
+  },
+  "result_reopen_png": "",
+  "result_reopen_png_sha256": "",
+  "reward_calls": 1,
+  "source_sha256": "2e7f26e2bf6e4e94f2be98e987471d85d9fe568ca5f32c47548ec932ac0c045e",
+  "status": "PASS"
+}

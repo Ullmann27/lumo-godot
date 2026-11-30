@@ -1,0 +1,79 @@
+2026-11-29T21:36:41.0071893Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T21:36:41.0092737Z 61fd663402131e8674011633989c90b90026e5f5
+2026-11-29T21:36:46.3826475Z test_existing_single_material_call_remains_supported (test_gltf_geometry_writer.GeometryWriterTests.test_existing_single_material_call_remains_supported) ... ok
+2026-11-29T21:36:46.3831645Z test_material_free_lod_accepts_two_named_physical_materials (test_gltf_geometry_writer.GeometryWriterTests.test_material_free_lod_accepts_two_named_physical_materials) ... ok
+2026-11-29T21:36:46.3837166Z test_nested_or_empty_material_lists_are_rejected (test_gltf_geometry_writer.GeometryWriterTests.test_nested_or_empty_material_lists_are_rejected) ... ok
+2026-11-29T21:36:46.3843549Z test_original_material_and_embedded_png_are_exact_with_two_additions (test_gltf_geometry_writer.GeometryWriterTests.test_original_material_and_embedded_png_are_exact_with_two_additions) ... ok
+2026-11-29T21:36:46.3849225Z test_replacement_face_provenance_survives_real_export (test_gltf_geometry_writer.GeometryWriterTests.test_replacement_face_provenance_survives_real_export) ... ok
+2026-11-29T21:36:46.3898775Z test_every_delivered_triangle_is_separated_from_reserved_convex_space (test_meshy_surface_clearance.SurfaceClearanceTests.test_every_delivered_triangle_is_separated_from_reserved_convex_space) ... ok
+2026-11-29T21:36:46.3947956Z test_float32_cut_edge_rounding_cannot_erase_the_physical_return (test_meshy_surface_clearance.SurfaceClearanceTests.test_float32_cut_edge_rounding_cannot_erase_the_physical_return) ... ok
+2026-11-29T21:36:46.4096292Z test_nonuniform_original_fit_preserves_source_uv_and_local_geometry (test_meshy_surface_clearance.SurfaceClearanceTests.test_nonuniform_original_fit_preserves_source_uv_and_local_geometry) ... ok
+2026-11-29T21:36:46.4176637Z test_only_measured_square_is_removed_and_uv_stays_on_original_paint (test_meshy_surface_clearance.SurfaceClearanceTests.test_only_measured_square_is_removed_and_uv_stays_on_original_paint) ... ok
+2026-11-29T21:36:46.4256259Z test_return_exists_only_within_four_millimetres_of_actual_cut_edges (test_meshy_surface_clearance.SurfaceClearanceTests.test_return_exists_only_within_four_millimetres_of_actual_cut_edges) ... ok
+2026-11-29T21:36:46.4265544Z test_shared_plane_vertices_belong_to_both_halves (test_meshy_surface_clearance.SurfaceClearanceTests.test_shared_plane_vertices_belong_to_both_halves) ... ok
+2026-11-29T21:36:46.4277091Z test_unbounded_partition_line_cannot_create_trim (test_meshy_surface_clearance.SurfaceClearanceTests.test_unbounded_partition_line_cannot_create_trim) ... ok
+2026-11-29T21:36:46.4305190Z test_uncut_paint_is_exact_and_no_whole_body_inner_wall_is_added (test_meshy_surface_clearance.SurfaceClearanceTests.test_uncut_paint_is_exact_and_no_whole_body_inner_wall_is_added) ... ok
+2026-11-29T21:36:46.4455817Z test_a_missing_original_exterior_face_fails (test_meshy_surface_contract.MeshySurfaceContractTests.test_a_missing_original_exterior_face_fails) ... ok
+2026-11-29T21:36:46.4527120Z test_a_new_uv_seam_fails (test_meshy_surface_contract.MeshySurfaceContractTests.test_a_new_uv_seam_fails) ... ok
+2026-11-29T21:36:46.4630552Z test_detached_return_inside_the_width_limit_is_rejected (test_meshy_surface_contract.MeshySurfaceContractTests.test_detached_return_inside_the_width_limit_is_rejected) ... ok
+2026-11-29T21:36:46.4714504Z test_duplicate_rim_triangles_are_rejected (test_meshy_surface_contract.MeshySurfaceContractTests.test_duplicate_rim_triangles_are_rejected) ... ok
+2026-11-29T21:36:46.4799634Z test_equal_area_duplicate_cannot_hide_a_hole_in_the_same_source_face (test_meshy_surface_contract.MeshySurfaceContractTests.test_equal_area_duplicate_cannot_hide_a_hole_in_the_same_source_face) ... ok
+2026-11-29T21:36:46.4931174Z test_exact_open_paint_and_local_rim_are_accepted_without_solid_claim (test_meshy_surface_contract.MeshySurfaceContractTests.test_exact_open_paint_and_local_rim_are_accepted_without_solid_claim) ... ok
+2026-11-29T21:36:46.5029514Z test_fake_boundary_plane_is_rejected (test_meshy_surface_contract.MeshySurfaceContractTests.test_fake_boundary_plane_is_rejected) ... ok
+2026-11-29T21:36:46.5074868Z test_intruding_exterior_triangle_fails_before_area_checks (test_meshy_surface_contract.MeshySurfaceContractTests.test_intruding_exterior_triangle_fails_before_area_checks) ... ok
+2026-11-29T21:36:46.5173332Z test_missing_physical_return_is_rejected (test_meshy_surface_contract.MeshySurfaceContractTests.test_missing_physical_return_is_rejected) ... ok
+2026-11-29T21:36:46.5216683Z test_nonunit_support_planes_cannot_fake_a_metric_clearance (test_meshy_surface_contract.MeshySurfaceContractTests.test_nonunit_support_planes_cannot_fake_a_metric_clearance) ... ok
+2026-11-29T21:36:46.5492096Z test_overlapping_convex_cuts_use_union_area (test_meshy_surface_contract.MeshySurfaceContractTests.test_overlapping_convex_cuts_use_union_area) ... ok
+2026-11-29T21:36:46.5529704Z test_positive_complete_triangle_margin_is_reported (test_meshy_surface_contract.MeshySurfaceContractTests.test_positive_complete_triangle_margin_is_reported) ... ok
+2026-11-29T21:36:46.5642179Z test_removing_a_whole_rim_and_its_metadata_is_rejected (test_meshy_surface_contract.MeshySurfaceContractTests.test_removing_a_whole_rim_and_its_metadata_is_rejected) ... ok
+2026-11-29T21:36:46.5740049Z test_removing_the_entire_rim_primitive_is_rejected (test_meshy_surface_contract.MeshySurfaceContractTests.test_removing_the_entire_rim_primitive_is_rejected) ... ok
+2026-11-29T21:36:46.5790529Z test_repainted_surface_normals_fail (test_meshy_surface_contract.MeshySurfaceContractTests.test_repainted_surface_normals_fail) ... ok
+2026-11-29T21:36:46.5838196Z test_reversed_original_winding_fails (test_meshy_surface_contract.MeshySurfaceContractTests.test_reversed_original_winding_fails) ... ok
+2026-11-29T21:36:46.5982631Z test_self_declared_rounding_or_width_expansion_is_rejected (test_meshy_surface_contract.MeshySurfaceContractTests.test_self_declared_rounding_or_width_expansion_is_rejected) ... ok
+2026-11-29T21:36:46.6027540Z test_unbound_surface_triangle_reference_fails (test_meshy_surface_contract.MeshySurfaceContractTests.test_unbound_surface_triangle_reference_fails) ... ok
+2026-11-29T21:36:46.6065922Z test_vertices_in_different_volumes_do_not_prove_a_whole_skin_face (test_meshy_surface_contract.MeshySurfaceContractTests.test_vertices_in_different_volumes_do_not_prove_a_whole_skin_face) ... ok
+2026-11-29T21:36:46.6098525Z test_actual_export_attribute_and_index_failures_are_rejected (test_driver_clearance_export.DriverClearanceExportContracts.test_actual_export_attribute_and_index_failures_are_rejected) ... ok
+2026-11-29T21:36:46.6122542Z test_actual_export_mutations_to_render_bindings_are_rejected (test_driver_clearance_export.DriverClearanceExportContracts.test_actual_export_mutations_to_render_bindings_are_rejected) ... ok
+2026-11-29T21:36:46.6147738Z test_authored_counts_do_not_inherit_meshy_only_limits (test_driver_clearance_export.DriverClearanceExportContracts.test_authored_counts_do_not_inherit_meshy_only_limits) ... ok
+2026-11-29T21:36:46.6234620Z test_both_exact_reviewed_specs_keep_separate_source_pins (test_driver_clearance_export.DriverClearanceExportContracts.test_both_exact_reviewed_specs_keep_separate_source_pins) ... ok
+2026-11-29T21:36:46.6286406Z test_capture_matrix_rejects_duplicate_missing_and_omitted_pose (test_driver_clearance_export.DriverClearanceExportContracts.test_capture_matrix_rejects_duplicate_missing_and_omitted_pose) ... ok
+2026-11-29T21:36:46.6313975Z test_changed_spec_or_lod_manifest_cannot_redefine_provenance (test_driver_clearance_export.DriverClearanceExportContracts.test_changed_spec_or_lod_manifest_cannot_redefine_provenance) ... ok
+2026-11-29T21:36:46.6323918Z test_cli_error_replaces_old_pass_report (test_driver_clearance_export.DriverClearanceExportContracts.test_cli_error_replaces_old_pass_report) ... [DriverClearanceExport] FAIL bad source
+2026-11-29T21:36:46.6326912Z ok
+2026-11-29T21:36:46.6360529Z test_level_diagnostics_never_reduce_the_independent_full_matrix (test_driver_clearance_export.DriverClearanceExportContracts.test_level_diagnostics_never_reduce_the_independent_full_matrix) ... ok
+2026-11-29T21:36:46.6362309Z test_matrix_count_cannot_hide_duplicate_keys_or_failure (test_driver_clearance_export.DriverClearanceExportContracts.test_matrix_count_cannot_hide_duplicate_keys_or_failure) ... ok
+2026-11-29T21:36:46.6366062Z test_measured_frame_rejects_missing_nonfinite_scaled_reflected_or_singular_basis (test_driver_clearance_export.DriverClearanceExportContracts.test_measured_frame_rejects_missing_nonfinite_scaled_reflected_or_singular_basis) ... ok
+2026-11-29T21:36:46.6369097Z test_measured_frame_uses_column_basis_and_inverse_translation (test_driver_clearance_export.DriverClearanceExportContracts.test_measured_frame_uses_column_basis_and_inverse_translation) ... ok
+2026-11-29T21:36:46.6376202Z test_mutated_skin_and_self_signed_index_do_not_replace_pinned_archive (test_driver_clearance_export.DriverClearanceExportContracts.test_mutated_skin_and_self_signed_index_do_not_replace_pinned_archive) ... ok
+2026-11-29T21:36:46.6378568Z test_open_art_alternative_cannot_escape_r03_meshy_near_scope (test_driver_clearance_export.DriverClearanceExportContracts.test_open_art_alternative_cannot_escape_r03_meshy_near_scope) ... ok
+2026-11-29T21:36:46.7303061Z test_r03_capture_requires_full_skin_explicit_frames_and_unchanged_lod_poses (test_driver_clearance_export.DriverClearanceExportContracts.test_r03_capture_requires_full_skin_explicit_frames_and_unchanged_lod_poses) ... ok
+2026-11-29T21:36:46.7311613Z test_r03_export_metadata_cannot_be_accepted_as_r02 (test_driver_clearance_export.DriverClearanceExportContracts.test_r03_export_metadata_cannot_be_accepted_as_r02) ... ok
+2026-11-29T21:36:46.7320338Z test_real_material_free_glb_passes_but_self_reported_source_cannot (test_driver_clearance_export.DriverClearanceExportContracts.test_real_material_free_glb_passes_but_self_reported_source_cannot) ... ok
+2026-11-29T21:36:46.7350368Z test_real_reviewed_inputs_form_1026_distinct_cases (test_driver_clearance_export.DriverClearanceExportContracts.test_real_reviewed_inputs_form_1026_distinct_cases) ... ok
+2026-11-29T21:36:46.7352436Z test_skin_byte_count_and_finite_coordinates (test_driver_clearance_export.DriverClearanceExportContracts.test_skin_byte_count_and_finite_coordinates) ... ok
+2026-11-29T21:36:46.7388880Z test_subset_and_fleet_only_are_partial_and_nonzero (test_driver_clearance_export.DriverClearanceExportContracts.test_subset_and_fleet_only_are_partial_and_nonzero) ... ok
+2026-11-29T21:36:46.7411738Z test_triangle_budget_uses_exported_index_count (test_driver_clearance_export.DriverClearanceExportContracts.test_triangle_budget_uses_exported_index_count) ... ok
+2026-11-29T21:36:46.9792883Z test_actual_cut_edges_and_rim_stay_unmodified (test_meshy_far_clearance.FarClearanceTests.test_actual_cut_edges_and_rim_stay_unmodified) ... ok
+2026-11-29T21:36:46.9845885Z test_ambiguous_duplicate_uv_domain_is_rejected (test_meshy_far_clearance.FarClearanceTests.test_ambiguous_duplicate_uv_domain_is_rejected) ... ok
+2026-11-29T21:36:47.6728172Z test_curved_surface_is_compared_against_original_not_previous_collapse (test_meshy_far_clearance.FarClearanceTests.test_curved_surface_is_compared_against_original_not_previous_collapse) ... ok
+2026-11-29T21:36:47.6828056Z test_frozen_nonuniform_fit_is_part_of_the_complete_error_bound (test_meshy_far_clearance.FarClearanceTests.test_frozen_nonuniform_fit_is_part_of_the_complete_error_bound) ... ok
+2026-11-29T21:36:47.6877878Z test_full_domain_bound_detects_an_interior_spike_missed_by_three_corner_samples (test_meshy_far_clearance.FarClearanceTests.test_full_domain_bound_detects_an_interior_spike_missed_by_three_corner_samples) ... ok
+2026-11-29T21:36:47.6963814Z test_missing_uv_domain_is_rejected (test_meshy_far_clearance.FarClearanceTests.test_missing_uv_domain_is_rejected) ... ok
+2026-11-29T21:36:47.9056258Z test_open_boundary_and_all_extrema_survive_exactly (test_meshy_far_clearance.FarClearanceTests.test_open_boundary_and_all_extrema_survive_exactly) ... ok
+2026-11-29T21:36:48.1148298Z test_planar_interior_reduction_is_exact_and_real_export_keeps_original_endpoints (test_meshy_far_clearance.FarClearanceTests.test_planar_interior_reduction_is_exact_and_real_export_keeps_original_endpoints) ... FAIL
+2026-11-29T21:36:48.5373983Z test_same_inputs_produce_identical_exported_geometry (test_meshy_far_clearance.FarClearanceTests.test_same_inputs_produce_identical_exported_geometry) ... ok
+2026-11-29T21:36:48.5467966Z test_strict_unachievable_budget_has_no_silent_fallback (test_meshy_far_clearance.FarClearanceTests.test_strict_unachievable_budget_has_no_silent_fallback) ... ok
+2026-11-29T21:36:48.5468993Z 
+2026-11-29T21:36:48.5469391Z ======================================================================
+2026-11-29T21:36:48.5470770Z FAIL: test_planar_interior_reduction_is_exact_and_real_export_keeps_original_endpoints (test_meshy_far_clearance.FarClearanceTests.test_planar_interior_reduction_is_exact_and_real_export_keeps_original_endpoints)
+2026-11-29T21:36:48.5471967Z ----------------------------------------------------------------------
+2026-11-29T21:36:48.5472434Z Traceback (most recent call last):
+2026-11-29T21:36:48.5473431Z   File "/home/runner/work/lumo-godot/lumo-godot/tools/lumo_kart_art/review/test_meshy_far_clearance.py", line 73, in test_planar_interior_reduction_is_exact_and_real_export_keeps_original_endpoints
+2026-11-29T21:36:48.5474620Z     self.assertLessEqual(facts["maximum_complete_domain_position_deviation_m"], 1e-12)
+2026-11-29T21:36:48.5475276Z AssertionError: 8.940698847936801e-08 not less than or equal to 1e-12
+2026-11-29T21:36:48.5475634Z 
+2026-11-29T21:36:48.5475824Z ----------------------------------------------------------------------
+2026-11-29T21:36:48.5476228Z Ran 62 tests in 2.165s
+2026-11-29T21:36:48.5476394Z 
+2026-11-29T21:36:48.5476508Z FAILED (failures=1)
+2026-11-29T21:36:48.5700825Z ##[error]Process completed with exit code 1.
