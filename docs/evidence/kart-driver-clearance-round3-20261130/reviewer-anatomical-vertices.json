@@ -1,0 +1,168 @@
+{
+  "scope": "read-only diagnostic only, no authored change or reduced runtime gate",
+  "full_skin_triangles": 34320,
+  "part_count": 57,
+  "pose_count": 9,
+  "operand_count": 513,
+  "parts": {
+    "Finger_045": 45,
+    "Finger_046": 78,
+    "Finger_047": 124,
+    "Finger_048": 242,
+    "Hand.R": 52,
+    "Finger_035": 101,
+    "Finger_033": 55,
+    "Finger_036": 70,
+    "Forearm.R": 795,
+    "Wrist.R": 190,
+    "Finger_040": 146,
+    "Finger_037": 92,
+    "Finger_038": 83,
+    "Finger_039": 191,
+    "Finger_041": 26,
+    "Finger_042": 70,
+    "Finger_043": 232,
+    "Finger_044": 119,
+    "Head": 11826,
+    "Foot.R": 502,
+    "Toe.R": 164,
+    "ToeTip.R": 98,
+    "UpperArm.R": 578,
+    "Shin.R": 1205,
+    "Clavicle.R": 38,
+    "Chest": 194,
+    "Thigh.R": 663,
+    "TailBase": 541,
+    "Thigh.L": 781,
+    "Root": 293,
+    "SpineUpper": 342,
+    "SpineLower": 736,
+    "Tail1": 623,
+    "Clavicle.L": 129,
+    "UpperArm.L": 630,
+    "Tail2": 737,
+    "Shin.L": 1476,
+    "Foot.L": 453,
+    "Toe.L": 140,
+    "ToeTip.L": 76,
+    "Forearm.L": 753,
+    "TailTip": 167,
+    "Wrist.L": 136,
+    "Hand.L": 182,
+    "Finger_060": 196,
+    "Finger_059": 156,
+    "Finger_056": 112,
+    "Finger_064": 233,
+    "Finger_058": 64,
+    "Finger_057": 13,
+    "Finger_051": 73,
+    "Finger_050": 77,
+    "Finger_054": 156,
+    "Finger_055": 112,
+    "Finger_049": 10,
+    "Finger_063": 108,
+    "Finger_062": 111
+  },
+  "tail_bounds": {
+    "TailBase": [
+      [
+        -0.19182133674621582,
+        0.29387468099594116,
+        0.15832890384996046
+      ],
+      [
+        0.13998889923099103,
+        0.6563051494079927,
+        0.6301329932940981
+      ]
+    ],
+    "Tail1": [
+      [
+        -0.34685659408569336,
+        0.4656199865903927,
+        0.4056767953386262
+      ],
+      [
+        0.07136108456065107,
+        0.9003134326041473,
+        0.8092912137628754
+      ]
+    ],
+    "Tail2": [
+      [
+        -0.5066272970541302,
+        0.5500000321614499,
+        0.4203686861460194
+      ],
+      [
+        0.007365118237343366,
+        1.0102419270717977,
+        0.898222182638602
+      ]
+    ],
+    "TailTip": [
+      [
+        -0.5223476718433416,
+        0.7609144108365485,
+        0.6107856892939958
+      ],
+      [
+        -0.24854374830847978,
+        1.0102419270717977,
+        0.8999006192466068
+      ]
+    ]
+  },
+  "seat": [
+    {
+      "component": "cushion",
+      "vertices": 323,
+      "inside_per_bone_per_pose_original_vertical_policy": 120,
+      "inside_per_bone_per_pose_bounded_diagnostic": 120,
+      "original_vertical_hit_by_bone": {
+        "Thigh.R": 53,
+        "TailBase": 111,
+        "Thigh.L": 55,
+        "Root": 50
+      },
+      "bounded_hit_by_bone": {
+        "Thigh.R": 53,
+        "TailBase": 111,
+        "Thigh.L": 55,
+        "Root": 50
+      }
+    },
+    {
+      "component": "padded_back",
+      "vertices": 312,
+      "inside_per_bone_per_pose_original_vertical_policy": 271,
+      "inside_per_bone_per_pose_bounded_diagnostic": 271,
+      "original_vertical_hit_by_bone": {
+        "Head": 119,
+        "UpperArm.R": 7,
+        "Clavicle.R": 4,
+        "Chest": 12,
+        "TailBase": 95,
+        "SpineUpper": 13,
+        "SpineLower": 36,
+        "Tail1": 99,
+        "Clavicle.L": 4,
+        "UpperArm.L": 9,
+        "Tail2": 73
+      },
+      "bounded_hit_by_bone": {
+        "Head": 119,
+        "UpperArm.R": 7,
+        "Clavicle.R": 4,
+        "Chest": 12,
+        "TailBase": 95,
+        "SpineUpper": 13,
+        "SpineLower": 36,
+        "Tail1": 99,
+        "Clavicle.L": 4,
+        "UpperArm.L": 9,
+        "Tail2": 73
+      }
+    }
+  ]
+}

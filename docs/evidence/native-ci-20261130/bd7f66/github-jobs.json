@@ -1,0 +1,113 @@
+{
+  "total_count": 4,
+  "jobs": [
+    {
+      "id": 141755601877,
+      "run_id": 46391739772,
+      "workflow_name": "Complete native GitHub acceptance",
+      "head_branch": "integration/lumo-geometry-cloud-20261130",
+      "run_url": "https://api.github.com/repos/Ullmann27/lumo-godot/actions/runs/46391739772",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOSpcSOM8AAAAhAUrT1Q",
+      "head_sha": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "url": "https://api.github.com/repos/Ullmann27/lumo-godot/actions/jobs/141755601877",
+      "html_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46391739772/job/141755601877",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T09:34:03Z",
+      "started_at": "2026-11-30T09:34:03Z",
+      "completed_at": "2026-11-30T09:34:04Z",
+      "name": "plan",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/Ullmann27/lumo-godot/check-runs/141755601877",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 0,
+      "runner_name": "",
+      "runner_group_id": 0,
+      "runner_group_name": ""
+    },
+    {
+      "id": 141755620021,
+      "run_id": 46391739772,
+      "workflow_name": "Complete native GitHub acceptance",
+      "head_branch": "integration/lumo-geometry-cloud-20261130",
+      "run_url": "https://api.github.com/repos/Ullmann27/lumo-godot/actions/runs/46391739772",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOSpcSOM8AAAAhAUsatQ",
+      "head_sha": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "url": "https://api.github.com/repos/Ullmann27/lumo-godot/actions/jobs/141755620021",
+      "html_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46391739772/job/141755620021",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T09:34:05Z",
+      "started_at": "2026-11-30T09:34:05Z",
+      "completed_at": "2026-11-30T09:34:07Z",
+      "name": "acceptance-gate",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/Ullmann27/lumo-godot/check-runs/141755620021",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 0,
+      "runner_name": "",
+      "runner_group_id": 0,
+      "runner_group_name": ""
+    },
+    {
+      "id": 141755621342,
+      "run_id": 46391739772,
+      "workflow_name": "Complete native GitHub acceptance",
+      "head_branch": "integration/lumo-geometry-cloud-20261130",
+      "run_url": "https://api.github.com/repos/Ullmann27/lumo-godot/actions/runs/46391739772",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOSpcSOM8AAAAhAUsf3g",
+      "head_sha": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "url": "https://api.github.com/repos/Ullmann27/lumo-godot/actions/jobs/141755621342",
+      "html_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46391739772/job/141755621342",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-30T09:34:05Z",
+      "started_at": "2026-11-30T09:34:05Z",
+      "completed_at": "2026-11-30T09:34:05Z",
+      "name": "native",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/Ullmann27/lumo-godot/check-runs/141755621342",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    },
+    {
+      "id": 141755622726,
+      "run_id": 46391739772,
+      "workflow_name": "Complete native GitHub acceptance",
+      "head_branch": "integration/lumo-geometry-cloud-20261130",
+      "run_url": "https://api.github.com/repos/Ullmann27/lumo-godot/actions/runs/46391739772",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOSpcSOM8AAAAhAUslRg",
+      "head_sha": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "url": "https://api.github.com/repos/Ullmann27/lumo-godot/actions/jobs/141755622726",
+      "html_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46391739772/job/141755622726",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-30T09:34:05Z",
+      "started_at": "2026-11-30T09:34:05Z",
+      "completed_at": "2026-11-30T09:34:05Z",
+      "name": "acceptance-proof",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/Ullmann27/lumo-godot/check-runs/141755622726",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

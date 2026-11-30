@@ -1,0 +1,262 @@
+{
+  "scope": "read-only operand/vertex comparison, no geometry candidate or runtime approval",
+  "capture_sha256": "955fbe1687a05b5e091f7355bf39ab1829acfbfa68364b29226a459fa4dc1aa7",
+  "source_mesh_sha256": "87cc667ba9049fc58132876f34762d793447d8e2b2864ce45cfafb8365ec92ee",
+  "old_r03_skin_hash_matches": 9,
+  "sampled_lod0_poses": 9,
+  "original_skin_triangles": 34320,
+  "pose_operands": 45,
+  "largest_covered_vertex_plane_violation_m": 0.0,
+  "components": [
+    {
+      "material": "GraphiteComposite",
+      "vertices": 129,
+      "bounds_min": [
+        -0.415,
+        0.08,
+        -0.95
+      ],
+      "bounds_max": [
+        0.415,
+        0.2,
+        0.95
+      ],
+      "inside_original_r03": 0,
+      "inside_current_comet_aggregate": 0,
+      "inside_individual_pose_union": 0,
+      "vertices_rescued_by_individual_poses": 0,
+      "original_hit_by_group": {
+        "tail_clearance": 0,
+        "seat_and_controls": 0,
+        "head_clearance": 0,
+        "left_footwell": 0,
+        "right_footwell": 0
+      }
+    },
+    {
+      "material": "GraphiteComposite",
+      "vertices": 129,
+      "bounds_min": [
+        -0.265,
+        0.1605,
+        0.005
+      ],
+      "bounds_max": [
+        0.265,
+        0.2735,
+        0.475
+      ],
+      "inside_original_r03": 26,
+      "inside_current_comet_aggregate": 26,
+      "inside_individual_pose_union": 26,
+      "vertices_rescued_by_individual_poses": 0,
+      "original_hit_by_group": {
+        "tail_clearance": 0,
+        "seat_and_controls": 0,
+        "head_clearance": 0,
+        "left_footwell": 0,
+        "right_footwell": 26
+      }
+    },
+    {
+      "material": "GraphiteComposite",
+      "vertices": 312,
+      "bounds_min": [
+        -0.259259,
+        0.49,
+        0.349259
+      ],
+      "bounds_max": [
+        0.259259,
+        0.948,
+        0.565481
+      ],
+      "inside_original_r03": 272,
+      "inside_current_comet_aggregate": 272,
+      "inside_individual_pose_union": 267,
+      "vertices_rescued_by_individual_poses": 5,
+      "original_hit_by_group": {
+        "tail_clearance": 199,
+        "seat_and_controls": 93,
+        "head_clearance": 90,
+        "left_footwell": 0,
+        "right_footwell": 0
+      }
+    },
+    {
+      "material": "GraphiteComposite",
+      "vertices": 50,
+      "bounds_min": [
+        -0.367,
+        0.465817,
+        -0.318637
+      ],
+      "bounds_max": [
+        -0.313,
+        0.625537,
+        0.592688
+      ],
+      "inside_original_r03": 26,
+      "inside_current_comet_aggregate": 26,
+      "inside_individual_pose_union": 26,
+      "vertices_rescued_by_individual_poses": 0,
+      "original_hit_by_group": {
+        "tail_clearance": 20,
+        "seat_and_controls": 6,
+        "head_clearance": 0,
+        "left_footwell": 0,
+        "right_footwell": 0
+      }
+    },
+    {
+      "material": "GraphiteComposite",
+      "vertices": 131,
+      "bounds_min": [
+        -0.1635,
+        0.448,
+        1.1145
+      ],
+      "bounds_max": [
+        -0.0765,
+        0.486,
+        1.1295
+      ],
+      "inside_original_r03": 0,
+      "inside_current_comet_aggregate": 0,
+      "inside_individual_pose_union": 0,
+      "vertices_rescued_by_individual_poses": 0,
+      "original_hit_by_group": {
+        "tail_clearance": 0,
+        "seat_and_controls": 0,
+        "head_clearance": 0,
+        "left_footwell": 0,
+        "right_footwell": 0
+      }
+    },
+    {
+      "material": "GraphiteComposite",
+      "vertices": 50,
+      "bounds_min": [
+        0.313,
+        0.465817,
+        -0.318637
+      ],
+      "bounds_max": [
+        0.367,
+        0.625537,
+        0.592688
+      ],
+      "inside_original_r03": 16,
+      "inside_current_comet_aggregate": 16,
+      "inside_individual_pose_union": 14,
+      "vertices_rescued_by_individual_poses": 2,
+      "original_hit_by_group": {
+        "tail_clearance": 0,
+        "seat_and_controls": 6,
+        "head_clearance": 0,
+        "left_footwell": 0,
+        "right_footwell": 10
+      }
+    },
+    {
+      "material": "GraphiteComposite",
+      "vertices": 131,
+      "bounds_min": [
+        0.0765,
+        0.448,
+        1.1145
+      ],
+      "bounds_max": [
+        0.1635,
+        0.486,
+        1.1295
+      ],
+      "inside_original_r03": 0,
+      "inside_current_comet_aggregate": 0,
+      "inside_individual_pose_union": 0,
+      "vertices_rescued_by_individual_poses": 0,
+      "original_hit_by_group": {
+        "tail_clearance": 0,
+        "seat_and_controls": 0,
+        "head_clearance": 0,
+        "left_footwell": 0,
+        "right_footwell": 0
+      }
+    },
+    {
+      "material": "GraphiteComposite",
+      "vertices": 240,
+      "bounds_min": [
+        -0.373333,
+        0.375,
+        0.51
+      ],
+      "bounds_max": [
+        0.373333,
+        0.673556,
+        1.06
+      ],
+      "inside_original_r03": 65,
+      "inside_current_comet_aggregate": 65,
+      "inside_individual_pose_union": 65,
+      "vertices_rescued_by_individual_poses": 0,
+      "original_hit_by_group": {
+        "tail_clearance": 65,
+        "seat_and_controls": 0,
+        "head_clearance": 0,
+        "left_footwell": 0,
+        "right_footwell": 0
+      }
+    },
+    {
+      "material": "WovenSeatUpholstery",
+      "vertices": 323,
+      "bounds_min": [
+        -0.26,
+        0.222,
+        -0.03
+      ],
+      "bounds_max": [
+        0.26,
+        0.318,
+        0.43
+      ],
+      "inside_original_r03": 201,
+      "inside_current_comet_aggregate": 200,
+      "inside_individual_pose_union": 200,
+      "vertices_rescued_by_individual_poses": 1,
+      "original_hit_by_group": {
+        "tail_clearance": 112,
+        "seat_and_controls": 55,
+        "head_clearance": 0,
+        "left_footwell": 114,
+        "right_footwell": 91
+      }
+    },
+    {
+      "material": "WovenSeatUpholstery",
+      "vertices": 312,
+      "bounds_min": [
+        -0.222963,
+        0.49,
+        0.329139
+      ],
+      "bounds_max": [
+        0.222963,
+        0.948,
+        0.513255
+      ],
+      "inside_original_r03": 293,
+      "inside_current_comet_aggregate": 293,
+      "inside_individual_pose_union": 291,
+      "vertices_rescued_by_individual_poses": 2,
+      "original_hit_by_group": {
+        "tail_clearance": 195,
+        "seat_and_controls": 145,
+        "head_clearance": 119,
+        "left_footwell": 0,
+        "right_footwell": 0
+      }
+    }
+  ]
+}

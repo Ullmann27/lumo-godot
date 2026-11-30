@@ -1,0 +1,46 @@
+{
+  "scope": "Sufficient supporting-plane separation from all original R03 reserve solids; not a minimum triangle clearance, contact proof or approved relocation",
+  "positive_axes": "right/up/rear",
+  "components": [
+    {
+      "component": "Seat base",
+      "axis_only_translation_with_whole_component_separation_m": {
+        "x": -0.43963889479685186,
+        "y": -0.10148255598545075,
+        "z": 0.4746811794334511
+      }
+    },
+    {
+      "component": "Bucket back",
+      "axis_only_translation_with_whole_component_separation_m": {
+        "x": 0.6828100108227013,
+        "y": -0.6871299850040534,
+        "z": 0.6066413619300175
+      }
+    },
+    {
+      "component": "Engine cover",
+      "axis_only_translation_with_whole_component_separation_m": {
+        "x": 0.5073896279338858,
+        "y": -0.2797225224071602,
+        "z": 0.2797225224071602
+      }
+    },
+    {
+      "component": "Seat squab",
+      "axis_only_translation_with_whole_component_separation_m": {
+        "x": -0.4638810973366176,
+        "y": -0.14598259401321412,
+        "z": 0.53898346993262
+      }
+    },
+    {
+      "component": "Padded back",
+      "axis_only_translation_with_whole_component_separation_m": {
+        "x": 0.6802917294821023,
+        "y": -0.7084982194900512,
+        "z": 0.6267613866111088
+      }
+    }
+  ]
+}

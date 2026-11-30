@@ -1,0 +1,40 @@
+{
+  "command": "python3 read-only statvfs and public GitHub check-run annotations",
+  "exit_code": 0,
+  "filesystems": [
+    {
+      "path": "/workspace",
+      "device": 65040,
+      "available_bytes": 1935765504,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/run",
+      "device": 40,
+      "available_bytes": 5225713664,
+      "total_bytes": 5225713664
+    },
+    {
+      "path": "/tmp",
+      "device": 39,
+      "available_bytes": 2409902080,
+      "total_bytes": 5225713664
+    }
+  ],
+  "annotations": [
+    {
+      "job": 141755601877,
+      "message": "The job was not started because your account is locked due to a billing issue.",
+      "annotation_level": "failure",
+      "source_url": "https://api.github.com/repos/Ullmann27/lumo-godot/check-runs/141755601877/annotations"
+    },
+    {
+      "job": 141755620021,
+      "message": "The job was not started because your account is locked due to a billing issue.",
+      "annotation_level": "failure",
+      "source_url": "https://api.github.com/repos/Ullmann27/lumo-godot/check-runs/141755620021/annotations"
+    }
+  ],
+  "run": 46391739772,
+  "product_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf"
+}
