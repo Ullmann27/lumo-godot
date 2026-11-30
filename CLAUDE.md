@@ -1,5 +1,7 @@
 # CLAUDE.md - Lumo 3D Mobile App Shell (Godot 4.6.3)
 
+**Verbindlicher Qualitätsstandard, 30.11.2026:** Vor Änderungen `AGENTS.md`, `docs/DUAL_PLATFORM_STANDARD.md` und den technischen Zusatz `docs/engineering/SOURCE_PROVENANCE_CHECKS.md` lesen. Aktuelle Integrationszweige und fremde Arbeit erhalten. Der Quellen-Vorabcheck ersetzt keine vollständige Produkt- oder APK-Abnahme; historische Branch-, Versions- und Testangaben weiter unten sind kein aktueller Abnahmenachweis.
+
 **Aktueller Einstieg:** Zuerst `OPUS_NEXT.md` und den dort verlinkten vollständigen
 Auftrag von Heinz lesen. Die historische Standalone-Beschreibung weiter unten
 wird durch die aktuelle Flutter/Godot-Integration ergänzt.

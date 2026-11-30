@@ -39,3 +39,7 @@ python3 tools/verify_dual_platform_provenance.py verify --policy ci/dual-platfor
 Die automatischen Policy-/Provenienz-Gates und ihre Negativtests sind implementiert. Sie erzeugen selbst keine Godot-, Fahrzeug-, Strecken-, Android- oder Performancefreigabe. Der gesamte aktuelle Integrationscommit muss die Pflichtprüfungen in den echten Providerumgebungen erst ausführen und vollständige Belege liefern. Die alten Migrationsworkflows mit festen historischen Pins bleiben unverändert als historische Diagnose erhalten; sie sind kein Ersatz für die Abnahme des neuen Commits.
 
 Ein endgültiger Freigabebeleg wird ausschließlich nach bestandenem Live-Providervergleich geschrieben. Ein fehlender oder negativer Befund hält die Auslieferungsfreigabe geschlossen.
+
+## Ergänzender Quellen-Vorabcheck
+
+[Technische Einbindung und Wahrheitsgrenzen](engineering/SOURCE_PROVENANCE_CHECKS.md): `tools/ci/source_parity.py` ergänzt den unveränderten gemeinsamen Abnahmevertrag um unabhängigen GitHub-Commit-/Tree-Readback und prüfbare Ressourcenquittungen. Sein Metadatenjob ist keine Produkt- oder APK-Abnahme; bestehende finale Gates bleiben erforderlich.

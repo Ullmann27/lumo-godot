@@ -1,3 +1,13 @@
+# Ergänzung: verbindlicher Quellen-Vorabcheck · 30.11.2026
+
+Aktuelle Integrationsbasis dieser Ergänzung: `integration/lumo-android-complete-20261130` bei `ef7465c350293509194be4f1f747a4dc7ce2f677`. Vor Fortsetzung den tatsächlichen Remote-Head erneut lesen; laufende parallele Produktintegration erhalten.
+
+Der bestehende GitHub-/GitLab-Standard bleibt maßgeblich. Die zusätzliche Implementierung in `tools/ci/source_parity.py` prüft GitHub-Commit, Tree, Ressourcenquittungen und Quellenidentität; 24 lokale Negativtests sind bestanden. GitHub erhält einen lesenden Metadatenworkflow für Integrations-Pushes, Pull Requests und manuelle Ausführung. Ein passender GitLab-Include ist enthalten.
+
+Dies ist ausschließlich eine technische Standardergänzung. Kein Runtime-Code, Asset, Pin, Versionscode oder Signierschlüssel wird dadurch geändert. Providerläufe und die vollständige neue Produkt-/APK-/Geräteabnahme sind gesondert zu belegen; ein lokaler Vertragstest ist kein Produkt-PASS. Details: `docs/engineering/SOURCE_PROVENANCE_CHECKS.md`.
+
+---
+
 # Lumo 2081: World-Gesamtintegration — 24.11.2026
 
 Die vorhandenen World-Dialoge, sieben Orte, neun Figurenkarten und vier Missionsketten sind mit dem jüngsten Kart-Speicher/Bodenkontakt und den nativen CI-Korrekturen zusammengeführt. Zehn tatsächliche Godot-4.6.3-Prüfungen bestanden; neun davon zählen zusammen 1098 Prüfpunkte, dazu der 65-Knochen-Gangtest. Main unverändert; Android-/APK-Abnahme folgt im Flutter-Integrationszweig.
