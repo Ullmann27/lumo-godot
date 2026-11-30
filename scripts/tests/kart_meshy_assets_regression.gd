@@ -465,6 +465,184 @@ func _feedback_body_contract() -> void:
 	scene.free()
 
 
+func _source_contract_case(surfaces: Array, expected: String, reference: Variant,
+		accepted: bool, label: String) -> void:
+	var mesh: ArrayMesh = _raw_body(surfaces)
+	_check(FEEDBACK.source_matches(mesh, expected, reference) == accepted, label)
+
+
+func _feedback_source_contract() -> void:
+	var scene: Node = (ResourceLoader.load("res://assets/kart/production/fleet/comet.glb", "PackedScene") as PackedScene).instantiate()
+	var instance: MeshInstance3D = scene.find_child("LOD0", true, false) as MeshInstance3D
+	var source: ArrayMesh = instance.mesh as ArrayMesh
+	var expected: String = FEEDBACK.fingerprint(source)
+	var reference: Dictionary = FEEDBACK.source_reference(source)
+	var surfaces: Array = []
+	for surface: int in range(source.get_surface_count()):
+		surfaces.append(RenderingServer.mesh_get_surface(source.get_rid(), surface))
+	_check(str(reference.get("kind", "")) == FEEDBACK.SOURCE_BINDING_KIND
+		and int(reference.get("surface_count", 0)) == 8, "authored Comet exercises eight ordered source surfaces")
+	_check(FEEDBACK.source_matches(source, expected, reference), "exact authored source is accepted")
+	var known: int = -1
+	var unknown: int = -1
+	for surface: int in range(source.get_surface_count()):
+		var item: Dictionary = reference.surfaces[surface]
+		if str(item.kind) == FEEDBACK.BODY_BINDING_KIND and known < 0:
+			known = surface
+		elif str(item.kind) == "raw_exact_v1" and unknown < 0:
+			unknown = surface
+	_check(known >= 0 and unknown >= 0, "authored source exercises compressed and exact uncompressed layouts together")
+	if known < 0 or unknown < 0:
+		scene.free()
+		return
+	var angles: PackedByteArray = reference.surfaces[known].angles
+	var vertex: int = 0
+	while vertex < int(reference.surfaces[known].vertex_count):
+		var value: int = angles.decode_u16(vertex * 2)
+		if value > 2 and value < 32764 or value > 32770 and value < 65533:
+			break
+		vertex += 1
+	_check(vertex < int(reference.surfaces[known].vertex_count), "source has a non-boundary TBN angle for negative fixtures")
+	if vertex >= int(reference.surfaces[known].vertex_count):
+		scene.free()
+		return
+	var offset: int = vertex * 8 + 6
+	var original_angle: int = angles.decode_u16(vertex * 2)
+	for step: int in [-2, -1, 1, 2]:
+		var changed: Array = surfaces.duplicate(true)
+		var bytes: PackedByteArray = changed[known].vertex_data
+		bytes.encode_u16(offset, original_angle + step)
+		changed[known].vertex_data = bytes
+		_source_contract_case(changed, expected, reference, absi(step) == 1,
+			"source TBN delta %d respects the measured one-step limit" % step)
+		if step == 1:
+			var altered_reference: Dictionary = reference.duplicate(true)
+			var altered_angles: PackedByteArray = altered_reference.surfaces[known].angles
+			altered_angles.encode_u16(vertex * 2, original_angle + 1)
+			altered_reference.surfaces[known].angles = altered_angles
+			_source_contract_case(changed, expected, altered_reference, false,
+				"changed source plus changed reference cannot bypass its original complete hash")
+			var changed_mesh: ArrayMesh = _raw_body(changed)
+			var before: String = FEEDBACK.fingerprint(changed_mesh)
+			_check(FEEDBACK.source_matches(changed_mesh, expected, reference),
+				"source allowance is accepted beside the exact raw fingerprint cache")
+			_check(before != expected and FEEDBACK.fingerprint(changed_mesh) == before,
+				"source matching never overwrites the exact fingerprint cache")
+			var exact_reference: Dictionary = reference.duplicate(true)
+			exact_reference.surfaces[known].kind = "raw_exact_v1"
+			_source_contract_case(changed, expected, exact_reference, false,
+				"a source surface designated exact never gains TBN tolerance")
+	for fault: String in ["position", "tbn_axis", "uv", "index", "aabb", "uv_scale", "uncompressed"]:
+		var changed: Array = surfaces.duplicate(true)
+		var bytes: PackedByteArray = changed[known].vertex_data
+		bytes.encode_u16(offset, original_angle + 1)
+		if fault == "position":
+			bytes[0] ^= 1
+		elif fault == "tbn_axis":
+			bytes[int(reference.surfaces[known].vertex_count) * 8] ^= 1
+		changed[known].vertex_data = bytes
+		if fault == "uv":
+			var attributes: PackedByteArray = changed[known].attribute_data
+			attributes[0] ^= 1
+			changed[known].attribute_data = attributes
+		elif fault == "index":
+			var indices: PackedByteArray = changed[known].index_data
+			var first: int = indices.decode_u16(0)
+			indices.encode_u16(0, indices.decode_u16(2))
+			indices.encode_u16(2, first)
+			changed[known].index_data = indices
+		elif fault == "aabb":
+			var box: AABB = changed[known].aabb
+			box.position.x += 0.001
+			changed[known].aabb = box
+		elif fault == "uv_scale":
+			var scale: Vector4 = changed[known].uv_scale
+			scale.x += 0.001
+			changed[known].uv_scale = scale
+		elif fault == "uncompressed":
+			var uncompressed: PackedByteArray = changed[unknown].vertex_data
+			uncompressed[0] ^= 1
+			changed[unknown].vertex_data = uncompressed
+		_source_contract_case(changed, expected, reference, false,
+			"source TBN allowance still rejects changed " + fault)
+	for value: Variant in [null, [], "wrong", {}, {"kind": "unknown"},
+			{"kind": FEEDBACK.SOURCE_BINDING_KIND}]:
+		_check(not FEEDBACK.source_matches(source, expected, value),
+			"missing or malformed source reference fails closed")
+	for fault: String in ["surface_count", "surface_count_type", "surface_list_type", "missing_surface",
+			"extra_surface", "surface_type", "surface_kind", "short", "long", "angles_type",
+			"vertex_count", "format", "format_type", "unknown_as_compressed"]:
+		var changed: Dictionary = reference.duplicate(true)
+		if fault == "surface_count":
+			changed.surface_count = source.get_surface_count() + 1
+		elif fault == "surface_count_type":
+			changed.surface_count = float(source.get_surface_count())
+		elif fault == "surface_list_type":
+			changed.surfaces = {}
+		elif fault == "missing_surface":
+			changed.surfaces.pop_back()
+		elif fault == "extra_surface":
+			changed.surfaces.append(reference.surfaces[0].duplicate(true))
+		elif fault == "surface_type":
+			var untyped: Array = []
+			untyped.append_array(changed.surfaces)
+			untyped[known] = "invalid"
+			changed.surfaces = untyped
+		elif fault == "surface_kind":
+			changed.surfaces[known].kind = "unrecognized"
+		elif fault == "short":
+			changed.surfaces[known].angles = angles.slice(0, angles.size() - 2)
+		elif fault == "long":
+			var extended: PackedByteArray = angles.duplicate()
+			extended.append_array(PackedByteArray([0, 0]))
+			changed.surfaces[known].angles = extended
+		elif fault == "angles_type":
+			changed.surfaces[known].angles = []
+		elif fault == "vertex_count":
+			changed.surfaces[known].vertex_count += 1
+		elif fault == "format":
+			changed.surfaces[known].format ^= 1
+		elif fault == "format_type":
+			changed.surfaces[known].format = str(changed.surfaces[known].format)
+		elif fault == "unknown_as_compressed":
+			changed.surfaces[unknown].kind = FEEDBACK.BODY_BINDING_KIND
+			changed.surfaces[unknown].angles = PackedByteArray()
+		_check(not FEEDBACK.source_matches(source, expected, changed),
+			"source reference rejects wrong " + fault)
+	for fault: String in ["removed", "added", "reordered"]:
+		var changed: Array = surfaces.duplicate(true)
+		if fault == "removed":
+			changed.pop_back()
+		elif fault == "added":
+			changed.append(surfaces[0].duplicate(true))
+		else:
+			var first: Dictionary = changed[0]
+			changed[0] = changed[1]
+			changed[1] = first
+		_source_contract_case(changed, expected, reference, false, "source surfaces cannot be " + fault)
+	for pair: Vector2i in [Vector2i(0, 1), Vector2i(65535, 65534),
+			Vector2i(32765, 32766), Vector2i(32768, 32769), Vector2i(0, 65535),
+			Vector2i(65535, 0), Vector2i(32766, 32767), Vector2i(32767, 32768),
+			Vector2i(32768, 32767)]:
+		var first: Array = surfaces.duplicate(true)
+		var first_bytes: PackedByteArray = first[known].vertex_data
+		first_bytes.encode_u16(offset, pair.x)
+		first[known].vertex_data = first_bytes
+		var first_mesh: ArrayMesh = _raw_body(first)
+		var first_reference: Dictionary = FEEDBACK.source_reference(first_mesh)
+		var first_hash: String = FEEDBACK.fingerprint(first_mesh)
+		var second: Array = first.duplicate(true)
+		var second_bytes: PackedByteArray = second[known].vertex_data
+		second_bytes.encode_u16(offset, pair.y)
+		second[known].vertex_data = second_bytes
+		var allowed: bool = pair.x != 32767 and pair.y != 32767 and (pair.x & 32768) == (pair.y & 32768) and absi(pair.x - pair.y) <= 1
+		_source_contract_case(second, first_hash, first_reference, allowed,
+			"source TBN boundary %d to %d preserves handedness and forbids wraparound" % [pair.x, pair.y])
+	_check(not FEEDBACK.source_matches(null, expected, reference), "missing source mesh fails closed")
+	_check(not FEEDBACK.source_matches(source, "short", reference), "invalid expected source digest fails closed")
+	scene.free()
+
+
 func _feedback_manifest() -> void:
 	var path: String = FEEDBACK.DIRECTORY + "manifest.json"
 	_check(FileAccess.file_exists(path), "prepared feedback manifest exists")
@@ -486,6 +664,15 @@ func _feedback_manifest() -> void:
 		and bool(contract.get("all_other_raw_bytes_exact", false))
 		and str(contract.get("unknown_formats", "")) == "exact_raw_fingerprint",
 		"prepared manifest declares only the measured bounded TBN-angle contract")
+	var source_contract: Dictionary = (manifest.get("contract", {}) as Dictionary).get("source_binding", {})
+	_check(str(source_contract.get("kind", "")) == FEEDBACK.SOURCE_BINDING_KIND
+		and int(source_contract.get("known_surface_format", 0)) == FEEDBACK.BODY_BINDING_FORMAT
+		and int(source_contract.get("maximum_tbn_angle_u16_delta", -1)) == FEEDBACK.BODY_TBN_MAX_STEP
+		and bool(source_contract.get("same_tangent_handedness", false))
+		and bool(source_contract.get("all_other_raw_bytes_exact", false))
+		and str(source_contract.get("surface_order", "")) == "exact"
+		and str(source_contract.get("unknown_formats", "")) == "exact_raw_fingerprint",
+		"prepared manifest binds all ordered source surfaces with only the measured angle allowance")
 	var sources: Dictionary = manifest.get("generator_sources", {})
 	_check(sources.size() == 3, "feedback binds generator, geometry helper and production fit code")
 	for relative: String in sources:
@@ -916,6 +1103,7 @@ func _run() -> void:
 	_source_manifest()
 	_feedback_manifest()
 	_feedback_body_contract()
+	_feedback_source_contract()
 	for id in MESHY_FLEET:
 		_check(FLEET.has(id), id + " remains in the selectable fleet")
 		await _vehicle(id)

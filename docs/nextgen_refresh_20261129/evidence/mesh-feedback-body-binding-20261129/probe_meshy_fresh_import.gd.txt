@@ -161,7 +161,7 @@ func _run() -> void:
 		var binding_matches: bool = (int(prepared.get_meta("feedback_schema", 0)) == FEEDBACK.SCHEMA_VERSION
 			and FEEDBACK.body_matches(mesh, expected, prepared.get_meta("feedback_body_reference", null)))
 		if not binding_matches:
-			_errors.append("schema-2 body binding rejected level " + str(level))
+			_errors.append("schema-3 body binding rejected level " + str(level))
 		var surfaces: Array[Dictionary] = []
 		for surface: int in range(mesh.get_surface_count()):
 			surfaces.append(_surface(mesh, level, surface))

@@ -2,7 +2,7 @@
 """Isolate renderer/import-thread settings without changing production resources.
 
 The GLBs/import profiles are pinned to measured commit 72cd. The helper and
-prepared resources use the explicitly pinned schema-2 object IDs below. This
+prepared resources use the explicitly pinned schema-3 object IDs below. This
 captures differences; a completed matrix never asserts production acceptance.
 """
 from __future__ import annotations
@@ -26,10 +26,10 @@ EXPECTED = {
     "assets/kart/production/meshy/comet.glb": "f82dc389b0d3f6498e0b5331b8e26c45c4b1fc60",
     "assets/kart/production/meshy_lods/comet_lod1.glb": "dda7f71c51995017ffb94d380ca3d8a3e5c7c261",
     "assets/kart/production/meshy_lods/comet_lod2.glb": "0d5a1b08be29253f5e636cd8447057da3cf4b0b5",
-    "assets/kart/production/meshy_feedback/comet_lod0.res": "1290929cb6c99af7c0f5e1020e29b0cedb55fd41",
-    "assets/kart/production/meshy_feedback/comet_lod1.res": "703e5a6ff7ac7a8a153bbe164d92fc508d9cb428",
-    "assets/kart/production/meshy_feedback/comet_lod2.res": "9f7fd479c58ab4225441541c846cd2f56f6a8ef6",
-    "scripts/games/kart_meshy_feedback.gd": "c6905e0ee458e3b5db65f6d8f09ba60e56b556a2",
+    "assets/kart/production/meshy_feedback/comet_lod0.res": "5dcc3a576ad2490c5fbec41d4c83eb3fec3317dc",
+    "assets/kart/production/meshy_feedback/comet_lod1.res": "7b627f644e836f5aa23cd31541bcaa9541959a00",
+    "assets/kart/production/meshy_feedback/comet_lod2.res": "bba9864f5ebc5d27b3fa88f4919ffda4e27faeb6",
+    "scripts/games/kart_meshy_feedback.gd": "9b7f87e7aadc5285c883cf59eabff6b35c4b0a25",
     "scripts/games/kart_meshy_feedback.gd.uid": "246f8791204d92fb73decfde91a86c4d415d0d24",
     "assets/kart/production/meshy/comet.glb.import": "9ac57741e8dd9dbf05d47a1454c2d3aabb9d1f3f",
     "assets/kart/production/meshy_lods/comet_lod1.glb.import": "58a4b73f54245fe37a213537aa028305ad4606bd",
@@ -182,9 +182,9 @@ def main() -> int:
     baseline = snapshot(source, paths)
     invalid = [p for p, expected in EXPECTED.items() if baseline[p] is None or baseline[p]["git_blob"] != expected]
     if invalid:
-        raise RuntimeError("source differs from the pinned geometry/schema-2 objects: " + ", ".join(invalid))
+        raise RuntimeError("source differs from the pinned geometry/schema-3 objects: " + ", ".join(invalid))
     provenance = {
-        "geometry_base_commit": BASE_COMMIT, "feedback_schema": 2, "engine": engine_record,
+        "geometry_base_commit": BASE_COMMIT, "feedback_schema": 3, "engine": engine_record,
         "source": baseline, "probe": file_record(probe), "runner": file_record(Path(__file__)),
         "scope": "Three identical Comet GLBs/import profiles; two requested headless renderers by two importer thread settings.",
     }
@@ -239,7 +239,7 @@ def main() -> int:
                     elif (result_dir / "report.json").is_file():
                         record["probe"] = json.loads((result_dir / "report.json").read_text())
                         if not valid_probe_report(record["probe"]):
-                            failures.append(cell + ": schema-2 body or prepared-geometry binding did not pass for all three levels")
+                            failures.append(cell + ": schema-3 body or prepared-geometry binding did not pass for all three levels")
                     else:
                         failures.append(cell + ": probe did not write its report")
             after_probe = snapshot(project, checked_paths)
@@ -257,7 +257,7 @@ def main() -> int:
     if not unchanged:
         failures.append("original source changed during matrix")
     report = {
-        "geometry_base_commit": BASE_COMMIT, "feedback_schema": 2, "cells": len(records), "completed_cells": len(complete),
+        "geometry_base_commit": BASE_COMMIT, "feedback_schema": 3, "cells": len(records), "completed_cells": len(complete),
         "original_source_unchanged": unchanged, "original_source_after": original_after,
         "comparisons": comparisons, "failures": failures,
         "interpretation": "Capture only. Actual production body-hash agreement is reported per level and is not waived.",

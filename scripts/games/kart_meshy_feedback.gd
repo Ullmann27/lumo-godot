@@ -7,19 +7,21 @@ const SKIN_OFFSET: float = 0.002
 const MIN_AREA_SQUARED: float = 1.0e-14
 const MATERIALS: Array[String] = ["RearBrakeLens", "InsetCyanLens"]
 const DIRECTORY: String = "res://assets/kart/production/meshy_feedback/"
-const SCHEMA_VERSION: int = 2
+const SCHEMA_VERSION: int = 3
 const BODY_BINDING_KIND: String = "raw_tbn_angle_u16_v1"
 const BODY_BINDING_FORMAT: int = 34896613399
 const BODY_TBN_MAX_STEP: int = 1
+const SOURCE_BINDING_KIND: String = "ordered_surface_tbn_angle_u16_v1"
 static var _fingerprints: Dictionary = {}
 static var _loaded: Dictionary = {}
 static var _body_checks: Dictionary = {}
+static var _source_checks: Dictionary = {}
 
 
-## Exact stored-buffer binding for source and prepared resources in exported PCKs.
-## Independently importing the same GLB on another CPU can quantize a TBN angle
-## one uint16 step differently. Body matching handles only that measured case;
-## it never changes this exact digest or caches a reconstructed value as raw data.
+## Exact stored-buffer fingerprint; prepared resources always retain this strict gate.
+## Independently importing an unchanged GLB can quantize a TBN angle one uint16
+## step differently. Separate body/source contracts admit only that measured lane;
+## neither changes this exact digest or caches a reconstructed value as raw data.
 static func _update_surface_fingerprint(context: HashingContext, data: Dictionary) -> void:
 	context.update(var_to_bytes([data.get("primitive"), data.get("format"),
 		data.get("vertex_count"), data.get("index_count"), data.get("aabb"), data.get("uv_scale")]))
@@ -137,6 +139,113 @@ static func _prepared_body_matches(prepared: ArrayMesh, body: ArrayMesh) -> bool
 	return accepted
 
 
+## Preparation only. Every authored surface stays in its original order. Unknown
+## or uncompressed layouts retain exact raw matching inside the full source hash.
+static func source_reference(mesh: ArrayMesh) -> Dictionary:
+	if mesh == null or mesh.get_surface_count() == 0 or mesh.get_blend_shape_count() != 0:
+		return {}
+	var surfaces: Array[Dictionary] = []
+	for surface: int in range(mesh.get_surface_count()):
+		var data: Dictionary = RenderingServer.mesh_get_surface(mesh.get_rid(), surface)
+		var count: int = int(data.get("vertex_count", 0))
+		var format: int = int(data.get("format", 0))
+		var item: Dictionary = {"kind": "raw_exact_v1", "format": format, "vertex_count": count}
+		var vertices: PackedByteArray = data.get("vertex_data", PackedByteArray())
+		if (format == BODY_BINDING_FORMAT and int(data.get("primitive", -1)) == Mesh.PRIMITIVE_TRIANGLES
+			and count > 0 and vertices.size() == count * 12):
+			var angles: PackedByteArray = PackedByteArray()
+			angles.resize(count * 2)
+			var known: bool = true
+			for vertex: int in range(count):
+				var angle: int = vertices.decode_u16(vertex * 8 + 6)
+				if angle == 32767:
+					known = false
+					break
+				angles.encode_u16(vertex * 2, angle)
+			if known:
+				item["kind"] = BODY_BINDING_KIND
+				item["angles"] = angles
+		surfaces.append(item)
+	return {"kind": SOURCE_BINDING_KIND, "surface_count": mesh.get_surface_count(), "surfaces": surfaces}
+
+
+## Source matching has a separate ordered multi-surface reference. It must still
+## reproduce the complete original source SHA256 after replacing ONLY bounded
+## angle codes. Surface order/count, XYZ, axes, UVs, indices and all headers stay exact.
+static func source_matches(mesh: ArrayMesh, expected: String, reference: Variant) -> bool:
+	if (mesh == null or mesh.get_blend_shape_count() != 0 or expected.length() != 64
+		or not reference is Dictionary):
+		return false
+	var kind: Variant = reference.get("kind", null)
+	var count_value: Variant = reference.get("surface_count", null)
+	var surfaces_value: Variant = reference.get("surfaces", null)
+	if (not kind is String or str(kind) != SOURCE_BINDING_KIND
+		or not count_value is int or int(count_value) <= 0
+		or int(count_value) != mesh.get_surface_count() or not surfaces_value is Array):
+		return false
+	var references: Array = surfaces_value
+	if references.size() != mesh.get_surface_count():
+		return false
+	var context: HashingContext = HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	context.update(var_to_bytes(mesh.get_surface_count()))
+	for surface: int in range(mesh.get_surface_count()):
+		var item_value: Variant = references[surface]
+		if not item_value is Dictionary:
+			return false
+		var item: Dictionary = item_value
+		var surface_kind: Variant = item.get("kind", null)
+		var format_value: Variant = item.get("format", null)
+		var vertex_count_value: Variant = item.get("vertex_count", null)
+		var data: Dictionary = RenderingServer.mesh_get_surface(mesh.get_rid(), surface)
+		if (not surface_kind is String or not format_value is int or not vertex_count_value is int
+			or int(format_value) != int(data.get("format", 0))
+			or int(vertex_count_value) != int(data.get("vertex_count", 0))):
+			return false
+		if surface_kind == "raw_exact_v1":
+			# An unfamiliar surface never inherits the compressed TBN allowance.
+			_update_surface_fingerprint(context, data)
+			continue
+		if surface_kind != BODY_BINDING_KIND:
+			return false
+		var count: int = int(vertex_count_value)
+		var original: PackedByteArray = data.get("vertex_data", PackedByteArray())
+		var angles_value: Variant = item.get("angles", null)
+		if (int(format_value) != BODY_BINDING_FORMAT or count <= 0
+			or int(data.get("primitive", -1)) != Mesh.PRIMITIVE_TRIANGLES
+			or original.size() != count * 12 or not angles_value is PackedByteArray):
+			return false
+		var angles: PackedByteArray = angles_value
+		if angles.size() != count * 2:
+			return false
+		var reconstructed: PackedByteArray = original.duplicate()
+		for vertex: int in range(count):
+			var offset: int = vertex * 8 + 6
+			var actual: int = original.decode_u16(offset)
+			var stored: int = angles.decode_u16(vertex * 2)
+			if (actual == 32767 or stored == 32767
+				or (actual & 32768) != (stored & 32768)
+				or absi(actual - stored) > BODY_TBN_MAX_STEP):
+				return false
+			if actual != stored:
+				reconstructed.encode_u16(offset, stored)
+		data["vertex_data"] = reconstructed
+		_update_surface_fingerprint(context, data)
+	return context.finish().hex_encode() == expected
+
+
+static func _prepared_source_matches(prepared: ArrayMesh, source: ArrayMesh) -> bool:
+	# Shared imported resources are immutable. No per-frame buffer work occurs.
+	var key: Array = [prepared, source]
+	if _source_checks.has(key):
+		return bool(_source_checks[key])
+	var accepted: bool = source_matches(source,
+		str(prepared.get_meta("feedback_source_fingerprint", "")),
+		prepared.get_meta("feedback_source_reference", null))
+	_source_checks[key] = accepted
+	return accepted
+
+
 ## Fast production path: accept all three prepared lights together or no lights.
 ## No TriangleMesh, geometry projection or source GLB reads occur here.
 static func load_family(design: String, paths: Array[String], source: ArrayMesh,
@@ -154,7 +263,6 @@ static func load_family(design: String, paths: Array[String], source: ArrayMesh,
 			materials[material.resource_name] = material
 	if not materials.has("RearBrakeLens"):
 		return {"reason": "invalid_feedback_materials"}
-	var source_digest: String = fingerprint(source)
 	var result: Array[ArrayMesh] = []
 	for level: int in range(3):
 		if not ResourceLoader.exists(paths[level], "ArrayMesh"):
@@ -178,7 +286,7 @@ static func load_family(design: String, paths: Array[String], source: ArrayMesh,
 		if (int(prepared.get_meta("feedback_schema", 0)) != SCHEMA_VERSION
 			or str(prepared.get_meta("feedback_design", "")) != design
 			or int(prepared.get_meta("feedback_lod", -1)) != level
-			or str(prepared.get_meta("feedback_source_fingerprint", "")) != source_digest
+			or not _prepared_source_matches(prepared, source)
 			or not _prepared_body_matches(prepared, bodies[level])
 			or str(prepared.get_meta("feedback_geometry_fingerprint", "")) != fingerprint(prepared)
 			or not source_frame.is_equal_approx(source_transform)

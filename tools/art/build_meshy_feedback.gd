@@ -31,6 +31,7 @@ class BakingVehicle:
 		var source_frame: Transform3D = _relative_transform(source, shell)
 		var prepared: Array[ArrayMesh] = MESHY_FEEDBACK.bake_family(source.mesh as ArrayMesh,
 			source_frame, bodies, transforms, _feedback_wheel_boxes(shell))
+		var source_reference: Dictionary = MESHY_FEEDBACK.source_reference(source.mesh as ArrayMesh)
 		for level: int in range(prepared.size()):
 			var mesh: ArrayMesh = prepared[level]
 			mesh.set_meta("feedback_schema", MESHY_FEEDBACK.SCHEMA_VERSION)
@@ -39,6 +40,7 @@ class BakingVehicle:
 			mesh.set_meta("feedback_source_transform", source_frame)
 			mesh.set_meta("feedback_body_transform", transforms[level])
 			mesh.set_meta("feedback_source_fingerprint", MESHY_FEEDBACK.fingerprint(source.mesh as ArrayMesh))
+			mesh.set_meta("feedback_source_reference", source_reference)
 			mesh.set_meta("feedback_body_fingerprint", MESHY_FEEDBACK.fingerprint(bodies[level]))
 			mesh.set_meta("feedback_body_reference", MESHY_FEEDBACK.body_reference(bodies[level]))
 			var names: PackedStringArray = PackedStringArray()
@@ -89,7 +91,12 @@ func _run() -> void:
 				"known_surface_format": FEEDBACK.BODY_BINDING_FORMAT,
 				"maximum_tbn_angle_u16_delta": FEEDBACK.BODY_TBN_MAX_STEP,
 				"same_tangent_handedness": true, "all_other_raw_bytes_exact": true,
-				"unknown_formats": "exact_raw_fingerprint"}},
+				"unknown_formats": "exact_raw_fingerprint"},
+			"source_binding": {"kind": FEEDBACK.SOURCE_BINDING_KIND,
+				"known_surface_format": FEEDBACK.BODY_BINDING_FORMAT,
+				"maximum_tbn_angle_u16_delta": FEEDBACK.BODY_TBN_MAX_STEP,
+				"same_tangent_handedness": true, "all_other_raw_bytes_exact": true,
+				"surface_order": "exact", "unknown_formats": "exact_raw_fingerprint"}},
 	}
 	for path: String in CODE:
 		var digest: String = FileAccess.get_sha256(path)

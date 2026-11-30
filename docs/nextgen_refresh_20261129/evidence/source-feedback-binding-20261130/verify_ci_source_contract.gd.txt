@@ -1,0 +1,116 @@
+extends SceneTree
+const FEEDBACK = preload("res://kart_meshy_feedback.gd")
+const CANDIDATE = preload("res://candidate_feedback.gd")
+var checks: int = 0
+var failures: Array[String] = []
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _hash(bytes: PackedByteArray) -> String:
+	var context := HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	if not bytes.is_empty():
+		context.update(bytes)
+	return context.finish().hex_encode()
+
+func _check(value: bool, label: String) -> void:
+	checks += 1
+	if not value:
+		failures.append(label)
+		print("[SourceCIContract] FAIL: ", label)
+
+func _run() -> void:
+	var captured: String = OS.get_cmdline_user_args()[0]
+	var ci_directory: String = OS.get_cmdline_user_args()[1]
+	var output: String = OS.get_cmdline_user_args()[2]
+	var resource_root: String = OS.get_cmdline_user_args()[3]
+	var reports: Array[Dictionary] = []
+	for id: String in ["comet", "boru_rally", "noa_tide", "turbo"]:
+		var ci: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ci_directory + "/" + id + "-record.json"))
+		var source: Dictionary = ci.observations.source
+		var original_surfaces: Array = []
+		var changed_surfaces: Array = []
+		for surface: int in range(source.surfaces.size()):
+			var raw: Dictionary = bytes_to_var(FileAccess.get_file_as_bytes(captured + "/%s_surface%d.raw" % [id, surface]))
+			original_surfaces.append(raw)
+			var changed: Dictionary = raw.duplicate(true)
+			var replacement: String = captured + "/%s_surface%d_ci_hash_reconstructed_vertex_data.bin" % [id, surface]
+			if FileAccess.file_exists(replacement):
+				changed.vertex_data = FileAccess.get_file_as_bytes(replacement)
+			_check(_hash(changed.vertex_data) == str(source.surfaces[surface].raw_buffers.vertex_data.sha256),
+				id + " exact CI raw vertex channel surface%d" % surface)
+			changed_surfaces.append(changed)
+		var original: ArrayMesh = ArrayMesh.new()
+		original.set("_surfaces", original_surfaces)
+		var witness: ArrayMesh = ArrayMesh.new()
+		witness.set("_surfaces", changed_surfaces)
+		var original_fingerprint: String = FEEDBACK.fingerprint(original)
+		var witness_fingerprint: String = FEEDBACK.fingerprint(witness)
+		_check(original_fingerprint == str(ci.observations.levels[0].criteria.source_fingerprint.stored),
+			id + " exact original baked complete source fingerprint")
+		_check(witness_fingerprint == str(source.fingerprint), id + " exact real CI complete source fingerprint")
+		var legacy_accepts: bool = original_fingerprint == witness_fingerprint
+		_check(legacy_accepts == (id == "comet"), id + " exact original CI failure/control reproduced")
+		var level_contracts: Array[Dictionary] = []
+		for level: int in range(3):
+			var path: String = resource_root + "/assets/kart/production/meshy_feedback/%s_lod%d.res" % [id, level]
+			var prepared: ArrayMesh = ResourceLoader.load(path, "ArrayMesh", ResourceLoader.CACHE_MODE_IGNORE) as ArrayMesh
+			_check(prepared != null and int(prepared.get_meta("feedback_schema", 0)) == 3, id + " final schema3 LOD%d" % level)
+			var bound_hash: String = str(prepared.get_meta("feedback_source_fingerprint", ""))
+			_check(bound_hash == original_fingerprint, id + " original complete hash preserved LOD%d" % level)
+			var accepted: bool = CANDIDATE.source_matches(witness, bound_hash, prepared.get_meta("feedback_source_reference", null))
+			_check(accepted, id + " actual complete CI witness accepted LOD%d" % level)
+			_check(CANDIDATE._prepared_source_matches(prepared, witness), id + " production cached matcher accepts actual CI witness LOD%d" % level)
+			_check(CANDIDATE.fingerprint(witness) == witness_fingerprint, id + " raw CI cache remains exact LOD%d" % level)
+			level_contracts.append({"lod": level, "schema3_source_accepts": accepted, "prepared_sha256": FileAccess.get_sha256(path), "stored_original_source_hash": bound_hash})
+		var maximum_normal_component: float = 0.0
+		var maximum_tangent_component: float = 0.0
+		var maximum_normal_angle_degrees: float = 0.0
+		var maximum_tangent_angle_degrees: float = 0.0
+		var changed_normals: int = 0
+		var changed_tangents: int = 0
+		for surface: int in range(witness.get_surface_count()):
+			var actual: Array = witness.surface_get_arrays(surface)
+			var before: Array = original.surface_get_arrays(surface)
+			for channel: int in range(actual.size()):
+				_check(_hash(var_to_bytes(actual[channel])) == str(source.surfaces[surface].decoded_channels[channel].sha256),
+					id + " exact CI decoded array surface%d/channel%d" % [surface, channel])
+			var n0: PackedVector3Array = before[Mesh.ARRAY_NORMAL]
+			var n1: PackedVector3Array = actual[Mesh.ARRAY_NORMAL]
+			var t0: PackedFloat32Array = before[Mesh.ARRAY_TANGENT]
+			var t1: PackedFloat32Array = actual[Mesh.ARRAY_TANGENT]
+			for vertex: int in range(n0.size()):
+				var difference: Vector3 = (n0[vertex] - n1[vertex]).abs()
+				if difference.length_squared() > 0.0:
+					changed_normals += 1
+				maximum_normal_component = maxf(maximum_normal_component, difference[difference.max_axis_index()])
+				maximum_normal_angle_degrees = maxf(maximum_normal_angle_degrees,
+					rad_to_deg(atan2(n0[vertex].cross(n1[vertex]).length(), n0[vertex].dot(n1[vertex]))))
+			for vertex: int in range(t0.size() / 4):
+				var a: Vector3 = Vector3(t0[vertex * 4], t0[vertex * 4 + 1], t0[vertex * 4 + 2])
+				var b: Vector3 = Vector3(t1[vertex * 4], t1[vertex * 4 + 1], t1[vertex * 4 + 2])
+				var difference: Vector3 = (a - b).abs()
+				if difference.length_squared() > 0.0:
+					changed_tangents += 1
+				_check(t0[vertex * 4 + 3] == t1[vertex * 4 + 3], id + " unchanged tangent handedness")
+				maximum_tangent_component = maxf(maximum_tangent_component, difference[difference.max_axis_index()])
+				maximum_tangent_angle_degrees = maxf(maximum_tangent_angle_degrees,
+					rad_to_deg(atan2(a.cross(b).length(), a.dot(b))))
+		var record: Dictionary = {"design": id, "legacy_source_accepts": legacy_accepts, "levels": level_contracts, "original_fingerprint": original_fingerprint,
+			"ci_witness_fingerprint": witness_fingerprint, "changed_normals": changed_normals,
+			"changed_tangents": changed_tangents, "maximum_normal_component_delta": maximum_normal_component,
+			"maximum_tangent_component_delta": maximum_tangent_component,
+			"maximum_normal_angle_degrees": maximum_normal_angle_degrees,
+			"maximum_tangent_angle_degrees": maximum_tangent_angle_degrees,
+			"scope": "Hash-verified reconstruction of independently recorded CI buffers; all complete fingerprints and decoded channel hashes checked"}
+		reports.append(record)
+		print("[SourceCIContract] RECORD ", JSON.stringify(record))
+	var result: Dictionary = {"engine": Engine.get_version_info(), "checks": checks, "records": reports,
+		"helper_sha256": FileAccess.get_sha256("res://candidate_feedback.gd"),
+		"failures": failures, "passed": failures.is_empty()}
+	var file: FileAccess = FileAccess.open(output, FileAccess.WRITE)
+	file.store_string(JSON.stringify(result, "\t") + "\n")
+	file.close()
+	print("[SourceCIContract] ", "PASS" if failures.is_empty() else "FAIL")
+	quit(0 if failures.is_empty() else 1)
