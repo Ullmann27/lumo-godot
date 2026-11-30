@@ -1,0 +1,3159 @@
+{
+  "scope": "Diagnostic measurements of all original paired rasters using the unchanged threshold and projected-triangle mask; never a product QA pass",
+  "product_source_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+  "capture_report_sha256": "1d5e019b9438949955aecca97a715fed5517bef381b1f00b660132da38913789",
+  "validator_sha256": "d3ad7cc6009067478f2db52d33bc0f4853fbb531c853a4de635af6917514baf3",
+  "input_image_hashes_verified": 168,
+  "pairs": 84,
+  "rear_pairs": 42,
+  "rear_gate_failures": 1,
+  "failures": [
+    {
+      "design_id": "nala_comet",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "nala_comet_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "nala_comet_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "6ff62406e8b61ac1d297aa54ea8f1b7d8ef6dd154b2a13f9c16d32889cf23529",
+      "on_sha256": "cbad9ec381af874dc85eafdd6a5811c8324b0aee309d1622524cd30ee7da8e8d",
+      "changed_pixels": 747,
+      "brighter_red_pixels": 3,
+      "absolute_changed_rgb_pixels": [
+        3,
+        746,
+        747
+      ],
+      "mask_pixels": 760,
+      "mask_bbox": [
+        659,
+        552,
+        884,
+        622
+      ],
+      "before_red_at_least_248": 753,
+      "after_red_at_least_248": 755,
+      "before_rgb_mean": [
+        254.81184210526317,
+        138.36315789473684,
+        139.4934210526316
+      ],
+      "after_rgb_mean": [
+        254.9092105263158,
+        221.91184210526316,
+        218.08157894736843
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": false
+    }
+  ],
+  "measurements": [
+    {
+      "design_id": "blitz",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "blitz_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "blitz_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "25ce6369739f4d646cabf9e33e271b40eddb40371a1d4b819d3e8301ec5d2502",
+      "on_sha256": "fb9d508244577282c5d915a386a6c5fc490cf1ac00f30b594643398c77280c8b",
+      "changed_pixels": 152,
+      "brighter_red_pixels": 41,
+      "absolute_changed_rgb_pixels": [
+        41,
+        143,
+        143
+      ],
+      "mask_pixels": 168,
+      "mask_bbox": [
+        723,
+        582,
+        874,
+        620
+      ],
+      "before_red_at_least_248": 111,
+      "after_red_at_least_248": 141,
+      "before_rgb_mean": [
+        227.94642857142858,
+        143.16071428571428,
+        148.32142857142858
+      ],
+      "after_rgb_mean": [
+        236.7202380952381,
+        208.2202380952381,
+        207.00595238095238
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "blitz",
+      "lod": 0,
+      "view": "side",
+      "off_file": "blitz_lod0_side_brake_off.png",
+      "on_file": "blitz_lod0_side_brake_on.png",
+      "off_sha256": "bf1a383f01b58c4e4c7d2943ec7b6689ca1a02c4a3988b81fc74cf772181bd10",
+      "on_sha256": "5cf22c765d94d627d919449e9f4faf63087cc8c7496e6936275d10f1c501df51",
+      "changed_pixels": 157,
+      "brighter_red_pixels": 155,
+      "absolute_changed_rgb_pixels": [
+        155,
+        124,
+        124
+      ],
+      "mask_pixels": 265,
+      "mask_bbox": [
+        352,
+        539,
+        378,
+        551
+      ],
+      "before_red_at_least_248": 2,
+      "after_red_at_least_248": 120,
+      "before_rgb_mean": [
+        139.1622641509434,
+        62.43396226415094,
+        70.72452830188679
+      ],
+      "after_rgb_mean": [
+        168.0188679245283,
+        118.2377358490566,
+        124.30943396226415
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "blitz",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "blitz_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "blitz_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "5d7bab58f85903654f157ac4de1b459b12fce353e3b0c3ff98e25a6bb4345ce5",
+      "on_sha256": "7baff5dd02ec1a80cd302fdb3dc257208301299700eaeec7b330aef01f3208e9",
+      "changed_pixels": 152,
+      "brighter_red_pixels": 41,
+      "absolute_changed_rgb_pixels": [
+        41,
+        143,
+        143
+      ],
+      "mask_pixels": 172,
+      "mask_bbox": [
+        723,
+        582,
+        874,
+        620
+      ],
+      "before_red_at_least_248": 111,
+      "after_red_at_least_248": 141,
+      "before_rgb_mean": [
+        225.38372093023256,
+        142.05232558139534,
+        147.2906976744186
+      ],
+      "after_rgb_mean": [
+        234.25581395348837,
+        205.81976744186048,
+        204.7674418604651
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "blitz",
+      "lod": 1,
+      "view": "side",
+      "off_file": "blitz_lod1_side_brake_off.png",
+      "on_file": "blitz_lod1_side_brake_on.png",
+      "off_sha256": "9a759b669c15f4e47dc38967f3f348e77475974637305d69d9018b60458b4699",
+      "on_sha256": "808456e3b24b8a476a8603310311c65e3504e923d8a7e8dcd3b0cad2a360bdae",
+      "changed_pixels": 173,
+      "brighter_red_pixels": 171,
+      "absolute_changed_rgb_pixels": [
+        171,
+        129,
+        129
+      ],
+      "mask_pixels": 271,
+      "mask_bbox": [
+        352,
+        539,
+        380,
+        551
+      ],
+      "before_red_at_least_248": 2,
+      "after_red_at_least_248": 124,
+      "before_rgb_mean": [
+        137.81549815498155,
+        60.760147601476014,
+        67.79335793357933
+      ],
+      "after_rgb_mean": [
+        166.18081180811808,
+        116.46125461254613,
+        122.05166051660517
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "blitz",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "blitz_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "blitz_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "eea1befd15e518398a1f8df5b79b5404989f7fb131ea50d4d310b854a0e478a4",
+      "on_sha256": "8099e407179ae637c925342f1fa86f9ec32e510b621377fa91e11415462e9847",
+      "changed_pixels": 152,
+      "brighter_red_pixels": 41,
+      "absolute_changed_rgb_pixels": [
+        41,
+        143,
+        143
+      ],
+      "mask_pixels": 172,
+      "mask_bbox": [
+        723,
+        582,
+        874,
+        620
+      ],
+      "before_red_at_least_248": 111,
+      "after_red_at_least_248": 141,
+      "before_rgb_mean": [
+        225.7674418604651,
+        142.59302325581396,
+        147.3546511627907
+      ],
+      "after_rgb_mean": [
+        234.59883720930233,
+        206.36046511627907,
+        204.81976744186048
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "blitz",
+      "lod": 2,
+      "view": "side",
+      "off_file": "blitz_lod2_side_brake_off.png",
+      "on_file": "blitz_lod2_side_brake_on.png",
+      "off_sha256": "ee3a67b728d02c04020601cf9b0e15de0eb7cc0b5ea5ae3139b66b59d4fffec7",
+      "on_sha256": "ab0636351c76bd660bd98501071cc90aba33aa40330c78cd6b586c838f673da8",
+      "changed_pixels": 182,
+      "brighter_red_pixels": 180,
+      "absolute_changed_rgb_pixels": [
+        180,
+        129,
+        129
+      ],
+      "mask_pixels": 271,
+      "mask_bbox": [
+        352,
+        539,
+        380,
+        551
+      ],
+      "before_red_at_least_248": 2,
+      "after_red_at_least_248": 124,
+      "before_rgb_mean": [
+        137.81549815498155,
+        60.760147601476014,
+        67.79335793357933
+      ],
+      "after_rgb_mean": [
+        166.3321033210332,
+        116.46125461254613,
+        122.0479704797048
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "boru_rally",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "boru_rally_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "boru_rally_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "fa3532865265e7416084c7fbca06d2e28fb219312e9490fb4c210447d00f3def",
+      "on_sha256": "0779c3f2103fafcc2498f0dc6ea30df0bf17306d248a3ea8196cbaa4b21ba233",
+      "changed_pixels": 732,
+      "brighter_red_pixels": 35,
+      "absolute_changed_rgb_pixels": [
+        35,
+        731,
+        715
+      ],
+      "mask_pixels": 735,
+      "mask_bbox": [
+        722,
+        578,
+        851,
+        614
+      ],
+      "before_red_at_least_248": 698,
+      "after_red_at_least_248": 721,
+      "before_rgb_mean": [
+        251.56462585034015,
+        147.0326530612245,
+        148.57142857142858
+      ],
+      "after_rgb_mean": [
+        254.19591836734693,
+        226.36054421768708,
+        221.76734693877552
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "boru_rally",
+      "lod": 0,
+      "view": "side",
+      "off_file": "boru_rally_lod0_side_brake_off.png",
+      "on_file": "boru_rally_lod0_side_brake_on.png",
+      "off_sha256": "2940fbd30c9949a228dc636e72cd7922a63b10fb3ca4f5604f4aa666e1a6a54a",
+      "on_sha256": "2940fbd30c9949a228dc636e72cd7922a63b10fb3ca4f5604f4aa666e1a6a54a",
+      "changed_pixels": 0,
+      "brighter_red_pixels": 0,
+      "absolute_changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "mask_pixels": 61,
+      "mask_bbox": [
+        393,
+        537,
+        397,
+        554
+      ],
+      "before_red_at_least_248": 0,
+      "after_red_at_least_248": 0,
+      "before_rgb_mean": [
+        131.0983606557377,
+        59.18032786885246,
+        35.540983606557376
+      ],
+      "after_rgb_mean": [
+        131.0983606557377,
+        59.18032786885246,
+        35.540983606557376
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "boru_rally",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "boru_rally_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "boru_rally_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "e455ff18c6c890936f61945c6fe13a75cf49eef10774077e4b6f01e55a12198e",
+      "on_sha256": "08a97a0ae9b4bbfd639d60585fac0183b3b2764e05c7d0a5592cf9932b35ccbf",
+      "changed_pixels": 731,
+      "brighter_red_pixels": 31,
+      "absolute_changed_rgb_pixels": [
+        31,
+        731,
+        731
+      ],
+      "mask_pixels": 731,
+      "mask_bbox": [
+        722,
+        578,
+        851,
+        614
+      ],
+      "before_red_at_least_248": 700,
+      "after_red_at_least_248": 719,
+      "before_rgb_mean": [
+        251.33789329685362,
+        121.20109439124487,
+        119.76744186046511
+      ],
+      "after_rgb_mean": [
+        254.265389876881,
+        219.9781121751026,
+        213.28727770177838
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "boru_rally",
+      "lod": 1,
+      "view": "side",
+      "off_file": "boru_rally_lod1_side_brake_off.png",
+      "on_file": "boru_rally_lod1_side_brake_on.png",
+      "off_sha256": "4927a0d3a5af28aaf2b1739c705310762336586f4489fe3fd2f859198237d402",
+      "on_sha256": "4927a0d3a5af28aaf2b1739c705310762336586f4489fe3fd2f859198237d402",
+      "changed_pixels": 0,
+      "brighter_red_pixels": 0,
+      "absolute_changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "mask_pixels": 60,
+      "mask_bbox": [
+        393,
+        537,
+        397,
+        554
+      ],
+      "before_red_at_least_248": 0,
+      "after_red_at_least_248": 0,
+      "before_rgb_mean": [
+        125.61666666666666,
+        47.03333333333333,
+        20.783333333333335
+      ],
+      "after_rgb_mean": [
+        125.61666666666666,
+        47.03333333333333,
+        20.783333333333335
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "boru_rally",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "boru_rally_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "boru_rally_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "1d8a8c90b213c0f34820d5f7bfb37e199741c96787823008a0c7de7cd55f54f3",
+      "on_sha256": "e5861790127b8fa83cca798a15fe0cf44d58c2a0bd11c0ef003510fd53bcde0a",
+      "changed_pixels": 731,
+      "brighter_red_pixels": 29,
+      "absolute_changed_rgb_pixels": [
+        29,
+        731,
+        731
+      ],
+      "mask_pixels": 731,
+      "mask_bbox": [
+        722,
+        578,
+        851,
+        614
+      ],
+      "before_red_at_least_248": 701,
+      "after_red_at_least_248": 719,
+      "before_rgb_mean": [
+        251.34746922024624,
+        121.20656634746922,
+        119.77428180574556
+      ],
+      "after_rgb_mean": [
+        254.26675786593708,
+        219.98358413132695,
+        213.2941176470588
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "boru_rally",
+      "lod": 2,
+      "view": "side",
+      "off_file": "boru_rally_lod2_side_brake_off.png",
+      "on_file": "boru_rally_lod2_side_brake_on.png",
+      "off_sha256": "8828cc3ed54d5e44eedc1ee26383666194a3a179ed3f0727e9dd2d108c2665b6",
+      "on_sha256": "8828cc3ed54d5e44eedc1ee26383666194a3a179ed3f0727e9dd2d108c2665b6",
+      "changed_pixels": 0,
+      "brighter_red_pixels": 0,
+      "absolute_changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "mask_pixels": 60,
+      "mask_bbox": [
+        393,
+        537,
+        397,
+        554
+      ],
+      "before_red_at_least_248": 0,
+      "after_red_at_least_248": 0,
+      "before_rgb_mean": [
+        125.61666666666666,
+        47.03333333333333,
+        20.783333333333335
+      ],
+      "after_rgb_mean": [
+        125.61666666666666,
+        47.03333333333333,
+        20.783333333333335
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "comet",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "comet_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "comet_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "c0723b628eaa9aba26e49cd9cd005eef38fc3b24bf69e44d538a34e3d2c50c0f",
+      "on_sha256": "b1e78044ada6486a6836648260b8298592d095bb0f46d609a49942e04d18fc96",
+      "changed_pixels": 277,
+      "brighter_red_pixels": 55,
+      "absolute_changed_rgb_pixels": [
+        55,
+        269,
+        244
+      ],
+      "mask_pixels": 280,
+      "mask_bbox": [
+        741,
+        605,
+        857,
+        635
+      ],
+      "before_red_at_least_248": 223,
+      "after_red_at_least_248": 241,
+      "before_rgb_mean": [
+        225.45357142857142,
+        135.51785714285714,
+        168.02142857142857
+      ],
+      "after_rgb_mean": [
+        235.94642857142858,
+        210.06071428571428,
+        229.29642857142858
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "comet",
+      "lod": 0,
+      "view": "side",
+      "off_file": "comet_lod0_side_brake_off.png",
+      "on_file": "comet_lod0_side_brake_on.png",
+      "off_sha256": "7c36b1107e8f1a13ac0f6e98c8ebf9394a7eaf470cb66b930498782a71a06467",
+      "on_sha256": "c7559f67d948512623289c2679dd0126e8a96850496e3de205dc2d7b9acc4c50",
+      "changed_pixels": 19,
+      "brighter_red_pixels": 6,
+      "absolute_changed_rgb_pixels": [
+        6,
+        19,
+        19
+      ],
+      "mask_pixels": 39,
+      "mask_bbox": [
+        382,
+        565,
+        388,
+        576
+      ],
+      "before_red_at_least_248": 19,
+      "after_red_at_least_248": 24,
+      "before_rgb_mean": [
+        200.02564102564102,
+        133.56410256410257,
+        132.51282051282053
+      ],
+      "after_rgb_mean": [
+        207.97435897435898,
+        171.66666666666666,
+        167.87179487179486
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "comet",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "comet_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "comet_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "7a2c67de3bb30d6185240218f9fcc367e795f0cb31ddc0a36068db5851ef3def",
+      "on_sha256": "f48504f49783f91e24b14c17b678be982c03bddf83d2686e17b97c83028eb12d",
+      "changed_pixels": 277,
+      "brighter_red_pixels": 56,
+      "absolute_changed_rgb_pixels": [
+        56,
+        271,
+        247
+      ],
+      "mask_pixels": 281,
+      "mask_bbox": [
+        741,
+        605,
+        857,
+        635
+      ],
+      "before_red_at_least_248": 222,
+      "after_red_at_least_248": 241,
+      "before_rgb_mean": [
+        227.2455516014235,
+        135.6085409252669,
+        167.4270462633452
+      ],
+      "after_rgb_mean": [
+        238.47330960854092,
+        210.4341637010676,
+        228.711743772242
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "comet",
+      "lod": 1,
+      "view": "side",
+      "off_file": "comet_lod1_side_brake_off.png",
+      "on_file": "comet_lod1_side_brake_on.png",
+      "off_sha256": "d53fb8f40eb8ff1a9f6673278ca2a3850154b8449db40eb58d53c7471a99bfcb",
+      "on_sha256": "875dcdc54e24c064d0c714f0cdea42785f0e1a9ab2703b1b45f6c0de84f918a0",
+      "changed_pixels": 22,
+      "brighter_red_pixels": 7,
+      "absolute_changed_rgb_pixels": [
+        7,
+        22,
+        22
+      ],
+      "mask_pixels": 40,
+      "mask_bbox": [
+        382,
+        565,
+        388,
+        576
+      ],
+      "before_red_at_least_248": 17,
+      "after_red_at_least_248": 22,
+      "before_rgb_mean": [
+        193.75,
+        120.175,
+        125.575
+      ],
+      "after_rgb_mean": [
+        205.625,
+        164.3,
+        165.5
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "comet",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "comet_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "comet_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "398c449d858355f904cdd42434a6d3ee38ebf65200350e3c257cda7f660c9cc7",
+      "on_sha256": "516870bad18dbc0c83c4f2250ab46bc4b87c5fd9e1120bf6fb7e887447f93639",
+      "changed_pixels": 265,
+      "brighter_red_pixels": 49,
+      "absolute_changed_rgb_pixels": [
+        49,
+        262,
+        236
+      ],
+      "mask_pixels": 269,
+      "mask_bbox": [
+        741,
+        605,
+        857,
+        635
+      ],
+      "before_red_at_least_248": 220,
+      "after_red_at_least_248": 236,
+      "before_rgb_mean": [
+        228.6728624535316,
+        136.84758364312268,
+        167.9628252788104
+      ],
+      "after_rgb_mean": [
+        238.73977695167287,
+        212.2193308550186,
+        230.59851301115242
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "comet",
+      "lod": 2,
+      "view": "side",
+      "off_file": "comet_lod2_side_brake_off.png",
+      "on_file": "comet_lod2_side_brake_on.png",
+      "off_sha256": "d75e7ab2db53b1f8a7aae221cd5bb3306b7e78f0b569345725e53c6224121ed2",
+      "on_sha256": "d8e6c95abd6523084558e6e3e774ff43d78b1c886b57e524a5b4cea98f856432",
+      "changed_pixels": 23,
+      "brighter_red_pixels": 7,
+      "absolute_changed_rgb_pixels": [
+        7,
+        23,
+        23
+      ],
+      "mask_pixels": 43,
+      "mask_bbox": [
+        382,
+        565,
+        389,
+        576
+      ],
+      "before_red_at_least_248": 25,
+      "after_red_at_least_248": 30,
+      "before_rgb_mean": [
+        223.04651162790697,
+        155.62790697674419,
+        157.69767441860466
+      ],
+      "after_rgb_mean": [
+        232.4418604651163,
+        197.30232558139534,
+        194.48837209302326
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "gecko_velo",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "gecko_velo_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "gecko_velo_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "d8e1ada21d345a8240fd77f9588af288d9496b6009684ca58568b768074a35d6",
+      "on_sha256": "60da5682304dc5e551fc0fed62219b2875426ff68e6aa935cbc27dda4a19b347",
+      "changed_pixels": 339,
+      "brighter_red_pixels": 35,
+      "absolute_changed_rgb_pixels": [
+        35,
+        297,
+        329
+      ],
+      "mask_pixels": 346,
+      "mask_bbox": [
+        715,
+        586,
+        834,
+        617
+      ],
+      "before_red_at_least_248": 304,
+      "after_red_at_least_248": 332,
+      "before_rgb_mean": [
+        251.09537572254337,
+        171.3728323699422,
+        127.82658959537572
+      ],
+      "after_rgb_mean": [
+        253.73699421965318,
+        235.35549132947978,
+        201.95375722543352
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "gecko_velo",
+      "lod": 0,
+      "view": "side",
+      "off_file": "gecko_velo_lod0_side_brake_off.png",
+      "on_file": "gecko_velo_lod0_side_brake_on.png",
+      "off_sha256": "a5f13462e2a7ab5628d760fa0d95e096d9ce38c7253d2707bbaf376a1c00878d",
+      "on_sha256": "1dc045b07e1b9648b2536c16973cf0d06ceafcb7508a684786f4f76965c7bf07",
+      "changed_pixels": 40,
+      "brighter_red_pixels": 19,
+      "absolute_changed_rgb_pixels": [
+        19,
+        34,
+        40
+      ],
+      "mask_pixels": 68,
+      "mask_bbox": [
+        408,
+        549,
+        415,
+        562
+      ],
+      "before_red_at_least_248": 41,
+      "after_red_at_least_248": 60,
+      "before_rgb_mean": [
+        239.23529411764707,
+        189.85294117647058,
+        116.07352941176471
+      ],
+      "after_rgb_mean": [
+        246.5,
+        232.52941176470588,
+        164.75
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "gecko_velo",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "gecko_velo_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "gecko_velo_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "0a24392176169191814788ba4666c70114946ebb8f2066c1f3e6478a8a32d6bb",
+      "on_sha256": "7db70f47b24230e9321805c378e7c51b939e1888c17a337fc0858f47a0fe2082",
+      "changed_pixels": 347,
+      "brighter_red_pixels": 32,
+      "absolute_changed_rgb_pixels": [
+        32,
+        310,
+        347
+      ],
+      "mask_pixels": 352,
+      "mask_bbox": [
+        716,
+        586,
+        835,
+        617
+      ],
+      "before_red_at_least_248": 309,
+      "after_red_at_least_248": 339,
+      "before_rgb_mean": [
+        251.0625,
+        154.42329545454547,
+        101.17897727272727
+      ],
+      "after_rgb_mean": [
+        253.65625,
+        230.9403409090909,
+        191.51988636363637
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "gecko_velo",
+      "lod": 1,
+      "view": "side",
+      "off_file": "gecko_velo_lod1_side_brake_off.png",
+      "on_file": "gecko_velo_lod1_side_brake_on.png",
+      "off_sha256": "6d3e8a808fb474ce2cf8f4654bc4e41f5ba6768bd24c073eb50c8c220ed13e9e",
+      "on_sha256": "4f937762d883ac1df7229b03545531d53cf9ecff515d43e49f8ac5cc983ccda2",
+      "changed_pixels": 39,
+      "brighter_red_pixels": 19,
+      "absolute_changed_rgb_pixels": [
+        19,
+        33,
+        39
+      ],
+      "mask_pixels": 63,
+      "mask_bbox": [
+        408,
+        549,
+        415,
+        562
+      ],
+      "before_red_at_least_248": 39,
+      "after_red_at_least_248": 58,
+      "before_rgb_mean": [
+        242.74603174603175,
+        186.15873015873015,
+        108.36507936507937
+      ],
+      "after_rgb_mean": [
+        249.38095238095238,
+        232.55555555555554,
+        159.93650793650792
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "gecko_velo",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "gecko_velo_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "gecko_velo_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "2f225d55ab5e0666a326596b687c969fcd036a1078e8bdc36bc6fd189530f2dc",
+      "on_sha256": "edbb737980c43cfddd4b79c57066df9fe7a5355140554afb943cf229fe5e202f",
+      "changed_pixels": 345,
+      "brighter_red_pixels": 34,
+      "absolute_changed_rgb_pixels": [
+        34,
+        308,
+        344
+      ],
+      "mask_pixels": 350,
+      "mask_bbox": [
+        716,
+        586,
+        835,
+        617
+      ],
+      "before_red_at_least_248": 307,
+      "after_red_at_least_248": 337,
+      "before_rgb_mean": [
+        250.92,
+        153.32285714285715,
+        100.83142857142857
+      ],
+      "after_rgb_mean": [
+        253.55428571428573,
+        230.67714285714285,
+        191.08
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "gecko_velo",
+      "lod": 2,
+      "view": "side",
+      "off_file": "gecko_velo_lod2_side_brake_off.png",
+      "on_file": "gecko_velo_lod2_side_brake_on.png",
+      "off_sha256": "70e23f9454ece4347ac4f7a9bf4a9d8d774a2e28f929fbb8cf3d6bf03050d193",
+      "on_sha256": "925022a74ce9360b258592900c3c5930e294390a39fa552cef431ba1a65d792f",
+      "changed_pixels": 39,
+      "brighter_red_pixels": 19,
+      "absolute_changed_rgb_pixels": [
+        19,
+        33,
+        39
+      ],
+      "mask_pixels": 63,
+      "mask_bbox": [
+        408,
+        549,
+        415,
+        562
+      ],
+      "before_red_at_least_248": 39,
+      "after_red_at_least_248": 58,
+      "before_rgb_mean": [
+        242.68253968253967,
+        186.14285714285714,
+        108.28571428571429
+      ],
+      "after_rgb_mean": [
+        249.38095238095238,
+        232.46031746031747,
+        159.55555555555554
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "glider",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "glider_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "glider_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "8894f6946d8d1706e0296c04e817203426dfc04d671a5a9a1c4f58d62d3642d9",
+      "on_sha256": "5ff30635dab4101c9edf00560232010998e40382f9c9613df0eccc15cba23a4f",
+      "changed_pixels": 778,
+      "brighter_red_pixels": 28,
+      "absolute_changed_rgb_pixels": [
+        28,
+        762,
+        683
+      ],
+      "mask_pixels": 830,
+      "mask_bbox": [
+        723,
+        578,
+        854,
+        615
+      ],
+      "before_red_at_least_248": 800,
+      "after_red_at_least_248": 820,
+      "before_rgb_mean": [
+        253.78795180722892,
+        202.32530120481928,
+        206.69638554216868
+      ],
+      "after_rgb_mean": [
+        254.58072289156627,
+        246.37469879518073,
+        245.76626506024095
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "glider",
+      "lod": 0,
+      "view": "side",
+      "off_file": "glider_lod0_side_brake_off.png",
+      "on_file": "glider_lod0_side_brake_on.png",
+      "off_sha256": "22546d11ddb573f1c573c0ad5672c37d03c7bc375a8e0e7fece7793ebcefd16a",
+      "on_sha256": "e776caa9b6718f75adc6c2d29973f316e34bc2174f71eda73752579b7ccfdb33",
+      "changed_pixels": 94,
+      "brighter_red_pixels": 18,
+      "absolute_changed_rgb_pixels": [
+        18,
+        91,
+        91
+      ],
+      "mask_pixels": 127,
+      "mask_bbox": [
+        381,
+        537,
+        394,
+        554
+      ],
+      "before_red_at_least_248": 92,
+      "after_red_at_least_248": 107,
+      "before_rgb_mean": [
+        243.30708661417322,
+        175.1811023622047,
+        182.63779527559055
+      ],
+      "after_rgb_mean": [
+        246.48818897637796,
+        234.08661417322836,
+        236.31496062992127
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "glider",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "glider_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "glider_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "fc43f89c1e75ed142a08c3c9a0aae803871fae0d3ffb2a18e94832a085fc50e2",
+      "on_sha256": "49aeded2130c2c01293dd47b5d1969242473146d4b3931650646bda0fd322b5b",
+      "changed_pixels": 811,
+      "brighter_red_pixels": 40,
+      "absolute_changed_rgb_pixels": [
+        40,
+        793,
+        780
+      ],
+      "mask_pixels": 820,
+      "mask_bbox": [
+        723,
+        578,
+        854,
+        615
+      ],
+      "before_red_at_least_248": 780,
+      "after_red_at_least_248": 811,
+      "before_rgb_mean": [
+        253.4731707317073,
+        164.3329268292683,
+        165.859756097561
+      ],
+      "after_rgb_mean": [
+        254.61219512195123,
+        238.7658536585366,
+        237.4890243902439
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "glider",
+      "lod": 1,
+      "view": "side",
+      "off_file": "glider_lod1_side_brake_off.png",
+      "on_file": "glider_lod1_side_brake_on.png",
+      "off_sha256": "f8171ff5a8824a8d7432e3a0e03e01d055dc20e66cc99746623dc059f72c0af2",
+      "on_sha256": "7127e09bb9362088e791a70594b356b6fb4e7c0311697a4c7e6a6e2c04e4167f",
+      "changed_pixels": 96,
+      "brighter_red_pixels": 18,
+      "absolute_changed_rgb_pixels": [
+        18,
+        94,
+        94
+      ],
+      "mask_pixels": 128,
+      "mask_bbox": [
+        381,
+        537,
+        394,
+        554
+      ],
+      "before_red_at_least_248": 94,
+      "after_red_at_least_248": 110,
+      "before_rgb_mean": [
+        244.1953125,
+        173.640625,
+        181.0546875
+      ],
+      "after_rgb_mean": [
+        247.609375,
+        233.96875,
+        235.8671875
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "glider",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "glider_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "glider_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "ca9397786468723972f51d1df4dbcf21561d745cb6a3dcfbdb2cf04891000967",
+      "on_sha256": "15a7c90d84165cefeab3221e06e9d052769b3fcf869efc60a296a4a8795c8ce2",
+      "changed_pixels": 825,
+      "brighter_red_pixels": 45,
+      "absolute_changed_rgb_pixels": [
+        45,
+        808,
+        793
+      ],
+      "mask_pixels": 838,
+      "mask_bbox": [
+        723,
+        578,
+        854,
+        615
+      ],
+      "before_red_at_least_248": 793,
+      "after_red_at_least_248": 826,
+      "before_rgb_mean": [
+        253.04295942720765,
+        160.45346062052505,
+        163.6145584725537
+      ],
+      "after_rgb_mean": [
+        254.44033412887828,
+        238.01670644391407,
+        237.19689737470168
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "glider",
+      "lod": 2,
+      "view": "side",
+      "off_file": "glider_lod2_side_brake_off.png",
+      "on_file": "glider_lod2_side_brake_on.png",
+      "off_sha256": "ad4babad5a2c72ee073e0bdbd078976e88c6e1a69b6ea75ba675e12a50386adf",
+      "on_sha256": "21ee0ebc1b9b5b8e287ff250055f70351b39585f0c49e466c74635de4915927a",
+      "changed_pixels": 91,
+      "brighter_red_pixels": 15,
+      "absolute_changed_rgb_pixels": [
+        15,
+        90,
+        90
+      ],
+      "mask_pixels": 125,
+      "mask_bbox": [
+        381,
+        537,
+        394,
+        554
+      ],
+      "before_red_at_least_248": 96,
+      "after_red_at_least_248": 110,
+      "before_rgb_mean": [
+        246.24,
+        175.536,
+        182.408
+      ],
+      "after_rgb_mean": [
+        249.272,
+        234.384,
+        236.08
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "iva_aurora",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "iva_aurora_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "iva_aurora_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "272311a615cd01f7e47cda67fc482da4234ee5cf0f7a87f8eda43c0291edd747",
+      "on_sha256": "f636e714922e6c5d2bb216b8c9769588b494a1c8159fca8e0e2601d45f6cbd4f",
+      "changed_pixels": 700,
+      "brighter_red_pixels": 101,
+      "absolute_changed_rgb_pixels": [
+        101,
+        688,
+        608
+      ],
+      "mask_pixels": 717,
+      "mask_bbox": [
+        718,
+        599,
+        807,
+        626
+      ],
+      "before_red_at_least_248": 613,
+      "after_red_at_least_248": 695,
+      "before_rgb_mean": [
+        249.29846582984658,
+        152.57880055788004,
+        173.139470013947
+      ],
+      "after_rgb_mean": [
+        253.59832635983264,
+        229.58298465829847,
+        235.89679218967922
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "iva_aurora",
+      "lod": 0,
+      "view": "side",
+      "off_file": "iva_aurora_lod0_side_brake_off.png",
+      "on_file": "iva_aurora_lod0_side_brake_on.png",
+      "off_sha256": "fe00eeed228a1c54da023a93a7e37c5e0cae0230a87b37024261b8dc26d8d448",
+      "on_sha256": "865e569d37588554783c3eed038de41cce09e699c80dfc53dd757527f37dfeec",
+      "changed_pixels": 59,
+      "brighter_red_pixels": 25,
+      "absolute_changed_rgb_pixels": [
+        25,
+        45,
+        42
+      ],
+      "mask_pixels": 396,
+      "mask_bbox": [
+        403,
+        563,
+        435,
+        577
+      ],
+      "before_red_at_least_248": 48,
+      "after_red_at_least_248": 58,
+      "before_rgb_mean": [
+        124.12121212121212,
+        112.23232323232324,
+        137.03535353535352
+      ],
+      "after_rgb_mean": [
+        127.23989898989899,
+        123.18434343434343,
+        146.27272727272728
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "iva_aurora",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "iva_aurora_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "iva_aurora_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "3dd557083e0b694550426ed3e9ca99713cce75adf1c33bec7145a48e45c450b6",
+      "on_sha256": "5cd263507d295a24485fb7d50f42fb35410e81de9931cad1da7ec7fb608f6469",
+      "changed_pixels": 693,
+      "brighter_red_pixels": 89,
+      "absolute_changed_rgb_pixels": [
+        89,
+        689,
+        629
+      ],
+      "mask_pixels": 694,
+      "mask_bbox": [
+        718,
+        599,
+        807,
+        626
+      ],
+      "before_red_at_least_248": 604,
+      "after_red_at_least_248": 688,
+      "before_rgb_mean": [
+        250.56916426512967,
+        146.11095100864554,
+        169.31123919308357
+      ],
+      "after_rgb_mean": [
+        254.5850144092219,
+        228.84293948126802,
+        235.43083573487033
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "iva_aurora",
+      "lod": 1,
+      "view": "side",
+      "off_file": "iva_aurora_lod1_side_brake_off.png",
+      "on_file": "iva_aurora_lod1_side_brake_on.png",
+      "off_sha256": "6800d5d12099b36929cdce96acc16f79f83ff01da4966d0278ecb185193628ad",
+      "on_sha256": "241f37a62a09e08bec8a6ecaf1cf9b853e1fc8d612612c3cb176178ceedd5ab0",
+      "changed_pixels": 69,
+      "brighter_red_pixels": 34,
+      "absolute_changed_rgb_pixels": [
+        34,
+        49,
+        43
+      ],
+      "mask_pixels": 386,
+      "mask_bbox": [
+        403,
+        563,
+        435,
+        577
+      ],
+      "before_red_at_least_248": 54,
+      "after_red_at_least_248": 67,
+      "before_rgb_mean": [
+        125.37305699481865,
+        113.29792746113989,
+        137.8082901554404
+      ],
+      "after_rgb_mean": [
+        128.54663212435233,
+        125.26424870466322,
+        147.77202072538861
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "iva_aurora",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "iva_aurora_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "iva_aurora_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "20c31671ae31bc6b2143f26e874c9b1674436e2828d5df70275e3ff9ab39dc88",
+      "on_sha256": "ab6e60048dac904870426fe5b4b683eff8d74bcdafb5190c449438392f3c5442",
+      "changed_pixels": 698,
+      "brighter_red_pixels": 83,
+      "absolute_changed_rgb_pixels": [
+        83,
+        692,
+        633
+      ],
+      "mask_pixels": 701,
+      "mask_bbox": [
+        718,
+        599,
+        807,
+        626
+      ],
+      "before_red_at_least_248": 615,
+      "after_red_at_least_248": 692,
+      "before_rgb_mean": [
+        251.0456490727532,
+        146.76890156918688,
+        170.4151212553495
+      ],
+      "after_rgb_mean": [
+        254.3509272467903,
+        228.76462196861627,
+        235.82738944365192
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "iva_aurora",
+      "lod": 2,
+      "view": "side",
+      "off_file": "iva_aurora_lod2_side_brake_off.png",
+      "on_file": "iva_aurora_lod2_side_brake_on.png",
+      "off_sha256": "dc8274bf5acf7d5b4b1bca1a18c84eef69afa5a68fba99ff860f5378a1c243bd",
+      "on_sha256": "217e5c4cf940ccdc3bc2061ee975e9f81b7f7f78e6f244fa7d1c2ba145d287cb",
+      "changed_pixels": 69,
+      "brighter_red_pixels": 34,
+      "absolute_changed_rgb_pixels": [
+        34,
+        49,
+        43
+      ],
+      "mask_pixels": 383,
+      "mask_bbox": [
+        403,
+        563,
+        435,
+        577
+      ],
+      "before_red_at_least_248": 54,
+      "after_red_at_least_248": 67,
+      "before_rgb_mean": [
+        125.6266318537859,
+        114.18798955613578,
+        138.16187989556136
+      ],
+      "after_rgb_mean": [
+        128.76762402088772,
+        125.74151436031332,
+        148.18537859007833
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "koloss",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "koloss_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "koloss_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "edf555f1f554c45c800a07397911002ba3d28e733d59bf67270e584fde0a16cc",
+      "on_sha256": "16ed214d40baf321390f5726c791a701486065304b7827fb00c094b0d6d712bb",
+      "changed_pixels": 492,
+      "brighter_red_pixels": 112,
+      "absolute_changed_rgb_pixels": [
+        112,
+        492,
+        484
+      ],
+      "mask_pixels": 568,
+      "mask_bbox": [
+        711,
+        576,
+        841,
+        601
+      ],
+      "before_red_at_least_248": 385,
+      "after_red_at_least_248": 483,
+      "before_rgb_mean": [
+        214.04401408450704,
+        105.89260563380282,
+        111.4419014084507
+      ],
+      "after_rgb_mean": [
+        236.3362676056338,
+        181.70070422535213,
+        181.15140845070422
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "koloss",
+      "lod": 0,
+      "view": "side",
+      "off_file": "koloss_lod0_side_brake_off.png",
+      "on_file": "koloss_lod0_side_brake_on.png",
+      "off_sha256": "3a7498bb646b974394a481a7eff290b5648c23240735997b9a24884ed62194c9",
+      "on_sha256": "de7920f6f020b1f24bbbc92765571fe9e8fe6115592cf763c060614271964077",
+      "changed_pixels": 17,
+      "brighter_red_pixels": 10,
+      "absolute_changed_rgb_pixels": [
+        10,
+        17,
+        17
+      ],
+      "mask_pixels": 122,
+      "mask_bbox": [
+        381,
+        512,
+        417,
+        564
+      ],
+      "before_red_at_least_248": 7,
+      "after_red_at_least_248": 15,
+      "before_rgb_mean": [
+        108.39344262295081,
+        20.59016393442623,
+        27.688524590163933
+      ],
+      "after_rgb_mean": [
+        111.0,
+        29.147540983606557,
+        35.30327868852459
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "koloss",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "koloss_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "koloss_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "3dc5e1279fd2c15c34a9e89ca8587d8b853072e06ff5275b8525295a5afde4e6",
+      "on_sha256": "0376f6c9f663c758ac298f7272b91ebc7926c9254533db608bae3174d44bade6",
+      "changed_pixels": 506,
+      "brighter_red_pixels": 114,
+      "absolute_changed_rgb_pixels": [
+        114,
+        506,
+        506
+      ],
+      "mask_pixels": 579,
+      "mask_bbox": [
+        711,
+        576,
+        840,
+        601
+      ],
+      "before_red_at_least_248": 392,
+      "after_red_at_least_248": 494,
+      "before_rgb_mean": [
+        215.44386873920553,
+        87.87219343696027,
+        91.21761658031087
+      ],
+      "after_rgb_mean": [
+        236.61485319516407,
+        175.20725388601036,
+        173.19689119170985
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "koloss",
+      "lod": 1,
+      "view": "side",
+      "off_file": "koloss_lod1_side_brake_off.png",
+      "on_file": "koloss_lod1_side_brake_on.png",
+      "off_sha256": "706bfb015d6e1bb136ecc0fabed6fc2fbc7ab8d41c26c6b3164bea34705da671",
+      "on_sha256": "252764e7ac101e0a01fccb18cd7c6a15422f3d8e61569bc966f9f137aeab30cb",
+      "changed_pixels": 17,
+      "brighter_red_pixels": 9,
+      "absolute_changed_rgb_pixels": [
+        9,
+        17,
+        17
+      ],
+      "mask_pixels": 120,
+      "mask_bbox": [
+        381,
+        512,
+        417,
+        564
+      ],
+      "before_red_at_least_248": 8,
+      "after_red_at_least_248": 17,
+      "before_rgb_mean": [
+        110.61666666666666,
+        19.525,
+        22.85
+      ],
+      "after_rgb_mean": [
+        111.90833333333333,
+        28.725,
+        31.225
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "koloss",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "koloss_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "koloss_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "8a80edf68bf0296ba7b6099c296982f04fd66ff9c7b0a0c836f6aaff0dc48b08",
+      "on_sha256": "46f2ce3eefb4d0a434c1918f8a1151a6fe5d5099c5cf3ccedf1c9109b4babe29",
+      "changed_pixels": 502,
+      "brighter_red_pixels": 110,
+      "absolute_changed_rgb_pixels": [
+        110,
+        502,
+        502
+      ],
+      "mask_pixels": 588,
+      "mask_bbox": [
+        709,
+        576,
+        840,
+        601
+      ],
+      "before_red_at_least_248": 392,
+      "after_red_at_least_248": 492,
+      "before_rgb_mean": [
+        216.81462585034015,
+        86.49319727891157,
+        89.64455782312925
+      ],
+      "after_rgb_mean": [
+        236.69387755102042,
+        171.79761904761904,
+        169.73979591836735
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "koloss",
+      "lod": 2,
+      "view": "side",
+      "off_file": "koloss_lod2_side_brake_off.png",
+      "on_file": "koloss_lod2_side_brake_on.png",
+      "off_sha256": "1a6cfb5930e655e96f87c8bd1b68672f1877911a7c53ed8efc2a5d5bb24a92ae",
+      "on_sha256": "3ac818dfb1b1d18df214a21a5881fc4196b3acc90dbb4cdac1a24e130f1d8fa3",
+      "changed_pixels": 17,
+      "brighter_red_pixels": 9,
+      "absolute_changed_rgb_pixels": [
+        9,
+        17,
+        17
+      ],
+      "mask_pixels": 130,
+      "mask_bbox": [
+        381,
+        512,
+        420,
+        564
+      ],
+      "before_red_at_least_248": 8,
+      "after_red_at_least_248": 17,
+      "before_rgb_mean": [
+        107.23846153846154,
+        19.138461538461538,
+        23.484615384615385
+      ],
+      "after_rgb_mean": [
+        109.25384615384615,
+        27.423076923076923,
+        30.73846153846154
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "nala_comet",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "nala_comet_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "nala_comet_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "6ff62406e8b61ac1d297aa54ea8f1b7d8ef6dd154b2a13f9c16d32889cf23529",
+      "on_sha256": "cbad9ec381af874dc85eafdd6a5811c8324b0aee309d1622524cd30ee7da8e8d",
+      "changed_pixels": 747,
+      "brighter_red_pixels": 3,
+      "absolute_changed_rgb_pixels": [
+        3,
+        746,
+        747
+      ],
+      "mask_pixels": 760,
+      "mask_bbox": [
+        659,
+        552,
+        884,
+        622
+      ],
+      "before_red_at_least_248": 753,
+      "after_red_at_least_248": 755,
+      "before_rgb_mean": [
+        254.81184210526317,
+        138.36315789473684,
+        139.4934210526316
+      ],
+      "after_rgb_mean": [
+        254.9092105263158,
+        221.91184210526316,
+        218.08157894736843
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": false
+    },
+    {
+      "design_id": "nala_comet",
+      "lod": 0,
+      "view": "side",
+      "off_file": "nala_comet_lod0_side_brake_off.png",
+      "on_file": "nala_comet_lod0_side_brake_on.png",
+      "off_sha256": "da72925965f5db23e7f55012d53a1480667dcb9f1ab7ae51056eed376cae6968",
+      "on_sha256": "5befce67669d5941c9d9be4b41548e62e2635b49f597f71a6d4fcdb990d06e0e",
+      "changed_pixels": 103,
+      "brighter_red_pixels": 38,
+      "absolute_changed_rgb_pixels": [
+        38,
+        103,
+        103
+      ],
+      "mask_pixels": 175,
+      "mask_bbox": [
+        406,
+        532,
+        420,
+        551
+      ],
+      "before_red_at_least_248": 100,
+      "after_red_at_least_248": 138,
+      "before_rgb_mean": [
+        245.04,
+        130.43428571428572,
+        128.3657142857143
+      ],
+      "after_rgb_mean": [
+        249.93714285714285,
+        188.75428571428571,
+        183.1942857142857
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "nala_comet",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "nala_comet_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "nala_comet_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "d64f9234287f85a818abf960c34cfcc4e43352f162577f6350d5654bc283e02f",
+      "on_sha256": "34faa0f06b66c1c34db7aeb369d9d2199c7f2e46a9dc251ac0f339a34fd71a60",
+      "changed_pixels": 737,
+      "brighter_red_pixels": 12,
+      "absolute_changed_rgb_pixels": [
+        12,
+        735,
+        737
+      ],
+      "mask_pixels": 755,
+      "mask_bbox": [
+        659,
+        552,
+        884,
+        622
+      ],
+      "before_red_at_least_248": 737,
+      "after_red_at_least_248": 748,
+      "before_rgb_mean": [
+        254.49801324503312,
+        138.4569536423841,
+        139.43576158940397
+      ],
+      "after_rgb_mean": [
+        254.8251655629139,
+        222.22119205298014,
+        218.2251655629139
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "nala_comet",
+      "lod": 1,
+      "view": "side",
+      "off_file": "nala_comet_lod1_side_brake_off.png",
+      "on_file": "nala_comet_lod1_side_brake_on.png",
+      "off_sha256": "0209d807a96a55f7426644a9e6cf82a02313d09226afe654ff4ba5783f424044",
+      "on_sha256": "22cdf5ac54160f8eb8bc17008ac28e1dd33e89d7897f2e9922cff0565de75a46",
+      "changed_pixels": 112,
+      "brighter_red_pixels": 34,
+      "absolute_changed_rgb_pixels": [
+        34,
+        109,
+        109
+      ],
+      "mask_pixels": 181,
+      "mask_bbox": [
+        406,
+        532,
+        420,
+        551
+      ],
+      "before_red_at_least_248": 141,
+      "after_red_at_least_248": 172,
+      "before_rgb_mean": [
+        248.5745856353591,
+        134.7403314917127,
+        132.72375690607734
+      ],
+      "after_rgb_mean": [
+        252.01657458563537,
+        194.09944751381215,
+        188.8232044198895
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "nala_comet",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "nala_comet_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "nala_comet_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "32a172c7f2b86b79530dd31be667c1f353cf3a318ce44a923521fc98c2920f5d",
+      "on_sha256": "02333cbd03494305bd87847c412cf91bebb8ffcd4bba4864678ab96f6732d0ab",
+      "changed_pixels": 736,
+      "brighter_red_pixels": 13,
+      "absolute_changed_rgb_pixels": [
+        13,
+        735,
+        736
+      ],
+      "mask_pixels": 753,
+      "mask_bbox": [
+        659,
+        552,
+        884,
+        622
+      ],
+      "before_red_at_least_248": 734,
+      "after_red_at_least_248": 745,
+      "before_rgb_mean": [
+        254.10092961487385,
+        137.8432934926959,
+        138.94953519256308
+      ],
+      "after_rgb_mean": [
+        254.77822045152723,
+        221.95883134130145,
+        218.03452855245683
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "nala_comet",
+      "lod": 2,
+      "view": "side",
+      "off_file": "nala_comet_lod2_side_brake_off.png",
+      "on_file": "nala_comet_lod2_side_brake_on.png",
+      "off_sha256": "8c79f333615145fe482491069ff9da5ecd03c73bd5b0a6f5032e9b3f6102975a",
+      "on_sha256": "ec0a9ec280a9eaacd12ad2f284049be02e0f8c02d43e816df79d1f58086112f2",
+      "changed_pixels": 112,
+      "brighter_red_pixels": 34,
+      "absolute_changed_rgb_pixels": [
+        34,
+        109,
+        109
+      ],
+      "mask_pixels": 181,
+      "mask_bbox": [
+        406,
+        532,
+        420,
+        551
+      ],
+      "before_red_at_least_248": 141,
+      "after_red_at_least_248": 172,
+      "before_rgb_mean": [
+        248.61878453038673,
+        134.60773480662982,
+        132.71823204419888
+      ],
+      "after_rgb_mean": [
+        252.05524861878453,
+        194.21546961325967,
+        188.8950276243094
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "noa_tide",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "noa_tide_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "noa_tide_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "38af736616c0d673707f4533029217e14baf50a38831d0c39c006c7980ee4b91",
+      "on_sha256": "d057c578d0918600be58f5559421c8c90d596b295e5d1d4c3237ab145083e6fd",
+      "changed_pixels": 1186,
+      "brighter_red_pixels": 223,
+      "absolute_changed_rgb_pixels": [
+        223,
+        1153,
+        942
+      ],
+      "mask_pixels": 1188,
+      "mask_bbox": [
+        710,
+        582,
+        851,
+        624
+      ],
+      "before_red_at_least_248": 965,
+      "after_red_at_least_248": 1068,
+      "before_rgb_mean": [
+        228.8543771043771,
+        170.81313131313132,
+        191.83670033670035
+      ],
+      "after_rgb_mean": [
+        243.07912457912457,
+        232.47727272727272,
+        240.996632996633
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "noa_tide",
+      "lod": 0,
+      "view": "side",
+      "off_file": "noa_tide_lod0_side_brake_off.png",
+      "on_file": "noa_tide_lod0_side_brake_on.png",
+      "off_sha256": "ffa0d322d89e52e3ba1bf88e5b73d40e73cc238a08f99d8b1db94791b70b6e59",
+      "on_sha256": "230207a389e9afbaa7b0942ef5ea503be2d3cf755d16db25e9ba13e5a7ef733e",
+      "changed_pixels": 197,
+      "brighter_red_pixels": 144,
+      "absolute_changed_rgb_pixels": [
+        144,
+        129,
+        117
+      ],
+      "mask_pixels": 197,
+      "mask_bbox": [
+        387,
+        547,
+        418,
+        564
+      ],
+      "before_red_at_least_248": 53,
+      "after_red_at_least_248": 112,
+      "before_rgb_mean": [
+        141.86802030456852,
+        120.6497461928934,
+        163.09137055837564
+      ],
+      "after_rgb_mean": [
+        182.55329949238578,
+        166.16751269035532,
+        200.2030456852792
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "noa_tide",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "noa_tide_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "noa_tide_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "456c397ff2bc9eaa11e24deb0a3ba674aeba4b9eb4d9f5b26f792ca023b2a058",
+      "on_sha256": "9b93c05bf82937ae6886d6497849bdfaefa6da181f3d1ec79cbcde48ee785574",
+      "changed_pixels": 1187,
+      "brighter_red_pixels": 212,
+      "absolute_changed_rgb_pixels": [
+        212,
+        1156,
+        1077
+      ],
+      "mask_pixels": 1187,
+      "mask_bbox": [
+        710,
+        583,
+        851,
+        624
+      ],
+      "before_red_at_least_248": 975,
+      "after_red_at_least_248": 1073,
+      "before_rgb_mean": [
+        229.804549283909,
+        144.54001684919967,
+        165.50631844987362
+      ],
+      "after_rgb_mean": [
+        246.07919123841617,
+        229.4279696714406,
+        237.07582139848358
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "noa_tide",
+      "lod": 1,
+      "view": "side",
+      "off_file": "noa_tide_lod1_side_brake_off.png",
+      "on_file": "noa_tide_lod1_side_brake_on.png",
+      "off_sha256": "37464b6ced5f823e5beb28cdb4e12104a5232d66963af3b0be9d83ba1c139ffe",
+      "on_sha256": "75d9f546447595b3132e9a49c0ef56646e02153bf12fbe6c8f9ae3d9e7d96e92",
+      "changed_pixels": 161,
+      "brighter_red_pixels": 125,
+      "absolute_changed_rgb_pixels": [
+        125,
+        128,
+        113
+      ],
+      "mask_pixels": 202,
+      "mask_bbox": [
+        387,
+        547,
+        417,
+        564
+      ],
+      "before_red_at_least_248": 36,
+      "after_red_at_least_248": 105,
+      "before_rgb_mean": [
+        117.53465346534654,
+        100.68811881188118,
+        151.12376237623764
+      ],
+      "after_rgb_mean": [
+        163.0742574257426,
+        151.17821782178217,
+        192.27227722772278
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "noa_tide",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "noa_tide_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "noa_tide_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "c8eb48de42333b2313751f850c267350e7928690f119e16e5f2a0f8a6582d956",
+      "on_sha256": "9c4ce5b07d0958dfdc3d84cd563f5fabbe505e7ccdfe8c3e9be8a0ec107586ea",
+      "changed_pixels": 1188,
+      "brighter_red_pixels": 213,
+      "absolute_changed_rgb_pixels": [
+        213,
+        1155,
+        1075
+      ],
+      "mask_pixels": 1188,
+      "mask_bbox": [
+        710,
+        583,
+        851,
+        624
+      ],
+      "before_red_at_least_248": 975,
+      "after_red_at_least_248": 1074,
+      "before_rgb_mean": [
+        229.7138047138047,
+        145.04208754208753,
+        165.97390572390572
+      ],
+      "after_rgb_mean": [
+        246.010101010101,
+        229.5462962962963,
+        237.21212121212122
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "noa_tide",
+      "lod": 2,
+      "view": "side",
+      "off_file": "noa_tide_lod2_side_brake_off.png",
+      "on_file": "noa_tide_lod2_side_brake_on.png",
+      "off_sha256": "4e2aca910fc50dd1ef4f803161125ba7777ba5d859f4e449428959fcd96a4b01",
+      "on_sha256": "9a327a74f8743a375dbb65506bf2fce214971e81d2749240b2bfd7f4601554d6",
+      "changed_pixels": 150,
+      "brighter_red_pixels": 114,
+      "absolute_changed_rgb_pixels": [
+        114,
+        128,
+        113
+      ],
+      "mask_pixels": 201,
+      "mask_bbox": [
+        387,
+        547,
+        417,
+        564
+      ],
+      "before_red_at_least_248": 36,
+      "after_red_at_least_248": 105,
+      "before_rgb_mean": [
+        117.94029850746269,
+        100.76616915422886,
+        151.17412935323384
+      ],
+      "after_rgb_mean": [
+        163.4129353233831,
+        151.63681592039802,
+        192.40796019900498
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "phantom",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "phantom_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "phantom_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "2fb6f51716064e074da1e1fec95b5fe7e1abf154b1564c823f1c8f1874724187",
+      "on_sha256": "6a5593f12d07c9c901a76a0b9f3c7630e113308c699094072320de5f46b4c4e9",
+      "changed_pixels": 135,
+      "brighter_red_pixels": 48,
+      "absolute_changed_rgb_pixels": [
+        48,
+        127,
+        121
+      ],
+      "mask_pixels": 140,
+      "mask_bbox": [
+        738,
+        574,
+        857,
+        611
+      ],
+      "before_red_at_least_248": 87,
+      "after_red_at_least_248": 109,
+      "before_rgb_mean": [
+        218.22142857142856,
+        134.24285714285713,
+        163.59285714285716
+      ],
+      "after_rgb_mean": [
+        233.07857142857142,
+        192.4,
+        213.22142857142856
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "phantom",
+      "lod": 0,
+      "view": "side",
+      "off_file": "phantom_lod0_side_brake_off.png",
+      "on_file": "phantom_lod0_side_brake_on.png",
+      "off_sha256": "e76c800d5dd3b5e7ae6898319c6761446f3c71ce4ce5dd9d90e7c2af9444a613",
+      "on_sha256": "e76c800d5dd3b5e7ae6898319c6761446f3c71ce4ce5dd9d90e7c2af9444a613",
+      "changed_pixels": 0,
+      "brighter_red_pixels": 0,
+      "absolute_changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "mask_pixels": 53,
+      "mask_bbox": [
+        380,
+        535,
+        389,
+        547
+      ],
+      "before_red_at_least_248": 0,
+      "after_red_at_least_248": 0,
+      "before_rgb_mean": [
+        146.0754716981132,
+        161.32075471698113,
+        180.03773584905662
+      ],
+      "after_rgb_mean": [
+        146.0754716981132,
+        161.32075471698113,
+        180.03773584905662
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "phantom",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "phantom_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "phantom_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "944e5b865ee8f7cb5237241062e6f63026db717c6bf638a467c8d6de18e31e81",
+      "on_sha256": "d75e683967fa0130144c4ec06fee6dc3af658eb2afca3f96b1a10e7501774029",
+      "changed_pixels": 128,
+      "brighter_red_pixels": 50,
+      "absolute_changed_rgb_pixels": [
+        50,
+        120,
+        120
+      ],
+      "mask_pixels": 135,
+      "mask_bbox": [
+        502,
+        519,
+        857,
+        611
+      ],
+      "before_red_at_least_248": 78,
+      "after_red_at_least_248": 104,
+      "before_rgb_mean": [
+        206.71851851851852,
+        85.67407407407407,
+        118.33333333333333
+      ],
+      "after_rgb_mean": [
+        225.77777777777777,
+        166.77777777777777,
+        191.0962962962963
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "phantom",
+      "lod": 1,
+      "view": "side",
+      "off_file": "phantom_lod1_side_brake_off.png",
+      "on_file": "phantom_lod1_side_brake_on.png",
+      "off_sha256": "55c486992022685a35cde4dc86303cb10f6889e58c6c4477b7e22db0216e25e0",
+      "on_sha256": "55c486992022685a35cde4dc86303cb10f6889e58c6c4477b7e22db0216e25e0",
+      "changed_pixels": 0,
+      "brighter_red_pixels": 0,
+      "absolute_changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "mask_pixels": 56,
+      "mask_bbox": [
+        380,
+        535,
+        799,
+        547
+      ],
+      "before_red_at_least_248": 0,
+      "after_red_at_least_248": 0,
+      "before_rgb_mean": [
+        114.10714285714286,
+        140.75,
+        163.71428571428572
+      ],
+      "after_rgb_mean": [
+        114.10714285714286,
+        140.75,
+        163.71428571428572
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "phantom",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "phantom_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "phantom_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "053d41233fdcfe9635143a8a98e1f47206b6f56e374aa6b3c5deb7242728186a",
+      "on_sha256": "794352a24462e6dd8ffefa238fb396018722edb8209f1942754b23cdf68d6a68",
+      "changed_pixels": 124,
+      "brighter_red_pixels": 44,
+      "absolute_changed_rgb_pixels": [
+        44,
+        114,
+        114
+      ],
+      "mask_pixels": 126,
+      "mask_bbox": [
+        738,
+        574,
+        857,
+        611
+      ],
+      "before_red_at_least_248": 80,
+      "after_red_at_least_248": 99,
+      "before_rgb_mean": [
+        209.9920634920635,
+        84.74603174603175,
+        113.61904761904762
+      ],
+      "after_rgb_mean": [
+        227.984126984127,
+        169.9206349206349,
+        190.63492063492063
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "phantom",
+      "lod": 2,
+      "view": "side",
+      "off_file": "phantom_lod2_side_brake_off.png",
+      "on_file": "phantom_lod2_side_brake_on.png",
+      "off_sha256": "d7f4b9feee622c8f5cb12a3a0dbe2f77ea9121604f5d22471fbbc863b1a7f168",
+      "on_sha256": "d7f4b9feee622c8f5cb12a3a0dbe2f77ea9121604f5d22471fbbc863b1a7f168",
+      "changed_pixels": 0,
+      "brighter_red_pixels": 0,
+      "absolute_changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "mask_pixels": 48,
+      "mask_bbox": [
+        380,
+        535,
+        389,
+        546
+      ],
+      "before_red_at_least_248": 0,
+      "after_red_at_least_248": 0,
+      "before_rgb_mean": [
+        121.1875,
+        160.70833333333334,
+        181.125
+      ],
+      "after_rgb_mean": [
+        121.1875,
+        160.70833333333334,
+        181.125
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "stella",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "stella_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "stella_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "b0b557d26d01e3235eaa094348a3cbb75c21cf3c6e7206a2cb5ca07ef872b357",
+      "on_sha256": "4a61f450334339c61a3d0252d9285b5897b4d0df72d260b5333b3a5553109c3a",
+      "changed_pixels": 766,
+      "brighter_red_pixels": 50,
+      "absolute_changed_rgb_pixels": [
+        50,
+        761,
+        753
+      ],
+      "mask_pixels": 786,
+      "mask_bbox": [
+        714,
+        599,
+        844,
+        635
+      ],
+      "before_red_at_least_248": 735,
+      "after_red_at_least_248": 750,
+      "before_rgb_mean": [
+        246.94910941475828,
+        138.37150127226462,
+        155.09923664122138
+      ],
+      "after_rgb_mean": [
+        252.27480916030535,
+        226.41603053435114,
+        232.5114503816794
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "stella",
+      "lod": 0,
+      "view": "side",
+      "off_file": "stella_lod0_side_brake_off.png",
+      "on_file": "stella_lod0_side_brake_on.png",
+      "off_sha256": "53e76e24457b55de7e517c2a1a48789afe2f4754896fea946a57fa3c5f58b93f",
+      "on_sha256": "b1f60a35d5458a29d72fdeb0837ba62b77560b4917a121799c674de9cc781b77",
+      "changed_pixels": 89,
+      "brighter_red_pixels": 23,
+      "absolute_changed_rgb_pixels": [
+        23,
+        76,
+        76
+      ],
+      "mask_pixels": 111,
+      "mask_bbox": [
+        400,
+        562,
+        409,
+        579
+      ],
+      "before_red_at_least_248": 85,
+      "after_red_at_least_248": 93,
+      "before_rgb_mean": [
+        231.63963963963963,
+        154.83783783783784,
+        170.33333333333334
+      ],
+      "after_rgb_mean": [
+        237.43243243243242,
+        215.57657657657657,
+        224.5855855855856
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "stella",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "stella_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "stella_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "62a3ebaccbc27fca66e86a11870a8becfe17017cfbe3199d541c351e462f888e",
+      "on_sha256": "a059b760cac3a5c6400bf0162c54b56a10d63c170af1f7331c387918aee4e6d2",
+      "changed_pixels": 782,
+      "brighter_red_pixels": 63,
+      "absolute_changed_rgb_pixels": [
+        63,
+        775,
+        762
+      ],
+      "mask_pixels": 797,
+      "mask_bbox": [
+        714,
+        599,
+        844,
+        635
+      ],
+      "before_red_at_least_248": 733,
+      "after_red_at_least_248": 748,
+      "before_rgb_mean": [
+        244.3249686323714,
+        136.0840652446675,
+        155.3099121706399
+      ],
+      "after_rgb_mean": [
+        251.2521957340025,
+        224.34002509410288,
+        232.41279799247178
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "stella",
+      "lod": 1,
+      "view": "side",
+      "off_file": "stella_lod1_side_brake_off.png",
+      "on_file": "stella_lod1_side_brake_on.png",
+      "off_sha256": "f0e140d0ae9b3671ac7d7f57ccc949e6d5cae733f055af33926fe337183147c0",
+      "on_sha256": "ba97fdf3e34c48d094a146811099230265bbfa2265fd5ced5e4152b4121d4fea",
+      "changed_pixels": 89,
+      "brighter_red_pixels": 23,
+      "absolute_changed_rgb_pixels": [
+        23,
+        73,
+        74
+      ],
+      "mask_pixels": 110,
+      "mask_bbox": [
+        400,
+        562,
+        409,
+        579
+      ],
+      "before_red_at_least_248": 85,
+      "after_red_at_least_248": 92,
+      "before_rgb_mean": [
+        229.8090909090909,
+        155.27272727272728,
+        173.5
+      ],
+      "after_rgb_mean": [
+        235.21818181818182,
+        215.78181818181818,
+        227.45454545454547
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "stella",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "stella_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "stella_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "77128e6f113d30170e4f4d0c861fab9ec483d93486439a1a4407e036db622323",
+      "on_sha256": "caefdaecca94ef4b0fc163368643bddd4d06d0c6881aebb7532e31fcdb3343c9",
+      "changed_pixels": 770,
+      "brighter_red_pixels": 51,
+      "absolute_changed_rgb_pixels": [
+        51,
+        766,
+        759
+      ],
+      "mask_pixels": 780,
+      "mask_bbox": [
+        714,
+        599,
+        844,
+        635
+      ],
+      "before_red_at_least_248": 729,
+      "after_red_at_least_248": 739,
+      "before_rgb_mean": [
+        246.58076923076922,
+        135.42564102564103,
+        153.01538461538462
+      ],
+      "after_rgb_mean": [
+        252.38717948717948,
+        225.52179487179487,
+        232.00641025641025
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "stella",
+      "lod": 2,
+      "view": "side",
+      "off_file": "stella_lod2_side_brake_off.png",
+      "on_file": "stella_lod2_side_brake_on.png",
+      "off_sha256": "1afeec51541fe4e91924512f461ff34fb85cd6ddb144135fdf539ebdafcd92eb",
+      "on_sha256": "1fa0b1af498a6eadaae7a49de4138069d8b74a2e46333efb20791e10f4458511",
+      "changed_pixels": 86,
+      "brighter_red_pixels": 20,
+      "absolute_changed_rgb_pixels": [
+        20,
+        74,
+        75
+      ],
+      "mask_pixels": 107,
+      "mask_bbox": [
+        400,
+        562,
+        409,
+        579
+      ],
+      "before_red_at_least_248": 84,
+      "after_red_at_least_248": 91,
+      "before_rgb_mean": [
+        233.45794392523365,
+        155.2803738317757,
+        171.47663551401868
+      ],
+      "after_rgb_mean": [
+        239.14018691588785,
+        217.57943925233644,
+        227.06542056074767
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "terra",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "terra_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "terra_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "207d63c27eb48c375c070fabc4297f45d6de7462c55693e3b5514e3aa50a35bc",
+      "on_sha256": "1b5fe5ba3321322fb18da0775279c9fb4058212344071e1063b8dcd4b76ab459",
+      "changed_pixels": 753,
+      "brighter_red_pixels": 74,
+      "absolute_changed_rgb_pixels": [
+        74,
+        746,
+        719
+      ],
+      "mask_pixels": 754,
+      "mask_bbox": [
+        726,
+        579,
+        855,
+        616
+      ],
+      "before_red_at_least_248": 679,
+      "after_red_at_least_248": 711,
+      "before_rgb_mean": [
+        245.61405835543766,
+        186.61936339522546,
+        189.8554376657825
+      ],
+      "after_rgb_mean": [
+        250.3527851458886,
+        237.1816976127321,
+        233.79973474801062
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "terra",
+      "lod": 0,
+      "view": "side",
+      "off_file": "terra_lod0_side_brake_off.png",
+      "on_file": "terra_lod0_side_brake_on.png",
+      "off_sha256": "2b708c9c3a6aaaee899b331df434323be49bcd879165f1e8598d133f76bf1ab7",
+      "on_sha256": "18b0e75b4c782989e0faeae639dc9fe1d118d75951eb713e6434a108272f0415",
+      "changed_pixels": 103,
+      "brighter_red_pixels": 59,
+      "absolute_changed_rgb_pixels": [
+        59,
+        65,
+        65
+      ],
+      "mask_pixels": 103,
+      "mask_bbox": [
+        380,
+        537,
+        388,
+        554
+      ],
+      "before_red_at_least_248": 44,
+      "after_red_at_least_248": 62,
+      "before_rgb_mean": [
+        166.126213592233,
+        105.47572815533981,
+        91.46601941747574
+      ],
+      "after_rgb_mean": [
+        180.7378640776699,
+        166.96116504854368,
+        149.48543689320388
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "terra",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "terra_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "terra_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "bb12bc30e3b5f4f7853faec70f0f42fa82a78e6c474b2cdf168ed3bd5540e88e",
+      "on_sha256": "078a1153b059054eae02296a8561d0f70d62449c66b0e0da0b82514959ba05b8",
+      "changed_pixels": 743,
+      "brighter_red_pixels": 61,
+      "absolute_changed_rgb_pixels": [
+        61,
+        743,
+        743
+      ],
+      "mask_pixels": 743,
+      "mask_bbox": [
+        726,
+        579,
+        855,
+        616
+      ],
+      "before_red_at_least_248": 682,
+      "after_red_at_least_248": 708,
+      "before_rgb_mean": [
+        245.3472409152086,
+        127.03095558546434,
+        125.60834454912516
+      ],
+      "after_rgb_mean": [
+        251.29878869448183,
+        223.4535666218035,
+        217.58815612382233
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "terra",
+      "lod": 1,
+      "view": "side",
+      "off_file": "terra_lod1_side_brake_off.png",
+      "on_file": "terra_lod1_side_brake_on.png",
+      "off_sha256": "27371750783401abff7fc67fe37b1ed754f7fbaf57b2253a658be7af934e352a",
+      "on_sha256": "43590c00bbdd9d6504b393f9545ae177c1559282875fc21387d542d765d61936",
+      "changed_pixels": 84,
+      "brighter_red_pixels": 44,
+      "absolute_changed_rgb_pixels": [
+        44,
+        58,
+        58
+      ],
+      "mask_pixels": 85,
+      "mask_bbox": [
+        381,
+        537,
+        388,
+        554
+      ],
+      "before_red_at_least_248": 40,
+      "after_red_at_least_248": 52,
+      "before_rgb_mean": [
+        172.01176470588234,
+        105.85882352941177,
+        93.44705882352942
+      ],
+      "after_rgb_mean": [
+        189.2941176470588,
+        170.52941176470588,
+        153.50588235294117
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "terra",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "terra_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "terra_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "b558819d5c837617368be441b038e9e7f0bd7aa67aa1d7b27684c9a27276ed57",
+      "on_sha256": "ab432bbd487055421222d59892ef609fc8d4600c563cc96b8a12d8ef264e27c2",
+      "changed_pixels": 743,
+      "brighter_red_pixels": 61,
+      "absolute_changed_rgb_pixels": [
+        61,
+        743,
+        743
+      ],
+      "mask_pixels": 743,
+      "mask_bbox": [
+        726,
+        579,
+        855,
+        616
+      ],
+      "before_red_at_least_248": 682,
+      "after_red_at_least_248": 708,
+      "before_rgb_mean": [
+        245.3472409152086,
+        127.03095558546434,
+        125.60834454912516
+      ],
+      "after_rgb_mean": [
+        251.29878869448183,
+        223.4535666218035,
+        217.58815612382233
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "terra",
+      "lod": 2,
+      "view": "side",
+      "off_file": "terra_lod2_side_brake_off.png",
+      "on_file": "terra_lod2_side_brake_on.png",
+      "off_sha256": "2c10dd12ca4dbbc1ff4df1fe566a2e70a0395271dfdf64987900d304cffe7d4d",
+      "on_sha256": "e003d43753202da71ec3996bfc1a80a23fe44cfc741880b8e60ead1a65cb3147",
+      "changed_pixels": 84,
+      "brighter_red_pixels": 44,
+      "absolute_changed_rgb_pixels": [
+        44,
+        58,
+        58
+      ],
+      "mask_pixels": 85,
+      "mask_bbox": [
+        381,
+        537,
+        388,
+        554
+      ],
+      "before_red_at_least_248": 40,
+      "after_red_at_least_248": 52,
+      "before_rgb_mean": [
+        172.03529411764706,
+        105.85882352941177,
+        93.45882352941176
+      ],
+      "after_rgb_mean": [
+        189.2941176470588,
+        170.52941176470588,
+        153.51764705882354
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "turbo",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "turbo_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "turbo_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "89862915bfdf21c28053c347a94fa811c28097db881c9ff7cb6561e1226fcb64",
+      "on_sha256": "c13be8ee0519345e61897de01499f9af54ac88f4e4fd9a66adfadb4d30566133",
+      "changed_pixels": 1282,
+      "brighter_red_pixels": 173,
+      "absolute_changed_rgb_pixels": [
+        173,
+        1281,
+        1194
+      ],
+      "mask_pixels": 1282,
+      "mask_bbox": [
+        715,
+        596,
+        819,
+        630
+      ],
+      "before_red_at_least_248": 1109,
+      "after_red_at_least_248": 1251,
+      "before_rgb_mean": [
+        245.1575663026521,
+        130.1427457098284,
+        159.94071762870516
+      ],
+      "after_rgb_mean": [
+        253.68252730109205,
+        220.6622464898596,
+        234.1138845553822
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "turbo",
+      "lod": 0,
+      "view": "side",
+      "off_file": "turbo_lod0_side_brake_off.png",
+      "on_file": "turbo_lod0_side_brake_on.png",
+      "off_sha256": "b9c2b6d887d739bfc1cf3192d2b734898027816686153e7a4d9c272c066b556a",
+      "on_sha256": "b9c2b6d887d739bfc1cf3192d2b734898027816686153e7a4d9c272c066b556a",
+      "changed_pixels": 0,
+      "brighter_red_pixels": 0,
+      "absolute_changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "mask_pixels": 398,
+      "mask_bbox": [
+        395,
+        563,
+        442,
+        578
+      ],
+      "before_red_at_least_248": 0,
+      "after_red_at_least_248": 0,
+      "before_rgb_mean": [
+        104.67336683417085,
+        119.63819095477388,
+        151.321608040201
+      ],
+      "after_rgb_mean": [
+        104.67336683417085,
+        119.63819095477388,
+        151.321608040201
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "turbo",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "turbo_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "turbo_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "ee1bc1f9b7d3420b71ef58608394c163eb0f6935b053ff47a43c829e3dc20734",
+      "on_sha256": "6bf4539db1923446c09828f80159cad28008ee80dc778c0b65d261503546a687",
+      "changed_pixels": 1262,
+      "brighter_red_pixels": 156,
+      "absolute_changed_rgb_pixels": [
+        156,
+        1261,
+        1248
+      ],
+      "mask_pixels": 1262,
+      "mask_bbox": [
+        715,
+        596,
+        819,
+        630
+      ],
+      "before_red_at_least_248": 1106,
+      "after_red_at_least_248": 1242,
+      "before_rgb_mean": [
+        246.49920760697304,
+        121.88272583201268,
+        155.10855784469098
+      ],
+      "after_rgb_mean": [
+        253.91442155309034,
+        218.78288431061807,
+        234.03724247226626
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "turbo",
+      "lod": 1,
+      "view": "side",
+      "off_file": "turbo_lod1_side_brake_off.png",
+      "on_file": "turbo_lod1_side_brake_on.png",
+      "off_sha256": "c241408c9954c85ce55bf96d75a61aad3e83b3bbd8bf0fe4819af06d1e8edf27",
+      "on_sha256": "c241408c9954c85ce55bf96d75a61aad3e83b3bbd8bf0fe4819af06d1e8edf27",
+      "changed_pixels": 0,
+      "brighter_red_pixels": 0,
+      "absolute_changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "mask_pixels": 376,
+      "mask_bbox": [
+        395,
+        563,
+        441,
+        578
+      ],
+      "before_red_at_least_248": 0,
+      "after_red_at_least_248": 0,
+      "before_rgb_mean": [
+        116.11968085106383,
+        130.97340425531914,
+        163.0531914893617
+      ],
+      "after_rgb_mean": [
+        116.11968085106383,
+        130.97340425531914,
+        163.0531914893617
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "turbo",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "turbo_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "turbo_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "1cd467d64d51407e41ac2ccff6ef612aafc126ef12612c26fa1eadd61328ca0f",
+      "on_sha256": "98280e3452c5f73617d91781306768310975bbfa003388cbe19bbe6a32992580",
+      "changed_pixels": 1268,
+      "brighter_red_pixels": 156,
+      "absolute_changed_rgb_pixels": [
+        156,
+        1267,
+        1255
+      ],
+      "mask_pixels": 1268,
+      "mask_bbox": [
+        716,
+        595,
+        819,
+        630
+      ],
+      "before_red_at_least_248": 1112,
+      "after_red_at_least_248": 1246,
+      "before_rgb_mean": [
+        246.07018927444796,
+        121.75078864353313,
+        154.23817034700315
+      ],
+      "after_rgb_mean": [
+        253.647476340694,
+        218.70741324921136,
+        233.801261829653
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "turbo",
+      "lod": 2,
+      "view": "side",
+      "off_file": "turbo_lod2_side_brake_off.png",
+      "on_file": "turbo_lod2_side_brake_on.png",
+      "off_sha256": "3ac036c04b610129539cdd9e485589e3764300dcb60905e584e2923363c0a3ea",
+      "on_sha256": "3ac036c04b610129539cdd9e485589e3764300dcb60905e584e2923363c0a3ea",
+      "changed_pixels": 0,
+      "brighter_red_pixels": 0,
+      "absolute_changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "mask_pixels": 378,
+      "mask_bbox": [
+        395,
+        563,
+        442,
+        578
+      ],
+      "before_red_at_least_248": 3,
+      "after_red_at_least_248": 3,
+      "before_rgb_mean": [
+        115.37830687830687,
+        128.23280423280423,
+        165.43650793650792
+      ],
+      "after_rgb_mean": [
+        115.37830687830687,
+        128.23280423280423,
+        165.43650793650792
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "zuri_volt",
+      "lod": 0,
+      "view": "rear_three_quarter",
+      "off_file": "zuri_volt_lod0_rear_three_quarter_brake_off.png",
+      "on_file": "zuri_volt_lod0_rear_three_quarter_brake_on.png",
+      "off_sha256": "2273c8c9091f04d427e24c3e99c506153b3df709df36a7b2d76f4a6855c26edc",
+      "on_sha256": "6a7baeef12c3086fcdf01bc6e0251da072c3685a87afff641ae0f3828fd7a777",
+      "changed_pixels": 606,
+      "brighter_red_pixels": 153,
+      "absolute_changed_rgb_pixels": [
+        153,
+        581,
+        600
+      ],
+      "mask_pixels": 618,
+      "mask_bbox": [
+        693,
+        581,
+        863,
+        623
+      ],
+      "before_red_at_least_248": 465,
+      "after_red_at_least_248": 614,
+      "before_rgb_mean": [
+        246.2588996763754,
+        160.10517799352752,
+        140.4935275080906
+      ],
+      "after_rgb_mean": [
+        254.58899676375404,
+        228.04692556634305,
+        207.51456310679612
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "zuri_volt",
+      "lod": 0,
+      "view": "side",
+      "off_file": "zuri_volt_lod0_side_brake_off.png",
+      "on_file": "zuri_volt_lod0_side_brake_on.png",
+      "off_sha256": "b21b5632f5033c7d2a6b53a501c45b25f66ed05bf97c3aa3c10bdfbf17521143",
+      "on_sha256": "b3b956eacdb238538b8081391a7047296278deb404735ea146f897c1481b9f51",
+      "changed_pixels": 34,
+      "brighter_red_pixels": 13,
+      "absolute_changed_rgb_pixels": [
+        13,
+        34,
+        34
+      ],
+      "mask_pixels": 301,
+      "mask_bbox": [
+        406,
+        546,
+        425,
+        565
+      ],
+      "before_red_at_least_248": 285,
+      "after_red_at_least_248": 298,
+      "before_rgb_mean": [
+        251.90365448504983,
+        220.49169435215947,
+        100.22591362126246
+      ],
+      "after_rgb_mean": [
+        253.93687707641195,
+        229.7076411960133,
+        110.30564784053156
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "zuri_volt",
+      "lod": 1,
+      "view": "rear_three_quarter",
+      "off_file": "zuri_volt_lod1_rear_three_quarter_brake_off.png",
+      "on_file": "zuri_volt_lod1_rear_three_quarter_brake_on.png",
+      "off_sha256": "e287dd80d11ace934a10f3e711ec06c49edfa187e8035f1ae8c258276bb8f0fb",
+      "on_sha256": "797a098ed4e497787311a732957a973581210e404fc3c77e57e8da8963319e6a",
+      "changed_pixels": 625,
+      "brighter_red_pixels": 261,
+      "absolute_changed_rgb_pixels": [
+        261,
+        611,
+        621
+      ],
+      "mask_pixels": 630,
+      "mask_bbox": [
+        692,
+        581,
+        863,
+        623
+      ],
+      "before_red_at_least_248": 368,
+      "after_red_at_least_248": 614,
+      "before_rgb_mean": [
+        237.20634920634922,
+        112.91111111111111,
+        88.16507936507936
+      ],
+      "after_rgb_mean": [
+        252.9126984126984,
+        212.36507936507937,
+        188.5793650793651
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "zuri_volt",
+      "lod": 1,
+      "view": "side",
+      "off_file": "zuri_volt_lod1_side_brake_off.png",
+      "on_file": "zuri_volt_lod1_side_brake_on.png",
+      "off_sha256": "99356f6b1eb909ff5ff72fbf74454d2623210755747744c40e60184843025809",
+      "on_sha256": "f9e5cf340308655be68e0e6e4843ca4fe9d24488c5b551400382c3276ee75089",
+      "changed_pixels": 30,
+      "brighter_red_pixels": 19,
+      "absolute_changed_rgb_pixels": [
+        19,
+        30,
+        30
+      ],
+      "mask_pixels": 299,
+      "mask_bbox": [
+        406,
+        546,
+        425,
+        565
+      ],
+      "before_red_at_least_248": 277,
+      "after_red_at_least_248": 295,
+      "before_rgb_mean": [
+        251.33779264214047,
+        221.09364548494983,
+        93.77257525083613
+      ],
+      "after_rgb_mean": [
+        253.8561872909699,
+        229.1505016722408,
+        102.30434782608695
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    },
+    {
+      "design_id": "zuri_volt",
+      "lod": 2,
+      "view": "rear_three_quarter",
+      "off_file": "zuri_volt_lod2_rear_three_quarter_brake_off.png",
+      "on_file": "zuri_volt_lod2_rear_three_quarter_brake_on.png",
+      "off_sha256": "a3c0bc1786fadb049d65654916acc3c9df6dd20795f6fced30f1b77dcacb27c2",
+      "on_sha256": "c37ea8e73d2ab4920d559bfbf641610b9fe949cd78766fab13bccb2fe00d6fa7",
+      "changed_pixels": 626,
+      "brighter_red_pixels": 252,
+      "absolute_changed_rgb_pixels": [
+        252,
+        613,
+        622
+      ],
+      "mask_pixels": 631,
+      "mask_bbox": [
+        692,
+        581,
+        863,
+        623
+      ],
+      "before_red_at_least_248": 378,
+      "after_red_at_least_248": 614,
+      "before_rgb_mean": [
+        237.13946117274168,
+        113.02852614896989,
+        88.10459587955626
+      ],
+      "after_rgb_mean": [
+        252.88272583201268,
+        212.28526148969888,
+        188.40412044374008
+      ],
+      "rear_gate_applies": true,
+      "unchanged_rear_gate_met": true
+    },
+    {
+      "design_id": "zuri_volt",
+      "lod": 2,
+      "view": "side",
+      "off_file": "zuri_volt_lod2_side_brake_off.png",
+      "on_file": "zuri_volt_lod2_side_brake_on.png",
+      "off_sha256": "44a03399b787040bb267e60344d566d10be074f71ab9c7420bcafdb9710580fc",
+      "on_sha256": "2f270f96997aa13b2ce313ac9e53a44ad3ee940104a9d6a1d879112eb9c48c66",
+      "changed_pixels": 30,
+      "brighter_red_pixels": 19,
+      "absolute_changed_rgb_pixels": [
+        19,
+        30,
+        30
+      ],
+      "mask_pixels": 299,
+      "mask_bbox": [
+        406,
+        546,
+        425,
+        565
+      ],
+      "before_red_at_least_248": 277,
+      "after_red_at_least_248": 295,
+      "before_rgb_mean": [
+        251.33779264214047,
+        221.09364548494983,
+        93.76254180602007
+      ],
+      "after_rgb_mean": [
+        253.8561872909699,
+        229.1505016722408,
+        102.3010033444816
+      ],
+      "rear_gate_applies": false,
+      "unchanged_rear_gate_met": null
+    }
+  ]
+}

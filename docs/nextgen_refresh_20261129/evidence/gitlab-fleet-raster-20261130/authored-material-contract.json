@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "scope": "Exact authored LOD0 material contract only; pixel acceptance remains separate",
+  "authored_source_count": 14,
+  "feedback_records": 168,
+  "legacy_false_rejections": 36,
+  "designs": [
+    {
+      "design_id": "comet",
+      "source_path": "res://assets/kart/production/fleet/comet.glb",
+      "source_sha256": "897d9642f05fc42f689ac334a6890d34c21fede82af02dc66b184443c9889517",
+      "authored_lod0_feedback_materials": [
+        "InsetCyanLens",
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": false
+    },
+    {
+      "design_id": "gecko_velo",
+      "source_path": "res://assets/kart/production/fleet/gecko_velo.glb",
+      "source_sha256": "fb7c4e3c37b46fea2c5267785c9ca62deae33840b131b2e862ff239eeb3864cf",
+      "authored_lod0_feedback_materials": [
+        "InsetCyanLens",
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": false
+    },
+    {
+      "design_id": "boru_rally",
+      "source_path": "res://assets/kart/production/fleet/boru_rally.glb",
+      "source_sha256": "54061fe3996e21b58db8751f88d95615306ea366b66d21cb312fd6c8a8e9a725",
+      "authored_lod0_feedback_materials": [
+        "InsetCyanLens",
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": false
+    },
+    {
+      "design_id": "glider",
+      "source_path": "res://assets/kart/production/fleet/glider.glb",
+      "source_sha256": "79e5649ba3744ce23a32b8f2bcaeee6913e6fee282080f16d8a93bb036230308",
+      "authored_lod0_feedback_materials": [
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": true
+    },
+    {
+      "design_id": "nala_comet",
+      "source_path": "res://assets/kart/production/fleet/nala_comet.glb",
+      "source_sha256": "949f5d0f6eeb2464a352b6363ebb6195412229fb512f8cb61def9dbce483a36d",
+      "authored_lod0_feedback_materials": [
+        "InsetCyanLens",
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": false
+    },
+    {
+      "design_id": "noa_tide",
+      "source_path": "res://assets/kart/production/fleet/noa_tide.glb",
+      "source_sha256": "64a77775ab6398f9505034ea03d8afbf295b8c9b91fb15ae0484cbd45969b341",
+      "authored_lod0_feedback_materials": [
+        "InsetCyanLens",
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": false
+    },
+    {
+      "design_id": "iva_aurora",
+      "source_path": "res://assets/kart/production/fleet/iva_aurora.glb",
+      "source_sha256": "8de52cfb12699e76d9ed739a12602d8b4659f9819e5f543ffe31cb7ff246ab60",
+      "authored_lod0_feedback_materials": [
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": true
+    },
+    {
+      "design_id": "turbo",
+      "source_path": "res://assets/kart/production/fleet/turbo.glb",
+      "source_sha256": "87580a13cc85ed5320570561388f1cbdec8919fbe21f905eab66a0cddd0c4103",
+      "authored_lod0_feedback_materials": [
+        "InsetCyanLens",
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": false
+    },
+    {
+      "design_id": "zuri_volt",
+      "source_path": "res://assets/kart/production/fleet/zuri_volt.glb",
+      "source_sha256": "2a9c3861ee3ae14941cb68c8ba214c03272b89a181fe3e468284d8b3891e5f74",
+      "authored_lod0_feedback_materials": [
+        "InsetCyanLens",
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": false
+    },
+    {
+      "design_id": "blitz",
+      "source_path": "res://assets/kart/production/fleet/blitz.glb",
+      "source_sha256": "66d8037ca7f909fa3e1c4ed72a48fd4d60e923f260323e7038cd0c80e3950b25",
+      "authored_lod0_feedback_materials": [
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": true
+    },
+    {
+      "design_id": "terra",
+      "source_path": "res://assets/kart/production/fleet/terra.glb",
+      "source_sha256": "94cf325347427d33ed07b51c2f6442dcb0764c58703f286148e8c9112b128c10",
+      "authored_lod0_feedback_materials": [
+        "InsetCyanLens",
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": false
+    },
+    {
+      "design_id": "koloss",
+      "source_path": "res://assets/kart/production/fleet/koloss.glb",
+      "source_sha256": "13550e8c904cc346068d82c39c02036bb8cdf93d4c388f4611dafff7c9f891ce",
+      "authored_lod0_feedback_materials": [
+        "InsetCyanLens",
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": false
+    },
+    {
+      "design_id": "phantom",
+      "source_path": "res://assets/kart/production/fleet/phantom.glb",
+      "source_sha256": "f92f154b9c78ac6d175c6e7fd97049244e1fc609bb28565212af05683efa7f17",
+      "authored_lod0_feedback_materials": [
+        "InsetCyanLens",
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": false
+    },
+    {
+      "design_id": "stella",
+      "source_path": "res://assets/kart/production/fleet/stella.glb",
+      "source_sha256": "aff95ce948a095bfcf587bcdcb15e677c93d23f75638b5f35290fa96705e4daa",
+      "authored_lod0_feedback_materials": [
+        "InsetCyanLens",
+        "RearBrakeLens"
+      ],
+      "actual_records": 12,
+      "legacy_material_assert_would_fail": false
+    }
+  ]
+}

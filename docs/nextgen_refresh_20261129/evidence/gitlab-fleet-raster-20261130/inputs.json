@@ -1,0 +1,96 @@
+{
+  "source_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+  "source_archive_zip_comment": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+  "source_archive_sha256_preverified_by_root": "48e406f015a35e229b4c35fb749aa4a3ecb1ab0f43f1c734fb77ca707813f087",
+  "proof_sha256": "cb3a473b76efed839cba91a91e2ec0d8a707530eff259887cca768f7abbf3bf2",
+  "capture_report_sha256": "1d5e019b9438949955aecca97a715fed5517bef381b1f00b660132da38913789",
+  "authored_sources": [
+    {
+      "path": "assets/kart/production/fleet/comet.glb",
+      "bytes": 501876,
+      "sha256": "897d9642f05fc42f689ac334a6890d34c21fede82af02dc66b184443c9889517",
+      "git_blob": "fe238629de4c6a5667d0d2cc6cfcdb7c7c67732f"
+    },
+    {
+      "path": "assets/kart/production/fleet/gecko_velo.glb",
+      "bytes": 531972,
+      "sha256": "fb7c4e3c37b46fea2c5267785c9ca62deae33840b131b2e862ff239eeb3864cf",
+      "git_blob": "0a29a8202a55ef10306bd64856add5420d3da75c"
+    },
+    {
+      "path": "assets/kart/production/fleet/boru_rally.glb",
+      "bytes": 815784,
+      "sha256": "54061fe3996e21b58db8751f88d95615306ea366b66d21cb312fd6c8a8e9a725",
+      "git_blob": "1adb10581a35ef89523c519c4144f407e071c4dc"
+    },
+    {
+      "path": "assets/kart/production/fleet/glider.glb",
+      "bytes": 377236,
+      "sha256": "79e5649ba3744ce23a32b8f2bcaeee6913e6fee282080f16d8a93bb036230308",
+      "git_blob": "3d288e99ec32689efa4888f008af28d19a49ab75"
+    },
+    {
+      "path": "assets/kart/production/fleet/nala_comet.glb",
+      "bytes": 641440,
+      "sha256": "949f5d0f6eeb2464a352b6363ebb6195412229fb512f8cb61def9dbce483a36d",
+      "git_blob": "4aa3ea24b885d122c0ef32b9e616d67096e970f5"
+    },
+    {
+      "path": "assets/kart/production/fleet/noa_tide.glb",
+      "bytes": 484564,
+      "sha256": "64a77775ab6398f9505034ea03d8afbf295b8c9b91fb15ae0484cbd45969b341",
+      "git_blob": "1243490cec0217e1d6113688ba8e3c38171cc294"
+    },
+    {
+      "path": "assets/kart/production/fleet/iva_aurora.glb",
+      "bytes": 426092,
+      "sha256": "8de52cfb12699e76d9ed739a12602d8b4659f9819e5f543ffe31cb7ff246ab60",
+      "git_blob": "ae35cf41a1d04676e8195fb5e57025b8d6caf5dc"
+    },
+    {
+      "path": "assets/kart/production/fleet/turbo.glb",
+      "bytes": 553744,
+      "sha256": "87580a13cc85ed5320570561388f1cbdec8919fbe21f905eab66a0cddd0c4103",
+      "git_blob": "2e5a4614e1db9c071d0ea2f68c0402aab39b3b1a"
+    },
+    {
+      "path": "assets/kart/production/fleet/zuri_volt.glb",
+      "bytes": 589932,
+      "sha256": "2a9c3861ee3ae14941cb68c8ba214c03272b89a181fe3e468284d8b3891e5f74",
+      "git_blob": "67f2ef657526573cef0299588d134f693ac926ab"
+    },
+    {
+      "path": "assets/kart/production/fleet/blitz.glb",
+      "bytes": 484296,
+      "sha256": "66d8037ca7f909fa3e1c4ed72a48fd4d60e923f260323e7038cd0c80e3950b25",
+      "git_blob": "49c5de3aeb05c4aba4bfff2240a0e152e120667e"
+    },
+    {
+      "path": "assets/kart/production/fleet/terra.glb",
+      "bytes": 753112,
+      "sha256": "94cf325347427d33ed07b51c2f6442dcb0764c58703f286148e8c9112b128c10",
+      "git_blob": "8fc85d3c806e8fcea03d7e387edc53000b5d5c29"
+    },
+    {
+      "path": "assets/kart/production/fleet/koloss.glb",
+      "bytes": 1076224,
+      "sha256": "13550e8c904cc346068d82c39c02036bb8cdf93d4c388f4611dafff7c9f891ce",
+      "git_blob": "ffe25449d00eb13c8442729a9ef37a7258483490"
+    },
+    {
+      "path": "assets/kart/production/fleet/phantom.glb",
+      "bytes": 460056,
+      "sha256": "f92f154b9c78ac6d175c6e7fd97049244e1fc609bb28565212af05683efa7f17",
+      "git_blob": "b999e0ccdefe23cde02eb8dbaaad473dff70b13b"
+    },
+    {
+      "path": "assets/kart/production/fleet/stella.glb",
+      "bytes": 514404,
+      "sha256": "aff95ce948a095bfcf587bcdcb15e677c93d23f75638b5f35290fa96705e4daa",
+      "git_blob": "6e2c1463c943c01aa82d1162093b1c4c6f7c99de"
+    }
+  ],
+  "original_raster_count": 168,
+  "all_original_png_size_and_sha256_verified": true,
+  "original_images_modified": false
+}

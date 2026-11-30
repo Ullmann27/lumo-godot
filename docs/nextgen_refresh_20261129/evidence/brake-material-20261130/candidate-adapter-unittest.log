@@ -1,0 +1,13 @@
+test_cross_process_material_ids_are_local_but_every_other_field_is_exact (__main__.BrakeMaterialProbeTests.test_cross_process_material_ids_are_local_but_every_other_field_is_exact) ... ok
+test_exact_original_capture_is_transformed_only_into_targeted_scope (__main__.BrakeMaterialProbeTests.test_exact_original_capture_is_transformed_only_into_targeted_scope) ... ok
+test_only_the_exact_reviewed_runtime_overlay_is_accepted (__main__.BrakeMaterialProbeTests.test_only_the_exact_reviewed_runtime_overlay_is_accepted) ... ok
+test_original_pixel_threshold_rejects_saturated_red_but_accepts_red_increase (__main__.BrakeMaterialProbeTests.test_original_pixel_threshold_rejects_saturated_red_but_accepts_red_increase) ... ok
+test_payload_preserves_all_six_png_bytes_and_rejects_budget_and_hash_changes (__main__.BrakeMaterialProbeTests.test_payload_preserves_all_six_png_bytes_and_rejects_budget_and_hash_changes) ... ok
+test_public_source_fetch_has_no_credential_environment (__main__.BrakeMaterialProbeTests.test_public_source_fetch_has_no_credential_environment) ... ok
+test_raster_hash_geometry_and_header_exclusion_fail_closed (__main__.BrakeMaterialProbeTests.test_raster_hash_geometry_and_header_exclusion_fail_closed) ... ok
+test_real_git_snapshot_end_gate_accepts_only_declared_tracked_change (__main__.BrakeMaterialProbeTests.test_real_git_snapshot_end_gate_accepts_only_declared_tracked_change) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.411s
+
+OK

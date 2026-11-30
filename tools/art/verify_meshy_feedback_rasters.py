@@ -7,6 +7,8 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
+import struct
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
@@ -28,7 +30,49 @@ def read_image(directory: Path, entry: dict) -> Image.Image:
         return source.convert("RGB")
 
 
-def verify(proof: Path, source_sha: str) -> dict:
+def authored_feedback_materials(source_root: Path, design: dict, source_files: dict) -> set[str]:
+    """Use the same authored LOD0 material slots as the production feedback loader."""
+    design_id = design["design_id"]
+    require(isinstance(design_id, str) and re.fullmatch(r"[a-z0-9_]+", design_id) is not None,
+            "Invalid source design ID")
+    relative = f"assets/kart/production/fleet/{design_id}.glb"
+    resource_path = "res://" + relative
+    require(design["shell_source"] == resource_path, "Incorrect authored shell source")
+    expected = source_files[resource_path]
+    raw = (source_root / relative).read_bytes()
+    require(len(raw) == expected["bytes"] and hashlib.sha256(raw).hexdigest() == expected["sha256"],
+            f"Authored shell source changed: {design_id}")
+    require(len(raw) >= 20, "Truncated authored GLB")
+    magic, version, length, json_length, json_kind = struct.unpack_from("<5I", raw)
+    require(magic == 0x46546C67 and version == 2 and length == len(raw)
+            and json_kind == 0x4E4F534A and json_length % 4 == 0
+            and 0 < json_length <= len(raw) - 20, "Invalid authored GLB header")
+    gltf = json.loads(raw[20:20 + json_length])
+    nodes = [node for node in gltf["nodes"] if node.get("name") == "LOD0"]
+    require(len(nodes) == 1, f"Missing or ambiguous authored LOD0: {design_id}")
+    mesh_index = nodes[0].get("mesh")
+    require(type(mesh_index) is int and 0 <= mesh_index < len(gltf["meshes"]),
+            "Invalid authored LOD0 mesh")
+    materials = gltf["materials"]
+    used = set()
+    for primitive in gltf["meshes"][mesh_index]["primitives"]:
+        material_index = primitive.get("material")
+        require(type(material_index) is int and 0 <= material_index < len(materials),
+                "Invalid authored LOD0 material slot")
+        used.add(materials[material_index]["name"])
+    feedback = used & {"RearBrakeLens", "InsetCyanLens"}
+    require("RearBrakeLens" in feedback, f"Original authored shell has no brake material: {design_id}")
+    return feedback
+
+
+def require_mounted_materials(mounts: list[dict], expected: set[str], design_id: str, level: int) -> None:
+    materials = {mount["material"] for mount in mounts}
+    require(materials == expected,
+            f"Mounted materials differ from authored LOD0: {design_id} LOD{level}, "
+            f"expected={sorted(expected)}, actual={sorted(materials)}")
+
+
+def verify(proof: Path, source_sha: str, source_root: Path | None = None) -> dict:
     directory = proof / "captures"
     report = json.loads((directory / "fleet-capture.json").read_text())
     require(report["schema_version"] == 3 and report["result"] == "PASS", "Incomplete renderer report")
@@ -38,6 +82,10 @@ def verify(proof: Path, source_sha: str) -> dict:
     require(report["viewport"] == [1280, 960], "Unexpected viewport")
     designs = {entry["design_id"]: entry for entry in report["designs"] if entry["meshy_source"]}
     require(len(designs) == 14, "Expected the 14 original Meshy families")
+    if source_root is None:
+        source_root = Path(__file__).resolve().parents[2]
+    expected_materials = {design_id: authored_feedback_materials(source_root, design, report["source_files"])
+                          for design_id, design in designs.items()}
     records = report["feedback_captures"]
     require(len(records) == report["feedback_capture_count"] == 168, "Incomplete feedback coverage")
     views = {"side", "rear_three_quarter"}
@@ -66,8 +114,7 @@ def verify(proof: Path, source_sha: str) -> dict:
         require(abs(feedback["emission_energy"] - (0.35 + amount * 2.25)) < 0.00001,
                 "Production brake emission was not applied")
         require(feedback["unmounted"] == [] and len(feedback["mounts"]) > 0, "Unmounted feedback surface")
-        materials = {mount["material"] for mount in feedback["mounts"]}
-        require({"RearBrakeLens", "InsetCyanLens"}.issubset(materials), "Missing brake or neon mount")
+        require_mounted_materials(feedback["mounts"], expected_materials[design_id], design_id, level)
         for mount in feedback["mounts"]:
             require(mount["vertex_count"] >= 3 and abs(mount["skin_offset_m"] - 0.002) < 0.000001,
                     "Missing mounted geometry or unexpected surface offset")
@@ -138,6 +185,8 @@ def verify(proof: Path, source_sha: str) -> dict:
             sheet.save(overview / f"feedback_lod{level}_{view}_pairs.jpg", quality=92)
     return {"result": "PASS", "product_source_commit": source_sha,
             "feedback_rasters": 168, "pairs": 84, "rear_visibility_pairs": 42,
+            "authored_feedback_materials": {design_id: sorted(names)
+                                           for design_id, names in expected_materials.items()},
             "scope": "Actual rendered red response inside the union of projected rear brake triangles, including indexed surfaces; side pairs and attachment quality require image review. No hardware or FPS claim.",
             "measurements": measured}
 
@@ -146,10 +195,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--proof-dir", required=True, type=Path)
     parser.add_argument("--source-sha", required=True)
+    parser.add_argument("--source-root", type=Path,
+                        help="Exact product sources; defaults to this script's repository root")
     args = parser.parse_args()
     output = args.proof_dir / "feedback-validation.json"
     try:
-        result = verify(args.proof_dir, args.source_sha)
+        result = verify(args.proof_dir, args.source_sha, args.source_root)
     except Exception as error:
         output.write_text(json.dumps({"result": "FAIL", "product_source_commit": args.source_sha,
                                       "error": str(error)}, indent=2) + "\n")

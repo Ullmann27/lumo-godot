@@ -37,6 +37,8 @@ const MESHY_SHELL_DIRECTORY := "res://assets/kart/production/meshy/"
 const MESHY_LOD_DIRECTORY: String = "res://assets/kart/production/meshy_lods/"
 const MESHY_LOD_TRIANGLE_BUDGETS: Array[int] = [0, 14000, 12500]
 const FEEDBACK_SURFACE_MATERIALS: Array[String] = ["RearBrakeLens", "InsetCyanLens"]
+const FEEDBACK_BRAKE_LENS: Color = Color("520c0c")
+const FEEDBACK_BRAKE_EMISSION: Color = Color("ff0804")
 const MESHY_CLOSE_MARGIN := Vector3(0.96, 0.96, 0.96)
 const MESHY_MATERIAL = preload("res://scripts/games/kart_meshy_material.gd")
 const MESHY_FEEDBACK = preload("res://scripts/games/kart_meshy_feedback.gd")
@@ -302,6 +304,12 @@ func _install_feedback_surfaces(
 	# Geometry and original source materials may be shared. The existing
 	# appearance owner keeps brake and selected neon state private to this kart.
 	_apply_appearance(feedback, look, stock)
+	if _brake_finish == null:
+		return false
+	# Keep the off-state red channel below clipping and the active lamp red.
+	# This material belongs to this kart; imported sources and geometry stay intact.
+	_brake_finish.albedo_color = FEEDBACK_BRAKE_LENS
+	_brake_finish.emission = FEEDBACK_BRAKE_EMISSION
 	return true
 
 
