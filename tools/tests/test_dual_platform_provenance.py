@@ -9,6 +9,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import urllib.request
+import zipfile
 
 
 MODULE = Path(__file__).resolve().parents[1] / "verify_dual_platform_provenance.py"
@@ -236,6 +238,93 @@ class DualPlatformGateTests(unittest.TestCase):
                         "commit", "-qm", "Pointer only"], check=True)
         with self.assertRaises(gate.GateError):
             gate.collect_source(root, self.policy)
+
+    def original_archive(self, provider: str, prefix: str = "") -> tuple[Path, Path]:
+        root = self.root / provider
+        record_path = root / "provenance.json"
+        record_path.write_text(json.dumps(self.records[provider], indent=2))
+        archive = self.root / (provider + "-original.zip")
+        with zipfile.ZipFile(archive, "w") as output:
+            for path in sorted(root.iterdir()):
+                if path.is_file():
+                    output.write(path, prefix + path.name)
+        return archive, record_path
+
+    def test_original_provider_zip_binds_record_logs_and_payload(self) -> None:
+        archive, record_path = self.original_archive("github")
+        gate.verify_archive_binding(archive, record_path, self.records["github"], "provenance.json")
+        for filename in ("provenance.json", "source-files.json", "full.log", "game.pck"):
+            path = record_path.parent / filename
+            original = path.read_bytes()
+            path.write_bytes(original.replace(original[:1], b"x", 1))
+            with self.subTest(filename=filename), self.assertRaises(gate.GateError):
+                gate.verify_archive_binding(archive, record_path, self.records["github"], "provenance.json")
+            path.write_bytes(original)
+
+    def test_live_artifact_metadata_must_match_run_and_digest(self) -> None:
+        gh_zip, gh_record = self.original_archive("github")
+        gl_zip, gl_record = self.original_archive("gitlab", "dual-proof/")
+        self.records["gitlab"]["environment"]["job_id"] = "333"
+        gl_zip, gl_record = self.original_archive("gitlab", "dual-proof/")
+        receipts = {"gitlab_jobs": [{"id": 333, "name": "native:acceptance-proof", "pipeline": {"id": 22}, "commit": {"id": "1" * 40}}]}
+        metadata = {"artifacts": [{"id": 444, "name": "dual-platform-proof", "expired": False,
+                                   "workflow_run": {"id": 11, "head_sha": "1" * 40},
+                                   "digest": "sha256:" + gate.file_sha256(gh_zip)}]}
+        def fetch(url: str, provider: str) -> dict:
+            return copy.deepcopy(metadata)
+        def download(url: str, provider: str, target: Path) -> None:
+            target.write_bytes((gh_zip if provider == "github" else gl_zip).read_bytes())
+        gate.verify_provider_artifacts(self.records["github"], self.records["gitlab"], self.policy, gh_record, gl_record, receipts, fetch, download)
+        metadata["artifacts"][0]["workflow_run"]["id"] = 99
+        with self.assertRaises(gate.GateError):
+            gate.verify_provider_artifacts(self.records["github"], self.records["gitlab"], self.policy, gh_record, gl_record, receipts, fetch, download)
+        metadata["artifacts"][0]["workflow_run"]["id"] = 11
+        metadata["artifacts"][0]["digest"] = "sha256:" + "0" * 64
+        with self.assertRaises(gate.GateError):
+            gate.verify_provider_artifacts(self.records["github"], self.records["gitlab"], self.policy, gh_record, gl_record, receipts, fetch, download)
+
+    def test_reported_inventory_must_match_canonical_remote_git_tree(self) -> None:
+        def fetch(url: str, provider: str) -> dict:
+            if "/commits/" in url:
+                return {"sha": "1" * 40, "tree": {"sha": "2" * 40}}
+            return {"sha": "2" * 40, "truncated": False, "tree": [{"path": entry["path"], "mode": entry["mode"], "sha": entry["git_blob"], "type": "blob"} for entry in self.inventory]}
+        gate.verify_source_tree(self.records["github"], self.root / "github", self.policy, fetch)
+        self.inventory[0]["git_blob"] = "f" * 40
+        with self.assertRaises(gate.GateError):
+            gate.verify_source_tree(self.records["github"], self.root / "github", self.policy, fetch)
+
+    def test_artifact_redirect_drops_cross_host_tokens(self) -> None:
+        request = urllib.request.Request("https://api.github.com/start", headers={"Authorization": "fixture", "Private-token": "fixture", "Job-token": "fixture"})
+        redirect = gate.SafeRedirect().redirect_request(request, None, 302, "Moved", {}, "https://example.test/proof.zip")
+        self.assertIsNotNone(redirect)
+        self.assertFalse(any(name.lower() in {"authorization", "private-token", "job-token"} for name in redirect.headers))
+        with self.assertRaises(gate.GateError):
+            gate.SafeRedirect().redirect_request(request, None, 302, "Moved", {}, "http://example.test/proof.zip")
+
+    def test_final_signing_keeps_owner_key_on_one_provider(self) -> None:
+        self.policy["required_artifact_kinds"] = ["apk-unsigned"]
+        self.policy["expected_signing_certificate_sha256"] = "c" * 64
+        self.policy["final_signed_apk_required"] = True
+        unsigned = self.root / "github/game-unsigned.apk"
+        signed = self.root / "final.apk"
+        with zipfile.ZipFile(unsigned, "w") as output:
+            output.writestr("AndroidManifest.xml", b"manifest fixture")
+            output.writestr("classes.dex", b"actual application fixture")
+        with zipfile.ZipFile(signed, "w") as output:
+            output.writestr("AndroidManifest.xml", b"manifest fixture")
+            output.writestr("classes.dex", b"actual application fixture")
+            output.writestr("META-INF/CERT.RSA", b"signature fixture")
+        self.records["github"]["artifacts"] = [{"kind": "apk-unsigned", "path": unsigned.name, "bytes": unsigned.stat().st_size,
+                                                "sha256": gate.file_sha256(unsigned), "source_commit": "1" * 40}]
+        roots = {"github": self.root / "github", "gitlab": self.root / "gitlab"}
+        result = gate.verify_final_apk(signed, self.records, roots, self.policy, lambda path, expected: expected)
+        self.assertEqual(result["signing_certificate_sha256"], "c" * 64)
+        with self.assertRaises(gate.GateError):
+            gate.verify_final_apk(None, self.records, roots, self.policy)
+        with zipfile.ZipFile(signed, "a") as output:
+            output.writestr("assets/injected", b"unexpected")
+        with self.assertRaises(gate.GateError):
+            gate.verify_final_apk(signed, self.records, roots, self.policy, lambda path, expected: expected)
 
 
 if __name__ == "__main__":
