@@ -13,6 +13,12 @@ on:
       - 'tools/ci/test_repository_rules.py'
       - 'tools/ci/git_transport.py'
       - 'tools/ci/test_git_transport.py'
+      - 'tools/ci/git_identity_guard.py'
+      - 'tools/ci/local_first_handoff.py'
+      - 'tools/ci/test_local_first_handoff.py'
+      - 'tools/ci/local_first_bridge/**'
+      - 'config/lumo-continuity.json'
+      - 'docs/quality/lumo-defects-*.json'
       - '.gitlab/ci/dual-native.yml'
       - '.github/workflows/dual-platform-acceptance.yml'
       - '.github/workflows/dual-platform-publish.yml'
@@ -34,6 +40,12 @@ on:
       - 'tools/ci/test_repository_rules.py'
       - 'tools/ci/git_transport.py'
       - 'tools/ci/test_git_transport.py'
+      - 'tools/ci/git_identity_guard.py'
+      - 'tools/ci/local_first_handoff.py'
+      - 'tools/ci/test_local_first_handoff.py'
+      - 'tools/ci/local_first_bridge/**'
+      - 'config/lumo-continuity.json'
+      - 'docs/quality/lumo-defects-*.json'
       - '.gitlab/ci/dual-native.yml'
       - '.github/workflows/dual-platform-acceptance.yml'
       - '.github/workflows/dual-platform-publish.yml'
@@ -67,5 +79,7 @@ jobs:
           python3 -m unittest discover -s tools/cloud -p test_candidate.py -v
           python3 -m unittest discover -s tools/ci -p test_repository_rules.py -v
           python3 -m unittest discover -s tools/ci -p test_git_transport.py -v
+          python3 -m unittest discover -s tools/ci -p test_local_first_handoff.py -v
+          python3 -m unittest discover -s tools/ci/local_first_bridge -p test_git_bridge.py -v
       - name: State scope explicitly
         run: echo 'Contract tests are not native Godot, Android, or dual-platform release acceptance.'

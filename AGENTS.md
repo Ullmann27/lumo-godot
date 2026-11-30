@@ -1,5 +1,33 @@
 # Repository instructions
 
+## Continuity und Local-First: verbindliche Fortsetzung
+
+Vor Änderungen `docs/CONTINUITY_ZERO_STAND.md`, `config/lumo-continuity.json` und
+`docs/quality/lumo-defects-20261130.json` lesen. Ihre Commit- und Testergebnisse
+sind datierte Kontrollpunkte; aktuelle Remote-Identitäten vor Integration erneut
+lesen. Ein installierbarer Zwischenkandidat schließt den Auftrag nicht ab.
+
+Den vorhandenen lokalen Produktionsweg und laufende gültige Builds erhalten.
+GitHub bleibt die veröffentlichte Quellautorität. Regulärer Git-Transport mit
+`tools/ci/git_transport.py --local-repository ...` kann lokalen Checkout und
+beide Remote-Commits vergleichen. Der Host `Ullmann27/lumo-lernen` gehört zu
+GitLab-Projekt 88341389, die native Laufzeit zu 88341388 beziehungsweise 89650561.
+Keine dateiweise API-Kopie als identischen Originalcommit ausweisen.
+
+Für private Git-Bundles das projektgebundene `tools/ci/local_first_handoff.py`
+verwenden; der unveränderte beigefügte Fallback liegt unter
+`tools/ci/local_first_bridge/`. Shallow-Historie bleibt ein Backupblocker.
+Git-Bundles schließen LFS-Inhalte, unversionierte Ressourcen, Toolchains und
+Signaturmaterial nicht automatisch ein. Keine Löschfreigabe aus einem Bundle
+ableiten. Vollständige Blobdaten statt gekürzter Werkzeugausgaben bearbeiten.
+
+KI-Aufträge erhalten ID, Projekt, Ausgangscommit, erlaubte Pfade, Abhängigkeiten,
+eigenen Zweig, Pflichtprüfungen und überprüfbaren Rückgabestand. Schwere Engine-,
+Blender- und Gradle-Prozesse anhand tatsächlicher Ressourcen koordinieren.
+APK-PCK-Hash und Signatur am fertigen Artefakt prüfen. Keine kostenpflichtigen
+Dienste, neuen Produktionsschlüssel oder vorzeitigen Nullstand-Freigaben.
+Bestehende strengere Produkt- und Veröffentlichungsschranken gelten unverändert.
+
 ## Verbindlicher Entwicklungs- und Prüfstandard
 
 GitHub `Ullmann27/lumo-godot` führt die Entwicklung. GitLab ist eine zusätzliche unabhängige Prüf- und Build-Umgebung. Die dort entdeckten bestätigten Produktkorrekturen werden geprüft nach GitHub zurückgeführt; GitLab ersetzt den GitHub-Quellstand nicht.

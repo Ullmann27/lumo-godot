@@ -10,6 +10,9 @@
 | Vollständiger Pflichtumfang | `ci/dual-platform-policy.json`, `ci/dual_native/plan.json` |
 | Plattformübergreifender Ablauf | [CLOUD_DEVELOPMENT_AND_APK.md](docs/CLOUD_DEVELOPMENT_AND_APK.md) |
 | Quellen- und Freigabevertrag | [DUAL_PLATFORM_STANDARD.md](docs/DUAL_PLATFORM_STANDARD.md) |
+| Fortsetzung, lokale Produktion und KI-Übergabe | [CONTINUITY_ZERO_STAND.md](docs/CONTINUITY_ZERO_STAND.md) |
+| Quell- und Artefaktkontrollpunkte | [lumo-continuity.json](config/lumo-continuity.json) |
+| Offene Produktfehler und Nachweisblockaden | [Mängelregister](docs/quality/lumo-defects-20261130.json) |
 | Historische Konsolidierung und belegte Grenzen | [REPOSITORY_CONSOLIDATION_20261130.md](docs/REPOSITORY_CONSOLIDATION_20261130.md) |
 
 ## Ein Produktionssystem mit mehreren Ausführungsorten

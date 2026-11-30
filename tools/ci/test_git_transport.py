@@ -2,6 +2,11 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
+import contextlib
+import io
+import json
+import os
 
 import git_transport as transport
 
@@ -87,6 +92,91 @@ class RealGitTransportTests(unittest.TestCase):
         for value in ("main", "other/project", "integration/lumo-x:refs/heads/main", "integration/lumo-x..y"):
             with self.subTest(value=value), self.assertRaises(transport.TransportError):
                 transport.branch_ref(value)
+
+    def test_host_target_has_its_own_canonical_source(self):
+        self.assertEqual(transport.CANONICAL_SOURCES['88341389'],
+                         'https://github.com/Ullmann27/lumo-lernen.git')
+        self.assertEqual(transport.CANONICAL_SOURCES['88341388'], transport.SOURCE)
+
+    def test_local_identity_rejects_dirty_and_stale_sources(self):
+        current = self.commit()
+        self.assertEqual(transport.local_identity(self.source, current)['commit'], current)
+        with self.assertRaises(transport.TransportError):
+            transport.local_identity(self.source, self.initial)
+        (self.source/'project.godot').write_text('unsaved=1\n')
+        with self.assertRaises(transport.TransportError):
+            transport.local_identity(self.source, current)
+
+    def test_local_identity_rejects_hidden_index_flags(self):
+        current = self.commit()
+        self.git(self.source, 'update-index', '--assume-unchanged', 'project.godot')
+        with self.assertRaisesRegex(transport.TransportError, 'hidden'):
+            transport.local_identity(self.source, current)
+
+    def test_local_identity_rejects_real_replace_ref_with_changed_tree(self):
+        current = self.commit()
+        original_tree = self.git(self.source, 'rev-parse', current + '^{tree}')
+        replacement = self.commit('replacement=1\n')
+        replacement_tree = self.git(self.source, 'rev-parse', replacement + '^{tree}')
+        self.assertNotEqual(original_tree, replacement_tree)
+        self.git(self.source, 'replace', current, replacement)
+        self.git(self.source, 'reset', '--hard', current)
+        self.assertEqual(self.git(self.source, 'status', '--porcelain'), '')
+        self.assertEqual(self.git(self.source, 'rev-parse', 'HEAD'), current)
+        with self.assertRaisesRegex(transport.TransportError, 'refs/replace'):
+            transport.local_identity(self.source, current)
+
+    def test_local_identity_rejects_actual_graft_file(self):
+        current = self.commit()
+        (self.source/'.git/info/grafts').write_text(current + '\n')
+        with self.assertRaisesRegex(transport.TransportError, 'info/grafts'):
+            transport.local_identity(self.source, current)
+
+    def test_identity_overrides_are_rejected_without_exposing_values(self):
+        current = self.commit()
+        for name in sorted(transport.identity_guard.IDENTITY_ENVIRONMENT):
+            with self.subTest(name=name), patch.dict(os.environ, {name: 'private-value-not-to-be-printed'}):
+                with self.assertRaises(transport.TransportError) as error:
+                    transport.local_identity(self.source, current)
+                self.assertIn(name, str(error.exception))
+                self.assertNotIn('private-value-not-to-be-printed', str(error.exception))
+
+    def test_authentication_environment_is_preserved(self):
+        current = self.commit()
+        env = {'GIT_ASKPASS': '/unused/auth/helper', 'SSH_AUTH_SOCK': '/unused/auth/socket',
+               'GIT_CONFIG_COUNT': '1', 'GIT_CONFIG_KEY_0': 'http.extraHeader',
+               'GIT_CONFIG_VALUE_0': 'Authorization: fixture-only'}
+        with patch.dict(os.environ, env):
+            self.assertEqual(transport.local_identity(self.source, current)['commit'], current)
+            self.assertEqual(os.environ['GIT_CONFIG_VALUE_0'], 'Authorization: fixture-only')
+
+    def test_injected_repository_config_is_rejected(self):
+        current = self.commit()
+        env = {'GIT_CONFIG_COUNT': '1', 'GIT_CONFIG_KEY_0': 'core.worktree',
+               'GIT_CONFIG_VALUE_0': str(self.source)}
+        with patch.dict(os.environ, env), self.assertRaisesRegex(transport.TransportError, 'GIT_CONFIG_KEY_0'):
+            transport.local_identity(self.source, current)
+        with patch.dict(os.environ, {'GIT_CONFIG_PARAMETERS': "'core.worktree=private-path'"}), \
+             self.assertRaisesRegex(transport.TransportError, 'GIT_CONFIG_PARAMETERS'):
+            transport.local_identity(self.source, current)
+
+    def test_actual_three_way_cli_receipt_and_unchanged_main(self):
+        current = self.commit()
+        directory = self.root/'three-way'
+        arguments = ['git_transport.py', '--project-id', '88341389', '--branch', self.branch,
+                     '--source-commit', current, '--local-repository', str(self.source),
+                     '--backup-directory', str(directory), '--apply']
+        stdout = io.StringIO()
+        with patch.dict(transport.TARGETS, {'88341389': str(self.target)}), \
+             patch.dict(transport.CANONICAL_SOURCES, {'88341389': str(self.source)}), \
+             patch('sys.argv', arguments), contextlib.redirect_stdout(stdout):
+            self.assertEqual(transport.main(), 0)
+        result = json.loads(stdout.getvalue())
+        self.assertTrue(result['local_remote_parity']['same_commit_and_git_tree'])
+        self.assertEqual(result['local_remote_parity']['local']['commit'], current)
+        self.assertFalse(result['local_remote_parity']['resource_acceptance'])
+        self.assertTrue((directory/'local-remote-parity.json').is_file())
+        self.assertEqual(self.git(self.target, 'rev-parse', 'main'), self.initial)
 
 
 if __name__ == "__main__":
