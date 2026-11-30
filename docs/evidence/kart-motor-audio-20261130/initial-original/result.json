@@ -1,0 +1,26 @@
+{
+  "source_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "source_tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+  "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+  "probe_sha256": "5fb5e19082251fdfd04250c9ee047a1747b166fba64653e7d2341dafb8b9bb10",
+  "return_code": 1,
+  "timed_out": false,
+  "passed": false,
+  "elapsed_seconds": 15.338128566741943,
+  "children_maximum_resident_set_kib": 1794076,
+  "command": [
+    "/workspace/scratch/a419059a55eb/native-tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--single-threaded-scene",
+    "--audio-driver",
+    "Dummy",
+    "--max-fps",
+    "60",
+    "--main-pack",
+    "/workspace/scratch/a419059a55eb/native-candidate-bd7f66/lumo3d.pck",
+    "--script",
+    "/workspace/scratch/a419059a55eb/recovery-proofs/packed-motor-audio-bd7f66/kart_motor_audio_regression.gd"
+  ],
+  "log_sha256": "08d4ed062102818b4c0485e0ee55b36eb43b44f7611d71408f0d224ae07c1750",
+  "scope": "Actual packed race AudioServer test with Dummy driver and original unchanged test; no visual, Android-device or full-provider acceptance"
+}

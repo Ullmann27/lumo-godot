@@ -1,0 +1,21 @@
+{
+  "schema": "game.packed-motor-probe/v1",
+  "case": "red",
+  "source_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "source_tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+  "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+  "pck_bytes": 479104212,
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "original_probe_sha256": "5fb5e19082251fdfd04250c9ee047a1747b166fba64653e7d2341dafb8b9bb10",
+  "probe_sha256": "86ba051af37d612c9eacc009a63213e458ccca6b9bde96a23f4fd79fb373603c",
+  "memory_available_before_bytes": 1415540736,
+  "required_memory_available_bytes": 2147483648,
+  "fresh_working_directory": true,
+  "fresh_profile_directory": true,
+  "source_or_gain_modified": false,
+  "scope": "Original immutable bd7 PCK, external regression probe only; no Android, visual or full-provider acceptance",
+  "release_accepted": false,
+  "executed": false,
+  "status": "blocked_resources",
+  "expectation_met": false
+}

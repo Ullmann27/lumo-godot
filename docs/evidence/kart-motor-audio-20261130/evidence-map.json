@@ -1,0 +1,154 @@
+{
+  "preserved_runtime_artifacts": [
+    {
+      "case": "red",
+      "original": "motor.log",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/red/motor.log"
+    },
+    {
+      "case": "red",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_holographic_records.cfg",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/red/profile/kart_holographic_records.cfg"
+    },
+    {
+      "case": "red",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_motor_capture.wav",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/red/kart_motor_capture.wav.gz",
+      "compression": "gzip, lossless, mtime0"
+    },
+    {
+      "case": "red",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_preferences.cfg",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/red/profile/kart_preferences.cfg"
+    },
+    {
+      "case": "red",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_sonnenhafen_session.cfg",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/red/profile/kart_sonnenhafen_session.cfg"
+    },
+    {
+      "case": "red",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_workshop_standalone.cfg",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/red/profile/kart_workshop_standalone.cfg"
+    },
+    {
+      "case": "red",
+      "original": "profile/godot/app_userdata/Lumo 3D/logs/godot.log",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/red/motor.log",
+      "note": "Exact duplicate engine log bytes; preserved once"
+    },
+    {
+      "case": "green",
+      "original": "motor.log",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/green/motor.log"
+    },
+    {
+      "case": "green",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_holographic_records.cfg",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/green/profile/kart_holographic_records.cfg"
+    },
+    {
+      "case": "green",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_motor_capture.wav",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/green/kart_motor_capture.wav.gz",
+      "compression": "gzip, lossless, mtime0"
+    },
+    {
+      "case": "green",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_preferences.cfg",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/green/profile/kart_preferences.cfg"
+    },
+    {
+      "case": "green",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_sonnenhafen_session.cfg",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/green/profile/kart_sonnenhafen_session.cfg"
+    },
+    {
+      "case": "green",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_workshop_standalone.cfg",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/green/profile/kart_workshop_standalone.cfg"
+    },
+    {
+      "case": "green",
+      "original": "profile/godot/app_userdata/Lumo 3D/logs/godot.log",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/green/motor.log",
+      "note": "Exact duplicate engine log bytes; preserved once"
+    },
+    {
+      "case": "negative",
+      "original": "motor.log",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/negative/motor.log"
+    },
+    {
+      "case": "negative",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_holographic_records.cfg",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/negative/profile/kart_holographic_records.cfg"
+    },
+    {
+      "case": "negative",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_motor_capture.wav",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/negative/kart_motor_capture.wav.gz",
+      "compression": "gzip, lossless, mtime0"
+    },
+    {
+      "case": "negative",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_preferences.cfg",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/negative/profile/kart_preferences.cfg"
+    },
+    {
+      "case": "negative",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_sonnenhafen_session.cfg",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/negative/profile/kart_sonnenhafen_session.cfg"
+    },
+    {
+      "case": "negative",
+      "original": "profile/godot/app_userdata/Lumo 3D/kart_workshop_standalone.cfg",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/negative/profile/kart_workshop_standalone.cfg"
+    },
+    {
+      "case": "negative",
+      "original": "profile/godot/app_userdata/Lumo 3D/logs/godot.log",
+      "preserved": "docs/evidence/kart-motor-audio-20261130/negative/motor.log",
+      "note": "Exact duplicate engine log bytes; preserved once"
+    }
+  ],
+  "wav_archives": [
+    {
+      "path": "docs/evidence/kart-motor-audio-20261130/red/kart_motor_capture.wav.gz",
+      "local_file": "/run/lumo-motor-audio-red-green-bd7f66-20261130/red-kart_motor_capture.wav.gz",
+      "bytes": 204412,
+      "sha256": "b5770d309a18a60008b03811fcf353b3a0daa1f78741d1db31f6fbf3e57415a7",
+      "git_blob": "3d8f012ddc9d57f8cc25759d90e38180166dce77",
+      "uncompressed_bytes": 635084,
+      "uncompressed_sha256": "1af26d83d712cbfc5470fac9ac1ee918e8c7ccae42c9ed630ca5c0f3529d72ca"
+    },
+    {
+      "path": "docs/evidence/kart-motor-audio-20261130/green/kart_motor_capture.wav.gz",
+      "local_file": "/run/lumo-motor-audio-red-green-bd7f66-20261130/green-kart_motor_capture.wav.gz",
+      "bytes": 217751,
+      "sha256": "86b2e66784a44d3435b93155a0a0230f4e22e6379bccb8e6a1cdb9c4c60524dc",
+      "git_blob": "281e89c9300da6e03c8260400515fb8354f2d09a",
+      "uncompressed_bytes": 635084,
+      "uncompressed_sha256": "11610a4243aef548612456f1952fd29332943f18be7f49d7ca632bc521ca09fe"
+    },
+    {
+      "path": "docs/evidence/kart-motor-audio-20261130/negative/kart_motor_capture.wav.gz",
+      "local_file": "/run/lumo-motor-audio-red-green-bd7f66-20261130/negative-kart_motor_capture.wav.gz",
+      "bytes": 201992,
+      "sha256": "bc0472add95567424f0de8c5d5db38681209a3450939f575d99128f1c2fc8947",
+      "git_blob": "db5638b0d9f8812f74492fb71520b7472efad78a",
+      "uncompressed_bytes": 635084,
+      "uncompressed_sha256": "73294d1f93017f276184fccd1ab2936f165001c613fdc45133707605f1ad50ce"
+    },
+    {
+      "path": "docs/evidence/kart-motor-audio-20261130/initial-original/kart_motor_capture.wav.gz",
+      "local_file": "/run/lumo-motor-audio-red-green-bd7f66-20261130/initial-original-kart_motor_capture.wav.gz",
+      "bytes": 204720,
+      "sha256": "d9814e478c6aeb24d908f84d42aaa48d3cd1e9d7a840071cb2a4a81607a1ca26",
+      "git_blob": "fe9fa5269482eef9eb57a2d180070e23e4c8c9c9",
+      "uncompressed_bytes": 635084,
+      "uncompressed_sha256": "b59b93c176fd6cdd36af4ec4b46dd248df64d498355bc8310b89d5ef02a91bcc"
+    }
+  ],
+  "scope": "Original product PCK remains bd7; the external test script is varied exactly as recorded"
+}
