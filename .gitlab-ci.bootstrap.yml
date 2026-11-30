@@ -1,0 +1,24 @@
+workflow:
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "api" || $CI_PIPELINE_SOURCE == "web"
+  - when: never
+stages:
+- verify
+- native
+include:
+- local: /.gitlab/ci/dual-platform-provenance.yml
+- local: /.gitlab/ci/native-common.yml
+native:port-contracts:
+  extends: .native_contracts
+native:github-source-fleet-bootstrap:
+  extends: .native_base
+  timeout: 45m
+  variables:
+    NATIVE_JOB: lumo-nextgen-fleet-review
+    LUMO_SOURCE_PROVIDER: github_public_bootstrap
+    GIT_DEPTH: '1'
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false

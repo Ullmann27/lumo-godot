@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "gitlab_project_id": 88341388,
+  "gitlab_project_path": "continuum-devicce-ai-group1/lumo-godot",
+  "gitlab_source_commit": "de96b9c41b0110db76a7d1fb31acf72bd2df4a0a",
+  "github_base_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+  "scope": "original_GitLab_file_bytes_before_current_source_guard",
+  "files": {
+    "ci/native/README.md": {
+      "git_blob": "ef68d94cbd9dbbb0c3dbccb89e4d3f4cc7711905",
+      "sha256": "eaab786b86b5a2dc480b5194aef6f5b90878e303eb1c40f9f3211ef3535e47fc",
+      "bytes": 11061,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/bootstrap.sh": {
+      "git_blob": "f98aefc50eab43e35edd7427defe1632bd5d6b85",
+      "sha256": "89c3f4bde9d937fd55c7a9a9c8ceceda004c8b7e532dd859c325720121cd77eb",
+      "bytes": 2379,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/jobs.json": {
+      "git_blob": "fb9ad222de14646ec9a2f06504d5c6a56587b424",
+      "sha256": "f93169f207a5078df5d79e647f7dea4b8e389b185a35d0ceb94176e79ec7823b",
+      "bytes": 98403,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/run_native.py": {
+      "git_blob": "667d82a4df3ec310ae68ab6ccdf30935fcce3f93",
+      "sha256": "e6eed9dbcfd7fa9603bb3503d73f43635e018f284c88b2c5e64d510fae964351",
+      "bytes": 28808,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/test_native_port.py": {
+      "git_blob": "c4a3ddde201d026ed00c21fd23c0aa1231bf2900",
+      "sha256": "386c37dbbe1332a899391c1764caa4e544eb083c9091d498bfa1634b9fbbf46d",
+      "bytes": 18011,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/kart-audio-refresh.yml.txt": {
+      "git_blob": "d317d3ec2f0e532120d2e1d5d4c5a30e41aed381",
+      "sha256": "97f9a82291809d352578d07076c2e02cb5c1115b1f206bb9f1d93158613c9a62",
+      "bytes": 2089,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/kart-rival-feedback.yml.txt": {
+      "git_blob": "6c83d91ca091b2fe453ab97a6bc3667b828ec8fe",
+      "sha256": "8bc7c22c89103f4f3530fdac976e1b2482f557195eb5f46869c14ab9c47d5be2",
+      "bytes": 5276,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/kart-stage2-regression.yml.txt": {
+      "git_blob": "5145a84d3aacc67dff6623cfec4c79e226083480",
+      "sha256": "d94f4aa603ba5578970330486e5fe1437215f60f32461551f2e2924e4b9f737d",
+      "bytes": 33822,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    ".gitlab/ci/native-common.yml": {
+      "git_blob": "9155392987087d99b48626571ea493c5a1c057d5",
+      "sha256": "5a5dd81c98e347794bce6901436b4600e102547d871fb28d7bab5a0e3816be68",
+      "bytes": 1299,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    ".gitlab-ci.yml": {
+      "git_blob": "f89cb50a81924ea442121d6e97e8e222f410ef39",
+      "sha256": "9bfa6983e569d25b83d35c8a49eed1bea38502c44b62137f20eb7ac1bbdcd0d2",
+      "bytes": 48,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    ".gitlab/ci/native-full.yml": {
+      "git_blob": "efdef528035b5abc6521d79da04db334eb528781",
+      "sha256": "de15cea87ef702c4e9fb96d838a8e52f1196e3963a5acb450980a3ca1dff00d2",
+      "bytes": 6213,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/kart-vehicle-regression.yml.txt": {
+      "git_blob": "56e3203767dffd8f7edef6c3e906434200e089ad",
+      "sha256": "11fa7cd620bc6ff78453d15c3c24b1ed97ee383d4de7e4a202edaf4ae03aba0f",
+      "bytes": 5797,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/kart-video-visual-grade.yml.txt": {
+      "git_blob": "8eecd466fe35109c09eda306d5cbadbaa9fe6042",
+      "sha256": "e06dba194829b9f1f16e15a325f0eadbe06964d36dd7e3cc671cb94625d52e48",
+      "bytes": 5171,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-argon-coordinate-audit.yml.txt": {
+      "git_blob": "af942cdfeff572dcf573d43b9dd2c225aa9981fc",
+      "sha256": "cc6e907a1be41d6c3fd677eddb7669e5aed9db5713b592488cf8977c4a2aa1b8",
+      "bytes": 3515,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-asphalt-visual-qa.yml.txt": {
+      "git_blob": "964614aaea4c23a8660b81e134a162b89a70ef27",
+      "sha256": "4d9fcb49ce2e06678ecd5f608adde4a6256afc12a70e2079cd353f2e3270e33c",
+      "bytes": 5514,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-cinema-rock.yml.txt": {
+      "git_blob": "4c6062f6639909f7b50a0180f16e41c7da3e3d3d",
+      "sha256": "1bf1398540c85e21c5868a2fbd8bf22f95a6a0d0264efd0a58d6a831739ac687",
+      "bytes": 3312,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-darkride-lap-event.yml.txt": {
+      "git_blob": "2a13c4546ab6d80c2e9fc42b1f29b25df0341b5e",
+      "sha256": "caadf8daecb034689b90ad31de3b385dd278b68eab619c7647d94b6b038e167d",
+      "bytes": 3621,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-dynamic-coastal-foam.yml.txt": {
+      "git_blob": "35e2666c1609a22a101bf12e8764f8880198d96f",
+      "sha256": "9406164c48ea3444895452d4c69756e42723e897fc8789ff678a31091e8b7457",
+      "bytes": 2830,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-kart-bauwelt-integration.yml.txt": {
+      "git_blob": "7d25420ba2774cd80ae777053207f051cfcd5786",
+      "sha256": "0af8d072df7388f13706cb0db6a41d39adceb66a4b992e819e959eda9a861b2b",
+      "bytes": 4328,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-meshy-gate.yml.txt": {
+      "git_blob": "6d2484fa71a732c186a27cbd7b88b4ba35e442bd",
+      "sha256": "c13c256c390916dba188d7ee7aa1f4cc270cb002cf2fdea8dc9b2bfa681ba3ff",
+      "bytes": 5150,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-meshy-runtime-qa.yml.txt": {
+      "git_blob": "eeeb7129bdeb2925ca88024680fb56ef903bff40",
+      "sha256": "1b67b65efd5190002f87dab445da7b42fa8476a42a05fa9b5d896ad948ae57e5",
+      "bytes": 15003,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-native-lifecycle-bauwelt-proof.yml.txt": {
+      "git_blob": "0b829b112dd753d556aeadccbc487743010446e2",
+      "sha256": "534092d6b132547a56d4fd5f0b2bcaf97f66989083464c8c0089fdaf926c39b2",
+      "bytes": 4324,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-nextgen-design-smoke.yml.txt": {
+      "git_blob": "f394ff218202c65ba774f10b6f9a69b028f98187",
+      "sha256": "f3c8b9583ffcce7c02b79854474941eea12ab0048b43dc00c2a1f1afa7d39f63",
+      "bytes": 5163,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-nextgen-fleet-review.yml.txt": {
+      "git_blob": "1a1d914ba832a8c6aacfb17eb0f3080308ce166a",
+      "sha256": "bd218c091ac42099f5293f93efd76053edef41edfdcc5b340d3e24bac9173fc3",
+      "bytes": 22377,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-premium-rail-qa.yml.txt": {
+      "git_blob": "5a863d560f23e60f53674f0eb966a4ed84983701",
+      "sha256": "90498afd74f46aa406e4d3ec43aac205f2210729a6a69cf46707058ff56b7d65",
+      "bytes": 3531,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-resonance-racing.yml.txt": {
+      "git_blob": "ed6c18e6c81ca5e166d4d568d6ea3389be178b30",
+      "sha256": "7980d1c7cef6c344ae3b75448d18046af24220458eaa203365612f219fba0975",
+      "bytes": 3702,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-road-kd-perf.yml.txt": {
+      "git_blob": "a298bf3427546062ef7ffe75e3525108f12def7c",
+      "sha256": "2e51b79bd7865471ea7ddc72e515a41a2d4f0a8f34cf0a3f9484088bd873702f",
+      "bytes": 2690,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-sonnenhafen-2003-aerial-qa.yml.txt": {
+      "git_blob": "123c53a9c2d0b7f4c7a649566e3a3d678f640036",
+      "sha256": "8948548b819f96c3adb369c4387b6d709cda31c2721d9e28684d4fac58338f68",
+      "bytes": 3504,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-sonnenhafen-darkride.yml.txt": {
+      "git_blob": "af1fd409651388744bafa1314236ad8033be0aba",
+      "sha256": "24324b9160cebb8f15cd64560c977c5ffe2256fe8d51b38844d053c4824fce38",
+      "bytes": 5578,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-sonnenhafen-hero-coast.yml.txt": {
+      "git_blob": "7cea50281e8181ce93ca6975722df3da6b0f47c5",
+      "sha256": "131354b82d547b367cdf8cedade1d35c9d5c421e8ed079eb897fe7b1f510c4c8",
+      "bytes": 7381,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-sonnenhafen-hero-flight.yml.txt": {
+      "git_blob": "318d268c1f89c625caed2a52887448372771dfc4",
+      "sha256": "607541bd967f0549be78d1ff18066c5b10a6a7cf22013cc7ad8903bb990d7883",
+      "bytes": 3384,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-sonnenhafen-lookouts.yml.txt": {
+      "git_blob": "4385538ee4d292901a9561bb22b17f359fff8407",
+      "sha256": "631c1c3729e4a4dc95485b4b6e97a1236ad856792dd9e6744d57dca112b30d2d",
+      "bytes": 2831,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-sonnenhafen-obstruction.yml.txt": {
+      "git_blob": "6da8430d775594ff9f0af3e14bff33a15a766033",
+      "sha256": "cdaca7d7ca9022f006a9402aefe62fd8c3b4f0e24e2fe15d90366337ad616a96",
+      "bytes": 2762,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-sonnenhafen-road-clear-visual.yml.txt": {
+      "git_blob": "b6d2ca572ab02d0c16b4dfb92aa0d532ba34afcf",
+      "sha256": "b26138edee76103a5084f26bfafc37f2539f0f6ef0cf4d7e2ddddfee6d9071cf",
+      "bytes": 6099,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-sonnenhafen-stunt-integration.yml.txt": {
+      "git_blob": "34ecd3503bcca09f3244d8a00cf5057cc24f2b5c",
+      "sha256": "1e2c9b1c38532db95796f9c84afadcdada9a3cb450eead37c40b4ed6276e387a",
+      "bytes": 4132,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-sonnenhafen-viaduct.yml.txt": {
+      "git_blob": "527b94a1140ca1a9de8c2eb17f385a1a1e5b1de1",
+      "sha256": "e1887ee307d3dd1e0c7c6dd6b57dacd57e924aa017f2fce7056e52b014b56102",
+      "bytes": 6777,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    "ci/native/workflows/lumo-sonnenhafen-water-visual.yml.txt": {
+      "git_blob": "2a0fb9f2b02bc7d9af22d1ad79bda1a47379358a",
+      "sha256": "11b2571b62462a179edab462e7ac892653257aedaee8f26d88caf9923e612e03",
+      "bytes": 4877,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    },
+    ".gitlab-ci.bootstrap.yml": {
+      "git_blob": "159d7b7385b5595598834600310117f6b506e1cd",
+      "sha256": "bc1916b5fcd6667c66b6f2dce665955d8c1ec6020dd709de3e84fe2ae7dcdf38",
+      "bytes": 492,
+      "last_commit": "6ec4b10d195ae24ade7314d09132a7a8a8a2e570"
+    }
+  }
+}

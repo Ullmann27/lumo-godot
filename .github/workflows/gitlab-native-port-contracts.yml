@@ -1,0 +1,41 @@
+name: GitLab native port contracts
+
+on:
+  pull_request:
+    paths:
+      - '.gitlab-ci*.yml'
+      - '.gitlab/ci/**'
+      - 'ci/native/**'
+      - 'tools/ci/source_parity.py'
+      - '.github/workflows/gitlab-native-port-contracts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  port-contracts:
+    name: Provider contracts and stale-source rejection
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+      - name: Prepare the preserved contract-test dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/native-port-contracts"
+          "$RUNNER_TEMP/native-port-contracts/bin/python" -m pip install 'PyYAML==6.0.3'
+      - name: Check actual Bash and source-identity fixtures
+        run: >-
+          "$RUNNER_TEMP/native-port-contracts/bin/python"
+          ci/native/test_native_port.py
+          --report native-proof/port-contracts.json
+      - name: Retain contract results without product acceptance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-port-contracts-${{ github.run_id }}
+          path: native-proof/port-contracts.json
+          if-no-files-found: error

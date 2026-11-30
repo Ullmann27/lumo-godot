@@ -1,0 +1,10 @@
+{
+  "scope": "actual_current_workflow_preflight_only",
+  "github_base_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+  "path": ".github/workflows/kart-audio-refresh.yml",
+  "recipe_blob": "d317d3ec2f0e532120d2e1d5d4c5a30e41aed381",
+  "current_blob": "566b82f19552b0eee6be4a74b9a3c8b3f69d33be",
+  "actual_preflight_passed": false,
+  "expected_blocker": "Source workflow changed: .github/workflows/kart-audio-refresh.yml",
+  "product_accepted": false
+}

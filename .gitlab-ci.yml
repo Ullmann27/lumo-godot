@@ -1,0 +1,3 @@
+include:
+  - local: /.gitlab/ci/dual-platform-provenance.yml
+  - local: /.gitlab/ci/native-full.yml
