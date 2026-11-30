@@ -506,7 +506,7 @@ func _measure(game: Variant, delta: float) -> void:
 						"landing_settle": game.landing_settle, "position": current,
 						"previous_position": previous_sample_position}
 				normal_qualified = absf(gameplay_factor - 1.0) < 0.0001 and game.rival_contact_timer <= 0.0 and game.landing_settle <= 0.0 and not game.drifting and maxf(float(game.brake), float(game.control_brake)) < 0.001 \
-					and absf(world.ramp_height(d)) < 0.001
+					and absf(float(world.ramp_height(d))) < 0.001
 			var speed_zone: Dictionary = course.get("speed_zone", {})
 			var in_measuring_interval: bool = not speed_zone.is_empty() and d >= float(speed_zone.full_start) and d <= float(speed_zone.full_end)
 			peak_qualified = factor > 4.999 and _normal_meter.completed_windows > 0 and in_measuring_interval

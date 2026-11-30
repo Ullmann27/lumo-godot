@@ -18,3 +18,11 @@ Runtime validation is pending. The execution environment was replaced while the 
 This checkpoint is not a release or dual-provider acceptance. A fresh import, focused continuation checks and the unchanged full provider gates must run against the new exact source commit. Existing GitHub runner failures remain an infrastructure blocker until a real run executes. Generated image counts and successful image emission do not constitute visual approval.
 
 The merge's new runtime/test/workflow edits are subject to whitespace checks. Original historical logs and patches are retained byte-for-byte, including any pre-existing trailing whitespace in that evidence.
+
+## Frozen concurrent source snapshot
+
+Before publishing the final pin, PR 240 advanced to `8bb33fd06775b6bc00445ed3f3fa9c0c24631140`. The continuation reconciles that exact snapshot while retaining the recovered all-24 brake/material and synchronous race-world retirement fixes. It retains the new forward-only ice-material capture guard, explicit jump/star scene teardown, bounded real-render smoke, reusable metadata refresh helper and corrected historical ice-survey explanation.
+
+All 42 prepared feedback resources were compared in their decompressed form with the 8bb snapshot. Their only difference was the runtime SHA metadata. The retained runtime is `f1b37b83c5d9b028880d65344b98505f89fd33dccf7277b676b145d330ecf61a`; its matching resources and fresh-import input inventory remain exact. A 42-resource explicit previous-digest roundtrip also preserved every decompressed byte outside the intended metadata field without writing production resources.
+
+Before that final snapshot merge, the exact source tree `8795671520dbc2f2ef1006b00b0ae25710870609` completed a clean Godot 4.6.3 import, 75 Python tests and seven focused real-engine probes. Those probes included 2,479 assertions over 24 designs, three LODs and two feedback variants, 46 race-owner lifetime checks, and actual water/drift fixtures. The Apex and Tiefenrausch drives crossed all 16 ordered gates with zero rescues; the mine completed two loops and measured a peak/ordinary speed ratio of `4.99787079806497`. These local results remain limited to their exact source and scope. They are not full provider, visual or Android-device acceptance.

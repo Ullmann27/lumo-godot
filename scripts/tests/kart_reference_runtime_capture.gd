@@ -295,8 +295,8 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 	while not game.finished and frame < MAX_RACE_STEPS:
 		var before_progress: float = float(game.distance)
 		var before_road: float = fposmod(float(game.previous_road_distance), float(game.track_length))
-		var before_seconds: float = float(game.elapsed)
 		var before_resets: int = int(game.reset_count)
+		var before_seconds: float = float(game.elapsed)
 		_tick(recurrent_hitches and frame % 17 == 8)
 		section_timing.observe(before_progress, float(game.distance), before_seconds, float(game.elapsed), before_resets == int(game.reset_count))
 		frame += 1
@@ -332,8 +332,11 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 				catalog_views[view.key] = observed
 		if not material_target.is_empty() and material_view.is_empty():
 			var current_road: float = fposmod(float(game.previous_road_distance), float(game.track_length))
-			if before_progress < float(game.track_length) and before_resets == int(game.reset_count) \
-					and before_road < float(material_target.target_m) and current_road >= float(material_target.target_m):
+			# Initial negative grid coordinates wrap near track_length without a forward ice passage.
+			if before_progress > 0.0 and float(game.distance) > before_progress \
+					and before_progress < float(game.track_length) and before_resets == int(game.reset_count) \
+					and before_road < float(material_target.target_m) and current_road >= float(material_target.target_m) \
+					and current_road < float(material_target.end_m):
 				material_view = await _capture_catalog_material(id, material_target)
 		if int(game.reset_count) == previous_resets:
 			path_metres += game.player.position.distance_to(previous)
@@ -401,7 +404,7 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		report.measured_peak_ratio = runtime.measured_peak_ratio
 		report.speed_measurement = runtime.speed_measurement_report()
 		report.speed_measurement["normal_samples"] = runtime._reference_samples
-		report.speed_measurement["reference_conditions"] = "same vehicle and factors; sustained ordinary unmodified straight, near-level surface"
+		report.speed_measurement["reference_conditions"] = "same vehicle and factors; sustained ordinary unmodified straight, near-level surface; authored ramps excluded"
 		report.speed_measurement["peak_zone"] = RULES.data(game.world).get("speed_zone", {}).duplicate(true)
 		report.speed_measurement["excluded"] = "rescue, restore and flight displacement"
 		_require(absf(float(runtime.measured_peak_ratio) - float(runtime.measured_peak_mps) / maxf(0.01, float(runtime.measured_normal_mps))) < 0.000001,
