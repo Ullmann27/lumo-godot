@@ -1,0 +1,286 @@
+{
+  "schema": "lumo.clearance.component-form-analysis/v1",
+  "status": "ANALYSIS_ONLY_NO_NEW_CANDIDATE",
+  "date": "2026-11-30",
+  "source_read_commit": "ca9fbef59cbb78fd245a9044cca7bc1f84954f7e",
+  "selected_sources": [
+    {
+      "path": "AGENTS.md",
+      "status": "fulfilled",
+      "isError": false,
+      "sha": "9c1db59c91ace440b4bb0aafaff7de407aa8b8df",
+      "sha256": "c7dee78dc38fcd02f90bae6c5c0aa2ed086465709141f9ace0511b1bde217d8d",
+      "identical_to_e38": true
+    },
+    {
+      "path": "scripts/games/kart_production_vehicle.gd",
+      "status": "fulfilled",
+      "isError": false,
+      "sha": "d2e246e42b279c3f0e8447fdcb19309fba06d46d",
+      "sha256": "f1b37b83c5d9b028880d65344b98505f89fd33dccf7277b676b145d330ecf61a",
+      "identical_to_e38": true
+    },
+    {
+      "path": "scripts/games/kart_production_lumo_seat.gd",
+      "status": "fulfilled",
+      "isError": false,
+      "sha": "1537d1b868be8609ef3331737290b27e74a73e0c",
+      "sha256": "0be5254fbaab1909bfd2f9a69367d883ccf10b61fed9fbce29c7e370c4712498",
+      "identical_to_e38": true
+    },
+    {
+      "path": "tools/lumo_kart_art/karts/build_fleet.py",
+      "status": "fulfilled",
+      "isError": false,
+      "sha": "7caa54d552b22240f081b6d3684289484898ed76",
+      "sha256": "90576dd3e8549434d7025de576b98547d95ec2759d16ea7f90da29d130fa6da6",
+      "identical_to_e38": true
+    },
+    {
+      "path": "tools/lumo_kart_art/review/build_driver_clearance_spec_r03.py",
+      "status": "fulfilled",
+      "isError": false,
+      "sha": "34bf5a26ad502f6c5695de10c91ec9f950b585fd",
+      "sha256": "d3a89b35a132e5a286acf09b922d8aaf6602b0d528d55748831a77be341c6f7e",
+      "identical_to_e38": true
+    },
+    {
+      "path": "assets/kart/production/tail_passage/r03_driver_clearance.json",
+      "sha": "89f8d5da9dea764f9b5e0f133906392f3ae8d9ea",
+      "sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00",
+      "identical_to_saved_96a1": true
+    }
+  ],
+  "predecessor_evidence_commit": "4083bb8492bffca150d8fce1f66bbf36fdecb7b6",
+  "production_assets_modified": false,
+  "production_loader_modified": false,
+  "verifier_modified": false,
+  "canonical_verifier_sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c",
+  "v2": {
+    "status": "GEOMETRY_ONLY_PASS_VISUAL_REVIEW_REJECTED",
+    "sha256": "22954b4ed58c9925542dc1255a46cda91a21dbaee445df89022fc46c6969191b",
+    "original_failed_samples": 27,
+    "original_violations": 117,
+    "candidate_samples": 27,
+    "candidate_failed_samples": 0,
+    "candidate_violations": 0,
+    "full_skin_triangles": 34320,
+    "production_registered": false
+  },
+  "source_component_geometry": {
+    "coordinate_system": "Godot sprung-body rest space; +Y up, forward -Z",
+    "seat_squab": {
+      "center_m": [
+        0,
+        0.27,
+        0.2
+      ],
+      "radii_m": [
+        0.26,
+        0.048,
+        0.23
+      ],
+      "top_y_m": 0.318
+    },
+    "bucket_back_stations_y_width_halfdepth_z_m": [
+      [
+        0.49,
+        0.15,
+        0.035,
+        0.39
+      ],
+      [
+        0.6,
+        0.245,
+        0.052,
+        0.406
+      ],
+      [
+        0.8,
+        0.255,
+        0.053,
+        0.475
+      ],
+      [
+        0.915,
+        0.205,
+        0.048,
+        0.516
+      ],
+      [
+        0.948,
+        0.075,
+        0.03,
+        0.53
+      ]
+    ],
+    "padded_back_derivation": {
+      "same_y": true,
+      "width_multiplier": 0.86,
+      "halfdepth_multiplier": 0.64,
+      "z_offset_m": -0.037
+    },
+    "engine_cover_stations_z_width_halfheight_y_m": [
+      [
+        0.51,
+        0.31,
+        0.09,
+        0.465
+      ],
+      [
+        0.65,
+        0.36,
+        0.12,
+        0.51
+      ],
+      [
+        0.87,
+        0.37,
+        0.13,
+        0.54
+      ],
+      [
+        1.06,
+        0.31,
+        0.097,
+        0.575
+      ]
+    ],
+    "authoring_component_names_available_before_material_batch": true
+  },
+  "pinned_r03": {
+    "sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00",
+    "platform": "comet",
+    "convex_planes_per_operand": 26,
+    "tail_is_common_to_all_platforms": true,
+    "tail_reserve_m": 0.055,
+    "platform_volumes": [
+      {
+        "id": "seat_and_controls",
+        "measured_skin_minimum": [
+          -0.3355826615203842,
+          0.3084225058555603,
+          -0.14878418090573595
+        ],
+        "measured_skin_maximum": [
+          0.5293986797332764,
+          1.3291718090765772,
+          0.4059314355390257
+        ],
+        "downward_gap_m": 0.008,
+        "side_gap_m": 0.025,
+        "open_vertical_access": true,
+        "protected_below_y_m": 0.3004225058555603
+      },
+      {
+        "id": "head_clearance",
+        "measured_skin_minimum": [
+          -0.41326205412817335,
+          0.7958238677105034,
+          -0.182546870123409
+        ],
+        "measured_skin_maximum": [
+          0.43805496232308616,
+          1.609955931138198,
+          0.5776196033094023
+        ],
+        "downward_gap_m": 0.025,
+        "side_gap_m": 0.025,
+        "open_vertical_access": true,
+        "protected_below_y_m": 0.7708238677105034
+      },
+      {
+        "id": "left_footwell",
+        "measured_skin_minimum": [
+          -0.26600050926208496,
+          0.19207781553268433,
+          -0.778342142205931
+        ],
+        "measured_skin_maximum": [
+          0.05645465850830078,
+          0.5902058180910653,
+          0.3167876851027778
+        ],
+        "downward_gap_m": 0.006,
+        "side_gap_m": 0.02,
+        "open_vertical_access": false,
+        "protected_below_y_m": 0.18607781553268432
+      },
+      {
+        "id": "right_footwell",
+        "measured_skin_minimum": [
+          -0.023189067840576172,
+          0.17901742458343506,
+          -0.7690127868516381
+        ],
+        "measured_skin_maximum": [
+          0.32679224014282227,
+          0.5964255878618453,
+          0.30204948938955173
+        ],
+        "downward_gap_m": 0.006,
+        "side_gap_m": 0.02,
+        "open_vertical_access": false,
+        "protected_below_y_m": 0.17301742458343505
+      }
+    ],
+    "warning": "These bounds locate constraints; they are not proof that an entire seat placed below one bound clears thighs, tail, other operands, or all driver triangles."
+  },
+  "seat_connection": {
+    "source_path": "scripts/games/kart_production_lumo_seat.gd",
+    "entry_point": "bind_visual",
+    "gate": "production_vehicle.has_method('is_r02') && production_vehicle.is_r02()",
+    "current_production_vehicle_declares_is_r02": false,
+    "existing_fit_function": "_fit_seat_surface",
+    "existing_default_seat_contact_verified": false,
+    "existing_target_source": "SeatAnchor marker height",
+    "existing_driver_sample": "Evaluated skinned vertices with Pelvis bone weight >= 0.42; current region bounds retained in source",
+    "existing_clearance_m": 0.008,
+    "existing_error_limit_m": 0.012,
+    "existing_maximum_adapter_correction_m": 0.18,
+    "samples_actual_seat_surface_triangles": false,
+    "changes_adapter_position_when_executed": true,
+    "automatic_gate_opening_authorized_as_repair": false,
+    "original_pelvis_bone_mapping_verified": false,
+    "next_measurement": "Add a non-mutating measurement of the actual visible candidate seat support surfaces against the evaluated original pelvis/thigh skin in the same sprung frame; bind support geometry and LOD provenance. Existing target height is only a diagnostic, not proof of support.",
+    "negative_cases_required": [
+      "Removed seat surface while marker remains",
+      "Aperture beneath support sample",
+      "False support by unrelated body/hood surface",
+      "Stale or absent LOD support geometry",
+      "Tilted sprung frame and surface normals",
+      "Missing original bone mapping or invalid skin binding",
+      "A correct marker with a large real gap or penetration"
+    ]
+  },
+  "next_candidate_plan": {
+    "status": "NOT_IMPLEMENTED_NOT_RENDERED_NOT_VERIFIED",
+    "representative_design": "kupferpfeil",
+    "original_driver_and_mechanical_anchors_preserved": true,
+    "affected_components": [
+      "Seat squab",
+      "Bucket back",
+      "Padded back",
+      "Harness",
+      "Engine cover",
+      "Cooling rib",
+      "Seat topstitch"
+    ],
+    "proposed_method": "Author a coherent lowered/profiled seat and rounded tail passage from actual surface sections, before material batching. Preserve untouched components and their original attributes; do not subtract one global coarse convex envelope from the complete body.",
+    "one_component_policy": "Change a bounded semantic source component, record its before/after geometry and surviving material/UV/detail identity, then reconstruct all three LODs from the same design profile.",
+    "required_evidence": [
+      "Actual current-source comparison",
+      "Immutable original and candidate bytes",
+      "Fresh exact Godot 4.6.3 ResourceLoader import with bound compression profile",
+      "27 identical-method captures of original and candidate with every original skin triangle",
+      "Unchanged strict canonical BVH",
+      "Actual seat support plus existing hand/foot/sole contacts",
+      "All material, geometry, LOD and original-source provenance gates",
+      "Original/candidate model render review including intact seat/back/hood/showroom details",
+      "Full 24 by 3 by 9 matrix before fleet acceptance",
+      "Complete exact-source GitHub then fresh GitLab QA and device/render acceptance"
+    ]
+  },
+  "execution_limit": "No heavy processes or new product resources during the parent's APK reconstruction. This record was created through repository APIs only after runtime loss; no new runtime test is claimed.",
+  "acceptance": "BLOCKED"
+}
