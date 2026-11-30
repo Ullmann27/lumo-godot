@@ -1,0 +1,1029 @@
+{
+  "schema": "lumo.kart-cpu-render-sample/v1",
+  "source_commit_argument": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "execution_receipt_sha256": "4733b1750921bbd2c58e61ad3893b96737238a720b7b879ce4cdc6cc6d00b048",
+  "capture_log_sha256": "37cf69573fdb0cbc4069f7b860f147081a56074fb29328327981ddd3649bf124",
+  "capture_status": "captured",
+  "snapshot_sha256": "7820c40fcdf6b5867a2f3b5c618e26ed7ae797b04c0eb40e49e2973da358ea8d",
+  "scene_sha256": "705c52222c4d0d74e215635ab7f18879d1ca54a6b3871121672c65785eb1c0e6",
+  "renderer_script_sha256": "f79a3620d03d5a61da23785be81ef9479b086c78fb44198f02000b3b5be2f886",
+  "renderer": "4.3.2",
+  "device": "CPU",
+  "width": 640,
+  "height": 360,
+  "samples": 8,
+  "threads": 2,
+  "denoising_requested": "off",
+  "denoising_enabled": false,
+  "mesh_objects": 5099,
+  "materials": 142,
+  "shader_transfers": [
+    {
+      "name": "Film_kart_windwerk_deck_00000",
+      "shader": "kart_windwerk_deck.gdshader",
+      "source_sha256": "644c977c3a5e04b6d26a39a34dc2d9f86048970b2c9173f2d9fc0673d4dda4aa",
+      "transfer": "source texture, attributes and CPU-baked original vertex stage",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_ramp_surface_00001",
+      "shader": "kart_ramp_surface.gdshader",
+      "source_sha256": "4b0f9595d7069f0fedd2f343a0a93d3c9b7b546d8b57fba38155932992e145b2",
+      "transfer": "original procedural equations; camera-footprint approximation of fwidth",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_ramp_surface_00002",
+      "shader": "kart_ramp_surface.gdshader",
+      "source_sha256": "4b0f9595d7069f0fedd2f343a0a93d3c9b7b546d8b57fba38155932992e145b2",
+      "transfer": "original procedural equations; camera-footprint approximation of fwidth",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_ramp_surface_00003",
+      "shader": "kart_ramp_surface.gdshader",
+      "source_sha256": "4b0f9595d7069f0fedd2f343a0a93d3c9b7b546d8b57fba38155932992e145b2",
+      "transfer": "original procedural equations; camera-footprint approximation of fwidth",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_spectacle_flow_00060",
+      "shader": "kart_spectacle_flow.gdshader",
+      "source_sha256": "ea62178345549cf4dc94fe3934fb7e4cf4bd0ad2220b40c7c8a4aaedc2df2f79",
+      "transfer": "source texture, attributes and CPU-baked original vertex stage",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_meshy_paint_00083",
+      "shader": "kart_meshy_paint.gdshader",
+      "source_sha256": "ac6a787b825f8dd552d65922b7e2d7d8ec540b96f415e036cc3aba72a57ee0e3",
+      "transfer": "source texture, attributes and CPU-baked original vertex stage",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_tyre_sparks_00087",
+      "shader": "kart_tyre_sparks.gdshader",
+      "source_sha256": "1329923060f63dee32109926de6a5aad6ed1a2dafe9f440723dd4c67044b676f",
+      "transfer": "original ballistic vertex positions, tint and alpha; glTF transparent emission, not native additive raster blending",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_tyre_sparks_00088",
+      "shader": "kart_tyre_sparks.gdshader",
+      "source_sha256": "1329923060f63dee32109926de6a5aad6ed1a2dafe9f440723dd4c67044b676f",
+      "transfer": "original ballistic vertex positions, tint and alpha; glTF transparent emission, not native additive raster blending",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_meshy_paint_00104",
+      "shader": "kart_meshy_paint.gdshader",
+      "source_sha256": "ac6a787b825f8dd552d65922b7e2d7d8ec540b96f415e036cc3aba72a57ee0e3",
+      "transfer": "source texture, attributes and CPU-baked original vertex stage",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_tyre_sparks_00108",
+      "shader": "kart_tyre_sparks.gdshader",
+      "source_sha256": "1329923060f63dee32109926de6a5aad6ed1a2dafe9f440723dd4c67044b676f",
+      "transfer": "original ballistic vertex positions, tint and alpha; glTF transparent emission, not native additive raster blending",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_tyre_sparks_00109",
+      "shader": "kart_tyre_sparks.gdshader",
+      "source_sha256": "1329923060f63dee32109926de6a5aad6ed1a2dafe9f440723dd4c67044b676f",
+      "transfer": "original ballistic vertex positions, tint and alpha; glTF transparent emission, not native additive raster blending",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_meshy_paint_00124",
+      "shader": "kart_meshy_paint.gdshader",
+      "source_sha256": "ac6a787b825f8dd552d65922b7e2d7d8ec540b96f415e036cc3aba72a57ee0e3",
+      "transfer": "source texture, attributes and CPU-baked original vertex stage",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_tyre_sparks_00128",
+      "shader": "kart_tyre_sparks.gdshader",
+      "source_sha256": "1329923060f63dee32109926de6a5aad6ed1a2dafe9f440723dd4c67044b676f",
+      "transfer": "original ballistic vertex positions, tint and alpha; glTF transparent emission, not native additive raster blending",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_tyre_sparks_00129",
+      "shader": "kart_tyre_sparks.gdshader",
+      "source_sha256": "1329923060f63dee32109926de6a5aad6ed1a2dafe9f440723dd4c67044b676f",
+      "transfer": "original ballistic vertex positions, tint and alpha; glTF transparent emission, not native additive raster blending",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_detail_props_00133",
+      "shader": "kart_detail_props.gdshader",
+      "source_sha256": "66f530006bf2062b68b492682186c5893c012071bf16d4ae8637701f2a8b3d46",
+      "transfer": "source texture, attributes and CPU-baked original vertex stage",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_detail_props_00134",
+      "shader": "kart_detail_props.gdshader",
+      "source_sha256": "66f530006bf2062b68b492682186c5893c012071bf16d4ae8637701f2a8b3d46",
+      "transfer": "source texture, attributes and CPU-baked original vertex stage",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_detail_props_00135",
+      "shader": "kart_detail_props.gdshader",
+      "source_sha256": "66f530006bf2062b68b492682186c5893c012071bf16d4ae8637701f2a8b3d46",
+      "transfer": "source texture, attributes and CPU-baked original vertex stage",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_detail_decal_00137",
+      "shader": "kart_detail_decal.gdshader",
+      "source_sha256": "c091fa93a1e1bc78611d2b6005dc9b7b15be0d9b13f424080bba54f177d06611",
+      "transfer": "source texture, attributes and CPU-baked original vertex stage",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_detail_glow_00138",
+      "shader": "kart_detail_glow.gdshader",
+      "source_sha256": "130649226ed8024106e4825c90ff952a0bc3816180f36ddec633c564649a4775",
+      "transfer": "source texture, attributes and CPU-baked original vertex stage",
+      "native_raster_equivalent": false
+    },
+    {
+      "name": "Film_kart_detail_props_00139",
+      "shader": "kart_detail_props.gdshader",
+      "source_sha256": "66f530006bf2062b68b492682186c5893c012071bf16d4ae8637701f2a8b3d46",
+      "transfer": "source texture, attributes and CPU-baked original vertex stage",
+      "native_raster_equivalent": false
+    }
+  ],
+  "material_transfer_script_sha256": "7626fed06bf931c2d274a59219e86dc627eef4e11f9ee79e037d50232d849dad",
+  "text_transfers": [
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "4dd56bf62b5ea9a3f4d6ba35c6536cbc23dfc0104417d4105217a5bbd8f78c3b",
+          "size": [
+            68,
+            0
+          ],
+          "texture_index": 0,
+          "width": 1024
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "res://assets/fonts/Nunito-Black.ttf",
+      "font_size": 68,
+      "glyph_draws": 13,
+      "image_height": 104,
+      "image_sha256": "32ccd250b8c4018c2d65f73cdbd0ba4aa27e46d65e90a4a5d841154878739b9a",
+      "image_width": 1360,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "WindwerkKulissen/station_22_0/Bahnhofsschild",
+      "pixel_size": 0.00999999977648258,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 0,
+      "source_text": "LUMOS WINDWERK",
+      "text": "LUMOS WINDWERK",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "4dd56bf62b5ea9a3f4d6ba35c6536cbc23dfc0104417d4105217a5bbd8f78c3b",
+          "size": [
+            68,
+            0
+          ],
+          "texture_index": 0,
+          "width": 1024
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "res://assets/fonts/Nunito-Black.ttf",
+      "font_size": 68,
+      "glyph_draws": 13,
+      "image_height": 130,
+      "image_sha256": "96c18835dc138da0c3755c11bcb0de612492192a3c99be3edd87f24e49c9c550",
+      "image_width": 1294,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "WindwerkKulissen/station_2810_0/Bahnhofsschild",
+      "pixel_size": 0.00999999977648258,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 0,
+      "source_text": "M\u00dcHLENBAHNHOF",
+      "text": "M\u00dcHLENBAHNHOF",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "6095f6819abc391a2ce74e85e855f31c37e321506b90763938a415445d2db221",
+          "size": [
+            44,
+            3
+          ],
+          "texture_index": 0,
+          "width": 512
+        },
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "98e10533f300fca3b2de796e2467e82f71c2d70e42f3d5c55e17cbc9c8d96d40",
+          "size": [
+            44,
+            0
+          ],
+          "texture_index": 0,
+          "width": 512
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "",
+      "font_size": 44,
+      "glyph_draws": 40,
+      "image_height": 192,
+      "image_sha256": "ed50dea09e4f456517e36281c5008e665fda985fad6f72ce325f0cde89967944",
+      "image_width": 516,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "@Label3D@86",
+      "pixel_size": 0.0120000001043081,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 3,
+      "source_text": "ENGSTELLE\nMitte halten",
+      "text": "ENGSTELLE\nMitte halten",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "6095f6819abc391a2ce74e85e855f31c37e321506b90763938a415445d2db221",
+          "size": [
+            44,
+            3
+          ],
+          "texture_index": 0,
+          "width": 512
+        },
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "98e10533f300fca3b2de796e2467e82f71c2d70e42f3d5c55e17cbc9c8d96d40",
+          "size": [
+            44,
+            0
+          ],
+          "texture_index": 0,
+          "width": 512
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "",
+      "font_size": 44,
+      "glyph_draws": 40,
+      "image_height": 192,
+      "image_sha256": "ed50dea09e4f456517e36281c5008e665fda985fad6f72ce325f0cde89967944",
+      "image_width": 516,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "@Label3D@87",
+      "pixel_size": 0.0120000001043081,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 3,
+      "source_text": "ENGSTELLE\nMitte halten",
+      "text": "ENGSTELLE\nMitte halten",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "6095f6819abc391a2ce74e85e855f31c37e321506b90763938a415445d2db221",
+          "size": [
+            44,
+            3
+          ],
+          "texture_index": 0,
+          "width": 512
+        },
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "98e10533f300fca3b2de796e2467e82f71c2d70e42f3d5c55e17cbc9c8d96d40",
+          "size": [
+            44,
+            0
+          ],
+          "texture_index": 0,
+          "width": 512
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "",
+      "font_size": 44,
+      "glyph_draws": 22,
+      "image_height": 94,
+      "image_sha256": "bbd9d3d01d85ab62c208a1fdec270680ba681d237d65cb973488cdb602bd9442",
+      "image_width": 508,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "@Label3D@88",
+      "pixel_size": 0.0140000004321337,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 3,
+      "source_text": "Wind-Sprint",
+      "text": "Wind-Sprint",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "6095f6819abc391a2ce74e85e855f31c37e321506b90763938a415445d2db221",
+          "size": [
+            44,
+            3
+          ],
+          "texture_index": 0,
+          "width": 512
+        },
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "98e10533f300fca3b2de796e2467e82f71c2d70e42f3d5c55e17cbc9c8d96d40",
+          "size": [
+            44,
+            0
+          ],
+          "texture_index": 0,
+          "width": 512
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "",
+      "font_size": 44,
+      "glyph_draws": 24,
+      "image_height": 70,
+      "image_sha256": "fb43b92919ffc44de7b4da0463626b34bcc505e293d859edeb807b715d97803d",
+      "image_width": 648,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "@Label3D@89",
+      "pixel_size": 0.0140000004321337,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 3,
+      "source_text": "SCHMALE LINIE",
+      "text": "SCHMALE LINIE",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "6095f6819abc391a2ce74e85e855f31c37e321506b90763938a415445d2db221",
+          "size": [
+            44,
+            3
+          ],
+          "texture_index": 0,
+          "width": 512
+        },
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "98e10533f300fca3b2de796e2467e82f71c2d70e42f3d5c55e17cbc9c8d96d40",
+          "size": [
+            44,
+            0
+          ],
+          "texture_index": 0,
+          "width": 512
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "",
+      "font_size": 44,
+      "glyph_draws": 22,
+      "image_height": 94,
+      "image_sha256": "bbd9d3d01d85ab62c208a1fdec270680ba681d237d65cb973488cdb602bd9442",
+      "image_width": 508,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "@Label3D@90",
+      "pixel_size": 0.0140000004321337,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 3,
+      "source_text": "Wind-Sprint",
+      "text": "Wind-Sprint",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "6095f6819abc391a2ce74e85e855f31c37e321506b90763938a415445d2db221",
+          "size": [
+            44,
+            3
+          ],
+          "texture_index": 0,
+          "width": 512
+        },
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "98e10533f300fca3b2de796e2467e82f71c2d70e42f3d5c55e17cbc9c8d96d40",
+          "size": [
+            44,
+            0
+          ],
+          "texture_index": 0,
+          "width": 512
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "",
+      "font_size": 44,
+      "glyph_draws": 22,
+      "image_height": 94,
+      "image_sha256": "bbd9d3d01d85ab62c208a1fdec270680ba681d237d65cb973488cdb602bd9442",
+      "image_width": 508,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "@Label3D@91",
+      "pixel_size": 0.0140000004321337,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 3,
+      "source_text": "Wind-Sprint",
+      "text": "Wind-Sprint",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "6095f6819abc391a2ce74e85e855f31c37e321506b90763938a415445d2db221",
+          "size": [
+            44,
+            3
+          ],
+          "texture_index": 0,
+          "width": 512
+        },
+        {
+          "format": 1,
+          "height": 512,
+          "msdf": false,
+          "msdf_range": 16,
+          "sha256": "98e10533f300fca3b2de796e2467e82f71c2d70e42f3d5c55e17cbc9c8d96d40",
+          "size": [
+            44,
+            0
+          ],
+          "texture_index": 0,
+          "width": 512
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "",
+      "font_size": 44,
+      "glyph_draws": 24,
+      "image_height": 70,
+      "image_sha256": "fb43b92919ffc44de7b4da0463626b34bcc505e293d859edeb807b715d97803d",
+      "image_width": 648,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "@Label3D@92",
+      "pixel_size": 0.0140000004321337,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 3,
+      "source_text": "SCHMALE LINIE",
+      "text": "SCHMALE LINIE",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "116f90e3ad367b4256e0e1e716bee887505265b94ee0cb0598d5a9e94437044c",
+          "size": [
+            96,
+            10
+          ],
+          "texture_index": 0,
+          "width": 1024
+        },
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "ac2c719063dd5a49eb352c82494a227fe0f7c24e495cd042a37f103f597c9b1e",
+          "size": [
+            96,
+            0
+          ],
+          "texture_index": 0,
+          "width": 1024
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "res://assets/fonts/Nunito-Black.ttf",
+      "font_size": 96,
+      "glyph_draws": 2,
+      "image_height": 152,
+      "image_sha256": "29d93684b5a28021ee0a435608851fb750db65ee045b8bb3395588e4d9f3fa49",
+      "image_width": 114,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "Kart_fox_comet/ProductionKart/aurora_comet/SprungBody/comet/Shell_comet/Decal_Number_L/Dress_Number_L/StartNumber",
+      "pixel_size": 0.000896990764886141,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 10,
+      "source_text": "1",
+      "text": "1",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "116f90e3ad367b4256e0e1e716bee887505265b94ee0cb0598d5a9e94437044c",
+          "size": [
+            96,
+            10
+          ],
+          "texture_index": 0,
+          "width": 1024
+        },
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "ac2c719063dd5a49eb352c82494a227fe0f7c24e495cd042a37f103f597c9b1e",
+          "size": [
+            96,
+            0
+          ],
+          "texture_index": 0,
+          "width": 1024
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "res://assets/fonts/Nunito-Black.ttf",
+      "font_size": 96,
+      "glyph_draws": 2,
+      "image_height": 152,
+      "image_sha256": "29d93684b5a28021ee0a435608851fb750db65ee045b8bb3395588e4d9f3fa49",
+      "image_width": 114,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "Kart_fox_comet/ProductionKart/aurora_comet/SprungBody/comet/Shell_comet/Decal_Number_Nose/Dress_Number_Nose/StartNumber",
+      "pixel_size": 0.00144675921183079,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 10,
+      "source_text": "1",
+      "text": "1",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "116f90e3ad367b4256e0e1e716bee887505265b94ee0cb0598d5a9e94437044c",
+          "size": [
+            96,
+            10
+          ],
+          "texture_index": 0,
+          "width": 1024
+        },
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "ac2c719063dd5a49eb352c82494a227fe0f7c24e495cd042a37f103f597c9b1e",
+          "size": [
+            96,
+            0
+          ],
+          "texture_index": 0,
+          "width": 1024
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "res://assets/fonts/Nunito-Black.ttf",
+      "font_size": 96,
+      "glyph_draws": 2,
+      "image_height": 152,
+      "image_sha256": "29d93684b5a28021ee0a435608851fb750db65ee045b8bb3395588e4d9f3fa49",
+      "image_width": 114,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "Kart_fox_comet/ProductionKart/aurora_comet/SprungBody/comet/Shell_comet/Decal_Number_R/Dress_Number_R/StartNumber",
+      "pixel_size": 0.000896990764886141,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 10,
+      "source_text": "1",
+      "text": "1",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "116f90e3ad367b4256e0e1e716bee887505265b94ee0cb0598d5a9e94437044c",
+          "size": [
+            96,
+            10
+          ],
+          "texture_index": 0,
+          "width": 1024
+        },
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "ac2c719063dd5a49eb352c82494a227fe0f7c24e495cd042a37f103f597c9b1e",
+          "size": [
+            96,
+            0
+          ],
+          "texture_index": 0,
+          "width": 1024
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "res://assets/fonts/Nunito-Black.ttf",
+      "font_size": 96,
+      "glyph_draws": 2,
+      "image_height": 152,
+      "image_sha256": "7b4175c401e2e541727d493da48fdcfb042268af4affa3167a709abbfab6f72a",
+      "image_width": 118,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "Kart_rabbit_gecko_velo/ProductionKart/aurora_glider/SprungBody/gecko_velo/Shell_gecko_velo/Decal_Number_L/Dress_Number_L/StartNumber",
+      "pixel_size": 0.000896990764886141,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 10,
+      "source_text": "2",
+      "text": "2",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "116f90e3ad367b4256e0e1e716bee887505265b94ee0cb0598d5a9e94437044c",
+          "size": [
+            96,
+            10
+          ],
+          "texture_index": 0,
+          "width": 1024
+        },
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "ac2c719063dd5a49eb352c82494a227fe0f7c24e495cd042a37f103f597c9b1e",
+          "size": [
+            96,
+            0
+          ],
+          "texture_index": 0,
+          "width": 1024
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "res://assets/fonts/Nunito-Black.ttf",
+      "font_size": 96,
+      "glyph_draws": 2,
+      "image_height": 152,
+      "image_sha256": "7b4175c401e2e541727d493da48fdcfb042268af4affa3167a709abbfab6f72a",
+      "image_width": 118,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "Kart_rabbit_gecko_velo/ProductionKart/aurora_glider/SprungBody/gecko_velo/Shell_gecko_velo/Decal_Number_Nose/Dress_Number_Nose/StartNumber",
+      "pixel_size": 0.00144675921183079,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 10,
+      "source_text": "2",
+      "text": "2",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "116f90e3ad367b4256e0e1e716bee887505265b94ee0cb0598d5a9e94437044c",
+          "size": [
+            96,
+            10
+          ],
+          "texture_index": 0,
+          "width": 1024
+        },
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "ac2c719063dd5a49eb352c82494a227fe0f7c24e495cd042a37f103f597c9b1e",
+          "size": [
+            96,
+            0
+          ],
+          "texture_index": 0,
+          "width": 1024
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "res://assets/fonts/Nunito-Black.ttf",
+      "font_size": 96,
+      "glyph_draws": 2,
+      "image_height": 152,
+      "image_sha256": "7b4175c401e2e541727d493da48fdcfb042268af4affa3167a709abbfab6f72a",
+      "image_width": 118,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "Kart_rabbit_gecko_velo/ProductionKart/aurora_glider/SprungBody/gecko_velo/Shell_gecko_velo/Decal_Number_R/Dress_Number_R/StartNumber",
+      "pixel_size": 0.000896990764886141,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 10,
+      "source_text": "2",
+      "text": "2",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "116f90e3ad367b4256e0e1e716bee887505265b94ee0cb0598d5a9e94437044c",
+          "size": [
+            96,
+            10
+          ],
+          "texture_index": 0,
+          "width": 1024
+        },
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "ac2c719063dd5a49eb352c82494a227fe0f7c24e495cd042a37f103f597c9b1e",
+          "size": [
+            96,
+            0
+          ],
+          "texture_index": 0,
+          "width": 1024
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "res://assets/fonts/Nunito-Black.ttf",
+      "font_size": 96,
+      "glyph_draws": 2,
+      "image_height": 154,
+      "image_sha256": "81c2d6650fc333aa5f7ceb6b360939cf0980349e5d80ca2e3ac90762e609046d",
+      "image_width": 116,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "Kart_lion_boru_rally/ProductionKart/aurora_comet/SprungBody/boru_rally/Shell_boru_rally/Decal_Number_L/Dress_Number_L/StartNumber",
+      "pixel_size": 0.000896990764886141,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 10,
+      "source_text": "3",
+      "text": "3",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "116f90e3ad367b4256e0e1e716bee887505265b94ee0cb0598d5a9e94437044c",
+          "size": [
+            96,
+            10
+          ],
+          "texture_index": 0,
+          "width": 1024
+        },
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "ac2c719063dd5a49eb352c82494a227fe0f7c24e495cd042a37f103f597c9b1e",
+          "size": [
+            96,
+            0
+          ],
+          "texture_index": 0,
+          "width": 1024
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "res://assets/fonts/Nunito-Black.ttf",
+      "font_size": 96,
+      "glyph_draws": 2,
+      "image_height": 154,
+      "image_sha256": "81c2d6650fc333aa5f7ceb6b360939cf0980349e5d80ca2e3ac90762e609046d",
+      "image_width": 116,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "Kart_lion_boru_rally/ProductionKart/aurora_comet/SprungBody/boru_rally/Shell_boru_rally/Decal_Number_Nose/Dress_Number_Nose/StartNumber",
+      "pixel_size": 0.00144675921183079,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 10,
+      "source_text": "3",
+      "text": "3",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    },
+    {
+      "atlas_sources": [
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "116f90e3ad367b4256e0e1e716bee887505265b94ee0cb0598d5a9e94437044c",
+          "size": [
+            96,
+            10
+          ],
+          "texture_index": 0,
+          "width": 1024
+        },
+        {
+          "format": 1,
+          "height": 1024,
+          "msdf": false,
+          "msdf_range": 8,
+          "sha256": "ac2c719063dd5a49eb352c82494a227fe0f7c24e495cd042a37f103f597c9b1e",
+          "size": [
+            96,
+            0
+          ],
+          "texture_index": 0,
+          "width": 1024
+        }
+      ],
+      "color_compositing": "linear_sRGB_then_sRGB_image",
+      "explicit_font_resource_count": 1,
+      "font": "res://assets/fonts/Nunito-Black.ttf",
+      "font_size": 96,
+      "glyph_draws": 2,
+      "image_height": 154,
+      "image_sha256": "81c2d6650fc333aa5f7ceb6b360939cf0980349e5d80ca2e3ac90762e609046d",
+      "image_width": 116,
+      "msdf_sampling": "native_distance_equation_at_one_atlas_texel_then_bilinear_resample",
+      "native_raster_equivalent": false,
+      "outline_raster_transferred": true,
+      "path": "Kart_lion_boru_rally/ProductionKart/aurora_comet/SprungBody/boru_rally/Shell_boru_rally/Decal_Number_R/Dress_Number_R/StartNumber",
+      "pixel_size": 0.000896990764886141,
+      "raster_scale": 2.0,
+      "resolved_language": "en",
+      "source_outline_pixels": 10,
+      "source_text": "3",
+      "text": "3",
+      "transfer": "actual_TextServer_shaping_and_glyph_cache"
+    }
+  ],
+  "elapsed_seconds": 14.925335348998487,
+  "peak_rss_kib": 1275540,
+  "image": "frame.png",
+  "image_sha256": "5ce8cbcd24db038a9a22440741a8325be146771e411a8b1f0e234a42de4e4090",
+  "native_raster_equivalent": false,
+  "full_movie_accepted": false,
+  "visual_review": "not_supplied",
+  "nonmesh_visual_nodes_not_transferred": []
+}

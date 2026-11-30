@@ -1,0 +1,77 @@
+{
+  "schema": "lumo.kart-one-frame-execution/v1",
+  "status": "rendered",
+  "authoring_commit": "994d8660b73b1077a9c6472404d457dbc45d3b56",
+  "snapshot_authoring_commit": "e6dfc3ee34820e87455e0c09e6931263af199ad3",
+  "explicit_denoising": "off",
+  "product_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "started_at": "2026-11-30T13:55:34.858686+00:00",
+  "finished_at": "2026-11-30T13:55:51.266886+00:00",
+  "command": [
+    "/usr/bin/blender",
+    "--background",
+    "--factory-startup",
+    "--threads",
+    "2",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/render_action_snapshot.py",
+    "--",
+    "--snapshot",
+    "/run/lumo-intro-e6df-snapshot-20261130-v1",
+    "--output",
+    "/run/lumo-intro-e6df-frame-20261130-v2/frame.png",
+    "--width",
+    "640",
+    "--samples",
+    "8",
+    "--threads",
+    "2",
+    "--denoise",
+    "off"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 16.408234203001484,
+  "children_peak_rss_kib": 1275540,
+  "peak_observed_rss_bytes": 1306152960,
+  "minimum_available_memory_bytes": 1660358656,
+  "input_sha256_before_and_after": {
+    "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/render_action_snapshot.py": "f79a3620d03d5a61da23785be81ef9479b086c78fb44198f02000b3b5be2f886",
+    "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/blender_material_transfer.py": "7626fed06bf931c2d274a59219e86dc627eef4e11f9ee79e037d50232d849dad",
+    "/workspace/scratch/a419059a55eb/lumo-intro-staging-20261130/tools/lumo_kart_art/film/snapshot_contract.py": "93cd283484d7218cf06a8fc9c8c2510d03fece3a959f055be62f7c78c6972ed3",
+    "/usr/bin/blender": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "/run/lumo-intro-e6df-snapshot-20261130-v1/execution.json": "4733b1750921bbd2c58e61ad3893b96737238a720b7b879ce4cdc6cc6d00b048",
+    "/run/lumo-intro-e6df-snapshot-20261130-v1/capture.log": "37cf69573fdb0cbc4069f7b860f147081a56074fb29328327981ddd3649bf124",
+    "/run/lumo-intro-e6df-snapshot-20261130-v1/scene/snapshot.json": "7820c40fcdf6b5867a2f3b5c618e26ed7ae797b04c0eb40e49e2973da358ea8d",
+    "/run/lumo-intro-e6df-snapshot-20261130-v1/scene/original-scene.glb": "705c52222c4d0d74e215635ab7f18879d1ca54a6b3871121672c65785eb1c0e6"
+  },
+  "supervisor_sha256": "e1405605ba3ea42265a35b0a8f5873878ac9a8b62499d0424933eec3cbe3b880",
+  "failures": [],
+  "native_raster_equivalent": false,
+  "full_film_accepted": false,
+  "visual_review": "not_supplied",
+  "files": [
+    {
+      "path": "blender.log",
+      "bytes": 948669,
+      "sha256": "15f36875a4fc6c3a60090202c0399057572f7a5e9b5ad1a8bd8d1b8686ff880a"
+    },
+    {
+      "path": "frame.json",
+      "bytes": 35322,
+      "sha256": "9b58da05ff953c90845f7c5753b142325b2799f9c7bc346e7960a40c91fd09c6"
+    },
+    {
+      "path": "frame.png",
+      "bytes": 458966,
+      "sha256": "5ce8cbcd24db038a9a22440741a8325be146771e411a8b1f0e234a42de4e4090"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 1168,
+      "sha256": "9b17989cb60001be6e6a010fec2c3273b9bceadab446e2c90cc14ee419f8b13f"
+    }
+  ]
+}

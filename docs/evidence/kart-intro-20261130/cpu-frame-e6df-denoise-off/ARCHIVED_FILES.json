@@ -1,0 +1,63 @@
+{
+  "schema": "lumo.evidence-archive/v1",
+  "product_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "snapshot_authoring_commit": "e6dfc3ee34820e87455e0c09e6931263af199ad3",
+  "renderer_authoring_commit": "994d8660b73b1077a9c6472404d457dbc45d3b56",
+  "raw_receipts_unchanged": true,
+  "raw_receipt_visual_review_not_rewritten": true,
+  "files": [
+    {
+      "path": "frame.png",
+      "bytes": 458966,
+      "sha256": "5ce8cbcd24db038a9a22440741a8325be146771e411a8b1f0e234a42de4e4090",
+      "source_path": "/run/lumo-intro-e6df-frame-20261130-v2/frame.png",
+      "copied_unchanged": true
+    },
+    {
+      "path": "frame.json",
+      "bytes": 35322,
+      "sha256": "9b58da05ff953c90845f7c5753b142325b2799f9c7bc346e7960a40c91fd09c6",
+      "source_path": "/run/lumo-intro-e6df-frame-20261130-v2/frame.json",
+      "copied_unchanged": true
+    },
+    {
+      "path": "execution.json",
+      "bytes": 3207,
+      "sha256": "85e7dbb48eed7cd49361a0cb18b295de89f97d9c9595bb94e220a4e68865b570",
+      "source_path": "/run/lumo-intro-e6df-frame-20261130-v2/execution.json",
+      "copied_unchanged": true
+    },
+    {
+      "path": "resources.json",
+      "bytes": 9852,
+      "sha256": "1355042eb70761c51bba6a8c818ef0185f22829a7910b312ae9ebb5f3e862741",
+      "source_path": "/run/lumo-intro-e6df-frame-20261130-v2/resources.json",
+      "copied_unchanged": true
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 1168,
+      "sha256": "9b17989cb60001be6e6a010fec2c3273b9bceadab446e2c90cc14ee419f8b13f",
+      "source_path": "/run/lumo-intro-e6df-frame-20261130-v2/preflight.json",
+      "copied_unchanged": true
+    },
+    {
+      "path": "blender.log.gz",
+      "bytes": 46007,
+      "sha256": "ed8019bd2d3f29ebcdd5438279b58074c08843afedddd4b608cb6fbb69229948",
+      "decoded_original": {
+        "path": "blender.log",
+        "bytes": 948669,
+        "sha256": "15f36875a4fc6c3a60090202c0399057572f7a5e9b5ad1a8bd8d1b8686ff880a"
+      },
+      "lossless": true
+    },
+    {
+      "path": "run_one_frame_denoise_off.py",
+      "bytes": 7929,
+      "sha256": "e1405605ba3ea42265a35b0a8f5873878ac9a8b62499d0424933eec3cbe3b880",
+      "source_path": "/workspace/scratch/a419059a55eb/intro-render-review-20261130/run_one_frame_denoise_off.py",
+      "copied_unchanged": true
+    }
+  ]
+}

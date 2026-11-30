@@ -1,0 +1,29 @@
+{
+  "schema": "lumo.kart-cpu-frame-visual-review/v1",
+  "reviewer": "ci_audit",
+  "review_method": "Opened and visually inspected the unchanged rendered PNG after execution. No image editing.",
+  "image": "frame.png",
+  "image_sha256": "5ce8cbcd24db038a9a22440741a8325be146771e411a8b1f0e234a42de4e4090",
+  "technical_render_status": "rendered",
+  "visual_quality_status": "not_accepted_for_movie",
+  "product_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "snapshot_authoring_commit": "e6dfc3ee34820e87455e0c09e6931263af199ad3",
+  "renderer_authoring_commit": "994d8660b73b1077a9c6472404d457dbc45d3b56",
+  "observed": [
+    "Three visually distinct green, blue and orange karts on the Windwerk bridge section.",
+    "Road, side supports and overhead trusses provide spatial depth.",
+    "Dark road and vehicle exposure, with plainly visible low-sample noise.",
+    "Blue and orange karts are close in the image; actual collision clearance is not established."
+  ],
+  "not_established": [
+    "Full vehicle and driver orientation, seat, tail, hand or pedal clearance.",
+    "Native Godot raster/material equivalence.",
+    "Continuous drift, overtaking, camera motion or all three track sections.",
+    "Final movie visual quality, motor/shift/music audio, offline decoding, skip timing or host transition."
+  ],
+  "native_raster_equivalent": false,
+  "full_movie_accepted": false,
+  "release_accepted": false,
+  "additional_frames_executed_after_review": false,
+  "preserved_failure": "../cpu-frame-e6df-denoiser-red/execution.json"
+}

@@ -1,0 +1,34 @@
+{
+  "blender": {
+    "path": "/usr/bin/blender",
+    "bytes": 94967000,
+    "sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4"
+  },
+  "sources": [
+    {
+      "path": "tools/lumo_kart_art/film/render_action_snapshot.py",
+      "bytes": 5409,
+      "sha256": "f79a3620d03d5a61da23785be81ef9479b086c78fb44198f02000b3b5be2f886"
+    },
+    {
+      "path": "tools/lumo_kart_art/film/blender_material_transfer.py",
+      "bytes": 14797,
+      "sha256": "7626fed06bf931c2d274a59219e86dc627eef4e11f9ee79e037d50232d849dad"
+    },
+    {
+      "path": "tools/lumo_kart_art/film/snapshot_contract.py",
+      "bytes": 8013,
+      "sha256": "93cd283484d7218cf06a8fc9c8c2510d03fece3a959f055be62f7c78c6972ed3"
+    }
+  ],
+  "memory_available_bytes": 2951970816,
+  "process_budget_bytes": 2147483648,
+  "output_growth_budget_bytes": 134217728,
+  "global_memory_reserve_bytes": 536870912,
+  "total_memory_required_bytes": 2818572288,
+  "output_free_bytes": 2012766208,
+  "allowed": true,
+  "authoring_commit": "994d8660b73b1077a9c6472404d457dbc45d3b56",
+  "snapshot_authoring_commit": "e6dfc3ee34820e87455e0c09e6931263af199ad3",
+  "explicit_denoising": "off"
+}
