@@ -11,6 +11,7 @@ import time
 import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blender_material_transfer import apply_transfers
+from snapshot_contract import validate_supervised_snapshot
 
 def sha256(path):
     h = hashlib.sha256()
@@ -36,15 +37,8 @@ def main():
     output = a.output.absolute()
     if output.exists() or output.is_symlink() or any(p.is_symlink() for p in output.parents):
         raise ValueError("Fresh output under real directories required")
-    receipt_path = source / "snapshot.json"
-    receipt = json.loads(receipt_path.read_text())
-    if receipt.get("schema") != "lumo.kart-cpu-snapshot/v1" or receipt.get("failures") != []:
-        raise ValueError("Snapshot transfer incomplete or failed")
-    glb = source / "original-scene.glb"
-    if sha256(glb) != receipt.get("glb_sha256"):
-        raise ValueError("Scene no longer matches capture")
-    if receipt.get("actual_skinned_vertices", 0) < 1000 or receipt.get("mesh_instances", 0) < 3:
-        raise ValueError("Actual original driver and fleet geometry required")
+    execution, receipt, glb = validate_supervised_snapshot(source)
+    receipt_path = source / "scene/snapshot.json"
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
     bpy.ops.import_scene.gltf(filepath=str(glb), merge_vertices=False)
@@ -86,6 +80,9 @@ def main():
     result = {
         "schema": "lumo.kart-cpu-render-sample/v1",
         "source_commit_argument": receipt["source_commit_argument"],
+        "execution_receipt_sha256": sha256(source / "execution.json"),
+        "capture_log_sha256": sha256(source / "capture.log"),
+        "capture_status": execution["status"],
         "snapshot_sha256": sha256(receipt_path), "scene_sha256": sha256(glb),
         "renderer_script_sha256": sha256(Path(__file__)),
         "renderer": bpy.app.version_string, "device": "CPU",

@@ -20,6 +20,7 @@ var _target: Node3D
 var _root: Node3D
 var _view: Transform3D
 var _spark_alpha: Texture2D
+const LABEL_RASTER := preload("label_raster_transfer.gd")
 
 
 func build(source: Node3D, presentation_time: float = 0.0, view: Transform3D = Transform3D.IDENTITY) -> Node3D:
@@ -496,35 +497,20 @@ func _bake_shader_vertices(arrays: Array, material: ShaderMaterial, world: Trans
 
 func _emit_label(label: Label3D) -> void:
 	var path := str(_root.get_path_to(label))
-	if label.fixed_size:
-		_fail("Fixed-screen-size text requires explicit projection transfer: " + path)
-		return
-	var text := TextMesh.new()
-	text.text = label.text
-	text.font = label.font if label.font != null else ThemeDB.fallback_font
-	text.font_size = label.font_size
-	text.pixel_size = label.pixel_size
-	text.horizontal_alignment = label.horizontal_alignment
-	text.vertical_alignment = label.vertical_alignment
-	text.offset = label.offset
-	text.depth = 0.0
-	var material := StandardMaterial3D.new()
-	material.albedo_color = label.modulate
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED if label.shaded == false else BaseMaterial3D.SHADING_MODE_PER_PIXEL
-	material.no_depth_test = label.no_depth_test
-	text.material = material
 	var world := label.global_transform
 	if label.billboard == BaseMaterial3D.BILLBOARD_ENABLED:
 		world.basis = _view.basis.scaled(world.basis.get_scale())
 	elif label.billboard != BaseMaterial3D.BILLBOARD_DISABLED:
 		_fail("Unreviewed text billboard mode: " + path)
 		return
-	text_rows.append({"path": path, "text": label.text, "font": text.font.resource_path,
-		"pixel_size": label.pixel_size, "font_size": label.font_size,
-		"transfer": "actual_font_vector_front", "source_outline_pixels": label.outline_size,
-		"outline_raster_transferred": false, "native_raster_equivalent": false})
-	_emit_mesh(label, text, world, Color.WHITE, path)
+	var raster = LABEL_RASTER.new()
+	var result: Dictionary = raster.make(label, path)
+	for message in raster.failures:
+		_fail(str(message))
+	if result.is_empty():
+		return
+	text_rows.append(result.row)
+	_emit_mesh(label, result.mesh, world, Color.WHITE, path)
 
 
 func _color(values: Dictionary, name: String, fallback: Color) -> Color:
