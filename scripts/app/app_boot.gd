@@ -64,6 +64,10 @@ var _hero_viewport: SubViewport
 var _hero: Node3D
 var _hero_camera: Camera3D
 var _hero_clock := 0.0
+var _opening_cover: CanvasLayer
+var _cover_scene := ""
+var _clear_color_before := Color.BLACK
+var _owns_clear_color := false
 
 
 func _ready() -> void:
@@ -191,6 +195,7 @@ func _begin_loading(scene_id: String) -> void:
 
 func _set_phase(value: String) -> void:
 	load_phase = value
+	_sync_opening_cover()
 	load_state_changed.emit(value)
 
 
@@ -289,7 +294,7 @@ func _finish_loading() -> void:
 	if target_scene == "kart":
 		# The optional film belongs to this fresh launch. Returning from a race or
 		# the Parcours reuses the prepared menu without requesting a second film.
-		SceneRouter.launch_options["kartOpeningFilm"] = not _reduced_motion
+		SceneRouter.launch_options["kartOpeningFilm"] = _wants_kart_opening()
 		SceneRouter.launch_options["kartEntryPrepared"] = true
 	# Present the actually ready scene once; do not fade a not-yet-drawn hero.
 	if DisplayServer.get_name() != "headless":
@@ -346,6 +351,8 @@ func _notification(what: int) -> void:
 
 
 func _show_cover(scene_id: String) -> void:
+	_cover_scene = scene_id
+	_sync_opening_cover()
 	var cover: TextureRect = $Layer/Background
 	# Until a renderer capture of this lesson is shipped, use the neutral
 	# loading surface instead of falsely presenting the Kart world as learning.
@@ -391,6 +398,39 @@ func _show_cover(scene_id: String) -> void:
 	glass.set_border_width_all(2)
 	glass.set_corner_radius_all(22)
 	($Layer/BottomPanel as Panel).add_theme_stylebox_override("panel", glass)
+
+
+func _wants_kart_opening() -> bool:
+	return _cover_scene == "kart" and not _reduced_motion and bool(SceneRouter.launch_options.get("kartOpeningFilm", true))
+
+
+func _sync_opening_cover() -> void:
+	if not is_instance_valid(_opening_cover):
+		_opening_cover = CanvasLayer.new()
+		_opening_cover.name = "IntroCover"
+		_opening_cover.layer = 90
+		add_child(_opening_cover)
+		var black := ColorRect.new()
+		black.name = "Black"
+		black.color = Color.BLACK
+		black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_opening_cover.add_child(black)
+	# The existing retry/error UI remains real and visible. Saving errors are
+	# handled by the host before it opens Godot; no progress is fabricated here.
+	_opening_cover.visible = _wants_kart_opening() and load_phase != "error"
+	if _opening_cover.visible and not _owns_clear_color:
+		_clear_color_before = RenderingServer.get_default_clear_color()
+		_owns_clear_color = true
+		RenderingServer.set_default_clear_color(Color.BLACK)
+	elif not _opening_cover.visible:
+		_restore_clear_color()
+
+
+func _restore_clear_color() -> void:
+	if _owns_clear_color:
+		RenderingServer.set_default_clear_color(_clear_color_before)
+		_owns_clear_color = false
 
 
 func _layout() -> void:
@@ -461,6 +501,7 @@ func _layout() -> void:
 
 
 func _exit_tree() -> void:
+	_restore_clear_color()
 	if MobileRuntime.safe_area_changed.is_connected(_layout):
 		MobileRuntime.safe_area_changed.disconnect(_layout)
 	if get_viewport().size_changed.is_connected(_layout):

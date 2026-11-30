@@ -72,7 +72,9 @@ func _commit_loaded_scene(scene_id: String, scene: PackedScene) -> void:
 	# current_scene is null. No screenshot/readback and no duplicate menu.
 	var previous := get_tree().current_scene
 	if DisplayServer.get_name() != "headless" and is_instance_valid(previous):
-		var background := previous.get_node_or_null("Layer/Background") as TextureRect
+		var background := previous.get_node_or_null("IntroCover/Black") as Control
+		if background == null or not background.is_visible_in_tree():
+			background = previous.get_node_or_null("Layer/Background") as Control
 		if background != null:
 			entry_cover = CanvasLayer.new()
 			entry_cover.layer = 100
@@ -92,7 +94,7 @@ func _commit_loaded_scene(scene_id: String, scene: PackedScene) -> void:
 	print("[Router] loaded:%s (%s)" % [scene_id, scene.resource_path])
 	if is_instance_valid(entry_cover):
 		await RenderingServer.frame_post_draw
-		var cover := entry_cover.get_child(0) as TextureRect
+		var cover := entry_cover.get_child(0) as Control
 		if bool(launch_options.get("reduceAnimations", false)):
 			entry_cover.queue_free()
 		else:

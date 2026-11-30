@@ -1,18 +1,22 @@
 extends Control
-## Lumo-Kart-Intro: Lumo fährt auf einer Lichtbahn ins Bild, driftet auf die
-## Garagenbühne, das Logo erscheint und Lumo freut sich. Tippen oder eine Taste
-## überspringt jederzeit; danach ist das Menü sofort bedienbar. Nur Bild und Ton,
-## keine Lern- oder Spielzustände.
+## Offline opening: black, original animated logo, three seconds of black,
+## actual racing film, then a controlled image/sound crossfade into the menu.
+## Presentation state never modifies rewards, profiles or race progress.
 
 signal finished
+signal transition_started
+signal playback_failed(reason: String)
 
-const OPENING_PATH := "res://assets/kart/track_stage/clips/windwerk_auftakt.ogv"
+const OPENING_PATH := "res://assets/kart/track_stage/clips/lumo_kart_action_v1.ogv"
+const SEQUENCE = preload("res://scripts/games/kart_intro_sequence.gd")
+const BRAND = preload("res://assets/kart/landing/kart_logo_art.webp")
+const BRAND_SHADER = preload("res://shaders/kart_intro_logo.gdshader")
 const WORDMARK = preload("res://scripts/games/kart_wordmark.gd")
 const VEHICLE = preload("res://scripts/games/kart_vehicle.gd")
 const SHAPES = preload("res://scripts/games/kart_world_meshes.gd")
 const UI = preload("res://scripts/games/kart_ui_theme.gd")
 const DURATION: float = 4.4
-const FADE: float = 0.35
+const FADE: float = SEQUENCE.CROSSFADE_SECONDS
 const DRIVE_END: float = 1.45
 const DRIFT_END: float = 2.45
 const SETTLE_END: float = 2.95
@@ -37,35 +41,110 @@ var leaving: bool = false
 var fade_left: float = 0.0
 var _cues: Dictionary = {}
 var film: VideoStreamPlayer
-var film_title: Control
+var sequence := SEQUENCE.new()
+var media_ready := false
+## Internal capture/test control, never read from host or saved game options.
+var force_live_stage := false
+var _brand: TextureRect
+var _brand_material: ShaderMaterial
+var _skip_button: Button
+var _frame: AspectRatioContainer
+var _live_root: Control
+var _background := false
+var _focused := true
+var _reported_media_error := false
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_STOP
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	theme = UI.create()
-	if ResourceLoader.exists(OPENING_PATH):
+	var matte := ColorRect.new()
+	matte.name = "OpeningBlack"
+	matte.color = Color.BLACK
+	matte.mouse_filter = MOUSE_FILTER_IGNORE
+	matte.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(matte)
+	_brand = TextureRect.new()
+	_brand.texture = BRAND
+	_brand.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_brand.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_brand.mouse_filter = MOUSE_FILTER_IGNORE
+	_brand.modulate.a = 0.0
+	_brand_material = ShaderMaterial.new()
+	_brand_material.shader = BRAND_SHADER
+	_brand.material = _brand_material
+	add_child(_brand)
+	_skip_button = Button.new()
+	_skip_button.text = "Überspringen"
+	_skip_button.focus_mode = Control.FOCUS_NONE
+	_skip_button.disabled = true
+	_skip_button.hide()
+	_skip_button.pressed.connect(request_skip)
+	add_child(_skip_button)
+	if not force_live_stage and ResourceLoader.exists(OPENING_PATH):
 		var source := load(OPENING_PATH) as VideoStream
 		if source != null:
-			_show_film(source)
-			return
+			_prepare_film(source)
+	if not media_ready:
+		# Keep the original real-character fallback available on a damaged pack.
+		# Its presence never satisfies the film/decode acceptance checks.
+		_prepare_live_stage()
+		if not force_live_stage:
+			_report_media_error("missing_or_invalid_action_film")
+	resized.connect(_layout)
+	_layout()
+
+
+func _prepare_film(source: VideoStream) -> void:
+	_frame = AspectRatioContainer.new()
+	_frame.ratio = 16.0 / 9.0
+	_frame.stretch_mode = AspectRatioContainer.STRETCH_FIT
+	_frame.mouse_filter = MOUSE_FILTER_IGNORE
+	_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_frame.hide()
+	add_child(_frame)
+	move_child(_frame, 1)
+	film = VideoStreamPlayer.new()
+	film.expand = true
+	film.mouse_filter = MOUSE_FILTER_IGNORE
+	film.loop = false
+	film.stream = source
+	film.finished.connect(_film_finished)
+	_frame.add_child(film)
+	media_ready = absf(film.get_stream_length() - SEQUENCE.ACTION_SECONDS) <= SEQUENCE.FRAME_SECONDS * 2.0
+	if not media_ready:
+		film.stop()
+		film.stream = null
+		_frame.queue_free()
+		film = null
+
+
+func _prepare_live_stage() -> void:
+	_live_root = Control.new()
+	_live_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_live_root.mouse_filter = MOUSE_FILTER_IGNORE
+	_live_root.hide()
+	add_child(_live_root)
+	move_child(_live_root, 1)
 	var background := TextureRect.new()
 	background.texture = preload("res://assets/kart/menu/lumo-world.webp")
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = MOUSE_FILTER_IGNORE
-	add_child(background)
+	_live_root.add_child(background)
 	var veil := ColorRect.new()
 	veil.color = Color(0.008, 0.024, 0.075, 0.72)
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	veil.mouse_filter = MOUSE_FILTER_IGNORE
-	add_child(veil)
+	_live_root.add_child(veil)
 	var stage_box := SubViewportContainer.new()
 	stage_box.stretch = true
 	stage_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	stage_box.mouse_filter = MOUSE_FILTER_IGNORE
-	add_child(stage_box)
+	_live_root.add_child(stage_box)
 	var viewport := SubViewport.new()
 	viewport.own_world_3d = true
 	viewport.transparent_bg = true
@@ -74,55 +153,24 @@ func _ready() -> void:
 	stage_box.add_child(viewport)
 	_build_stage(viewport)
 	_build_logo()
-	resized.connect(_layout)
-	_layout()
 	_update(0.0)
 
 
-func _show_film(source: VideoStream) -> void:
-	var matte := ColorRect.new()
-	matte.color = Color("111d2b")
-	matte.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	matte.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(matte)
-	var frame := AspectRatioContainer.new()
-	frame.ratio = 16.0 / 9.0
-	frame.stretch_mode = AspectRatioContainer.STRETCH_FIT
-	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(frame)
-	film = VideoStreamPlayer.new()
-	film.expand = true
-	film.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	film.stream = source
-	film.finished.connect(leave)
-	frame.add_child(film)
-	film_title = WORDMARK.new()
-	film_title.modulate.a = 0.0
-	film.add_child(film_title)
-	film.resized.connect(_film_layout)
-	hint = Label.new()
-	hint.text = "Überspringen"
-	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hint.add_theme_font_override("font", UI.BODY)
-	hint.add_theme_font_size_override("font_size", 24)
-	hint.add_theme_color_override("font_color", Color("fff4db"))
-	var plate := StyleBoxFlat.new()
-	plate.bg_color = Color(.04,.09,.14,.85)
-	plate.set_corner_radius_all(18)
-	plate.set_content_margin_all(10)
-	hint.add_theme_stylebox_override("normal", plate)
-	add_child(hint)
-	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT,Control.PRESET_MODE_MINSIZE, 20)
-	hint.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	hint.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	film.play()
-
-
-func _film_layout() -> void:
-	var width := minf(film.size.x * .48, 505.0)
-	film_title.size = Vector2(width, width * .245)
-	film_title.position = Vector2(film.size.x * .045, film.size.y * .08)
+func _layout() -> void:
+	if not is_instance_valid(_brand) or size.x <= 0.0 or size.y <= 0.0:
+		return
+	var width := minf(size.x * 0.62, size.y * 1.12)
+	_brand.size = Vector2(width, width * float(BRAND.get_height()) / float(BRAND.get_width()))
+	_brand.position = (size - _brand.size) * 0.5
+	_brand.pivot_offset = _brand.size * 0.5
+	var pixels := Vector2(get_window().size)
+	var density := MobileRuntime.get_ui_density()
+	var units_per_dp := maxf(size.x / maxf(1.0, pixels.x / density), size.y / maxf(1.0, pixels.y / density))
+	_skip_button.custom_minimum_size = Vector2(156.0, 52.0) * units_per_dp
+	_skip_button.add_theme_font_size_override("font_size", roundi(20.0 * units_per_dp))
+	_skip_button.size = _skip_button.get_combined_minimum_size()
+	_skip_button.position = size - _skip_button.size - Vector2.ONE * 18.0 * units_per_dp
+	_layout_live()
 
 
 func _build_stage(viewport: SubViewport) -> void:
@@ -231,7 +279,7 @@ func _glow(color: Color) -> StandardMaterial3D:
 func _build_logo() -> void:
 	logo = Control.new()
 	logo.mouse_filter = MOUSE_FILTER_IGNORE
-	add_child(logo)
+	_live_root.add_child(logo)
 	lumo_label = _logo_label("LUMO", Color("f7fbff"), Color("53ddfd"))
 	logo.add_child(lumo_label)
 	kart_label = _logo_label("KART", Color("53ddfd"), Color("0a3f8f"))
@@ -253,14 +301,14 @@ func _build_logo() -> void:
 	tagline.add_theme_color_override("font_color", Color("9fe8ff"))
 	tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tagline.mouse_filter = MOUSE_FILTER_IGNORE
-	add_child(tagline)
+	_live_root.add_child(tagline)
 	hint = Label.new()
-	hint.text = "Tippen zum Überspringen"
+	hint.text = "Menü wird vorbereitet …"
 	hint.add_theme_font_override("font", UI.BODY)
 	hint.add_theme_color_override("font_color", Color(0.75, 0.86, 1.0, 0.75))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.mouse_filter = MOUSE_FILTER_IGNORE
-	add_child(hint)
+	_live_root.add_child(hint)
 
 
 func _logo_label(text: String, fill: Color, glow: Color) -> Label:
@@ -277,7 +325,7 @@ func _logo_label(text: String, fill: Color, glow: Color) -> Label:
 	return label
 
 
-func _layout() -> void:
+func _layout_live() -> void:
 	if not is_instance_valid(logo):
 		return
 	var area: Vector2 = size
@@ -315,27 +363,82 @@ func _layout() -> void:
 
 
 func _process(delta: float) -> void:
-	if leaving:
-		fade_left = maxf(0.0, fade_left - delta)
-		modulate.a = fade_left / FADE
-		if fade_left <= 0.0:
-			finished.emit()
-			queue_free()
-		return
-	time += delta
+	_apply_media_state()
+	var previous_phase := sequence.phase
+	var playhead := film.stream_position if is_instance_valid(film) else 0.0
+	sequence.advance(delta, playhead, _presentation_paused())
+	if sequence.phase != previous_phase:
+		if sequence.phase == &"logo":
+			_cue("whoosh", 0.0, 0.0)
+		elif sequence.phase == &"action":
+			_start_action()
+	_brand.modulate.a = sequence.logo_alpha()
+	_brand.scale = Vector2.ONE * lerpf(0.94, 1.0, smoothstep(0.0, 1.25, sequence.phase_time))
+	_brand_material.set_shader_parameter("sweep", lerpf(-0.25, 1.45, clampf(sequence.phase_time / 1.9, 0.0, 1.0)))
+	if sequence.phase == &"action":
+		if media_ready:
+			if sequence.decoder_failed:
+				_report_media_error("decoder_stalled")
+				_begin_menu("decoder_error")
+			elif sequence.action_time >= SEQUENCE.ACTION_SECONDS - FADE:
+				_begin_menu("complete")
+		else:
+			if not _presentation_paused():
+				time += minf(maxf(delta, 0.0), 0.25)
+				_update(time)
+			if time >= DURATION:
+				_begin_menu("missing_media")
+	_skip_button.visible = sequence.can_skip()
+	_skip_button.disabled = not sequence.can_skip()
+	modulate.a = sequence.opacity()
+	fade_left = FADE * sequence.opacity() if leaving else 0.0
+	if sequence.phase == &"done":
+		if is_instance_valid(film):
+			film.stop()
+			film.stream = null
+		finished.emit()
+		queue_free()
+
+
+func _start_action() -> void:
 	if is_instance_valid(film):
-		var playhead := film.stream_position
-		film_title.modulate.a = smoothstep(4.55, 5.1, playhead)
-		_cue("start", .12, playhead)
-		_cue("whoosh", 1.25, playhead)
-		_cue("boost", 3.05, playhead)
-		# An unavailable decoder must never strand a child before the menu.
-		if time > 9.0 and playhead < .1:
-			leave()
+		_frame.show()
+		film.play()
+	else:
+		_live_root.show()
+	if is_instance_valid(audio) and audio.has_method("play_intro_music"):
+		audio.play_intro_music()
+
+
+func _presentation_paused() -> bool:
+	return _background or not _focused or (is_inside_tree() and get_tree().paused)
+
+
+func _apply_media_state() -> void:
+	if not is_instance_valid(film):
 		return
-	_update(time)
-	if time >= DURATION:
-		leave()
+	film.paused = _presentation_paused()
+	var allowed := is_instance_valid(audio) and not audio._blocked()
+	var gain: float = audio.effects_volume if allowed else 0.0
+	film.volume = gain * sequence.opacity()
+
+
+func _film_finished() -> void:
+	if leaving:
+		return
+	if not sequence.begin_transition("complete"):
+		_report_media_error("action_film_ended_early")
+		_begin_menu("decoder_error")
+	else:
+		_prepare_menu_transition()
+
+
+func _report_media_error(reason: String) -> void:
+	if _reported_media_error:
+		return
+	_reported_media_error = true
+	push_warning("[KartIntro] MEDIA_ERROR: " + reason)
+	playback_failed.emit(reason)
 
 
 ## Zeitgesteuerte Szene; auch von Tests direkt mit festen Zeitpunkten aufrufbar.
@@ -402,22 +505,72 @@ func _cue(kind: String, at: float, t: float) -> void:
 		audio.effect(kind)
 
 
+func request_skip() -> bool:
+	return _begin_menu("skip")
+
+
+## Back/keyboard and touch use the same actual decoder-time gate.
 func leave() -> void:
-	if leaving:
-		return
+	request_skip()
+
+
+func _begin_menu(reason: String) -> bool:
+	if not sequence.begin_transition(reason):
+		return false
+	_prepare_menu_transition()
+	return true
+
+
+func _prepare_menu_transition() -> void:
 	leaving = true
-	fade_left = FADE
-	# Während des Ausblendens geht jeder Tipp schon ans Menü darunter.
-	mouse_filter = MOUSE_FILTER_IGNORE
+	_skip_button.hide()
+	transition_started.emit()
+	# The owner restores its actual menu/preview first. Keep the opaque film
+	# above it until a rendered frame exists; no stale screenshot is substituted.
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+	else:
+		await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	if is_instance_valid(audio):
+		audio.play_menu(FADE)
+	sequence.menu_ready()
 
 
 func _gui_input(event: InputEvent) -> void:
 	if (event is InputEventMouseButton or event is InputEventScreenTouch) and event.pressed:
-		leave()
+		request_skip()
 		accept_event()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event.pressed and not event.echo and not leaving:
-		leave()
+	if event.pressed and not event.echo:
+		request_skip()
 		get_viewport().set_input_as_handled()
+
+
+func _notification(what: int) -> void:
+	if what not in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED,
+		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT,
+		NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_WM_WINDOW_FOCUS_IN]:
+		return
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED:
+			_background = true
+		NOTIFICATION_APPLICATION_RESUMED:
+			_background = false
+		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+			_focused = false
+		NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_WM_WINDOW_FOCUS_IN:
+			_focused = true
+	_apply_media_state()
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(film):
+		film.stop()
+		film.stream = null

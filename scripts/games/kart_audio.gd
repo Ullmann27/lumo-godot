@@ -275,9 +275,14 @@ func effect_db() -> float:
 	return QUIET_DB if effects_volume <= 0.01 else EFFECT_DB + linear_to_db(effects_volume)
 
 
-func play_menu() -> void:
+func play_menu(transition_seconds: float = 0.45) -> void:
 	_track_id = ""
-	_play_music("garage")
+	_play_music("garage", false, transition_seconds)
+
+
+func play_intro_music() -> void:
+	_track_id = ""
+	_play_music("sonnenhafen", false, 0.8, true)
 
 
 func play_track(track_id: Variant) -> void:
@@ -315,7 +320,7 @@ func update_reference_course(world: Node) -> String:
 	return desired if _current == desired else ""
 
 
-func _play_music(track: String, preserve_phase: bool = false) -> void:
+func _play_music(track: String, preserve_phase: bool = false, transition_seconds: float = 0.45, fade_from_silence: bool = false) -> void:
 	_ensure_players()
 	if track == _current:
 		_apply_pause()
@@ -341,10 +346,10 @@ func _play_music(track: String, preserve_phase: bool = false) -> void:
 	var next := _music[_active]
 	next.stop()
 	next.stream = stream
-	next.volume_db = QUIET_DB if previous.playing else music_db()
+	next.volume_db = QUIET_DB if previous.playing or fade_from_silence else music_db()
 	next.play(fposmod(phase, maxf(stream.get_length(), 0.01)))
-	if previous.playing and is_inside_tree():
-		var transition: float = 1.2 if preserve_phase else 0.45
+	if (previous.playing or fade_from_silence) and is_inside_tree():
+		var transition: float = 1.2 if preserve_phase else clampf(transition_seconds, 0.1, 2.0)
 		_fade = create_tween().set_parallel(true)
 		_fade_paused = false
 		_fade.tween_property(previous, "volume_db", QUIET_DB, transition)
