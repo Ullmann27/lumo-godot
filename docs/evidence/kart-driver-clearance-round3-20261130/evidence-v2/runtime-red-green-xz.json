@@ -1,0 +1,9 @@
+{
+  "archive": "runtime-red-green.tar.xz",
+  "bytes": 2488164,
+  "sha256": "b42eaada8255a673e696ae772277c16a12551054f764b23b5052104c582a9075",
+  "files": 292,
+  "elapsed_seconds": 7.08310174799999,
+  "verified_members": 292,
+  "all_member_bytes_verified": true
+}

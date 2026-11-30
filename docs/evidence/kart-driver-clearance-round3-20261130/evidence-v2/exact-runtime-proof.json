@@ -1,0 +1,366 @@
+{
+  "status": "GEOMETRY_ONLY_PASS_VISUAL_REVIEW_REJECTED",
+  "production_registered": false,
+  "source_base_commit": "e38f94dd00ae93eeb2323dd77e3e4c43d9d1d41e",
+  "capture_fix_commit": "2c35597d8c0bf4c85ac7f78e814c4922efdf1c7d",
+  "generator_commit": "ede7a9ed38acab4c0c2e5943becf5ff3614d3384",
+  "candidate_sha256": "22954b4ed58c9925542dc1255a46cda91a21dbaee445df89022fc46c6969191b",
+  "r03_spec_sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00",
+  "verifier_sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c",
+  "capture_method": "surface_get_arrays-original-indices-float32-v1",
+  "full_skin_triangles": 34320,
+  "full_skin_topology_identical": true,
+  "all_27_skin_payloads_match_original_and_r03": true,
+  "skin_files": [
+    {
+      "key": "kupferpfeil_seated_lod0",
+      "original_sha256": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66",
+      "candidate_sha256": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66",
+      "r03_sha256": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66"
+    },
+    {
+      "key": "kupferpfeil_seated_lod1",
+      "original_sha256": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66",
+      "candidate_sha256": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66",
+      "r03_sha256": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66"
+    },
+    {
+      "key": "kupferpfeil_seated_lod2",
+      "original_sha256": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66",
+      "candidate_sha256": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66",
+      "r03_sha256": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66"
+    },
+    {
+      "key": "kupferpfeil_left_lod0",
+      "original_sha256": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678",
+      "candidate_sha256": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678",
+      "r03_sha256": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678"
+    },
+    {
+      "key": "kupferpfeil_left_lod1",
+      "original_sha256": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678",
+      "candidate_sha256": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678",
+      "r03_sha256": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678"
+    },
+    {
+      "key": "kupferpfeil_left_lod2",
+      "original_sha256": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678",
+      "candidate_sha256": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678",
+      "r03_sha256": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678"
+    },
+    {
+      "key": "kupferpfeil_right_lod0",
+      "original_sha256": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5",
+      "candidate_sha256": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5",
+      "r03_sha256": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5"
+    },
+    {
+      "key": "kupferpfeil_right_lod1",
+      "original_sha256": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5",
+      "candidate_sha256": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5",
+      "r03_sha256": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5"
+    },
+    {
+      "key": "kupferpfeil_right_lod2",
+      "original_sha256": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5",
+      "candidate_sha256": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5",
+      "r03_sha256": "f801f7fd3e236519a840dac8b77e199974fd3ecacca5f8c827e35f711c559ff5"
+    },
+    {
+      "key": "kupferpfeil_drift_lod0",
+      "original_sha256": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033",
+      "candidate_sha256": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033",
+      "r03_sha256": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033"
+    },
+    {
+      "key": "kupferpfeil_drift_lod1",
+      "original_sha256": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033",
+      "candidate_sha256": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033",
+      "r03_sha256": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033"
+    },
+    {
+      "key": "kupferpfeil_drift_lod2",
+      "original_sha256": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033",
+      "candidate_sha256": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033",
+      "r03_sha256": "2fd9720c51c03f59a290ab8c08b2371850fecfd0ac920fe26845a0c5431f7033"
+    },
+    {
+      "key": "kupferpfeil_boost_lod0",
+      "original_sha256": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c",
+      "candidate_sha256": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c",
+      "r03_sha256": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c"
+    },
+    {
+      "key": "kupferpfeil_boost_lod1",
+      "original_sha256": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c",
+      "candidate_sha256": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c",
+      "r03_sha256": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c"
+    },
+    {
+      "key": "kupferpfeil_boost_lod2",
+      "original_sha256": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c",
+      "candidate_sha256": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c",
+      "r03_sha256": "7ba5ced96e36b25f377c4b74628682fa42a157a804e1e336c030dbe18be4160c"
+    },
+    {
+      "key": "kupferpfeil_jump_lod0",
+      "original_sha256": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660",
+      "candidate_sha256": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660",
+      "r03_sha256": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660"
+    },
+    {
+      "key": "kupferpfeil_jump_lod1",
+      "original_sha256": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660",
+      "candidate_sha256": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660",
+      "r03_sha256": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660"
+    },
+    {
+      "key": "kupferpfeil_jump_lod2",
+      "original_sha256": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660",
+      "candidate_sha256": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660",
+      "r03_sha256": "78e7b353ae883d0cb760dfb0fa67b43ca0640a4df81da69c4ece1f79b318a660"
+    },
+    {
+      "key": "kupferpfeil_landing_lod0",
+      "original_sha256": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db",
+      "candidate_sha256": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db",
+      "r03_sha256": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db"
+    },
+    {
+      "key": "kupferpfeil_landing_lod1",
+      "original_sha256": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db",
+      "candidate_sha256": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db",
+      "r03_sha256": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db"
+    },
+    {
+      "key": "kupferpfeil_landing_lod2",
+      "original_sha256": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db",
+      "candidate_sha256": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db",
+      "r03_sha256": "73c637bb9d14f766acb3b783129a64b76232d6a7e58b070225e50ff3f4fde6db"
+    },
+    {
+      "key": "kupferpfeil_hit_lod0",
+      "original_sha256": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198",
+      "candidate_sha256": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198",
+      "r03_sha256": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198"
+    },
+    {
+      "key": "kupferpfeil_hit_lod1",
+      "original_sha256": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198",
+      "candidate_sha256": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198",
+      "r03_sha256": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198"
+    },
+    {
+      "key": "kupferpfeil_hit_lod2",
+      "original_sha256": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198",
+      "candidate_sha256": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198",
+      "r03_sha256": "f22dd5ba2999c3030f439de983002809330654130bd1992f360b535585640198"
+    },
+    {
+      "key": "kupferpfeil_celebrate_lod0",
+      "original_sha256": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0",
+      "candidate_sha256": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0",
+      "r03_sha256": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0"
+    },
+    {
+      "key": "kupferpfeil_celebrate_lod1",
+      "original_sha256": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0",
+      "candidate_sha256": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0",
+      "r03_sha256": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0"
+    },
+    {
+      "key": "kupferpfeil_celebrate_lod2",
+      "original_sha256": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0",
+      "candidate_sha256": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0",
+      "r03_sha256": "f292d916fd98a57f2a01e3df87284162ed860d82edcd31a50bef104894d64bd0"
+    }
+  ],
+  "actual_resource_loader_meshes": [
+    {
+      "lod": 0,
+      "original_glb_triangles": 16920,
+      "actual_visible_triangles": 16920,
+      "triangle_positions_exactly_preserved": true
+    },
+    {
+      "lod": 1,
+      "original_glb_triangles": 6880,
+      "actual_visible_triangles": 6880,
+      "triangle_positions_exactly_preserved": true
+    },
+    {
+      "lod": 2,
+      "original_glb_triangles": 3452,
+      "actual_visible_triangles": 3452,
+      "triangle_positions_exactly_preserved": true
+    }
+  ],
+  "material_surfaces": {
+    "LOD0": [
+      "GraphiteComposite",
+      "WovenSeatUpholstery",
+      "BrushedAluminium",
+      "SatinAccent",
+      "RearBrakeLens",
+      "Fleet_kupferpfeil_paint",
+      "InsetCyanLens",
+      "CeramicPearl",
+      "TailPassageInterior"
+    ],
+    "LOD1": [
+      "GraphiteComposite",
+      "WovenSeatUpholstery",
+      "BrushedAluminium",
+      "SatinAccent",
+      "RearBrakeLens",
+      "Fleet_kupferpfeil_paint",
+      "InsetCyanLens",
+      "CeramicPearl",
+      "TailPassageInterior"
+    ],
+    "LOD2": [
+      "GraphiteComposite",
+      "WovenSeatUpholstery",
+      "BrushedAluminium",
+      "SatinAccent",
+      "RearBrakeLens",
+      "Fleet_kupferpfeil_paint",
+      "InsetCyanLens",
+      "CeramicPearl",
+      "TailPassageInterior"
+    ],
+    "ShowroomDetail": [
+      "LampGlass",
+      "Titanium_bbb29d",
+      "Titanium_847199",
+      "Titanium_697998"
+    ]
+  },
+  "all_captured_position_buffers_hash_verified": true,
+  "maximum_contact_error_m": {
+    "hand_error_m": 0.000980441458523273,
+    "foot_error_m": 5.33120157797384e-07,
+    "sole_error_m": 4.41682338714593e-06
+  },
+  "runs": {
+    "original27": {
+      "command": [
+        "/usr/bin/blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/run/lumo-geometry-e38-20261130/tools/lumo_kart_art/review/verify_tail_fleet.py",
+        "--",
+        "--samples",
+        "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/evidence-v2/original27",
+        "--output",
+        "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/evidence-v2/original27-bvh.json"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 19.88739730600014,
+      "peak_rss_bytes": 284069888,
+      "minimum_available_bytes": 5559123968,
+      "abort": null,
+      "verifier_sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c",
+      "status": "FAIL",
+      "sample_count": 27,
+      "failure_count": 117,
+      "failed_samples": 27,
+      "report_sha256": "4fa3c33419ad09f561217154e3284c9938a3723a87f7289e5cdd94a0636244a8",
+      "full_skin_triangles": 34320
+    },
+    "candidate27-resource": {
+      "command": [
+        "/usr/bin/blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/run/lumo-geometry-e38-20261130/tools/lumo_kart_art/review/verify_tail_fleet.py",
+        "--",
+        "--samples",
+        "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/evidence-v2/candidate27-resource",
+        "--output",
+        "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/evidence-v2/candidate27-resource-bvh.json"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 17.677159110000048,
+      "peak_rss_bytes": 285638656,
+      "minimum_available_bytes": 5562494976,
+      "abort": null,
+      "verifier_sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c",
+      "status": "FAIL",
+      "sample_count": 27,
+      "failure_count": 18,
+      "failed_samples": 18,
+      "report_sha256": "8f2f7a5bc0801e6ada69c75cee4e249a7eed848b4ead0b169585447f9bfd1022",
+      "full_skin_triangles": 34320
+    },
+    "original27-renderarrays": {
+      "command": [
+        "/usr/bin/blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/run/lumo-geometry-e38-20261130/tools/lumo_kart_art/review/verify_tail_fleet.py",
+        "--",
+        "--samples",
+        "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/evidence-v2/original27-renderarrays",
+        "--output",
+        "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/evidence-v2/original27-renderarrays-bvh.json"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 21.05879461900031,
+      "peak_rss_bytes": 287485952,
+      "minimum_available_bytes": 5856530432,
+      "abort": null,
+      "error_lines": [],
+      "status": "FAIL",
+      "sample_count": 27,
+      "failure_count": 117,
+      "failed_samples": 27,
+      "report_sha256": "176fe1df04f08ac2d86cdfa4dc1d0a2629b9289ed37f5b684a21d225da041a57",
+      "full_skin_triangles": 34320,
+      "verifier_sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c"
+    },
+    "candidate27-renderarrays": {
+      "command": [
+        "/usr/bin/blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/run/lumo-geometry-e38-20261130/tools/lumo_kart_art/review/verify_tail_fleet.py",
+        "--",
+        "--samples",
+        "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/evidence-v2/candidate27-renderarrays",
+        "--output",
+        "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/evidence-v2/candidate27-renderarrays-bvh.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 18.537447838999924,
+      "peak_rss_bytes": 286978048,
+      "minimum_available_bytes": 5708251136,
+      "abort": null,
+      "error_lines": [],
+      "status": "PASS",
+      "sample_count": 27,
+      "failure_count": 0,
+      "failed_samples": 0,
+      "report_sha256": "f53052801707ab3a4854c814577ad3d3388556b29d0ce3b4142c84e9656ae8bd",
+      "full_skin_triangles": 34320,
+      "verifier_sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c"
+    }
+  },
+  "visual_limit": "CPU model review rejected the raw V2 seat/rear-body losses. This GLB is not registered for production; improved component-aware shape and full rendered acceptance remain required."
+}

@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/usr/bin/blender",
+    "-b",
+    "-t",
+    "1",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "/run/lumo-geometry-e38-20261130/tools/lumo_kart_art/review/verify_tail_fleet.py",
+    "--",
+    "--samples",
+    "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/evidence-v2/candidate27-renderarrays",
+    "--output",
+    "/workspace/scratch/a419059a55eb/lumo-clearance-isolated-20261130/evidence-v2/candidate27-renderarrays-bvh.json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 18.537447838999924,
+  "peak_rss_bytes": 286978048,
+  "minimum_available_bytes": 5708251136,
+  "abort": null,
+  "error_lines": [],
+  "status": "PASS",
+  "sample_count": 27,
+  "failure_count": 0,
+  "failed_samples": 0,
+  "report_sha256": "f53052801707ab3a4854c814577ad3d3388556b29d0ce3b4142c84e9656ae8bd",
+  "full_skin_triangles": 34320,
+  "verifier_sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c"
+}
