@@ -2,7 +2,7 @@ name: Lumo NextGen actual 24-design fleet review
 
 on:
   push:
-    branches: [refresh/lumo-nextgen-20261129, integration/lumo-fleet-audio-20261129]
+    branches: [refresh/lumo-nextgen-20261129, integration/lumo-fleet-audio-20261129, integration/lumo-four-chat-zero-20261129]
     paths:
       - .github/workflows/lumo-nextgen-fleet-review.yml
       - assets/kart/production/meshy_lods/**
@@ -130,7 +130,7 @@ jobs:
             exit 1
           fi
           grep -F '[NextGenFleet] PASS designs=24 captures=120 backgrounds=3' "$RUNNER_TEMP/fleet-proof/render.log"
-          grep -F '[NextGenFleet] FEEDBACK PASS captures=168' "$RUNNER_TEMP/fleet-proof/render.log"
+          grep -F '[NextGenFleet] FEEDBACK PASS captures=288' "$RUNNER_TEMP/fleet-proof/render.log"
       - name: Verify coverage, frozen poses, real rasters and exact source blobs
         shell: bash
         run: |
@@ -151,7 +151,7 @@ jobs:
           report = json.loads((captures / 'fleet-capture.json').read_text())
           pin = os.environ['PRODUCT_REVISION']
           harness = (proof / 'HARNESS-COMMIT.txt').read_text().strip()
-          assert report['schema_version'] == 3
+          assert report['schema_version'] == 4
           assert report['result'] == 'PASS'
           assert report['product_source_commit'] == pin
           assert report['harness_source_commit'] == harness
@@ -235,7 +235,7 @@ jobs:
               expected_files.add(filename)
           assert set(seen) == expected_ids and all(views == expected_views for views in seen.values())
           feedback_files = [entry['file'] for entry in report['feedback_captures']]
-          assert len(feedback_files) == len(set(feedback_files)) == report['feedback_capture_count'] == 168
+          assert len(feedback_files) == len(set(feedback_files)) == report['feedback_capture_count'] == 288
           assert all(Path(name).name == name and name not in expected_files for name in feedback_files)
           assert {path.name for path in captures.glob('*.png')} == expected_files | set(feedback_files)
           lod_manifest = json.loads((product / 'assets/kart/production/meshy_lods/manifest.json').read_text())

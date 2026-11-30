@@ -1,0 +1,4 @@
+# Canonical product is freshly fetched after completed first GitHub acceptance.
+# Historical migration branches retain their original CI and evidence.
+include:
+  - local: /.gitlab/ci/dual-native.yml
