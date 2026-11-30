@@ -1,0 +1,610 @@
+{
+  "schema_version": 1,
+  "scope": "GitLab provider port, actual Bash/Python fixtures; no engine/import/render acceptance",
+  "source_commit": "67ba1b0e516bb685dbbb84350f180715a0213077",
+  "bash_blocks": 142,
+  "error_gate_fixtures": 98,
+  "bindings": [
+    {
+      "key": "kart-audio-refresh",
+      "blob": "d317d3ec2f0e532120d2e1d5d4c5a30e41aed381",
+      "steps": 4
+    },
+    {
+      "key": "kart-rival-feedback",
+      "blob": "6c83d91ca091b2fe453ab97a6bc3667b828ec8fe",
+      "steps": 8
+    },
+    {
+      "key": "kart-stage2-regression",
+      "blob": "5145a84d3aacc67dff6623cfec4c79e226083480",
+      "steps": 25
+    },
+    {
+      "key": "kart-vehicle-regression",
+      "blob": "56e3203767dffd8f7edef6c3e906434200e089ad",
+      "steps": 5
+    },
+    {
+      "key": "kart-video-visual-grade",
+      "blob": "8eecd466fe35109c09eda306d5cbadbaa9fe6042",
+      "steps": 7
+    },
+    {
+      "key": "lumo-argon-coordinate-audit",
+      "blob": "af942cdfeff572dcf573d43b9dd2c225aa9981fc",
+      "steps": 7
+    },
+    {
+      "key": "lumo-asphalt-visual-qa",
+      "blob": "964614aaea4c23a8660b81e134a162b89a70ef27",
+      "steps": 7
+    },
+    {
+      "key": "lumo-cinema-rock",
+      "blob": "4c6062f6639909f7b50a0180f16e41c7da3e3d3d",
+      "steps": 6
+    },
+    {
+      "key": "lumo-darkride-lap-event",
+      "blob": "2a13c4546ab6d80c2e9fc42b1f29b25df0341b5e",
+      "steps": 9
+    },
+    {
+      "key": "lumo-dynamic-coastal-foam",
+      "blob": "35e2666c1609a22a101bf12e8764f8880198d96f",
+      "steps": 6
+    },
+    {
+      "key": "lumo-kart-bauwelt-integration",
+      "blob": "7d25420ba2774cd80ae777053207f051cfcd5786",
+      "steps": 10
+    },
+    {
+      "key": "lumo-meshy-gate",
+      "blob": "6d2484fa71a732c186a27cbd7b88b4ba35e442bd",
+      "steps": 9
+    },
+    {
+      "key": "lumo-meshy-runtime-qa",
+      "blob": "eeeb7129bdeb2925ca88024680fb56ef903bff40",
+      "steps": 11
+    },
+    {
+      "key": "lumo-native-lifecycle-bauwelt-proof-precision",
+      "blob": "0b829b112dd753d556aeadccbc487743010446e2",
+      "steps": 6
+    },
+    {
+      "key": "lumo-native-lifecycle-bauwelt-proof-bauwelt",
+      "blob": "0b829b112dd753d556aeadccbc487743010446e2",
+      "steps": 6
+    },
+    {
+      "key": "lumo-nextgen-design-smoke",
+      "blob": "f394ff218202c65ba774f10b6f9a69b028f98187",
+      "steps": 9
+    },
+    {
+      "key": "lumo-nextgen-fleet-review",
+      "blob": "1a1d914ba832a8c6aacfb17eb0f3080308ce166a",
+      "steps": 10
+    },
+    {
+      "key": "lumo-premium-rail-qa",
+      "blob": "5a863d560f23e60f53674f0eb966a4ed84983701",
+      "steps": 9
+    },
+    {
+      "key": "lumo-resonance-racing",
+      "blob": "ed6c18e6c81ca5e166d4d568d6ea3389be178b30",
+      "steps": 7
+    },
+    {
+      "key": "lumo-road-kd-perf",
+      "blob": "a298bf3427546062ef7ffe75e3525108f12def7c",
+      "steps": 6
+    },
+    {
+      "key": "lumo-sonnenhafen-2003-aerial-qa",
+      "blob": "123c53a9c2d0b7f4c7a649566e3a3d678f640036",
+      "steps": 6
+    },
+    {
+      "key": "lumo-sonnenhafen-darkride",
+      "blob": "af1fd409651388744bafa1314236ad8033be0aba",
+      "steps": 10
+    },
+    {
+      "key": "lumo-sonnenhafen-hero-coast",
+      "blob": "7cea50281e8181ce93ca6975722df3da6b0f47c5",
+      "steps": 9
+    },
+    {
+      "key": "lumo-sonnenhafen-hero-flight",
+      "blob": "318d268c1f89c625caed2a52887448372771dfc4",
+      "steps": 6
+    },
+    {
+      "key": "lumo-sonnenhafen-lookouts",
+      "blob": "4385538ee4d292901a9561bb22b17f359fff8407",
+      "steps": 8
+    },
+    {
+      "key": "lumo-sonnenhafen-obstruction",
+      "blob": "6da8430d775594ff9f0af3e14bff33a15a766033",
+      "steps": 6
+    },
+    {
+      "key": "lumo-sonnenhafen-road-clear-visual",
+      "blob": "b6d2ca572ab02d0c16b4dfb92aa0d532ba34afcf",
+      "steps": 7
+    },
+    {
+      "key": "lumo-sonnenhafen-stunt-integration",
+      "blob": "34ecd3503bcca09f3244d8a00cf5057cc24f2b5c",
+      "steps": 7
+    },
+    {
+      "key": "lumo-sonnenhafen-viaduct",
+      "blob": "527b94a1140ca1a9de8c2eb17f385a1a1e5b1de1",
+      "steps": 8
+    },
+    {
+      "key": "lumo-sonnenhafen-water-visual",
+      "blob": "2a0fb9f2b02bc7d9af22d1ad79bda1a47379358a",
+      "steps": 9
+    }
+  ],
+  "adaptations": [
+    {
+      "job": "kart-audio-refresh",
+      "step": 2,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "\"$RUNNER_TEMP/godot-audio/Godot_v4.6.3-stable_linux.x86_64\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-argon-coordinate-audit",
+      "step": 2,
+      "changes": [
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' \"$RUNNER_TEMP/import.log\"",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        }
+      ]
+    },
+    {
+      "job": "lumo-asphalt-visual-qa",
+      "step": 2,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 2
+        },
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR|Parse Error|ERROR:' exports/asphalt/logs/import.log",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        },
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR|Parse Error|Assertion failed|ERROR:' exports/asphalt/logs/material.log",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        }
+      ]
+    },
+    {
+      "job": "lumo-asphalt-visual-qa",
+      "step": 3,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        },
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR|Parse Error|Assertion failed|ERROR:' exports/asphalt/logs/after.log",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        }
+      ]
+    },
+    {
+      "job": "lumo-asphalt-visual-qa",
+      "step": 4,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 3
+        },
+        {
+          "kind": "baseline_origin",
+          "destination": "exact local GitLab history"
+        },
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR|Parse Error|ERROR:' exports/asphalt/logs/before-import.log",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        },
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR|Parse Error|Assertion failed|ERROR:' exports/asphalt/logs/before.log",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        }
+      ]
+    },
+    {
+      "job": "lumo-darkride-lap-event",
+      "step": 2,
+      "changes": [
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' \"$RUNNER_TEMP/darkride-event-import.log\"",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        }
+      ]
+    },
+    {
+      "job": "lumo-dynamic-coastal-foam",
+      "step": 2,
+      "changes": [
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' \"$RUNNER_TEMP/import.log\"",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        }
+      ]
+    },
+    {
+      "job": "lumo-kart-bauwelt-integration",
+      "step": 2,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-kart-bauwelt-integration",
+      "step": 3,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-kart-bauwelt-integration",
+      "step": 4,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-kart-bauwelt-integration",
+      "step": 5,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-kart-bauwelt-integration",
+      "step": 6,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-kart-bauwelt-integration",
+      "step": 7,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-kart-bauwelt-integration",
+      "step": 8,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-meshy-gate",
+      "step": 3,
+      "changes": [
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' \"$RUNNER_TEMP/meshy-import.log\"",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        }
+      ]
+    },
+    {
+      "job": "lumo-meshy-runtime-qa",
+      "step": 3,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "\"$RUNNER_TEMP/godot/godot\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-meshy-runtime-qa",
+      "step": 6,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "\"$RUNNER_TEMP/godot/godot\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-premium-rail-qa",
+      "step": 3,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "\"$HOME/godot-bin/godot\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-premium-rail-qa",
+      "step": 4,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "\"$HOME/godot-bin/godot\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-premium-rail-qa",
+      "step": 5,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "\"$HOME/godot-bin/godot\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-premium-rail-qa",
+      "step": 7,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "\"$HOME/godot-bin/godot\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-road-kd-perf",
+      "step": 2,
+      "changes": [
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' \"$RUNNER_TEMP/import.log\"",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-hero-coast",
+      "step": 2,
+      "changes": [
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' \"$RUNNER_TEMP/import.log\"",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-hero-coast",
+      "step": 6,
+      "changes": [
+        {
+          "kind": "baseline_origin",
+          "destination": "exact local GitLab history"
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-lookouts",
+      "step": 2,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-lookouts",
+      "step": 3,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-lookouts",
+      "step": 4,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-lookouts",
+      "step": 6,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-obstruction",
+      "step": 2,
+      "changes": [
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' \"$RUNNER_TEMP/import.log\"",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-road-clear-visual",
+      "step": 2,
+      "changes": [
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' \"$RUNNER_TEMP/import-after.log\"",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-road-clear-visual",
+      "step": 4,
+      "changes": [
+        {
+          "kind": "baseline_origin",
+          "destination": "exact local GitLab history"
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-viaduct",
+      "step": 2,
+      "changes": [
+        {
+          "kind": "negated_grep",
+          "original": "! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' \"$RUNNER_TEMP/import.log\"",
+          "semantics": "original patterns plus complete Godot engine errors and unreadable logs fail explicitly"
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-viaduct",
+      "step": 5,
+      "changes": [
+        {
+          "kind": "baseline_origin",
+          "destination": "exact local GitLab history"
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-water-visual",
+      "step": 2,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-water-visual",
+      "step": 3,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-water-visual",
+      "step": 4,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-water-visual",
+      "step": 5,
+      "changes": [
+        {
+          "kind": "engine_path",
+          "source": "/tmp/godot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "job": "lumo-sonnenhafen-water-visual",
+      "step": 6,
+      "changes": [
+        {
+          "kind": "pip_venv",
+          "removed": "--user only; package pins preserved"
+        }
+      ]
+    }
+  ],
+  "source_commit_scope": "historical recipe fixture identity, never the tested product revision",
+  "product_accepted": false,
+  "tests": 16,
+  "failures": 0,
+  "errors": 0,
+  "status": "PASS"
+}

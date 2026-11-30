@@ -1,0 +1,26 @@
+test_actual_artifact_archive_checksums_missing_required_and_cache_exclusion (__main__.NativePortContracts.test_actual_artifact_archive_checksums_missing_required_and_cache_exclusion) ... ok
+test_changed_workflow_or_step_is_rejected (__main__.NativePortContracts.test_changed_workflow_or_step_is_rejected) ... ok
+test_equal_tree_does_not_accept_a_different_ci_commit (__main__.NativePortContracts.test_equal_tree_does_not_accept_a_different_ci_commit) ... ok
+test_every_native_job_requires_fresh_source_receipt_and_preserved_preflight (__main__.NativePortContracts.test_every_native_job_requires_fresh_source_receipt_and_preserved_preflight) ... ok
+test_every_original_step_is_bound_and_classified (__main__.NativePortContracts.test_every_original_step_is_bound_and_classified) ... ok
+test_every_repaired_error_gate_rejects_exit_zero_engine_errors_and_missing_logs (__main__.NativePortContracts.test_every_repaired_error_gate_rejects_exit_zero_engine_errors_and_missing_logs) ... ok
+test_fleet_two_detached_worktrees_from_a_fresh_bare_fetch (__main__.NativePortContracts.test_fleet_two_detached_worktrees_from_a_fresh_bare_fetch) ... Preparing worktree (detached HEAD 1ceac26)
+ok
+test_gitlab_jobs_preserve_all_required_results_and_real_fleet_scope (__main__.NativePortContracts.test_gitlab_jobs_preserve_all_required_results_and_real_fleet_scope) ... ok
+test_original_bash_blocks_parse_after_only_explicit_adapters (__main__.NativePortContracts.test_original_bash_blocks_parse_after_only_explicit_adapters) ... ok
+test_product_source_is_current_ci_and_recipe_pin_remains_historical (__main__.NativePortContracts.test_product_source_is_current_ci_and_recipe_pin_remains_historical) ... ok
+test_real_subprocess_failures_timeout_and_pipefail (__main__.NativePortContracts.test_real_subprocess_failures_timeout_and_pipefail) ... fixture pass
+ok
+test_runner_selects_actual_ci_commit_before_engine_execution (__main__.NativePortContracts.test_runner_selects_actual_ci_commit_before_engine_execution) ... [NativeGitLab] ERROR: ValueError: intentional boundary before any engine or product execution
+[NativeGitLab] RESULT {"job": "kart-audio-refresh", "status": "failed", "product_commit": "3a91b8fc0b1ad288e312a6ba559c1b7c3b8bddc7", "product_tree": "62ed62758cf85de8d88aefc88da96524bb1baa65", "seconds": 0.002281, "error": "ValueError: intentional boundary before any engine or product execution", "errors": null, "archive": {"bytes": 1447, "sha256": "1673db562976e577cfa8f14d22c0307c849395dc5867266686eb0b3c9a29a215"}}
+ok
+test_source_gate_detects_content_and_rename_changes (__main__.NativePortContracts.test_source_gate_detects_content_and_rename_changes) ... ok
+test_source_guard_rejects_changed_checkout_and_foreign_ci (__main__.NativePortContracts.test_source_guard_rejects_changed_checkout_and_foreign_ci) ... ok
+test_stale_foreign_or_unverified_source_receipts_fail_closed (__main__.NativePortContracts.test_stale_foreign_or_unverified_source_receipts_fail_closed) ... ok
+test_unknown_expressions_and_conditions_fail_closed (__main__.NativePortContracts.test_unknown_expressions_and_conditions_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.896s
+
+OK
+[NativeGitLabPort] PASS: {"tests": 16, "bash_blocks": 142, "error_gate_fixtures": 98, "failures": 0, "errors": 0}

@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "scope": "git_blob_comparison_without_product_execution",
+  "github_base_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+  "gitlab_recipe_commit": "de96b9c41b0110db76a7d1fb31acf72bd2df4a0a",
+  "unchanged": 13,
+  "changed": 16,
+  "product_accepted": false,
+  "workflows": [
+    {
+      "path": ".github/workflows/kart-audio-refresh.yml",
+      "expected_blob": "d317d3ec2f0e532120d2e1d5d4c5a30e41aed381",
+      "current_blob": "566b82f19552b0eee6be4a74b9a3c8b3f69d33be",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/kart-rival-feedback.yml",
+      "expected_blob": "6c83d91ca091b2fe453ab97a6bc3667b828ec8fe",
+      "current_blob": "b71d9577bfe866cf83ca80ff168929c31d52bdc4",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/kart-stage2-regression.yml",
+      "expected_blob": "5145a84d3aacc67dff6623cfec4c79e226083480",
+      "current_blob": "f6ff59b9e9f06cc72e11d28707e1a0d8d6224764",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/kart-vehicle-regression.yml",
+      "expected_blob": "56e3203767dffd8f7edef6c3e906434200e089ad",
+      "current_blob": "56e3203767dffd8f7edef6c3e906434200e089ad",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/kart-video-visual-grade.yml",
+      "expected_blob": "8eecd466fe35109c09eda306d5cbadbaa9fe6042",
+      "current_blob": "8eecd466fe35109c09eda306d5cbadbaa9fe6042",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/lumo-argon-coordinate-audit.yml",
+      "expected_blob": "af942cdfeff572dcf573d43b9dd2c225aa9981fc",
+      "current_blob": "e18ff81b35bf3bda72b5ab953ab66ee3e64f25f5",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/lumo-asphalt-visual-qa.yml",
+      "expected_blob": "964614aaea4c23a8660b81e134a162b89a70ef27",
+      "current_blob": "964614aaea4c23a8660b81e134a162b89a70ef27",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/lumo-cinema-rock.yml",
+      "expected_blob": "4c6062f6639909f7b50a0180f16e41c7da3e3d3d",
+      "current_blob": "4c6062f6639909f7b50a0180f16e41c7da3e3d3d",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/lumo-darkride-lap-event.yml",
+      "expected_blob": "2a13c4546ab6d80c2e9fc42b1f29b25df0341b5e",
+      "current_blob": "2a13c4546ab6d80c2e9fc42b1f29b25df0341b5e",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/lumo-dynamic-coastal-foam.yml",
+      "expected_blob": "35e2666c1609a22a101bf12e8764f8880198d96f",
+      "current_blob": "35e2666c1609a22a101bf12e8764f8880198d96f",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/lumo-kart-bauwelt-integration.yml",
+      "expected_blob": "7d25420ba2774cd80ae777053207f051cfcd5786",
+      "current_blob": "7d25420ba2774cd80ae777053207f051cfcd5786",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/lumo-meshy-gate.yml",
+      "expected_blob": "6d2484fa71a732c186a27cbd7b88b4ba35e442bd",
+      "current_blob": "6d2484fa71a732c186a27cbd7b88b4ba35e442bd",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/lumo-meshy-runtime-qa.yml",
+      "expected_blob": "eeeb7129bdeb2925ca88024680fb56ef903bff40",
+      "current_blob": "ca7170f7b1b64b077199df22f9e5c8df2c84a095",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/lumo-native-lifecycle-bauwelt-proof.yml",
+      "expected_blob": "0b829b112dd753d556aeadccbc487743010446e2",
+      "current_blob": "0b829b112dd753d556aeadccbc487743010446e2",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/lumo-nextgen-design-smoke.yml",
+      "expected_blob": "f394ff218202c65ba774f10b6f9a69b028f98187",
+      "current_blob": "a18199afde5b65d2de7cb03787fc0e33aa5ad2ce",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/lumo-nextgen-fleet-review.yml",
+      "expected_blob": "1a1d914ba832a8c6aacfb17eb0f3080308ce166a",
+      "current_blob": "f456fc2f61e9c0bb5c2ef572231661a245c7de75",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/lumo-premium-rail-qa.yml",
+      "expected_blob": "5a863d560f23e60f53674f0eb966a4ed84983701",
+      "current_blob": "644b12a7e96b8505a9c5ecdab56928f0ada429bc",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/lumo-resonance-racing.yml",
+      "expected_blob": "ed6c18e6c81ca5e166d4d568d6ea3389be178b30",
+      "current_blob": "ed6c18e6c81ca5e166d4d568d6ea3389be178b30",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/lumo-road-kd-perf.yml",
+      "expected_blob": "a298bf3427546062ef7ffe75e3525108f12def7c",
+      "current_blob": "8a261e1fd39be388f6ea15e65b0ed3264bb286ef",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-2003-aerial-qa.yml",
+      "expected_blob": "123c53a9c2d0b7f4c7a649566e3a3d678f640036",
+      "current_blob": "fb0f503dfeba2d3fb2f926cae7e89af5e7b5382a",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-darkride.yml",
+      "expected_blob": "af1fd409651388744bafa1314236ad8033be0aba",
+      "current_blob": "ed985ee5b92a0bfac96f7cc01764ae53fff508e0",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-hero-coast.yml",
+      "expected_blob": "7cea50281e8181ce93ca6975722df3da6b0f47c5",
+      "current_blob": "ee0e1e01888518f782c24930a52ed38d230e08c1",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-hero-flight.yml",
+      "expected_blob": "318d268c1f89c625caed2a52887448372771dfc4",
+      "current_blob": "318d268c1f89c625caed2a52887448372771dfc4",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-lookouts.yml",
+      "expected_blob": "4385538ee4d292901a9561bb22b17f359fff8407",
+      "current_blob": "4385538ee4d292901a9561bb22b17f359fff8407",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-obstruction.yml",
+      "expected_blob": "6da8430d775594ff9f0af3e14bff33a15a766033",
+      "current_blob": "2d04fc868a07528ea4a16b076f65fad118fcd908",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-road-clear-visual.yml",
+      "expected_blob": "b6d2ca572ab02d0c16b4dfb92aa0d532ba34afcf",
+      "current_blob": "8ba7f6d81186e50fb4bda6d56cc2aa84fa701fa0",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-stunt-integration.yml",
+      "expected_blob": "34ecd3503bcca09f3244d8a00cf5057cc24f2b5c",
+      "current_blob": "70b636005d3e7621d9ae6ef41827eca2ac0b1007",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-viaduct.yml",
+      "expected_blob": "527b94a1140ca1a9de8c2eb17f385a1a1e5b1de1",
+      "current_blob": "74e972872d7ce0e9c01f9003a52e79c3f2817030",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-water-visual.yml",
+      "expected_blob": "2a0fb9f2b02bc7d9af22d1ad79bda1a47379358a",
+      "current_blob": "2a0fb9f2b02bc7d9af22d1ad79bda1a47379358a",
+      "unchanged": true
+    }
+  ]
+}

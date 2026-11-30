@@ -1,0 +1,2712 @@
+{
+  "schema_version": 1,
+  "product_commit": "67ba1b0e516bb685dbbb84350f180715a0213077",
+  "product_tree": "c024d3dda9eaa544533066826fdef3d4319f159e",
+  "gitlab_project_id": "88341388",
+  "gitlab_project_path": "continuum-devicce-ai-group1/lumo-godot",
+  "engine": {
+    "version": "4.6.3.stable.official.7d41c59c4",
+    "archive_sha256": "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3",
+    "binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+  },
+  "jobs": [
+    {
+      "key": "kart-audio-refresh",
+      "workflow": ".github/workflows/kart-audio-refresh.yml",
+      "workflow_blob": "d317d3ec2f0e532120d2e1d5d4c5a30e41aed381",
+      "workflow_sha256": "97f9a82291809d352578d07076c2e02cb5c1115b1f206bb9f1d93158613c9a62",
+      "source_job": "native-audio",
+      "display_name": "Kart recorded engines and racing music",
+      "matrix": {},
+      "source_timeout_minutes": 10,
+      "job_timeout_minutes": 20,
+      "requires_real_renderer": false,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install checksum-pinned target engine",
+          "kind": "engine_setup",
+          "run_sha256": "1ba7aac23b47baf6f012649bad26116b45a1a76b6c0bf64dad73b916c2b98126",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Check real PCM, driving states, music and packaged audio",
+          "kind": "run",
+          "run_sha256": "eaaa2c24a1c79b999cd0a77e16a74e7202f6902d282bc1f39db60f56c4f6ace0",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Preserve exact source and mixer evidence",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "kart-rival-feedback",
+      "workflow": ".github/workflows/kart-rival-feedback.yml",
+      "workflow_blob": "6c83d91ca091b2fe453ab97a6bc3667b828ec8fe",
+      "workflow_sha256": "8bc7c22c89103f4f3530fdac976e1b2482f557195eb5f46869c14ab9c47d5be2",
+      "source_job": "rival-feedback",
+      "display_name": "Lumo Kart Rival Feedback",
+      "matrix": {},
+      "source_timeout_minutes": 30,
+      "job_timeout_minutes": 40,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "2b0e5485a98a7efcb607dc73bc62bca72070f557fdbe55fdbe29fd845717e29e",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import and parse",
+          "kind": "run",
+          "run_sha256": "71c1b36d3ddfdc51a694839390cec8f0a71e75143c215f6bc7dfa04a719001a8",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Rival item fairness and visuals",
+          "kind": "run",
+          "run_sha256": "582ea206d441472b04818e5eedc433d6110fc26b97110b9a5bd2b9b4623830bd",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Capture real rival item feedback frames",
+          "kind": "run",
+          "run_sha256": "353daeee99310185c6f08c4684422ec1e634601a3fbc0aca237c7ae745fa4c5c",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Existing mode regression",
+          "kind": "run",
+          "run_sha256": "86f8914e09ac53fbe88948a9f3b6d086ba97d0e7bf4cdd74047c090ecd4fae5d",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Existing physics regression",
+          "kind": "run",
+          "run_sha256": "3ed9752f9b873f0a0c3feffd51b8f74148a24e0243d7a26ea87d02b64added78",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "Preserve evidence",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "kart-stage2-regression",
+      "workflow": ".github/workflows/kart-stage2-regression.yml",
+      "workflow_blob": "5145a84d3aacc67dff6623cfec4c79e226083480",
+      "workflow_sha256": "d94f4aa603ba5578970330486e5fe1437215f60f32461551f2e2924e4b9f737d",
+      "source_job": "kart-stage2",
+      "display_name": "Verify Lumo Kart Stage 2",
+      "matrix": {},
+      "source_timeout_minutes": 40,
+      "job_timeout_minutes": 50,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "2b0e5485a98a7efcb607dc73bc62bca72070f557fdbe55fdbe29fd845717e29e",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Authoring sources stay outside runtime import",
+          "kind": "run",
+          "run_sha256": "cf469eeeed17a7d2dcbc3d83f539d495f795a8d1fd88dbe32a0dfd01221a467f",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Static project validator",
+          "kind": "run",
+          "run_sha256": "513c7d341489bfe4503a634bd93f9eb7aa60395c99e172cbb867ba5fbb717fb9",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Validate structured track developer packs",
+          "kind": "run",
+          "run_sha256": "bf32dc2d27aa25a0843a5acb0fee17b4837a37fa4cd7f6fcbafb9846baf1e661",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Import project and parse GDScript/shaders",
+          "kind": "run",
+          "run_sha256": "5b139fee96390a919e9a101e1ed35cfdd1f89363e709a8808712d7c755ee213d",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Start lights reuse resources and respect motion preferences",
+          "kind": "run",
+          "run_sha256": "b4060e2ad97c0604eb62c9ebe029d5079242f64923ab228cb7ef408a61a42eb3",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "Verify actual harbor prefab placement and mobile LODs",
+          "kind": "run",
+          "run_sha256": "613cd4994cbf141025565c84b5dab9d65e4aa9588b93f528f0ceb22681641738",
+          "condition": null
+        },
+        {
+          "index": 8,
+          "name": "Animated Lumo in the actual Kart player factory",
+          "kind": "run",
+          "run_sha256": "705d8a979d5ba983c2feb409f04885f928d3f7a35d219e6de84de682aca38495",
+          "condition": null
+        },
+        {
+          "index": 9,
+          "name": "Track geometry contract",
+          "kind": "run",
+          "run_sha256": "f18e3c823adac21c6dd8a18935e76fcbfb3c51270bf61ab05541c4ffe340e43e",
+          "condition": null
+        },
+        {
+          "index": 10,
+          "name": "Actual reference menu at eleven density and safe-area configurations",
+          "kind": "run",
+          "run_sha256": "273c7152fc8b9472b806ddaca59489203c3996a5f87778a2622973bbdd897533",
+          "condition": null
+        },
+        {
+          "index": 11,
+          "name": "Actual Next Level Fold menu and the existing greeting clip",
+          "kind": "run",
+          "run_sha256": "095f5ac7619c24e23189301a320281acbd16eb935831945d5f7e3f8a364263a7",
+          "condition": null
+        },
+        {
+          "index": 12,
+          "name": "Optional stage ownership and renderer capability regressions",
+          "kind": "run",
+          "run_sha256": "d783f16d064ef1dcc40bde5a6be32f3b182bf4eb4b8d70f8ad3f4d474810207a",
+          "condition": null
+        },
+        {
+          "index": 13,
+          "name": "Sky Halo authoring safety contract",
+          "kind": "run",
+          "run_sha256": "beaa8380d2492f8b6eac321fffcc918b1c7277aeb84ebbb366ab93ae4ed1194e",
+          "condition": null
+        },
+        {
+          "index": 14,
+          "name": "Verify branded boot scene and real artwork for six games",
+          "kind": "run",
+          "run_sha256": "52dea0043aabecf41c333da6fb386f9ff2bab08eb92d6819a60c7f6696b18b40",
+          "condition": null
+        },
+        {
+          "index": 15,
+          "name": "Actual threaded Kart loading, timeout, Retry and loaded-scene navigation",
+          "kind": "run",
+          "run_sha256": "360bd485311f5fcb1054aa8b00c3d16ff38ff9bcdf177221a78c4428e407d326",
+          "condition": null
+        },
+        {
+          "index": 16,
+          "name": "Kart physics regression",
+          "kind": "run",
+          "run_sha256": "4881d0fe7d8c0069c895af1056411dc81c91f8a49f6a9064fdff0bdd86dec175",
+          "condition": null
+        },
+        {
+          "index": 17,
+          "name": "Active race autosave and I/O recovery regressions",
+          "kind": "run",
+          "run_sha256": "1999ed2b72cd4b43e1e69a132b9abff721b35693965fac6c6644d07ee6b449c5",
+          "condition": null
+        },
+        {
+          "index": 18,
+          "name": "Full-viewport Fold pause shading and touch evidence",
+          "kind": "run",
+          "run_sha256": "81dfa747e4a36d6a9de35824f825c42ae2250f7da2768d2728cf799e289ba156",
+          "condition": null
+        },
+        {
+          "index": 19,
+          "name": "Actual direct sections and race entry inside Android safe insets",
+          "kind": "run",
+          "run_sha256": "2d4f89bb70c9b5fec041ebb64c696f9ad0f89cda66230435608131fe50d8c28c",
+          "condition": null
+        },
+        {
+          "index": 20,
+          "name": "Kart mode and dynamic cup regression",
+          "kind": "run",
+          "run_sha256": "2a865ebcbf0d5e527825ba2a6bf4172d04cc3baacb0fa1fc7f5ded95433a415f",
+          "condition": null
+        },
+        {
+          "index": 21,
+          "name": "Fold and pause layout regression",
+          "kind": "run",
+          "run_sha256": "813b37386a1c06bb042d735e050fc055fcfb5f3bdfe8cb86ffcc9d8bb967c8af",
+          "condition": null
+        },
+        {
+          "index": 22,
+          "name": "Capture actual runtime frames for four track worlds",
+          "kind": "run",
+          "run_sha256": "8d8cdb4621bf2a4ee5869bcf9124a986fa751e3c4e91f8da0c154787c9705c21",
+          "condition": null
+        },
+        {
+          "index": 23,
+          "name": "Verify character anatomy and capture the real start menu",
+          "kind": "run",
+          "run_sha256": "4df73417ab6cc6ffbb538a6bac032eeeefe4d369da4d369a5a708ad6032209f5",
+          "condition": null
+        },
+        {
+          "index": 24,
+          "name": "Upload regression logs",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "kart-vehicle-regression",
+      "workflow": ".github/workflows/kart-vehicle-regression.yml",
+      "workflow_blob": "56e3203767dffd8f7edef6c3e906434200e089ad",
+      "workflow_sha256": "11fa7cd620bc6ff78453d15c3c24b1ed97ee383d4de7e4a202edaf4ae03aba0f",
+      "source_job": "kart-vehicle-regression",
+      "display_name": "Verify committed Kart vehicle geometry",
+      "matrix": {},
+      "source_timeout_minutes": 15,
+      "job_timeout_minutes": 25,
+      "requires_real_renderer": false,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "8937ca8cdd788e6a772a1bdfe23930cda51eb9f8c22868d4d4eb4e85d2b39c5d",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Verify isolated fixture and failure propagation",
+          "kind": "run",
+          "run_sha256": "e0d3f9ec6b9cb8e4e74b534e4599301cff341235913d2fb689d06da87a16b6f8",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Run committed source in isolated regression fixture",
+          "kind": "run",
+          "run_sha256": "9b5b7a1da2f3f14101a3896dc03eed167a7b0d5531899be3d820dceb4645b8de",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Preserve actual import and geometry logs",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "kart-video-visual-grade",
+      "workflow": ".github/workflows/kart-video-visual-grade.yml",
+      "workflow_blob": "8eecd466fe35109c09eda306d5cbadbaa9fe6042",
+      "workflow_sha256": "e06dba194829b9f1f16e15a325f0eadbe06964d36dd7e3cc671cb94625d52e48",
+      "source_job": "video-grade",
+      "display_name": "Lumo Kart Video Reference Grade",
+      "matrix": {},
+      "source_timeout_minutes": 34,
+      "job_timeout_minutes": 44,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "2b0e5485a98a7efcb607dc73bc62bca72070f557fdbe55fdbe29fd845717e29e",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import project and reject script or shader errors",
+          "kind": "run",
+          "run_sha256": "34cc910cafb9c8f57259cdb4f18afdd4e90b1eae38e32ea51204658b65e6f081",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Capture and validate reference-grade runtime",
+          "kind": "run",
+          "run_sha256": "9ced3e5eb0463848ff3178ae5855d786b1c09ba12f923716738233ca1c21589e",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Existing rival fairness",
+          "kind": "run",
+          "run_sha256": "66d3e9059dfa66483c45a3f46160c91ca78e9ce766574e416d708b70cb31aaa5",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Existing mode and physics regressions",
+          "kind": "run",
+          "run_sha256": "a7c85f6bbf7d56ba5cb8dae9cb33d3b854e80b51d026d223d856237294f592d5",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Upload real captures and logs",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-argon-coordinate-audit",
+      "workflow": ".github/workflows/lumo-argon-coordinate-audit.yml",
+      "workflow_blob": "af942cdfeff572dcf573d43b9dd2c225aa9981fc",
+      "workflow_sha256": "cc6e907a1be41d6c3fd677eddb7669e5aed9db5713b592488cf8977c4a2aa1b8",
+      "source_job": "geometry-contract",
+      "display_name": "Lumo Argon coordinate invariant audit",
+      "matrix": {},
+      "source_timeout_minutes": 20,
+      "job_timeout_minutes": 30,
+      "requires_real_renderer": false,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install pinned Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "ce3ba119a525214e52df4f33f0491ba66a8b0c1a39750685d5dc3b6260a48606",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Parse/import original Lumo Kart project",
+          "kind": "run",
+          "run_sha256": "6338a7305856d3d89bc3397504d6e4b716a740b50fb7602a530243d7b4bb7445",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Run actual track and loop coordinate invariants",
+          "kind": "run",
+          "run_sha256": "d5908dd0b47d4ee745dd05caf1de92030e7becbb7176fdc7e3a95b0dee0c7454",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Verify two truly stacked road decks",
+          "kind": "run",
+          "run_sha256": "1725c94ed1f4d1b3edb9cfb0aaf325d6afb8878732e528de382c05d9340d3f44",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Verify actual rival steering rail wall and safe respawn on stacked roads",
+          "kind": "run",
+          "run_sha256": "3f00424f65d4fb9fc03b5b8dc4baf758a5e72bc96a06642ab5df0a12c00cc3c9",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Preserve coordinate audit evidence",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-asphalt-visual-qa",
+      "workflow": ".github/workflows/lumo-asphalt-visual-qa.yml",
+      "workflow_blob": "964614aaea4c23a8660b81e134a162b89a70ef27",
+      "workflow_sha256": "4d9fcb49ce2e06678ecd5f608adde4a6256afc12a70e2079cd353f2e3270e33c",
+      "source_job": "actual-3d-quality",
+      "display_name": "Lumo Kart asphalt original-vs-new render QA",
+      "matrix": {},
+      "source_timeout_minutes": 26,
+      "job_timeout_minutes": 36,
+      "requires_real_renderer": true,
+      "baseline_commits": [
+        "ea69d122c7c36d0b4b5ffaab388321ddb0931967"
+      ],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install pinned Godot 4.6.3 and software GL",
+          "kind": "engine_setup",
+          "run_sha256": "c5efe57e46c0dea4e7a649c57306025bd3b7730c8e02ba8264b9a5509e14ae05",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import new candidate and run real road material regression",
+          "kind": "run",
+          "run_sha256": "19678f4a131882a1c9ee7113d680d00ea2c0d94d61e8d4cd8f240fe796274d24",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Render six real 3D Sonnenhafen captures with improved shader",
+          "kind": "run",
+          "run_sha256": "d95f567192aaf5475376ec043e6549f55382c514d3412755b7f4dd39b44ed044",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Rebuild immutable baseline and capture identical cameras",
+          "kind": "run",
+          "run_sha256": "77d889620dbe8ff10eaf0782fbfef645281872dd8e8d9e708ac4d99b90d33933",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Compare six original frames and preserve visual evidence",
+          "kind": "run",
+          "run_sha256": "9a6bd0ec29fbfb9b5b08c088a896a97ecd4cd16baec873abd051f216814cff55",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Upload untouched source frames and annotated comparisons",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-cinema-rock",
+      "workflow": ".github/workflows/lumo-cinema-rock.yml",
+      "workflow_blob": "4c6062f6639909f7b50a0180f16e41c7da3e3d3d",
+      "workflow_sha256": "1bf1398540c85e21c5868a2fbd8bf22f95a6a0d0264efd0a58d6a831739ac687",
+      "source_job": "real-godot-cinema",
+      "display_name": "Lumo Kart original cinema rock materials and mobile fallback",
+      "matrix": {},
+      "source_timeout_minutes": 16,
+      "job_timeout_minutes": 26,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install pinned Godot 4.6.3 plus actual GL Compatibility display",
+          "kind": "engine_setup",
+          "run_sha256": "31c7367f06ed8a32dd76c9ca58a802198e6c4a69fc8fb92091dafafa2f22ac9f",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import and compile the complete original Godot project",
+          "kind": "run",
+          "run_sha256": "3e9c5c80736efe3e81b4dc8ab75ed29c0cd8d06b2ec4e35f36d7a0a5e80c892b",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Validate actually batched cinematic and mobile materials",
+          "kind": "run",
+          "run_sha256": "aa70f43945cf5b19ad66910e6e989ee24af87137553be224d628fa4332b8a975",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Render original Godot Sonnenhafen scene on Mesa GL compatibility",
+          "kind": "run",
+          "run_sha256": "f1e74664acc83e3be6f01049e642c945d64be405b89e2933f21f32ff782ea8bf",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Archive source images and engine result, even on failure",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-darkride-lap-event",
+      "workflow": ".github/workflows/lumo-darkride-lap-event.yml",
+      "workflow_blob": "2a13c4546ab6d80c2e9fc42b1f29b25df0341b5e",
+      "workflow_sha256": "caadf8daecb034689b90ad31de3b385dd278b68eab619c7647d94b6b038e167d",
+      "source_job": "validated-race-event",
+      "display_name": "Lumo Kart dynamic neon surge event inside real race",
+      "matrix": {},
+      "source_timeout_minutes": 25,
+      "job_timeout_minutes": 35,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install Godot 4.6.3 engine",
+          "kind": "engine_setup",
+          "run_sha256": "08738a33c9240d056cc7b1cd371ddff17094d8bde4cf988b54ffbacb52824f85",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Compile real race and shader",
+          "kind": "run",
+          "run_sha256": "70db82c38379363d88b87d259a5324bb312866304c4356de3d3f71091a62fd88",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Prove lap warning, surge, reduced motion and unchanged checkpoint geometry",
+          "kind": "run",
+          "run_sha256": "1bb0fe9bbd3bb50c565bdb1bd2e3a7af897bae2d0f20198ea626cb75a92d20f7",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Prove phase expiry, clock freeze and material restoration",
+          "kind": "run",
+          "run_sha256": "6a1904876bad3c26f0814bfbee03a40c6f738ce54612781f0a8f54b99da80c8c",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Install GL framebuffer",
+          "kind": "display_setup",
+          "run_sha256": "5e9cf7b3a647db6e675db3f1a473bf8354ca9b10dc60e34bfee7fc782f2bc483",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Render and quantitatively compare both in-game neon phases",
+          "kind": "run",
+          "run_sha256": "54b5d00b6d89a5a55879f431a5732236580d4015ac15583ad725907c54b26d14",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "Preserve actual two-phase Godot screenshots",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        },
+        {
+          "index": 8,
+          "name": "Preserve source, engine and test logs",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-dynamic-coastal-foam",
+      "workflow": ".github/workflows/lumo-dynamic-coastal-foam.yml",
+      "workflow_blob": "35e2666c1609a22a101bf12e8764f8880198d96f",
+      "workflow_sha256": "9406164c48ea3444895452d4c69756e42723e897fc8789ff678a31091e8b7457",
+      "source_job": "coastline-shader",
+      "display_name": "Lumo B5 dynamic real coastline shader QA",
+      "matrix": {},
+      "source_timeout_minutes": 30,
+      "job_timeout_minutes": 40,
+      "requires_real_renderer": false,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install real Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "08738a33c9240d056cc7b1cd371ddff17094d8bde4cf988b54ffbacb52824f85",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import and validate actual Godot shader and source",
+          "kind": "run",
+          "run_sha256": "8ee58024fcd0ca744a1e2e793605d1708db18b329e9096be4084fe31a5839a58",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Validate dynamic water shoreline bounds for high and low LOD",
+          "kind": "run",
+          "run_sha256": "1ed3e14ab78c4f446e6d83206fa06195d9135896a5cb6ec402a278956d67da35",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Existing original foam and harbor features remain correct",
+          "kind": "run",
+          "run_sha256": "fbc652dbf616c0876377e2b540d47fa5d5aaa99d2461022bb3d1d86bd3203e03",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Archive Godot test evidence",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-kart-bauwelt-integration",
+      "workflow": ".github/workflows/lumo-kart-bauwelt-integration.yml",
+      "workflow_blob": "7d25420ba2774cd80ae777053207f051cfcd5786",
+      "workflow_sha256": "0af8d072df7388f13706cb0db6a41d39adceb66a4b992e819e959eda9a861b2b",
+      "source_job": "combined-godot-runtime",
+      "display_name": "Lumo Kart and Bauwelt integration QA",
+      "matrix": {},
+      "source_timeout_minutes": 22,
+      "job_timeout_minutes": 32,
+      "requires_real_renderer": false,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Download Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "6e6dbf5e7d62a7ea8d9b70906e377a8929751821ff5ccd2788cf343a94c038e9",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import all project assets",
+          "kind": "run",
+          "run_sha256": "ea416f5f495341c5548e0c193346a123c8a5295eff4c4f8031c6ff7986151aec",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Verify real premium rail on Sonnenhafen track",
+          "kind": "run",
+          "run_sha256": "5fd8e877d9537385160c3594a1897f1c1b03f75008d389b1daead08ead03c341",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Verify adaptive coastal terrain for future long routes",
+          "kind": "run",
+          "run_sha256": "9348dceba35bd02ae87bd3baaf3b5c9da8bdd29a9a9a795ad42da366757aac59",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Verify Bauwelt meshes and saved placement states",
+          "kind": "run",
+          "run_sha256": "b01cd00f44febb8e04b44d6de6e848dae0073711825516a708e9e83538d13a78",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Verify living village economy and historical refund preservation",
+          "kind": "run",
+          "run_sha256": "72dad3499f7b5aed51f38f025b19d4b2bbf24b8e91f61fb7b1ccfb065977cd4b",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "Verify real living village screen and save resume",
+          "kind": "run",
+          "run_sha256": "b0dc6900feff8528fba28dbef983ae2b1f07da1f40f6a7b217cdd1163752ceae",
+          "condition": null
+        },
+        {
+          "index": 8,
+          "name": "Verify original Bauwelt move rotate wall collision and inspect",
+          "kind": "run",
+          "run_sha256": "5422bb18de645b9e3630871cec584e77580fd7186cb720e96d1ca64530a0447c",
+          "condition": "always()"
+        },
+        {
+          "index": 9,
+          "name": "Upload test evidence",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-meshy-gate",
+      "workflow": ".github/workflows/lumo-meshy-gate.yml",
+      "workflow_blob": "6d2484fa71a732c186a27cbd7b88b4ba35e442bd",
+      "workflow_sha256": "c13c256c390916dba188d7ee7aa1f4cc270cb002cf2fdea8dc9b2bfa681ba3ff",
+      "source_job": "imported-gate",
+      "display_name": "Lumo Meshy start-finish gate real GLB regression",
+      "matrix": {},
+      "source_timeout_minutes": 25,
+      "job_timeout_minutes": 35,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Verify actual optimized GLB was committed",
+          "kind": "run",
+          "run_sha256": "302b10fdb7e27cc3839f4a1decb99388d79e0407ebf06741abc5ef7fd5597e4a",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Install real Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "08738a33c9240d056cc7b1cd371ddff17094d8bde4cf988b54ffbacb52824f85",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Import actual GLB and compile GDScript",
+          "kind": "run",
+          "run_sha256": "e7d49dc634fbff46675a606994b3654d401f3923392676563872d1c73b2521e7",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Validate actual start-line gate, both LODs, collision clearance and checkpoint invariants",
+          "kind": "run",
+          "run_sha256": "212243eaeeaca3c67fa3c90124d379470a643e32d38c684cf43ec3624633b973",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Install software OpenGL framebuffer",
+          "kind": "display_setup",
+          "run_sha256": "5e9cf7b3a647db6e675db3f1a473bf8354ca9b10dc60e34bfee7fc782f2bc483",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Render the seated gate from five in-engine angles including both feet",
+          "kind": "run",
+          "run_sha256": "b54dbc2badd4b7f59b8b0e0d2116ea19e1d4cdc0b0fa78ae1887ac77cbf13733",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "Upload actual five-angle Godot screenshots",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        },
+        {
+          "index": 8,
+          "name": "Save real import and regression logs",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-meshy-runtime-qa",
+      "workflow": ".github/workflows/lumo-meshy-runtime-qa.yml",
+      "workflow_blob": "eeeb7129bdeb2925ca88024680fb56ef903bff40",
+      "workflow_sha256": "1b67b65efd5190002f87dab445da7b42fa8476a42a05fa9b5d896ad948ae57e5",
+      "source_job": "runtime",
+      "display_name": "LUMO Meshy production runtime QA",
+      "matrix": {},
+      "source_timeout_minutes": 45,
+      "job_timeout_minutes": 55,
+      "requires_real_renderer": false,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install pinned Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "1106e8d50768bbad7088929c314b118b259701a5c0bb8b62b812fcb2e748e27c",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import production GLBs and parse project",
+          "kind": "run",
+          "run_sha256": "adf76e3d4eae98ddb582e3449fe9de5e7a1b8f19452e2bf81818dab1eb9cf549",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Compare four isolated fresh-import settings",
+          "kind": "run",
+          "run_sha256": "2fdb6a555b31fb70a89a60ec718e4d8ecc62afc67d88c472992166fab6742ab4",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Diagnose imported feedback fingerprints before runtime regressions",
+          "kind": "run",
+          "run_sha256": "67fe0e0da2fb2728e28f53fb385001abbdd5ad1d6def71d8a9d11ec708ad5fcf",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Verify scoped import workflow contracts",
+          "kind": "run",
+          "run_sha256": "a33ae556a0c1a05fdbfcb82e0949582bc838d960cdc84fbfbd8d39943839b899",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Verify exact Cinema material binding with real negative cases",
+          "kind": "run",
+          "run_sha256": "708580616f5633b8c93b2af25e27a574b1a0a485c88f14e903639d5267afca3c",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "Verify complete driver roster and all 27 imported LOD source files",
+          "kind": "run",
+          "run_sha256": "08fc9734c1cdc9f9c4d09e5d3ae6a75e3b067ad9d60c54352748c4157d7b090c",
+          "condition": null
+        },
+        {
+          "index": 8,
+          "name": "Run Meshy and preserved-Kart regressions",
+          "kind": "run",
+          "run_sha256": "7d813c4e6392569b09613f1576ecab151cec30446d3dd80bc761dda4bb9f56b0",
+          "condition": null
+        },
+        {
+          "index": 9,
+          "name": "Verify immutable production asset manifest",
+          "kind": "run",
+          "run_sha256": "1ac15d185043dd137f62c10abf60a9b75440abcc8491a36a261755183d25e603",
+          "condition": null
+        },
+        {
+          "index": 10,
+          "name": "actions/upload-artifact@v4",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-native-lifecycle-bauwelt-proof-precision",
+      "workflow": ".github/workflows/lumo-native-lifecycle-bauwelt-proof.yml",
+      "workflow_blob": "0b829b112dd753d556aeadccbc487743010446e2",
+      "workflow_sha256": "534092d6b132547a56d4fd5f0b2bcaf97f66989083464c8c0089fdaf926c39b2",
+      "source_job": "real-native-proof",
+      "display_name": "Lumo native lifecycle and Bauwelt play proof",
+      "matrix": {
+        "probe": "precision"
+      },
+      "source_timeout_minutes": 20,
+      "job_timeout_minutes": 30,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install matching engine and real software display",
+          "kind": "engine_setup",
+          "run_sha256": "aa501d9762f0be9b9362f44d2d4ff33f11f996156d6a7a11becc736e0734d76f",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import the exact source revision",
+          "kind": "run",
+          "run_sha256": "a61815dd7da3bd81899fb81c58b857f193a3ffc28a1113d650ca60781b9e8b3f",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Precision capture and complete resource diagnostics",
+          "kind": "run",
+          "run_sha256": "d1628802fabd92166d7bf8c37c5cff581191b5fdcd7b73b88c570e3db5f0bcc6",
+          "condition": "matrix.probe == 'precision'"
+        },
+        {
+          "index": 4,
+          "name": "Bauwelt interaction, disk save, reload and real rendered states",
+          "kind": "run",
+          "run_sha256": "d1adec591e98125475a600bc53ba1e9bc0df26f2f91792f2cac17fda80344a0b",
+          "condition": "matrix.probe == 'bauwelt'"
+        },
+        {
+          "index": 5,
+          "name": "actions/upload-artifact@v4",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-native-lifecycle-bauwelt-proof-bauwelt",
+      "workflow": ".github/workflows/lumo-native-lifecycle-bauwelt-proof.yml",
+      "workflow_blob": "0b829b112dd753d556aeadccbc487743010446e2",
+      "workflow_sha256": "534092d6b132547a56d4fd5f0b2bcaf97f66989083464c8c0089fdaf926c39b2",
+      "source_job": "real-native-proof",
+      "display_name": "Lumo native lifecycle and Bauwelt play proof",
+      "matrix": {
+        "probe": "bauwelt"
+      },
+      "source_timeout_minutes": 20,
+      "job_timeout_minutes": 30,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install matching engine and real software display",
+          "kind": "engine_setup",
+          "run_sha256": "aa501d9762f0be9b9362f44d2d4ff33f11f996156d6a7a11becc736e0734d76f",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import the exact source revision",
+          "kind": "run",
+          "run_sha256": "a61815dd7da3bd81899fb81c58b857f193a3ffc28a1113d650ca60781b9e8b3f",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Precision capture and complete resource diagnostics",
+          "kind": "run",
+          "run_sha256": "d1628802fabd92166d7bf8c37c5cff581191b5fdcd7b73b88c570e3db5f0bcc6",
+          "condition": "matrix.probe == 'precision'"
+        },
+        {
+          "index": 4,
+          "name": "Bauwelt interaction, disk save, reload and real rendered states",
+          "kind": "run",
+          "run_sha256": "d1adec591e98125475a600bc53ba1e9bc0df26f2f91792f2cac17fda80344a0b",
+          "condition": "matrix.probe == 'bauwelt'"
+        },
+        {
+          "index": 5,
+          "name": "actions/upload-artifact@v4",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-nextgen-design-smoke",
+      "workflow": ".github/workflows/lumo-nextgen-design-smoke.yml",
+      "workflow_blob": "f394ff218202c65ba774f10b6f9a69b028f98187",
+      "workflow_sha256": "f3c8b9583ffcce7c02b79854474941eea12ab0048b43dc00c2a1f1afa7d39f63",
+      "source_job": "nextgen-visual",
+      "display_name": "Lumo Next Gen visual smoke and real Kart screenshots",
+      "matrix": {},
+      "source_timeout_minutes": 12,
+      "job_timeout_minutes": 22,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install pinned Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "a9a6a62cf32b079d046079d75d843fc8d613722c2bbf86b140167a059a8b45d5",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import project and reject GDScript errors",
+          "kind": "run",
+          "run_sha256": "34792716e6f63e17b6d4918ca954d33a53f7069ce4d733d181f6f83caf56f6c7",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Check original Lumo and interactive premium routes",
+          "kind": "run",
+          "run_sha256": "ebada5362fbda5cad55fb2a3f990ee8f1aa89c20bf4701fd05c6dc08026cb097",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Render real Kart main menu across three display sizes",
+          "kind": "run",
+          "run_sha256": "9eb2641f8a1d6d2f551b089a90ac6ae4ef7960eac919135a18f14d7127a2c3ba",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Render actual Lumo games hub in landscape and Fold",
+          "kind": "run",
+          "run_sha256": "6d2c40f2d4f31e6e75c166ccb570fff57d28120449ecb8f082ac2f2ab192b09c",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Render reference-layer menu and test real buttons",
+          "kind": "run",
+          "run_sha256": "7df4d1d99b7634a68123582a51c6bccd2a31bfcc1a94fbecb3e50bee5ecd5719",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "Exercise reference UI inside the real playable Kart scene",
+          "kind": "run",
+          "run_sha256": "756701cdd2bcfc338d60848c59c70aed6b16af53d7ee76b8de305ff797e5c362",
+          "condition": null
+        },
+        {
+          "index": 8,
+          "name": "Preserve honest screenshot evidence",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-nextgen-fleet-review",
+      "workflow": ".github/workflows/lumo-nextgen-fleet-review.yml",
+      "workflow_blob": "1a1d914ba832a8c6aacfb17eb0f3080308ce166a",
+      "workflow_sha256": "bd218c091ac42099f5293f93efd76053edef41edfdcc5b340d3e24bac9173fc3",
+      "source_job": "fleet",
+      "display_name": "Lumo NextGen actual 24-design fleet review",
+      "matrix": {},
+      "source_timeout_minutes": 25,
+      "job_timeout_minutes": 35,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "Check out only the separate capture harness",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Check out the exact candidate production source",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Install exact engine and actual software GL renderer",
+          "kind": "engine_setup",
+          "run_sha256": "e6b3fb41a98b40444ad2c4b29c3dd109ceb93cb23a33200e4c3178f6bf0bc18b",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Verify derived assets and import the exact product",
+          "kind": "run",
+          "run_sha256": "6bca6c9bf1c568eef70d88ee791d86f0afd308760606411e49624c90d2ae582f",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Check actual LOD families, material ownership and production mechanics",
+          "kind": "run",
+          "run_sha256": "f102062612952c409e89182ed17a0f56e733315ac25e1a3fdf2a83da4661cf69",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Render the 24 stock production designs with frozen Original Lumo",
+          "kind": "run",
+          "run_sha256": "75c5e24c5388b9671ab85e5b0eb49659f1281a7b761eabdacd3a2e615ab0adba",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Verify coverage, frozen poses, real rasters and exact source blobs",
+          "kind": "run",
+          "run_sha256": "58f6b93c133c53cd7937427f45743da7c5b8b22fd5da74de25ad309c623a14a6",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "Verify visible rear brake response in actual paired rasters",
+          "kind": "run",
+          "run_sha256": "a56322597feceef79d62f7c30cfe27dd303eb86892cf3fba5edad6f702e4b1c1",
+          "condition": null
+        },
+        {
+          "index": 8,
+          "name": "Expose bounded source-bound images for remote review",
+          "kind": "run",
+          "run_sha256": "90eb259920ee72ec51763ed11d228f1c62f2d7d349b03e7992b35faa6a878cba",
+          "condition": null
+        },
+        {
+          "index": 9,
+          "name": "Preserve exact renderer evidence even on failure",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-premium-rail-qa",
+      "workflow": ".github/workflows/lumo-premium-rail-qa.yml",
+      "workflow_blob": "5a863d560f23e60f53674f0eb966a4ed84983701",
+      "workflow_sha256": "90498afd74f46aa406e4d3ec43aac205f2210729a6a69cf46707058ff56b7d65",
+      "source_job": "godot-rail-regression",
+      "display_name": "Lumo premium rail first-track validation",
+      "matrix": {},
+      "source_timeout_minutes": 18,
+      "job_timeout_minutes": 28,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "actions/cache@v4",
+          "kind": "engine_cache",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Install Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "63f8a3a6316c5faf344ffc83e7ba7d28ae4c8ff796ad48637158ef91a51fb164",
+          "condition": "steps.godot-cache.outputs.cache-hit != 'true'"
+        },
+        {
+          "index": 3,
+          "name": "Import assets and check scripts",
+          "kind": "run",
+          "run_sha256": "92d01b218b42fc6a1dee84b2b0cb25e5df3ba80d87c0b5475e5747a10fc5d067",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Validate first-track rail geometry with actual Godot runtime",
+          "kind": "run",
+          "run_sha256": "1be5cea580fbba083b03dc1be3f666ed330c8e3f98e9a3b005edd510edec2025",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Check unmodified physics unit regressions",
+          "kind": "run",
+          "run_sha256": "cb07199ca69baa1b7999b47740e952eb9ab0bdcc18df16125c04df932bf136bf",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Install software OpenGL framebuffer",
+          "kind": "display_setup",
+          "run_sha256": "5e9cf7b3a647db6e675db3f1a473bf8354ca9b10dc60e34bfee7fc782f2bc483",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "Capture actual rail in Sonnenhafen world",
+          "kind": "run",
+          "run_sha256": "e448cfa3a49030e8ee70bd6b41edd95706405268dd46925776e7c09192449238",
+          "condition": null
+        },
+        {
+          "index": 8,
+          "name": "Upload real Godot screenshot",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-resonance-racing",
+      "workflow": ".github/workflows/lumo-resonance-racing.yml",
+      "workflow_blob": "ed6c18e6c81ca5e166d4d568d6ea3389be178b30",
+      "workflow_sha256": "7980d1c7cef6c344ae3b75448d18046af24220458eaa203365612f219fba0975",
+      "source_job": "native-resonance",
+      "display_name": "Lumo Kart deterministic resonance racing gameplay",
+      "matrix": {},
+      "source_timeout_minutes": 17,
+      "job_timeout_minutes": 27,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Download pinned original Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "aee58fb6cd719d005a478cf8d4693f897f3e2ac9b1af45d0dbb4513025adc79d",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import actual race scenes and reject GDScript/shader errors",
+          "kind": "run",
+          "run_sha256": "4766c8816b471cf1fe2287ec95724ad2c448147694b91fe09954a7872aa7eaed",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Verify deterministic resonance reward and actual race scene pickup",
+          "kind": "run",
+          "run_sha256": "d7d916624842c098608e8d9c5438f5906d570a5475b4304114010cd44eb3eecc",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Keep rival item telegraph and collision safety guarantees",
+          "kind": "run",
+          "run_sha256": "c735db6a164925d20c9ea4b24ced4226f323961e1079828bda283f0fa8b563be",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Render the actual neon ring on the Sonnenhafen course",
+          "kind": "run",
+          "run_sha256": "706a663e62a0e923f789461e21def51d9e022da8eb6cd70a8dceacf429003aac",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Archive actual engine evidence even on failure",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-road-kd-perf",
+      "workflow": ".github/workflows/lumo-road-kd-perf.yml",
+      "workflow_blob": "a298bf3427546062ef7ffe75e3525108f12def7c",
+      "workflow_sha256": "2e51b79bd7865471ea7ddc72e515a41a2d4f0a8f34cf0a3f9484088bd873702f",
+      "source_job": "exact-road-index",
+      "display_name": "Lumo B4 exact road index and coastal terrain performance",
+      "matrix": {},
+      "source_timeout_minutes": 35,
+      "job_timeout_minutes": 45,
+      "requires_real_renderer": false,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install real Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "08738a33c9240d056cc7b1cd371ddff17094d8bde4cf988b54ffbacb52824f85",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import all scripts and original assets",
+          "kind": "run",
+          "run_sha256": "8ee58024fcd0ca744a1e2e793605d1708db18b329e9096be4084fe31a5839a58",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Compare all KD matches with 7500+ exact original linear distances",
+          "kind": "run",
+          "run_sha256": "fc14de93db8a2af7e2f8920f12d57027cf442593ed759c04941e7a7c1f018842",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Preserve full 1.85km world terrain, harbor and road surface",
+          "kind": "run",
+          "run_sha256": "4f9c95ea8c956a705bf03a09a6bc2f8d98e96034c6ab3d78941c7c4b978bd645",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Archive exact-match benchmark outputs",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-sonnenhafen-2003-aerial-qa",
+      "workflow": ".github/workflows/lumo-sonnenhafen-2003-aerial-qa.yml",
+      "workflow_blob": "123c53a9c2d0b7f4c7a649566e3a3d678f640036",
+      "workflow_sha256": "8948548b819f96c3adb369c4387b6d709cda31c2721d9e28684d4fac58338f68",
+      "source_job": "hero-flight",
+      "display_name": "Lumo Sonnenhafen 2003 real bird eye and jump QA",
+      "matrix": {},
+      "source_timeout_minutes": 25,
+      "job_timeout_minutes": 35,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install real Godot 4.6.3 and virtual OpenGL display",
+          "kind": "engine_setup",
+          "run_sha256": "0d2a081080e75599fce56b44ccb8763bf014bdd4077bf3ab98b478c053b84feb",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Parse complete original Godot project",
+          "kind": "run",
+          "run_sha256": "8e260e650b3826ae55a96e974fe0f922128f539da3921338768547531ec210d5",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Real accelerated steering, long flight, landing, and old action course",
+          "kind": "run",
+          "run_sha256": "7dc09594c1c5840f3711771e2ad595a96d3bde63f02928ef062e911bda2b8a91",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Real bird's-eye route, ramp, flight and landing frames (1280x720)",
+          "kind": "run",
+          "run_sha256": "1d107eacc3a9edb5ab121e37c73d31668731f1826d0aa165c65dae68c1bef62d",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Preserve proof, including failure diagnostics",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-sonnenhafen-darkride",
+      "workflow": ".github/workflows/lumo-sonnenhafen-darkride.yml",
+      "workflow_blob": "af1fd409651388744bafa1314236ad8033be0aba",
+      "workflow_sha256": "24324b9160cebb8f15cd64560c977c5ffe2256fe8d51b38844d053c4824fce38",
+      "source_job": "darkride-real-engine",
+      "display_name": "Lumo Kart Sonnenhafen darkride real Godot 3D QA",
+      "matrix": {},
+      "source_timeout_minutes": 34,
+      "job_timeout_minutes": 44,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install Godot 4.6.3 (pinned)",
+          "kind": "engine_setup",
+          "run_sha256": "08738a33c9240d056cc7b1cd371ddff17094d8bde4cf988b54ffbacb52824f85",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Compile full project and new darkride shader",
+          "kind": "run",
+          "run_sha256": "6622de96056d9a68b72d650df535c5d5685bf7abf69d8eed8990b2934ae83761",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Regression with real high and low detail Sonnenhafen worlds",
+          "kind": "run",
+          "run_sha256": "5c25b18d27a862846057d6ffe7ecf01313fa223e027421404003ab4165634876",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Install real software OpenGL framebuffer",
+          "kind": "display_setup",
+          "run_sha256": "5e9cf7b3a647db6e675db3f1a473bf8354ca9b10dc60e34bfee7fc782f2bc483",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Check original asset buffers and actual material integration",
+          "kind": "run",
+          "run_sha256": "b1abe05360ad977e26ac61bf039f57b808e105f63a013aed3c0df6623db4d1fb",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Check actual cavern meshes and mobile lane clearance",
+          "kind": "run",
+          "run_sha256": "d84c7f882775b87f76a009d10e531b52fc9a8cf1334c0002a173cd28362f37ce",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "Photograph generated tunnel inside running Godot",
+          "kind": "run",
+          "run_sha256": "c84b517b0ade7f3bf422839c50d76185585be9e1e6e4dd415066752ea2ffd61b",
+          "condition": null
+        },
+        {
+          "index": 8,
+          "name": "Upload actual high and mobile cinema screenshots",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        },
+        {
+          "index": 9,
+          "name": "Upload import and safety evidence",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-sonnenhafen-hero-coast",
+      "workflow": ".github/workflows/lumo-sonnenhafen-hero-coast.yml",
+      "workflow_blob": "7cea50281e8181ce93ca6975722df3da6b0f47c5",
+      "workflow_sha256": "131354b82d547b367cdf8cedade1d35c9d5c421e8ed079eb897fe7b1f510c4c8",
+      "source_job": "genuine-3d-hero-scenes",
+      "display_name": "Lumo Sonnenhafen B3 five 3D hero landmarks and visual proof",
+      "matrix": {},
+      "source_timeout_minutes": 40,
+      "job_timeout_minutes": 50,
+      "requires_real_renderer": true,
+      "baseline_commits": [
+        "5c657c2780d3497f412f22a54e9559b332c2cbba"
+      ],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install real Godot 4.6.3 and Mesa GL rasterizer",
+          "kind": "engine_setup",
+          "run_sha256": "eea05da9734f4d333cf00cbb599dc408d88bd508d16cb275f07f7b000f041662",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Reject syntax and shader errors on real full Godot import",
+          "kind": "run",
+          "run_sha256": "7261cfc5eac7d58a7cf08e95a8b18bbee5182f23f9ee6addc48c51855d6be290",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Verify five nonrepeating 3D models and real 1.85km road clearance",
+          "kind": "run",
+          "run_sha256": "6b689f7b90b1b741ef6f176d7ae7a818ada3cf01bd07ee61bcac8b8c455da2ec",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Keep existing long course, shoreline and 2-lap driving functional",
+          "kind": "run",
+          "run_sha256": "3222afda9469b1152567ebd01aa877737d08db681cce39553d5da3b8cf225479",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Render all five real B3 Godot OpenGL camera poses",
+          "kind": "run",
+          "run_sha256": "d002603c6c3e025df87452c967eec03790b5a9fc9c41073ee2c2512b848512e5",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Render the same five camera poses on the frozen B2 source",
+          "kind": "run",
+          "run_sha256": "29006a2fc01f663ede797e0c2a9e3884da4078ccd31938fe850ee191277cbb63",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "Quantify actual visual gain without inventing screenshots",
+          "kind": "run",
+          "run_sha256": "ae914bfe67a3981fd913d395149c015ada81cce473264592e4c757d9b695c970",
+          "condition": null
+        },
+        {
+          "index": 8,
+          "name": "Preserve genuine GL images, proof and regression logs",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-sonnenhafen-hero-flight",
+      "workflow": ".github/workflows/lumo-sonnenhafen-hero-flight.yml",
+      "workflow_blob": "318d268c1f89c625caed2a52887448372771dfc4",
+      "workflow_sha256": "607541bd967f0549be78d1ff18066c5b10a6a7cf22013cc7ad8903bb990d7883",
+      "source_job": "hero-flight",
+      "display_name": "Sonnenhafen hero flight actual Godot regression",
+      "matrix": {},
+      "source_timeout_minutes": 25,
+      "job_timeout_minutes": 35,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install real Godot 4.6.3 and virtual OpenGL display",
+          "kind": "engine_setup",
+          "run_sha256": "0d2a081080e75599fce56b44ccb8763bf014bdd4077bf3ab98b478c053b84feb",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Parse complete original Godot project",
+          "kind": "run",
+          "run_sha256": "a166226152fd697d4ee967bdc690cbf8ca01691c847571147d7151bf62437f5e",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Real accelerated steering, long flight, landing, and old action course",
+          "kind": "run",
+          "run_sha256": "7dc09594c1c5840f3711771e2ad595a96d3bde63f02928ef062e911bda2b8a91",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Capture real take-off, midair and landing frames (1280x720)",
+          "kind": "run",
+          "run_sha256": "d449e8877d0f188be37759925658ceacc33b94f199b888df26f68c6a4a5003e5",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Preserve proof, including failure diagnostics",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-sonnenhafen-lookouts",
+      "workflow": ".github/workflows/lumo-sonnenhafen-lookouts.yml",
+      "workflow_blob": "4385538ee4d292901a9561bb22b17f359fff8407",
+      "workflow_sha256": "631c1c3729e4a4dc95485b4b6e97a1236ad856792dd9e6744d57dca112b30d2d",
+      "source_job": "verified-3d-geometry",
+      "display_name": "Lumo Sonnenhafen 3D observation towers",
+      "matrix": {},
+      "source_timeout_minutes": 30,
+      "job_timeout_minutes": 40,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "6e6dbf5e7d62a7ea8d9b70906e377a8929751821ff5ccd2788cf343a94c038e9",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import and syntax check",
+          "kind": "run",
+          "run_sha256": "ec436365750fec8f3460ac103ee9582ad166e3857ebf7cad6b72fced43893b56",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Real Sonnenhafen landmarks and other-track isolation",
+          "kind": "run",
+          "run_sha256": "e78ef12790c8405c342f91bf06c720f13bbaf2b7f7833f89cc729aa0b53eae61",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Capture unmodified Godot 3D overview images",
+          "kind": "run",
+          "run_sha256": "927674d9fce74ae2bccd1b83613016b3286e59564e417df5ae3ad7a951625bee",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Archive screenshots",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Targeted original 3D tower views",
+          "kind": "run",
+          "run_sha256": "cd26e9cbf9c181668aa9179304e31dfe62749fb6963ce9e12d8cd7c7b8353d54",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "actions/upload-artifact@v4",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": null
+        }
+      ]
+    },
+    {
+      "key": "lumo-sonnenhafen-obstruction",
+      "workflow": ".github/workflows/lumo-sonnenhafen-obstruction.yml",
+      "workflow_blob": "6da8430d775594ff9f0af3e14bff33a15a766033",
+      "workflow_sha256": "cdaca7d7ca9022f006a9402aefe62fd8c3b4f0e24e2fe15d90366337ad616a96",
+      "source_job": "road-clearance",
+      "display_name": "Lumo Sonnenhafen 1.85km obstacle-clearance regression",
+      "matrix": {},
+      "source_timeout_minutes": 35,
+      "job_timeout_minutes": 45,
+      "requires_real_renderer": false,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install actual Godot 4.6.3",
+          "kind": "engine_setup",
+          "run_sha256": "08738a33c9240d056cc7b1cd371ddff17094d8bde4cf988b54ffbacb52824f85",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import actual original art and compile Godot source",
+          "kind": "run",
+          "run_sha256": "6338a7305856d3d89bc3397504d6e4b716a740b50fb7602a530243d7b4bb7445",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "All 12 actual mountain mesh footprints must clear 1.85km track",
+          "kind": "run",
+          "run_sha256": "23515f1f89b2a5f8bbcba724035c8c6dbc1148e48f3b3f815f0a441243e1b619",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "1.85km road and both 3D detail profiles must remain playable",
+          "kind": "run",
+          "run_sha256": "0e2f03790ab4cead93bb88ad09fbf0881e4d007802ece0067df8c458fc7eea04",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Save collision-clearance evidence and world logs",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-sonnenhafen-road-clear-visual",
+      "workflow": ".github/workflows/lumo-sonnenhafen-road-clear-visual.yml",
+      "workflow_blob": "b6d2ca572ab02d0c16b4dfb92aa0d532ba34afcf",
+      "workflow_sha256": "b26138edee76103a5084f26bfafc37f2539f0f6ef0cf4d7e2ddddfee6d9071cf",
+      "source_job": "real-road-render",
+      "display_name": "Lumo B6 genuine before-after obstruction screenshots",
+      "matrix": {},
+      "source_timeout_minutes": 35,
+      "job_timeout_minutes": 45,
+      "requires_real_renderer": true,
+      "baseline_commits": [
+        "38b3e4890cc0a4b5f70dfdb7a5d523274aa5d647"
+      ],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install Godot 4.6.3 and software OpenGL",
+          "kind": "engine_setup",
+          "run_sha256": "eea05da9734f4d333cf00cbb599dc408d88bd508d16cb275f07f7b000f041662",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import repaired 1.85km world",
+          "kind": "run",
+          "run_sha256": "3dd53c69f071231d600c5cf768557dd4e9adf8738e9d3b638214fc3a4ef5c1ed",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Render five actual post-fix Sonnenhafen driving camera frames",
+          "kind": "run",
+          "run_sha256": "50cc3d34bd03213dd13ab9cf36907c5b96f15f2cacd156f9d9e174994ef1c02a",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Render identical cameras with frozen pre-fix B5 Godot source",
+          "kind": "run",
+          "run_sha256": "6665a79d63612f93cc4d638b9d014a080474dff8eec494658cc6e31bbfe66016",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Validate five source-matched 3D frames and generate visual manifest",
+          "kind": "run",
+          "run_sha256": "dc96047bba1fca8158ad54386173ae34968b128b475fff16743fd64db7ce599c",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Save original Godot before-after PNGs and JSON evidence",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-sonnenhafen-stunt-integration",
+      "workflow": ".github/workflows/lumo-sonnenhafen-stunt-integration.yml",
+      "workflow_blob": "34ecd3503bcca09f3244d8a00cf5057cc24f2b5c",
+      "workflow_sha256": "1e2c9b1c38532db95796f9c84afadcdada9a3cb450eead37c40b4ed6276e387a",
+      "source_job": "real-godot-tests",
+      "display_name": "Sonnenhafen 2027 stunt integration",
+      "matrix": {},
+      "source_timeout_minutes": 30,
+      "job_timeout_minutes": 40,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install Godot 4.6.3 and software display",
+          "kind": "engine_setup",
+          "run_sha256": "aa501d9762f0be9b9362f44d2d4ff33f11f996156d6a7a11becc736e0734d76f",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import and validate unchanged full project",
+          "kind": "run",
+          "run_sha256": "8f7537f8cdd999c1d3e67235753de2861427965b2a95f55318b0a3a63616096a",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Precision jump model (headless math and layout)",
+          "kind": "run",
+          "run_sha256": "d2952fccb9a1ab98517f054e7ee8edc3445253ed913bd76bd941a63c7cf3c039",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Real driving and preservation regressions",
+          "kind": "run",
+          "run_sha256": "ce14b4645e632b60bedd98706c58a7714af4a069c7eb87a1187adc8c3ea6b602",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Real OpenGL frames of the precision stunt sequence",
+          "kind": "run",
+          "run_sha256": "dc9fa184a2b902f44eeeb20014a6fbf7e2473a99ac8aaa65ac2e639592cf6b76",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "actions/upload-artifact@v4",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-sonnenhafen-viaduct",
+      "workflow": ".github/workflows/lumo-sonnenhafen-viaduct.yml",
+      "workflow_blob": "527b94a1140ca1a9de8c2eb17f385a1a1e5b1de1",
+      "workflow_sha256": "e1887ee307d3dd1e0c7c6dd6b57dacd57e924aa017f2fce7056e52b014b56102",
+      "source_job": "coastal-viaduct",
+      "display_name": "Lumo Sonnenhafen coastal viaduct real 3D QA",
+      "matrix": {},
+      "source_timeout_minutes": 35,
+      "job_timeout_minutes": 45,
+      "requires_real_renderer": true,
+      "baseline_commits": [
+        "b8f464d946f73d9b88458bf223f1b83db3975a1a"
+      ],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install real Godot 4.6.3 and OpenGL software renderer",
+          "kind": "engine_setup",
+          "run_sha256": "3e8466d1c1652db50206b52a552cc9c4c55b86d4154dbd6a5516abe75625339d",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import source and reject GDScript or shader parsing errors",
+          "kind": "run",
+          "run_sha256": "6338a7305856d3d89bc3397504d6e4b716a740b50fb7602a530243d7b4bb7445",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Actual 3D geometry, road clearance, dual LOD and track isolation",
+          "kind": "run",
+          "run_sha256": "c7c0133bf70001e4d87712f548040cafb0686ebaa676261a985bc160d9f2da59",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Capture actual GL Compatibility images of new Sonnenhafen landmarks",
+          "kind": "run",
+          "run_sha256": "a039f2e098ab69519326e975df863a81e7d2df98273124feb7373bc651abd580",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Capture exactly same cameras on frozen original 1972 Godot source",
+          "kind": "run",
+          "run_sha256": "c186d65e8a284f2f553665b247e9ba9d1b00a6ce541c4302307850e41735f6b5",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Machine-check actual changed visual pixels (no fake renders)",
+          "kind": "run",
+          "run_sha256": "10611c7ec5aafa6035bc6cd2c8d445b1edccef4426595e03b697d322d87d15ab",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "Save real before/after PNG evidence",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    },
+    {
+      "key": "lumo-sonnenhafen-water-visual",
+      "workflow": ".github/workflows/lumo-sonnenhafen-water-visual.yml",
+      "workflow_blob": "2a0fb9f2b02bc7d9af22d1ad79bda1a47379358a",
+      "workflow_sha256": "11b2571b62462a179edab462e7ac892653257aedaee8f26d88caf9923e612e03",
+      "source_job": "godot-runtime-and-screenshots",
+      "display_name": "Lumo Sonnenhafen water and visual QA",
+      "matrix": {},
+      "source_timeout_minutes": 25,
+      "job_timeout_minutes": 35,
+      "requires_real_renderer": true,
+      "baseline_commits": [],
+      "steps": [
+        {
+          "index": 0,
+          "name": "actions/checkout@v4",
+          "kind": "checkout",
+          "run_sha256": null,
+          "condition": null
+        },
+        {
+          "index": 1,
+          "name": "Install Godot 4.6.3 and Mesa software renderer",
+          "kind": "engine_setup",
+          "run_sha256": "4f84c1987039672440862a2874c484df5fcf45e847e7bcde0032e6598e293a1a",
+          "condition": null
+        },
+        {
+          "index": 2,
+          "name": "Import all Godot assets and validate shader syntax",
+          "kind": "run",
+          "run_sha256": "8265107bf957ac8c32ac59209d812bd6dea7d3cc58729f5e62a5374620717161",
+          "condition": null
+        },
+        {
+          "index": 3,
+          "name": "Verify full and low water in real Sonnenhafen and forest",
+          "kind": "run",
+          "run_sha256": "fa30ef3a3d5654a54461af50ef44136b25b66d32f6ce8e5c87ed4fda67bcb344",
+          "condition": null
+        },
+        {
+          "index": 4,
+          "name": "Verify renderer capability profiles",
+          "kind": "run",
+          "run_sha256": "1c69f6f6109fc51539e3dca22313bfdb8c481163e4fd931c329d4777916b12c8",
+          "condition": null
+        },
+        {
+          "index": 5,
+          "name": "Capture six real 3D Sonnenhafen views with Mesa OpenGL",
+          "kind": "run",
+          "run_sha256": "e29f2b72f06abaafbfd11954dec2ef2384aa2bda9c0b72842c592b53ad88bdf2",
+          "condition": null
+        },
+        {
+          "index": 6,
+          "name": "Validate real screenshots and produce six-view montage",
+          "kind": "run",
+          "run_sha256": "abc07a38079f4a3f812bb36e73061245c3707ce439a4f9b19e5380a8b273c56a",
+          "condition": null
+        },
+        {
+          "index": 7,
+          "name": "Publish individual unretouched PNG screenshots for direct viewing",
+          "kind": "publication_to_job_artifact",
+          "run_sha256": "9fe0998f1e1c2966c5c80279dc42cf849af0c38273d156df74101307f9a9172a",
+          "condition": "github.event_name != 'pull_request'"
+        },
+        {
+          "index": 8,
+          "name": "Upload real captures and runtime logs",
+          "kind": "artifact",
+          "run_sha256": null,
+          "condition": "always()"
+        }
+      ]
+    }
+  ],
+  "inventory": {
+    "source_workflow_count": 95,
+    "active_workflow_count": 29,
+    "active_job_count": 30,
+    "other_workflows": [
+      {
+        "path": ".github/workflows/build.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6ff603eef5d542ec417f10f1b3420f85cb8ee865",
+        "size": 16153,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/6ff603eef5d542ec417f10f1b3420f85cb8ee865"
+      },
+      {
+        "path": ".github/workflows/editable-source.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ccfaec4a9605dc2e2070240fb3fa0000b0f60c00",
+        "size": 1372,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/ccfaec4a9605dc2e2070240fb3fa0000b0f60c00"
+      },
+      {
+        "path": ".github/workflows/finalize-track-reference-upload-2026-10-05.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f2c4a085c19affd58de371c2fc74c3e41b7a0d69",
+        "size": 5617,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/f2c4a085c19affd58de371c2fc74c3e41b7a0d69"
+      },
+      {
+        "path": ".github/workflows/import-track-references-2026-10-05.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "87a2c9c82eb2bc63df15fe3eca6792a6626e4607",
+        "size": 6687,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/87a2c9c82eb2bc63df15fe3eca6792a6626e4607"
+      },
+      {
+        "path": ".github/workflows/kart-aaa-safe-layer.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "40b9dfdba8abb86519b86d18b4a0173522fe8e9b",
+        "size": 1921,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/40b9dfdba8abb86519b86d18b4a0173522fe8e9b"
+      },
+      {
+        "path": ".github/workflows/kart-action-20261123.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50bba9f4b62fd96ae872fc5327f025284770ff62",
+        "size": 13924,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/50bba9f4b62fd96ae872fc5327f025284770ff62"
+      },
+      {
+        "path": ".github/workflows/kart-developer-packs.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "73243893ce86b267b4ac6ab5f4276f477f062d1a",
+        "size": 6863,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/73243893ce86b267b4ac6ab5f4276f477f062d1a"
+      },
+      {
+        "path": ".github/workflows/kart-diagnostics.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "738b6cf14953dc991c0a3ed5905e27f8f5b8a386",
+        "size": 6426,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/738b6cf14953dc991c0a3ed5905e27f8f5b8a386"
+      },
+      {
+        "path": ".github/workflows/kart-fold-controls.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d2f052f65d5c9a2ca19b21933a63583c0e15f239",
+        "size": 2626,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/d2f052f65d5c9a2ca19b21933a63583c0e15f239"
+      },
+      {
+        "path": ".github/workflows/kart-menu-safe-quick.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3abf242e4286d1bf32aec0d0641987e810518b43",
+        "size": 2074,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/3abf242e4286d1bf32aec0d0641987e810518b43"
+      },
+      {
+        "path": ".github/workflows/kart-premium-menu.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cac713a83120c583175a71d5eb1ac9115ac8e052",
+        "size": 2254,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/cac713a83120c583175a71d5eb1ac9115ac8e052"
+      },
+      {
+        "path": ".github/workflows/kart-video-quality.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7315ac726a188ffb3be0c2262439ad3d2e0d6784",
+        "size": 3432,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/7315ac726a188ffb3be0c2262439ad3d2e0d6784"
+      },
+      {
+        "path": ".github/workflows/lumo-2013-bauwelt-sandbox-baseline.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e5938b780c3a9c69d1f3baf9b82927bb9cb6526",
+        "size": 2839,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/5e5938b780c3a9c69d1f3baf9b82927bb9cb6526"
+      },
+      {
+        "path": ".github/workflows/lumo-2013-bauwelt-sandbox-phase1.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "423b52359b10d4afbb524755985340f259db01c3",
+        "size": 4271,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/423b52359b10d4afbb524755985340f259db01c3"
+      },
+      {
+        "path": ".github/workflows/lumo-2013-creative-covers-v2.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ec82bc2cceb4a0d06339804295ce2a59f9b623b8",
+        "size": 6276,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/ec82bc2cceb4a0d06339804295ce2a59f9b623b8"
+      },
+      {
+        "path": ".github/workflows/lumo-2013-creative-covers-v3.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8b99935709f0cbefabbcba705d64061dbe891832",
+        "size": 6806,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/8b99935709f0cbefabbcba705d64061dbe891832"
+      },
+      {
+        "path": ".github/workflows/lumo-2013-creative-covers.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4c65f3bcfe6453c15dffb1ea677db2980b6c152c",
+        "size": 6270,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/4c65f3bcfe6453c15dffb1ea677db2980b6c152c"
+      },
+      {
+        "path": ".github/workflows/lumo-2013-creative-repair.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f08db34803e5a18a5733be35383ecf886cd818a",
+        "size": 9289,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/5f08db34803e5a18a5733be35383ecf886cd818a"
+      },
+      {
+        "path": ".github/workflows/lumo-2013-integration-repair.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2bfc3f2f20e865e1f38fcef041f3ed3b12b3b0e2",
+        "size": 4659,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/2bfc3f2f20e865e1f38fcef041f3ed3b12b3b0e2"
+      },
+      {
+        "path": ".github/workflows/lumo-2014-acceptance.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e3df2653b59b2282305006892399d2cc63bfc32e",
+        "size": 2981,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/e3df2653b59b2282305006892399d2cc63bfc32e"
+      },
+      {
+        "path": ".github/workflows/lumo-2023-native-union.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2057964ac5d14e5797ae77b6c4341432e3a70bb8",
+        "size": 4522,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/2057964ac5d14e5797ae77b6c4341432e3a70bb8"
+      },
+      {
+        "path": ".github/workflows/lumo-2032-public-base-snapshots.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ac150808f0980c440fc82f73a4b2db5ad1cd8bcd",
+        "size": 7517,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/ac150808f0980c440fc82f73a4b2db5ad1cd8bcd"
+      },
+      {
+        "path": ".github/workflows/lumo-2032-recovery-parts-v2.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "851b8937569d723cf90f753a526ee20e0abdcad0",
+        "size": 7505,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/851b8937569d723cf90f753a526ee20e0abdcad0"
+      },
+      {
+        "path": ".github/workflows/lumo-2032-workshop-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee548bdd83b93cb5f499ae0e24da37128269fb02",
+        "size": 2725,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/ee548bdd83b93cb5f499ae0e24da37128269fb02"
+      },
+      {
+        "path": ".github/workflows/lumo-2034-integration-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3f2104e5df51dd7ec58bad31e60e96bdf6895d52",
+        "size": 4792,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/3f2104e5df51dd7ec58bad31e60e96bdf6895d52"
+      },
+      {
+        "path": ".github/workflows/lumo-2081-world-integration-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c625d95280e9bf46183a86a49209a78845ce1e03",
+        "size": 3483,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/c625d95280e9bf46183a86a49209a78845ce1e03"
+      },
+      {
+        "path": ".github/workflows/lumo-65bone-walk-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "34cdb787d27502363c77c559f28874f002a9f4a1",
+        "size": 3625,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/34cdb787d27502363c77c559f28874f002a9f4a1"
+      },
+      {
+        "path": ".github/workflows/lumo-ai3d-factory.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7fdb9b5fdf2b1b44572a313489f990d779910a9d",
+        "size": 4425,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/7fdb9b5fdf2b1b44572a313489f990d779910a9d"
+      },
+      {
+        "path": ".github/workflows/lumo-android-logcat-contract.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eaaaf8db6e35eae445bc0d36010eac039dbe44f7",
+        "size": 716,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/eaaaf8db6e35eae445bc0d36010eac039dbe44f7"
+      },
+      {
+        "path": ".github/workflows/lumo-argon-review-pdf.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "450c42c19835a0411026514ce0f30c5b6ccbecd7",
+        "size": 3546,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/450c42c19835a0411026514ce0f30c5b6ccbecd7"
+      },
+      {
+        "path": ".github/workflows/lumo-bauwelt-child-guidance-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0728c8f55d186b51ae438243e3a5090f55259e24",
+        "size": 3667,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/0728c8f55d186b51ae438243e3a5090f55259e24"
+      },
+      {
+        "path": ".github/workflows/lumo-bauwelt-twelve-objects.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b3aa67915b5deb225473042c8f1bfb30a366f115",
+        "size": 2670,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/b3aa67915b5deb225473042c8f1bfb30a366f115"
+      },
+      {
+        "path": ".github/workflows/lumo-cards-character-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f0de0df4a0743dc1a57a94145f28af2f69a89a3",
+        "size": 2247,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/8f0de0df4a0743dc1a57a94145f28af2f69a89a3"
+      },
+      {
+        "path": ".github/workflows/lumo-creative-games.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20e9373c43be9bc0be959de2cef4ea760c4d55ed",
+        "size": 5276,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/20e9373c43be9bc0be959de2cef4ea760c4d55ed"
+      },
+      {
+        "path": ".github/workflows/lumo-discovery-connections.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a806855cf51ab7f63b14163596488fc1d3746dc1",
+        "size": 35914,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/a806855cf51ab7f63b14163596488fc1d3746dc1"
+      },
+      {
+        "path": ".github/workflows/lumo-dream-connections.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "321aeff8018435789cc57df3af3e3b5fecc4c910",
+        "size": 10176,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/321aeff8018435789cc57df3af3e3b5fecc4c910"
+      },
+      {
+        "path": ".github/workflows/lumo-face-continuation.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0505c0efab623b3b468f730a8426aeafa75de209",
+        "size": 3204,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/0505c0efab623b3b468f730a8426aeafa75de209"
+      },
+      {
+        "path": ".github/workflows/lumo-fleet-movie-hd.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "33c4b2f810561d940bdb53903f0a15ce78526210",
+        "size": 3910,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/33c4b2f810561d940bdb53903f0a15ce78526210"
+      },
+      {
+        "path": ".github/workflows/lumo-fleet-quality.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "650f5b8f8c637962e1e7f970c34aee9edc5cdfe9",
+        "size": 7451,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/650f5b8f8c637962e1e7f970c34aee9edc5cdfe9"
+      },
+      {
+        "path": ".github/workflows/lumo-fold-games-1934.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d8bfb32ccdc92a322a56234d548bcf08d62aaeaa",
+        "size": 4157,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/d8bfb32ccdc92a322a56234d548bcf08d62aaeaa"
+      },
+      {
+        "path": ".github/workflows/lumo-jungle-nextgen-integrity.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "90dff6001265488791442b74b9f806a4fc772b8a",
+        "size": 4008,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/90dff6001265488791442b74b9f806a4fc772b8a"
+      },
+      {
+        "path": ".github/workflows/lumo-kart-1937.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b6c5ece4df3217b533a7c2583e5a4795d926cb78",
+        "size": 5333,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/b6c5ece4df3217b533a7c2583e5a4795d926cb78"
+      },
+      {
+        "path": ".github/workflows/lumo-kart-complete-race-1977.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "39b41b5f35c9b0ab8fe4f1630ce3092f1cc99186",
+        "size": 4042,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/39b41b5f35c9b0ab8fe4f1630ce3092f1cc99186"
+      },
+      {
+        "path": ".github/workflows/lumo-kart-experience.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b59973a9c9437450452fbe1a13dd0c125cba6174",
+        "size": 13801,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/b59973a9c9437450452fbe1a13dd0c125cba6174"
+      },
+      {
+        "path": ".github/workflows/lumo-kart-neon-home.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9b861fb1384923dca8cc955c0b0898d60d871dde",
+        "size": 2726,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/9b861fb1384923dca8cc955c0b0898d60d871dde"
+      },
+      {
+        "path": ".github/workflows/lumo-kart-quality-profile-regression.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8838750cd9d916b11c4cee2c63440098901d2fc2",
+        "size": 2105,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/8838750cd9d916b11c4cee2c63440098901d2fc2"
+      },
+      {
+        "path": ".github/workflows/lumo-learning-tangent-recovery.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "59fe421cd123b71403b1ab206cf4fde66607a0d9",
+        "size": 3907,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/59fe421cd123b71403b1ab206cf4fde66607a0d9"
+      },
+      {
+        "path": ".github/workflows/lumo-learning-workshop-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "09bdb29f95b4954353af789dfc230096450b1ca3",
+        "size": 2714,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/09bdb29f95b4954353af789dfc230096450b1ca3"
+      },
+      {
+        "path": ".github/workflows/lumo-nextgen-2018.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b08fbbceb4fff3646d22ecc4754afa8053131d9b",
+        "size": 18752,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/b08fbbceb4fff3646d22ecc4754afa8053131d9b"
+      },
+      {
+        "path": ".github/workflows/lumo-nextgen-authority-check.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b8698b092e7f46bcd319f31479f75e0d5e2536e0",
+        "size": 9280,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/b8698b092e7f46bcd319f31479f75e0d5e2536e0"
+      },
+      {
+        "path": ".github/workflows/lumo-nextgen-garage-review.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f552241889e8cdeebf5e8dcc6e795af777cf7dd6",
+        "size": 5064,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/f552241889e8cdeebf5e8dcc6e795af777cf7dd6"
+      },
+      {
+        "path": ".github/workflows/lumo-nextgen-material-review.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "756e26a363a42036c634a6bc21c9b6c8069458f1",
+        "size": 5146,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/756e26a363a42036c634a6bc21c9b6c8069458f1"
+      },
+      {
+        "path": ".github/workflows/lumo-playready-hub.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a8325bd3fb3d9535d6175435f43e22b5ca2769cf",
+        "size": 2534,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/a8325bd3fb3d9535d6175435f43e22b5ca2769cf"
+      },
+      {
+        "path": ".github/workflows/lumo-sol-menu-journey-handoff.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9246bdc73559fd3dd5328fa784548b7493c3a075",
+        "size": 2910,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/9246bdc73559fd3dd5328fa784548b7493c3a075"
+      },
+      {
+        "path": ".github/workflows/lumo-sonnenhafen-grounding-visual.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "42d5b4a7f1b4ddcbc531679cb01fea788456014b",
+        "size": 6042,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/42d5b4a7f1b4ddcbc531679cb01fea788456014b"
+      },
+      {
+        "path": ".github/workflows/lumo-sonnenhafen-hoist.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a52b89910021a63b24c6fb551161488fdc29b1fe",
+        "size": 5104,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/a52b89910021a63b24c6fb551161488fdc29b1fe"
+      },
+      {
+        "path": ".github/workflows/lumo-sonnenhafen-long-course.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "35ccd37e053c214ae7394f865b4e928966ddb9a1",
+        "size": 4329,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/35ccd37e053c214ae7394f865b4e928966ddb9a1"
+      },
+      {
+        "path": ".github/workflows/lumo-sternenretter-pilot.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "67ce1d4cf0a432c1583c2d5e36df9dd26f211d62",
+        "size": 4841,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/67ce1d4cf0a432c1583c2d5e36df9dd26f211d62"
+      },
+      {
+        "path": ".github/workflows/lumo-studio-2019.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bb0fc667cccf7d05bdbca44bad0bd6194c846f48",
+        "size": 19752,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/bb0fc667cccf7d05bdbca44bad0bd6194c846f48"
+      },
+      {
+        "path": ".github/workflows/lumo-studio-2020.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc8ccfd0cbb5175f3ac952abb8a4aaf519602c4b",
+        "size": 19875,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/dc8ccfd0cbb5175f3ac952abb8a4aaf519602c4b"
+      },
+      {
+        "path": ".github/workflows/lumo-table-tempo-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0b71a42da17e82bddd6d1c1fad85ac7ba42215fe",
+        "size": 3487,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/0b71a42da17e82bddd6d1c1fad85ac7ba42215fe"
+      },
+      {
+        "path": ".github/workflows/lumo-world-kart-ground-exact-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "14b9e66dbc7e51bb229d5c6587315dd8b4846852",
+        "size": 2887,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/14b9e66dbc7e51bb229d5c6587315dd8b4846852"
+      },
+      {
+        "path": ".github/workflows/lumo-world-meshy-recovery-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "afe4fc68f4e5a27361ee3b62d8f5213d3259cc4b",
+        "size": 3588,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/afe4fc68f4e5a27361ee3b62d8f5213d3259cc4b"
+      },
+      {
+        "path": ".github/workflows/lumo-world-quest-integrity-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a7421a17725fd1ab310b9cb8298896f20ffdbbe2",
+        "size": 2287,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/a7421a17725fd1ab310b9cb8298896f20ffdbbe2"
+      },
+      {
+        "path": ".github/workflows/lumo-world-unified-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "524bd5d55e8c982cdb1e9ce28f01104eb1831c96",
+        "size": 2447,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/524bd5d55e8c982cdb1e9ce28f01104eb1831c96"
+      },
+      {
+        "path": ".github/workflows/opus-vehicle-fix.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f455458d40c635552e98b11da2e6e82a9807fd0",
+        "size": 3794,
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/5f455458d40c635552e98b11da2e6e82a9807fd0"
+      }
+    ]
+  }
+}

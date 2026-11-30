@@ -1,0 +1,317 @@
+workflow:
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "api" || $CI_PIPELINE_SOURCE == "web"
+  - when: never
+stages:
+- verify
+- native
+include:
+- local: /.gitlab/ci/native-common.yml
+native:port-contracts:
+  extends: .native_contracts
+  variables:
+    GIT_DEPTH: '0'
+  script:
+  - apt-get update -qq && apt-get install -y --no-install-recommends python3 python3-yaml git ca-certificates
+  - python3 ci/native/test_native_port.py --report native-proof/port-contracts.json
+  - python3 ci/native/run_native.py check-source
+native:kart-audio-refresh:
+  extends: .native_base
+  timeout: 20m
+  variables:
+    NATIVE_JOB: kart-audio-refresh
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:kart-rival-feedback:
+  extends: .native_base
+  timeout: 40m
+  variables:
+    NATIVE_JOB: kart-rival-feedback
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:kart-stage2-regression:
+  extends: .native_base
+  timeout: 50m
+  variables:
+    NATIVE_JOB: kart-stage2-regression
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:kart-vehicle-regression:
+  extends: .native_base
+  timeout: 25m
+  variables:
+    NATIVE_JOB: kart-vehicle-regression
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:kart-video-visual-grade:
+  extends: .native_base
+  timeout: 44m
+  variables:
+    NATIVE_JOB: kart-video-visual-grade
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-argon-coordinate-audit:
+  extends: .native_base
+  timeout: 30m
+  variables:
+    NATIVE_JOB: lumo-argon-coordinate-audit
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-asphalt-visual-qa:
+  extends: .native_base
+  timeout: 36m
+  variables:
+    NATIVE_JOB: lumo-asphalt-visual-qa
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-cinema-rock:
+  extends: .native_base
+  timeout: 26m
+  variables:
+    NATIVE_JOB: lumo-cinema-rock
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-darkride-lap-event:
+  extends: .native_base
+  timeout: 35m
+  variables:
+    NATIVE_JOB: lumo-darkride-lap-event
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-dynamic-coastal-foam:
+  extends: .native_base
+  timeout: 40m
+  variables:
+    NATIVE_JOB: lumo-dynamic-coastal-foam
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-kart-bauwelt-integration:
+  extends: .native_base
+  timeout: 32m
+  variables:
+    NATIVE_JOB: lumo-kart-bauwelt-integration
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-meshy-gate:
+  extends: .native_base
+  timeout: 35m
+  variables:
+    NATIVE_JOB: lumo-meshy-gate
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-meshy-runtime-qa:
+  extends: .native_base
+  timeout: 55m
+  variables:
+    NATIVE_JOB: lumo-meshy-runtime-qa
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-native-lifecycle-bauwelt-proof-precision:
+  extends: .native_base
+  timeout: 30m
+  variables:
+    NATIVE_JOB: lumo-native-lifecycle-bauwelt-proof-precision
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-native-lifecycle-bauwelt-proof-bauwelt:
+  extends: .native_base
+  timeout: 30m
+  variables:
+    NATIVE_JOB: lumo-native-lifecycle-bauwelt-proof-bauwelt
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-nextgen-design-smoke:
+  extends: .native_base
+  timeout: 22m
+  variables:
+    NATIVE_JOB: lumo-nextgen-design-smoke
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-nextgen-fleet-review:
+  extends: .native_base
+  timeout: 35m
+  variables:
+    NATIVE_JOB: lumo-nextgen-fleet-review
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-premium-rail-qa:
+  extends: .native_base
+  timeout: 28m
+  variables:
+    NATIVE_JOB: lumo-premium-rail-qa
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-resonance-racing:
+  extends: .native_base
+  timeout: 27m
+  variables:
+    NATIVE_JOB: lumo-resonance-racing
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-road-kd-perf:
+  extends: .native_base
+  timeout: 45m
+  variables:
+    NATIVE_JOB: lumo-road-kd-perf
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-sonnenhafen-2003-aerial-qa:
+  extends: .native_base
+  timeout: 35m
+  variables:
+    NATIVE_JOB: lumo-sonnenhafen-2003-aerial-qa
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-sonnenhafen-darkride:
+  extends: .native_base
+  timeout: 44m
+  variables:
+    NATIVE_JOB: lumo-sonnenhafen-darkride
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-sonnenhafen-hero-coast:
+  extends: .native_base
+  timeout: 50m
+  variables:
+    NATIVE_JOB: lumo-sonnenhafen-hero-coast
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-sonnenhafen-hero-flight:
+  extends: .native_base
+  timeout: 35m
+  variables:
+    NATIVE_JOB: lumo-sonnenhafen-hero-flight
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-sonnenhafen-lookouts:
+  extends: .native_base
+  timeout: 40m
+  variables:
+    NATIVE_JOB: lumo-sonnenhafen-lookouts
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-sonnenhafen-obstruction:
+  extends: .native_base
+  timeout: 45m
+  variables:
+    NATIVE_JOB: lumo-sonnenhafen-obstruction
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-sonnenhafen-road-clear-visual:
+  extends: .native_base
+  timeout: 45m
+  variables:
+    NATIVE_JOB: lumo-sonnenhafen-road-clear-visual
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-sonnenhafen-stunt-integration:
+  extends: .native_base
+  timeout: 40m
+  variables:
+    NATIVE_JOB: lumo-sonnenhafen-stunt-integration
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-sonnenhafen-viaduct:
+  extends: .native_base
+  timeout: 45m
+  variables:
+    NATIVE_JOB: lumo-sonnenhafen-viaduct
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
+native:lumo-sonnenhafen-water-visual:
+  extends: .native_base
+  timeout: 35m
+  variables:
+    NATIVE_JOB: lumo-sonnenhafen-water-visual
+  needs:
+  - job: dual-platform-source-provenance
+    artifacts: true
+  - job: native:port-contracts
+    artifacts: false
