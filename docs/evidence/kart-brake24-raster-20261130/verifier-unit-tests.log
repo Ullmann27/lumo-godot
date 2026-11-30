@@ -1,0 +1,18 @@
+test_authored_family_requires_its_actual_lod_materials (test_verify_meshy_feedback_rasters.AuthoredFeedbackMaterialTests.test_authored_family_requires_its_actual_lod_materials) ... ok
+test_brake_material_remains_mandatory_in_every_original (test_verify_meshy_feedback_rasters.AuthoredFeedbackMaterialTests.test_brake_material_remains_mandatory_in_every_original) ... ok
+test_missing_ambiguous_or_invalid_lod0_slots_fail_closed (test_verify_meshy_feedback_rasters.AuthoredFeedbackMaterialTests.test_missing_ambiguous_or_invalid_lod0_slots_fail_closed) ... ok
+test_neon_is_required_when_used_by_original_lod0 (test_verify_meshy_feedback_rasters.AuthoredFeedbackMaterialTests.test_neon_is_required_when_used_by_original_lod0) ... ok
+test_raw_source_byte_and_size_changes_are_rejected (test_verify_meshy_feedback_rasters.AuthoredFeedbackMaterialTests.test_raw_source_byte_and_size_changes_are_rejected) ... ok
+test_unused_and_other_lod_neon_slots_do_not_invent_lod0_geometry (test_verify_meshy_feedback_rasters.AuthoredFeedbackMaterialTests.test_unused_and_other_lod_neon_slots_do_not_invent_lod0_geometry) ... ok
+test_wrong_source_mapping_and_unsafe_design_id_are_rejected (test_verify_meshy_feedback_rasters.AuthoredFeedbackMaterialTests.test_wrong_source_mapping_and_unsafe_design_id_are_rejected) ... ok
+test_absent_or_nonfinite_projection_fails_closed (test_verify_meshy_feedback_rasters.RearPixelGateTests.test_absent_or_nonfinite_projection_fails_closed) ... ok
+test_exact_existing_thresholds_are_retained (test_verify_meshy_feedback_rasters.RearPixelGateTests.test_exact_existing_thresholds_are_retained) ... ok
+test_red_changes_outside_actual_brake_triangles_do_not_pass (test_verify_meshy_feedback_rasters.RearPixelGateTests.test_red_changes_outside_actual_brake_triangles_do_not_pass) ... ok
+test_all_twenty_four_unique_families_are_required (test_verify_meshy_feedback_rasters.WholeFleetBindingTests.test_all_twenty_four_unique_families_are_required) ... ok
+test_authored_surfaces_keep_real_lod_and_private_owner_without_invented_mounts (test_verify_meshy_feedback_rasters.WholeFleetBindingTests.test_authored_surfaces_keep_real_lod_and_private_owner_without_invented_mounts) ... ok
+test_prepared_families_retain_strict_mount_and_offset_contract (test_verify_meshy_feedback_rasters.WholeFleetBindingTests.test_prepared_families_retain_strict_mount_and_offset_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.113s
+
+OK

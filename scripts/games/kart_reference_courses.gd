@@ -7,6 +7,7 @@ const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const IDS: Array[String] = ["apex_lagune", "tiefenrausch"]
 const META: StringName = &"reference_course"
 const REVISION: String = "20261129-r2"
+const APEX_REVISION: String = "20261129-r3"
 static var _plans: Dictionary = {}
 
 
@@ -33,7 +34,7 @@ static func definition(id: String) -> Dictionary:
 		"horizon": Color("d9e9e9"), "fog": Color("6d8d9b") if mine else Color("c3e5ee"),
 		"sun": Color("ffedcc"), "ground": Color("45625a") if mine else Color("86af60"),
 		"seed": 29112602 if mine else 29112601, "road_width_m": 18.0 if mine else 14.0,
-		"points": PackedVector3Array(), "length_m": data.length, "track_revision": REVISION,
+		"points": PackedVector3Array(), "length_m": data.length, "track_revision": str(data.revision),
 		"reference_course": true}
 
 
@@ -88,7 +89,7 @@ static func plan(id: String) -> Dictionary:
 	var authored: Dictionary = _authored_geometry(spec, planar_ends)
 	var curve: Curve3D = authored.curve
 	var ends: Array[float] = authored.ends
-	var data: Dictionary = {"id": id, "revision": REVISION, "curve": curve, "length": curve.get_baked_length(),
+	var data: Dictionary = {"id": id, "revision": APEX_REVISION if id == IDS[0] else REVISION, "curve": curve, "length": curve.get_baked_length(),
 		"segment_ends": ends, "sections": [], "checkpoints": [], "tunnels": [], "loop": {},
 		"water_window": {}, "shark_bay": {}, "precision_jump": {}, "speed_zone": {}, "width_keys": []}
 	if id == IDS[0]:
@@ -109,6 +110,9 @@ static func _authored_geometry(spec: Dictionary, planar_ends: Array[float]) -> D
 	var waves: Array[Dictionary] = []
 	if str(spec.ID) == IDS[0]:
 		waves = [
+			# The coastal decision is a real smooth left/right road, with zero
+			# displacement, tangent and curvature offset at both joins.
+			{"start": planar_ends[5], "end": planar_ends[6], "amplitude": 5.0, "cycles": 1.0},
 			{"start": planar_ends[15] + 300.0, "end": planar_ends[16] - 35.0, "amplitude": 25.0, "cycles": 1.5},
 			{"start": planar_ends[17] + 35.0, "end": planar_ends[18] - 35.0, "amplitude": 28.0, "cycles": 1.5},
 		]
@@ -353,7 +357,7 @@ static func prepare(world) -> void:
 	world.checkpoint_positions.clear()
 	for d: float in data.checkpoints:
 		world.checkpoint_positions.append(world.position_at(d))
-	world.set_meta("reference_revision", REVISION)
+	world.set_meta("reference_revision", str(data.revision))
 	world.set_meta("item_zone_hazards", {str(world.track_id): reserved_ranges(str(world.track_id))})
 
 

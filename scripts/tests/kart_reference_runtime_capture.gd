@@ -10,9 +10,10 @@ const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
 const CATALOG = preload("res://scripts/games/kart_catalog.gd")
 const FLEET = preload("res://scripts/games/kart_fleet.gd")
-const INPUT_DRIVER = preload("res://scripts/tests/kart_reference_input_driver.gd")
 const CATALOG_REVIEW = preload("res://scripts/tests/kart_catalog_review_plan.gd")
 const ROAD_SURFACES = preload("res://scripts/games/kart_road_surfaces.gd")
+const SECTION_TIMING = preload("res://scripts/tests/kart_section_timing.gd")
+const INPUT_DRIVER = preload("res://scripts/tests/kart_reference_input_driver.gd")
 const STEP: float = 1.0 / 60.0
 const VIDEO_FPS: int = 15
 const MAX_RACE_STEPS: int = 54000
@@ -33,6 +34,10 @@ var fixture_lane: float = INF
 var fixture_lane_switch_time: float = INF
 var fixture_lane_after: float = INF
 var fixture_ignore_shark: bool = false
+var fixture_drift_requested: bool = false
+var fixture_drift_release_time: float = INF
+var fixture_drift_release_distance: float = INF
+var fixture_drift_release: Dictionary = {}
 var frame_times: Array[float] = []
 var rendered_frames: Array[Dictionary] = []
 var applied_setup: Dictionary = {}
@@ -105,6 +110,13 @@ func _run() -> void:
 					await _race(id)
 		"states":
 			await _states()
+		"water_and_drift":
+			await _water_fixtures()
+			await _coast_drift_fixture()
+		"bay":
+			await _shark_fixtures()
+		"precision_heading":
+			await _precision_heading_fixtures()
 		"harbor":
 			await _harbor_fixtures()
 		"rivals":
@@ -178,6 +190,10 @@ func _start(id: String) -> void:
 	fixture_lane_switch_time = INF
 	fixture_lane_after = INF
 	fixture_ignore_shark = false
+	fixture_drift_requested = false
+	fixture_drift_release_time = INF
+	fixture_drift_release_distance = INF
+	fixture_drift_release.clear()
 	_seen_events = 0
 	input_driver = INPUT_DRIVER.new(game)
 	frame_times.clear()
@@ -248,13 +264,21 @@ func _tick(hitch: bool = false, follow_rival: int = -1) -> void:
 
 
 func _pilot() -> void:
-	input_driver.drive({"speed": fixture_speed, "lane": fixture_lane,
+	var released: Dictionary = input_driver.drive({
+		"speed": fixture_speed, "lane": fixture_lane,
 		"lane_switch_time": fixture_lane_switch_time, "lane_after": fixture_lane_after,
-		"ignore_shark": fixture_ignore_shark})
+		"ignore_shark": fixture_ignore_shark, "drift_requested": fixture_drift_requested,
+		"drift_release_time": fixture_drift_release_time,
+		"drift_release_distance": fixture_drift_release_distance})
+	if not released.is_empty():
+		fixture_drift_requested = false
+		fixture_drift_release = released
 
 
 func _race(id: String, recurrent_hitches: bool = false) -> void:
 	await _start(id)
+	var section_timing = SECTION_TIMING.new()
+	section_timing.begin(RULES.data(game.world).get("sections", []), float(game.track_length), float(game.distance), float(game.elapsed))
 	var catalog_plan: Dictionary = CATALOG_REVIEW.plan(game.world)
 	var catalog_views: Dictionary = {}
 	var material_target: Dictionary = _catalog_material_target(id, catalog_plan)
@@ -271,8 +295,10 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 	while not game.finished and frame < MAX_RACE_STEPS:
 		var before_progress: float = float(game.distance)
 		var before_road: float = fposmod(float(game.previous_road_distance), float(game.track_length))
+		var before_seconds: float = float(game.elapsed)
 		var before_resets: int = int(game.reset_count)
 		_tick(recurrent_hitches and frame % 17 == 8)
+		section_timing.observe(before_progress, float(game.distance), before_seconds, float(game.elapsed), before_resets == int(game.reset_count))
 		frame += 1
 		# The section-entry view cannot establish whether the inverted crown
 		# remains readable. Capture the first real traversal with the unchanged
@@ -347,6 +373,7 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 	var report: Dictionary = {"track": id, "kind": "whole_race_input_only", "finished": game.finished,
 		"kart": game.selected_kart, "driver": game.selected_driver, "difficulty": game.difficulty,
 		"race_seed": game.race_seed, "applied_setup": applied_setup.duplicate(true),
+		"pilot_source": "scripts/tests/kart_reference_input_driver.gd",
 		"pilot_decisions": input_driver.decisions.duplicate(true),
 		"vehicle_factors": game.kart_factors.duplicate(true),
 		"simulated_seconds": game.elapsed, "steps": frame, "checkpoints": game.checkpoint_index,
@@ -358,6 +385,7 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		"loops_completed": game.loop_count, "sections": sections_seen, "loop_views": loop_views, "rivals": [],
 		"catalog_review_plan": catalog_plan, "catalog_views": catalog_views,
 		"catalog_material_view": material_view,
+		"section_timing": section_timing.report(), "track_revision": str(RULES.data(game.world).get("revision", "not_reference_course")),
 		"static_memory_bytes": Performance.get_monitor(Performance.MEMORY_STATIC),
 		"script_step_ms": _timing_summary(), "device_performance": "NOT_MEASURED"}
 	for index in range(game.opponents.size()):
@@ -371,13 +399,11 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		report.measured_reference_mps = runtime.measured_normal_mps
 		report.measured_peak_mps = runtime.measured_peak_mps
 		report.measured_peak_ratio = runtime.measured_peak_ratio
-		report.speed_measurement = {"normal_samples": runtime._reference_samples,
-			"normal_speed_sample": runtime.normal_speed_sample.duplicate(true),
-			"formula": "maximum real position displacement / simulation delta; peak / measured normal maximum",
-			"reference_settle_seconds": runtime.REFERENCE_SETTLE_SECONDS,
-			"reference_conditions": "same vehicle and factors; uninterrupted ordinary road; no gameplay speed modifier, boost, hit, flight, rescue or authored ramp; settled near normal top speed; straight, near-level surface",
-			"peak_zone": RULES.data(game.world).get("speed_zone", {}).duplicate(true),
-			"excluded": "rescue, restore and flight displacement"}
+		report.speed_measurement = runtime.speed_measurement_report()
+		report.speed_measurement["normal_samples"] = runtime._reference_samples
+		report.speed_measurement["reference_conditions"] = "same vehicle and factors; sustained ordinary unmodified straight, near-level surface"
+		report.speed_measurement["peak_zone"] = RULES.data(game.world).get("speed_zone", {}).duplicate(true)
+		report.speed_measurement["excluded"] = "rescue, restore and flight displacement"
 		_require(absf(float(runtime.measured_peak_ratio) - float(runtime.measured_peak_mps) / maxf(0.01, float(runtime.measured_normal_mps))) < 0.000001,
 			id + ": reported speed ratio equals the final measured numerator and denominator")
 		for index in range(game.opponents.size()):
@@ -495,6 +521,7 @@ func _pose(at: float, lane: float, speed: float, seconds: float = 0.0) -> void:
 	game.reference_runtime.previous_sample_valid = false
 	game.reference_runtime.last_seconds = seconds
 	game.reference_runtime.contact_cooldowns.clear()
+	game.reference_runtime.sync_visuals(game)
 	game._update_hud()
 	game._update_camera(STEP, true)
 
@@ -510,7 +537,7 @@ func _reference_views(id: String) -> void:
 	for motif: Dictionary in RULES.data(game.world).get("camera_motifs", []):
 		var d: float = float(motif.distance)
 		_pose(d, 0.0, 0.0, 0.6)
-		game.reference_runtime.advance_race(game, STEP)
+		# _pose synchronises the real visible state without contact or motion.
 		await _capture("reference_" + str(motif.ref) + "_race_camera")
 		var chase: Transform3D = game.camera.transform
 		var frame: Basis = game.world.frame(d)
@@ -546,6 +573,7 @@ func _states() -> void:
 				var predicted: Vector3 = event.launch_forecast.position
 				var actual: Vector3 = event.actual_position
 				_require(predicted.distance_to(actual) < 0.15, str(entry.name) + ": actual flight matches approach forecast")
+	await _precision_heading_fixtures()
 	await _start("tiefenrausch")
 	var loop: Dictionary = RULES.data(game.world).loop
 	_pose(float(loop.start) - 1.0, 0.0, 20.0)
@@ -558,9 +586,55 @@ func _states() -> void:
 	await _fixture("loop_complete_with_100ms_hitch", 540, true)
 	_require(game.loop_count == 1, "Full actual loop traversal, including delayed frame")
 	await _water_fixtures()
+	await _coast_drift_fixture()
 	await _shark_fixtures()
 	await _rival_approaches()
 	await _harbor_fixtures()
+
+
+func _precision_heading_fixtures() -> void:
+	for entry: Dictionary in [
+		{"name": "precision_heading_left", "degrees": -3.0, "expected": PRECISION.LANDING_ZONE},
+		{"name": "precision_heading_right", "degrees": 3.0, "expected": PRECISION.LANDING_ZONE},
+		{"name": "precision_heading_side_miss", "degrees": 12.0, "expected": PRECISION.LANDING_SIDE}]:
+		await _start("tiefenrausch")
+		var kicker: Dictionary = RULES.data(game.world).precision_jump
+		var at: float = float(kicker.take_off) - 0.35
+		_pose(at, 0.0, 42.0)
+		var yaw: float = deg_to_rad(float(entry.degrees))
+		game.player_heading = game._heading(at) + yaw
+		game.player.basis = game.world.frame(at).rotated(Vector3.UP, yaw)
+		var forward: Vector3 = Vector3(-sin(game.player_heading), 0.0, -cos(game.player_heading))
+		game.physical_velocity = game.world.surface_velocity(game.world.sample_road(game.player.position, at), forward, 42.0)
+		fixture_speed = 42.0
+		fixture_lane = 0.0
+		game.reference_runtime.sync_visuals(game)
+		game._update_camera(STEP, true)
+		await _fixture(str(entry.name), 240)
+		_require(str(game.last_precision_landing) == str(entry.expected), str(entry.name) + ": heading-sensitive actual landing")
+		_require((int(game.reset_count) == 0) == (str(entry.expected) == PRECISION.LANDING_ZONE),
+			str(entry.name) + ": only missed opening requires rescue")
+		var launch: Dictionary = {}
+		var landing: Dictionary = {}
+		for event: Dictionary in game.reference_runtime.evidence:
+			if str(event.event) == "spatial_takeoff":
+				launch = event
+			elif str(event.event) == "spatial_landing":
+				landing = event
+		_require(not launch.is_empty() and not landing.is_empty(), str(entry.name) + ": genuine launch and landing recorded")
+		if not launch.is_empty() and not landing.is_empty():
+			var predicted: Vector3 = landing.launch_forecast.position
+			var actual: Vector3 = landing.actual_position
+			var error: float = predicted.distance_to(actual)
+			var sideways: float = (launch.velocity as Vector3).dot((game.world.frame(float(kicker.take_off)) as Basis).x)
+			_require(absf(sideways) > 0.1, str(entry.name) + ": actual launch retains nonzero lateral motion")
+			_require(error < 0.15, str(entry.name) + ": displayed launch forecast matches the actual angled flight")
+			var report: Dictionary = reports[-1]
+			report.heading_probe = {"requested_approach_degrees": float(entry.degrees),
+				"actual_launch_velocity": launch.velocity, "actual_lateral_mps": sideways,
+				"forecast_error_metres": error,
+				"input_owner": "normal pilot correction and production flight; no airborne pose edits"}
+			_write(output.path_join(str(entry.name) + ".json"), report)
 
 
 func _rival_approaches(lod_probe_only: bool = false) -> void:
@@ -646,6 +720,10 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 	var loop_samples: Array[Dictionary] = []
 	var loop_views: Dictionary = {}
 	var flight_view: bool = false
+	var drift_view: bool = false
+	var release_view: bool = false
+	var catch_review: Dictionary = {}
+	var peak_drift_charge: float = 0.0
 	var actual_steps: int = 0
 	var path_metres: float = 0.0
 	var previous: Vector3 = game.player.position
@@ -660,6 +738,25 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 			await _capture(name + "_before")
 		if follow_rival >= 0 and tick in [0, midpoint, steps - 1]:
 			review_lod_samples.append(_review_lod_state(follow_rival, tick))
+		peak_drift_charge = maxf(peak_drift_charge, float(game.drift_charge))
+		if catch_review.is_empty() and game.reference_runtime.holding_player(game.elapsed) and game.reference_runtime.catch_until - game.elapsed <= 0.45:
+			var kart_focus: Vector3 = game.player.global_position + Vector3.UP
+			var mouth_focus: Vector3 = game.reference_runtime.shark_mouth.global_position
+			var kart_screen: Vector2 = game.camera.unproject_position(kart_focus)
+			var mouth_screen: Vector2 = game.camera.unproject_position(mouth_focus)
+			var rect: Rect2 = root.get_visible_rect().grow(-36.0)
+			var centres_visible: bool = rect.has_point(kart_screen) and rect.has_point(mouth_screen) and not game.camera.is_position_behind(kart_focus) and not game.camera.is_position_behind(mouth_focus)
+			catch_review = {"time": game.elapsed, "hold_remaining": game.reference_runtime.catch_until - game.elapsed,
+				"kart_screen": kart_screen, "mouth_screen": mouth_screen, "both_centres_in_frame": centres_visible,
+				"occlusion_approval": "requires inspection of the actual rendered image"}
+			_require(centres_visible, "Hit review keeps kart and shark mouth inside the visible frame")
+			await _capture(name + "_catch_readable")
+		if fixture_drift_requested and not drift_view and game.drift_charge >= game.DRIFT_TIERS[0]:
+			drift_view = true
+			await _capture(name + "_charged_drift")
+		if not fixture_drift_release.is_empty() and not release_view:
+			release_view = true
+			await _capture(name + "_drift_release")
 		if game.reset_count == previous_resets:
 			path_metres += game.player.position.distance_to(previous)
 		previous = game.player.position
@@ -700,6 +797,8 @@ func _fixture(name: String, steps: int, hitch: bool = false, follow_rival: int =
 		"loop_samples": loop_samples, "clip_frames": clip_frames,
 		"review_lod_samples": review_lod_samples,
 		"image_capture_available": DisplayServer.get_name() != "headless",
+		"peak_drift_charge": peak_drift_charge, "drift_button_release": fixture_drift_release.duplicate(true),
+		"shark_catch_review": catch_review,
 		"camera": "rival review chase camera" if follow_rival >= 0 else "normal player race camera",
 		"hitch_seconds": 0.1 if hitch else 0.0}
 	_write(clip_dir.path_join("video.json"), {"fps": VIDEO_FPS, "width": 1280, "height": 720,
@@ -796,6 +895,63 @@ func _water_fixtures() -> void:
 		await _fixture("water_active" if active else "water_clear", 120)
 		var hit: bool = _has_event("water_contact")
 		_require(hit == active, "Water visual state and actual contact agree")
+
+
+	await _start("apex_lagune")
+	var recovery_zone: Dictionary = RULES.data(game.world).water_window
+	var recovery_time: float = -1.0
+	for sample in range(720):
+		var seconds: float = sample * 0.01
+		if str(RULES.water_state(recovery_zone, seconds, 1).phase) == "recovery":
+			recovery_time = seconds + 0.02
+			break
+	_require(recovery_time >= 0.0, "A water recovery phase exists")
+	_pose(float(recovery_zone.start) + 8.0, 0.0, 24.0, recovery_time)
+	fixture_lane = 0.0
+	fixture_speed = 24.0
+	var initial_grip: float = RULES.water_grip(game.world, game.previous_road_distance, 0.0, game.elapsed)
+	_require(is_equal_approx(initial_grip, 0.74), "Recovery retains actual wet-road grip")
+	_require(game.reference_runtime.wet_lanes[1].visible, "Recovery visibly marks the actual wet lane")
+	_require(not game.reference_runtime.jets[1].visible, "Recovery has no misleading active water jet")
+	await _fixture("water_recovery_surface", 90)
+	_require(not _has_event("water_contact"), "Wet recovery changes grip without a water-blast collision")
+	_require(not game.reference_runtime.wet_lanes[1].visible, "Wet lane disappears with the real end of recovery")
+	var final_grip: float = RULES.water_grip(game.world, game.previous_road_distance, 0.0, game.elapsed)
+	_require(is_equal_approx(final_grip, 1.0), "Dry recovery restores ordinary grip")
+	var report: Dictionary = reports[-1]
+	report.water_recovery = {"initial_grip": initial_grip, "final_grip": final_grip,
+		"wet_warning": "visible surface and wave symbol", "active_jet_during_recovery": false}
+	_write(output.path_join("water_recovery_surface.json"), report)
+
+
+func _coast_drift_fixture() -> void:
+	await _start("apex_lagune")
+	var coast: Dictionary = {}
+	for section: Dictionary in RULES.data(game.world).sections:
+		if str(section.id) == "coast":
+			coast = section
+	_require(not coast.is_empty(), "The coast drift uses the resolved S-curve section")
+	if coast.is_empty():
+		return
+	_pose(float(coast.start) + 8.0, 0.0, 32.0)
+	fixture_speed = 32.0
+	fixture_lane = 0.0
+	fixture_drift_requested = true
+	fixture_drift_release_time = game.elapsed + 9.0
+	fixture_drift_release_distance = float(coast.end) - 12.0
+	game._press_drift()
+	await _fixture("apex_coast_drift_release", 660, false, -1, float(coast.end) + 60.0)
+	_require(float(fixture_drift_release.get("road_distance", -1.0)) >= float(coast.end) - 12.1,
+		"The coastal drift is held through the real alternating bends, then released before the bridge")
+	_require(not fixture_drift_release.is_empty(), "The production drift button is actually released")
+	_require(float(fixture_drift_release.get("charge", 0.0)) >= float(game.DRIFT_TIERS[0]),
+		"Real grounded steering accumulates a drift tier")
+	_require(float(fixture_drift_release.get("boost_after", 0.0)) > float(fixture_drift_release.get("boost_before", 0.0)),
+		"Releasing the real drift input awards its boost")
+	_require(not game.drifting and is_zero_approx(game.drift_charge), "Drift release clears held input and charge")
+	_require(game.reset_count == 0 and game.wall_contacts == 0, "Coastal drift and release remain controllable")
+	_require(game.previous_road_distance > float(coast.start) + 80.0,
+		"The drift fixture drives forward through the actual coastal road")
 
 
 func _shark_fixtures() -> void:

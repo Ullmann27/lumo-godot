@@ -1,0 +1,62 @@
+[
+  {
+    "artifact": 15323524045,
+    "name": "stunt",
+    "bytes": 35520,
+    "sha": "14d224cf0c8c576a1756d3c4002bf751e198e5838ec1bb5111411a8a36f5eb03",
+    "files": [
+      "source-sha.txt",
+      "import.log",
+      "validation.log"
+    ],
+    "import_log_bytes": 812971,
+    "error_lines": [],
+    "warning_lines": [
+      "WARNING: Detected another project.godot at res://tools/lumo_kart_art/review. The folder will be ignored."
+    ],
+    "tail": [
+      "[  98% ] \u001b[90m\u001b[1mreimport\u001b[22m | well.glb\u001b[39m\u001b[0m",
+      "[   0% ] \u001b[90m\u001b[1mimport\u001b[22m | Started Import Scene (104 steps)\u001b[39m\u001b[0m",
+      "[   0% ] \u001b[90m\u001b[1mimport\u001b[22m | Importing Scene...\u001b[39m\u001b[0m",
+      "[   1% ] \u001b[90m\u001b[1mimport\u001b[22m | Running Custom Script...\u001b[39m\u001b[0m",
+      "[  99% ] \u001b[90m\u001b[1mimport\u001b[22m | Saving...\u001b[39m\u001b[0m",
+      "\u001b[92m[ DONE ]\u001b[39m \u001b[1mimport\u001b[22m",
+      "\u001b[0m",
+      "[  98% ] \u001b[90m\u001b[1mreimport\u001b[22m | mill.glb\u001b[39m\u001b[0m",
+      "[   0% ] \u001b[90m\u001b[1mimport\u001b[22m | Started Import Scene (104 steps)\u001b[39m\u001b[0m",
+      "[   0% ] \u001b[90m\u001b[1mimport\u001b[22m | Importing Scene...\u001b[39m\u001b[0m",
+      "[   1% ] \u001b[90m\u001b[1mimport\u001b[22m | Running Custom Script...\u001b[39m\u001b[0m",
+      "[  99% ] \u001b[90m\u001b[1mimport\u001b[22m | Saving...\u001b[39m\u001b[0m"
+    ]
+  },
+  {
+    "artifact": 15324600117,
+    "name": "bauwelt",
+    "bytes": 34120,
+    "sha": "c1c4f97e12d6490142443a3db3e8e036b0069945ac3c2cda0fd3502ecac4d39d",
+    "files": [
+      "native-proof/import.log",
+      "native-proof/source-sha.txt",
+      "creative-build/source-sha.txt"
+    ],
+    "import_log_bytes": 794276,
+    "error_lines": [],
+    "warning_lines": [
+      "WARNING: Detected another project.godot at res://tools/lumo_kart_art/review. The folder will be ignored."
+    ],
+    "tail": [
+      "\u001b[92m[ DONE ]\u001b[39m \u001b[1mimport\u001b[22m",
+      "\u001b[0m",
+      "[  96% ] \u001b[90m\u001b[1mreimport\u001b[22m | portal_exit.glb\u001b[39m\u001b[0m",
+      "[   0% ] \u001b[90m\u001b[1mimport\u001b[22m | Started Import Scene (104 steps)\u001b[39m\u001b[0m",
+      "[   0% ] \u001b[90m\u001b[1mimport\u001b[22m | Importing Scene...\u001b[39m\u001b[0m",
+      "[   1% ] \u001b[90m\u001b[1mimport\u001b[22m | Running Custom Script...\u001b[39m\u001b[0m",
+      "[  99% ] \u001b[90m\u001b[1mimport\u001b[22m | Saving...\u001b[39m\u001b[0m",
+      "\u001b[92m[ DONE ]\u001b[39m \u001b[1mimport\u001b[22m",
+      "\u001b[0m",
+      "[  96% ] \u001b[90m\u001b[1mreimport\u001b[22m | portal_exit_collision.glb\u001b[39m\u001b[0m",
+      "[   0% ] \u001b[90m\u001b[1mimport\u001b[22m | Started Import Scene (104 steps)\u001b[39m\u001b[0m",
+      "[   0% ] \u001b[90m\u001b[1mimport\u001b[22m | Importing Scene...\u001b[39m\u001b[0m"
+    ]
+  }
+]

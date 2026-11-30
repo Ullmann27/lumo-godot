@@ -26,6 +26,7 @@ def main() -> int:
     parser.add_argument("--frames", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--remove-frames", action="store_true")
+    parser.add_argument("--source-acceptance", choices=("success", "failure", "cancelled", "skipped"), default=None)
     args = parser.parse_args()
     directory = args.frames.resolve()
     output = args.output.resolve()
@@ -88,6 +89,8 @@ def main() -> int:
         "output": {"path": output.name, "sha256": digest(output), "bytes": output.stat().st_size},
         "removed_source_frames_after_verified_encoding": args.remove_frames,
         "measured_device_fps": False,
+        "source_acceptance": args.source_acceptance,
+        "acceptance_scope": "PASS verifies encoding integrity only; a failed race or mechanic remains failed.",
     }
     report_path = output.with_suffix(".encoding.json")
     report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")

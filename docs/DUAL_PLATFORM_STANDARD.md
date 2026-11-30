@@ -43,3 +43,9 @@ Ein endgültiger Freigabebeleg wird ausschließlich nach bestandenem Live-Provid
 ## Ergänzender Quellen-Vorabcheck
 
 [Technische Einbindung und Wahrheitsgrenzen](engineering/SOURCE_PROVENANCE_CHECKS.md): `tools/ci/source_parity.py` ergänzt den unveränderten gemeinsamen Abnahmevertrag um unabhängigen GitHub-Commit-/Tree-Readback und prüfbare Ressourcenquittungen. Sein Metadatenjob ist keine Produkt- oder APK-Abnahme; bestehende finale Gates bleiben erforderlich.
+
+## Technische Veröffentlichungssperre
+
+Der vorhandene `build.yml`-Ablauf ruft vor beiden Veröffentlichungen (`softprops/action-gh-release` und GitHub Pages) zwingend `tools/require_native_release.py` auf. Er lädt die originalen Belege anhand der expliziten GitHub-Run-, GitLab-Pipeline- und Projekt-ID. Nach der doppelten Abnahme müssen der tatsächlich veröffentlichte PCK und der im tatsächlichen APK enthaltene `assets/lumo3d.pck` bytegleich zu einem der akzeptierten PCKs sein. Die tatsächliche APK-Signatur wird erneut gegen das Zertifikat aus dem zuvor SHA-geprüften bestehenden Keystore geprüft. Vorhandene interne Kandidaten bleiben für Tests baubar; ohne Belege ist Veröffentlichung gesperrt.
+
+Privater GitLab-Artefaktzugriff kann einen bereits eingerichteten lesenden `LUMO_GITLAB_READ_TOKEN` erfordern. Dieser Change legt keine Tokens an und erweitert keine Kontorechte. Fehlender Zugriff blockiert die Freigabe. Das ist kein Produktfehler. Das ursprüngliche Signiermaterial bleibt an seinem bestehenden Ort.

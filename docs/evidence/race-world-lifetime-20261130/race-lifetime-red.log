@@ -1,0 +1,41 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[EventBus] online - signals registered
+[Settings] no settings.cfg yet, defaults used
+[Perf] platform_detected:Linux
+[Perf] quality_profile:medium
+[Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+[AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+[Audio] manager ready (muted:false)
+[Soundscape] ready
+[Progress] no save file (first run) - starting fresh
+[KartRaceLifetime] SAMPLE {"label":"before_game","node_count":23,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":115478528,"VmRSS_bytes":115478528,"available":true},"resource_count":36,"static_memory_bytes":26803501,"static_memory_peak_bytes":37913388,"wall_ticks_usec":333256}
+[Perf] quality_profile:medium
+[Kart] Holographic garage ready: 6 modes, 20 worlds, free steering
+[Perf] quality_profile:low
+[Kart] race_world_ready: apex_lagune mode=race
+[KartRaceLifetime] SAMPLE {"label":"initial_world_settled","node_count":3145,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":657965056,"VmRSS_bytes":657965056,"available":true},"resource_count":1778,"static_memory_bytes":432436878,"static_memory_peak_bytes":478786612,"wall_ticks_usec":6419803}
+[KartRaceLifetime] SAMPLE {"label":"restart:before","node_count":3145,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":657965056,"VmRSS_bytes":657965056,"available":true},"resource_count":1778,"static_memory_bytes":432439390,"static_memory_peak_bytes":478786612,"wall_ticks_usec":6419966}
+[KartRaceLifetime] SAMPLE {"label":"restart:new_root_entry","node_count":104,"orphan_node_count":3042,"process_memory":{"VmHWM_bytes":657965056,"VmRSS_bytes":657965056,"available":true},"resource_count":1778,"static_memory_bytes":432353366,"static_memory_peak_bytes":478786612,"wall_ticks_usec":6423162}
+[Kart] race_world_ready: apex_lagune mode=race
+[KartRaceLifetime] SAMPLE {"label":"restart:returned","node_count":3145,"orphan_node_count":3042,"process_memory":{"VmHWM_bytes":666636288,"VmRSS_bytes":666636288,"available":true},"resource_count":1778,"static_memory_bytes":474175565,"static_memory_peak_bytes":484541542,"wall_ticks_usec":7768742}
+[KartRaceLifetime] CHECK_FAIL restart frees old world before new root enters tree
+[KartRaceLifetime] CHECK_FAIL restart releases old player before new root enters tree
+[KartRaceLifetime] CHECK_FAIL restart releases old camera before new root enters tree
+[KartRaceLifetime] CHECK_FAIL restart hud_camera_unbound_during_fx_exit
+[KartRaceLifetime] CHECK_FAIL restart old root is invalid when synchronous call returns
+[KartRaceLifetime] SAMPLE {"label":"restart:frame_1","node_count":3145,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":666636288,"VmRSS_bytes":666636288,"available":true},"resource_count":1778,"static_memory_bytes":433826006,"static_memory_peak_bytes":484541542,"wall_ticks_usec":7837519}
+[KartRaceLifetime] SAMPLE {"label":"restart:frame_2","node_count":3145,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":666636288,"VmRSS_bytes":666636288,"available":true},"resource_count":1778,"static_memory_bytes":433829242,"static_memory_peak_bytes":484541542,"wall_ticks_usec":7839121}
+[KartRaceLifetime] SAMPLE {"label":"graphics:before","node_count":3162,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":666636288,"VmRSS_bytes":666636288,"available":true},"resource_count":1778,"static_memory_bytes":434803798,"static_memory_peak_bytes":484541542,"wall_ticks_usec":7859336}
+[Perf] quality_profile:medium
+[KartRaceLifetime] SAMPLE {"label":"graphics:new_root_entry","node_count":121,"orphan_node_count":3042,"process_memory":{"VmHWM_bytes":666636288,"VmRSS_bytes":666636288,"available":true},"resource_count":1778,"static_memory_bytes":434725842,"static_memory_peak_bytes":484541542,"wall_ticks_usec":7861973}
+[KartRaceLifetime] SAMPLE {"label":"graphics:returned","node_count":3398,"orphan_node_count":3059,"process_memory":{"VmHWM_bytes":666656768,"VmRSS_bytes":666656768,"available":true},"resource_count":1887,"static_memory_bytes":498208953,"static_memory_peak_bytes":498882745,"wall_ticks_usec":9353805}
+[KartRaceLifetime] CHECK_FAIL graphics frees old world before new root enters tree
+[KartRaceLifetime] CHECK_FAIL graphics releases old player before new root enters tree
+[KartRaceLifetime] CHECK_FAIL graphics releases old camera before new root enters tree
+[KartRaceLifetime] CHECK_FAIL graphics hud_camera_unbound_during_fx_exit
+[KartRaceLifetime] CHECK_FAIL graphics old root is invalid when synchronous call returns
+[KartRaceLifetime] SAMPLE {"label":"graphics:frame_1","node_count":3398,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":666660864,"VmRSS_bytes":666656768,"available":true},"resource_count":1887,"static_memory_bytes":457454130,"static_memory_peak_bytes":499734361,"wall_ticks_usec":9438967}
+[KartRaceLifetime] SAMPLE {"label":"graphics:frame_2","node_count":3398,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":666660864,"VmRSS_bytes":666656768,"available":true},"resource_count":1887,"static_memory_bytes":457457498,"static_memory_peak_bytes":499734361,"wall_ticks_usec":9439746}
+[KartRaceLifetime] SAMPLE {"label":"after_game_release","node_count":23,"orphan_node_count":0,"process_memory":{"VmHWM_bytes":666660864,"VmRSS_bytes":666660864,"available":true},"resource_count":1882,"static_memory_bytes":409159495,"static_memory_peak_bytes":499734361,"wall_ticks_usec":9472489}
+[KartRaceLifetime] FAIL 10 checks
