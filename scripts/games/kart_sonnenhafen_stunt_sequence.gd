@@ -410,8 +410,14 @@ static func _tunnel_portal(world) -> void:
 	world._prop("box", top, Vector3(8.6, 2.2, 0.5), Color("173a63"), basis)
 	world._prop("box", top + basis.y * 1.18, Vector3(8.9, 0.16, 0.6), ORANGE, basis, true)
 	world._prop("box", top - basis.y * 1.18, Vector3(8.9, 0.16, 0.6), CYAN, basis, true)
-	world._sign(top + basis.z * 0.28, basis, "LUMO KART", 0.05)
-	world._sign(top + basis.z * 0.28 - basis.y * 0.75, basis, "Kristalltunnel", 0.02)
+	world._sign(
+		top + basis.z * 0.28 + basis.y * 0.35, basis, "LUMO KART",
+		0.05, Vector2(8.0, 1.3)
+	)
+	world._sign(
+		top + basis.z * 0.28 - basis.y * 0.65, basis, "Kristalltunnel",
+		0.02, Vector2(8.0, 0.55)
+	)
 
 
 ## Precision stunt ramp in the loop's design language instead of the yellow /

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "scope": "Actual LumoProductionVehicle with real imported fleet and mechanical assets in an isolated Godot project; no whole-game, Android, rendered-image or device-FPS claim.",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "red": {
+    "baseline": "b69baef6 production script, unchanged for the failing run",
+    "test_git_blob": "a88cb82f84e0e46b10ae790ce0632ec168619273",
+    "log_git_blob": "251a933467c9ca22e848374e3f58346445c1e8ad",
+    "checks": 1549,
+    "failures": 54,
+    "process_exit_code": 1,
+    "production_git_blob": "a711fbd56bc5f62f2addf7844a8e5916049e86a6"
+  },
+  "green": {
+    "production_git_blob": "755566ca68698021a5591eb928abe86cba1e7131",
+    "test_git_blob": "a88cb82f84e0e46b10ae790ce0632ec168619273",
+    "log_git_blob": "57bf25acaf07669672f2d40626b9f702bc86f287",
+    "checks": 2248,
+    "failures": 0,
+    "process_exit_code": 0
+  },
+  "contract": [
+    "All fourteen Meshy hulls retain three matching detail stages and the existing family/source/geometry checks.",
+    "Only existing imported RearBrakeLens and InsetCyanLens surfaces are retained from authored fallback hulls; old paint, panels and seats remain hidden.",
+    "Preserved feedback surfaces retain exact source vertex/normal/index arrays, material references and authored transforms.",
+    "Brake hold reaches the actual selected rear lenses at every detail level, with emission energy 2.6; release returns to 0.35.",
+    "Material state remains continuous across a vehicle's detail stages and isolated between vehicles.",
+    "Custom Comet neon reaches existing visible light geometry; no absent Glider neon geometry is invented."
+  ],
+  "additional_code_git_blobs": {
+    "scripts/games/kart_vehicle.gd": "5f41764012469d4cfa9f5e7a5b9166068a4b45f7",
+    "scripts/tests/kart_production_vehicle_regression.gd": "bc6c91143f4c00d097ed7d3a295fbdac9903a63b",
+    "scripts/tests/kart_brake_reverse_feedback_regression.gd": "5871a221549dd554d0c6ceb3ac071c4223b119de"
+  },
+  "remaining_validation": [
+    "Run full Production regression with actual character, garage and workshop assets.",
+    "Run actual LumoRaceKart proxy suppression and restored fallback checks; the isolated Meshy suite does not exercise LumoRaceKart._process.",
+    "Run complete BrakeReverse regression through the game scene.",
+    "Run native CI and APK/PCK gates on the integrated commit."
+  ],
+  "limitation": "The executor became unavailable while preparing the extra vehicle diagnostic. No passing result is asserted for that unexecuted diagnostic or for the expanded Production and BrakeReverse suites.",
+  "provenance_note": "Log blobs contain the original freshly executed RED/GREEN output, not reconstructed output. This JSON is a new report of those observed results, not a replacement for the original source manifest.",
+  "asset_source_binding": {
+    "repository": "Ullmann27/lumo-godot",
+    "original_and_lod_asset_download_ref": "4da3d16990680a0a0f0f07c6286c20496ca28c36",
+    "verification": "Downloaded binary sources were checked against the integrated Git index before import.",
+    "meshy_lod_manifest_git_blob": "c7364097307b380db387a45000a844417cb55211",
+    "manifest_path": "assets/kart/production/meshy_lods/manifest.json",
+    "baseline_reference_read": "b69baef6",
+    "same_imported_assets_for_red_and_green": true
+  },
+  "triggering_ci_failure": {
+    "native_reference": "b69baef6",
+    "artifact_id": 15321238770,
+    "artifact_sha256": "ced55d048338e8b39a29f83b055070168ad03b76b33b74e56ae0927896f3b033",
+    "failure": "Three missing imported rear-lens assertions, followed by nil emission access for the missing neon lens.",
+    "cause": "The matching Meshy-family installation hid the authored hulls and skipped their functional light material setup. Near procedural brake boxes could not provide the missing far-LOD rear lens feedback or neon."
+  }
+}

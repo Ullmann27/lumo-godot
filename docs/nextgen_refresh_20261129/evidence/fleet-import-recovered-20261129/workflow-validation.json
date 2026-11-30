@@ -1,0 +1,22 @@
+{
+  "lumo-nextgen-fleet-review.yml": {
+    "yaml": "PASS",
+    "shell_blocks": 5,
+    "inline_python": "PASS"
+  },
+  "lumo-meshy-runtime-qa.yml": {
+    "yaml": "PASS",
+    "shell_blocks": 5,
+    "inline_python": "PASS"
+  },
+  "kart-audio-refresh.yml": {
+    "yaml": "PASS",
+    "shell_blocks": 2,
+    "inline_python": "PASS"
+  },
+  "fresh_error_fixtures": {
+    "gates": 4,
+    "cases": 8,
+    "result": "PASS"
+  }
+}

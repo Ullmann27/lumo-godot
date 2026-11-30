@@ -1,0 +1,136 @@
+# Original job-log excerpts; command, end of successful import, and all subsequent runtime steps.
+# Omitted import progress is identified explicitly. The complete log remains available at the recorded GitHub job URL.
+2026-11-29T21:28:02.2636236Z ##[group]Run set -euo pipefail
+2026-11-29T21:28:02.2636635Z [36;1mset -euo pipefail[0m
+2026-11-29T21:28:02.2636977Z [36;1mtimeout 600s Godot_v4.6.3-stable_linux.x86_64 \[0m
+2026-11-29T21:28:02.2637540Z [36;1m  --headless --single-threaded-scene --path . --editor --import --quit \[0m
+2026-11-29T21:28:02.2637976Z [36;1m  > "$RUNNER_TEMP/import.log" 2>&1[0m
+2026-11-29T21:28:02.2638339Z [36;1mcat "$RUNNER_TEMP/import.log"[0m
+2026-11-29T21:28:02.2638873Z [36;1mif grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/import.log"; then[0m
+2026-11-29T21:28:02.2639377Z [36;1m  exit 1[0m
+2026-11-29T21:28:02.2639672Z [36;1mfi[0m
+2026-11-29T21:28:02.2663806Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:28:02.2664240Z ##[endgroup]
+# ... earlier successful import progress omitted ...
+2026-11-29T21:31:47.0583268Z [   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (2415 steps)[39m[0m
+2026-11-29T21:31:47.0583500Z [   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+2026-11-29T21:31:47.0583618Z [92m[ DONE ][39m [1mreimport[22m
+2026-11-29T21:31:47.0583707Z [0m
+2026-11-29T21:31:47.0583993Z [   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+2026-11-29T21:31:47.0584207Z [   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+2026-11-29T21:31:47.0584408Z [  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+2026-11-29T21:31:47.0584555Z [92m[ DONE ][39m [1mloading_editor_layout[22m
+2026-11-29T21:31:47.0584645Z [0m
+2026-11-29T21:31:47.0584787Z cannot connect to daemon at tcp:5037: Connection refused
+# All job-log output after import:
+2026-11-29T21:31:47.0614713Z ##[group]Run set -euo pipefail
+2026-11-29T21:31:47.0614884Z [36;1mset -euo pipefail[0m
+2026-11-29T21:31:47.0615031Z [36;1mmkdir -p exports/video-reference-grade[0m
+2026-11-29T21:31:47.0615218Z [36;1mtimeout 420s xvfb-run -a Godot_v4.6.3-stable_linux.x86_64 \[0m
+2026-11-29T21:31:47.0615426Z [36;1m  --path . --rendering-method gl_compatibility --audio-driver Dummy \[0m
+2026-11-29T21:31:47.0615782Z [36;1m  --script res://scripts/tests/kart_video_visual_regression.gd \[0m
+2026-11-29T21:31:47.0615908Z [36;1m  > "$RUNNER_TEMP/video-grade.log" 2>&1[0m
+2026-11-29T21:31:47.0616029Z [36;1mcat "$RUNNER_TEMP/video-grade.log"[0m
+2026-11-29T21:31:47.0616299Z [36;1mif grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/video-grade.log"; then[0m
+2026-11-29T21:31:47.0616401Z [36;1m  exit 1[0m
+2026-11-29T21:31:47.0616483Z [36;1mfi[0m
+2026-11-29T21:31:47.0616662Z [36;1mgrep -F '[KartVideoGrade] PASS:' "$RUNNER_TEMP/video-grade.log"[0m
+2026-11-29T21:31:47.0616883Z [36;1mtest -s exports/video-reference-grade/01_holo_city_chase.png[0m
+2026-11-29T21:31:47.0617048Z [36;1mtest -s exports/video-reference-grade/02_holo_city_boost.png[0m
+2026-11-29T21:31:47.0617239Z [36;1mtest -s exports/video-reference-grade/03_himmelsinseln_chase.png[0m
+2026-11-29T21:31:47.0617409Z [36;1mtest -s exports/video-reference-grade/04_sonnenhafen_chase.png[0m
+2026-11-29T21:31:47.0617584Z [36;1mtest -s exports/video-reference-grade/05_zauberwald_chase.png[0m
+2026-11-29T21:31:47.0617748Z [36;1mtest -s exports/video-reference-grade/06_reduced_motion.png[0m
+2026-11-29T21:31:47.0638407Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:31:47.0638516Z ##[endgroup]
+2026-11-29T21:34:23.7684226Z Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+2026-11-29T21:34:23.7685179Z WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+2026-11-29T21:34:23.7686272Z      at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+2026-11-29T21:34:23.7686848Z OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+2026-11-29T21:34:23.7687254Z 
+2026-11-29T21:34:23.7687525Z WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer.
+2026-11-29T21:34:23.7688272Z      at: viewport_set_screen_space_aa (servers/rendering/renderer_viewport.cpp:1400)
+2026-11-29T21:34:23.7688750Z [EventBus] online - signals registered
+2026-11-29T21:34:23.7689038Z [Settings] no settings.cfg yet, defaults used
+2026-11-29T21:34:23.7689332Z [Perf] platform_detected:Linux
+2026-11-29T21:34:23.7689587Z [Perf] quality_profile:medium
+2026-11-29T21:34:23.7689943Z [Mobile] runtime ready screen:(720, 1280) safe-area:[P: (0.0, 32.0), S: (0.0, 48.0)]
+2026-11-29T21:34:23.7690666Z [AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+2026-11-29T21:34:23.7691042Z [Audio] manager ready (muted:false)
+2026-11-29T21:34:23.7691308Z [Soundscape] ready
+2026-11-29T21:34:23.7691569Z [Progress] no save file (first run) - starting fresh
+2026-11-29T21:34:23.7691865Z [Perf] quality_profile:medium
+2026-11-29T21:34:23.7692179Z [Kart] Holographic garage ready: 6 modes, 18 worlds, free steering
+2026-11-29T21:34:23.7692527Z [Kart] race_world_ready: holo_city mode=race
+2026-11-29T21:34:23.7693401Z [KartDetail] holo_city medium {"edge_skips":1,"facade":1,"facade_skips":{"boxes":9179,"dark":0,"distance":280,"size":8898,"tilt":0},"life":69,"light":71,"props":85,"scenery_skips":9,"stage":21,"triangles":{"banner":20,"decal":214,"decal_wall":4,"glow":2000,"props":76282},"wear":109} 107 ms
+2026-11-29T21:34:23.7694303Z [KartVideoGrade] captured 01_holo_city_chase
+2026-11-29T21:34:23.7694605Z [KartVideoGrade] captured 02_holo_city_boost
+2026-11-29T21:34:23.7694895Z [Kart] race_world_ready: bergwelt mode=race
+2026-11-29T21:34:23.7696162Z [KartDetail] bergwelt medium {"edge_skips":1,"facade":0,"facade_skips":{"boxes":4180,"dark":0,"distance":7,"size":4173,"tilt":0},"life":71,"light":69,"props":78,"scenery_skips":21,"stage":22,"triangles":{"banner":18,"decal":210,"glow":1936,"props":89312},"wear":105} 65 ms
+2026-11-29T21:34:23.7697007Z [KartVideoGrade] captured 03_himmelsinseln_chase
+2026-11-29T21:34:23.7697371Z [Kart] race_world_ready: sonnenhafen mode=race
+2026-11-29T21:34:23.7697716Z SCRIPT ERROR: Assertion failed.
+2026-11-29T21:34:23.7698236Z           at: _validate_grade (res://scripts/tests/kart_video_visual_regression.gd:65)
+2026-11-29T21:34:23.7698780Z           GDScript backtrace (most recent call first):
+2026-11-29T21:34:23.7699177Z               [0] _validate_grade (res://scripts/tests/kart_video_visual_regression.gd:65)
+2026-11-29T21:34:23.7699620Z               [1] _run (res://scripts/tests/kart_video_visual_regression.gd:168)
+2026-11-29T21:34:23.7700125Z               [2] _capture (res://scripts/tests/kart_video_visual_regression.gd:54)
+2026-11-29T21:34:23.7701500Z [KartDetail] sonnenhafen medium {"facade":0,"facade_skips":{"boxes":10245,"dark":0,"distance":130,"size":10113,"tilt":2},"life":70,"light":44,"props":66,"scenery_skips":25,"stage":20,"triangles":{"banner":20,"decal":356,"glow":1516,"props":82812},"wear":178} 66 ms
+2026-11-29T21:34:23.7702552Z [KartVideoGrade] captured 04_sonnenhafen_chase
+2026-11-29T21:34:23.7703092Z [KartVideoGrade] PASS: complete rendered kart bounds at rest, speed and reduced motion on phone, cover and inner display
+2026-11-29T21:34:23.7703618Z [Kart] race_world_ready: zauberwald mode=race
+2026-11-29T21:34:23.7704467Z [KartDetail] zauberwald medium {"edge_skips":7,"facade":0,"facade_skips":{"boxes":5504,"dark":0,"distance":0,"size":5504,"tilt":0},"life":36,"light":35,"props":32,"scenery_skips":48,"stage":11,"triangles":{"banner":10,"decal":302,"glow":976,"props":34096},"wear":151} 68 ms
+2026-11-29T21:34:23.7705295Z [KartVideoGrade] captured 05_zauberwald_chase
+2026-11-29T21:34:23.7705857Z [KartVideoGrade] captured 06_reduced_motion
+2026-11-29T21:34:23.7706380Z [KartVideoGrade] PASS: close chase framing, glossy emissive road, filmic glow/contrast, bounded boost FOV
+2026-11-29T21:34:23.7706865Z SCRIPT ERROR: Assertion failed.
+2026-11-29T21:34:23.7719288Z ##[error]Process completed with exit code 1.
+2026-11-29T21:34:23.7833036Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T21:34:23.7833319Z with:
+2026-11-29T21:34:23.7833539Z   name: kart-video-grade-46312257649
+2026-11-29T21:34:23.7834397Z   path: /home/runner/work/_temp/import.log
+/home/runner/work/_temp/video-grade.log
+/home/runner/work/_temp/rival.log
+/home/runner/work/_temp/modes.log
+/home/runner/work/_temp/physics.log
+exports/video-reference-grade/*.png
+exports/video-reference-grade/*.json
+
+2026-11-29T21:34:23.7835238Z   if-no-files-found: warn
+2026-11-29T21:34:23.7835458Z   retention-days: 14
+2026-11-29T21:34:23.7835818Z   compression-level: 6
+2026-11-29T21:34:23.7836048Z   overwrite: false
+2026-11-29T21:34:23.7836415Z   include-hidden-files: false
+2026-11-29T21:34:23.7836660Z ##[endgroup]
+2026-11-29T21:34:23.9453694Z (node:3381) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T21:34:23.9454636Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T21:34:23.9514596Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-29T21:34:23.9517392Z The least common ancestor is /home/runner/work. This will be the root directory of the artifact
+2026-11-29T21:34:23.9518163Z With the provided path, there will be 12 files uploaded
+2026-11-29T21:34:23.9522524Z Artifact name is valid!
+2026-11-29T21:34:23.9522922Z Root directory input is valid!
+2026-11-29T21:34:24.2142321Z Beginning upload of artifact content to blob storage
+2026-11-29T21:34:24.4908787Z (node:3381) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T21:34:25.0532024Z Uploaded bytes 8388608
+2026-11-29T21:34:25.1874528Z Uploaded bytes 11707479
+2026-11-29T21:34:25.2292068Z Finished uploading artifact content to blob storage!
+2026-11-29T21:34:25.2292671Z SHA256 digest of uploaded artifact zip is 3b3e2e3d642cdeb2564f9ca62a56674304163d082b27a8739c2192b484dba5bd
+2026-11-29T21:34:25.2293223Z Finalizing artifact upload
+2026-11-29T21:34:25.5640074Z Artifact kart-video-grade-46312257649.zip successfully finalized. Artifact ID 15329674528
+2026-11-29T21:34:25.5641212Z Artifact kart-video-grade-46312257649 has been successfully uploaded! Final size is 11707479 bytes. Artifact ID is 15329674528
+2026-11-29T21:34:25.5646734Z Artifact download URL: https://github.com/Ullmann27/lumo-godot/actions/runs/46312257649/artifacts/15329674528
+2026-11-29T21:34:25.5844086Z Post job cleanup.
+2026-11-29T21:34:25.6611640Z [command]/usr/bin/git version
+2026-11-29T21:34:25.6644025Z git version 2.56.1
+2026-11-29T21:34:25.6674582Z Temporarily overriding HOME='/home/runner/work/_temp/8a5e298b-795c-49a3-a450-58b29bf83b48' before making global git config changes
+2026-11-29T21:34:25.6675715Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T21:34:25.6679343Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lumo-godot/lumo-godot
+2026-11-29T21:34:25.6711682Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T21:34:25.6739653Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T21:34:25.6963454Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T21:34:25.6990497Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T21:34:25.7215748Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T21:34:25.7241889Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T21:34:25.7583774Z Cleaning up orphan processes
+2026-11-29T21:34:25.7904733Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

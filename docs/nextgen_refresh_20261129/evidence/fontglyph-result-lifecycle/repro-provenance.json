@@ -1,0 +1,25 @@
+{
+  "source_commit": "1049f441efac2052da6255b62e3cc64262279a6e",
+  "source_blob": "10019877cac85f58faa9c4d7d3b76a0e5c476288",
+  "source_functions": [
+    "_apply_ui_scale",
+    "_end_result_view",
+    "_on_modal_visibility_changed",
+    "_clear_column",
+    "_style"
+  ],
+  "production_widget_paths": [
+    "scripts/games/kart_result_widgets.gd",
+    "scripts/games/kart_result_kit.gd",
+    "scripts/games/kart_ui_theme.gd"
+  ],
+  "fonts": {
+    "assets/fonts/Nunito-Bold.ttf": "e289ba049b167e4fd0e5ba5f537fa3f4b94a92fb",
+    "assets/fonts/Nunito-Black.ttf": "9e7743ebb7efc2bda51e99eda079cb9b2061f566"
+  },
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "note": "Isolated production-widget and exact-function reproduction. Full-game Cup regression remains for CI. The headless 64x64 window is unchanged.",
+  "red_sha256": "bedc42b81aba8a01b0bbe29c5cbb9d1f974de2b7012dd126809722b59ab4ef7d",
+  "green_sha256": "ad47751eea33fea827c88604bb595ddde915d98d67e9659d9b8de2a8f9aea5eb"
+}

@@ -1,23 +1,46 @@
 name: LUMO Meshy production runtime QA
 on:
   push:
-    branches: [asset/lumo-meshy-intake-20261123, fix/lumo-2077-driver-lod-qa-20261124]
+    branches: [asset/lumo-meshy-intake-20261123, fix/lumo-2077-driver-lod-qa-20261124, integration/lumo-fleet-audio-20261129]
     paths:
       - assets/kart/production/meshy/**
+      - assets/kart/production/meshy_lods/**
+      - assets/kart/production/meshy_feedback/**
+      - scripts/games/kart_meshy_feedback.gd
+      - tools/art/build_meshy_feedback.gd
+      - tools/art/build_meshy_lods.py
+      - tools/art/validate_meshy_lods.py
       - assets/kart/production/garage/meshy_*.glb
       - scripts/games/kart_production_vehicle.gd
       - scripts/games/kart_garage_interior.gd
       - scripts/tests/kart_meshy_assets_regression.gd
       - scripts/tests/kart_production_vehicle_regression.gd
+      - scripts/tests/kart_fleet_regression.gd
       - scripts/games/kart_meshy_material.gd
       - assets/shaders/kart_meshy_paint.gdshader
       - config/kart-action-qa.json
+      - scripts/tests/kart_cinema_kart_regression.gd
+      - docs/nextgen_refresh_20261129/evidence/mesh-feedback-20261129/probe_feedback_fingerprints.gd.txt
+      - docs/nextgen_refresh_20261129/evidence/cinema_material_contract/cinema_material_contract_probe.gd.txt
+      - docs/nextgen_refresh_20261129/evidence/cinema_material_contract/run_cinema_material_contract_probe.py
+      - docs/nextgen_refresh_20261129/evidence/native-import-timeout-followup/verify_workflows.py
+      - .github/workflows/kart-video-visual-grade.yml
+      - .github/workflows/lumo-sonnenhafen-2003-aerial-qa.yml
+      - .github/workflows/kart-rival-feedback.yml
+      - docs/nextgen_refresh_20261129/evidence/mesh-feedback-body-binding-20261129/probe_meshy_fresh_import.gd.txt
+      - docs/nextgen_refresh_20261129/evidence/mesh-feedback-body-binding-20261129/run_meshy_fresh_import_matrix.py
       - .github/workflows/lumo-meshy-runtime-qa.yml
   pull_request:
     paths:
       - assets/kart/production/drivers/**
       - assets/characters/rivals/roster.json
       - assets/kart/production/meshy/**
+      - assets/kart/production/meshy_lods/**
+      - assets/kart/production/meshy_feedback/**
+      - scripts/games/kart_meshy_feedback.gd
+      - tools/art/build_meshy_feedback.gd
+      - tools/art/build_meshy_lods.py
+      - tools/art/validate_meshy_lods.py
       - assets/kart/production/garage/meshy_*.glb
       - scripts/games/kart_catalog.gd
       - scripts/games/kart_island.gd
@@ -31,9 +54,20 @@ on:
       - scripts/tests/kart_extra_drivers_regression.gd
       - scripts/tests/kart_meshy_assets_regression.gd
       - scripts/tests/kart_production_vehicle_regression.gd
+      - scripts/tests/kart_fleet_regression.gd
       - scripts/games/kart_meshy_material.gd
       - assets/shaders/kart_meshy_paint.gdshader
       - config/kart-action-qa.json
+      - scripts/tests/kart_cinema_kart_regression.gd
+      - docs/nextgen_refresh_20261129/evidence/mesh-feedback-20261129/probe_feedback_fingerprints.gd.txt
+      - docs/nextgen_refresh_20261129/evidence/cinema_material_contract/cinema_material_contract_probe.gd.txt
+      - docs/nextgen_refresh_20261129/evidence/cinema_material_contract/run_cinema_material_contract_probe.py
+      - docs/nextgen_refresh_20261129/evidence/native-import-timeout-followup/verify_workflows.py
+      - .github/workflows/kart-video-visual-grade.yml
+      - .github/workflows/lumo-sonnenhafen-2003-aerial-qa.yml
+      - .github/workflows/kart-rival-feedback.yml
+      - docs/nextgen_refresh_20261129/evidence/mesh-feedback-body-binding-20261129/probe_meshy_fresh_import.gd.txt
+      - docs/nextgen_refresh_20261129/evidence/mesh-feedback-body-binding-20261129/run_meshy_fresh_import_matrix.py
       - .github/workflows/lumo-meshy-runtime-qa.yml
   workflow_dispatch:
 permissions:
@@ -67,7 +101,70 @@ jobs:
         run: |
           set -euo pipefail
           godot --headless --single-threaded-scene --path . --editor --import --quit > meshy-proof/import.log 2>&1
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' meshy-proof/import.log; then
+            exit 1
+          fi
           python3 tools/validate_project.py | tee meshy-proof/validator.log
+      - name: Compare four isolated fresh-import settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof="$GITHUB_WORKSPACE/meshy-proof/fresh-import-matrix"
+          mkdir -p "$proof"
+          probe="$RUNNER_TEMP/lumo-meshy-fresh-import.gd"
+          cp docs/nextgen_refresh_20261129/evidence/mesh-feedback-body-binding-20261129/probe_meshy_fresh_import.gd.txt "$probe"
+          timeout 1200s python3 docs/nextgen_refresh_20261129/evidence/mesh-feedback-body-binding-20261129/run_meshy_fresh_import_matrix.py \
+            --source-root "$GITHUB_WORKSPACE" \
+            --godot "$RUNNER_TEMP/godot/godot" \
+            --probe "$probe" \
+            --work-root "$RUNNER_TEMP/lumo-meshy-fresh-import-projects" \
+            --output-dir "$proof" \
+            2>&1 | tee "$proof/runner.log"
+          grep -F '[MeshyFreshImport] CAPTURED: 4 fresh-import cells' "$proof/runner.log"
+      - name: Diagnose imported feedback fingerprints before runtime regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p meshy-proof/feedback-fingerprints
+          probe="$RUNNER_TEMP/lumo-feedback-fingerprint-probe.gd"
+          cp docs/nextgen_refresh_20261129/evidence/mesh-feedback-20261129/probe_feedback_fingerprints.gd.txt "$probe"
+          godot --headless --path . --script "$probe" --check-only > meshy-proof/feedback-fingerprints/parse.log 2>&1
+          cat meshy-proof/feedback-fingerprints/parse.log
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:|\] FAIL' meshy-proof/feedback-fingerprints/parse.log; then
+            exit 1
+          fi
+          for renderer in gl_compatibility forward_plus mobile; do
+            log="meshy-proof/feedback-fingerprints/$renderer.log"
+            timeout 180s godot --headless --path . --rendering-method "$renderer" --script "$probe" -- \
+              --design=comet,glider \
+              --output-dir="$GITHUB_WORKSPACE/meshy-proof/feedback-fingerprints/$renderer" > "$log" 2>&1
+            cat "$log"
+            if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:|\] FAIL' "$log"; then
+              exit 1
+            fi
+            grep -F '[MeshyFingerprintProbe] CAPTURED: 2 representative families;' "$log"
+          done
+      - name: Verify scoped import workflow contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/lumo-ci-contracts"
+          "$RUNNER_TEMP/lumo-ci-contracts/bin/python" -m pip install --disable-pip-version-check --quiet 'PyYAML==6.0.3'
+          "$RUNNER_TEMP/lumo-ci-contracts/bin/python" docs/nextgen_refresh_20261129/evidence/native-import-timeout-followup/verify_workflows.py \
+            --repo "$GITHUB_WORKSPACE" \
+            --report-dir "$GITHUB_WORKSPACE/meshy-proof/import-timeout-contracts" \
+            2>&1 | tee meshy-proof/import-timeout-contracts-runner.log
+      - name: Verify exact Cinema material binding with real negative cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 docs/nextgen_refresh_20261129/evidence/cinema_material_contract/run_cinema_material_contract_probe.py \
+            --godot "$RUNNER_TEMP/godot/godot" \
+            --project "$GITHUB_WORKSPACE" \
+            --test-file "$GITHUB_WORKSPACE/scripts/tests/kart_cinema_kart_regression.gd" \
+            --output "$GITHUB_WORKSPACE/meshy-proof/cinema-material-contract" \
+            2>&1 | tee meshy-proof/cinema-material-contract-runner.log
+          grep -F '[CinemaMaterialProbeRunner] PASS: exact helper RED/GREEN, 11 scoped negative cases, unchanged sources' meshy-proof/cinema-material-contract-runner.log
       - name: Verify complete driver roster and all 27 imported LOD source files
         shell: bash
         run: |
@@ -135,6 +232,7 @@ jobs:
           probes=(
             kart_meshy_assets_regression
             kart_production_vehicle_regression
+            kart_fleet_regression
             kart_vehicle_regression
             kart_dyno_parts_regression
             kart_extra_drivers_regression
@@ -145,12 +243,14 @@ jobs:
             godot --headless --path . --script "res://scripts/tests/${probe}.gd" --check-only >> "$log" 2>&1
             timeout 420s godot --headless --path . --script "res://scripts/tests/${probe}.gd" >> "$log" 2>&1
             cat "$log"
-            if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|\] FAIL' "$log"; then
+            if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:|\] FAIL' "$log"; then
               exit 1
             fi
           done
           grep -E '^EXTRA_DRIVERS_PASS checks=[1-9][0-9]* failures=0$' meshy-proof/kart_extra_drivers_regression.log
           grep -F '[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props' meshy-proof/kart_meshy_assets_regression.log
+          grep -F '[ProductionKart] PASS:' meshy-proof/kart_production_vehicle_regression.log
+          grep -F '[KartFleet] PASS:' meshy-proof/kart_fleet_regression.log
       - name: Verify immutable production asset manifest
         shell: bash
         run: |

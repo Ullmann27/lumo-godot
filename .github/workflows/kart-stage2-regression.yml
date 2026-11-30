@@ -74,6 +74,21 @@ jobs:
             echo "Rejected Godot error output in $RUNNER_TEMP/godot-import.log"
             exit 1
           fi
+          python3 - <<'PY_SOURCE_SNAPSHOT'
+          from pathlib import Path
+          import subprocess
+          snapshot = Path('exports/source-integrity/after-import')
+          snapshot.mkdir(parents=True, exist_ok=True)
+          for filename, arguments in (
+              ('source-sha.txt', ['rev-parse', 'HEAD']),
+              ('status-porcelain.txt', ['status', '--porcelain=v1', '--untracked-files=all']),
+              ('changed-paths.txt', ['diff', '--name-status', 'HEAD', '--']),
+              ('changed-paths-z.bin', ['diff', '--name-status', '-z', 'HEAD', '--']),
+              ('tracked-diff.patch', ['diff', '--no-ext-diff', '--binary', '--full-index', 'HEAD', '--']),
+          ):
+              with (snapshot / filename).open('wb') as output:
+                  subprocess.run(['git', '--no-pager', *arguments], stdout=output, check=True)
+          PY_SOURCE_SNAPSHOT
 
       - name: Start lights reuse resources and respect motion preferences
         run: |
@@ -330,7 +345,7 @@ jobs:
             --headless --path . --script res://scripts/tests/kart_modes_regression.gd \
             > "$RUNNER_TEMP/kart-modes.log" 2>&1
           cat "$RUNNER_TEMP/kart-modes.log"
-          if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-modes.log"; then
+          if grep -E 'ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-modes.log"; then
             echo "Rejected Godot error output in $RUNNER_TEMP/kart-modes.log"
             exit 1
           fi
@@ -471,6 +486,17 @@ jobs:
           from pathlib import Path
           source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
           assert source == os.environ['LUMO_EXPECT_SOURCE']
+          snapshot = Path('exports/source-integrity/before-character-source-gate')
+          snapshot.mkdir(parents=True, exist_ok=True)
+          for filename, arguments in (
+              ('source-sha.txt', ['rev-parse', 'HEAD']),
+              ('status-porcelain.txt', ['status', '--porcelain=v1', '--untracked-files=all']),
+              ('changed-paths.txt', ['diff', '--name-status', 'HEAD', '--']),
+              ('changed-paths-z.bin', ['diff', '--name-status', '-z', 'HEAD', '--']),
+              ('tracked-diff.patch', ['diff', '--no-ext-diff', '--binary', '--full-index', 'HEAD', '--']),
+          ):
+              with (snapshot / filename).open('wb') as diagnostic:
+                  subprocess.run(['git', '--no-pager', *arguments], stdout=diagnostic, check=True)
           subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--'], check=True)
           output = Path('exports/character-review')
           checks = {}
@@ -585,6 +611,7 @@ jobs:
             exports/holo-city/*.png
             exports/sky-halo-authoring/*.png
             exports/character-review/**
+            exports/source-integrity/**
             exports/menu-safe-area/**
             exports/lumo-kart-production/**
             exports/production-menu/**

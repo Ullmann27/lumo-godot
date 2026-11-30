@@ -1,0 +1,96 @@
+extends SceneTree
+const PRODUCTION = preload("res://scripts/games/kart_production_vehicle.gd")
+const FLEET = preload("res://scripts/games/kart_fleet.gd")
+const DESIGNS: Array[String] = [
+	"comet", "gecko_velo", "boru_rally", "glider", "nala_comet", "noa_tide", "iva_aurora",
+	"turbo", "zuri_volt", "blitz", "terra", "koloss", "phantom", "stella",
+]
+
+class MeasuredVehicle:
+	extends "res://scripts/games/kart_production_vehicle.gd"
+	var prepare_usec: int = 0
+
+	func _prepare_feedback_family(shell: Node3D, source: MeshInstance3D,
+			family: Array[Dictionary], common_fit: Transform3D) -> Array[ArrayMesh]:
+		var started: int = Time.get_ticks_usec()
+		var result: Array[ArrayMesh] = super._prepare_feedback_family(shell, source, family, common_fit)
+		prepare_usec = Time.get_ticks_usec() - started
+		return result
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	var failures: Array[String] = []
+	var rows: Array[Dictionary] = []
+	var selected: Array[String] = DESIGNS.duplicate()
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--design="):
+			selected.assign(argument.trim_prefix("--design=").split(",", false))
+	for id: String in selected:
+		if not DESIGNS.has(id):
+			failures.append("unknown design: " + id)
+			continue
+		var vehicles: Array[MeasuredVehicle] = []
+		var times: Array[int] = []
+		var complete: bool = true
+		for pass_index: int in range(2):
+			var kart: MeasuredVehicle = MeasuredVehicle.new()
+			root.add_child(kart)
+			var stock: Dictionary = FLEET.entry(id).look
+			var start: int = Time.get_ticks_usec()
+			var built: bool = kart.build(id, stock, stock)
+			times.append(Time.get_ticks_usec() - start)
+			if not built or kart.meshy_lod_meshes.size() != 3 or kart.source_paths.size() != 10:
+				failures.append(id + ": did not load complete prepared family: " + kart.meshy_fallback_reason)
+				complete = false
+			vehicles.append(kart)
+		if not complete:
+			for kart: MeasuredVehicle in vehicles:
+				kart.free()
+			continue
+		var first: MeasuredVehicle = vehicles[0]
+		var second: MeasuredVehicle = vehicles[1]
+		first.set_braking(1.0)
+		second.set_braking(0.0)
+		if first._brake_finish == null or second._brake_finish == null:
+			failures.append(id + ": missing actual brake material")
+		elif (first._brake_finish == second._brake_finish
+			or not is_equal_approx(first._brake_finish.emission_energy_multiplier, 2.6)
+			or not is_equal_approx(second._brake_finish.emission_energy_multiplier, 0.35)):
+			failures.append(id + ": independent actual brake material states failed")
+		var counts: Array[Dictionary] = []
+		var previous_vertices: int = 0
+		var previous_triangles: int = 0
+		for level: int in range(3):
+			var mesh: Mesh = first.meshy_lod_meshes[level].mesh
+			var vertices: int = 0
+			var indices: int = 0
+			var automatic_lods: int = 0
+			for surface: int in range(mesh.get_surface_count()):
+				vertices += mesh.surface_get_array_len(surface)
+				indices += mesh.surface_get_array_index_len(surface)
+				automatic_lods += (RenderingServer.mesh_get_surface(mesh.get_rid(), surface).get("lods", []) as Array).size()
+			var triangles: int = indices / 3
+			if (vertices <= 0 or triangles <= 0 or automatic_lods != 0
+				or (level > 0 and (vertices >= previous_vertices or triangles >= previous_triangles
+					or triangles > PRODUCTION.MESHY_LOD_TRIANGLE_BUDGETS[level]))):
+				failures.append(id + ": actual imported shell count contract failed at LOD%d" % level)
+			counts.append({"lod": level, "vertices": vertices, "triangles": triangles, "automatic_lods": automatic_lods})
+			previous_vertices = vertices
+			previous_triangles = triangles
+		var shared: bool = first._prepared_feedback[0] == second._prepared_feedback[0]
+		if not shared:
+			failures.append(id + ": prepared geometry was not reused")
+		rows.append({"id": id, "cold_build_usec": times[0], "warm_build_usec": times[1],
+			"feedback_lods": first._prepared_feedback.size(), "cold_feedback_load_usec": first.prepare_usec,
+			"warm_feedback_load_usec": second.prepare_usec, "geometry_shared": shared,
+			"material_isolated": first._brake_finish != second._brake_finish, "shell_counts": counts})
+		for kart: MeasuredVehicle in vehicles:
+			kart.free()
+	print(JSON.stringify({"rows": rows, "failures": failures}))
+	print("[MeshyFeedbackLoad] ", "PASS" if failures.is_empty() else "FAIL",
+		": prepared geometry, strict shell counts, private brake state")
+	quit(0 if failures.is_empty() else 1)

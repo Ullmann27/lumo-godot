@@ -1,0 +1,6 @@
+extends "res://scripts/tests/kart_meshy_assets_regression.gd"
+func _run() -> void:
+	_feedback_body_contract()
+	print("[MeshyBodyContract] checks=", checks, " failures=", failures.size())
+	print("[MeshyBodyContract] PASS" if failures.is_empty() else "[MeshyBodyContract] FAIL")
+	quit(0 if failures.is_empty() else 1)

@@ -1,0 +1,6 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot find member "resource_path" in base "/tmp/lumo-meshy-matrix-sources/legacy_feedback_helper.gd".
+          at: GDScript::reload (/tmp/lumo-meshy-matrix-sources/benchmark_feedback_binding.gd:94)
+ERROR: Failed to load script "/tmp/lumo-meshy-matrix-sources/benchmark_feedback_binding.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)

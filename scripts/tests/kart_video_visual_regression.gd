@@ -62,7 +62,8 @@ func _validate_grade(track: String) -> void:
 	assert(env.glow_enabled == bool(visual.glow))
 	assert(env.adjustment_enabled)
 	assert(env.adjustment_contrast >= 1.07)
-	assert(env.adjustment_saturation >= 1.07)
+	assert(is_equal_approx(env.adjustment_saturation, float(visual.saturation)),
+		"WorldEnvironment saturation must match the authored track profile")
 	var road_material := game.world.road.material_override as ShaderMaterial
 	assert(road_material != null)
 	assert(float(road_material.get_shader_parameter("cinematic_grade")) >= 0.9)

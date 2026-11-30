@@ -1,0 +1,443 @@
+# Original job-log excerpts; command, end of successful import, and all subsequent runtime steps.
+# Omitted import progress is identified explicitly. The complete log remains available at the recorded GitHub job URL.
+2026-11-29T21:28:05.4525320Z ##[group]Run set -euo pipefail
+2026-11-29T21:28:05.4525600Z [36;1mset -euo pipefail[0m
+2026-11-29T21:28:05.4526034Z [36;1mtimeout 600s Godot_v4.6.3-stable_linux.x86_64 --headless --single-threaded-scene --path . --editor --import --quit \[0m
+2026-11-29T21:28:05.4526481Z [36;1m  > "$RUNNER_TEMP/import.log" 2>&1[0m
+2026-11-29T21:28:05.4526724Z [36;1mcat "$RUNNER_TEMP/import.log"[0m
+2026-11-29T21:28:05.4527154Z [36;1mif grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/import.log"; then[0m
+2026-11-29T21:28:05.4527797Z [36;1m  echo "Rejected Godot error output in $RUNNER_TEMP/import.log"[0m
+2026-11-29T21:28:05.4528080Z [36;1m  exit 1[0m
+2026-11-29T21:28:05.4528245Z [36;1mfi[0m
+2026-11-29T21:28:05.4560643Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:28:05.4560959Z ##[endgroup]
+# ... earlier successful import progress omitted ...
+2026-11-29T21:31:15.1796500Z [0m
+2026-11-29T21:31:15.1796691Z [   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (2415 steps)[39m[0m
+2026-11-29T21:31:15.1796877Z [   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+2026-11-29T21:31:15.1796973Z [92m[ DONE ][39m [1mreimport[22m
+2026-11-29T21:31:15.1797041Z [0m
+2026-11-29T21:31:15.1797333Z [   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+2026-11-29T21:31:15.1797513Z [   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+2026-11-29T21:31:15.1797673Z [  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+2026-11-29T21:31:15.1797800Z [92m[ DONE ][39m [1mloading_editor_layout[22m
+2026-11-29T21:31:15.1797868Z [0m
+# All job-log output after import:
+2026-11-29T21:31:15.1826718Z ##[group]Run set -euo pipefail
+2026-11-29T21:31:15.1826848Z [36;1mset -euo pipefail[0m
+2026-11-29T21:31:15.1827014Z [36;1mtimeout 220s Godot_v4.6.3-stable_linux.x86_64 --headless --path . \[0m
+2026-11-29T21:31:15.1827312Z [36;1m  --script res://scripts/tests/kart_rival_item_feedback_regression.gd \[0m
+2026-11-29T21:31:15.1827412Z [36;1m  > "$RUNNER_TEMP/rival-feedback.log" 2>&1[0m
+2026-11-29T21:31:15.1827504Z [36;1mcat "$RUNNER_TEMP/rival-feedback.log"[0m
+2026-11-29T21:31:15.1827724Z [36;1mif grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/rival-feedback.log"; then[0m
+2026-11-29T21:31:15.1827880Z [36;1m  echo "Rejected Godot error output in $RUNNER_TEMP/rival-feedback.log"[0m
+2026-11-29T21:31:15.1827944Z [36;1m  exit 1[0m
+2026-11-29T21:31:15.1828008Z [36;1mfi[0m
+2026-11-29T21:31:15.1828175Z [36;1mgrep -F '[KartRivalFeedback] PASS:' "$RUNNER_TEMP/rival-feedback.log"[0m
+2026-11-29T21:31:15.1857485Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:31:15.1857562Z ##[endgroup]
+2026-11-29T21:31:22.0591453Z Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+2026-11-29T21:31:22.0591955Z 
+2026-11-29T21:31:22.0592088Z [EventBus] online - signals registered
+2026-11-29T21:31:22.0592482Z [Settings] no settings.cfg yet, defaults used
+2026-11-29T21:31:22.0592857Z [Perf] platform_detected:Linux
+2026-11-29T21:31:22.0593173Z [Perf] quality_profile:medium
+2026-11-29T21:31:22.0593648Z [Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+2026-11-29T21:31:22.0594065Z [AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+2026-11-29T21:31:22.0594381Z [Audio] manager ready (muted:false)
+2026-11-29T21:31:22.0594593Z [Soundscape] ready
+2026-11-29T21:31:22.0594809Z [Progress] no save file (first run) - starting fresh
+2026-11-29T21:31:22.0595063Z [Perf] quality_profile:medium
+2026-11-29T21:31:22.0595323Z [Kart] Holographic garage ready: 6 modes, 18 worlds, free steering
+2026-11-29T21:31:22.0595642Z [Kart] race_world_ready: sonnenhafen mode=race
+2026-11-29T21:31:22.0596105Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 32 ms
+2026-11-29T21:31:22.0596668Z [KartRivalFeedback] PASS: telegraph, dodge, shield block, visible rival shield, bounded boost
+2026-11-29T21:31:22.0615909Z [KartRivalFeedback] PASS: telegraph, dodge, shield block, visible rival shield, bounded boost
+2026-11-29T21:31:22.0650322Z ##[group]Run set -euo pipefail
+2026-11-29T21:31:22.0650606Z [36;1mset -euo pipefail[0m
+2026-11-29T21:31:22.0650827Z [36;1mmkdir -p exports/rival-feedback[0m
+2026-11-29T21:31:22.0651122Z [36;1mtimeout 220s xvfb-run -a Godot_v4.6.3-stable_linux.x86_64 \[0m
+2026-11-29T21:31:22.0651409Z [36;1m  --path . \[0m
+2026-11-29T21:31:22.0651629Z [36;1m  --rendering-method gl_compatibility \[0m
+2026-11-29T21:31:22.0651883Z [36;1m  --audio-driver Dummy \[0m
+2026-11-29T21:31:22.0652172Z [36;1m  --script res://scripts/tests/kart_rival_item_showcase.gd \[0m
+2026-11-29T21:31:22.0652476Z [36;1m  > "$RUNNER_TEMP/rival-shots.log" 2>&1[0m
+2026-11-29T21:31:22.0652738Z [36;1mcat "$RUNNER_TEMP/rival-shots.log"[0m
+2026-11-29T21:31:22.0653109Z [36;1mif grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/rival-shots.log"; then[0m
+2026-11-29T21:31:22.0653550Z [36;1m  echo "Rejected Godot error output in $RUNNER_TEMP/rival-shots.log"[0m
+2026-11-29T21:31:22.0653882Z [36;1m  exit 1[0m
+2026-11-29T21:31:22.0654056Z [36;1mfi[0m
+2026-11-29T21:31:22.0654301Z [36;1mgrep -F '[KartRivalShots] PASS:' "$RUNNER_TEMP/rival-shots.log"[0m
+2026-11-29T21:31:22.0654700Z [36;1mtest "$(find exports/rival-feedback -maxdepth 1 -name '*.png' | wc -l)" -eq 4[0m
+2026-11-29T21:31:22.0684871Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:31:22.0685156Z ##[endgroup]
+2026-11-29T21:32:55.3137217Z Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+2026-11-29T21:32:55.3137828Z WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+2026-11-29T21:32:55.3138255Z      at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+2026-11-29T21:32:55.3139162Z OpenGL API 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 21.1.8, 256 bits)
+2026-11-29T21:32:55.3139514Z 
+2026-11-29T21:32:55.3139725Z WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer.
+2026-11-29T21:32:55.3140147Z      at: viewport_set_screen_space_aa (servers/rendering/renderer_viewport.cpp:1400)
+2026-11-29T21:32:55.3140478Z [EventBus] online - signals registered
+2026-11-29T21:32:55.3140749Z [Settings] no settings.cfg yet, defaults used
+2026-11-29T21:32:55.3141070Z [Perf] platform_detected:Linux
+2026-11-29T21:32:55.3141338Z [Perf] quality_profile:medium
+2026-11-29T21:32:55.3141681Z [Mobile] runtime ready screen:(720, 1280) safe-area:[P: (0.0, 32.0), S: (0.0, 48.0)]
+2026-11-29T21:32:55.3142078Z [AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+2026-11-29T21:32:55.3142393Z [Audio] manager ready (muted:false)
+2026-11-29T21:32:55.3142607Z [Soundscape] ready
+2026-11-29T21:32:55.3142811Z [Progress] no save file (first run) - starting fresh
+2026-11-29T21:32:55.3143049Z [Perf] quality_profile:medium
+2026-11-29T21:32:55.3143307Z [Kart] Holographic garage ready: 6 modes, 18 worlds, free steering
+2026-11-29T21:32:55.3143601Z [Kart] race_world_ready: sonnenhafen mode=race
+2026-11-29T21:32:55.3144290Z [KartDetail] sonnenhafen medium {"facade":0,"facade_skips":{"boxes":10245,"dark":0,"distance":130,"size":10113,"tilt":2},"life":70,"light":44,"props":66,"scenery_skips":25,"stage":20,"triangles":{"banner":20,"decal":356,"glow":1516,"props":82812},"wear":178} 87 ms
+2026-11-29T21:32:55.3144989Z [KartRivalShots] captured 01_held_pulse
+2026-11-29T21:32:55.3145224Z [KartRivalShots] captured 02_pulse_warning
+2026-11-29T21:32:55.3145456Z [KartRivalShots] captured 03_rival_shield
+2026-11-29T21:32:55.3145677Z [KartRivalShots] captured 04_pulse_wave
+2026-11-29T21:32:55.3145926Z [KartRivalShots] PASS: 4 real runtime frames at 1280x720
+2026-11-29T21:32:55.3161728Z [KartRivalShots] PASS: 4 real runtime frames at 1280x720
+2026-11-29T21:32:55.3226427Z ##[group]Run set -euo pipefail
+2026-11-29T21:32:55.3226688Z [36;1mset -euo pipefail[0m
+2026-11-29T21:32:55.3226990Z [36;1mtimeout 300s Godot_v4.6.3-stable_linux.x86_64 --headless --path . \[0m
+2026-11-29T21:32:55.3227394Z [36;1m  --script res://scripts/tests/kart_modes_regression.gd \[0m
+2026-11-29T21:32:55.3227709Z [36;1m  > "$RUNNER_TEMP/kart-modes.log" 2>&1[0m
+2026-11-29T21:32:55.3227958Z [36;1mcat "$RUNNER_TEMP/kart-modes.log"[0m
+2026-11-29T21:32:55.3228328Z [36;1mif grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-modes.log"; then[0m
+2026-11-29T21:32:55.3229064Z [36;1m  echo "Rejected Godot error output in $RUNNER_TEMP/kart-modes.log"[0m
+2026-11-29T21:32:55.3229383Z [36;1m  exit 1[0m
+2026-11-29T21:32:55.3229552Z [36;1mfi[0m
+2026-11-29T21:32:55.3229790Z [36;1mgrep -F '[KartModesTests] PASS:' "$RUNNER_TEMP/kart-modes.log"[0m
+2026-11-29T21:32:55.3258867Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:32:55.3259191Z ##[endgroup]
+2026-11-29T21:33:30.5502558Z Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+2026-11-29T21:33:30.5504599Z 
+2026-11-29T21:33:30.5504779Z [EventBus] online - signals registered
+2026-11-29T21:33:30.5505180Z [Settings] no settings.cfg yet, defaults used
+2026-11-29T21:33:30.5505546Z [Perf] platform_detected:Linux
+2026-11-29T21:33:30.5505862Z [Perf] quality_profile:medium
+2026-11-29T21:33:30.5506265Z [Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+2026-11-29T21:33:30.5506674Z [AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+2026-11-29T21:33:30.5506991Z [Audio] manager ready (muted:false)
+2026-11-29T21:33:30.5507203Z [Soundscape] ready
+2026-11-29T21:33:30.5507412Z [Progress] no save file (first run) - starting fresh
+2026-11-29T21:33:30.5507661Z [Perf] quality_profile:medium
+2026-11-29T21:33:30.5507926Z [Kart] Holographic garage ready: 6 modes, 18 worlds, free steering
+2026-11-29T21:33:30.5508707Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:33:30.5509176Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 32 ms
+2026-11-29T21:33:30.5509677Z [Kart] completed: mode=training track=sonnenhafen stars=1 place=1
+2026-11-29T21:33:30.5509973Z [Kart] race_world_ready: sonnenhafen mode=race
+2026-11-29T21:33:30.5510413Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:33:30.5510857Z [Kart] race_world_ready: sonnenhafen mode=cup
+2026-11-29T21:33:30.5511296Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:33:30.5511757Z [Kart] completed: mode=cup track=sonnenhafen stars=3 place=1
+2026-11-29T21:33:30.5512051Z [Kart] race_world_ready: zauberwald mode=cup
+2026-11-29T21:33:30.5512526Z [KartDetail] zauberwald low {"facade":0,"life":8,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":16,"props":5468},"wear":8} 4 ms
+2026-11-29T21:33:30.5513029Z [Kart] completed: mode=cup track=zauberwald stars=3 place=1
+2026-11-29T21:33:30.5513299Z [Kart] race_world_ready: bergwelt mode=cup
+2026-11-29T21:33:30.5513769Z [KartDetail] bergwelt low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":7,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:33:30.5514287Z [Kart] completed: mode=cup track=bergwelt stars=3 place=1
+2026-11-29T21:33:30.5514553Z [Kart] race_world_ready: holo_city mode=cup
+2026-11-29T21:33:30.5514982Z [KartDetail] holo_city low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15436},"wear":12} 5 ms
+2026-11-29T21:33:30.5515435Z [Kart] completed: mode=cup track=holo_city stars=3 place=1
+2026-11-29T21:33:30.5515711Z [Kart] race_world_ready: crystal_canyon mode=cup
+2026-11-29T21:33:30.5516341Z [KartDetail] crystal_canyon low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:33:30.5516836Z [Kart] completed: mode=cup track=crystal_canyon stars=3 place=1
+2026-11-29T21:33:30.5517128Z [Kart] race_world_ready: jungle_temple mode=cup
+2026-11-29T21:33:30.5517562Z [KartDetail] jungle_temple low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:33:30.5518036Z [Kart] completed: mode=cup track=jungle_temple stars=3 place=1
+2026-11-29T21:33:30.5518321Z [Kart] race_world_ready: candy_cloud mode=cup
+2026-11-29T21:33:30.5519159Z [KartDetail] candy_cloud low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 5 ms
+2026-11-29T21:33:30.5519848Z [Kart] completed: mode=cup track=candy_cloud stars=3 place=1
+2026-11-29T21:33:30.5520135Z [Kart] race_world_ready: volcano_night mode=cup
+2026-11-29T21:33:30.5520572Z [KartDetail] volcano_night low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":18,"props":15436},"wear":9} 5 ms
+2026-11-29T21:33:30.5521041Z [Kart] completed: mode=cup track=volcano_night stars=3 place=1
+2026-11-29T21:33:30.5521324Z [Kart] race_world_ready: winter_sprint mode=cup
+2026-11-29T21:33:30.5521752Z [KartDetail] winter_sprint low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":18,"props":15436},"wear":9} 5 ms
+2026-11-29T21:33:30.5522224Z [Kart] completed: mode=cup track=winter_sprint stars=3 place=1
+2026-11-29T21:33:30.5522519Z [Kart] race_world_ready: galaxy_ringway mode=cup
+2026-11-29T21:33:30.5522958Z [KartDetail] galaxy_ringway low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 7 ms
+2026-11-29T21:33:30.5523433Z [Kart] completed: mode=cup track=galaxy_ringway stars=3 place=1
+2026-11-29T21:33:30.5523875Z [Kart] race_world_ready: desert_drift mode=cup
+2026-11-29T21:33:30.5524309Z [KartDetail] desert_drift low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:33:30.5524769Z [Kart] completed: mode=cup track=desert_drift stars=3 place=1
+2026-11-29T21:33:30.5525040Z [Kart] race_world_ready: learning_lab mode=cup
+2026-11-29T21:33:30.5525466Z [KartDetail] learning_lab low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 5 ms
+2026-11-29T21:33:30.5525916Z [Kart] completed: mode=cup track=learning_lab stars=3 place=1
+2026-11-29T21:33:30.5526197Z [Kart] race_world_ready: jungle_emerald_3600 mode=cup
+2026-11-29T21:33:30.5526699Z [KartDetail] jungle_emerald_3600 low {"facade":0,"life":16,"light":0,"props":0,"scenery_skips":17,"stage":5,"triangles":{"banner":4,"decal":22,"props":10596},"wear":11} 6 ms
+2026-11-29T21:33:30.5527232Z [Kart] completed: mode=cup track=jungle_emerald_3600 stars=3 place=1
+2026-11-29T21:33:30.5527536Z [Kart] race_world_ready: riesengarten_2400 mode=cup
+2026-11-29T21:33:30.5527990Z [KartDetail] riesengarten_2400 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 5 ms
+2026-11-29T21:33:30.5532945Z [Kart] completed: mode=cup track=riesengarten_2400 stars=3 place=1
+2026-11-29T21:33:30.5533310Z [Kart] race_world_ready: windwerk_3000 mode=cup
+2026-11-29T21:33:30.5533776Z [KartDetail] windwerk_3000 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":28,"props":15436},"wear":14} 5 ms
+2026-11-29T21:33:30.5534287Z [Kart] completed: mode=cup track=windwerk_3000 stars=3 place=1
+2026-11-29T21:33:30.5543599Z [Kart] race_world_ready: vulkanexpress_3100 mode=cup
+2026-11-29T21:33:30.5544269Z [KartDetail] vulkanexpress_3100 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 5 ms
+2026-11-29T21:33:30.5545479Z [Kart] completed: mode=cup track=vulkanexpress_3100 stars=3 place=1
+2026-11-29T21:33:30.5545960Z [Kart] race_world_ready: wolkensturm_3300 mode=cup
+2026-11-29T21:33:30.5546432Z [KartDetail] wolkensturm_3300 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15436},"wear":12} 5 ms
+2026-11-29T21:33:30.5546936Z [Kart] completed: mode=cup track=wolkensturm_3300 stars=3 place=1
+2026-11-29T21:33:30.5547231Z [Kart] race_world_ready: kristallflut_2800 mode=cup
+2026-11-29T21:33:30.5547689Z [KartDetail] kristallflut_2800 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 5 ms
+2026-11-29T21:33:30.5548176Z [Kart] completed: mode=cup track=kristallflut_2800 stars=3 place=1
+2026-11-29T21:33:30.5548632Z [Kart] race_world_ready: sonnenhafen mode=cup
+2026-11-29T21:33:30.5549127Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:33:30.5549584Z [Kart] race_world_ready: sonnenhafen mode=arena
+2026-11-29T21:33:30.5549870Z [Kart] completed: mode=arena track=sonnenhafen stars=3 place=1
+2026-11-29T21:33:30.5550163Z [Kart] race_world_ready: sonnenhafen mode=time_trial
+2026-11-29T21:33:30.5550604Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:33:30.5551450Z [KartModesTests] PASS: 18-race star cup without tasks, legacy learn_cup -> cup, arena completion, training completion, ordered gates, persistent interpolated ghost, durable earned unlocks
+2026-11-29T21:33:30.5554909Z [KartModesTests] PASS: 18-race star cup without tasks, legacy learn_cup -> cup, arena completion, training completion, ordered gates, persistent interpolated ghost, durable earned unlocks
+2026-11-29T21:33:30.5587743Z ##[group]Run set -euo pipefail
+2026-11-29T21:33:30.5588012Z [36;1mset -euo pipefail[0m
+2026-11-29T21:33:30.5588640Z [36;1mtimeout 240s Godot_v4.6.3-stable_linux.x86_64 --headless --path . \[0m
+2026-11-29T21:33:30.5589102Z [36;1m  --script res://scripts/tests/kart_physics_regression.gd \[0m
+2026-11-29T21:33:30.5589414Z [36;1m  > "$RUNNER_TEMP/kart-physics.log" 2>&1[0m
+2026-11-29T21:33:30.5589668Z [36;1mcat "$RUNNER_TEMP/kart-physics.log"[0m
+2026-11-29T21:33:30.5590046Z [36;1mif grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-physics.log"; then[0m
+2026-11-29T21:33:30.5590490Z [36;1m  echo "Rejected Godot error output in $RUNNER_TEMP/kart-physics.log"[0m
+2026-11-29T21:33:30.5590787Z [36;1m  exit 1[0m
+2026-11-29T21:33:30.5590951Z [36;1mfi[0m
+2026-11-29T21:33:30.5591174Z [36;1mgrep -F '[KartPhysics]' "$RUNNER_TEMP/kart-physics.log"[0m
+2026-11-29T21:33:30.5620252Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:33:30.5620570Z ##[endgroup]
+2026-11-29T21:34:39.7797664Z Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+2026-11-29T21:34:39.7798046Z 
+2026-11-29T21:34:39.7798149Z [EventBus] online - signals registered
+2026-11-29T21:34:39.7798395Z [Settings] no settings.cfg yet, defaults used
+2026-11-29T21:34:39.7798781Z [Perf] platform_detected:Linux
+2026-11-29T21:34:39.7798993Z [Perf] quality_profile:medium
+2026-11-29T21:34:39.7799285Z [Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+2026-11-29T21:34:39.7799693Z [AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+2026-11-29T21:34:39.7800146Z [Audio] manager ready (muted:false)
+2026-11-29T21:34:39.7800457Z [Soundscape] ready
+2026-11-29T21:34:39.7800749Z [Progress] loaded stars:58 streak:0 letters:0
+2026-11-29T21:34:39.7801107Z [Perf] quality_profile:medium
+2026-11-29T21:34:39.7801513Z [Kart] Holographic garage ready: 6 modes, 18 worlds, free steering
+2026-11-29T21:34:39.7802142Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:34:39.7802932Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 31 ms
+2026-11-29T21:34:39.7803490Z [KartPhysics] sonnenhafen side +1: widest 5.00 m, 267 wall contacts, 219 m along the rail
+2026-11-29T21:34:39.7803849Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:34:39.7804303Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:34:39.7804847Z [KartPhysics] sonnenhafen side -1: widest 5.00 m, 265 wall contacts, 227 m along the rail
+2026-11-29T21:34:39.7805192Z [Kart] race_world_ready: zauberwald mode=training
+2026-11-29T21:34:39.7805692Z [KartDetail] zauberwald low {"facade":0,"life":8,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":16,"props":5468},"wear":8} 4 ms
+2026-11-29T21:34:39.7806246Z [KartPhysics] zauberwald side +1: widest 5.00 m, 266 wall contacts, 194 m along the rail
+2026-11-29T21:34:39.7806573Z [Kart] race_world_ready: zauberwald mode=training
+2026-11-29T21:34:39.7807040Z [KartDetail] zauberwald low {"facade":0,"life":8,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":16,"props":5468},"wear":8} 4 ms
+2026-11-29T21:34:39.7807599Z [KartPhysics] zauberwald side -1: widest 5.00 m, 266 wall contacts, 226 m along the rail
+2026-11-29T21:34:39.7807939Z [Kart] race_world_ready: bergwelt mode=training
+2026-11-29T21:34:39.7808410Z [KartDetail] bergwelt low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":7,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:34:39.7809144Z [KartPhysics] bergwelt side +1: widest 5.00 m, 266 wall contacts, 196 m along the rail
+2026-11-29T21:34:39.7809499Z [Kart] race_world_ready: bergwelt mode=training
+2026-11-29T21:34:39.7810284Z [KartDetail] bergwelt low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":7,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:34:39.7810853Z [KartPhysics] bergwelt side -1: widest 5.00 m, 266 wall contacts, 236 m along the rail
+2026-11-29T21:34:39.7811330Z [Kart] race_world_ready: holo_city mode=training
+2026-11-29T21:34:39.7811772Z [KartDetail] holo_city low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15436},"wear":12} 5 ms
+2026-11-29T21:34:39.7812274Z [KartPhysics] holo_city side +1: widest 5.00 m, 266 wall contacts, 196 m along the rail
+2026-11-29T21:34:39.7812772Z [Kart] race_world_ready: holo_city mode=training
+2026-11-29T21:34:39.7813452Z [KartDetail] holo_city low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15436},"wear":12} 5 ms
+2026-11-29T21:34:39.7814490Z [KartPhysics] holo_city side -1: widest 5.00 m, 266 wall contacts, 221 m along the rail
+2026-11-29T21:34:39.7814919Z [Kart] race_world_ready: crystal_canyon mode=training
+2026-11-29T21:34:39.7815376Z [KartDetail] crystal_canyon low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:34:39.7815986Z [KartPhysics] crystal_canyon side +1: widest 5.00 m, 266 wall contacts, 194 m along the rail
+2026-11-29T21:34:39.7816339Z [Kart] race_world_ready: crystal_canyon mode=training
+2026-11-29T21:34:39.7816777Z [KartDetail] crystal_canyon low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:34:39.7817295Z [KartPhysics] crystal_canyon side -1: widest 5.00 m, 266 wall contacts, 226 m along the rail
+2026-11-29T21:34:39.7817691Z [Kart] race_world_ready: jungle_temple mode=training
+2026-11-29T21:34:39.7818157Z [KartDetail] jungle_temple low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:34:39.7819541Z [KartPhysics] jungle_temple side +1: widest 5.00 m, 266 wall contacts, 194 m along the rail
+2026-11-29T21:34:39.7819906Z [Kart] race_world_ready: jungle_temple mode=training
+2026-11-29T21:34:39.7820370Z [KartDetail] jungle_temple low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:34:39.7820902Z [KartPhysics] jungle_temple side -1: widest 5.00 m, 266 wall contacts, 229 m along the rail
+2026-11-29T21:34:39.7821253Z [Kart] race_world_ready: candy_cloud mode=training
+2026-11-29T21:34:39.7821735Z [KartDetail] candy_cloud low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 5 ms
+2026-11-29T21:34:39.7822385Z [KartPhysics] candy_cloud side +1: widest 5.00 m, 266 wall contacts, 193 m along the rail
+2026-11-29T21:34:39.7822858Z [Kart] race_world_ready: candy_cloud mode=training
+2026-11-29T21:34:39.7823335Z [KartDetail] candy_cloud low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 5 ms
+2026-11-29T21:34:39.7824217Z [KartPhysics] candy_cloud side -1: widest 5.00 m, 266 wall contacts, 230 m along the rail
+2026-11-29T21:34:39.7824789Z [Kart] race_world_ready: volcano_night mode=training
+2026-11-29T21:34:39.7825549Z [KartDetail] volcano_night low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":18,"props":15436},"wear":9} 5 ms
+2026-11-29T21:34:39.7826367Z [KartPhysics] volcano_night side +1: widest 5.00 m, 266 wall contacts, 194 m along the rail
+2026-11-29T21:34:39.7826818Z [Kart] race_world_ready: volcano_night mode=training
+2026-11-29T21:34:39.7827449Z [KartDetail] volcano_night low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":18,"props":15436},"wear":9} 5 ms
+2026-11-29T21:34:39.7828075Z [KartPhysics] volcano_night side -1: widest 5.00 m, 266 wall contacts, 229 m along the rail
+2026-11-29T21:34:39.7828418Z [Kart] race_world_ready: winter_sprint mode=training
+2026-11-29T21:34:39.7829220Z [KartDetail] winter_sprint low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":18,"props":15436},"wear":9} 5 ms
+2026-11-29T21:34:39.7829878Z [KartPhysics] winter_sprint side +1: widest 5.00 m, 266 wall contacts, 194 m along the rail
+2026-11-29T21:34:39.7830231Z [Kart] race_world_ready: winter_sprint mode=training
+2026-11-29T21:34:39.7830674Z [KartDetail] winter_sprint low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":18,"props":15436},"wear":9} 5 ms
+2026-11-29T21:34:39.7831198Z [KartPhysics] winter_sprint side -1: widest 5.00 m, 266 wall contacts, 229 m along the rail
+2026-11-29T21:34:39.7831547Z [Kart] race_world_ready: galaxy_ringway mode=training
+2026-11-29T21:34:39.7831994Z [KartDetail] galaxy_ringway low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 5 ms
+2026-11-29T21:34:39.7832521Z [KartPhysics] galaxy_ringway side +1: widest 5.00 m, 266 wall contacts, 193 m along the rail
+2026-11-29T21:34:39.7832863Z [Kart] race_world_ready: galaxy_ringway mode=training
+2026-11-29T21:34:39.7833304Z [KartDetail] galaxy_ringway low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 5 ms
+2026-11-29T21:34:39.7833824Z [KartPhysics] galaxy_ringway side -1: widest 5.00 m, 266 wall contacts, 231 m along the rail
+2026-11-29T21:34:39.7834162Z [Kart] race_world_ready: desert_drift mode=training
+2026-11-29T21:34:39.7834597Z [KartDetail] desert_drift low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:34:39.7835104Z [KartPhysics] desert_drift side +1: widest 5.00 m, 266 wall contacts, 195 m along the rail
+2026-11-29T21:34:39.7835435Z [Kart] race_world_ready: desert_drift mode=training
+2026-11-29T21:34:39.7835860Z [KartDetail] desert_drift low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:34:39.7836361Z [KartPhysics] desert_drift side -1: widest 5.00 m, 266 wall contacts, 225 m along the rail
+2026-11-29T21:34:39.7836714Z [Kart] race_world_ready: learning_lab mode=training
+2026-11-29T21:34:39.7837164Z [KartDetail] learning_lab low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 5 ms
+2026-11-29T21:34:39.7837685Z [KartPhysics] learning_lab side +1: widest 5.00 m, 255 wall contacts, 195 m along the rail
+2026-11-29T21:34:39.7838027Z [Kart] race_world_ready: learning_lab mode=training
+2026-11-29T21:34:39.7838673Z [KartDetail] learning_lab low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":22,"props":15436},"wear":11} 5 ms
+2026-11-29T21:34:39.7839195Z [KartPhysics] learning_lab side -1: widest 5.00 m, 256 wall contacts, 234 m along the rail
+2026-11-29T21:34:39.7839555Z [Kart] race_world_ready: jungle_emerald_3600 mode=training
+2026-11-29T21:34:39.7840071Z [KartDetail] jungle_emerald_3600 low {"facade":0,"life":16,"light":0,"props":0,"scenery_skips":17,"stage":5,"triangles":{"banner":4,"decal":22,"props":10596},"wear":11} 6 ms
+2026-11-29T21:34:39.7840675Z [KartPhysics] jungle_emerald_3600 side +1: widest 8.10 m, 259 wall contacts, 242 m along the rail
+2026-11-29T21:34:39.7841038Z [Kart] race_world_ready: jungle_emerald_3600 mode=training
+2026-11-29T21:34:39.7841531Z [KartDetail] jungle_emerald_3600 low {"facade":0,"life":16,"light":0,"props":0,"scenery_skips":17,"stage":5,"triangles":{"banner":4,"decal":22,"props":10596},"wear":11} 6 ms
+2026-11-29T21:34:39.7842104Z [KartPhysics] jungle_emerald_3600 side -1: widest 8.10 m, 259 wall contacts, 224 m along the rail
+2026-11-29T21:34:39.7842462Z [Kart] race_world_ready: riesengarten_2400 mode=training
+2026-11-29T21:34:39.7842919Z [KartDetail] riesengarten_2400 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 5 ms
+2026-11-29T21:34:39.7843577Z [KartPhysics] riesengarten_2400 side +1: widest 7.10 m, 261 wall contacts, 208 m along the rail
+2026-11-29T21:34:39.7843956Z [Kart] race_world_ready: riesengarten_2400 mode=training
+2026-11-29T21:34:39.7844499Z [KartDetail] riesengarten_2400 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 5 ms
+2026-11-29T21:34:39.7845036Z [KartPhysics] riesengarten_2400 side -1: widest 7.10 m, 261 wall contacts, 228 m along the rail
+2026-11-29T21:34:39.7845398Z [Kart] race_world_ready: windwerk_3000 mode=training
+2026-11-29T21:34:39.7845832Z [KartDetail] windwerk_3000 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":28,"props":15436},"wear":14} 5 ms
+2026-11-29T21:34:39.7846353Z [KartPhysics] windwerk_3000 side +1: widest 6.60 m, 263 wall contacts, 213 m along the rail
+2026-11-29T21:34:39.7846706Z [Kart] race_world_ready: windwerk_3000 mode=training
+2026-11-29T21:34:39.7847146Z [KartDetail] windwerk_3000 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":28,"props":15436},"wear":14} 5 ms
+2026-11-29T21:34:39.7847662Z [KartPhysics] windwerk_3000 side -1: widest 6.60 m, 262 wall contacts, 217 m along the rail
+2026-11-29T21:34:39.7848016Z [Kart] race_world_ready: vulkanexpress_3100 mode=training
+2026-11-29T21:34:39.7848644Z [KartDetail] vulkanexpress_3100 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 5 ms
+2026-11-29T21:34:39.7849195Z [KartPhysics] vulkanexpress_3100 side +1: widest 7.10 m, 261 wall contacts, 212 m along the rail
+2026-11-29T21:34:39.7849561Z [Kart] race_world_ready: vulkanexpress_3100 mode=training
+2026-11-29T21:34:39.7850019Z [KartDetail] vulkanexpress_3100 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 5 ms
+2026-11-29T21:34:39.7850566Z [KartPhysics] vulkanexpress_3100 side -1: widest 7.10 m, 261 wall contacts, 226 m along the rail
+2026-11-29T21:34:39.7850932Z [Kart] race_world_ready: wolkensturm_3300 mode=training
+2026-11-29T21:34:39.7851385Z [KartDetail] wolkensturm_3300 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15436},"wear":12} 5 ms
+2026-11-29T21:34:39.7851915Z [KartPhysics] wolkensturm_3300 side +1: widest 7.10 m, 261 wall contacts, 212 m along the rail
+2026-11-29T21:34:39.7852267Z [Kart] race_world_ready: wolkensturm_3300 mode=training
+2026-11-29T21:34:39.7852705Z [KartDetail] wolkensturm_3300 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15436},"wear":12} 5 ms
+2026-11-29T21:34:39.7853236Z [KartPhysics] wolkensturm_3300 side -1: widest 7.10 m, 261 wall contacts, 225 m along the rail
+2026-11-29T21:34:39.7853585Z [Kart] race_world_ready: kristallflut_2800 mode=training
+2026-11-29T21:34:39.7854038Z [KartDetail] kristallflut_2800 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 5 ms
+2026-11-29T21:34:39.7854571Z [KartPhysics] kristallflut_2800 side +1: widest 7.10 m, 249 wall contacts, 229 m along the rail
+2026-11-29T21:34:39.7854928Z [Kart] race_world_ready: kristallflut_2800 mode=training
+2026-11-29T21:34:39.7855367Z [KartDetail] kristallflut_2800 low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":26,"props":15436},"wear":13} 5 ms
+2026-11-29T21:34:39.7855896Z [KartPhysics] kristallflut_2800 side -1: widest 7.10 m, 249 wall contacts, 212 m along the rail
+2026-11-29T21:34:39.7856247Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:34:39.7856691Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:34:39.7857131Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:34:39.7857677Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:34:39.7858133Z [Kart] race_world_ready: sonnenhafen mode=time_trial
+2026-11-29T21:34:39.7858881Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:34:39.7859315Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:34:39.7859740Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:34:39.7860176Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:34:39.7860594Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:34:39.7861785Z [KartBoost] input→accepted 485 µs, accepted→physics 3373 µs, speed +1.333 m/s (normal +0.667), VFX/audio active
+2026-11-29T21:34:39.7862217Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:34:39.7862695Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:34:39.7863150Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:34:39.7863581Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:34:39.7864014Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:34:39.7864431Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:34:39.7864855Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:34:39.7865274Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:34:39.7865702Z [Kart] race_world_ready: bergwelt mode=training
+2026-11-29T21:34:39.7866169Z [KartDetail] bergwelt low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":7,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:34:39.7866647Z [Kart] race_world_ready: bergwelt mode=race
+2026-11-29T21:34:39.7867116Z [KartDetail] bergwelt low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":7,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:34:39.7867579Z [Kart] race_world_ready: bergwelt mode=training
+2026-11-29T21:34:39.7868024Z [KartDetail] bergwelt low {"facade":0,"life":24,"light":0,"props":0,"scenery_skips":7,"stage":5,"triangles":{"banner":4,"decal":20,"props":15436},"wear":10} 5 ms
+2026-11-29T21:34:39.7868682Z [KartSplit] PASS: Wolkenweg raised 2.20 m while main lane stayed at 0.00 m
+2026-11-29T21:34:39.7869019Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T21:34:39.7869469Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T21:34:39.7870005Z [KartPhysics] teardown tracked=12 scene_released=true audio_released=true elapsed_ms=72
+2026-11-29T21:34:39.7870947Z [KartPhysics] PASS: rail walls on every course at full turbo, sliding contact, blue/orange/purple drift tiers, wrong-way warning, reverse line and jump-ahead give no lap, GAS/BREMSE pedals with reverse, on-screen pad, forward-facing boost chevrons, and a physical Wolkenweg split route
+2026-11-29T21:34:39.7871881Z [KartPhysics] sonnenhafen side +1: widest 5.00 m, 267 wall contacts, 219 m along the rail
+2026-11-29T21:34:39.7872299Z [KartPhysics] sonnenhafen side -1: widest 5.00 m, 265 wall contacts, 227 m along the rail
+2026-11-29T21:34:39.7872702Z [KartPhysics] zauberwald side +1: widest 5.00 m, 266 wall contacts, 194 m along the rail
+2026-11-29T21:34:39.7873097Z [KartPhysics] zauberwald side -1: widest 5.00 m, 266 wall contacts, 226 m along the rail
+2026-11-29T21:34:39.7873621Z [KartPhysics] bergwelt side +1: widest 5.00 m, 266 wall contacts, 196 m along the rail
+2026-11-29T21:34:39.7874027Z [KartPhysics] bergwelt side -1: widest 5.00 m, 266 wall contacts, 236 m along the rail
+2026-11-29T21:34:39.7874512Z [KartPhysics] holo_city side +1: widest 5.00 m, 266 wall contacts, 196 m along the rail
+2026-11-29T21:34:39.7874903Z [KartPhysics] holo_city side -1: widest 5.00 m, 266 wall contacts, 221 m along the rail
+2026-11-29T21:34:39.7875311Z [KartPhysics] crystal_canyon side +1: widest 5.00 m, 266 wall contacts, 194 m along the rail
+2026-11-29T21:34:39.7875727Z [KartPhysics] crystal_canyon side -1: widest 5.00 m, 266 wall contacts, 226 m along the rail
+2026-11-29T21:34:39.7876148Z [KartPhysics] jungle_temple side +1: widest 5.00 m, 266 wall contacts, 194 m along the rail
+2026-11-29T21:34:39.7876569Z [KartPhysics] jungle_temple side -1: widest 5.00 m, 266 wall contacts, 229 m along the rail
+2026-11-29T21:34:39.7876983Z [KartPhysics] candy_cloud side +1: widest 5.00 m, 266 wall contacts, 193 m along the rail
+2026-11-29T21:34:39.7877391Z [KartPhysics] candy_cloud side -1: widest 5.00 m, 266 wall contacts, 230 m along the rail
+2026-11-29T21:34:39.7877797Z [KartPhysics] volcano_night side +1: widest 5.00 m, 266 wall contacts, 194 m along the rail
+2026-11-29T21:34:39.7878209Z [KartPhysics] volcano_night side -1: widest 5.00 m, 266 wall contacts, 229 m along the rail
+2026-11-29T21:34:39.7878752Z [KartPhysics] winter_sprint side +1: widest 5.00 m, 266 wall contacts, 194 m along the rail
+2026-11-29T21:34:39.7879158Z [KartPhysics] winter_sprint side -1: widest 5.00 m, 266 wall contacts, 229 m along the rail
+2026-11-29T21:34:39.7879579Z [KartPhysics] galaxy_ringway side +1: widest 5.00 m, 266 wall contacts, 193 m along the rail
+2026-11-29T21:34:39.7880000Z [KartPhysics] galaxy_ringway side -1: widest 5.00 m, 266 wall contacts, 231 m along the rail
+2026-11-29T21:34:39.7880416Z [KartPhysics] desert_drift side +1: widest 5.00 m, 266 wall contacts, 195 m along the rail
+2026-11-29T21:34:39.7880825Z [KartPhysics] desert_drift side -1: widest 5.00 m, 266 wall contacts, 225 m along the rail
+2026-11-29T21:34:39.7881232Z [KartPhysics] learning_lab side +1: widest 5.00 m, 255 wall contacts, 195 m along the rail
+2026-11-29T21:34:39.7881634Z [KartPhysics] learning_lab side -1: widest 5.00 m, 256 wall contacts, 234 m along the rail
+2026-11-29T21:34:39.7882058Z [KartPhysics] jungle_emerald_3600 side +1: widest 8.10 m, 259 wall contacts, 242 m along the rail
+2026-11-29T21:34:39.7882500Z [KartPhysics] jungle_emerald_3600 side -1: widest 8.10 m, 259 wall contacts, 224 m along the rail
+2026-11-29T21:34:39.7882949Z [KartPhysics] riesengarten_2400 side +1: widest 7.10 m, 261 wall contacts, 208 m along the rail
+2026-11-29T21:34:39.7883383Z [KartPhysics] riesengarten_2400 side -1: widest 7.10 m, 261 wall contacts, 228 m along the rail
+2026-11-29T21:34:39.7883803Z [KartPhysics] windwerk_3000 side +1: widest 6.60 m, 263 wall contacts, 213 m along the rail
+2026-11-29T21:34:39.7884215Z [KartPhysics] windwerk_3000 side -1: widest 6.60 m, 262 wall contacts, 217 m along the rail
+2026-11-29T21:34:39.7884655Z [KartPhysics] vulkanexpress_3100 side +1: widest 7.10 m, 261 wall contacts, 212 m along the rail
+2026-11-29T21:34:39.7885092Z [KartPhysics] vulkanexpress_3100 side -1: widest 7.10 m, 261 wall contacts, 226 m along the rail
+2026-11-29T21:34:39.7885520Z [KartPhysics] wolkensturm_3300 side +1: widest 7.10 m, 261 wall contacts, 212 m along the rail
+2026-11-29T21:34:39.7885952Z [KartPhysics] wolkensturm_3300 side -1: widest 7.10 m, 261 wall contacts, 225 m along the rail
+2026-11-29T21:34:39.7886376Z [KartPhysics] kristallflut_2800 side +1: widest 7.10 m, 249 wall contacts, 229 m along the rail
+2026-11-29T21:34:39.7886803Z [KartPhysics] kristallflut_2800 side -1: widest 7.10 m, 249 wall contacts, 212 m along the rail
+2026-11-29T21:34:39.7887230Z [KartPhysics] teardown tracked=12 scene_released=true audio_released=true elapsed_ms=72
+2026-11-29T21:34:39.7888238Z [KartPhysics] PASS: rail walls on every course at full turbo, sliding contact, blue/orange/purple drift tiers, wrong-way warning, reverse line and jump-ahead give no lap, GAS/BREMSE pedals with reverse, on-screen pad, forward-facing boost chevrons, and a physical Wolkenweg split route
+2026-11-29T21:34:39.7959039Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T21:34:39.7959291Z with:
+2026-11-29T21:34:39.7959473Z   name: kart-rival-feedback-46312257651
+2026-11-29T21:34:39.7960170Z   path: /home/runner/work/_temp/import.log
+/home/runner/work/_temp/rival-feedback.log
+/home/runner/work/_temp/rival-shots.log
+/home/runner/work/_temp/kart-modes.log
+/home/runner/work/_temp/kart-physics.log
+exports/rival-feedback/*.png
+
+2026-11-29T21:34:39.7960848Z   if-no-files-found: warn
+2026-11-29T21:34:39.7961045Z   retention-days: 14
+2026-11-29T21:34:39.7961226Z   compression-level: 6
+2026-11-29T21:34:39.7961404Z   overwrite: false
+2026-11-29T21:34:39.7961582Z   include-hidden-files: false
+2026-11-29T21:34:39.7961775Z ##[endgroup]
+2026-11-29T21:34:39.9377407Z (node:3392) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T21:34:39.9378082Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T21:34:39.9421073Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-29T21:34:39.9423716Z The least common ancestor is /home/runner/work. This will be the root directory of the artifact
+2026-11-29T21:34:39.9424379Z With the provided path, there will be 9 files uploaded
+2026-11-29T21:34:39.9427718Z Artifact name is valid!
+2026-11-29T21:34:39.9428084Z Root directory input is valid!
+2026-11-29T21:34:40.3563391Z Beginning upload of artifact content to blob storage
+2026-11-29T21:34:40.4979710Z (node:3392) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T21:34:41.3783252Z Uploaded bytes 4361949
+2026-11-29T21:34:41.4562471Z Finished uploading artifact content to blob storage!
+2026-11-29T21:34:41.4563000Z SHA256 digest of uploaded artifact zip is 7daef289ac69aae73703d3949d6a69f99d036316192018ce8e47880af70aa029
+2026-11-29T21:34:41.4564580Z Finalizing artifact upload
+2026-11-29T21:34:41.8149044Z Artifact kart-rival-feedback-46312257651.zip successfully finalized. Artifact ID 15329759490
+2026-11-29T21:34:41.8149966Z Artifact kart-rival-feedback-46312257651 has been successfully uploaded! Final size is 4361949 bytes. Artifact ID is 15329759490
+2026-11-29T21:34:41.8155133Z Artifact download URL: https://github.com/Ullmann27/lumo-godot/actions/runs/46312257651/artifacts/15329759490
+2026-11-29T21:34:41.8362167Z Post job cleanup.
+2026-11-29T21:34:41.9031452Z [command]/usr/bin/git version
+2026-11-29T21:34:41.9064691Z git version 2.56.1
+2026-11-29T21:34:41.9094710Z Temporarily overriding HOME='/home/runner/work/_temp/3ac22790-0859-4614-9904-d38af534dbf7' before making global git config changes
+2026-11-29T21:34:41.9095629Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T21:34:41.9098913Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lumo-godot/lumo-godot
+2026-11-29T21:34:41.9130721Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T21:34:41.9159749Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T21:34:41.9402200Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T21:34:41.9422181Z http.https://github.com/.extraheader
+2026-11-29T21:34:41.9430505Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T21:34:41.9479244Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T21:34:41.9727234Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T21:34:41.9756463Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T21:34:42.0117447Z Cleaning up orphan processes
+2026-11-29T21:34:42.0423751Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_FIX_PREPARED; FOLLOWUP_REAL_VIDEO_EXECUTION_PENDING",
+  "source_head": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+  "actual_ci_checkout": "76001704b2912fb27aa6d384599e5e3b9ff65ede",
+  "failed_run": 46312257649,
+  "failed_job": 141501090244,
+  "failed_job_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46312257649/job/141501090244",
+  "before_test_blob": "642cda7e31c66a9435a8d915bb54a1245af9c624",
+  "unchanged_profile_blob": "c09d479e18075f97af3d2af28ec7e63f0356cfc6",
+  "existing_failure": {
+    "function": "_validate_grade",
+    "test_line": 65,
+    "caller_line": 168,
+    "track": "sonnenhafen",
+    "old_assertion": "env.adjustment_saturation >= 1.07",
+    "observed_engine_diagnostic": "SCRIPT ERROR: Assertion failed.",
+    "actual_numeric_environment_saturation_logged": false,
+    "source_profile_saturation": 1.02,
+    "source_profile_scope": "Exact authored Sonnenhafen branch in the unchanged kart_visual_grade.gd, not an independently logged runtime measurement."
+  },
+  "correction": {
+    "assertion": "is_equal_approx(env.adjustment_saturation, float(visual.saturation))",
+    "purpose": "Compare the actual visible-world Environment to the already-read authored track profile.",
+    "product_colour_values_changed": false,
+    "other_test_content_unchanged": true,
+    "workflow_error_gate_changed": false
+  },
+  "validation": {
+    "exact_before_equals_native_head_and_actual_pr_merge_checkout": true,
+    "exact_single_substitution_checked": true,
+    "profile_value_102_verified_in_unchanged_source": true,
+    "python_or_shell_execution": "NOT_RUN: no new runner added or needed",
+    "godot_parser_and_runtime_execution": "PENDING: system executor unavailable; next actual Video QA run must pass",
+    "new_mirror_tests_added": false
+  },
+  "evidence_scope": "Full before/after source snapshots plus unchanged full visual-profile source. Actual failing runtime log is preserved in ../native-import-timeout-followup/ci-72cd/kart-video-visual-grade-job-excerpts.log. No successful followup runtime is claimed."
+}

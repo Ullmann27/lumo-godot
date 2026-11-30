@@ -10,9 +10,18 @@ var results: Array[Dictionary] = []
 var failures: Array[String] = []
 var assertion_count := 0
 var camera: Camera3D
+var evidence_directory: String = "res://evidence/lumo_kart_runtime/karts"
 
 
 func _initialize() -> void:
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--output-dir="):
+			var requested: String = argument.trim_prefix("--output-dir=")
+			if not requested.is_absolute_path() or requested.begins_with("res://"):
+				push_error("[ProductionKart] --output-dir must be an absolute writable filesystem directory")
+				quit(2)
+				return
+			evidence_directory = requested
 	call_deferred("_run")
 
 
@@ -44,7 +53,7 @@ func _distance(kart, metres: float) -> void:
 func _material(kart, fragment: String, wheel: bool = false) -> StandardMaterial3D:
 	for item in kart.production_vehicle.asset_root.find_children("*", "MeshInstance3D", true, false):
 		var mesh := item as MeshInstance3D
-		if not mesh.visible or (wheel and not str(mesh.name).begins_with("Wheel_")):
+		if not mesh.is_visible_in_tree() or (wheel and not str(mesh.name).begins_with("Wheel_")):
 			continue
 		for surface in range(mesh.mesh.get_surface_count()):
 			var source := mesh.mesh.surface_get_material(surface) as StandardMaterial3D
@@ -64,13 +73,21 @@ func _check_variant(variant: String) -> void:
 	_require(is_instance_valid(kart.lumo_animation), "Original Lumo retains his existing player adapter")
 	_require(not is_instance_valid(kart.production_driver), "Original Lumo cannot be replaced by a rival")
 	var production = kart.production_vehicle
-	_require(production.source_paths.size() == 4, "Three mechanical LOD resources and a close shell")
+	_require(production.source_paths.size() == 10, "Three mechanical LODs, authored fallback, matching Meshy exteriors and prepared lights")
 	for level in range(3):
 		var suffix := "" if level == 0 else "_lod%d" % level
 		_require(production.source_paths[level] == PRODUCTION.MODEL_DIRECTORY + "aurora_" + variant + suffix + ".glb", "Exact mechanical source for LOD %d" % level)
-	_require(production.source_paths[3] == PRODUCTION.MESHY_SHELL_DIRECTORY + variant + ".glb", "Exact Meshy source for the close shell")
+	_require(production.source_paths[3] == PRODUCTION.SHELL_DIRECTORY + variant + ".glb", "Exact authored fallback and fit reference")
+	_require(production.source_paths[4] == PRODUCTION.MESHY_SHELL_DIRECTORY + variant + ".glb", "Exact unchanged Meshy source for the close shell")
+	for level: int in [1, 2]:
+		_require(production.source_paths[4 + level] == PRODUCTION.MESHY_LOD_DIRECTORY + variant + "_lod%d.glb" % level,
+			"Exact same-body derived source for LOD %d" % level)
+	_require(production.meshy_lod_meshes.size() == 3, "Complete same-body Meshy family is installed")
 	_require(production.meshy_close_mesh.visible and not production.stock_close_mesh.visible, "Factory close shell is visible without the fallback underneath")
 	_require(production.find_children("*", "AnimationPlayer", true, false).is_empty(), "Demonstration animation cannot run over physics")
+	for level: int in range(3):
+		_require(production.source_paths[7 + level] == PRODUCTION.MESHY_FEEDBACK.DIRECTORY + "%s_lod%d.res" % [variant, level],
+			"Exact prepared light resource for LOD %d" % level)
 	_require(kart.wheel_pivots.size() == 4 and kart.wheel_rotors.size() == 4, "Four real mechanical assemblies")
 	var anchors: Array[int] = []
 	var rest_bases: Array[Basis] = []
@@ -130,6 +147,7 @@ func _check_variant(variant: String) -> void:
 	kart.set_preview_detail(true)
 	_distance(kart, 60.0)
 	_require(production.lod_level == 0 and not kart.far_detail, "Garage presentation keeps the full-detail model")
+	_check_brake_authority(kart)
 	var paused_basis: Basis = kart.wheel_rotors[0].basis
 	var paused_time: float = kart.animation_time
 	kart.set_driver_runtime_state(false, false, true)
@@ -142,6 +160,40 @@ func _check_variant(variant: String) -> void:
 	results.append({"variant": variant, "lod_paths": production.source_paths.duplicate(), "visible_surfaces": production.visible_surface_count(), "mechanics_pause_lod_passed": true,
 		"original_lumo_steering_sample_hand_error_m": original_lumo_contact})
 	kart.free()
+
+
+func _check_brake_authority(kart) -> void:
+	var production = kart.production_vehicle
+	kart.set_braking(1.0)
+	kart._process(0.016)
+	_require(production.has_visible_brake_feedback(), "The selected imported LOD owns visible working brake geometry")
+	for proxy: MeshInstance3D in kart.brake_lights:
+		_require(not proxy.is_visible_in_tree(), "Working imported rear lenses suppress duplicate near brake boxes")
+	var carriers: Array[MeshInstance3D] = []
+	for binding: Dictionary in production._brake_feedback[production.lod_level]:
+		var carrier: MeshInstance3D = binding.mesh as MeshInstance3D
+		if carrier.is_visible_in_tree() and not carriers.has(carrier):
+			carriers.append(carrier)
+	_require(not carriers.is_empty(), "Brake ownership is backed by actual visible carrier nodes")
+	for carrier: MeshInstance3D in carriers:
+		carrier.hide()
+	kart._process(0.016)
+	_require(not production.has_visible_brake_feedback(), "A hidden imported carrier cannot suppress fallback feedback")
+	for proxy: MeshInstance3D in kart.brake_lights:
+		_require(proxy.is_visible_in_tree(), "Near brake feedback remains visible when imported carriers are unavailable")
+	for carrier: MeshInstance3D in carriers:
+		carrier.show()
+	kart._process(0.016)
+	_require(production.has_visible_brake_feedback(), "Restored imported carriers resume brake ownership")
+	for proxy: MeshInstance3D in kart.brake_lights:
+		_require(not proxy.is_visible_in_tree(), "Restored imported geometry removes duplicate near brake draws")
+	kart.set_braking(0.0)
+	kart._process(0.016)
+	var released: StandardMaterial3D = _material(kart, "RearBrakeLens")
+	_require(released != null and is_equal_approx(released.emission_energy_multiplier, 0.35),
+		"Releasing the brake restores the actual rear lens baseline")
+	kart.set_braking(1.0)
+	kart._process(0.016)
 
 
 func _check_tuning() -> void:
@@ -163,12 +215,16 @@ func _check_tuning() -> void:
 	_require(finish.get_shader_parameter("original_albedo_factor").is_equal_approx(source.albedo_color), "The selected paint preserves the imported albedo factor")
 	_require(_material(edited, "BrushedAluminium", true).albedo_color.is_equal_approx(Color("e8b34c")), "Workshop rim selection reaches the wheel surfaces")
 	edited.production_vehicle.set_lod(1)
-	_require(_material(edited, "InsetCyanLens").emission.is_equal_approx(Color("ff44bb")), "Workshop neon reaches the actual light surfaces")
+	var neon: StandardMaterial3D = _material(edited, "InsetCyanLens")
+	_require(neon != null and neon.emission.is_equal_approx(Color("ff44bb")), "Workshop neon reaches the actual light surfaces")
 	_require(reference.production_vehicle.meshy_close_mesh.get_active_material(0) == stock, "A tuned vehicle cannot mutate shared stock materials")
 	_require(not stock.get_shader_parameter("repaint_enabled") and stock.get_shader_parameter("selected_paint").is_equal_approx(factory_colour), "Tuning a second vehicle leaves the factory finish unchanged")
 	for level in [1, 2]:
 		edited.production_vehicle.set_lod(level)
-		_require(_material(edited, "_paint").albedo_color.is_equal_approx(Color("b3202a")), "Paint survives every distant LOD")
+		var distant_shell: MeshInstance3D = edited.production_vehicle.meshy_lod_meshes[level]
+		_require(distant_shell.is_visible_in_tree(), "The matching derived exterior is actually visible at distance")
+		_require(distant_shell.get_active_material(0) == finish, "The actual distant exterior retains the same vehicle-owned paint and original texture")
+		_require((distant_shell.get_active_material(0) as ShaderMaterial).get_shader_parameter("selected_paint").is_equal_approx(Color("b3202a")), "Paint survives every distant LOD")
 	edited.production_vehicle.set_lod(0)
 	_require(_close_paint(edited) == finish, "Returning to the close shell retains the selected paint")
 	results.append({"tuning_and_shared_material_isolation": true})
@@ -222,6 +278,17 @@ func _run() -> void:
 	PRODUCTION.fallback_only = false
 	_require(not is_instance_valid(previous.production_vehicle), "A missing body falls back to the sculpted in-code model")
 	_require(previous.wheel_rotors.size() == 4, "Fallback vehicle API remains intact")
+	previous.set_preview_detail(true)
+	_distance(previous, 3.0)
+	previous.set_braking(1.0)
+	previous._process(0.016)
+	_require(previous.brake_lights.size() == 2, "Procedural fallback retains both brake feedback anchors")
+	for proxy: MeshInstance3D in previous.brake_lights:
+		_require(proxy.is_visible_in_tree(), "Vehicles without imported lenses retain visible braking feedback")
+	previous.set_braking(0.0)
+	previous._process(0.016)
+	for proxy: MeshInstance3D in previous.brake_lights:
+		_require(not proxy.is_visible_in_tree(), "Procedural brake feedback releases normally")
 	previous.free()
 	# Garage resolves project autoloads after the SceneTree has initialized.
 	var garage = load(GARAGE).new()
@@ -256,9 +323,17 @@ func _run() -> void:
 	results.append({"garage_selection_and_workshop_buttons": true, "paint_preview_without_purchase": true})
 	garage.queue_free()
 	await process_frame
-	var evidence := "res://evidence/lumo_kart_runtime/karts"
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(evidence))
-	var output := FileAccess.open(evidence + "/runtime_contract.json", FileAccess.WRITE)
+	var directory_error: Error = DirAccess.make_dir_recursive_absolute(
+		ProjectSettings.globalize_path(evidence_directory))
+	if directory_error != OK:
+		push_error("[ProductionKart] Cannot create evidence directory: " + evidence_directory)
+		quit(1)
+		return
+	var output := FileAccess.open(evidence_directory.path_join("runtime_contract.json"), FileAccess.WRITE)
+	if output == null:
+		push_error("[ProductionKart] Cannot write runtime evidence: " + evidence_directory)
+		quit(1)
+		return
 	output.store_string(JSON.stringify({"passed": failures.is_empty(), "engine": Engine.get_version_info(),
 		"assertion_count": assertion_count, "failures": failures,
 		"scope": "Actual LumoRaceKart, garage and workshop, imported PackedScenes; no APK or physical-device FPS claim", "checks": results}, "  "))

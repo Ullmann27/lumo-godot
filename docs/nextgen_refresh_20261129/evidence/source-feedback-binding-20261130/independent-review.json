@@ -1,0 +1,901 @@
+{
+  "review_schema": 1,
+  "reviewer": "fleet_export (independent of the implementation owner fleet_runtime)",
+  "review_date_utc": "2026-11-30",
+  "verdict": "No concrete blocker found in the reviewed frozen source-binding fix and its necessary diagnostic integration.",
+  "scope": {
+    "baseline_native_commit": "67ba1b0e516bb685dbbb84350f180715a0213077",
+    "baseline_native_tree": "c024d3dda9eaa544533066826fdef3d4319f159e",
+    "candidate_root": "/tmp/lumo-source-binding-fix-20261130",
+    "reviewer_actions": "Read-only inspection of product files; independently executed standard-library hash, manifest, raw-buffer witness and code-identity checks; this review file is the only new deliverable.",
+    "reviewer_engine_execution": false,
+    "reviewer_remote_mutations": false
+  },
+  "frozen_files": {
+    "scripts/games/kart_meshy_feedback.gd": {
+      "bytes": 35407,
+      "sha256": "efaadadab75ae6b80c9b57325c73ae0b9a92d8f457aa4cb8fe81b5b8d288f2d3",
+      "git_blob": "9b7f87e7aadc5285c883cf59eabff6b35c4b0a25"
+    },
+    "tools/art/build_meshy_feedback.gd": {
+      "bytes": 8499,
+      "sha256": "d1bac9d170cf1552b597c0ec98dac6352182877899f017ff0197cfa489d68ed7",
+      "git_blob": "70c3e17aecda37f275d41654a2eb079f972389d2"
+    },
+    "scripts/tests/kart_meshy_assets_regression.gd": {
+      "bytes": 55939,
+      "sha256": "b172002e1bd3c95cbbc1ecdda8a8b37b78fd04655df53d3f19d0251ec08e2a10",
+      "git_blob": "9dee1dab88714d704b8d063fe738db5c33313971"
+    },
+    "docs/nextgen_refresh_20261129/evidence/mesh-feedback-20261129/probe_feedback_fingerprints.gd.txt": {
+      "bytes": 17989,
+      "sha256": "21a7b346291eb929fc697d7094e371dab76bec649414cdfc699e1fd5a23342c4",
+      "git_blob": "942aba2f583599b353f07bb35676ea1a734c0664"
+    },
+    "docs/nextgen_refresh_20261129/evidence/mesh-feedback-body-binding-20261129/run_meshy_fresh_import_matrix.py": {
+      "bytes": 14224,
+      "sha256": "1929f65c6b2b6c41b3d4fda5d66fa9372f01d1307d707eebcc9191ae66353472",
+      "git_blob": "17519e6f7bed32e85933f3bcf06669862544f7e4"
+    },
+    "gitlab-delta/ci/native/probe_feedback_binding.gd.txt": {
+      "bytes": 26981,
+      "sha256": "d79a4bbaffd0db6b882370d791e5801afde8d72b3d581f1e26c8fbbe64862997",
+      "git_blob": "dba65c84cf8f874feccdbebfbddd3be606595112"
+    },
+    "assets/kart/production/meshy_feedback/manifest.json": {
+      "bytes": 24653,
+      "sha256": "375ffb84b3d0ad7d71de737d9d41c9e69c57ebd2bd874265c718d97a0ab4e284",
+      "git_blob": "5ecce94fb9fc30eed6645f492c05e0768ba2fe0a"
+    }
+  },
+  "code_review": {
+    "exact_unchanged_from_baseline": [
+      "BODY_* constants",
+      "_update_surface_fingerprint",
+      "fingerprint",
+      "_known_body_surface",
+      "body_reference",
+      "body_matches",
+      "_prepared_body_matches",
+      "entire helper suffix beginning with bake_family"
+    ],
+    "generator_diff": "Only source_reference creation, feedback_source_reference metadata and contract.source_binding manifest description are added; no bake geometry changes.",
+    "source_contract": {
+      "kind": "ordered_surface_tbn_angle_u16_v1",
+      "required": "Typed ordered surface list with exact counts, formats and vertex counts; ArrayMesh without blend shapes.",
+      "permitted_exception": "Only the existing known compressed 12-byte vertex layout; reference angle lanes have exact 2-byte-per-vertex length; delta at most one uint16 code, unchanged handedness bit, sentinel 32767 forbidden.",
+      "integrity": "Reconstruct only the referenced angle lanes in a copied buffer and require the original complete ordered source fingerprint. All other headers, XYZ, axes, UV/attribute, index and skin buffer coverage of the original fingerprint remains exact.",
+      "other_formats": "Uncompressed and unknown formats use raw_exact_v1 and receive no angle allowance.",
+      "mutation": "Input meshes and actual raw-fingerprint cache are not overwritten."
+    },
+    "regression_review": {
+      "product_functions_byte_identical_to_executed_fixture": [
+        "_source_contract_case",
+        "_feedback_source_contract"
+      ],
+      "original_tests_preserved": true,
+      "actual_reported_engine_checks": 53,
+      "actual_reported_engine_failures": 0,
+      "observed_cases": [
+        "Real eight-surface Comet with compressed and uncompressed surfaces",
+        "Exact source and permitted one-code changes pass; two-code changes fail",
+        "Changing the source and reference together cannot bypass the old full source digest",
+        "XYZ, TBN axis, UV/attribute, index, AABB and UV-scale changes fail alongside an allowed angle change",
+        "Uncompressed vertex changes and raw_exact-vs-compressed contract confusion fail",
+        "Malformed or missing reference fields, types, angle lengths, counts and formats fail",
+        "Added, removed and reordered actual surfaces fail",
+        "Handedness crossing, wraparound and reserved code 32767 fail",
+        "Actual raw-fingerprint cache remains the unmodified actual source fingerprint"
+      ],
+      "qualification": "These are independently reviewed original runtime executions; the reviewer did not rerun Godot."
+    }
+  },
+  "independent_actual_file_and_manifest_verification": {
+    "status": "PASS",
+    "scope": "Independent binding of actual 42 before/after files and reviewed Godot identity report; no independent engine execution",
+    "resources": 42,
+    "families": 14,
+    "old_manifest_sha256": "9219a5892eb6b5c4e41efe42dff4284de245319616ad318bf5d77f3bc86b30c0",
+    "new_manifest_sha256": "375ffb84b3d0ad7d71de737d9d41c9e69c57ebd2bd874265c718d97a0ab4e284",
+    "report_sha256": "50a28fdb5c3879e872f76761d03825550673634c80b51cc697ff9e934fa4edb6",
+    "log_sha256": "cee8ca91f2c30cc4f915a1c07662cec39dcfa90c1afaa445e232620431ba19de",
+    "refresh_script_sha256": "12c68e8c7bb67fb9fd754658de1536392e36e7d5ea5e276744204004f6f69ab5",
+    "all_file_hashes_and_sizes_match": true,
+    "no_unrelated_manifest_changes": true,
+    "body_contract_unchanged": true,
+    "geometry_identity_checks_in_original_run": 3771,
+    "resource_byte_increase": 452656
+  },
+  "metadata_identity": {
+    "actual_original_runtime_checks": 3771,
+    "failures": 0,
+    "resources": 42,
+    "geometry_regenerated": false,
+    "permitted_metadata_changes": [
+      "feedback_schema",
+      "feedback_source_reference",
+      "feedback_generator_sha256"
+    ],
+    "reviewed_identity_checker": "Checks every raw surface dictionary value, decoded array channel, AABB, material-free status, prepared geometry fingerprint and every pre-existing metadata field except the three allowed changes after cache-ignoring reload.",
+    "preserved": "Light buffers, mounted geometry, frames/transforms, mounts, old complete source and body fingerprints, body references and source GLB provenance remain equal.",
+    "total_bytes_before": 1629266,
+    "total_bytes_after": 2081922,
+    "byte_increase": 452656,
+    "resource_bindings": [
+      {
+        "path": "assets/kart/production/meshy_feedback/blitz_lod0.res",
+        "before": {
+          "bytes": 35201,
+          "sha256": "5bcb8b889ce8eedd7ad552f665c600be7e57c1f8f8f2e0b267dee0e0bb25821f",
+          "git_blob": "0abb81ecb03b783ba1db97caf328a94377f7316a"
+        },
+        "after": {
+          "bytes": 44441,
+          "sha256": "9675df9a133e4240c4c9f338562184b3960214c8db6fb2ed92ea5999afda435d",
+          "git_blob": "1af78a5320307f1322273790c7a3c7d5eec25f14"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/blitz_lod1.res",
+        "before": {
+          "bytes": 31414,
+          "sha256": "6d7fe275ec0b3226866de4d63b280dc9952bedb6f67c81353297fcc117399280",
+          "git_blob": "3430c7d56d6b2b5c3f18fce75a599854934a1aca"
+        },
+        "after": {
+          "bytes": 40392,
+          "sha256": "77fe2818404b4ff761c7ded2fb462807b1c339e0bb1efe971bd5ceef0a48b417",
+          "git_blob": "bfeac56cdaf811e8038a016c32fb953cd80e7f5b"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/blitz_lod2.res",
+        "before": {
+          "bytes": 31003,
+          "sha256": "72c1290332d10679c900a199f55e084ac9844cf61470131a3060111669d7548f",
+          "git_blob": "ec199b3526bee2bf412dab74b0993d1fe3f86cfc"
+        },
+        "after": {
+          "bytes": 40199,
+          "sha256": "f2ab1344238e7e478c86d9155d7d05b150bf61cee90883e77aede02d69a68115",
+          "git_blob": "1664dd6a89b4d6fec50841307788efe6a6dfe4c4"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/boru_rally_lod0.res",
+        "before": {
+          "bytes": 49600,
+          "sha256": "0b2ec31cc2fa6714321e2124cfeb850ecb40cf34f563cf8e6315c7d12c899352",
+          "git_blob": "cef6e708eaea0c0fb0fc64fc62d468069cb7bf56"
+        },
+        "after": {
+          "bytes": 62092,
+          "sha256": "1fb33a4ef7330e2984e68f86c7ea2a38ba908ac43ee49b57c46fa82f438e3bdf",
+          "git_blob": "b3eb96580385ee5fc4d4ec4342a0ddf36de13d42"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/boru_rally_lod1.res",
+        "before": {
+          "bytes": 45224,
+          "sha256": "0288e5edc045c8c76fffb8abab869b74a23f04e5274f2bf134722b1b509474f2",
+          "git_blob": "0cf2ab24e4f281f90e91aae32959cdfc7f7aaa1b"
+        },
+        "after": {
+          "bytes": 57716,
+          "sha256": "74478789b3361c8c1c2cef20dfe9ceffc0db372d7e35e5dd63045d7d4aa182d8",
+          "git_blob": "4eb62d60b5f1c120d0be5c577050a11017329724"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/boru_rally_lod2.res",
+        "before": {
+          "bytes": 44845,
+          "sha256": "596286d1b80ab8b2d96cd441363ce988e899a2b28738edf31ecbad0c4ae47807",
+          "git_blob": "76f00d8c8928d1640b8b71fcab82056227307b6f"
+        },
+        "after": {
+          "bytes": 57308,
+          "sha256": "261c817cc647bfe96ef526354f8295be04ebc2fc01e01fe8aac6de4ce107661e",
+          "git_blob": "78de42c81775c2cc4ac16d424fe4c697d06f80be"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/comet_lod0.res",
+        "before": {
+          "bytes": 41105,
+          "sha256": "b6520c027bfa0283748fe5c26d9922631c2a6e4718f9d924941ac6e452ceddfe",
+          "git_blob": "1290929cb6c99af7c0f5e1020e29b0cedb55fd41"
+        },
+        "after": {
+          "bytes": 50962,
+          "sha256": "50063e8c7458e892e669212fee6acdb2ee5bfc994d724b9d736f7431b3be4bbd",
+          "git_blob": "5dcc3a576ad2490c5fbec41d4c83eb3fec3317dc"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/comet_lod1.res",
+        "before": {
+          "bytes": 38199,
+          "sha256": "4e32b5eff2519069f71a9273054eef8ae85649759c03b7ed96a0f57cc702cf6b",
+          "git_blob": "703e5a6ff7ac7a8a153bbe164d92fc508d9cb428"
+        },
+        "after": {
+          "bytes": 48018,
+          "sha256": "5320cae3df19c1d45842a36f1928218c25b542c0f6e32401ad2eebe1e06183a3",
+          "git_blob": "7b627f644e836f5aa23cd31541bcaa9541959a00"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/comet_lod2.res",
+        "before": {
+          "bytes": 34170,
+          "sha256": "dafe29571b22c8d87635b0933d13705194a80c5e8e8792a295698ed1bc3bb7c7",
+          "git_blob": "9f7fd479c58ab4225441541c846cd2f56f6a8ef6"
+        },
+        "after": {
+          "bytes": 44077,
+          "sha256": "78241b8bc03d91e93f7f0b3e44494f3b50d79732e2de7e4328994cad8f6a2196",
+          "git_blob": "bba9864f5ebc5d27b3fa88f4919ffda4e27faeb6"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/gecko_velo_lod0.res",
+        "before": {
+          "bytes": 6788,
+          "sha256": "f8a2dc354de9988d6e50a5638d82d908154c3ec1f6f15a6e94d991265304ecc4",
+          "git_blob": "438af6645a79cefcbfbd12190f199637b51cf3fc"
+        },
+        "after": {
+          "bytes": 18415,
+          "sha256": "14290472737c080c6953c12632f6359b2447f74313dfe6442a6a9459ae9e8f63",
+          "git_blob": "c18dff30bef29950bdd19f7a8ea29efdde69da44"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/gecko_velo_lod1.res",
+        "before": {
+          "bytes": 33135,
+          "sha256": "7269ab0acc9607631e31f2567c837f71a390000dd13bf5db1764b213ac1a9ada",
+          "git_blob": "23ecc575fae7daf07317c822e36c5bf69ccdf8ec"
+        },
+        "after": {
+          "bytes": 43536,
+          "sha256": "0ecb20980e3fcca253500b01505bf44c8c512dd556f21d7611c5aafb7dcd4c06",
+          "git_blob": "0a6441b40987c6dc8950f90bb1aa5d622cafebea"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/gecko_velo_lod2.res",
+        "before": {
+          "bytes": 32511,
+          "sha256": "7bec6b6061cd5d29e116f55e45991ece0fb268b98170f6a0f11ff09ad0aad125",
+          "git_blob": "4bafdc9d3eb5ca305c6975a3c2c59cb513278be6"
+        },
+        "after": {
+          "bytes": 43181,
+          "sha256": "fa8f5f509779bac18f31558728a473a2ce853c1f9a3cab78f4efe7f8ce9badb2",
+          "git_blob": "fa5f98b821efa81046a3e2ab352810b1b9f7f43c"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/glider_lod0.res",
+        "before": {
+          "bytes": 32210,
+          "sha256": "3b178438cecb953660434ba619b50568bd8e8e98c18a4f71f5d87921008288c5",
+          "git_blob": "0e0cff0c27d73912c3e6a8f62c64e27d17e9015f"
+        },
+        "after": {
+          "bytes": 40656,
+          "sha256": "1bf198bd1f8775308ed020d574477dbc695d84134d3a2076df3347f0e44d6891",
+          "git_blob": "6aeaa6a1f935f174fe506a9cf3a637a0bb226a21"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/glider_lod1.res",
+        "before": {
+          "bytes": 29083,
+          "sha256": "8fe1a274c3f1a1fb45134b696b69652e4eab41daf9922197018aab6c43f2ea5a",
+          "git_blob": "1473cd147a7cc61df0af17c0721a593361485a93"
+        },
+        "after": {
+          "bytes": 36666,
+          "sha256": "8770633eaa2c6742b0ad93039d58025e2ed9b3071a35bbfe5528debe727fccb1",
+          "git_blob": "fe7320834ff66b35794a79cce3ff4c7683e87c9d"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/glider_lod2.res",
+        "before": {
+          "bytes": 24700,
+          "sha256": "ca33d4e90730140f7f56759bd5cc1285aa0bb30cc4281503034269837046ff40",
+          "git_blob": "8f4106bd5b61f36ecf9ec6838ad19f6b62286bd1"
+        },
+        "after": {
+          "bytes": 32562,
+          "sha256": "6045b6a78682b89cdaa7484327c7224904db1c4dadc88eff94c85d9fc2c4cd07",
+          "git_blob": "e056ce46c6d6cad6ff224a99c81bfdd5f221665e"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/iva_aurora_lod0.res",
+        "before": {
+          "bytes": 36949,
+          "sha256": "53f6bd0bcdd0443910510eb9467ee63ee81a12160c76ea26f3e26bd98651cf78",
+          "git_blob": "2f7f1a5150d3ba8ae2bcc376c3335802782a9dcf"
+        },
+        "after": {
+          "bytes": 45253,
+          "sha256": "2db8ede6af826db9e4c9f980c603b2386912a5ee319ca3cb153e3b427e34b3d1",
+          "git_blob": "2ecab09f0e9895b0b4831744ce91e1204ae006cd"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/iva_aurora_lod1.res",
+        "before": {
+          "bytes": 32353,
+          "sha256": "ee7b50967a359187a0c24ca63c4329fbf8eb3c82e2a844cbaf1357ad7d15b64c",
+          "git_blob": "bb374d9a4ddb29283b3c81b613b4a7f53038c1f7"
+        },
+        "after": {
+          "bytes": 40917,
+          "sha256": "753fb9cf4b2896d9deeea113144cbfc1427185b1f2a4292704382106a889a804",
+          "git_blob": "aa1a6167614cb91106af8e468295ff8a793598e5"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/iva_aurora_lod2.res",
+        "before": {
+          "bytes": 31959,
+          "sha256": "3a936cf8a83af806e87f92638423a8aa8e92922618ef2e5237ccfd235bd53134",
+          "git_blob": "519a99037bc877bbf8c0375c6aa023a127901a97"
+        },
+        "after": {
+          "bytes": 40716,
+          "sha256": "061bc8cc356345c96d08dce7704d52dd3dc15e6d68ff7aa28ab600d319b2e532",
+          "git_blob": "8f9931c937700878d4d1ddb6fa0f63f17ea355c7"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/koloss_lod0.res",
+        "before": {
+          "bytes": 37868,
+          "sha256": "db33f46468f12e41c732844473c081e351cdfe95af897de136090cdf47b98be2",
+          "git_blob": "b6b7befa04b1af9830cf8c1d13535c5882fb8569"
+        },
+        "after": {
+          "bytes": 56003,
+          "sha256": "8d0d464b741035e4a446e32fa8870e2a22cf59db14a45d514b2ec69ad7eddabe",
+          "git_blob": "70dacd288c547b28692d6db1d1d80d71be36436c"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/koloss_lod1.res",
+        "before": {
+          "bytes": 33706,
+          "sha256": "8c3ae05123ee88a7ab9f8a2f522ab67ca43b686d94c7c1809d22bd6be3904504",
+          "git_blob": "d5c8c935ce99860177d6fe02566ebd18bc9b1b43"
+        },
+        "after": {
+          "bytes": 52306,
+          "sha256": "d2878a1e37d20f0553d10ffb25fac98283ea9d426e0922bb5b38fb5a69beb5fb",
+          "git_blob": "6b9aec51f710775430d717e8963d4168af67cd18"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/koloss_lod2.res",
+        "before": {
+          "bytes": 33039,
+          "sha256": "8ff59d6b94ebadfc1246933e8f3f26fd854c6cf19ed097bb282eb0f713146854",
+          "git_blob": "09033a014e24f6debf651f6b3f3e76ded651343b"
+        },
+        "after": {
+          "bytes": 50425,
+          "sha256": "436aa88557beb935d6e34977d6bee03a6eef2687b9a7095656c475c29c2f5a0b",
+          "git_blob": "cb122cad6bdd6df859877d8b7eece69fc09a6d6a"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/nala_comet_lod0.res",
+        "before": {
+          "bytes": 45210,
+          "sha256": "86fe5587977f42f39e8fb2ec5a01d95fbecdf2f22c9dc7f5e1a61891920aac96",
+          "git_blob": "43046d0aa57cc8d8e4239561a8ff2f6d318446e9"
+        },
+        "after": {
+          "bytes": 56806,
+          "sha256": "a9d877e56690a4f1b17664913122e393e3f40a38f812add9feb2bca806cbdf48",
+          "git_blob": "c4178cd62404f060cc1ec48fe7ae30b183f7ace4"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/nala_comet_lod1.res",
+        "before": {
+          "bytes": 41874,
+          "sha256": "c8992301f9336b37ad92f703d5e0cf57472f01e1b7ab0438aab6ef90ef12c4c6",
+          "git_blob": "dd57c6b7e969a36a1276a6ca604baabbc334d484"
+        },
+        "after": {
+          "bytes": 53134,
+          "sha256": "fa6b68230ea371522c44df42aed09b1b6ae6436c50e22f52a9bda5d41d40adf7",
+          "git_blob": "b776393948b1001ef5cd40da9fb1855d444b3eac"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/nala_comet_lod2.res",
+        "before": {
+          "bytes": 41535,
+          "sha256": "f0dbe2366f9944d58e7877466f6748ffdbc1afe37e9e249955a7be976dfedc96",
+          "git_blob": "e96a08c3863ccb1e942efb1db3c505f506a550c8"
+        },
+        "after": {
+          "bytes": 52189,
+          "sha256": "13fbabc1131fdef8ff261d9fe84db20a1b0df7e31244d6579d95d3f8a1e68111",
+          "git_blob": "4ba9fc06c675bdc0ea7fa89ac0f91416a19fd301"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/noa_tide_lod0.res",
+        "before": {
+          "bytes": 37994,
+          "sha256": "6f32bae20d2a2a1991b9cb9245296e1f1e67a318e982e00809950aa909237b03",
+          "git_blob": "81fc50dc6f22c6fee6140ac62fba814ee9454440"
+        },
+        "after": {
+          "bytes": 47946,
+          "sha256": "cc75bb0aa57c19eeac861c60c0bbf354c77322b3f7008887fd557c352c58c3bf",
+          "git_blob": "c95c1b2164858e324d7896055d4f650f1cd96a9e"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/noa_tide_lod1.res",
+        "before": {
+          "bytes": 35260,
+          "sha256": "d9736142f1d29b8fb810095b81eb413f9409d14b9731aafae83fb273429284a8",
+          "git_blob": "dbc6160d276164bb80291bc2db042f26ae37fddc"
+        },
+        "after": {
+          "bytes": 46091,
+          "sha256": "01b2db8f5e44da97bdebdf911b3006acc2620ff87579b2567483f81d9ea84560",
+          "git_blob": "6d1e562e038540b6e46a6a9d9801df2d40b4d95a"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/noa_tide_lod2.res",
+        "before": {
+          "bytes": 34647,
+          "sha256": "c3beda17372dd9a3de64975c7d43fffd2e2f4cf8f72593007638ac9a1bc342e2",
+          "git_blob": "19d34237c5084818dca693fc34b00b99b4bba80d"
+        },
+        "after": {
+          "bytes": 44711,
+          "sha256": "62444d9fe436b163360f5c8d32e19388f88a23da062b5d5ce5717d0b02387456",
+          "git_blob": "503d5f2e8255e659dbae891f20f55d378d7faa11"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/phantom_lod0.res",
+        "before": {
+          "bytes": 84395,
+          "sha256": "32bc2a8c19ecefc37e6ccf736c3028ef6a21a9db6871e30b248bccfb5f9429cc",
+          "git_blob": "810bfbb060137ab89cd6e3f8925eda07dbfe7537"
+        },
+        "after": {
+          "bytes": 94285,
+          "sha256": "0f524fa0895065050bd77cc4342d9c64ed26ef7a13e3806607135e3db223d24b",
+          "git_blob": "8f927ce9442614da953d7a39df6595a98a199eaa"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/phantom_lod1.res",
+        "before": {
+          "bytes": 76568,
+          "sha256": "8cc2cb54f9bdc31c822ea509487d3d386a97dea5d5fe5c8123abe06baaed9a94",
+          "git_blob": "92f0450e686fc93cfe0c831e53ed1b9fe0c59c07"
+        },
+        "after": {
+          "bytes": 86389,
+          "sha256": "1e8beecdd2eb43e5e7089a85733dcf32c995846ef1f770d62f3ed257c504bd53",
+          "git_blob": "5962ba3c9ed4f301377e552f5e9027da3d1d8f08"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/phantom_lod2.res",
+        "before": {
+          "bytes": 70206,
+          "sha256": "600747fcb226be9db38bdcfadd7298d9c1c60f8c6482f31e9d8f5ebab104d483",
+          "git_blob": "03882c141e8dc9cf50861cd4a98ed243f2cedddb"
+        },
+        "after": {
+          "bytes": 80214,
+          "sha256": "c8106c0436279f8fc6622728ef8fabc349cd34a7f3ec06611c0c743af5bd012d",
+          "git_blob": "0f02bae1e72aff65e734da2f68614dc2355fa262"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/stella_lod0.res",
+        "before": {
+          "bytes": 41959,
+          "sha256": "d62b41b3d03d4d4c85b913e3d2178b99534728e98d8649eceae604a41808adc4",
+          "git_blob": "11e5104fa40779a6962d95bd9ddf93aefd46d18e"
+        },
+        "after": {
+          "bytes": 51923,
+          "sha256": "665e6c1fd24f41027e771d492b9f1f23294d66d99dc1f6375f1b4866022f8b6a",
+          "git_blob": "7eba3baa67d9df12c9963d6f2bb28b587918c33e"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/stella_lod1.res",
+        "before": {
+          "bytes": 38714,
+          "sha256": "f212f4f18ee46f8724b82c7538865b01a94ccbf6be28f1147d85e8204534e03f",
+          "git_blob": "1d86d63bf2ca7fc05ddf7d2d0e9bad8d9472fe61"
+        },
+        "after": {
+          "bytes": 48621,
+          "sha256": "93bb7ce6b2d29d0da587f8452f381fdfb74f0b27b0c2ad05aead3510baf478fc",
+          "git_blob": "d8265e1a3d740dae59be7f0279adfc84b297f286"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/stella_lod2.res",
+        "before": {
+          "bytes": 33703,
+          "sha256": "658af981051cefa43504703b2eeb8d138934a5d41889554a2a897dd335fd3d06",
+          "git_blob": "eb777df55316fefbcec220463d61ca5172bf6229"
+        },
+        "after": {
+          "bytes": 43637,
+          "sha256": "8b2a57697e815f132c9808306ad8cb1f34f061a48d588aaa927491f0c043aed9",
+          "git_blob": "7a201455664dddd067436983f6536cfb4d6f8439"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/terra_lod0.res",
+        "before": {
+          "bytes": 7983,
+          "sha256": "0e488536ea702dfcd021b7870f344d690d9e6f7c848b328efade55feddac6143",
+          "git_blob": "9a91990581dea5adaae813617ad11df9cf3018c5"
+        },
+        "after": {
+          "bytes": 21528,
+          "sha256": "3aff5a2adff2a0a5590b0c89bffb6fc152f21f509ea21f7846bb2c6ddb235090",
+          "git_blob": "e8e12e4910846f449c673ecd1fa576d37ddd8dce"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/terra_lod1.res",
+        "before": {
+          "bytes": 34248,
+          "sha256": "dd434b421224d07eee9f10f284d47737dec49fffdf2e848d3785ea000ca77e5e",
+          "git_blob": "78675af2f178a0aa98fc8819431ae2d6618f9a1b"
+        },
+        "after": {
+          "bytes": 47365,
+          "sha256": "2363165524cc4dd9821f8037b625398ecf92d4e1ac1ba2ae59c5f2fc1a6fe6c9",
+          "git_blob": "52da99704329015c54a294c5988046d5f6190779"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/terra_lod2.res",
+        "before": {
+          "bytes": 33425,
+          "sha256": "221daf94e9f5e981a79dac349adce00720c95c76963d61932d417798816123d5",
+          "git_blob": "af92a3a5b6e2f3ed5295b7ea963cc46c0f27c250"
+        },
+        "after": {
+          "bytes": 46419,
+          "sha256": "893c7e31f9c8d802b4e4611f06d35a13cd76a5b595d6d54769fa0a5df2337c60",
+          "git_blob": "a106cf35cd72a70379e7799f09e896e657d5d617"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/turbo_lod0.res",
+        "before": {
+          "bytes": 57321,
+          "sha256": "bc4ecd34419abcc4fa0346e73c3138d28d4683b6fcb8da589714770178e8fe11",
+          "git_blob": "94d7c9c1ee5b2aa089493d3e31a8f5c03869b0c3"
+        },
+        "after": {
+          "bytes": 67673,
+          "sha256": "dd5326e5ef6aa0cad6e5e43a45b22b97e90804494f9da846f45a6848af4f83dc",
+          "git_blob": "b6caf9ad96ccfcd862bed008d228aebc42c7b5a0"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/turbo_lod1.res",
+        "before": {
+          "bytes": 47742,
+          "sha256": "c16e04c8aaba0a75c5ee08a0f36af5f497bd3956cadf3984e89cf43351c36eaf",
+          "git_blob": "fc0e92604ef9a11b308362c57fceb2cb90f16075"
+        },
+        "after": {
+          "bytes": 59331,
+          "sha256": "ab4f70bc998aa0f4041f41175ff74d782249e22b3bd492992611012f4fba8e60",
+          "git_blob": "8644995ae0b691ad2330cb521e2d5d5139f449b2"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/turbo_lod2.res",
+        "before": {
+          "bytes": 40317,
+          "sha256": "2b1786c415b1a9ea55c459254edd3dce07af3993ff3898c2b9ee7a7b09e4d39e",
+          "git_blob": "b1b34b0aaf8a036db0b9663be6b1c618482e34ef"
+        },
+        "after": {
+          "bytes": 52113,
+          "sha256": "1ed82721e823d5c54f08fef4e36d5867ee9c9e1251e2667fa2dd1bd090bb1139",
+          "git_blob": "2069ea98fed0539f0f3198234c0155a225260da5"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/zuri_volt_lod0.res",
+        "before": {
+          "bytes": 39401,
+          "sha256": "b6ed3fb0ccaff8e985481f1f40d4056b672876a7fe6ef56d5916bcfb03a4448f",
+          "git_blob": "be23e03e008ba6d580ef1954711b6acf52e6d7cf"
+        },
+        "after": {
+          "bytes": 47621,
+          "sha256": "15c5b45727e509b3d92f79fc6fa9cd99a168e186b99c8c2a5b20b11c774fd2d8",
+          "git_blob": "a574e83ad2dfe661363b9bd237bc14cd316fa986"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/zuri_volt_lod1.res",
+        "before": {
+          "bytes": 35957,
+          "sha256": "6bd555c46ad7e7913d0880306277dbafe7ba75817c2472f7ecabade2d12f3635",
+          "git_blob": "20ac7e77d4f1fcf7d91aae04e925991333e0d5b0"
+        },
+        "after": {
+          "bytes": 44197,
+          "sha256": "bb412957f1144558134282ccab0a43ec481e02f868d0c288cf49dd21b3ed587e",
+          "git_blob": "9e3516e5db421976a667c47f7de2a3e1821dd659"
+        }
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/zuri_volt_lod2.res",
+        "before": {
+          "bytes": 35745,
+          "sha256": "29d865c0cf5d5f634acb721ebf1107e385c87f86c25c6543cd5c238fa35a7649",
+          "git_blob": "7a8735ea2e57e42eb5cd3a91e94a96061f54a3b4"
+        },
+        "after": {
+          "bytes": 43888,
+          "sha256": "297d6206c592bed1394e1e8f5a0217301cc9b9ed59b0b8609fcc8c3ba7acd5e9",
+          "git_blob": "5738ad296bd50a549f0741ff6c0334aecb7a77e4"
+        }
+      }
+    ]
+  },
+  "actual_ci_witness_binding": {
+    "status": "PASS",
+    "verified_actual_ci_reference_levels": 12,
+    "legacy_red_families": [
+      "boru_rally",
+      "noa_tide",
+      "turbo"
+    ],
+    "positive_control": "comet",
+    "original_engine_checks": 32138,
+    "all_current_resource_hashes_match_actual_run": true,
+    "old_and_new_helper_identity_bound": true,
+    "actual_ci_report_sha256": "2edce79389ee4a73d2e836d13f587c7902f77f5b1e549ce1305630749d008825",
+    "actual_ci_log_sha256": "26e1f95c4a618cf36c45df67a23473bb4cb58b113ee9f91919aa10fb478e7b65"
+  },
+  "witness_interpretation": {
+    "original_diagnosis_pipeline": 3130277667,
+    "original_diagnosis_job": 18473672523,
+    "reconstructed_changes": 4,
+    "affected_source_surfaces": [
+      "boru_rally surface 2",
+      "noa_tide surface 5",
+      "turbo surface 0"
+    ],
+    "independent_byte_verification": {
+      "status": "PASS",
+      "scope": "Independent stdlib byte verification; no engine execution",
+      "source_commit": "67ba1b0e516bb685dbbb84350f180715a0213077",
+      "trace_sha256": "b224d85f6d615bc7e6cb814d7373e362c5bd1f295250045a1452efb9139a0187",
+      "surfaces": 32,
+      "raw_buffers": 128,
+      "unchanged_input_files": 8,
+      "reconstructed_angle_codes": 4,
+      "families": [
+        {
+          "design": "comet",
+          "original_fingerprint": "0e9fa712b3a2e7ad3ed4194d9f865c8f365a6f0330b7c14cdab2dffdd9854d5f",
+          "ci_fingerprint": "0e9fa712b3a2e7ad3ed4194d9f865c8f365a6f0330b7c14cdab2dffdd9854d5f",
+          "changes": [],
+          "all_original_record_and_input_bindings_match": true
+        },
+        {
+          "design": "boru_rally",
+          "original_fingerprint": "e0821a0377eacccd62f7f4d089caa34d382f7ea596c549571e57eaae5cf3e225",
+          "ci_fingerprint": "d73abe6e91d171edbe7322b1e6b630f95d4deeccf61e42d74b44dfc610923864",
+          "changes": [
+            {
+              "surface": 2,
+              "material": "BrushedAluminium",
+              "witnesses": [
+                [
+                  2405,
+                  45950,
+                  45949
+                ]
+              ],
+              "changed_byte_offsets": [
+                19246
+              ],
+              "ci_buffer_sha256": "005b0551c6763c9823b886f0f33fac0fafe1f30fe96ba4c896aec2a45f986027"
+            }
+          ],
+          "all_original_record_and_input_bindings_match": true
+        },
+        {
+          "design": "noa_tide",
+          "original_fingerprint": "5714ae7aae09217f58d50fd2f8d2c174cc64aa368ddfb609ac64eec9a40acfbf",
+          "ci_fingerprint": "330843cb9b95c8d5311384dec99bab06dab7b8b02584657a558ae0cecc9e690f",
+          "changes": [
+            {
+              "surface": 5,
+              "material": "Fleet_noa_tide_paint",
+              "witnesses": [
+                [
+                  285,
+                  56092,
+                  56091
+                ]
+              ],
+              "changed_byte_offsets": [
+                2286
+              ],
+              "ci_buffer_sha256": "241ef201a39560b99f869846acf7b9d1fe360b5824f01cffffb5c9dcb27af301"
+            }
+          ],
+          "all_original_record_and_input_bindings_match": true
+        },
+        {
+          "design": "turbo",
+          "original_fingerprint": "5e3013983292adc922a1db29c300cda52f13ceaa448b4b2f737af73fa98e5988",
+          "ci_fingerprint": "4700f0a4507cc0ef58df0dfef3c0012352de58c27608494d0637fd597cb2e6fa",
+          "changes": [
+            {
+              "surface": 0,
+              "material": "Fleet_turbo_paint",
+              "witnesses": [
+                [
+                  344,
+                  62659,
+                  62658
+                ],
+                [
+                  800,
+                  62659,
+                  62658
+                ]
+              ],
+              "changed_byte_offsets": [
+                2758,
+                6406
+              ],
+              "ci_buffer_sha256": "03fc764145f1f00bc46b99cd5b1aefd90e00966d75b60e7350339a44cb79ced9"
+            }
+          ],
+          "all_original_record_and_input_bindings_match": true
+        }
+      ]
+    },
+    "origin": "Original CI records and their independently logged whole-buffer SHA256 digests; reconstructed local witness buffers match those complete digests. They are not represented as downloaded CI raw artifact bytes.",
+    "upstream_cause_limit": "No CPU-vendor or libm root cause is asserted."
+  },
+  "necessary_diagnostic_integration": {
+    "matrix": {
+      "changed_input_pins": {
+        "assets/kart/production/meshy_feedback/comet_lod0.res": "5dcc3a576ad2490c5fbec41d4c83eb3fec3317dc",
+        "assets/kart/production/meshy_feedback/comet_lod1.res": "7b627f644e836f5aa23cd31541bcaa9541959a00",
+        "assets/kart/production/meshy_feedback/comet_lod2.res": "bba9864f5ebc5d27b3fa88f4919ffda4e27faeb6",
+        "scripts/games/kart_meshy_feedback.gd": "9b7f87e7aadc5285c883cf59eabff6b35c4b0a25"
+      },
+      "unchanged_input_pin_count": 7,
+      "all_code_unchanged_except_four_pins_and_schema_labels": true,
+      "engine_and_source_base_unchanged": true
+    },
+    "matrix_reviewed_fixture_report": {
+      "positive": 1,
+      "negative": 15,
+      "all_pass": true
+    },
+    "matrix_status": "Only four object IDs and schema-3 labels changed; all seven geometry/import/UID pins, engine identity and gate implementations are unchanged.",
+    "native_probe": "Historical raw source comparison is labelled diagnostic; source_binding_matches uses the actual new source API.",
+    "gitlab_probe": "First rejection follows the actual source-binding acceptance; raw source fingerprint equality is no longer misreported as the production source criterion.",
+    "bounded_search_review": "The reproducible bounded search restores candidates between attempts, preserves handedness and reserved-code rules, and verifies complete independently logged CI SHA256s; its repeated report matches the original four witnessed codes."
+  },
+  "evidence": {
+    "metadata-refresh-report.json": {
+      "bytes": 32575,
+      "sha256": "50a28fdb5c3879e872f76761d03825550673634c80b51cc697ff9e934fa4edb6",
+      "git_blob": "2968fe544461f33cdb9eb4033348d06932d90906"
+    },
+    "metadata-refresh.log": {
+      "bytes": 293,
+      "sha256": "cee8ca91f2c30cc4f915a1c07662cec39dcfa90c1afaa445e232620431ba19de",
+      "git_blob": "66462b6e477dfcd9cf07b0a902f9ce54cc23e626"
+    },
+    "actual-ci-source-contract.json": {
+      "bytes": 6267,
+      "sha256": "2edce79389ee4a73d2e836d13f587c7902f77f5b1e549ce1305630749d008825",
+      "git_blob": "17164aba87398951d3d10ed30471148fbe3f5eec"
+    },
+    "actual-ci-source-contract.log": {
+      "bytes": 5343,
+      "sha256": "26e1f95c4a618cf36c45df67a23473bb4cb58b113ee9f91919aa10fb478e7b65",
+      "git_blob": "120a9767feb7a61e297c6100e49d279c791c3ac1"
+    },
+    "source-contract-regression.log": {
+      "bytes": 118,
+      "sha256": "64c5733db9fe2fc7e323d2897fc1e1176cfbf03f2b8a8ef369ee6870ebb7e8c2",
+      "git_blob": "1b39fa7271d40f3e9cfde8c8441c56458a5f8b98"
+    },
+    "probe-source-block.log": {
+      "bytes": 1518,
+      "sha256": "c51b90e769a8562e3b4c5450d3fa7e0cec55b33b5a3d7be5e710a530f17c9cf5",
+      "git_blob": "594c951a49df179af6a2ded4395a82059d42df0a"
+    },
+    "matrix-pin-contract-check.json": {
+      "bytes": 653,
+      "sha256": "cf60e8089c976df59df5ddb0e8b7713e55bb00a00445c8a9905d71bc0559b3a3",
+      "git_blob": "14a867ab5fea0ee26799a1268b1f01a579cd99d2"
+    },
+    "repeated-angle-witness-search.json": {
+      "bytes": 1687,
+      "sha256": "d4a67ae6574825b0ef67ef0abcc45ad4353c64765283bc82a736751d029005f6",
+      "git_blob": "aec038f4364b46d615ef1385208820f0d67570a4"
+    },
+    "repeated-angle-witness-search.log": {
+      "bytes": 58,
+      "sha256": "3d618ec8aa691f62bb8b3716841d53a584628bec5f9f295b4b543f69d4a3c8a4",
+      "git_blob": "5fbc1a8f2cd9a064de503d0d0d6117fd4ea829cc"
+    }
+  },
+  "reviewed_execution_scripts": {
+    "metadata_refresh_script": {
+      "path": "/tmp/lumo-authored-source-comparison-20261130/project/refresh_source_metadata.gd",
+      "bytes": 10804,
+      "sha256": "12c68e8c7bb67fb9fd754658de1536392e36e7d5ea5e276744204004f6f69ab5",
+      "git_blob": "3d2de2e0334949b91e883d38abd99177e4cbe7b6"
+    },
+    "source_regression_fixture": {
+      "path": "/tmp/lumo-authored-source-comparison-20261130/project/test_source_contract.gd",
+      "bytes": 9441,
+      "sha256": "52f20cf1dbdd1e23098fe739dc476e406cb24250de35658903d3718a0e7355af",
+      "git_blob": "ac35efb84e66dda81493068bd5c4b02bc24d4da7"
+    },
+    "ci_witness_execution_script": {
+      "path": "/tmp/lumo-authored-source-comparison-20261130/project/verify_ci_source_contract.gd",
+      "bytes": 7066,
+      "sha256": "3084280aebed2ff9081608457fbe22dfac248b8b42a6b3a30eb70d17c403e678",
+      "git_blob": "12dc91635ff759f0d0d59cf4875f94218ce35408"
+    },
+    "bounded_witness_search_script": {
+      "path": "/tmp/lumo-authored-source-comparison-20261130/search_ci_angle_witnesses.py",
+      "bytes": 4559,
+      "sha256": "2c09b4a239f47d77c33eea355faa7a1d86dd74bfe1da667f6cb1f27448b7ac94",
+      "git_blob": "ce4978ac24650e35976937220c18d458fd155e49"
+    }
+  },
+  "remaining_acceptance": [
+    "Integrate these exact product and diagnostic bytes and bind the next native source pin.",
+    "Run the complete source-bound Fleet job with the fix; the old 67 runs and local witness checks are not a full fixed-product CI pass.",
+    "Inspect all required new Fleet frames and brake-light pairs from that actual successful rendering run.",
+    "Complete the separately required host APK build and delivery checks."
+  ],
+  "exclusions": [
+    "No new Fleet rendering acceptance is claimed.",
+    "No APK, completed repository migration, physical Android, GPU performance or 60-FPS result is claimed.",
+    "The historical one-code measurements do not justify a general normal/tangent tolerance.",
+    "No optional additional engine imports or runs were performed by this reviewer."
+  ]
+}

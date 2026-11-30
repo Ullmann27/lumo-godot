@@ -1,0 +1,9 @@
+2026-11-29T21:00:11.4771109Z [Progress] no save file (first run) - starting fresh
+2026-11-29T21:00:11.7013402Z SCRIPT ERROR: Assertion failed: Imported authored PBR remains active
+2026-11-29T21:00:11.7026539Z           at: _check_imported_finish (res://scripts/tests/kart_cinema_kart_regression.gd:27)
+2026-11-29T21:00:11.7026918Z           GDScript backtrace (most recent call first):
+2026-11-29T21:00:11.7027263Z               [0] _check_imported_finish (res://scripts/tests/kart_cinema_kart_regression.gd:27)
+2026-11-29T21:00:11.7027642Z               [1] _run (res://scripts/tests/kart_cinema_kart_regression.gd:37)
+2026-11-29T21:00:11.7063630Z [ProbeRunner] FAIL: clean exit and required success marker were not both present
+2026-11-29T21:00:11.7147655Z ##[error]Process completed with exit code 1.
+2026-11-29T21:00:11.7239565Z ##[group]Run actions/upload-artifact@v4

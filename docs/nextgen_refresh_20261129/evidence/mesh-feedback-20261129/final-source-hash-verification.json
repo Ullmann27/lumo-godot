@@ -1,0 +1,296 @@
+{
+  "source_commit": "1049f441efac2052da6255b62e3cc64262279a6e",
+  "complete": true,
+  "final_lod_manifest_sha256": "2cd522fcab5a298e7524fc67a97ffab13ff7a9f42bd4c29a6b7236b6a221cdd3",
+  "feedback_manifest_sha256": "7e581aaa8aa102cdc1c1a7e270c5b6d54b689043bc7daa2c97b23b72f98cb59b",
+  "glbs": [
+    {
+      "path": "assets/kart/production/meshy_lods/blitz_lod1.glb",
+      "sha256": "5495bfde99043c20635794c057f89029693ff626b97b8519a528b67cf52d73e4"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/blitz_lod2.glb",
+      "sha256": "134a67786b4419b990b883ec0bc1a66009b67821e0f987679b7a60f1724149a3"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/boru_rally_lod1.glb",
+      "sha256": "30da9d4495907e7d864772be48bf29f1b70aaf51f7eef9939ab67294bb623b6b"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/boru_rally_lod2.glb",
+      "sha256": "d6e1908fdc59fb25221ed9636b6cdcb4e39c01ef9716a22f20dbcb1bb61192e7"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/comet_lod1.glb",
+      "sha256": "f175c380107b2475eba44c680eed4d178e8ce1571c73b99fe8a84091b42bed2d"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/comet_lod2.glb",
+      "sha256": "62521fdff48c01488ed47c6179f3b8845a9fe61bb19be76732ee00f90468f6c2"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/gecko_velo_lod1.glb",
+      "sha256": "e718e581075b5db218c35426ce4ffb5907839f582f4fd6dc10b7fdac9142c265"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/gecko_velo_lod2.glb",
+      "sha256": "b6a8b152a7907ce603d8e820d9897d544f2755303919df4cd4a77c80ea99ac10"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/glider_lod1.glb",
+      "sha256": "052fb769c66d709c2c1ecc6aa8a429ac919fb54471dd7df35b6b332dbbef78d5"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/glider_lod2.glb",
+      "sha256": "ef6bf0d5c79ad6f14b1248e7bb5ee6900002fddf41b519afbf8bca1b5f29d77f"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/iva_aurora_lod1.glb",
+      "sha256": "eb6c90b52f8c9543de6958925ed97faf4950894f31107973f75d6f803b05ca0f"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/iva_aurora_lod2.glb",
+      "sha256": "d8a77c530d3812c548a02a4eab689a73ab77d5111621b4c19d2e493cbe1a274c"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/koloss_lod1.glb",
+      "sha256": "152a9d5ffb00d535d96ff0fd34a86e1863775ccd7d7b0111b17e4ece25e15da9"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/koloss_lod2.glb",
+      "sha256": "54baf9ad16594947febe776be3814a68a057bc06adda62134cd7cb4d58df1fbd"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/nala_comet_lod1.glb",
+      "sha256": "1cf6dd6b51bc41edaeb67cebb6842d01235211c6bcf9a778729fd0c6130dd735"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/nala_comet_lod2.glb",
+      "sha256": "49c9117880e8bbdb61aa452e1480484a857ef8af80e3b9896d75a7e2d560a6da"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/noa_tide_lod1.glb",
+      "sha256": "c248e59db1e1536aa72b76dfadc369db196ec3c12ce121f70e87ca9ae3ea1fa5"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/noa_tide_lod2.glb",
+      "sha256": "b1b7556e579ac1b2bb3819d8f7f3f1dd7b9e4efced1a1134ccc0488b35156f93"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/phantom_lod1.glb",
+      "sha256": "fa21c02df9751df1471770a8568d50b21b3a665c12461fe1c57c55fef7bf5e3d"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/phantom_lod2.glb",
+      "sha256": "e916be7a3d93e359b6452bebdcfd1413b4bcc65615035a8c1abffee3521591da"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/stella_lod1.glb",
+      "sha256": "5e205a79dd64363cd0824ce80d1ae537d1cd54672fbda1e9b5be88cc7ddab5dc"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/stella_lod2.glb",
+      "sha256": "da49c49ebd116cbfaf94a5617e7c9d5169892dc6eab5195bbb484fd806709334"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/terra_lod1.glb",
+      "sha256": "342784b8b886b024e97dfe06e414463bd7f2f74ac52b0916afc1cfb0222e6315"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/terra_lod2.glb",
+      "sha256": "2013cee442d8f6e0477c71566b92c9e216cfe09faf598459571e7cc7779dabe2"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/turbo_lod1.glb",
+      "sha256": "792e169fe6d4835f159ad1674b929064571b541ed04924ed03847f7d3a468c6e"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/turbo_lod2.glb",
+      "sha256": "3b9d51ab2eb0e9213221a375019a0be14c0efb0e0a86eba574fe3f180b4af79b"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/zuri_volt_lod1.glb",
+      "sha256": "11628d461229eec4ec6e98ac40b10c1b13d452c4b9958f3fdf2f9ffe2901ff6d"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/zuri_volt_lod2.glb",
+      "sha256": "e34003441e35e4353ecd7af24f4810d6e89d4925deb6fe6302ca6bca00154bab"
+    }
+  ],
+  "feedback_resources": [
+    {
+      "path": "assets/kart/production/meshy_feedback/comet_lod0.res",
+      "sha256": "21cd4f5a6e3ed1c46f58aa27899d29d465a0b688b5f45ec3b180fa87b0da6c40"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/comet_lod1.res",
+      "sha256": "750b16a22ae962a1d3558b2bbc5e51e3f627da7a0c9d306158cc0ca6e76690ef"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/comet_lod2.res",
+      "sha256": "09d4e509bc93082603e872b7a620b1f70247814303849312d0f15d83ad980f84"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/gecko_velo_lod0.res",
+      "sha256": "4059d8b4586a19e6fc8a7a2b2b2bf76e42048f13da5adde5296afc023901433b"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/gecko_velo_lod1.res",
+      "sha256": "14047b9a8c84e9ce7e971216de88465bb01b6bc9f6814bf55ecc9b8baba2cec3"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/gecko_velo_lod2.res",
+      "sha256": "ce57e83162cd01adf9c9ef1ba3d17b5aaab7b7038673cc5c1663bfc7c5d2844d"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/boru_rally_lod0.res",
+      "sha256": "a6fc9a80652a8a6baf3453653bd0bae315633ed50b44a3d5d8520e3f18d451a9"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/boru_rally_lod1.res",
+      "sha256": "e85dc1f872cb1cd38c4668829bc0e8a6ca46a10feaca0200f0870a66ee31c20d"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/boru_rally_lod2.res",
+      "sha256": "5453cfd0694d888b09f967429aab8748d5d05c37e80065f0d7f42c12ade7410f"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/glider_lod0.res",
+      "sha256": "8cafeb12851be5eb209655b6b8bc791c2af01422d4c3629348aaf9d24bccefad"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/glider_lod1.res",
+      "sha256": "f44566e3520777b69b33ee1a867576945a4861d875b22ec7b7db6f3e0fc3b958"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/glider_lod2.res",
+      "sha256": "dcf604461ca726acc3053bf0813d91822f2be3c139c00bdff5f206913b096bb9"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/nala_comet_lod0.res",
+      "sha256": "512505e91fa2ee93d1f7b860cf8b48bc1a3c406d53b70e74a4c590205940a228"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/nala_comet_lod1.res",
+      "sha256": "406db7f7e8ad4f2c20bb3116e678d789b014f8c974a0cd79d0786a51059cac6f"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/nala_comet_lod2.res",
+      "sha256": "d8bf8b57314d66eb8070f130898a32a673d6bca5d22d6d5f9633ea16587338a0"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/noa_tide_lod0.res",
+      "sha256": "a0572c3255800151f1682589ff38a92583ba6d528bdd26deca42b19548bfb7da"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/noa_tide_lod1.res",
+      "sha256": "f374215409f3c0a281cc9e51a4eb6b88254b74c38e6d81e2214f510de31ba555"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/noa_tide_lod2.res",
+      "sha256": "d08ad8053c288f46974ffe58e93c5b0195a84df00b960d92c0e07f2c5dbc9842"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/iva_aurora_lod0.res",
+      "sha256": "f4bd83326bbd689f72c1c600cf244e54ecc9d50879062804a86ad1b8cbbf4555"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/iva_aurora_lod1.res",
+      "sha256": "153bf1e0a523910defadd79dbb26528a226fb1b85b42c1e05569a2d4a435680c"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/iva_aurora_lod2.res",
+      "sha256": "9f995669d8d2f68bfd5ed887f9c808c344fe0fb26056010f6bbc24af606e3e31"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/turbo_lod0.res",
+      "sha256": "7a11ac76537b4d24c4ab13bea85f0e61ac84b80e39ee833492e614d5dac0d123"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/turbo_lod1.res",
+      "sha256": "f45141b97c199605bcb7251d99411fefd09fd41e4d124594ffcfe33babe218ce"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/turbo_lod2.res",
+      "sha256": "b21affe52ac6568f992ee89600a74b284f72d73d2b5fceb08f3ce09107d485aa"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/zuri_volt_lod0.res",
+      "sha256": "32e1764d4105ea2ebe5a111eeada7fb6a14e87068ddcaa8dc67a0a52c0d07aea"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/zuri_volt_lod1.res",
+      "sha256": "7285736ef4348a8af0ba5d0cdc700784ea18f3b61c5bfb7b416cb06080fe3eca"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/zuri_volt_lod2.res",
+      "sha256": "08736a1f9986536f98f8f51ed7c152ec6ed44eca825b50ee5f02a3e260faade3"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/blitz_lod0.res",
+      "sha256": "bae173629c894b2135e8e365e35b207976b7c42fd559ab762c753303fb06944a"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/blitz_lod1.res",
+      "sha256": "52d7dda07230ae705128cea6fc9540fc570bfcbf99dda295039d6a3643706cfd"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/blitz_lod2.res",
+      "sha256": "4f490abf9b06aaa3b21ee300d9885d296fc2f2dcef2f2cf39baedd5643329209"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/terra_lod0.res",
+      "sha256": "eb48216eb9acf307bb6d5717b8a31ebcf9a54662eb0095f8fbe33ef04c024095"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/terra_lod1.res",
+      "sha256": "5ff9ebc3f83ca85f157d0f5d4ca5db3c6b22af6c49fd69a4d97d03c844a8dd40"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/terra_lod2.res",
+      "sha256": "bcc7c7afeb5c9b1f2f4b1dadbcbb887383f5acec7cfb163874529de51746bfb1"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/koloss_lod0.res",
+      "sha256": "2fdaa618846c1b6d01d207a35581660f4532cf78121cc2ed5280d8f07550b50a"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/koloss_lod1.res",
+      "sha256": "f61bce4fc742e5fd3ee5628207818b52cbd239897b5d5a624d9b0f73dccf5407"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/koloss_lod2.res",
+      "sha256": "1c412e5110db9562001dadeeab180786ea8d9c007c2864a92d788de3bf051575"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/phantom_lod0.res",
+      "sha256": "a6faf3bdcbef571d441a7f5a3d525d2f0e216d8e990393f81cb726a60cf6bb29"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/phantom_lod1.res",
+      "sha256": "16f7cfc36ceeb2f37e1592783d9e8a1e51709e671af08e9c58291a0ced24bb5f"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/phantom_lod2.res",
+      "sha256": "b78087955138067ab84f547453d902f0598d57a513f8c0bd5b2013c7ecd71828"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/stella_lod0.res",
+      "sha256": "4008737d7b95e576ccb5b0127a423c76ed0a347ec4ed70dca5f32f85199bb723"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/stella_lod1.res",
+      "sha256": "dfaaa7dfb55844af2d2017647ca85cdfb8b92977fed6f126fd633179e8f50821"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/stella_lod2.res",
+      "sha256": "204c94d60c655f3f9d80a8aee192721ac5169d7ee000702cae540dc7c1b0f85c"
+    }
+  ],
+  "generator_sources": {
+    "scripts/games/kart_meshy_feedback.gd": "14d30e71b979fd8e8e1673b96e4896e40ae8ac3df335190cac5e6e914aa5922f",
+    "scripts/games/kart_production_vehicle.gd": "ea6d24d8875c354facdebb8898c836834a43cc79b882ca2edb9c618faa49d4d7",
+    "tools/art/build_meshy_feedback.gd": "c60ad92f6679ef4819a3e9c04f8b069d49aa553abbbfa2aa75eec1287e3c53e5"
+  },
+  "post_successful_validation_change": "LOD manifest JSON only; all GLB, prepared resource, generator, helper and production bytes remain identical to the successful full validation."
+}

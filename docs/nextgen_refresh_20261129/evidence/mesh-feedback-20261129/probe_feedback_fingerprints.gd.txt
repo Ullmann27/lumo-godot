@@ -1,0 +1,342 @@
+extends SceneTree
+## Read-only diagnosis for the exact production importer and prepared-light loader.
+## Copy this .gd.txt to RUNNER_TEMP before --check-only / --script execution.
+## A completed capture does not mean that the production family was accepted.
+
+const PRODUCTION = preload("res://scripts/games/kart_production_vehicle.gd")
+const FLEET = preload("res://scripts/games/kart_fleet.gd")
+const ALLOWED: Array[String] = [
+	"comet", "gecko_velo", "boru_rally", "glider", "nala_comet", "noa_tide", "iva_aurora",
+	"turbo", "zuri_volt", "blitz", "terra", "koloss", "phantom", "stella",
+]
+const CODE: Array[String] = [
+	"res://scripts/games/kart_production_vehicle.gd",
+	"res://scripts/games/kart_meshy_feedback.gd",
+	"res://tools/art/build_meshy_feedback.gd",
+]
+
+
+class DiagnosticVehicle:
+	extends "res://scripts/games/kart_production_vehicle.gd"
+
+	var output_dir: String
+	var observations: Dictionary = {}
+	var io_failures: Array[String] = []
+
+	func _digest(bytes: PackedByteArray) -> String:
+		var context: HashingContext = HashingContext.new()
+		context.start(HashingContext.HASH_SHA256)
+		if not bytes.is_empty():
+			context.update(bytes)
+		return context.finish().hex_encode()
+
+	func _write_bytes(path: String, bytes: PackedByteArray) -> void:
+		var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+		if file == null:
+			io_failures.append("could not write " + path.get_file())
+			return
+		file.store_buffer(bytes)
+		file.close()
+
+	func _frame_values(value: Transform3D) -> Array:
+		return [
+			value.basis.x.x, value.basis.x.y, value.basis.x.z,
+			value.basis.y.x, value.basis.y.y, value.basis.y.z,
+			value.basis.z.x, value.basis.z.y, value.basis.z.z,
+			value.origin.x, value.origin.y, value.origin.z,
+		]
+
+	func _box_values(value: AABB) -> Array:
+		return [value.position.x, value.position.y, value.position.z,
+			value.size.x, value.size.y, value.size.z]
+
+	func _frame_check(stored: Variant, actual: Transform3D) -> Dictionary:
+		var valid_type: bool = stored is Transform3D
+		return {
+			"stored_type": type_string(typeof(stored)),
+			"stored": _frame_values(stored as Transform3D) if valid_type else str(stored),
+			"actual": _frame_values(actual),
+			"matches": valid_type and (stored as Transform3D).is_equal_approx(actual),
+		}
+
+	func _hash_check(stored: Variant, actual: String) -> Dictionary:
+		return {"stored": str(stored), "actual": actual, "matches": str(stored) == actual}
+
+	func _raw_bindings(stored: Variant) -> Dictionary:
+		var checks: Dictionary = {}
+		if not stored is Dictionary:
+			return {"type": type_string(typeof(stored)), "valid_type": false}
+		for relative: String in stored:
+			var path: String = "res://" + relative
+			var actual: String = FileAccess.get_sha256(path)
+			checks[relative] = {"stored": str(stored[relative]), "actual": actual,
+				"matches": str(stored[relative]) == actual}
+		return {"valid_type": true, "checks": checks}
+
+	func _capture_mesh(mesh: ArrayMesh, label: String) -> Dictionary:
+		var surfaces: Array[Dictionary] = []
+		for surface: int in range(mesh.get_surface_count()):
+			var raw: Dictionary = RenderingServer.mesh_get_surface(mesh.get_rid(), surface)
+			var arrays: Array = mesh.surface_get_arrays(surface)
+			var serial: PackedByteArray = var_to_bytes(arrays)
+			var name: String = label + "_surface%d" % surface
+			_write_bytes(output_dir + "/" + name + ".arrays", serial)
+			var channels: Array[Dictionary] = []
+			for channel: int in range(arrays.size()):
+				var value: Variant = arrays[channel]
+				var encoded: PackedByteArray = var_to_bytes(value)
+				channels.append({"array_slot": channel, "type": type_string(typeof(value)),
+					"bytes": encoded.size(), "sha256": _digest(encoded)})
+			var buffers: Dictionary = {}
+			for channel: String in ["vertex_data", "attribute_data", "skin_data", "index_data"]:
+				var bytes: PackedByteArray = raw.get(channel, PackedByteArray())
+				buffers[channel] = {"bytes": bytes.size(), "sha256": _digest(bytes)}
+				_write_bytes(output_dir + "/" + name + "_" + channel + ".bin", bytes)
+			var material: Material = mesh.surface_get_material(surface)
+			surfaces.append({
+				"surface": surface, "primitive": raw.get("primitive"), "format": raw.get("format"),
+				"vertex_count": raw.get("vertex_count"), "index_count": raw.get("index_count"),
+				"aabb": _box_values(raw.get("aabb", AABB()) as AABB),
+				"aabb_variant_sha256": _digest(var_to_bytes(raw.get("aabb"))),
+				"uv_scale": str(raw.get("uv_scale")),
+				"uv_scale_variant_sha256": _digest(var_to_bytes(raw.get("uv_scale"))),
+				"automatic_lods": (raw.get("lods", []) as Array).size(),
+				"material_name": material.resource_name if material != null else "",
+				"raw_buffers": buffers, "decoded_channels": channels,
+				"decoded_arrays_sha256": _digest(serial), "decoded_arrays_bytes": serial.size(),
+				"decoded_arrays_file": name + ".arrays",
+			})
+		return {"fingerprint": MESHY_FEEDBACK.fingerprint(mesh), "surfaces": surfaces}
+
+	func _valid_meshy_family(family: Array[Dictionary]) -> bool:
+		var accepted: bool = super._valid_meshy_family(family)
+		var levels: Array[Dictionary] = []
+		for level: int in range(family.size()):
+			var mesh: ArrayMesh = family[level].mesh as ArrayMesh
+			var frame: Transform3D = family[level].transform
+			var surfaces: Array[Dictionary] = []
+			for surface: int in range(mesh.get_surface_count()):
+				var data: Dictionary = RenderingServer.mesh_get_surface(mesh.get_rid(), surface)
+				surfaces.append({
+					"format": mesh.surface_get_format(surface),
+					"primitive": mesh.surface_get_primitive_type(surface),
+					"vertices": mesh.surface_get_array_len(surface),
+					"indices": mesh.surface_get_array_index_len(surface),
+					"automatic_lods": (data.get("lods", []) as Array).size(),
+				})
+			levels.append({"lod": level, "source_transform": _frame_values(frame),
+				"transformed_aabb": _box_values(frame * mesh.get_aabb()), "surfaces": surfaces})
+		observations["valid_family"] = {"accepted": accepted, "family_size": family.size(),
+			"fixed_triangle_caps": MESHY_LOD_TRIANGLE_BUDGETS, "levels": levels}
+		return accepted
+
+	func _prepare_feedback_family(shell: Node3D, source: MeshInstance3D,
+			family: Array[Dictionary], common_fit: Transform3D) -> Array[ArrayMesh]:
+		var source_frame: Transform3D = _relative_transform(source, shell)
+		var source_record: Dictionary = _capture_mesh(source.mesh as ArrayMesh, "source")
+		var materials: Dictionary = {}
+		for surface: int in range(source.mesh.get_surface_count()):
+			var material: Material = source.mesh.surface_get_material(surface)
+			if material != null and MESHY_FEEDBACK.MATERIALS.has(material.resource_name):
+				materials[material.resource_name] = true
+		var levels: Array[Dictionary] = []
+		for level: int in range(family.size()):
+			var body: ArrayMesh = family[level].mesh as ArrayMesh
+			var body_frame: Transform3D = common_fit * (family[level].transform as Transform3D)
+			var path: String = _feedback_source_paths()[level]
+			var prepared: ArrayMesh = ResourceLoader.load(path, "ArrayMesh") as ArrayMesh
+			var row: Dictionary = {"lod": level, "prepared_path": path,
+				"prepared_file_sha256": FileAccess.get_sha256(path), "loaded": prepared != null}
+			if prepared == null:
+				levels.append(row)
+				continue
+			var body_record: Dictionary = _capture_mesh(body, "body%d" % level)
+			var prepared_record: Dictionary = _capture_mesh(prepared, "prepared%d" % level)
+			var source_frame_value: Variant = prepared.get_meta("feedback_source_transform", null)
+			var body_frame_value: Variant = prepared.get_meta("feedback_body_transform", null)
+			var names_value: Variant = prepared.get_meta("feedback_surface_materials", null)
+			var mounts_value: Variant = prepared.get_meta("feedback_mounts", null)
+			var missing_value: Variant = prepared.get_meta("feedback_unmounted", null)
+			var types_valid: bool = (source_frame_value is Transform3D and body_frame_value is Transform3D
+				and names_value is PackedStringArray and mounts_value is Array and missing_value is Array)
+			var distinct: Dictionary = {}
+			var names_valid: bool = names_value is PackedStringArray
+			if names_valid:
+				for name: String in names_value:
+					if not materials.has(name) or distinct.has(name):
+						names_valid = false
+					distinct[name] = true
+			var coverage: Array[Dictionary] = []
+			if mounts_value is Array:
+				for value: Variant in mounts_value:
+					if not value is Dictionary:
+						coverage.append({"type": type_string(typeof(value)), "matches": false})
+						continue
+					var stored: Variant = value.get("coverage", null)
+					var numeric: bool = stored is float or stored is int
+					var valid: bool = numeric and is_finite(float(stored)) and float(stored) >= 0.90 and float(stored) <= 1.01
+					coverage.append({"type": type_string(typeof(stored)), "stored": str(stored),
+						"minimum": 0.90, "maximum": 1.01, "matches": valid})
+			var material_count_matches: bool = names_value is PackedStringArray and names_value.size() == materials.size() and names_value.size() == prepared.get_surface_count()
+			row["source_fingerprint_scope"] = "Historical exact raw-storage comparison; production acceptance uses source_binding_matches."
+			var source_reference_value: Variant = prepared.get_meta("feedback_source_reference", null)
+			row["source_binding_matches"] = MESHY_FEEDBACK.source_matches(source.mesh as ArrayMesh,
+				str(prepared.get_meta("feedback_source_fingerprint", "")), source_reference_value)
+			var source_reference_summary: Dictionary = {"type": type_string(typeof(source_reference_value))}
+			if source_reference_value is Dictionary:
+				source_reference_summary["kind"] = str(source_reference_value.get("kind", ""))
+				source_reference_summary["surface_count"] = source_reference_value.get("surface_count", null)
+				var surface_values: Variant = source_reference_value.get("surfaces", null)
+				source_reference_summary["surfaces_type"] = type_string(typeof(surface_values))
+				var summaries: Array[Dictionary] = []
+				if surface_values is Array:
+					for value: Variant in surface_values:
+						var item: Dictionary = {"type": type_string(typeof(value))}
+						if value is Dictionary:
+							item["kind"] = str(value.get("kind", ""))
+							item["format"] = value.get("format", null)
+							item["vertex_count"] = value.get("vertex_count", null)
+							var angles_value: Variant = value.get("angles", null)
+							item["angle_type"] = type_string(typeof(angles_value))
+							item["angle_bytes"] = angles_value.size() if angles_value is PackedByteArray else 0
+						summaries.append(item)
+				source_reference_summary["surfaces"] = summaries
+			row["source_binding_reference_summary"] = source_reference_summary
+			row["body_fingerprint_scope"] = "Historical exact raw-storage comparison; production acceptance uses body_binding_matches."
+			var body_reference_value: Variant = prepared.get_meta("feedback_body_reference", null)
+			row["body_binding_matches"] = MESHY_FEEDBACK.body_matches(body,
+				str(prepared.get_meta("feedback_body_fingerprint", "")), body_reference_value)
+			var reference_summary: Dictionary = {"type": type_string(typeof(body_reference_value))}
+			if body_reference_value is Dictionary:
+				reference_summary["kind"] = str(body_reference_value.get("kind", ""))
+				reference_summary["format"] = body_reference_value.get("format", null)
+				reference_summary["vertex_count"] = body_reference_value.get("vertex_count", null)
+				var angle_value: Variant = body_reference_value.get("angles", null)
+				reference_summary["angle_type"] = type_string(typeof(angle_value))
+				reference_summary["angle_bytes"] = angle_value.size() if angle_value is PackedByteArray else 0
+			row["body_binding_reference_summary"] = reference_summary
+			row["body"] = body_record
+			row["prepared"] = prepared_record
+			row["criteria"] = {
+				"schema": {"stored": prepared.get_meta("feedback_schema", null),
+					"actual": MESHY_FEEDBACK.SCHEMA_VERSION,
+					"matches": int(prepared.get_meta("feedback_schema", 0)) == MESHY_FEEDBACK.SCHEMA_VERSION},
+				"design": {"stored": prepared.get_meta("feedback_design", null), "actual": design,
+					"matches": str(prepared.get_meta("feedback_design", "")) == design},
+				"lod": {"stored": prepared.get_meta("feedback_lod", null), "actual": level,
+					"matches": int(prepared.get_meta("feedback_lod", -1)) == level},
+				"source_fingerprint": _hash_check(prepared.get_meta("feedback_source_fingerprint", ""),
+					str(source_record.fingerprint)),
+				"body_fingerprint": _hash_check(prepared.get_meta("feedback_body_fingerprint", ""),
+					str(body_record.fingerprint)),
+				"geometry_fingerprint": _hash_check(prepared.get_meta("feedback_geometry_fingerprint", ""),
+					str(prepared_record.fingerprint)),
+				"source_frame": _frame_check(source_frame_value, source_frame),
+				"body_frame": _frame_check(body_frame_value, body_frame),
+				"metadata_types": {"source_transform": type_string(typeof(source_frame_value)),
+					"body_transform": type_string(typeof(body_frame_value)),
+					"surface_materials": type_string(typeof(names_value)),
+					"mounts": type_string(typeof(mounts_value)),
+					"unmounted": type_string(typeof(missing_value)), "matches": types_valid},
+				"material_names": {"stored": names_value if names_value is PackedStringArray else str(names_value),
+					"actual": materials.keys(), "has_rear_brake_material": materials.has("RearBrakeLens"),
+					"names_match_without_duplicates": names_valid, "counts_match": material_count_matches},
+				"mounts": {"count": mounts_value.size() if mounts_value is Array else -1,
+					"matches": mounts_value is Array and not mounts_value.is_empty()},
+				"unmounted": {"stored": missing_value,
+					"matches": missing_value is Array and missing_value.is_empty()},
+				"coverage": coverage,
+			}
+			row["raw_source_bindings"] = _raw_bindings(prepared.get_meta("feedback_source_sha256", null))
+			row["generator_bindings"] = _raw_bindings(prepared.get_meta("feedback_generator_sha256", null))
+			levels.append(row)
+		observations["source"] = source_record
+		observations["levels"] = levels
+		observations["input_sizes"] = {"paths": _feedback_source_paths().size(),
+			"bodies": family.size(), "source_present": source.mesh != null}
+		var loaded: Array[ArrayMesh] = super._prepare_feedback_family(shell, source, family, common_fit)
+		observations["production_loader"] = {"accepted_levels": loaded.size(),
+			"reason": meshy_fallback_reason}
+		return loaded
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	var output_dir: String = ""
+	var selected: Array[String] = ["comet", "glider"]
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--output-dir="):
+			output_dir = argument.trim_prefix("--output-dir=").trim_suffix("/")
+		elif argument.begins_with("--design="):
+			selected.assign(argument.trim_prefix("--design=").split(",", false))
+	if output_dir.is_empty() or selected.is_empty():
+		print("[MeshyFingerprintProbe] FAIL: output directory and known designs required")
+		quit(1)
+		return
+	var seen: Dictionary = {}
+	for id: String in selected:
+		if not ALLOWED.has(id) or seen.has(id):
+			print("[MeshyFingerprintProbe] FAIL: invalid or duplicate design ", id)
+			quit(1)
+			return
+		seen[id] = true
+	var records: Array[Dictionary] = []
+	var errors: Array[String] = []
+	for id: String in selected:
+		var directory: String = output_dir + "/" + id
+		if DirAccess.make_dir_recursive_absolute(directory) != OK:
+			errors.append(id + ": output directory could not be created")
+			continue
+		var kart: DiagnosticVehicle = DiagnosticVehicle.new()
+		kart.output_dir = directory
+		root.add_child(kart)
+		var stock: Dictionary = FLEET.entry(id).look
+		var built: bool = kart.build(id, stock, stock)
+		var source_hashes: Dictionary = {}
+		for path: String in CODE:
+			source_hashes[path] = FileAccess.get_sha256(path)
+		var paths: Array[String] = kart._meshy_source_paths()
+		paths.append(kart.shell_path)
+		for path: String in paths:
+			source_hashes[path] = FileAccess.get_sha256(path)
+			source_hashes[path + ".import"] = FileAccess.get_sha256(path + ".import")
+		var report: Dictionary = {
+			"engine": Engine.get_version_info(), "design": id,
+			"display_server": DisplayServer.get_name(), "operating_system": OS.get_name(),
+			"processor": OS.get_processor_name(),
+			"renderer_selection_scope": "CLI request in a headless process; no device rasterization is claimed.",
+			"arguments": OS.get_cmdline_args(),
+			"configured_renderer": ProjectSettings.get_setting("rendering/renderer/rendering_method"),
+			"probe_sha256": FileAccess.get_sha256(get_script().resource_path),
+			"source_hashes": source_hashes, "built": built,
+			"meshy_lod_count": kart.meshy_lod_meshes.size(), "fallback_reason": kart.meshy_fallback_reason,
+			"observations": kart.observations, "io_failures": kart.io_failures,
+		}
+		var file: FileAccess = FileAccess.open(directory + "/report.json", FileAccess.WRITE)
+		if file == null:
+			errors.append(id + ": report could not be written")
+		else:
+			file.store_string(JSON.stringify(report, "\t") + "\n")
+			file.close()
+		errors.append_array(kart.io_failures)
+		records.append({"design": id, "built": built, "meshy_lod_count": kart.meshy_lod_meshes.size(),
+			"fallback_reason": kart.meshy_fallback_reason, "report": id + "/report.json"})
+		print("[MeshyFingerprintProbe] RECORD ", JSON.stringify(report))
+		kart.free()
+	var summary: Dictionary = {"records": records, "errors": errors,
+		"scope": "Read-only importer/loader diagnosis; capture success does not assert family acceptance."}
+	var summary_file: FileAccess = FileAccess.open(output_dir + "/summary.json", FileAccess.WRITE)
+	if summary_file == null:
+		errors.append("summary could not be written")
+	else:
+		summary_file.store_string(JSON.stringify(summary, "\t") + "\n")
+		summary_file.close()
+	if not errors.is_empty():
+		print("[MeshyFingerprintProbe] FAIL: ", errors)
+		quit(1)
+		return
+	print("[MeshyFingerprintProbe] CAPTURED: ", records.size(), " representative families; original regression gates still required")
+	quit(0)

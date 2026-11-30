@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "source_commit": "b69baef6e11c05cf33900039786d4e2a92d9248d",
+  "run_id": 46289068086,
+  "run_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46289068086",
+  "failed_job_id": 141428263821,
+  "failed_job_name": "real-native-proof (precision)",
+  "failed_step": "Import the exact source revision",
+  "exit_code": 124,
+  "configured_import_timeout_seconds": 240,
+  "job_log_import_start_utc": "2026-11-29T17:21:21.3093588Z",
+  "job_log_failure_utc": "2026-11-29T17:25:21.3906717Z",
+  "artifact_id": 15321665839,
+  "artifact_name": "lumo-native-precision-46289068086",
+  "artifact_bytes": 34294,
+  "artifact_sha256": "50964aab3ba596c4557fe2f6c8a28e0520c319cdf59f8e71bde8ec2c555ea3d9",
+  "original_import_log": {
+    "archive_member": "native-proof/import.log",
+    "bytes": 801199,
+    "sha256": "640b136d91abfe608a2e2dd77cfd6beee9495b4cca41b0d1583b49fa436da584",
+    "line_count": 13119,
+    "matching_script_parse_compile_shader_error_lines": 0,
+    "last_reimport_entry": "[  95% ] reimport | straight_12m.glb"
+  },
+  "same_source_successful_sibling": {
+    "job_id": 141428263576,
+    "name": "real-native-proof (bauwelt)",
+    "conclusion": "success",
+    "import_started_utc": "2026-11-29T17:21:24.6111668Z",
+    "following_step_started_utc": "2026-11-29T17:25:05.4405424Z",
+    "observed_import_step_interval_seconds": 220.8293756,
+    "runtime_pass_marker": "[CreativeBuild] PASS: actual world, successful JSON reload, pause, 4 rendered screenshots",
+    "png_pass_marker": "[BauweltArtifact] PASS: all four real frames are 1280x720 PNGs"
+  },
+  "diagnosis": "The precision job exhausted the fixed 240-second first-import budget before its runtime capture started. Its original import log contains normal advancing import output at 95% and no matching engine/script error. The same-source Bauwelt sibling completed import and its runtime checks. This failure is independent of the separate production material assertions.",
+  "correction": {
+    "import_timeout_seconds": 600,
+    "import_only_single_threaded_scene": true,
+    "job_timeout_minutes": 20,
+    "precision_runtime_timeout_seconds_unchanged": 240,
+    "bauwelt_runtime_timeout_seconds_unchanged": 180,
+    "existing_error_and_pass_gates_unchanged": true
+  },
+  "validation_scope": "Diagnosis from actual remote jobs and digest-verified original artifact; corrected workflow syntax and unchanged runtime gates checked locally. No successful corrected CI execution is claimed.",
+  "original_decoded_job_log": {
+    "file": "precision-job-original.log.gz",
+    "uncompressed_bytes": 23520,
+    "uncompressed_sha256": "104f7616c3dcf3cf59561e632c54c61d15933bddb6aa6e40b2d4350fedbbba25",
+    "gzip_bytes": 6231,
+    "gzip_sha256": "5ec5cfffe972f5f1236038407c8a2a820b9d92487d6621d9a519d90066f06c19",
+    "source": "GitHub job-log connector response, preserved verbatim as UTF-8 and compressed with gzip mtime=0"
+  }
+}

@@ -1,0 +1,1278 @@
+{
+	"after": {
+		"all_gate_frustum": {
+			"clipped_triangle_count": 123,
+			"screen_bounds": [
+				32.3142623901367,
+				-0.000386238098144531,
+				557.052795410156,
+				720.000671386719
+			]
+		},
+		"camera": [
+			-0.995266437530518,
+			0.0,
+			-0.0971837639808655,
+			-0.00818257033824921,
+			0.996449172496796,
+			0.0837983340024948,
+			0.0968386828899384,
+			0.0841968879103661,
+			-0.99173241853714,
+			-314.072113037109,
+			20.2259349822998,
+			-57.1150779724121
+		],
+		"central_221_ray_hits": 29,
+		"corridor_63_ray_hits": 0,
+		"corridor_min_screen_x": 570.373168945312,
+		"corridor_points": [
+			{
+				"blocked": false,
+				"height_m": 0.0,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": false,
+				"height_m": 0.0,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 0.0,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 0.0,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 0.0,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 0.0,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 0.0,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 0.0,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 0.0,
+				"lateral_offset_m": 1.095
+			},
+			{
+				"blocked": false,
+				"height_m": 0.5,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": false,
+				"height_m": 0.5,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 0.5,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 0.5,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 0.5,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 0.5,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 0.5,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 0.5,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 0.5,
+				"lateral_offset_m": 1.095
+			},
+			{
+				"blocked": false,
+				"height_m": 1.0,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": false,
+				"height_m": 1.0,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 1.0,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 1.0,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 1.0,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 1.0,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 1.0,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 1.0,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 1.0,
+				"lateral_offset_m": 1.095
+			},
+			{
+				"blocked": false,
+				"height_m": 1.5,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": false,
+				"height_m": 1.5,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 1.5,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 1.5,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 1.5,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 1.5,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 1.5,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 1.5,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 1.5,
+				"lateral_offset_m": 1.095
+			},
+			{
+				"blocked": false,
+				"height_m": 2.0,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": false,
+				"height_m": 2.0,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 2.0,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 2.0,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 2.0,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 2.0,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 2.0,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 2.0,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 2.0,
+				"lateral_offset_m": 1.095
+			},
+			{
+				"blocked": false,
+				"height_m": 2.5,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": false,
+				"height_m": 2.5,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 2.5,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 2.5,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 2.5,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 2.5,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 2.5,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 2.5,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 2.5,
+				"lateral_offset_m": 1.095
+			},
+			{
+				"blocked": false,
+				"height_m": 3.0,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": false,
+				"height_m": 3.0,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 3.0,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 3.0,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 3.0,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 3.0,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 3.0,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 3.0,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 3.0,
+				"lateral_offset_m": 1.095
+			}
+		],
+		"corridor_scope": "9x7 sight segments to the authored PASSAGES.WIDEST_KART_M=2.19m corridor at the kart distance, from road height through 3.0m; no claim of a full vehicle render",
+		"hit_pixels": [
+			[
+				320.0,
+				144.0
+			],
+			[
+				320.0,
+				186.0
+			],
+			[
+				320.0,
+				228.0
+			],
+			[
+				320.0,
+				270.0
+			],
+			[
+				360.0,
+				270.0
+			],
+			[
+				320.0,
+				312.0
+			],
+			[
+				360.0,
+				312.0
+			],
+			[
+				320.0,
+				354.0
+			],
+			[
+				360.0,
+				354.0
+			],
+			[
+				320.0,
+				396.0
+			],
+			[
+				360.0,
+				396.0
+			],
+			[
+				320.0,
+				438.0
+			],
+			[
+				360.0,
+				438.0
+			],
+			[
+				320.0,
+				480.0
+			],
+			[
+				360.0,
+				480.0
+			],
+			[
+				320.0,
+				522.0
+			],
+			[
+				360.0,
+				522.0
+			],
+			[
+				520.0,
+				522.0
+			],
+			[
+				320.0,
+				564.0
+			],
+			[
+				360.0,
+				564.0
+			],
+			[
+				480.0,
+				564.0
+			],
+			[
+				320.0,
+				606.0
+			],
+			[
+				360.0,
+				606.0
+			],
+			[
+				440.0,
+				606.0
+			],
+			[
+				480.0,
+				606.0
+			],
+			[
+				320.0,
+				648.0
+			],
+			[
+				360.0,
+				648.0
+			],
+			[
+				400.0,
+				648.0
+			],
+			[
+				440.0,
+				648.0
+			]
+		],
+		"kart_position": [
+			-314.880096435547,
+			17.2585468292236,
+			-50.9195671081543
+		],
+		"lateral_m": 1.69999999403954,
+		"lookahead_sight_hit": false,
+		"post_frustum": {
+			"clipped_triangle_count": 10,
+			"screen_bounds": [
+				208.829010009766,
+				214.044952392578,
+				381.943420410156,
+				720.000671386719
+			]
+		},
+		"ray_scope": "17x13 grid x=320..960, y=144..648 on the actual 1280x720 camera, 120m segments against every unchanged gate/divider triangle; this grid reports retained obstacles and is not an all-clear requirement",
+		"target_sight_hit": false
+	},
+	"authored_lane": {
+		"frozen_phase": "open",
+		"lateral_m": 1.69999999403954,
+		"passage_id": "hafenschranke",
+		"rule": "authored_always_open_lane"
+	},
+	"before": {
+		"all_gate_frustum": {
+			"clipped_triangle_count": 123,
+			"screen_bounds": [
+				348.555358886719,
+				0.000407695770263672,
+				666.885864257812,
+				720.000061035156
+			]
+		},
+		"camera": [
+			-0.99526971578598,
+			0.0,
+			-0.0971505418419838,
+			-0.00829187780618668,
+			0.996350944042206,
+			0.0849470794200897,
+			0.0967960357666016,
+			0.0853508189320564,
+			-0.991637945175171,
+			-312.389770507812,
+			20.2531757354736,
+			-56.8721160888672
+		],
+		"central_221_ray_hits": 48,
+		"corridor_63_ray_hits": 35,
+		"corridor_min_screen_x": 569.716064453125,
+		"corridor_points": [
+			{
+				"blocked": true,
+				"height_m": 0.0,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": true,
+				"height_m": 0.0,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": true,
+				"height_m": 0.0,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": true,
+				"height_m": 0.0,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": true,
+				"height_m": 0.0,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 0.0,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 0.0,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 0.0,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 0.0,
+				"lateral_offset_m": 1.095
+			},
+			{
+				"blocked": true,
+				"height_m": 0.5,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": true,
+				"height_m": 0.5,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": true,
+				"height_m": 0.5,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": true,
+				"height_m": 0.5,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": true,
+				"height_m": 0.5,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 0.5,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 0.5,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 0.5,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 0.5,
+				"lateral_offset_m": 1.095
+			},
+			{
+				"blocked": true,
+				"height_m": 1.0,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": true,
+				"height_m": 1.0,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": true,
+				"height_m": 1.0,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": true,
+				"height_m": 1.0,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": true,
+				"height_m": 1.0,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 1.0,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 1.0,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 1.0,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 1.0,
+				"lateral_offset_m": 1.095
+			},
+			{
+				"blocked": true,
+				"height_m": 1.5,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": true,
+				"height_m": 1.5,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": true,
+				"height_m": 1.5,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": true,
+				"height_m": 1.5,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": true,
+				"height_m": 1.5,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 1.5,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 1.5,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 1.5,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 1.5,
+				"lateral_offset_m": 1.095
+			},
+			{
+				"blocked": true,
+				"height_m": 2.0,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": true,
+				"height_m": 2.0,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": true,
+				"height_m": 2.0,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": true,
+				"height_m": 2.0,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": true,
+				"height_m": 2.0,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 2.0,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 2.0,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 2.0,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 2.0,
+				"lateral_offset_m": 1.095
+			},
+			{
+				"blocked": true,
+				"height_m": 2.5,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": true,
+				"height_m": 2.5,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": true,
+				"height_m": 2.5,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": true,
+				"height_m": 2.5,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": true,
+				"height_m": 2.5,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 2.5,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 2.5,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 2.5,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 2.5,
+				"lateral_offset_m": 1.095
+			},
+			{
+				"blocked": true,
+				"height_m": 3.0,
+				"lateral_offset_m": -1.095
+			},
+			{
+				"blocked": true,
+				"height_m": 3.0,
+				"lateral_offset_m": -0.82125
+			},
+			{
+				"blocked": true,
+				"height_m": 3.0,
+				"lateral_offset_m": -0.5475
+			},
+			{
+				"blocked": true,
+				"height_m": 3.0,
+				"lateral_offset_m": -0.27375
+			},
+			{
+				"blocked": true,
+				"height_m": 3.0,
+				"lateral_offset_m": 0.0
+			},
+			{
+				"blocked": false,
+				"height_m": 3.0,
+				"lateral_offset_m": 0.27375
+			},
+			{
+				"blocked": false,
+				"height_m": 3.0,
+				"lateral_offset_m": 0.5475
+			},
+			{
+				"blocked": false,
+				"height_m": 3.0,
+				"lateral_offset_m": 0.82125
+			},
+			{
+				"blocked": false,
+				"height_m": 3.0,
+				"lateral_offset_m": 1.095
+			}
+		],
+		"corridor_scope": "9x7 sight segments to the authored PASSAGES.WIDEST_KART_M=2.19m corridor at the kart distance, from road height through 3.0m; no claim of a full vehicle render",
+		"hit_pixels": [
+			[
+				600.0,
+				144.0
+			],
+			[
+				640.0,
+				144.0
+			],
+			[
+				360.0,
+				186.0
+			],
+			[
+				400.0,
+				186.0
+			],
+			[
+				440.0,
+				186.0
+			],
+			[
+				480.0,
+				186.0
+			],
+			[
+				520.0,
+				186.0
+			],
+			[
+				560.0,
+				186.0
+			],
+			[
+				600.0,
+				186.0
+			],
+			[
+				640.0,
+				186.0
+			],
+			[
+				360.0,
+				228.0
+			],
+			[
+				400.0,
+				228.0
+			],
+			[
+				440.0,
+				228.0
+			],
+			[
+				480.0,
+				228.0
+			],
+			[
+				520.0,
+				228.0
+			],
+			[
+				560.0,
+				228.0
+			],
+			[
+				600.0,
+				228.0
+			],
+			[
+				640.0,
+				228.0
+			],
+			[
+				560.0,
+				270.0
+			],
+			[
+				600.0,
+				270.0
+			],
+			[
+				640.0,
+				270.0
+			],
+			[
+				560.0,
+				312.0
+			],
+			[
+				600.0,
+				312.0
+			],
+			[
+				640.0,
+				312.0
+			],
+			[
+				560.0,
+				354.0
+			],
+			[
+				600.0,
+				354.0
+			],
+			[
+				640.0,
+				354.0
+			],
+			[
+				560.0,
+				396.0
+			],
+			[
+				600.0,
+				396.0
+			],
+			[
+				640.0,
+				396.0
+			],
+			[
+				560.0,
+				438.0
+			],
+			[
+				600.0,
+				438.0
+			],
+			[
+				640.0,
+				438.0
+			],
+			[
+				560.0,
+				480.0
+			],
+			[
+				600.0,
+				480.0
+			],
+			[
+				640.0,
+				480.0
+			],
+			[
+				560.0,
+				522.0
+			],
+			[
+				600.0,
+				522.0
+			],
+			[
+				640.0,
+				522.0
+			],
+			[
+				560.0,
+				564.0
+			],
+			[
+				600.0,
+				564.0
+			],
+			[
+				640.0,
+				564.0
+			],
+			[
+				560.0,
+				606.0
+			],
+			[
+				600.0,
+				606.0
+			],
+			[
+				640.0,
+				606.0
+			],
+			[
+				560.0,
+				648.0
+			],
+			[
+				600.0,
+				648.0
+			],
+			[
+				640.0,
+				648.0
+			]
+		],
+		"kart_position": [
+			-313.191436767578,
+			17.2811870574951,
+			-50.7248229980469
+		],
+		"lateral_m": 0.0,
+		"lookahead_sight_hit": true,
+		"post_frustum": {
+			"clipped_triangle_count": 10,
+			"screen_bounds": [
+				553.549377441406,
+				215.768615722656,
+				660.804565429688,
+				719.999694824219
+			]
+		},
+		"ray_scope": "17x13 grid x=320..960, y=144..648 on the actual 1280x720 camera, 120m segments against every unchanged gate/divider triangle; this grid reports retained obstacles and is not an all-clear requirement",
+		"target_sight_hit": true
+	},
+	"checks": 18,
+	"driver_distance_m": 1339.66117431641,
+	"engine": {
+		"build": "official",
+		"hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+		"hex": 263683,
+		"major": 4,
+		"minor": 6,
+		"patch": 3,
+		"status": "stable",
+		"string": "4.6.3-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"gate": {
+		"entry": {
+			"approach_text": "Die Hafenschranke! Innen kurz warten oder außen am Wasser vorbei.",
+			"band": 2.5,
+			"closed": 2.2,
+			"cue": "gate_bell",
+			"cycle": 8.0,
+			"effect": "bump",
+			"hit_text": "Bumm – die Schranke! Bei Rot innen kurz warten.",
+			"id": "hafenschranke",
+			"kind": "gate",
+			"lat_max": -0.8,
+			"lat_min": -5.0,
+			"name": "Hafenschranke",
+			"object": "barrier",
+			"offset": 0.4,
+			"open": 4.2,
+			"plane": 1336.0,
+			"respawn": 1306.0,
+			"sign": "HAFENSCHRANKE\nInnen warten – außen am Wasser",
+			"theme": "harbor",
+			"wait_line": 1328.0,
+			"wait_start": 1298.0,
+			"warn": 1.6,
+			"warn_text": "Ding-dong! Die Schranke schwenkt. Innen warten oder außen vorbei.",
+			"zone_end": 1342.5,
+			"zone_start": 1298.0
+		},
+		"faces_sha256": "0088089a351255b805a2e8aee3e31ca78a6f2adace0ea7495540b788b3c990c8",
+		"mesh_aabb": [
+			-0.5,
+			-0.5,
+			-0.5,
+			1.0,
+			1.0,
+			1.0
+		],
+		"object_transform": [
+			-0.991297781467438,
+			-0.0148935681208968,
+			-0.130793705582619,
+			-0.0162803716957569,
+			0.999822020530701,
+			0.00954004656523466,
+			0.130628332495689,
+			0.0115863969549537,
+			-0.991363704204559,
+			-309.864776611328,
+			17.3675670623779,
+			-53.9782524108887
+		],
+		"post_path": "Passage_hafenschranke/GateObject0/(first MeshInstance3D)",
+		"post_transform": [
+			-0.495648890733719,
+			-0.00744678406044841,
+			-0.0653968527913094,
+			-0.0553532652556896,
+			3.39939498901367,
+			0.0324361585080624,
+			0.0653141662478447,
+			0.00579319847747684,
+			-0.49568185210228,
+			-312.469818115234,
+			19.0285415649414,
+			-54.3020973205566
+		],
+		"triangle_count": 388,
+		"unchanged": true
+	},
+	"reference_camera_max_component_delta": 0.000000000000511590769747272,
+	"scope": "Headless exact-source geometric and Label3D layout probe, not a full-world image or Android test",
+	"signs": {
+		"portal_after": [
+			{
+				"board_xy_bounds": [
+					-2.52238798141479,
+					-0.299997687339783,
+					2.52238798141479,
+					1.0000022649765
+				],
+				"label_aabb": [
+					-2.46417903900146,
+					-0.591791033744812,
+					0.0,
+					4.92835807800293,
+					1.18358206748962,
+					0.0
+				],
+				"outline_included": 0.058208953589201,
+				"pixel_size": 0.0194029845297337,
+				"text": "LUMO KART"
+			},
+			{
+				"board_xy_bounds": [
+					-1.20264256000519,
+					-0.92499965429306,
+					1.20258152484894,
+					-0.374999582767487
+				],
+				"label_aabb": [
+					-1.17798519134521,
+					-0.250373154878616,
+					0.0,
+					2.35597038269043,
+					0.500746309757233,
+					0.0
+				],
+				"outline_included": 0.0246268669143319,
+				"pixel_size": 0.00820895563811064,
+				"text": "Kristalltunnel"
+			}
+		],
+		"portal_before": [
+			{
+				"board_xy_bounds": [
+					-6.5,
+					-1.67499804496765,
+					6.5,
+					1.67500185966492
+				],
+				"label_aabb": [
+					-6.34999990463257,
+					-1.52499997615814,
+					0.0,
+					12.6999998092651,
+					3.04999995231628,
+					0.0
+				],
+				"outline_included": 0.150000002235174,
+				"pixel_size": 0.0500000007450581,
+				"text": "LUMO KART"
+			},
+			{
+				"board_xy_bounds": [
+					-2.92999982833862,
+					-1.41999816894531,
+					2.92999982833862,
+					-0.0799980759620667
+				],
+				"label_aabb": [
+					-2.86999988555908,
+					-0.610000014305115,
+					0.0,
+					5.73999977111816,
+					1.22000002861023,
+					0.0
+				],
+				"outline_included": 0.0599999986588955,
+				"pixel_size": 0.0199999995529652,
+				"text": "Kristalltunnel"
+			}
+		],
+		"portal_row_gap_m": 0.0750018954277039,
+		"warning_after": [
+			{
+				"board_xy_bounds": [
+					-1.36000001430511,
+					0.100212574005127,
+					1.36000001430511,
+					0.57979154586792
+				],
+				"label_aabb": [
+					-1.33852636814117,
+					-0.218315795063972,
+					0.0,
+					2.67705273628235,
+					0.436631590127945,
+					0.0
+				],
+				"outline_included": 0.021473684348166,
+				"pixel_size": 0.007157894782722,
+				"text": "HAFENSCHRANKE"
+			},
+			{
+				"board_xy_bounds": [
+					-1.36003053188324,
+					-0.466904401779175,
+					1.35996949672699,
+					-0.213088259100914
+				],
+				"label_aabb": [
+					-1.3486350774765,
+					-0.11554317176342,
+					0.0,
+					2.697270154953,
+					0.23108634352684,
+					0.0
+				],
+				"outline_included": 0.011364902369678,
+				"pixel_size": 0.00378830078989267,
+				"text": "Innen warten – außen am Wasser"
+			}
+		],
+		"warning_before": {
+			"board_xy_bounds": [
+				-5.38499975204468,
+				-0.959998071193695,
+				5.38499975204468,
+				0.960001885890961
+			],
+			"label_aabb": [
+				-5.33999967575073,
+				-0.914999961853027,
+				0.0,
+				10.6799993515015,
+				1.82999992370605,
+				0.0
+			],
+			"outline_included": 0.0449999989941716,
+			"pixel_size": 0.0149999996647239,
+			"text": "HAFENSCHRANKE\nInnen warten – außen am Wasser"
+		},
+		"warning_row_gap_m": 0.313300833106041
+	},
+	"status": "PASS",
+	"track_length_m": 1851.68286132812
+}

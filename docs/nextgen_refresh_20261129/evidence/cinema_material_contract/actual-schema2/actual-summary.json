@@ -1,0 +1,324 @@
+{
+  "schema": "lumo-cinema-material-contract-actual-schema2-v1",
+  "result": "PASS",
+  "scope": "Actual exact test helper on an isolated complete24 production fixture with schema2 feedback. No complete world render, exported PCK or Android claim.",
+  "engine_version": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "candidate_test_git_blob": "2d371de58b56eda589d9f3bce5dde7d8d11c505f",
+  "runner_git_blob": "7533ad71950bbefe06ecfc60c5f8e39b07a5d3be",
+  "probe_git_blob": "40dbb12943a066e1f2e9e654fef199e1c7403ac3",
+  "schema2_helper_git_blob": "c6905e0ee458e3b5db65f6d8f09ba60e56b556a2",
+  "schema2_generator_git_blob": "a786b48aff550e22dee9b3e59ab611f3f888fd7f",
+  "schema2_manifest_git_blob": "85fd6fb16516bdc50f2b374249db72f977c23d95",
+  "positive": {
+    "material_checks": 27756,
+    "meshy_families": 14,
+    "meshy_shells": 42,
+    "vehicles": 24
+  },
+  "designs": 24,
+  "mesh_families": 14,
+  "expected_rejections": [
+    {
+      "case": "legacy_assert",
+      "expected_function": "_check_legacy_material_binding",
+      "expected_line": 51,
+      "observed_error": "SCRIPT ERROR: Assertion failed: Imported authored PBR remains active",
+      "result": "EXPECTED_ASSERTION"
+    },
+    {
+      "case": "foreign_shader",
+      "expected_function": "_check_imported_material_binding",
+      "expected_line": 29,
+      "observed_error": "SCRIPT ERROR: Assertion failed: Only the exact Meshy paint shader may replace an eligible shell finish",
+      "result": "EXPECTED_ASSERTION"
+    },
+    {
+      "case": "wrong_atlas",
+      "expected_function": "_check_imported_material_binding",
+      "expected_line": 38,
+      "observed_error": "SCRIPT ERROR: Assertion failed: All Meshy LODs retain the same original atlas",
+      "result": "EXPECTED_ASSERTION"
+    },
+    {
+      "case": "wrong_albedo_factor",
+      "expected_function": "_check_imported_material_binding",
+      "expected_line": 39,
+      "observed_error": "SCRIPT ERROR: Assertion failed: Original albedo factors remain exact",
+      "result": "EXPECTED_ASSERTION"
+    },
+    {
+      "case": "wrong_uv_scale",
+      "expected_function": "_check_imported_material_binding",
+      "expected_line": 40,
+      "observed_error": "SCRIPT ERROR: Assertion failed: Original atlas scale remains exact",
+      "result": "EXPECTED_ASSERTION"
+    },
+    {
+      "case": "wrong_uv_offset",
+      "expected_function": "_check_imported_material_binding",
+      "expected_line": 41,
+      "observed_error": "SCRIPT ERROR: Assertion failed: Original atlas offset remains exact",
+      "result": "EXPECTED_ASSERTION"
+    },
+    {
+      "case": "wrong_roughness",
+      "expected_function": "_check_imported_material_binding",
+      "expected_line": 42,
+      "observed_error": "SCRIPT ERROR: Assertion failed.",
+      "result": "EXPECTED_ASSERTION"
+    },
+    {
+      "case": "wrong_metallic",
+      "expected_function": "_check_imported_material_binding",
+      "expected_line": 43,
+      "observed_error": "SCRIPT ERROR: Assertion failed.",
+      "result": "EXPECTED_ASSERTION"
+    },
+    {
+      "case": "wrong_specular",
+      "expected_function": "_check_imported_material_binding",
+      "expected_line": 44,
+      "observed_error": "SCRIPT ERROR: Assertion failed.",
+      "result": "EXPECTED_ASSERTION"
+    },
+    {
+      "case": "rich_source_normal",
+      "expected_function": "_check_imported_material_binding",
+      "expected_line": 37,
+      "observed_error": "SCRIPT ERROR: Assertion failed: Rich authored PBR features must remain outside the Meshy paint adapter",
+      "result": "EXPECTED_ASSERTION"
+    },
+    {
+      "case": "missing_meshy_meta",
+      "expected_function": "_check_imported_material_binding",
+      "expected_line": 24,
+      "observed_error": "SCRIPT ERROR: Assertion failed: Only installed Meshy shells use the paint adapter",
+      "result": "EXPECTED_ASSERTION"
+    },
+    {
+      "case": "authored_shader",
+      "expected_function": "_check_imported_material_binding",
+      "expected_line": 22,
+      "observed_error": "SCRIPT ERROR: Assertion failed: Imported authored PBR remains active",
+      "result": "EXPECTED_ASSERTION"
+    }
+  ],
+  "sources_unchanged": true,
+  "fixture_expansion": {
+    "command": [
+      "/workspace/scratch/9cef84347a83/lumo-shared-runtime/godot/Godot_v4.6.3-stable_linux.x86_64",
+      "--headless",
+      "--single-threaded-scene",
+      "--editor",
+      "--path",
+      "/tmp/lumo-root-cinema-contract-20261129/complete-24-project",
+      "--import"
+    ],
+    "exit_code": 0,
+    "source_files_before": 303,
+    "source_files_after": 303,
+    "changed_sources": [],
+    "added_sources": [],
+    "error_lines": [],
+    "log_sha256": "f99efb5cea8fd33a692d74822a38607f6ec7129f33d6820b6ca3c907c503434a",
+    "scope": "Only isolated fixture expansion with10 additional unchanged authored fleet GLBs and exact import profiles; shared fixture untouched."
+  },
+  "original_incomplete_fixture_attempt": {
+    "result": "FAIL_NOT_COUNTED_AS_FULL_PASS",
+    "reason": "First14 Meshy families completed; kupferpfeil.glb was absent from the deliberately small14-family fixture. Identical test then reran against a separate complete24 fixture; shared original fixture was never changed.",
+    "original_report_sha256": "29b948762b59cd8ae9601dfd31fe86bfe7bcae5a811a450154edd57470e5e161"
+  },
+  "archive": {
+    "name": "actual-cinema-contract-evidence.zip",
+    "bytes": 138181,
+    "sha256": "42c4b6b80f5a3b1cb6404fd64bea9a51a060915c00f5cf4fcda114a3b19fd4d8",
+    "files": [
+      {
+        "path": "actual-schema2/cinema-test-check-only.log",
+        "bytes": 73,
+        "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+      },
+      {
+        "path": "actual-schema2/engine-version.log",
+        "bytes": 32,
+        "sha256": "1e07780c365549219ffd8e6bd120a818c80424e8295d4ee7451c10d0ed0fa84f"
+      },
+      {
+        "path": "actual-schema2/executed-probe.gd.txt",
+        "bytes": 11401,
+        "sha256": "6fcf7a55cdd6254254d148cd985673c8b30888775584371dd62f68f6d98a3b44"
+      },
+      {
+        "path": "actual-schema2/legacy_assert.log",
+        "bytes": 727,
+        "sha256": "e70a547006e23fcc313ffd214d13a8b71245f4e42f8a4d61c2a71df9e97f5b15"
+      },
+      {
+        "path": "actual-schema2/positive.log",
+        "bytes": 5620,
+        "sha256": "e014f7a74718d2f445d87bda99bf61ae8eefbf67a30267b933b7e4174053f179"
+      },
+      {
+        "path": "actual-schema2/probe-check-only.log",
+        "bytes": 73,
+        "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+      },
+      {
+        "path": "actual-schema2/report.json",
+        "bytes": 4302,
+        "sha256": "29b948762b59cd8ae9601dfd31fe86bfe7bcae5a811a450154edd57470e5e161"
+      },
+      {
+        "path": "actual-schema2/source-bindings-after.json",
+        "bytes": 58723,
+        "sha256": "30950cedb1462a936602c7d35265bd5590c89e280ea1df390ace3074b89aa453"
+      },
+      {
+        "path": "actual-schema2/source-bindings-before.json",
+        "bytes": 58723,
+        "sha256": "30950cedb1462a936602c7d35265bd5590c89e280ea1df390ace3074b89aa453"
+      },
+      {
+        "path": "actual-complete24-schema2/authored_shader.log",
+        "bytes": 733,
+        "sha256": "2eeebed1dbff57ba7ab7609670d4399ffefcf97c4f92e6f4c331bec0b216719f"
+      },
+      {
+        "path": "actual-complete24-schema2/cinema-test-check-only.log",
+        "bytes": 73,
+        "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+      },
+      {
+        "path": "actual-complete24-schema2/engine-version.log",
+        "bytes": 32,
+        "sha256": "1e07780c365549219ffd8e6bd120a818c80424e8295d4ee7451c10d0ed0fa84f"
+      },
+      {
+        "path": "actual-complete24-schema2/executed-probe.gd.txt",
+        "bytes": 11401,
+        "sha256": "6fcf7a55cdd6254254d148cd985673c8b30888775584371dd62f68f6d98a3b44"
+      },
+      {
+        "path": "actual-complete24-schema2/foreign_shader.log",
+        "bytes": 766,
+        "sha256": "fa4ff22d77df95d89ed0503b88fd52d1fad323a9e862d82af41412ae0063902b"
+      },
+      {
+        "path": "actual-complete24-schema2/legacy_assert.log",
+        "bytes": 727,
+        "sha256": "9567695eba97fa127443d9d6d9a23b4c3171343fa96f3cf8677c5bec05c8688e"
+      },
+      {
+        "path": "actual-complete24-schema2/missing_meshy_meta.log",
+        "bytes": 749,
+        "sha256": "ddb5f39ca84265b45b3f7480a4b67046886d27c21ed3ecc40d7435581ed03ce8"
+      },
+      {
+        "path": "actual-complete24-schema2/positive.log",
+        "bytes": 4725,
+        "sha256": "8fc6976c275b3cbbed3e0cd4d79f7ede13b7c8fe6cd7dfd405ad7e5f6fbe98fd"
+      },
+      {
+        "path": "actual-complete24-schema2/probe-check-only.log",
+        "bytes": 73,
+        "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+      },
+      {
+        "path": "actual-complete24-schema2/report.json",
+        "bytes": 22321,
+        "sha256": "adbb4615386dc2e37a4d65f75285975743463f2250a6c3f3e6c4ca4674cd6fd6"
+      },
+      {
+        "path": "actual-complete24-schema2/rich_source_normal.log",
+        "bytes": 770,
+        "sha256": "8ec8871b4936263bb63d610f8b4603cda003c4b47eea1e2a2e8ac7bb1c2cfb15"
+      },
+      {
+        "path": "actual-complete24-schema2/source-bindings-after.json",
+        "bytes": 63786,
+        "sha256": "3827af96128c690ec8937697b80a8eff4c60cf6f2d0c7d7edb91e88f78f170b4"
+      },
+      {
+        "path": "actual-complete24-schema2/source-bindings-before.json",
+        "bytes": 63786,
+        "sha256": "3827af96128c690ec8937697b80a8eff4c60cf6f2d0c7d7edb91e88f78f170b4"
+      },
+      {
+        "path": "actual-complete24-schema2/wrong_albedo_factor.log",
+        "bytes": 737,
+        "sha256": "1c8329899e446bd264de557b2a49eb389526e1811a1a9fcd2d1984b1f8b788ac"
+      },
+      {
+        "path": "actual-complete24-schema2/wrong_atlas.log",
+        "bytes": 738,
+        "sha256": "e94a1ebc7ef6e46b6edd6b39fb61dc44a6f39724533e892aa49293a4713861eb"
+      },
+      {
+        "path": "actual-complete24-schema2/wrong_metallic.log",
+        "bytes": 695,
+        "sha256": "fdd000b913e1ab087683f38dcb3f91ff07d780ace59d58885ce9e31cb5146f23"
+      },
+      {
+        "path": "actual-complete24-schema2/wrong_roughness.log",
+        "bytes": 696,
+        "sha256": "8593110bca1a63ad8d35a89eec3ee18c57693083b294d5939d8bde124f7ea248"
+      },
+      {
+        "path": "actual-complete24-schema2/wrong_specular.log",
+        "bytes": 695,
+        "sha256": "23e2a8fd8bfc392ccfa48741e7aae5933d3fb1e67ff781ed1f444480d7a72559"
+      },
+      {
+        "path": "actual-complete24-schema2/wrong_uv_offset.log",
+        "bytes": 732,
+        "sha256": "19fa4bc415d3b7e0f8d858975db3c3975a2b703087febc60a04b3f505549941a"
+      },
+      {
+        "path": "actual-complete24-schema2/wrong_uv_scale.log",
+        "bytes": 730,
+        "sha256": "58fcfa85a153aaeab762f1d2fa8114798b012dc2e3b7c4e401dc03d420e8db1d"
+      },
+      {
+        "path": "runner.log",
+        "bytes": 178,
+        "sha256": "6648ed2bfc9ef07b169e20b91636cec8657edc6d55bfbc3a4445332b6b93e962"
+      },
+      {
+        "path": "runner-complete24.log",
+        "bytes": 1048,
+        "sha256": "fdfef5d90ca5716e48e04f92eeb72174016fd7a33d4bac22417d27e9f835437f"
+      },
+      {
+        "path": "complete24-before-import.json",
+        "bytes": 36547,
+        "sha256": "9d70874625afa8cd43491f53da4bf32ec0d56cd6dcb131deab408b290f5c5a1d"
+      },
+      {
+        "path": "complete24-after-import.json",
+        "bytes": 36547,
+        "sha256": "9d70874625afa8cd43491f53da4bf32ec0d56cd6dcb131deab408b290f5c5a1d"
+      },
+      {
+        "path": "complete24-added-bindings.json",
+        "bytes": 5095,
+        "sha256": "168453615ca1c3c864afbc98911a5fef8529112bc5b684ebf0e38582b9784904"
+      },
+      {
+        "path": "complete24-import.log",
+        "bytes": 7260,
+        "sha256": "f99efb5cea8fd33a692d74822a38607f6ec7129f33d6820b6ca3c907c503434a"
+      },
+      {
+        "path": "complete24-import-result.json",
+        "bytes": 659,
+        "sha256": "11267eeda31f0d474cee528f31fdf08c1dac11fbb3cbd30cb0d3f6c5a8234057"
+      },
+      {
+        "path": "native72-fleet-bindings.json",
+        "bytes": 6432,
+        "sha256": "94d7015aa15b26a8c4b455458a162f39bce6d60f12285406740190959789da4d"
+      }
+    ]
+  }
+}

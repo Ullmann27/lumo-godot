@@ -1,0 +1,44 @@
+extends SceneTree
+const FEEDBACK = preload("res://scripts/games/kart_meshy_feedback.gd")
+const IDS: Array[String] = [
+	"comet", "gecko_velo", "boru_rally", "glider", "nala_comet", "noa_tide", "iva_aurora",
+	"turbo", "zuri_volt", "blitz", "terra", "koloss", "phantom", "stella",
+]
+func _initialize() -> void:
+	var rows: Array[Dictionary] = []
+	var failures: Array[String] = []
+	for id: String in IDS:
+		var path: String = "res://assets/kart/production/meshy/" + id + ".glb"
+		var scene: PackedScene = load(path) as PackedScene
+		if scene == null:
+			failures.append(id + ": import unavailable")
+			continue
+		var node: Node3D = scene.instantiate() as Node3D
+		var meshes: Array[Node] = node.find_children("*", "MeshInstance3D", true, false)
+		if node is MeshInstance3D:
+			meshes.push_front(node)
+		if meshes.size() != 1:
+			failures.append(id + ": unexpected mesh count")
+			node.free()
+			continue
+		var mesh: ArrayMesh = (meshes[0] as MeshInstance3D).mesh as ArrayMesh
+		var automatic: int = 0
+		var index_counts: Array[int] = []
+		for surface: int in range(mesh.get_surface_count()):
+			var data: Dictionary = RenderingServer.mesh_get_surface(mesh.get_rid(), surface)
+			automatic += (data.get("lods", []) as Array).size()
+			index_counts.append(int(data.get("index_count", 0)))
+		if automatic != 0:
+			failures.append(id + ": hidden automatic LODs")
+		rows.append({"id": id, "source_sha256": FileAccess.get_sha256(path),
+			"import_parameters_sha256": FileAccess.get_sha256(path + ".import"),
+			"imported_buffer_fingerprint": FEEDBACK.fingerprint(mesh),
+			"surfaces": mesh.get_surface_count(), "primary_index_counts": index_counts,
+			"automatic_lod_count": automatic})
+		node.free()
+	var result: Dictionary = {"engine": Engine.get_version_info(), "rows": rows, "failures": failures,
+		"probe_sha256": FileAccess.get_sha256("res://probe_no_auto_lod.gd"),
+		"passed": failures.is_empty() and rows.size() == IDS.size()}
+	print(JSON.stringify(result))
+	print("[MeshyManualLOD] ", "PASS" if result.passed else "FAIL", ": 14 actual imported originals; automatic index sets = 0")
+	quit(0 if result.passed else 1)

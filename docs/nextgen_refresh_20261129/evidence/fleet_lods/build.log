@@ -1,0 +1,230 @@
+18:04:59 | INFO: Data are loaded, start creating Blender stuff
+18:04:59 | INFO: Blender create Mesh node geometry_0
+18:04:59 | INFO: glTF import finished in 0.02s
+ERROR Draco mesh compression is not available because library could not be found at /usr/bin/4.3/python/lib/python3.13/site-packages/libextern_draco.so
+18:05:00 | INFO: Starting glTF 2.0 export
+18:05:00 | INFO: Extracting primitive: blitz_lod1
+18:05:00 | INFO: Primitives created: 1
+18:05:00 | INFO: Finished glTF 2.0 export in 0.008678197860717773 s
+
+[MeshyLOD] PASS blitz LOD1: 7999 triangles, 340044 bytes, bbox delta 0.066%
+18:05:00 | INFO: Starting glTF 2.0 export
+18:05:00 | INFO: Extracting primitive: blitz_lod2
+18:05:00 | INFO: Primitives created: 1
+18:05:00 | INFO: Finished glTF 2.0 export in 0.00404047966003418 s
+
+[MeshyLOD] PASS blitz LOD2: 3000 triangles, 149592 bytes, bbox delta 0.336%
+18:05:00 | INFO: Data are loaded, start creating Blender stuff
+18:05:00 | INFO: Blender create Mesh node geometry_0
+18:05:00 | INFO: glTF import finished in 0.03s
+18:05:00 | INFO: Starting glTF 2.0 export
+18:05:00 | INFO: Extracting primitive: boru_rally_lod1
+18:05:00 | INFO: Primitives created: 1
+18:05:00 | INFO: Finished glTF 2.0 export in 0.007637977600097656 s
+
+[MeshyLOD] PASS boru_rally LOD1: 8000 triangles, 375128 bytes, bbox delta 0.172%
+18:05:00 | INFO: Starting glTF 2.0 export
+18:05:00 | INFO: Extracting primitive: boru_rally_lod2
+18:05:00 | INFO: Primitives created: 1
+18:05:00 | INFO: Finished glTF 2.0 export in 0.0057811737060546875 s
+
+[MeshyLOD] PASS boru_rally LOD2: 3000 triangles, 165916 bytes, bbox delta 0.277%
+18:05:00 | INFO: Data are loaded, start creating Blender stuff
+18:05:00 | INFO: Blender create Mesh node geometry_0
+18:05:00 | INFO: glTF import finished in 0.02s
+18:05:00 | INFO: Starting glTF 2.0 export
+18:05:00 | INFO: Extracting primitive: comet_lod1
+18:05:01 | INFO: Primitives created: 1
+18:05:01 | INFO: Finished glTF 2.0 export in 0.008689403533935547 s
+
+[MeshyLOD] PASS comet LOD1: 8000 triangles, 343088 bytes, bbox delta 0.118%
+18:05:01 | INFO: Starting glTF 2.0 export
+18:05:01 | INFO: Extracting primitive: comet_lod2
+18:05:01 | INFO: Primitives created: 1
+18:05:01 | INFO: Finished glTF 2.0 export in 0.003857135772705078 s
+
+[MeshyLOD] PASS comet LOD2: 3000 triangles, 147612 bytes, bbox delta 0.203%
+18:05:01 | INFO: Data are loaded, start creating Blender stuff
+18:05:01 | INFO: Blender create Mesh node geometry_0
+18:05:01 | INFO: glTF import finished in 0.02s
+18:05:01 | INFO: Starting glTF 2.0 export
+18:05:01 | INFO: Extracting primitive: gecko_velo_lod1
+18:05:01 | INFO: Primitives created: 1
+18:05:01 | INFO: Finished glTF 2.0 export in 0.009372711181640625 s
+
+[MeshyLOD] PASS gecko_velo LOD1: 8000 triangles, 329140 bytes, bbox delta 0.110%
+18:05:01 | INFO: Starting glTF 2.0 export
+18:05:01 | INFO: Extracting primitive: gecko_velo_lod2
+18:05:01 | INFO: Primitives created: 1
+18:05:01 | INFO: Finished glTF 2.0 export in 0.004248380661010742 s
+
+[MeshyLOD] PASS gecko_velo LOD2: 3000 triangles, 148288 bytes, bbox delta 0.547%
+18:05:01 | INFO: Data are loaded, start creating Blender stuff
+18:05:01 | INFO: Blender create Mesh node geometry_0
+18:05:01 | INFO: glTF import finished in 0.02s
+18:05:01 | INFO: Starting glTF 2.0 export
+18:05:01 | INFO: Extracting primitive: glider_lod1
+18:05:01 | INFO: Primitives created: 1
+18:05:01 | INFO: Finished glTF 2.0 export in 0.00892186164855957 s
+
+[MeshyLOD] PASS glider LOD1: 8000 triangles, 303660 bytes, bbox delta 0.083%
+18:05:01 | INFO: Starting glTF 2.0 export
+18:05:01 | INFO: Extracting primitive: glider_lod2
+18:05:01 | INFO: Primitives created: 1
+18:05:01 | INFO: Finished glTF 2.0 export in 0.0041997432708740234 s
+
+[MeshyLOD] PASS glider LOD2: 3000 triangles, 137340 bytes, bbox delta 0.476%
+18:05:01 | INFO: Data are loaded, start creating Blender stuff
+18:05:01 | INFO: Blender create Mesh node geometry_0
+18:05:01 | INFO: glTF import finished in 0.03s
+18:05:02 | INFO: Starting glTF 2.0 export
+18:05:02 | INFO: Extracting primitive: iva_aurora_lod1
+18:05:02 | INFO: Primitives created: 1
+18:05:02 | INFO: Finished glTF 2.0 export in 0.010500669479370117 s
+
+[MeshyLOD] PASS iva_aurora LOD1: 7999 triangles, 346900 bytes, bbox delta 0.062%
+18:05:02 | INFO: Starting glTF 2.0 export
+18:05:02 | INFO: Extracting primitive: iva_aurora_lod2
+18:05:02 | INFO: Primitives created: 1
+18:05:02 | INFO: Finished glTF 2.0 export in 0.0036973953247070312 s
+
+[MeshyLOD] PASS iva_aurora LOD2: 3000 triangles, 151264 bytes, bbox delta 0.336%
+18:05:02 | INFO: Data are loaded, start creating Blender stuff
+18:05:02 | INFO: Blender create Mesh node geometry_0
+18:05:02 | INFO: glTF import finished in 0.02s
+18:05:02 | INFO: Starting glTF 2.0 export
+18:05:02 | INFO: Extracting primitive: koloss_lod1
+18:05:02 | INFO: Primitives created: 1
+18:05:02 | INFO: Finished glTF 2.0 export in 0.007842540740966797 s
+
+[MeshyLOD] PASS koloss LOD1: 8000 triangles, 334800 bytes, bbox delta 0.242%
+18:05:02 | INFO: Starting glTF 2.0 export
+18:05:02 | INFO: Extracting primitive: koloss_lod2
+18:05:02 | INFO: Primitives created: 1
+18:05:02 | INFO: Finished glTF 2.0 export in 0.00413203239440918 s
+
+[MeshyLOD] PASS koloss LOD2: 3000 triangles, 150552 bytes, bbox delta 0.364%
+18:05:02 | INFO: Data are loaded, start creating Blender stuff
+18:05:02 | INFO: Blender create Mesh node geometry_0
+18:05:02 | INFO: glTF import finished in 0.02s
+18:05:02 | INFO: Starting glTF 2.0 export
+18:05:02 | INFO: Extracting primitive: nala_comet_lod1
+18:05:02 | INFO: Primitives created: 1
+18:05:02 | INFO: Finished glTF 2.0 export in 0.00868082046508789 s
+
+[MeshyLOD] PASS nala_comet LOD1: 8000 triangles, 332532 bytes, bbox delta 0.136%
+18:05:02 | INFO: Starting glTF 2.0 export
+18:05:02 | INFO: Extracting primitive: nala_comet_lod2
+18:05:02 | INFO: Primitives created: 1
+18:05:02 | INFO: Finished glTF 2.0 export in 0.0037240982055664062 s
+
+[MeshyLOD] PASS nala_comet LOD2: 3000 triangles, 147776 bytes, bbox delta 1.438%
+18:05:02 | INFO: Data are loaded, start creating Blender stuff
+18:05:02 | INFO: Blender create Mesh node geometry_0
+18:05:02 | INFO: glTF import finished in 0.03s
+18:05:03 | INFO: Starting glTF 2.0 export
+18:05:03 | INFO: Extracting primitive: noa_tide_lod1
+18:05:03 | INFO: Primitives created: 1
+18:05:03 | INFO: Finished glTF 2.0 export in 0.009826421737670898 s
+
+[MeshyLOD] PASS noa_tide LOD1: 8000 triangles, 326960 bytes, bbox delta 0.166%
+18:05:03 | INFO: Starting glTF 2.0 export
+18:05:03 | INFO: Extracting primitive: noa_tide_lod2
+18:05:03 | INFO: Primitives created: 1
+18:05:03 | INFO: Finished glTF 2.0 export in 0.0036873817443847656 s
+
+[MeshyLOD] PASS noa_tide LOD2: 3000 triangles, 148668 bytes, bbox delta 1.106%
+18:05:03 | INFO: Data are loaded, start creating Blender stuff
+18:05:03 | INFO: Blender create Mesh node geometry_0
+18:05:03 | INFO: glTF import finished in 0.02s
+18:05:03 | INFO: Starting glTF 2.0 export
+18:05:03 | INFO: Extracting primitive: phantom_lod1
+18:05:03 | INFO: Primitives created: 1
+18:05:03 | INFO: Finished glTF 2.0 export in 0.008974313735961914 s
+
+[MeshyLOD] PASS phantom LOD1: 8000 triangles, 332048 bytes, bbox delta 0.094%
+18:05:03 | INFO: Starting glTF 2.0 export
+18:05:03 | INFO: Extracting primitive: phantom_lod2
+18:05:03 | INFO: Primitives created: 1
+18:05:03 | INFO: Finished glTF 2.0 export in 0.004203081130981445 s
+
+[MeshyLOD] PASS phantom LOD2: 3000 triangles, 146684 bytes, bbox delta 0.161%
+18:05:03 | INFO: Data are loaded, start creating Blender stuff
+18:05:03 | INFO: Blender create Mesh node geometry_0
+18:05:03 | INFO: glTF import finished in 0.02s
+18:05:03 | INFO: Starting glTF 2.0 export
+18:05:03 | INFO: Extracting primitive: stella_lod1
+18:05:03 | INFO: Primitives created: 1
+18:05:03 | INFO: Finished glTF 2.0 export in 0.00791311264038086 s
+
+[MeshyLOD] PASS stella LOD1: 8000 triangles, 326384 bytes, bbox delta 0.068%
+18:05:04 | INFO: Starting glTF 2.0 export
+18:05:04 | INFO: Extracting primitive: stella_lod2
+18:05:04 | INFO: Primitives created: 1
+18:05:04 | INFO: Finished glTF 2.0 export in 0.003942966461181641 s
+
+[MeshyLOD] PASS stella LOD2: 3000 triangles, 151484 bytes, bbox delta 0.673%
+18:05:04 | INFO: Data are loaded, start creating Blender stuff
+18:05:04 | INFO: Blender create Mesh node geometry_0
+18:05:04 | INFO: glTF import finished in 0.03s
+18:05:04 | INFO: Starting glTF 2.0 export
+18:05:04 | INFO: Extracting primitive: terra_lod1
+18:05:04 | INFO: Primitives created: 1
+18:05:04 | INFO: Finished glTF 2.0 export in 0.008476018905639648 s
+
+[MeshyLOD] PASS terra LOD1: 7998 triangles, 319232 bytes, bbox delta 0.143%
+18:05:04 | INFO: Starting glTF 2.0 export
+18:05:04 | INFO: Extracting primitive: terra_lod2
+18:05:04 | INFO: Primitives created: 1
+18:05:04 | INFO: Finished glTF 2.0 export in 0.004060268402099609 s
+
+[MeshyLOD] PASS terra LOD2: 3000 triangles, 142904 bytes, bbox delta 0.750%
+18:05:04 | INFO: Data are loaded, start creating Blender stuff
+18:05:04 | INFO: Blender create Mesh node geometry_0
+18:05:04 | INFO: glTF import finished in 0.02s
+18:05:04 | INFO: Starting glTF 2.0 export
+18:05:04 | INFO: Extracting primitive: turbo_lod1
+18:05:04 | INFO: Primitives created: 1
+18:05:04 | INFO: Finished glTF 2.0 export in 0.00825643539428711 s
+
+[MeshyLOD] PASS turbo LOD1: 8000 triangles, 308876 bytes, bbox delta 0.062%
+18:05:04 | INFO: Starting glTF 2.0 export
+18:05:04 | INFO: Extracting primitive: turbo_lod2
+18:05:04 | INFO: Primitives created: 1
+18:05:04 | INFO: Finished glTF 2.0 export in 0.00450897216796875 s
+
+[MeshyLOD] PASS turbo LOD2: 3000 triangles, 138936 bytes, bbox delta 0.801%
+18:05:04 | INFO: Data are loaded, start creating Blender stuff
+18:05:04 | INFO: Blender create Mesh node geometry_0
+18:05:04 | INFO: glTF import finished in 0.02s
+18:05:04 | INFO: Starting glTF 2.0 export
+18:05:04 | INFO: Extracting primitive: zuri_volt_lod1
+18:05:04 | INFO: Primitives created: 1
+18:05:04 | INFO: Finished glTF 2.0 export in 0.009445905685424805 s
+
+[MeshyLOD] PASS zuri_volt LOD1: 8000 triangles, 343316 bytes, bbox delta 0.053%
+18:05:05 | INFO: Starting glTF 2.0 export
+18:05:05 | INFO: Extracting primitive: zuri_volt_lod2
+18:05:05 | INFO: Primitives created: 1
+18:05:05 | INFO: Finished glTF 2.0 export in 0.0039997100830078125 s
+
+[MeshyLOD] PASS zuri_volt LOD2: 3000 triangles, 150944 bytes, bbox delta 0.787%
+18:05:05 | INFO: Data are loaded, start creating Blender stuff
+18:05:05 | INFO: Blender create Mesh node geometry_0
+18:05:05 | INFO: glTF import finished in 0.02s
+18:05:05 | INFO: Starting glTF 2.0 export
+18:05:05 | INFO: Extracting primitive: comet_lod1
+18:05:05 | INFO: Primitives created: 1
+18:05:05 | INFO: Finished glTF 2.0 export in 0.008515596389770508 s
+
+[MeshyLOD] PASS comet LOD1: 8000 triangles, 343088 bytes, bbox delta 0.118%
+18:05:05 | INFO: Starting glTF 2.0 export
+18:05:05 | INFO: Extracting primitive: comet_lod2
+18:05:05 | INFO: Primitives created: 1
+18:05:05 | INFO: Finished glTF 2.0 export in 0.0036156177520751953 s
+
+[MeshyLOD] PASS comet LOD2: 3000 triangles, 147612 bytes, bbox delta 0.203%
+[MeshyLOD] COMPLETE {"vehicles": 14, "generated_glbs": 28, "generated_bytes": 6740068, "triangles_lod1": 111996, "triangles_lod2": 42000, "all_exported_normals_valid": true, "source_referenced_zero_normals_unchanged": 111, "bbox_target_met_count": 21, "bbox_required_limit_met_count": 28}
+Blender 4.3.2
+
+Blender quit

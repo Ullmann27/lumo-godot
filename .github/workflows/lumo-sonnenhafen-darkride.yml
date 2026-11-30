@@ -28,7 +28,7 @@ permissions:
 jobs:
   darkride-real-engine:
     runs-on: ubuntu-latest
-    timeout-minutes: 28
+    timeout-minutes: 34
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,8 +44,10 @@ jobs:
       - name: Compile full project and new darkride shader
         run: |
           set -euo pipefail
-          timeout 240s godot --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/darkride-import.log"
-          ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/darkride-import.log"
+          timeout 600s godot --headless --single-threaded-scene --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/darkride-import.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/darkride-import.log"; then
+            exit 1
+          fi
       - name: Regression with real high and low detail Sonnenhafen worlds
         run: |
           python3 tools/run_godot_probe.py --timeout 240 --log "$RUNNER_TEMP/darkride-regression.log" --required '[Darkride] PASS:' -- \

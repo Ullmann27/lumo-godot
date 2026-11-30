@@ -1,0 +1,82 @@
+{
+  "schema": "lumo-cinema-material-contract-review-v1",
+  "status": "UNEXECUTED_EXECUTOR_UNAVAILABLE",
+  "product_basis_commit": "994ae4750cd2ddb051ee2399b744538df696b631",
+  "candidate_test": {
+    "path": "scripts/tests/kart_cinema_kart_regression.gd",
+    "git_blob": "2d371de58b56eda589d9f3bce5dde7d8d11c505f",
+    "chars": 7109
+  },
+  "previous_test_git_blob": "f63a2ebf9094925af36b9ee544ce198efa7fed64",
+  "material_adapter_git_blob": "52ee560c3e88f6d2c1c2d4aabe0ced65b8455bfa",
+  "static_findings": {
+    "candidate_blob": "2d371de58b56eda589d9f3bce5dde7d8d11c505f",
+    "basis_blob": "f63a2ebf9094925af36b9ee544ce198efa7fed64",
+    "runtime_material_blob": "52ee560c3e88f6d2c1c2d4aabe0ced65b8455bfa",
+    "unchangedRemainderAfterHelperInsertion": true,
+    "execution_status": "UNEXECUTED_EXECUTOR_UNAVAILABLE",
+    "restored_exact_old": true
+  },
+  "actual_prior_failure": {
+    "run": 46309271146,
+    "job": 141491707899,
+    "source_head_sha": "994ae4750cd2ddb051ee2399b744538df696b631",
+    "api": "https://api.github.com/repos/Ullmann27/lumo-godot/actions/jobs/141491707899/logs",
+    "first_line_one_based": 14271,
+    "full_log_chars": 1277401,
+    "description": "Verbatim contiguous original log excerpt, not a newly executed probe"
+  },
+  "planned_execution": {
+    "positive_vehicles": 24,
+    "positive_meshy_families": 14,
+    "positive_shells": 42,
+    "quality_sequence": [
+      "high",
+      "low",
+      "high"
+    ],
+    "selected_lods": [
+      0,
+      1,
+      2
+    ],
+    "baseline_legacy_assertion_cases": 1,
+    "negative_cases": 11,
+    "check_only_required": true,
+    "original_source_and_import_buffer_integrity_required": true,
+    "does_not_run_import": true,
+    "does_not_instantiate_full_kart_driver_or_world": true
+  },
+  "artifact_entries": [
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/cinema_material_contract/cinema_material_contract_probe.gd.txt",
+      "sha": "40dbb12943a066e1f2e9e654fef199e1c7403ac3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/cinema_material_contract/run_cinema_material_contract_probe.py",
+      "sha": "7533ad71950bbefe06ecfc60c5f8e39b07a5d3be",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/cinema_material_contract/README.md",
+      "sha": "3d081220c096e66d55f40831c03c55c97c991914",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/cinema_material_contract/darkride-994-original-assert-excerpt.log",
+      "sha": "10d52c2a1f29859aba6f39ed3650fdce7ac23dc5",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "remote_text_readback": "All four provided UTF-8 artifacts matched their stored full text exactly",
+  "limitations": [
+    "Neither GDScript check-only nor the new engine RED/GREEN suite has run.",
+    "The executor became unavailable before execution; no passing result is claimed.",
+    "The complete Fleet renderer and Android acceptance remain separate."
+  ]
+}

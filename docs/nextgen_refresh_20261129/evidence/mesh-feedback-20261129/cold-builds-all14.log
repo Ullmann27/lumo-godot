@@ -1,0 +1,56 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":115110,"cold_feedback_load_usec":3418,"feedback_lods":3,"geometry_shared":true,"id":"comet","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":19053,"vertices":15858},{"automatic_lods":0,"lod":1,"triangles":13579,"vertices":15161},{"automatic_lods":0,"lod":2,"triangles":10775,"vertices":13321}],"warm_build_usec":1273,"warm_feedback_load_usec":55}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":121912,"cold_feedback_load_usec":3487,"feedback_lods":3,"geometry_shared":true,"id":"gecko_velo","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":19129,"vertices":15408},{"automatic_lods":0,"lod":1,"triangles":11423,"vertices":13847},{"automatic_lods":0,"lod":2,"triangles":11093,"vertices":13594}],"warm_build_usec":1371,"warm_feedback_load_usec":57}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":105755,"cold_feedback_load_usec":3858,"feedback_lods":3,"geometry_shared":true,"id":"boru_rally","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":18964,"vertices":17216},{"automatic_lods":0,"lod":1,"triangles":12334,"vertices":15745},{"automatic_lods":0,"lod":2,"triangles":12038,"vertices":15519}],"warm_build_usec":1366,"warm_feedback_load_usec":66}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":154135,"cold_feedback_load_usec":2709,"feedback_lods":3,"geometry_shared":true,"id":"glider","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":18624,"vertices":13973},{"automatic_lods":0,"lod":1,"triangles":11790,"vertices":12583},{"automatic_lods":0,"lod":2,"triangles":8814,"vertices":10542}],"warm_build_usec":1292,"warm_feedback_load_usec":51}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":149025,"cold_feedback_load_usec":3722,"feedback_lods":3,"geometry_shared":true,"id":"nala_comet","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":19070,"vertices":15507},{"automatic_lods":0,"lod":1,"triangles":11944,"vertices":15035},{"automatic_lods":0,"lod":2,"triangles":11560,"vertices":14757}],"warm_build_usec":1287,"warm_feedback_load_usec":58}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":107354,"cold_feedback_load_usec":5399,"feedback_lods":3,"geometry_shared":true,"id":"noa_tide","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":19205,"vertices":15361},{"automatic_lods":0,"lod":1,"triangles":11299,"vertices":14596},{"automatic_lods":0,"lod":2,"triangles":10969,"vertices":14364}],"warm_build_usec":1865,"warm_feedback_load_usec":94}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":104936,"cold_feedback_load_usec":3363,"feedback_lods":3,"geometry_shared":true,"id":"iva_aurora","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":19015,"vertices":16015},{"automatic_lods":0,"lod":1,"triangles":11229,"vertices":14276},{"automatic_lods":0,"lod":2,"triangles":10973,"vertices":14108}],"warm_build_usec":1705,"warm_feedback_load_usec":51}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":180663,"cold_feedback_load_usec":3712,"feedback_lods":3,"geometry_shared":true,"id":"turbo","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":18976,"vertices":14447},{"automatic_lods":0,"lod":1,"triangles":11592,"vertices":12407},{"automatic_lods":0,"lod":2,"triangles":9094,"vertices":10750}],"warm_build_usec":1389,"warm_feedback_load_usec":51}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":99946,"cold_feedback_load_usec":5935,"feedback_lods":3,"geometry_shared":true,"id":"zuri_volt","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":17786,"vertices":15309},{"automatic_lods":0,"lod":1,"triangles":11202,"vertices":14796},{"automatic_lods":0,"lod":2,"triangles":10920,"vertices":14575}],"warm_build_usec":2282,"warm_feedback_load_usec":100}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":96188,"cold_feedback_load_usec":3472,"feedback_lods":3,"geometry_shared":true,"id":"blitz","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":18961,"vertices":15894},{"automatic_lods":0,"lod":1,"triangles":10789,"vertices":14163},{"automatic_lods":0,"lod":2,"triangles":10559,"vertices":13959}],"warm_build_usec":1377,"warm_feedback_load_usec":54}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":94670,"cold_feedback_load_usec":4035,"feedback_lods":3,"geometry_shared":true,"id":"terra","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":19083,"vertices":14889},{"automatic_lods":0,"lod":1,"triangles":11229,"vertices":13833},{"automatic_lods":0,"lod":2,"triangles":10849,"vertices":13514}],"warm_build_usec":1316,"warm_feedback_load_usec":59}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":108053,"cold_feedback_load_usec":3748,"feedback_lods":3,"geometry_shared":true,"id":"koloss","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":18899,"vertices":15508},{"automatic_lods":0,"lod":1,"triangles":12447,"vertices":13812},{"automatic_lods":0,"lod":2,"triangles":11973,"vertices":13514}],"warm_build_usec":1262,"warm_feedback_load_usec":60}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":111567,"cold_feedback_load_usec":5277,"feedback_lods":3,"geometry_shared":true,"id":"phantom","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":19123,"vertices":15498},{"automatic_lods":0,"lod":1,"triangles":13087,"vertices":14652},{"automatic_lods":0,"lod":2,"triangles":10449,"vertices":12863}],"warm_build_usec":1813,"warm_feedback_load_usec":58}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"failures":[],"rows":[{"cold_build_usec":90066,"cold_feedback_load_usec":3515,"feedback_lods":3,"geometry_shared":true,"id":"stella","material_isolated":true,"shell_counts":[{"automatic_lods":0,"lod":0,"triangles":19100,"vertices":15052},{"automatic_lods":0,"lod":1,"triangles":12916,"vertices":14501},{"automatic_lods":0,"lod":2,"triangles":9736,"vertices":12273}],"warm_build_usec":1381,"warm_feedback_load_usec":56}]}
+[MeshyFeedbackLoad] PASS: prepared geometry, strict shell counts, private brake state

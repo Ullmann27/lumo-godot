@@ -1,0 +1,86 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[MeshyKart] FAIL: comet keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: comet keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: comet keeps its existing functional light surfaces at LOD2
+[MeshyKart] comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] FAIL: gecko_velo keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: gecko_velo keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: gecko_velo keeps its existing functional light surfaces at LOD2
+[MeshyKart] gecko_velo teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] FAIL: boru_rally keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: boru_rally keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: boru_rally keeps its existing functional light surfaces at LOD2
+[MeshyKart] boru_rally teardown tracked=0 scene_released=true audio_released=true elapsed_ms=6
+[MeshyKart] FAIL: glider keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: glider keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: glider keeps its existing functional light surfaces at LOD2
+[MeshyKart] glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=8
+[MeshyKart] FAIL: nala_comet keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: nala_comet keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: nala_comet keeps its existing functional light surfaces at LOD2
+[MeshyKart] nala_comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] FAIL: noa_tide keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: noa_tide keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: noa_tide keeps its existing functional light surfaces at LOD2
+[MeshyKart] noa_tide teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] FAIL: iva_aurora keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: iva_aurora keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: iva_aurora keeps its existing functional light surfaces at LOD2
+[MeshyKart] iva_aurora teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] FAIL: turbo keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: turbo keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: turbo keeps its existing functional light surfaces at LOD2
+[MeshyKart] turbo teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] FAIL: zuri_volt keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: zuri_volt keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: zuri_volt keeps its existing functional light surfaces at LOD2
+[MeshyKart] zuri_volt teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] FAIL: blitz keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: blitz keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: blitz keeps its existing functional light surfaces at LOD2
+[MeshyKart] blitz teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] FAIL: terra keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: terra keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: terra keeps its existing functional light surfaces at LOD2
+[MeshyKart] terra teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] FAIL: koloss keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: koloss keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: koloss keeps its existing functional light surfaces at LOD2
+[MeshyKart] koloss teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] FAIL: phantom keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: phantom keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: phantom keeps its existing functional light surfaces at LOD2
+[MeshyKart] phantom teardown tracked=0 scene_released=true audio_released=true elapsed_ms=8
+[MeshyKart] FAIL: stella keeps its existing functional light surfaces at LOD0
+[MeshyKart] FAIL: stella keeps its existing functional light surfaces at LOD1
+[MeshyKart] FAIL: stella keeps its existing functional light surfaces at LOD2
+[MeshyKart] stella teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] fallback missing LOD2 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=6
+[MeshyKart] fallback unreduced LOD2 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] fallback shifted LOD2 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] fallback missing UV0 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=8
+[MeshyKart] FAIL: comet selected neon reaches the actual light geometry at LOD0
+[MeshyKart] FAIL: comet selected neon reaches the actual light geometry at LOD1
+[MeshyKart] FAIL: comet selected neon reaches the actual light geometry at LOD2
+[MeshyKart] FAIL: comet selected neon reaches the actual light geometry at LOD0
+[MeshyKart] FAIL: comet selected neon reaches the actual light geometry at LOD1
+[MeshyKart] FAIL: comet selected neon reaches the actual light geometry at LOD2
+[MeshyKart] FAIL: comet selected neon reaches the actual light geometry at LOD0
+[MeshyKart] FAIL: comet selected neon reaches the actual light geometry at LOD1
+[MeshyKart] FAIL: comet selected neon reaches the actual light geometry at LOD2
+[MeshyKart] FAIL: comet different vehicles own independent brake materials
+[MeshyKart] paint comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] paint comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] paint comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] FAIL: glider different vehicles own independent brake materials
+[MeshyKart] paint glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] paint glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] paint glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] FAIL: boru_rally different vehicles own independent brake materials
+[MeshyKart] paint boru_rally teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] paint boru_rally teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] paint boru_rally teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] high garage teardown tracked=0 scene_released=true audio_released=true elapsed_ms=1
+[MeshyKart] low garage teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] checks=1549 failures=54

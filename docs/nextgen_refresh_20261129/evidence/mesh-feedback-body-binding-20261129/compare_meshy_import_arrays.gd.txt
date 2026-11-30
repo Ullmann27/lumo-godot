@@ -1,0 +1,145 @@
+extends SceneTree
+## Compare the exact decoded CI artifact with a freshly imported local body.
+var failures: Array[String] = []
+
+
+func digest(value: PackedByteArray) -> String:
+	var context: HashingContext = HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	if not value.is_empty():
+		context.update(value)
+	return context.finish().hex_encode()
+
+
+func numeric(value: Variant) -> PackedByteArray:
+	if value is PackedVector3Array:
+		return (value as PackedVector3Array).to_byte_array()
+	if value is PackedVector2Array:
+		return (value as PackedVector2Array).to_byte_array()
+	if value is PackedFloat32Array:
+		return (value as PackedFloat32Array).to_byte_array()
+	if value is PackedInt32Array:
+		return (value as PackedInt32Array).to_byte_array()
+	return PackedByteArray()
+
+
+func delta(a: PackedByteArray, b: PackedByteArray, integer: bool) -> Dictionary:
+	if a == b:
+		return {"equal": true, "bytes": a.size(), "changed_components": 0, "max_absolute_delta": 0.0}
+	if a.size() != b.size() or a.size() % 4 != 0:
+		return {"equal": false, "same_length": false}
+	var changed: int = 0
+	var maximum: float = 0.0
+	var all_finite: bool = true
+	for offset: int in range(0, a.size(), 4):
+		var x: float = float(a.decode_s32(offset)) if integer else float(a.decode_float(offset))
+		var y: float = float(b.decode_s32(offset)) if integer else float(b.decode_float(offset))
+		if not is_finite(x) or not is_finite(y):
+			all_finite = false
+			continue
+		if x != y:
+			changed += 1
+			maximum = maxf(maximum, absf(x - y))
+	return {"equal": false, "same_length": true, "changed_components": changed,
+		"all_finite": all_finite, "max_absolute_delta": maximum}
+
+
+func direction_delta(a: PackedByteArray, b: PackedByteArray, tangent: bool) -> Dictionary:
+	var stride: int = 16 if tangent else 12
+	var maximum: float = 0.0
+	var changed_vertices: int = 0
+	var handedness_equal: bool = true
+	for offset: int in range(0, a.size(), stride):
+		var ax: float = float(a.decode_float(offset))
+		var ay: float = float(a.decode_float(offset + 4))
+		var az: float = float(a.decode_float(offset + 8))
+		var bx: float = float(b.decode_float(offset))
+		var by: float = float(b.decode_float(offset + 4))
+		var bz: float = float(b.decode_float(offset + 8))
+		if ax != bx or ay != by or az != bz:
+			changed_vertices += 1
+			var cx: float = ay * bz - az * by
+			var cy: float = az * bx - ax * bz
+			var cz: float = ax * by - ay * bx
+			var angle: float = rad_to_deg(atan2(sqrt(cx * cx + cy * cy + cz * cz), ax * bx + ay * by + az * bz))
+			maximum = maxf(maximum, angle)
+		if tangent and a.decode_float(offset + 12) != b.decode_float(offset + 12):
+			handedness_equal = false
+	return {"changed_vectors": changed_vertices, "max_direction_angle_degrees": maximum,
+		"tangent_handedness_equal": handedness_equal}
+
+
+func _initialize() -> void:
+	var local_dir: String = ""
+	var ci_dir: String = ""
+	var output: String = ""
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--local="):
+			local_dir = argument.trim_prefix("--local=")
+		elif argument.begins_with("--ci="):
+			ci_dir = argument.trim_prefix("--ci=")
+		elif argument.begins_with("--output="):
+			output = argument.trim_prefix("--output=")
+	if local_dir.is_empty() or ci_dir.is_empty() or output.is_empty():
+		print("[MeshyImportCompare] FAIL: local, CI, output paths required")
+		quit(1)
+		return
+	var local: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(local_dir + "/report.json"))
+	var ci: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ci_dir + "/report.json"))
+	var levels: Array[Dictionary] = []
+	for level: int in range(3):
+		var a: Dictionary = local.levels[level]
+		var b: Dictionary = ci.observations.levels[level]
+		var surfaces: Array[Dictionary] = []
+		var local_faces: PackedByteArray = FileAccess.get_file_as_bytes(local_dir + "/" + str(a.faces_file))
+		var ci_mesh: ArrayMesh = ArrayMesh.new()
+		for surface: int in range(a.surfaces.size()):
+			var sa: Dictionary = a.surfaces[surface]
+			var sb: Dictionary = b.body.surfaces[surface]
+			var encoded: PackedByteArray = FileAccess.get_file_as_bytes(ci_dir + "/" + str(sb.decoded_arrays_file))
+			if digest(encoded) != str(sb.decoded_arrays_sha256):
+				failures.append("CI decoded file digest mismatch")
+			var arrays: Array = bytes_to_var(encoded)
+			var channels: Dictionary = {}
+			for name: String in sa.decoded_channels:
+				var ca: Dictionary = sa.decoded_channels[name]
+				var slot: int = int(ca.slot)
+				var actual: String = digest(var_to_bytes(arrays[slot]))
+				var ci_record: Dictionary = sb.decoded_channels[slot]
+				if int(ci_record.array_slot) != slot or actual != str(ci_record.sha256):
+					failures.append("CI decoded channel digest mismatch")
+				var comparison: Dictionary = {"variant_equal": actual == str(ca.variant_sha256),
+					"local_variant_sha256": ca.variant_sha256, "ci_variant_sha256": actual}
+				if ca.has("numeric_file"):
+					var av: PackedByteArray = FileAccess.get_file_as_bytes(local_dir + "/" + str(ca.numeric_file))
+					if digest(av) != str(ca.numeric_sha256):
+						failures.append("local numeric file digest mismatch")
+					comparison["numeric"] = delta(av, numeric(arrays[slot]), name == "index" or name == "bones")
+					if name == "normal" or name == "tangent":
+						comparison["directions"] = direction_delta(av, numeric(arrays[slot]), name == "tangent")
+				channels[name] = comparison
+			ci_mesh.add_surface_from_arrays(int(sb.primitive), arrays)
+			var geometry: String = digest(var_to_bytes([
+				int(sb.primitive), arrays[Mesh.ARRAY_VERTEX], arrays[Mesh.ARRAY_INDEX]]))
+			surfaces.append({"surface": surface, "same_ordered_geometry": geometry == str(sa.ordered_geometry_sha256),
+				"ci_ordered_geometry_sha256": geometry, "local_ordered_geometry_sha256": sa.ordered_geometry_sha256,
+				"decoded_channels": channels})
+		var ci_faces: PackedVector3Array = ci_mesh.get_faces()
+		levels.append({"lod": level, "same_faces": local_faces == ci_faces.to_byte_array(),
+			"local_faces_sha256": digest(local_faces), "ci_faces_sha256": digest(ci_faces.to_byte_array()),
+			"local_body_fingerprint": a.actual_body_fingerprint, "ci_body_fingerprint": b.body.fingerprint,
+			"surfaces": surfaces})
+	var report: Dictionary = {
+		"engine": Engine.get_version_info(), "local_report_sha256": FileAccess.get_sha256(local_dir + "/report.json"),
+		"ci_report_sha256": FileAccess.get_sha256(ci_dir + "/report.json"),
+		"comparator_sha256": FileAccess.get_sha256(get_script().resource_path), "levels": levels, "failures": failures}
+	var file: FileAccess = FileAccess.open(output, FileAccess.WRITE)
+	if file == null:
+		print("[MeshyImportCompare] FAIL: output could not be written")
+		quit(1)
+		return
+	file.store_string(JSON.stringify(report, "\t") + "\n")
+	file.close()
+	print("[MeshyImportCompare] RECORD ", JSON.stringify(report))
+	print("[MeshyImportCompare] CAPTURED" if failures.is_empty() else "[MeshyImportCompare] FAIL")
+	quit(0 if failures.is_empty() else 1)

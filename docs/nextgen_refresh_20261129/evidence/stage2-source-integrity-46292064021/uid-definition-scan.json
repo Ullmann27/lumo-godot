@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "source_revision": "1049f441efac2052da6255b62e3cc64262279a6e",
+  "source_tree": "c1b6c1b32f992b1cb178377b4894f4accb016e23",
+  "uid": "uid://doi1ro1mlahsg",
+  "tracked_definition_files_checked": 2011,
+  "tracked_definition_bytes_checked": 7869209,
+  "formats": {
+    ".godot": 4,
+    ".import": 864,
+    ".tres": 17,
+    ".tscn": 45,
+    ".uid": 1081
+  },
+  "all_checked_files_match_git_blobs_before_change": true,
+  "before_occurrences": [],
+  "after_occurrences": [
+    "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import"
+  ],
+  "changed_path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+  "corrected_import_bytes": 1109,
+  "corrected_import_sha256": "e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819",
+  "corrected_import_git_blob": "9bee187219a8a131e97fca4588ce1f7349a31987",
+  "all_native_workflow_files_unchanged": true,
+  "patch_byte_identical_to_both_original_ci_snapshots": true,
+  "source_manifest_sha256": "1748fe641a0b4c62c6e59b1db7d5e2d0ef693b3bf9104b01aa8fa71d8388e0cb",
+  "scope": "All tracked Godot text UID-definition formats at exact native commit; no .res/.scn or other binary resource files exist in that source tree. Original GLB independently downloaded and hashed separately."
+}

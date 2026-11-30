@@ -1,0 +1,4 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[FeedbackIdentity] checks=2362 resources=42 failures=0
+[FeedbackIdentity] PASS: all 42 original light buffers, geometry, mounts, transforms and source references unchanged

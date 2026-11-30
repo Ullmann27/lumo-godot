@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Eleven bounded independent cases for known binary geometry/UV/topology/normal/budget risks; no complete fleet, renderer, Godot or Flutter acceptance and no product mutations.",
+  "source_files": {
+    "validate_meshy_lods.py": {
+      "path": "/workspace/scratch/9cef84347a83/lumo-fleet-integration/lumo-godot/tools/art/validate_meshy_lods.py",
+      "bytes": 16551,
+      "sha256": "ea0e2223547990bd3f71093f7caa37f0263faa783193429d427b54d37df77685",
+      "git_blob": "f0bf3221a7ba55f04c7f5a37a44591fb0228fc83"
+    },
+    "meshy_lod_quality.py": {
+      "path": "/workspace/scratch/9cef84347a83/lumo-fleet-integration/lumo-godot/tools/art/meshy_lod_quality.py",
+      "bytes": 8700,
+      "sha256": "829d53d1d4513bb2387f8155a1640819f9ab2b3404befd7f97080d7099b4d796",
+      "git_blob": "9622fe16bc44418d1e2a03de3487112c3172c7c9"
+    }
+  },
+  "source": {
+    "path": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/glider.glb",
+    "bytes": 3220640,
+    "sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+    "git_blob": "047fc3bee255496d61ced5824b3d798d384b267e"
+  },
+  "candidate": {
+    "path": "/tmp/lumo-original-atlas-stop-table-syfr2jbs/glider_8814_shared_normals.glb",
+    "bytes": 391340,
+    "sha256": "2372a8194e521e31309b59e11cfb471957e636d701d579cb57ea65ff2c6777a7",
+    "git_blob": "57a030bdfca771f7681b1a1f43e69152a2503111"
+  },
+  "checks": [
+    {
+      "name": "known Glider8814 geometry passes independent binary contracts",
+      "result": "PASS",
+      "expected_error_contains": null,
+      "unexpectedly_accepted": false,
+      "observed": {
+        "triangles": 8814,
+        "vertices": 10542,
+        "final_geometry_normals": {
+          "minimum_face_corner_dot": 0.7071067554783105,
+          "minimum_normalized_face_corner_dot": 0.7071067604045662,
+          "maximum_normalized_face_corner_angle_degrees": 45.00000168393209,
+          "required_dot_minimum": 0.7071057811865475,
+          "float32_dot_tolerance": 1e-06,
+          "opposed_corners": 0
+        },
+        "topology": {
+          "triangles": 8814,
+          "surface_components": 22,
+          "boundary_edges": 524,
+          "boundary_length": 7.065256017736293,
+          "nonmanifold_edges": 0,
+          "duplicate_faces": 0,
+          "minimum_triangle_area": 1.6908230822701882e-07
+        },
+        "outside_uv_area": 4.840815655228134e-14
+      }
+    },
+    {
+      "name": "reject clockwise-to-counterclockwise UV triangle flip",
+      "result": "PASS",
+      "expected_error_contains": "Derived UV triangle inverted",
+      "observed_error": "Derived UV triangle inverted or became degenerate",
+      "error_type": "ValueError"
+    },
+    {
+      "name": "reject a new hole with all vertices still referenced",
+      "result": "PASS",
+      "expected_error_contains": "Source boundary set changed",
+      "observed_error": "Source boundary set changed: /tmp/lumo-validator-probes-1xh0ewho/new_hole.glb",
+      "error_type": "ValueError"
+    },
+    {
+      "name": "reject an added duplicate face and its new nonmanifold edges",
+      "result": "PASS",
+      "expected_error_contains": "Source nonmanifold set changed",
+      "observed_error": "Source nonmanifold set changed: /tmp/lumo-validator-probes-1xh0ewho/duplicate_face.glb",
+      "error_type": "ValueError"
+    },
+    {
+      "name": "reject opposite final normal on an actual singleton corner",
+      "result": "PASS",
+      "expected_error_contains": "Final corner normal exceeds",
+      "observed_error": "Final corner normal exceeds the bounded face cone",
+      "error_type": "ValueError"
+    },
+    {
+      "name": "reject over-cone normal despite allowed small length error",
+      "result": "PASS",
+      "expected_error_contains": "Final corner normal exceeds",
+      "observed_error": "Final corner normal exceeds the bounded face cone",
+      "error_type": "ValueError"
+    },
+    {
+      "name": "accept an original clockwise triangle in a concave L-shaped chart",
+      "result": "PASS",
+      "expected_error_contains": null,
+      "unexpectedly_accepted": false,
+      "observed": {
+        "source_charts": 1,
+        "original_position_uv_pairs_exact": true,
+        "mixed_chart_triangles": 0,
+        "inverted_or_degenerate_uv_triangles": 0,
+        "triangles_extending_original_chart": 0,
+        "total_uv_area": 1.0,
+        "outside_uv_area_roundoff_sum": 0.0,
+        "maximum_outside_triangle_area": 0.0,
+        "method": "Double-precision triangle intersection sums within original charts; exact duplicate UV faces removed",
+        "source_overlap_limitation": "Pinned Phantom contains one certified1.5537027920685385e-10 original UV overlap; this bounded source limitation is not a new tolerance"
+      }
+    },
+    {
+      "name": "reject new concave-chart coverage outside original triangles",
+      "result": "PASS",
+      "expected_error_contains": "extends its original chart",
+      "observed_error": "Derived UV triangle extends its original chart",
+      "error_type": "ValueError"
+    },
+    {
+      "name": "reject an inexact original POSITION plus UV pair",
+      "result": "PASS",
+      "expected_error_contains": "not an exact original corner",
+      "observed_error": "Derived POSITION+UV pair is not an exact original corner",
+      "error_type": "ValueError"
+    },
+    {
+      "name": "reject historical8000/3000 manifest caps",
+      "result": "PASS",
+      "expected_error_contains": "fixed approved 14000/12500 caps",
+      "observed_error": "Manifest must declare the fixed approved 14000/12500 caps",
+      "error_type": "ValueError"
+    },
+    {
+      "name": "reject an incomplete thirteen-family manifest before asset traversal",
+      "result": "PASS",
+      "expected_error_contains": "Expected fourteen vehicle families",
+      "observed_error": "Expected fourteen vehicle families",
+      "error_type": "ValueError"
+    }
+  ],
+  "normal_length_counterexample": {
+    "candidate_face": 11,
+    "singleton_vertex": 19,
+    "requested_angle_degrees": 45.04,
+    "requested_normal_length": 1.0009,
+    "stored_float32_normal": [
+      0.22618351876735687,
+      0.9095752239227295,
+      0.351161926984787
+    ],
+    "existing_outer_length_error_limit": 0.001,
+    "unchanged_required_normalized_dot": 0.7071057811865475
+  },
+  "script": {
+    "path": "/tmp/lumo-validator-review-evidence-20261129/review_validator.py",
+    "bytes": 12348,
+    "sha256": "0b0b268af244e3d355857c039e6eecf5ac931377c23dc0cd0b50079a834eeac2",
+    "git_blob": "857e3c9f3efa8a167f136dd4f491a86fb20eee4e"
+  },
+  "static_review": {
+    "stdlib_only": true,
+    "no_simplifier_or_normal_generator_imported": true,
+    "hard_caps_not_from_manifest": true,
+    "exact_14_families_and_28_files_required": true,
+    "strict_triangle_and_vertex_order_required": true,
+    "source_overlap_limit": "Existing certified Phantom overlap is documented separately; clipped-area sums do not constitute a general UV polygon-union proof.",
+    "spatial_scope": "This validator does not certify global self-intersection absence or maximum surface distance. The independent source-bound spatial evidence remains separate."
+  }
+}

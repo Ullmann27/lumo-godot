@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "scope": "Exact Godot4.6.3 parser of44-file actual preload closure, Python+workflow syntax, and synthetic raster-gate fault injection. No new rendered production fleet acceptance.",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "preload_closure_files": 44,
+  "shell_blocks": 6,
+  "positive_synthetic_coverage_pairs": 42,
+  "rejected_synthetic_faults": [
+    "identical_pixels",
+    "caption_only",
+    "outside_brake_roi",
+    "inside_box_between_lamps",
+    "red_dimming_only",
+    "wrong_hash",
+    "geometry_changed",
+    "missing_capture"
+  ],
+  "source_files": {
+    "scripts/tests/kart_nextgen_fleet_capture.gd": {
+      "bytes": 25876,
+      "sha256": "2f0fd55e6e7cf465ee97f40de38bf574f691eb80b1a84cb173151eed79b2e0d3"
+    },
+    "tools/art/verify_meshy_feedback_rasters.py": {
+      "bytes": 9597,
+      "sha256": "bd327966680a29c2a35d16ae49763acf8919a97d4fd85704d6bdc33666820091"
+    },
+    ".github/workflows/lumo-nextgen-fleet-review.yml": {
+      "bytes": 19531,
+      "sha256": "f2339c79b7ab40b714783591cc92869d302c6a3f6cc49b5864568d600a764b7b"
+    }
+  }
+}

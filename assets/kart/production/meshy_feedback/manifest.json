@@ -1,0 +1,548 @@
+{
+	"complete": true,
+	"contract": {
+		"body_binding": {
+			"all_other_raw_bytes_exact": true,
+			"kind": "raw_tbn_angle_u16_v1",
+			"known_surface_format": 34896613399.0,
+			"maximum_tbn_angle_u16_delta": 1.0,
+			"same_tangent_handedness": true,
+			"unknown_formats": "exact_raw_fingerprint"
+		},
+		"maximum_decorative_length_m": 0.36,
+		"minimum_covered_footprint": 0.9,
+		"original_glbs_changed": false,
+		"shared_plan_across_lods": true,
+		"skin_offset_m": 0.002,
+		"source_binding": {
+			"all_other_raw_bytes_exact": true,
+			"kind": "ordered_surface_tbn_angle_u16_v1",
+			"known_surface_format": 34896613399,
+			"maximum_tbn_angle_u16_delta": 1,
+			"same_tangent_handedness": true,
+			"surface_order": "exact",
+			"unknown_formats": "exact_raw_fingerprint"
+		}
+	},
+	"engine": {
+		"build": "official",
+		"hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+		"hex": 263683.0,
+		"major": 4.0,
+		"minor": 6.0,
+		"patch": 3.0,
+		"status": "stable",
+		"string": "4.6.3-stable (official)",
+		"timestamp": 0.0
+	},
+	"failures": [],
+	"generator_sources": {
+		"scripts/games/kart_meshy_feedback.gd": "efaadadab75ae6b80c9b57325c73ae0b9a92d8f457aa4cb8fe81b5b8d288f2d3",
+		"scripts/games/kart_production_vehicle.gd": "ea6d24d8875c354facdebb8898c836834a43cc79b882ca2edb9c618faa49d4d7",
+		"tools/art/build_meshy_feedback.gd": "d1bac9d170cf1552b597c0ec98dac6352182877899f017ff0197cfa489d68ed7"
+	},
+	"metadata_refresh": {
+		"allowed_metadata_fields": [
+			"feedback_schema",
+			"feedback_source_reference",
+			"feedback_generator_sha256"
+		],
+		"geometry_regenerated": false,
+		"previous_manifest_sha256": "9219a5892eb6b5c4e41efe42dff4284de245319616ad318bf5d77f3bc86b30c0",
+		"source_commit": "67ba1b0e516bb685dbbb84350f180715a0213077",
+		"tool_sha256": "12c68e8c7bb67fb9fd754658de1536392e36e7d5ea5e276744204004f6f69ab5"
+	},
+	"schema_version": 3,
+	"vehicles": [
+		{
+			"id": "comet",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/comet_lod0.res",
+					"sha256": "50063e8c7458e892e669212fee6acdb2ee5bfc994d724b9d736f7431b3be4bbd",
+					"triangles": 187.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/comet_lod1.res",
+					"sha256": "5320cae3df19c1d45842a36f1928218c25b542c0f6e32401ad2eebe1e06183a3",
+					"triangles": 161.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/comet_lod2.res",
+					"sha256": "78241b8bc03d91e93f7f0b3e44494f3b50d79732e2de7e4328994cad8f6a2196",
+					"triangles": 153.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/comet.glb": "897d9642f05fc42f689ac334a6890d34c21fede82af02dc66b184443c9889517",
+				"assets/kart/production/karts/aurora_comet.glb": "cd938b0680b0532906e3b99517c29cc61a69ba919a4d061253ffa79ce3d4c213",
+				"assets/kart/production/karts/aurora_comet_lod1.glb": "01a8ef9dc0d12a257df2a18ce0d6933cf6b372139112dc0e56368b95995e095b",
+				"assets/kart/production/karts/aurora_comet_lod2.glb": "43f08e3c3330d5b92645d446aa959b36ee9b964eddcce5c3effe155671b8803a",
+				"assets/kart/production/meshy/comet.glb": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+				"assets/kart/production/meshy_lods/comet_lod1.glb": "f175c380107b2475eba44c680eed4d178e8ce1571c73b99fe8a84091b42bed2d",
+				"assets/kart/production/meshy_lods/comet_lod2.glb": "62521fdff48c01488ed47c6179f3b8845a9fe61bb19be76732ee00f90468f6c2"
+			}
+		},
+		{
+			"id": "gecko_velo",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/gecko_velo_lod0.res",
+					"sha256": "14290472737c080c6953c12632f6359b2447f74313dfe6442a6a9459ae9e8f63",
+					"triangles": 121.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/gecko_velo_lod1.res",
+					"sha256": "0ecb20980e3fcca253500b01505bf44c8c512dd556f21d7611c5aafb7dcd4c06",
+					"triangles": 99.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/gecko_velo_lod2.res",
+					"sha256": "fa8f5f509779bac18f31558728a473a2ce853c1f9a3cab78f4efe7f8ce9badb2",
+					"triangles": 96.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/gecko_velo.glb": "fb7c4e3c37b46fea2c5267785c9ca62deae33840b131b2e862ff239eeb3864cf",
+				"assets/kart/production/karts/aurora_glider.glb": "fdaee62eae925122595e506d2d8ff119bb1fe01106955781222a63e043634fd6",
+				"assets/kart/production/karts/aurora_glider_lod1.glb": "586ceb3baf05a4a0e360d2a2d3fed857426df8dd2bb61d78d65209b8700aa268",
+				"assets/kart/production/karts/aurora_glider_lod2.glb": "98e015b1c54e09f11eb5128fd241d7ac808d14360d4bfcc194099fca25879d9f",
+				"assets/kart/production/meshy/gecko_velo.glb": "a939ce258d2a4774f1337c5050df291e616abce5eae4521b363e8bde028fbc13",
+				"assets/kart/production/meshy_lods/gecko_velo_lod1.glb": "e718e581075b5db218c35426ce4ffb5907839f582f4fd6dc10b7fdac9142c265",
+				"assets/kart/production/meshy_lods/gecko_velo_lod2.glb": "b6a8b152a7907ce603d8e820d9897d544f2755303919df4cd4a77c80ea99ac10"
+			}
+		},
+		{
+			"id": "boru_rally",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 8.0,
+					"path": "assets/kart/production/meshy_feedback/boru_rally_lod0.res",
+					"sha256": "1fb33a4ef7330e2984e68f86c7ea2a38ba908ac43ee49b57c46fa82f438e3bdf",
+					"triangles": 332.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 8.0,
+					"path": "assets/kart/production/meshy_feedback/boru_rally_lod1.res",
+					"sha256": "74478789b3361c8c1c2cef20dfe9ceffc0db372d7e35e5dd63045d7d4aa182d8",
+					"triangles": 320.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 8.0,
+					"path": "assets/kart/production/meshy_feedback/boru_rally_lod2.res",
+					"sha256": "261c817cc647bfe96ef526354f8295be04ebc2fc01e01fe8aac6de4ce107661e",
+					"triangles": 320.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/boru_rally.glb": "54061fe3996e21b58db8751f88d95615306ea366b66d21cb312fd6c8a8e9a725",
+				"assets/kart/production/karts/aurora_comet.glb": "cd938b0680b0532906e3b99517c29cc61a69ba919a4d061253ffa79ce3d4c213",
+				"assets/kart/production/karts/aurora_comet_lod1.glb": "01a8ef9dc0d12a257df2a18ce0d6933cf6b372139112dc0e56368b95995e095b",
+				"assets/kart/production/karts/aurora_comet_lod2.glb": "43f08e3c3330d5b92645d446aa959b36ee9b964eddcce5c3effe155671b8803a",
+				"assets/kart/production/meshy/boru_rally.glb": "f5bffd23d3a95dbe002fccca5c1f0a591f2efb28d0957e48201661273a0bb107",
+				"assets/kart/production/meshy_lods/boru_rally_lod1.glb": "30da9d4495907e7d864772be48bf29f1b70aaf51f7eef9939ab67294bb623b6b",
+				"assets/kart/production/meshy_lods/boru_rally_lod2.glb": "d6e1908fdc59fb25221ed9636b6cdcb4e39c01ef9716a22f20dbcb1bb61192e7"
+			}
+		},
+		{
+			"id": "glider",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 2.0,
+					"path": "assets/kart/production/meshy_feedback/glider_lod0.res",
+					"sha256": "1bf198bd1f8775308ed020d574477dbc695d84134d3a2076df3347f0e44d6891",
+					"triangles": 63.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 2.0,
+					"path": "assets/kart/production/meshy_feedback/glider_lod1.res",
+					"sha256": "8770633eaa2c6742b0ad93039d58025e2ed9b3071a35bbfe5528debe727fccb1",
+					"triangles": 64.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 2.0,
+					"path": "assets/kart/production/meshy_feedback/glider_lod2.res",
+					"sha256": "6045b6a78682b89cdaa7484327c7224904db1c4dadc88eff94c85d9fc2c4cd07",
+					"triangles": 53.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/glider.glb": "79e5649ba3744ce23a32b8f2bcaeee6913e6fee282080f16d8a93bb036230308",
+				"assets/kart/production/karts/aurora_glider.glb": "fdaee62eae925122595e506d2d8ff119bb1fe01106955781222a63e043634fd6",
+				"assets/kart/production/karts/aurora_glider_lod1.glb": "586ceb3baf05a4a0e360d2a2d3fed857426df8dd2bb61d78d65209b8700aa268",
+				"assets/kart/production/karts/aurora_glider_lod2.glb": "98e015b1c54e09f11eb5128fd241d7ac808d14360d4bfcc194099fca25879d9f",
+				"assets/kart/production/meshy/glider.glb": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+				"assets/kart/production/meshy_lods/glider_lod1.glb": "052fb769c66d709c2c1ecc6aa8a429ac919fb54471dd7df35b6b332dbbef78d5",
+				"assets/kart/production/meshy_lods/glider_lod2.glb": "ef6bf0d5c79ad6f14b1248e7bb5ee6900002fddf41b519afbf8bca1b5f29d77f"
+			}
+		},
+		{
+			"id": "nala_comet",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 6.0,
+					"path": "assets/kart/production/meshy_feedback/nala_comet_lod0.res",
+					"sha256": "a9d877e56690a4f1b17664913122e393e3f40a38f812add9feb2bca806cbdf48",
+					"triangles": 292.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 6.0,
+					"path": "assets/kart/production/meshy_feedback/nala_comet_lod1.res",
+					"sha256": "fa6b68230ea371522c44df42aed09b1b6ae6436c50e22f52a9bda5d41d40adf7",
+					"triangles": 249.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 6.0,
+					"path": "assets/kart/production/meshy_feedback/nala_comet_lod2.res",
+					"sha256": "13fbabc1131fdef8ff261d9fe84db20a1b0df7e31244d6579d95d3f8a1e68111",
+					"triangles": 252.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/nala_comet.glb": "949f5d0f6eeb2464a352b6363ebb6195412229fb512f8cb61def9dbce483a36d",
+				"assets/kart/production/karts/aurora_comet.glb": "cd938b0680b0532906e3b99517c29cc61a69ba919a4d061253ffa79ce3d4c213",
+				"assets/kart/production/karts/aurora_comet_lod1.glb": "01a8ef9dc0d12a257df2a18ce0d6933cf6b372139112dc0e56368b95995e095b",
+				"assets/kart/production/karts/aurora_comet_lod2.glb": "43f08e3c3330d5b92645d446aa959b36ee9b964eddcce5c3effe155671b8803a",
+				"assets/kart/production/meshy/nala_comet.glb": "bf1891545681b6ae1ce368de2f4a2837fe0145f511fdf4bdcdd6c2192779f99f",
+				"assets/kart/production/meshy_lods/nala_comet_lod1.glb": "1cf6dd6b51bc41edaeb67cebb6842d01235211c6bcf9a778729fd0c6130dd735",
+				"assets/kart/production/meshy_lods/nala_comet_lod2.glb": "49c9117880e8bbdb61aa452e1480484a857ef8af80e3b9896d75a7e2d560a6da"
+			}
+		},
+		{
+			"id": "noa_tide",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 3.0,
+					"path": "assets/kart/production/meshy_feedback/noa_tide_lod0.res",
+					"sha256": "cc75bb0aa57c19eeac861c60c0bbf354c77322b3f7008887fd557c352c58c3bf",
+					"triangles": 132.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 3.0,
+					"path": "assets/kart/production/meshy_feedback/noa_tide_lod1.res",
+					"sha256": "01b2db8f5e44da97bdebdf911b3006acc2620ff87579b2567483f81d9ea84560",
+					"triangles": 113.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 3.0,
+					"path": "assets/kart/production/meshy_feedback/noa_tide_lod2.res",
+					"sha256": "62444d9fe436b163360f5c8d32e19388f88a23da062b5d5ce5717d0b02387456",
+					"triangles": 112.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/noa_tide.glb": "64a77775ab6398f9505034ea03d8afbf295b8c9b91fb15ae0484cbd45969b341",
+				"assets/kart/production/karts/aurora_glider.glb": "fdaee62eae925122595e506d2d8ff119bb1fe01106955781222a63e043634fd6",
+				"assets/kart/production/karts/aurora_glider_lod1.glb": "586ceb3baf05a4a0e360d2a2d3fed857426df8dd2bb61d78d65209b8700aa268",
+				"assets/kart/production/karts/aurora_glider_lod2.glb": "98e015b1c54e09f11eb5128fd241d7ac808d14360d4bfcc194099fca25879d9f",
+				"assets/kart/production/meshy/noa_tide.glb": "06bb5b26551146fc82b4decb47cee26948765e4a43d2ca8004255209a1126d1d",
+				"assets/kart/production/meshy_lods/noa_tide_lod1.glb": "c248e59db1e1536aa72b76dfadc369db196ec3c12ce121f70e87ca9ae3ea1fa5",
+				"assets/kart/production/meshy_lods/noa_tide_lod2.glb": "b1b7556e579ac1b2bb3819d8f7f3f1dd7b9e4efced1a1134ccc0488b35156f93"
+			}
+		},
+		{
+			"id": "iva_aurora",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 2.0,
+					"path": "assets/kart/production/meshy_feedback/iva_aurora_lod0.res",
+					"sha256": "2db8ede6af826db9e4c9f980c603b2386912a5ee319ca3cb153e3b427e34b3d1",
+					"triangles": 79.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 2.0,
+					"path": "assets/kart/production/meshy_feedback/iva_aurora_lod1.res",
+					"sha256": "753fb9cf4b2896d9deeea113144cbfc1427185b1f2a4292704382106a889a804",
+					"triangles": 64.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 2.0,
+					"path": "assets/kart/production/meshy_feedback/iva_aurora_lod2.res",
+					"sha256": "061bc8cc356345c96d08dce7704d52dd3dc15e6d68ff7aa28ab600d319b2e532",
+					"triangles": 59.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/iva_aurora.glb": "8de52cfb12699e76d9ed739a12602d8b4659f9819e5f543ffe31cb7ff246ab60",
+				"assets/kart/production/karts/aurora_glider.glb": "fdaee62eae925122595e506d2d8ff119bb1fe01106955781222a63e043634fd6",
+				"assets/kart/production/karts/aurora_glider_lod1.glb": "586ceb3baf05a4a0e360d2a2d3fed857426df8dd2bb61d78d65209b8700aa268",
+				"assets/kart/production/karts/aurora_glider_lod2.glb": "98e015b1c54e09f11eb5128fd241d7ac808d14360d4bfcc194099fca25879d9f",
+				"assets/kart/production/meshy/iva_aurora.glb": "adf80a9760556277ce334ebe7e210926fef0cc9576eba6a8ba3b54a21c57451c",
+				"assets/kart/production/meshy_lods/iva_aurora_lod1.glb": "eb6c90b52f8c9543de6958925ed97faf4950894f31107973f75d6f803b05ca0f",
+				"assets/kart/production/meshy_lods/iva_aurora_lod2.glb": "d8a77c530d3812c548a02a4eab689a73ab77d5111621b4c19d2e493cbe1a274c"
+			}
+		},
+		{
+			"id": "turbo",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/turbo_lod0.res",
+					"sha256": "dd5326e5ef6aa0cad6e5e43a45b22b97e90804494f9da846f45a6848af4f83dc",
+					"triangles": 724.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/turbo_lod1.res",
+					"sha256": "ab4f70bc998aa0f4041f41175ff74d782249e22b3bd492992611012f4fba8e60",
+					"triangles": 574.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/turbo_lod2.res",
+					"sha256": "1ed82721e823d5c54f08fef4e36d5867ee9c9e1251e2667fa2dd1bd090bb1139",
+					"triangles": 463.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/turbo.glb": "87580a13cc85ed5320570561388f1cbdec8919fbe21f905eab66a0cddd0c4103",
+				"assets/kart/production/karts/aurora_turbo.glb": "8460482a2da24f96d26844c952f90406a15e856b366ea010eed30805b888ca07",
+				"assets/kart/production/karts/aurora_turbo_lod1.glb": "b48914572d12393feff94a5f953663bd79f7f74b0305a01e6ad17fcc2df63625",
+				"assets/kart/production/karts/aurora_turbo_lod2.glb": "ceace31bbb285d63b2b919f9cc1a7b1911fa5d4ca58c8aac85fc6a2eb4bfba3b",
+				"assets/kart/production/meshy/turbo.glb": "67ab2519fab0fdc080af68efcb269d50332bb0398a233e06fab48e2f44ce0f13",
+				"assets/kart/production/meshy_lods/turbo_lod1.glb": "792e169fe6d4835f159ad1674b929064571b541ed04924ed03847f7d3a468c6e",
+				"assets/kart/production/meshy_lods/turbo_lod2.glb": "3b9d51ab2eb0e9213221a375019a0be14c0efb0e0a86eba574fe3f180b4af79b"
+			}
+		},
+		{
+			"id": "zuri_volt",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/zuri_volt_lod0.res",
+					"sha256": "15c5b45727e509b3d92f79fc6fa9cd99a168e186b99c8c2a5b20b11c774fd2d8",
+					"triangles": 164.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/zuri_volt_lod1.res",
+					"sha256": "bb412957f1144558134282ccab0a43ec481e02f868d0c288cf49dd21b3ed587e",
+					"triangles": 133.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/zuri_volt_lod2.res",
+					"sha256": "297d6206c592bed1394e1e8f5a0217301cc9b9ed59b0b8609fcc8c3ba7acd5e9",
+					"triangles": 135.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/zuri_volt.glb": "2a9c3861ee3ae14941cb68c8ba214c03272b89a181fe3e468284d8b3891e5f74",
+				"assets/kart/production/karts/aurora_comet.glb": "cd938b0680b0532906e3b99517c29cc61a69ba919a4d061253ffa79ce3d4c213",
+				"assets/kart/production/karts/aurora_comet_lod1.glb": "01a8ef9dc0d12a257df2a18ce0d6933cf6b372139112dc0e56368b95995e095b",
+				"assets/kart/production/karts/aurora_comet_lod2.glb": "43f08e3c3330d5b92645d446aa959b36ee9b964eddcce5c3effe155671b8803a",
+				"assets/kart/production/meshy/zuri_volt.glb": "5a26928fa92938b38a6081251331e31f8700fbd235995d2e197a69ed0b7fe2c6",
+				"assets/kart/production/meshy_lods/zuri_volt_lod1.glb": "11628d461229eec4ec6e98ac40b10c1b13d452c4b9958f3fdf2f9ffe2901ff6d",
+				"assets/kart/production/meshy_lods/zuri_volt_lod2.glb": "e34003441e35e4353ecd7af24f4810d6e89d4925deb6fe6302ca6bca00154bab"
+			}
+		},
+		{
+			"id": "blitz",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 2.0,
+					"path": "assets/kart/production/meshy_feedback/blitz_lod0.res",
+					"sha256": "9675df9a133e4240c4c9f338562184b3960214c8db6fb2ed92ea5999afda435d",
+					"triangles": 49.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 2.0,
+					"path": "assets/kart/production/meshy_feedback/blitz_lod1.res",
+					"sha256": "77fe2818404b4ff761c7ded2fb462807b1c339e0bb1efe971bd5ceef0a48b417",
+					"triangles": 48.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 2.0,
+					"path": "assets/kart/production/meshy_feedback/blitz_lod2.res",
+					"sha256": "f2ab1344238e7e478c86d9155d7d05b150bf61cee90883e77aede02d69a68115",
+					"triangles": 48.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/blitz.glb": "66d8037ca7f909fa3e1c4ed72a48fd4d60e923f260323e7038cd0c80e3950b25",
+				"assets/kart/production/karts/aurora_turbo.glb": "8460482a2da24f96d26844c952f90406a15e856b366ea010eed30805b888ca07",
+				"assets/kart/production/karts/aurora_turbo_lod1.glb": "b48914572d12393feff94a5f953663bd79f7f74b0305a01e6ad17fcc2df63625",
+				"assets/kart/production/karts/aurora_turbo_lod2.glb": "ceace31bbb285d63b2b919f9cc1a7b1911fa5d4ca58c8aac85fc6a2eb4bfba3b",
+				"assets/kart/production/meshy/blitz.glb": "90bb0b38c788c32b5ec7169df12a08d898eb09c09dd8a0cb5bfe7165a025860f",
+				"assets/kart/production/meshy_lods/blitz_lod1.glb": "5495bfde99043c20635794c057f89029693ff626b97b8519a528b67cf52d73e4",
+				"assets/kart/production/meshy_lods/blitz_lod2.glb": "134a67786b4419b990b883ec0bc1a66009b67821e0f987679b7a60f1724149a3"
+			}
+		},
+		{
+			"id": "terra",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/terra_lod0.res",
+					"sha256": "3aff5a2adff2a0a5590b0c89bffb6fc152f21f509ea21f7846bb2c6ddb235090",
+					"triangles": 151.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/terra_lod1.res",
+					"sha256": "2363165524cc4dd9821f8037b625398ecf92d4e1ac1ba2ae59c5f2fc1a6fe6c9",
+					"triangles": 132.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/terra_lod2.res",
+					"sha256": "893c7e31f9c8d802b4e4611f06d35a13cd76a5b595d6d54769fa0a5df2337c60",
+					"triangles": 128.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/terra.glb": "94cf325347427d33ed07b51c2f6442dcb0764c58703f286148e8c9112b128c10",
+				"assets/kart/production/karts/aurora_comet.glb": "cd938b0680b0532906e3b99517c29cc61a69ba919a4d061253ffa79ce3d4c213",
+				"assets/kart/production/karts/aurora_comet_lod1.glb": "01a8ef9dc0d12a257df2a18ce0d6933cf6b372139112dc0e56368b95995e095b",
+				"assets/kart/production/karts/aurora_comet_lod2.glb": "43f08e3c3330d5b92645d446aa959b36ee9b964eddcce5c3effe155671b8803a",
+				"assets/kart/production/meshy/terra.glb": "4ba213e5cb6a57f4eb7ccfc19f35f9a5a17053c80bee6fe9aabb424064edef28",
+				"assets/kart/production/meshy_lods/terra_lod1.glb": "342784b8b886b024e97dfe06e414463bd7f2f74ac52b0916afc1cfb0222e6315",
+				"assets/kart/production/meshy_lods/terra_lod2.glb": "2013cee442d8f6e0477c71566b92c9e216cfe09faf598459571e7cc7779dabe2"
+			}
+		},
+		{
+			"id": "koloss",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/koloss_lod0.res",
+					"sha256": "8d0d464b741035e4a446e32fa8870e2a22cf59db14a45d514b2ec69ad7eddabe",
+					"triangles": 128.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/koloss_lod1.res",
+					"sha256": "d2878a1e37d20f0553d10ffb25fac98283ea9d426e0922bb5b38fb5a69beb5fb",
+					"triangles": 112.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/koloss_lod2.res",
+					"sha256": "436aa88557beb935d6e34977d6bee03a6eef2687b9a7095656c475c29c2f5a0b",
+					"triangles": 106.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/koloss.glb": "13550e8c904cc346068d82c39c02036bb8cdf93d4c388f4611dafff7c9f891ce",
+				"assets/kart/production/karts/aurora_comet.glb": "cd938b0680b0532906e3b99517c29cc61a69ba919a4d061253ffa79ce3d4c213",
+				"assets/kart/production/karts/aurora_comet_lod1.glb": "01a8ef9dc0d12a257df2a18ce0d6933cf6b372139112dc0e56368b95995e095b",
+				"assets/kart/production/karts/aurora_comet_lod2.glb": "43f08e3c3330d5b92645d446aa959b36ee9b964eddcce5c3effe155671b8803a",
+				"assets/kart/production/meshy/koloss.glb": "9f2a475faed1f2dbac01254508ae5f6ed6c9c373828341caa72cc79cefbdae1a",
+				"assets/kart/production/meshy_lods/koloss_lod1.glb": "152a9d5ffb00d535d96ff0fd34a86e1863775ccd7d7b0111b17e4ece25e15da9",
+				"assets/kart/production/meshy_lods/koloss_lod2.glb": "54baf9ad16594947febe776be3814a68a057bc06adda62134cd7cb4d58df1fbd"
+			}
+		},
+		{
+			"id": "phantom",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 6.0,
+					"path": "assets/kart/production/meshy_feedback/phantom_lod0.res",
+					"sha256": "0f524fa0895065050bd77cc4342d9c64ed26ef7a13e3806607135e3db223d24b",
+					"triangles": 1490.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 6.0,
+					"path": "assets/kart/production/meshy_feedback/phantom_lod1.res",
+					"sha256": "1e8beecdd2eb43e5e7089a85733dcf32c995846ef1f770d62f3ed257c504bd53",
+					"triangles": 1293.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 6.0,
+					"path": "assets/kart/production/meshy_feedback/phantom_lod2.res",
+					"sha256": "c8106c0436279f8fc6622728ef8fabc349cd34a7f3ec06611c0c743af5bd012d",
+					"triangles": 1215.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/phantom.glb": "f92f154b9c78ac6d175c6e7fd97049244e1fc609bb28565212af05683efa7f17",
+				"assets/kart/production/karts/aurora_turbo.glb": "8460482a2da24f96d26844c952f90406a15e856b366ea010eed30805b888ca07",
+				"assets/kart/production/karts/aurora_turbo_lod1.glb": "b48914572d12393feff94a5f953663bd79f7f74b0305a01e6ad17fcc2df63625",
+				"assets/kart/production/karts/aurora_turbo_lod2.glb": "ceace31bbb285d63b2b919f9cc1a7b1911fa5d4ca58c8aac85fc6a2eb4bfba3b",
+				"assets/kart/production/meshy/phantom.glb": "6b1bdb9e2d9348719ebb30a866bb8f40daeba8f2f4a89ca9f3fb73cd1b8f6a8d",
+				"assets/kart/production/meshy_lods/phantom_lod1.glb": "fa21c02df9751df1471770a8568d50b21b3a665c12461fe1c57c55fef7bf5e3d",
+				"assets/kart/production/meshy_lods/phantom_lod2.glb": "e916be7a3d93e359b6452bebdcfd1413b4bcc65615035a8c1abffee3521591da"
+			}
+		},
+		{
+			"id": "stella",
+			"outputs": [
+				{
+					"lod": 0.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/stella_lod0.res",
+					"sha256": "665e6c1fd24f41027e771d492b9f1f23294d66d99dc1f6375f1b4866022f8b6a",
+					"triangles": 229.0
+				},
+				{
+					"lod": 1.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/stella_lod1.res",
+					"sha256": "93bb7ce6b2d29d0da587f8452f381fdfb74f0b27b0c2ad05aead3510baf478fc",
+					"triangles": 197.0
+				},
+				{
+					"lod": 2.0,
+					"mount_count": 4.0,
+					"path": "assets/kart/production/meshy_feedback/stella_lod2.res",
+					"sha256": "8b2a57697e815f132c9808306ad8cb1f34f061a48d588aaa927491f0c043aed9",
+					"triangles": 178.0
+				}
+			],
+			"sources": {
+				"assets/kart/production/fleet/stella.glb": "aff95ce948a095bfcf587bcdcb15e677c93d23f75638b5f35290fa96705e4daa",
+				"assets/kart/production/karts/aurora_turbo.glb": "8460482a2da24f96d26844c952f90406a15e856b366ea010eed30805b888ca07",
+				"assets/kart/production/karts/aurora_turbo_lod1.glb": "b48914572d12393feff94a5f953663bd79f7f74b0305a01e6ad17fcc2df63625",
+				"assets/kart/production/karts/aurora_turbo_lod2.glb": "ceace31bbb285d63b2b919f9cc1a7b1911fa5d4ca58c8aac85fc6a2eb4bfba3b",
+				"assets/kart/production/meshy/stella.glb": "ea9cd38d226a3d8394fb7156b9bf980d5d64585adf112e7dd067ed14c92d2ab0",
+				"assets/kart/production/meshy_lods/stella_lod1.glb": "5e205a79dd64363cd0824ce80d1ae537d1cd54672fbda1e9b5be88cc7ddab5dc",
+				"assets/kart/production/meshy_lods/stella_lod2.glb": "da49c49ebd116cbfaf94a5617e7c9d5169892dc6eab5195bbb484fd806709334"
+			}
+		}
+	]
+}

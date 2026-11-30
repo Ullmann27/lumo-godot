@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "scope": "Actual Godot4.6.3 check-only of exact new capture/production/helper sources; workflow syntax and fixed-cap/new-resource triggers. No renderer or Android acceptance from this check.",
+  "workflow_path": ".github/workflows/lumo-nextgen-fleet-review.yml",
+  "workflow_sha256": "530c512d5b12748a6735a62fa5aebe34542416c6294dbce8393231fa2495e3b0",
+  "bash_blocks_checked": 6,
+  "python_heredocs_parsed": 1,
+  "new_trigger_rules_checked": 14,
+  "fixed_caps": {
+    "LOD1": 14000,
+    "LOD2": 12500
+  },
+  "actual_godot_parser_exit": 0,
+  "actual_godot_parser_error_count": 0,
+  "parser_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+}

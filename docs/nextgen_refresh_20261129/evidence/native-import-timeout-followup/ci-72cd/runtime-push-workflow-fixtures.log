@@ -1,0 +1,68 @@
+2026-11-29T21:31:18.3269443Z ##[group]Run set -euo pipefail
+2026-11-29T21:31:18.3269703Z [36;1mset -euo pipefail[0m
+2026-11-29T21:31:18.3269947Z [36;1mpython3 -m venv "$RUNNER_TEMP/lumo-ci-contracts"[0m
+2026-11-29T21:31:18.3270388Z [36;1m"$RUNNER_TEMP/lumo-ci-contracts/bin/python" -m pip install --disable-pip-version-check --quiet 'PyYAML==6.0.3'[0m
+2026-11-29T21:31:18.3271037Z [36;1m"$RUNNER_TEMP/lumo-ci-contracts/bin/python" docs/nextgen_refresh_20261129/evidence/native-import-timeout-followup/verify_workflows.py \[0m
+2026-11-29T21:31:18.3271500Z [36;1m  --repo "$GITHUB_WORKSPACE" \[0m
+2026-11-29T21:31:18.3271795Z [36;1m  --report-dir "$GITHUB_WORKSPACE/meshy-proof/import-timeout-contracts" \[0m
+2026-11-29T21:31:18.3272148Z [36;1m  2>&1 | tee meshy-proof/import-timeout-contracts-runner.log[0m
+2026-11-29T21:31:18.3295526Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:31:18.3295791Z ##[endgroup]
+2026-11-29T21:31:22.4526700Z {
+2026-11-29T21:31:22.4527104Z   "result": "PASS",
+2026-11-29T21:31:22.4527297Z   "shell_blocks": 15,
+2026-11-29T21:31:22.4527489Z   "fixtures": 33,
+2026-11-29T21:31:22.4527638Z   "sources": [
+2026-11-29T21:31:22.4527798Z     {
+2026-11-29T21:31:22.4528020Z       "path": ".github/workflows/kart-video-visual-grade.yml",
+2026-11-29T21:31:22.4528270Z       "before": {
+2026-11-29T21:31:22.4528424Z         "bytes": 5147,
+2026-11-29T21:31:22.4528693Z         "sha256": "ea6790a6e51d76fbc5b47115a6b4305e17b212a2b98b05d769f30800f7d0ecac",
+2026-11-29T21:31:22.4529039Z         "git_blob": "1538bd99deadecd93f81ffcff045e5f68f117a4c"
+2026-11-29T21:31:22.4529258Z       },
+2026-11-29T21:31:22.4529393Z       "after": {
+2026-11-29T21:31:22.4529544Z         "bytes": 5171,
+2026-11-29T21:31:22.4529800Z         "sha256": "e06dba194829b9f1f16e15a325f0eadbe06964d36dd7e3cc671cb94625d52e48",
+2026-11-29T21:31:22.4530133Z         "git_blob": "8eecd466fe35109c09eda306d5cbadbaa9fe6042"
+2026-11-29T21:31:22.4530371Z       },
+2026-11-29T21:31:22.4530522Z       "job_timeout_minutes": 34,
+2026-11-29T21:31:22.4530710Z       "import_timeout_seconds": 600,
+2026-11-29T21:31:22.4530917Z       "unchanged_runtime_steps": 6,
+2026-11-29T21:31:22.4531122Z       "all_other_yaml_nodes_unchanged": true
+2026-11-29T21:31:22.4531320Z     },
+2026-11-29T21:31:22.4531455Z     {
+2026-11-29T21:31:22.4531661Z       "path": ".github/workflows/lumo-sonnenhafen-2003-aerial-qa.yml",
+2026-11-29T21:31:22.4531912Z       "before": {
+2026-11-29T21:31:22.4532063Z         "bytes": 3480,
+2026-11-29T21:31:22.4532317Z         "sha256": "fd65a646c15a5d46b1bf8c241df5e2c2a46b994ef38fce5b6cdbc619fe878bc7",
+2026-11-29T21:31:22.4532653Z         "git_blob": "992b0240b1ac97b5e9c6b767e4c1c7880a0c8039"
+2026-11-29T21:31:22.4532876Z       },
+2026-11-29T21:31:22.4533013Z       "after": {
+2026-11-29T21:31:22.4533163Z         "bytes": 3504,
+2026-11-29T21:31:22.4533409Z         "sha256": "8948548b819f96c3adb369c4387b6d709cda31c2721d9e28684d4fac58338f68",
+2026-11-29T21:31:22.4533921Z         "git_blob": "123c53a9c2d0b7f4c7a649566e3a3d678f640036"
+2026-11-29T21:31:22.4534136Z       },
+2026-11-29T21:31:22.4534283Z       "job_timeout_minutes": 25,
+2026-11-29T21:31:22.4534472Z       "import_timeout_seconds": 600,
+2026-11-29T21:31:22.4534677Z       "unchanged_runtime_steps": 5,
+2026-11-29T21:31:22.4534877Z       "all_other_yaml_nodes_unchanged": true
+2026-11-29T21:31:22.4535067Z     },
+2026-11-29T21:31:22.4535193Z     {
+2026-11-29T21:31:22.4535537Z       "path": ".github/workflows/kart-rival-feedback.yml",
+2026-11-29T21:31:22.4535779Z       "before": {
+2026-11-29T21:31:22.4535932Z         "bytes": 5226,
+2026-11-29T21:31:22.4536184Z         "sha256": "36f9e849d878bed67c74df3fde163a3c9e941b7a588149cefb3cb13122f0af53",
+2026-11-29T21:31:22.4536506Z         "git_blob": "8ced976ee680915d5ea784041da72aa0a2a1c394"
+2026-11-29T21:31:22.4536727Z       },
+2026-11-29T21:31:22.4536870Z       "after": {
+2026-11-29T21:31:22.4537017Z         "bytes": 5276,
+2026-11-29T21:31:22.4537260Z         "sha256": "8bc7c22c89103f4f3530fdac976e1b2482f557195eb5f46869c14ab9c47d5be2",
+2026-11-29T21:31:22.4537694Z         "git_blob": "6c83d91ca091b2fe453ab97a6bc3667b828ec8fe"
+2026-11-29T21:31:22.4537919Z       },
+2026-11-29T21:31:22.4538070Z       "job_timeout_minutes": 30,
+2026-11-29T21:31:22.4538259Z       "import_timeout_seconds": 600,
+2026-11-29T21:31:22.4538459Z       "unchanged_runtime_steps": 7,
+2026-11-29T21:31:22.4538656Z       "all_other_yaml_nodes_unchanged": true
+2026-11-29T21:31:22.4538842Z     }
+2026-11-29T21:31:22.4538974Z   ]
+2026-11-29T21:31:22.4539106Z }

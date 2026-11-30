@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_EXECUTOR_VALIDATION",
+  "reason": "The executor became unavailable before the attempted validation tool returned any execution result. The waiting request was terminated. No YAML parsing, Bash syntax check, synthetic fixture pass or real Godot import is claimed for this patch.",
+  "observed_evidence": "Before executor loss, all three original artifact ZIPs were actually downloaded, matched exact GitHub archive SHA256/size and fully decoded; all three import logs contained zero ERROR/Compile/Parse/Shader failures. Their exact log hashes and final progress are recorded separately.",
+  "intended_checks": {
+    "yaml_sources": 3,
+    "bash_blocks": 15,
+    "synthetic_log_and_exit_fixtures": 33,
+    "real_godot_imports": 0
+  },
+  "changes": [
+    {
+      "path": ".github/workflows/kart-video-visual-grade.yml",
+      "before_blob": "1538bd99deadecd93f81ffcff045e5f68f117a4c",
+      "import_timeout_before_seconds": 240,
+      "import_timeout_after_seconds": 600,
+      "job_timeout_before_minutes": 24,
+      "job_timeout_after_minutes": 34,
+      "single_threaded_scene_added": true,
+      "import_error_guard": "SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:",
+      "other_steps_timeouts_permissions_triggers": "Preserved by the limited textual change; semantic YAML/Bash fixture execution remains pending."
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-2003-aerial-qa.yml",
+      "before_blob": "992b0240b1ac97b5e9c6b767e4c1c7880a0c8039",
+      "import_timeout_before_seconds": 240,
+      "import_timeout_after_seconds": 600,
+      "job_timeout_before_minutes": 25,
+      "job_timeout_after_minutes": 25,
+      "single_threaded_scene_added": true,
+      "import_error_guard": "SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:",
+      "other_steps_timeouts_permissions_triggers": "Preserved by the limited textual change; semantic YAML/Bash fixture execution remains pending."
+    },
+    {
+      "path": ".github/workflows/kart-rival-feedback.yml",
+      "before_blob": "8ced976ee680915d5ea784041da72aa0a2a1c394",
+      "import_timeout_before_seconds": 240,
+      "import_timeout_after_seconds": 600,
+      "job_timeout_before_minutes": 18,
+      "job_timeout_after_minutes": 30,
+      "single_threaded_scene_added": true,
+      "import_error_guard": "SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:",
+      "other_steps_timeouts_permissions_triggers": "Preserved by the limited textual change; semantic YAML/Bash fixture execution remains pending."
+    }
+  ],
+  "source_head": "994ae4750cd2ddb051ee2399b744538df696b631",
+  "ref_updates": 0,
+  "scope": "Only the three named workflow source files plus supporting evidence. Later runtime probes and their individual timeouts remain unchanged. Full import acceptance is deferred to actual corrected CI."
+}

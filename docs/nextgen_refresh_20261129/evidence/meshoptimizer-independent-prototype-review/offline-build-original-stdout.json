@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "upstream_repository": "https://github.com/zeux/meshoptimizer",
+  "upstream_tag": "v0.25",
+  "upstream_commit": "6daea4695c48338363b08022d2fb15deaef6ac09",
+  "source_files": [
+    {
+      "path": "meshoptimizer.h",
+      "git_blob": "e7fb2fecfe02371b80dd8b3dc7cf18c39cd15fc5",
+      "sha256": "c896a6d31dae787202172098e560eeef7780519e5ca085cf1a03e3f07ef0bb8a"
+    },
+    {
+      "path": "simplifier.cpp",
+      "git_blob": "f1effc38eae80a1d289a06ce72e26528c0b4016e",
+      "sha256": "a92aca2fa4a0e8e1aca91dbdd23b1c92a1ec2ff748a0827ce47cc8fb940477e8"
+    },
+    {
+      "path": "allocator.cpp",
+      "git_blob": "6b6083da280b85ef2d1071a72ae58108b23de5ea",
+      "sha256": "0bff407ee165d338026badacce8bd37320372cc687631a2a8054afa7147f1e26"
+    }
+  ],
+  "license_git_blob": "a5c3b1ccca7bbe958d17644bde2ec1fc6f14c19d",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "-std=c++11",
+    "-O2",
+    "-fPIC",
+    "-shared",
+    "simplifier.cpp",
+    "allocator.cpp"
+  ],
+  "binary_sha256_two_builds": [
+    "03ed445af80073fe6500896a865249aa67d2250b707b4ec70068537b48160e28",
+    "03ed445af80073fe6500896a865249aa67d2250b707b4ec70068537b48160e28"
+  ],
+  "cases": [
+    {
+      "id": "nala_comet",
+      "level": 1,
+      "triangles": 7998,
+      "combined_meshopt_error": 0.0030077777337282896,
+      "indices_sha256": "3fc53dff3cbf530275e5795df54979e142242a25c4a37fb0e714869e2ae330ed",
+      "byte_identical_to_original_prototype": true
+    },
+    {
+      "id": "nala_comet",
+      "level": 2,
+      "triangles": 3000,
+      "combined_meshopt_error": 0.036108050495386124,
+      "indices_sha256": "5dd485849090fe923d9c2e94a79ab75b2730a1e13bc44b4e5f65b99995a7b98c",
+      "byte_identical_to_original_prototype": true
+    },
+    {
+      "id": "glider",
+      "level": 1,
+      "triangles": 8000,
+      "combined_meshopt_error": 0.0017022468382492661,
+      "indices_sha256": "deba78a6279c236725907d7c24d7bedd9fe0c83a4899bf7c83ba88068af21157",
+      "byte_identical_to_original_prototype": true
+    },
+    {
+      "id": "glider",
+      "level": 2,
+      "triangles": 3000,
+      "combined_meshopt_error": 0.008040574379265308,
+      "indices_sha256": "d931c4bab4b5136135f58248f218645f789acb27950282adc64692421e82ff58",
+      "byte_identical_to_original_prototype": true
+    }
+  ],
+  "network_during_build": "No network commands or downloads; compiled only copied hash-verified sources and system C++ toolchain",
+  "scope": "Offline source-closure and repeatability in this exact toolchain; no cross-compiler or cross-platform bit-identical guarantee. No product output changed."
+}

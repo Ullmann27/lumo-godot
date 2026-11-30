@@ -27,7 +27,7 @@ permissions:
 jobs:
   rival-feedback:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Install Godot 4.6.3
@@ -43,10 +43,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit \
+          timeout 600s Godot_v4.6.3-stable_linux.x86_64 --headless --single-threaded-scene --path . --editor --import --quit \
             > "$RUNNER_TEMP/import.log" 2>&1
           cat "$RUNNER_TEMP/import.log"
-          if grep -E 'SCRIPT ERROR:|Parse Error:|ERROR: Failed to load' "$RUNNER_TEMP/import.log"; then
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/import.log"; then
             echo "Rejected Godot error output in $RUNNER_TEMP/import.log"
             exit 1
           fi

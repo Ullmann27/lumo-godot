@@ -5,9 +5,41 @@ const KART = preload("res://scripts/games/kart_vehicle.gd")
 const FINISH = preload("res://scripts/games/visual/kart_cinema_materials.gd")
 const FLEET = preload("res://scripts/games/kart_fleet.gd")
 const PRODUCTION = preload("res://scripts/games/kart_production_vehicle.gd")
+const MESHY_FINISH = preload("res://scripts/games/kart_meshy_material.gd")
 
 func _initialize() -> void:
 	call_deferred("_run")
+
+func _check_imported_material_binding(
+	production: Node3D, mesh: MeshInstance3D, surface: int, active: Material
+) -> void:
+	if not production.meshy_lod_meshes.has(mesh):
+		assert(active is StandardMaterial3D, "Imported authored PBR remains active")
+		return
+	assert(bool(mesh.get_meta("meshy_visual_only", false)), "Only installed Meshy shells use the paint adapter")
+	var source: StandardMaterial3D = production.meshy_close_mesh.mesh.surface_get_material(surface) as StandardMaterial3D
+	assert(source != null, "Every Meshy detail level binds the original material")
+	if active is ShaderMaterial:
+		var finish := active as ShaderMaterial
+		assert(finish.shader == MESHY_FINISH.PAINT_SHADER, "Only the exact Meshy paint shader may replace an eligible shell finish")
+		assert(source.albedo_texture != null, "The Meshy paint shader retains a real original atlas")
+		assert(source.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED and source.albedo_color.a >= 1.0)
+		assert(source.shading_mode == BaseMaterial3D.SHADING_MODE_PER_PIXEL and source.cull_mode == BaseMaterial3D.CULL_DISABLED)
+		assert(source.metallic_texture == null and source.roughness_texture == null, "Rich PBR maps must not enter the albedo-only adapter")
+		for feature in ["vertex_color_use_as_albedo", "uv1_triplanar", "normal_enabled", "ao_enabled",
+				"emission_enabled", "detail_enabled", "clearcoat_enabled", "heightmap_enabled",
+				"rim_enabled", "refraction_enabled", "subsurf_scatter_enabled", "anisotropy_enabled"]:
+			assert(not bool(source.get(feature)), "Rich authored PBR features must remain outside the Meshy paint adapter")
+		assert(finish.get_shader_parameter("original_albedo") == source.albedo_texture, "All Meshy LODs retain the same original atlas")
+		assert(finish.get_shader_parameter("original_albedo_factor") == source.albedo_color, "Original albedo factors remain exact")
+		assert(finish.get_shader_parameter("source_uv_scale") == source.uv1_scale, "Original atlas scale remains exact")
+		assert(finish.get_shader_parameter("source_uv_offset") == source.uv1_offset, "Original atlas offset remains exact")
+		assert(is_equal_approx(float(finish.get_shader_parameter("factory_roughness")), source.roughness))
+		assert(is_equal_approx(float(finish.get_shader_parameter("factory_metallic")), source.metallic))
+		assert(is_equal_approx(float(finish.get_shader_parameter("factory_specular")), source.metallic_specular))
+	else:
+		assert(active is StandardMaterial3D, "Rich Meshy PBR remains an authored StandardMaterial3D")
+
 
 func _check_imported_finish(kart: LumoRaceKart) -> void:
 	var meshes: Array[MeshInstance3D] = []
@@ -24,7 +56,7 @@ func _check_imported_finish(kart: LumoRaceKart) -> void:
 		for index in range(meshes.size()):
 			for surface in range(meshes[index].mesh.get_surface_count()):
 				var active := meshes[index].get_active_material(surface)
-				assert(active is StandardMaterial3D, "Imported authored PBR remains active")
+				_check_imported_material_binding(kart.production_vehicle, meshes[index], surface, active)
 				assert(active == originals[index][surface], "Quality cannot replace authored material resources")
 	assert(meshes.size() >= 30, "All three imported LODs retain their material families")
 

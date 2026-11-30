@@ -32,8 +32,8 @@ jobs:
       - name: Parse complete original Godot project
         run: |
           set -euo pipefail
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit > import.log 2>&1
-          if grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' import.log; then
+          timeout 600s Godot_v4.6.3-stable_linux.x86_64 --headless --single-threaded-scene --path . --editor --import --quit > import.log 2>&1
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' import.log; then
             cat import.log
             exit 1
           fi

@@ -1,0 +1,180 @@
+extends SceneTree
+## Refresh only source-binding metadata in the published prepared resources.
+## Geometry, mounting plans, frames, original source hash and body bindings stay exact.
+const FEEDBACK = preload("res://candidate_feedback.gd")
+const ALLOWED_METADATA: Array[String] = ["feedback_schema", "feedback_source_reference", "feedback_generator_sha256"]
+var checks: int = 0
+var failures: Array[String] = []
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _check(value: bool, label: String) -> void:
+	checks += 1
+	if not value:
+		failures.append(label)
+		print("[SourceMetadataRefresh] FAIL: ", label)
+
+func _save_json(path: String, value: Dictionary) -> void:
+	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	assert(file != null)
+	file.store_string(JSON.stringify(value, "\t") + "\n")
+	file.close()
+
+func _identical_mesh(before: ArrayMesh, after: ArrayMesh, label: String) -> void:
+	_check(before.get_surface_count() == after.get_surface_count(), label + " surface count")
+	_check(before.get_blend_shape_count() == after.get_blend_shape_count(), label + " blend shape count")
+	_check(var_to_bytes(before.get_aabb()) == var_to_bytes(after.get_aabb()), label + " exact bounds")
+	for surface: int in range(before.get_surface_count()):
+		var old_raw: Dictionary = RenderingServer.mesh_get_surface(before.get_rid(), surface)
+		var new_raw: Dictionary = RenderingServer.mesh_get_surface(after.get_rid(), surface)
+		_check(old_raw.size() == new_raw.size(), label + " raw field count")
+		for key: Variant in old_raw:
+			_check(new_raw.has(key) and var_to_bytes(old_raw[key]) == var_to_bytes(new_raw.get(key)),
+				label + " exact raw surface%d/%s" % [surface, str(key)])
+		var old_arrays: Array = before.surface_get_arrays(surface)
+		var new_arrays: Array = after.surface_get_arrays(surface)
+		_check(old_arrays.size() == new_arrays.size(), label + " array count")
+		for channel: int in range(old_arrays.size()):
+			_check(var_to_bytes(old_arrays[channel]) == var_to_bytes(new_arrays[channel]),
+				label + " exact decoded surface%d/channel%d" % [surface, channel])
+		_check(before.surface_get_material(surface) == null and after.surface_get_material(surface) == null,
+			label + " material-free resource")
+	var before_metadata: Array[StringName] = before.get_meta_list()
+	var after_metadata: Array[StringName] = after.get_meta_list()
+	_check(after_metadata.size() == before_metadata.size() + 1, label + " only one new metadata field")
+	for key: StringName in before_metadata:
+		if ALLOWED_METADATA.has(str(key)):
+			continue
+		_check(after.has_meta(key) and var_to_bytes(before.get_meta(key)) == var_to_bytes(after.get_meta(key)),
+			label + " exact metadata " + str(key))
+	for key: StringName in after_metadata:
+		_check(before.has_meta(key) or str(key) == "feedback_source_reference", label + " no unrelated new metadata")
+	_check(FEEDBACK.fingerprint(before) == FEEDBACK.fingerprint(after), label + " exact complete prepared fingerprint")
+	_check(FEEDBACK.fingerprint(after) == str(before.get_meta("feedback_geometry_fingerprint", "")),
+		label + " original prepared geometry binding")
+
+func _run() -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if args.size() != 3:
+		print("[SourceMetadataRefresh] FAIL: baseline root, output root and report directory required")
+		quit(1)
+		return
+	var version: Dictionary = Engine.get_version_info()
+	_check(str(version.hash) == "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3"
+		and str(version.string) == "4.6.3-stable (official)", "exact pinned Godot engine")
+	var baseline: String = args[0].trim_suffix("/")
+	var output_root: String = args[1].trim_suffix("/")
+	var report_root: String = args[2].trim_suffix("/")
+	var relative_manifest: String = "assets/kart/production/meshy_feedback/manifest.json"
+	var old_manifest_path: String = baseline + "/" + relative_manifest
+	var old_manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(old_manifest_path))
+	_check(int(old_manifest.get("schema_version", 0)) == 2 and bool(old_manifest.get("complete", false)),
+		"published complete schema2 baseline required")
+	var manifest: Dictionary = old_manifest.duplicate(true)
+	manifest.schema_version = FEEDBACK.SCHEMA_VERSION
+	var code: Dictionary = {}
+	for relative: String in old_manifest.generator_sources:
+		var path: String = output_root + "/" + relative
+		var digest: String = FileAccess.get_sha256(path)
+		_check(digest.length() == 64, "current code exists: " + relative)
+		code[relative] = digest
+	manifest.generator_sources = code
+	manifest.contract.source_binding = {"kind": FEEDBACK.SOURCE_BINDING_KIND,
+		"known_surface_format": FEEDBACK.BODY_BINDING_FORMAT,
+		"maximum_tbn_angle_u16_delta": FEEDBACK.BODY_TBN_MAX_STEP,
+		"same_tangent_handedness": true, "all_other_raw_bytes_exact": true,
+		"surface_order": "exact", "unknown_formats": "exact_raw_fingerprint"}
+	manifest["metadata_refresh"] = {
+		"source_commit": "67ba1b0e516bb685dbbb84350f180715a0213077",
+		"previous_manifest_sha256": FileAccess.get_sha256(old_manifest_path),
+		"tool_sha256": FileAccess.get_sha256(get_script().resource_path),
+		"geometry_regenerated": false, "allowed_metadata_fields": ALLOWED_METADATA}
+	var records: Array[Dictionary] = []
+	var total_old_bytes: int = 0
+	var total_new_bytes: int = 0
+	var total_load_usec: int = 0
+	var total_initial_match_usec: int = 0
+	var total_cached_match_usec: int = 0
+	for vehicle: Dictionary in manifest.vehicles:
+		var id: String = str(vehicle.id)
+		var path: String = "res://assets/kart/production/fleet/" + id + ".glb"
+		_check(FileAccess.get_sha256(path) == str(vehicle.sources[path.trim_prefix("res://")]),
+			id + " exact original authored GLB bytes")
+		var scene: Node = (ResourceLoader.load(path, "PackedScene") as PackedScene).instantiate()
+		var instance: MeshInstance3D = scene.find_child("LOD0", true, false) as MeshInstance3D
+		_check(instance != null and instance.mesh is ArrayMesh, id + " actual authored source loaded")
+		var source: ArrayMesh = instance.mesh as ArrayMesh
+		var reference: Dictionary = FEEDBACK.source_reference(source)
+		var source_fingerprint: String = FEEDBACK.fingerprint(source)
+		_check(not reference.is_empty(), id + " complete ordered source reference")
+		for entry: Dictionary in vehicle.outputs:
+			var relative: String = str(entry.path)
+			var old_path: String = baseline + "/" + relative
+			var new_path: String = output_root + "/" + relative
+			var label: String = id + " LOD%d" % int(entry.lod)
+			_check(FileAccess.get_sha256(old_path) == str(entry.sha256), label + " published raw resource binding")
+			var before: ArrayMesh = ResourceLoader.load(old_path, "ArrayMesh", ResourceLoader.CACHE_MODE_IGNORE) as ArrayMesh
+			_check(before != null and int(before.get_meta("feedback_schema", 0)) == 2, label + " schema2 resource")
+			_check(str(before.get_meta("feedback_source_fingerprint", "")) == source_fingerprint,
+				label + " local source exactly reproduces original stored complete source hash")
+			_check(before.get_meta("feedback_generator_sha256") == old_manifest.generator_sources,
+				label + " original generator provenance")
+			_check(before.get_meta("feedback_source_sha256") == vehicle.sources,
+				label + " original GLB provenance")
+			if not failures.is_empty():
+				continue
+			var refreshed: ArrayMesh = before.duplicate() as ArrayMesh
+			refreshed.set_meta("feedback_schema", FEEDBACK.SCHEMA_VERSION)
+			refreshed.set_meta("feedback_source_reference", reference)
+			refreshed.set_meta("feedback_generator_sha256", code.duplicate())
+			_check(DirAccess.make_dir_recursive_absolute(new_path.get_base_dir()) == OK, label + " destination exists")
+			_check(ResourceSaver.save(refreshed, new_path, ResourceSaver.FLAG_COMPRESS) == OK, label + " metadata resource saved")
+			var started: int = Time.get_ticks_usec()
+			var after: ArrayMesh = ResourceLoader.load(new_path, "ArrayMesh", ResourceLoader.CACHE_MODE_IGNORE) as ArrayMesh
+			var load_usec: int = Time.get_ticks_usec() - started
+			total_load_usec += load_usec
+			_identical_mesh(before, after, label)
+			started = Time.get_ticks_usec()
+			_check(FEEDBACK._prepared_source_matches(after, source), label + " first source match")
+			var initial_usec: int = Time.get_ticks_usec() - started
+			total_initial_match_usec += initial_usec
+			started = Time.get_ticks_usec()
+			_check(FEEDBACK._prepared_source_matches(after, source), label + " cached source match")
+			var cached_usec: int = Time.get_ticks_usec() - started
+			total_cached_match_usec += cached_usec
+			var old_bytes: int = FileAccess.get_file_as_bytes(old_path).size()
+			var new_bytes: int = FileAccess.get_file_as_bytes(new_path).size()
+			total_old_bytes += old_bytes
+			total_new_bytes += new_bytes
+			var record: Dictionary = {"design": id, "lod": int(entry.lod), "path": relative,
+				"old_sha256": str(entry.sha256), "new_sha256": FileAccess.get_sha256(new_path),
+				"source_fingerprint": source_fingerprint, "geometry_fingerprint": FEEDBACK.fingerprint(after),
+				"body_fingerprint": str(after.get_meta("feedback_body_fingerprint", "")),
+				"old_bytes": old_bytes, "new_bytes": new_bytes,
+				"load_usec": load_usec, "initial_source_match_usec": initial_usec,
+				"cached_source_match_usec": cached_usec, "geometry_and_existing_metadata_identical": true}
+			entry.sha256 = record.new_sha256
+			records.append(record)
+		scene.free()
+	_check(records.size() == 42, "all 42 original resources refreshed and checked")
+	manifest["failures"] = failures
+	manifest["complete"] = failures.is_empty() and records.size() == 42
+	if failures.is_empty():
+		_save_json(output_root + "/" + relative_manifest, manifest)
+	var report: Dictionary = {"engine": version, "checks": checks, "failures": failures,
+		"passed": failures.is_empty(), "resources": records,
+		"source_commit": "67ba1b0e516bb685dbbb84350f180715a0213077",
+		"old_manifest_sha256": FileAccess.get_sha256(old_manifest_path),
+		"new_manifest_sha256": FileAccess.get_sha256(output_root + "/" + relative_manifest),
+		"geometry_regenerated": false, "allowed_metadata_fields": ALLOWED_METADATA,
+		"total_old_bytes": total_old_bytes, "total_new_bytes": total_new_bytes,
+		"total_load_usec": total_load_usec, "total_initial_source_match_usec": total_initial_match_usec,
+		"total_cached_source_match_usec": total_cached_match_usec}
+	_save_json(report_root + "/metadata-refresh-report.json", report)
+	print("[SourceMetadataRefresh] ", "PASS" if failures.is_empty() else "FAIL", ": ", checks,
+		" checks; ", records.size(), " resources; ", failures.size(), " failures")
+	print("[SourceMetadataRefresh] COST ", JSON.stringify({"old_bytes": total_old_bytes, "new_bytes": total_new_bytes,
+		"load_usec": total_load_usec, "initial_source_match_usec": total_initial_match_usec,
+		"cached_source_match_usec": total_cached_match_usec}))
+	quit(0 if failures.is_empty() else 1)

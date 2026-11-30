@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "started_at": "2026-11-29T22:15:36.161115+00:00",
+  "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "engine_realpath": "/tmp/lumo-shared-godot-20261129/Godot_v4.6.3-stable_linux.x86_64",
+  "command": [
+    "/workspace/scratch/9cef84347a83/lumo-shared-runtime/godot/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--single-threaded-scene",
+    "--path",
+    "/tmp/lumo-darkride-geometry-20261129/fixture",
+    "--script",
+    "res://geometry_probe.gd"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.24662420899767312,
+  "checks": 18,
+  "log_sha256": "afada8af7f07af3fd0c4b1ad060067e7c2c76ba31f463302dcb32ce85262d407",
+  "report_sha256": "385798d292d69017dbf28ea945e0207d6401f5e5e93164500dffeecd5be51b93",
+  "observed_ci_images": [
+    {
+      "path": "sonnenhafen-darkride/driver_camera.png",
+      "bytes": 569508,
+      "sha256": "7f91da58358166e1af35634c2c7de4b6de98a9533fb99aaf0a5dac6a16859bd7"
+    },
+    {
+      "path": "sonnenhafen-darkride/entrance.png",
+      "bytes": 787921,
+      "sha256": "c87547ab4dd510e4dd65e8e54d4cea10f8fe775e8114f44b14ac69d5cd9a601b"
+    },
+    {
+      "path": "sonnenhafen-darkride-mobile/driver_camera.png",
+      "bytes": 344642,
+      "sha256": "8455811fc06c1ed2de919d4eaf49ec66c326f44b27a4efb0f24073015bb775a4"
+    }
+  ],
+  "full_world_render_after_fix": "PENDING follow-up native CI in both quality levels",
+  "initial_diagnostic": "initial-wide-grid-report.json is preserved verbatim; its all-clear screen-grid expectation was unsuitable because deliberate left-side geometry remains visible. Its faces_sha256 hashes hexadecimal text; final geometry-report.json hashes the actual raw PackedVector3Array bytes.",
+  "preparation_command": [
+    "python3",
+    "/tmp/lumo-darkride-geometry-20261129/prepare_probe.py",
+    "--originals",
+    "/tmp/lumo-darkride-geometry-20261129/originals",
+    "--candidate",
+    "/tmp/lumo-darkride-geometry-20261129/candidate",
+    "--output-dir",
+    "/tmp/lumo-darkride-geometry-20261129",
+    "--reference-capture",
+    "/tmp/lumo-darkride72-visual-review/frames/sonnenhafen-darkride/capture.json",
+    "--probe-source",
+    "/tmp/lumo-darkride-geometry-20261129/geometry_probe.gd"
+  ],
+  "prepare_source_sha256": "cfde739b19550d90fdf2f128276d238109e22e03c1228f606fbd110ecff2c264",
+  "probe_source_sha256": "06c30068b7dd9789307e8f2151118f0f90dd1c84f670b3e11e679c33e0252648",
+  "bindings_sha256": "9568e900b49928e05ceab73e418964b200d99b4629a29642d66b7f0ae5a29223"
+}

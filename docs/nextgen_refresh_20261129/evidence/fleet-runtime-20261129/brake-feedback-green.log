@@ -1,0 +1,33 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[MeshyKart] comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=6
+[MeshyKart] gecko_velo teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] boru_rally teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] nala_comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] noa_tide teardown tracked=0 scene_released=true audio_released=true elapsed_ms=5
+[MeshyKart] iva_aurora teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] turbo teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] zuri_volt teardown tracked=0 scene_released=true audio_released=true elapsed_ms=8
+[MeshyKart] blitz teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] terra teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] koloss teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] phantom teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] stella teardown tracked=0 scene_released=true audio_released=true elapsed_ms=6
+[MeshyKart] fallback missing LOD2 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] fallback unreduced LOD2 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=6
+[MeshyKart] fallback shifted LOD2 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] fallback missing UV0 teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] paint comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=6
+[MeshyKart] paint comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] paint comet teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] paint glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] paint glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] paint glider teardown tracked=0 scene_released=true audio_released=true elapsed_ms=6
+[MeshyKart] paint boru_rally teardown tracked=0 scene_released=true audio_released=true elapsed_ms=6
+[MeshyKart] paint boru_rally teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] paint boru_rally teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] high garage teardown tracked=0 scene_released=true audio_released=true elapsed_ms=1
+[MeshyKart] low garage teardown tracked=0 scene_released=true audio_released=true elapsed_ms=7
+[MeshyKart] checks=2248 failures=0
+[MeshyKart] PASS: 14 fitted close shells, preserved chassis/LODs and high-detail garage props

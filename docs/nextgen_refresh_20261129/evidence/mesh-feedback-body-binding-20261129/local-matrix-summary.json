@@ -1,0 +1,832 @@
+{
+  "base_commit": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+  "cells": 4,
+  "completed_cells": 4,
+  "original_source_unchanged": true,
+  "original_source_after": {
+    "assets/kart/production/meshy/comet.glb": {
+      "bytes": 4038768,
+      "sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+      "git_blob": "f82dc389b0d3f6498e0b5331b8e26c45c4b1fc60"
+    },
+    "assets/kart/production/meshy_lods/comet_lod1.glb": {
+      "bytes": 567744,
+      "sha256": "f175c380107b2475eba44c680eed4d178e8ce1571c73b99fe8a84091b42bed2d",
+      "git_blob": "dda7f71c51995017ffb94d380ca3d8a3e5c7c261"
+    },
+    "assets/kart/production/meshy_lods/comet_lod2.glb": {
+      "bytes": 492040,
+      "sha256": "62521fdff48c01488ed47c6179f3b8845a9fe61bb19be76732ee00f90468f6c2",
+      "git_blob": "0d5a1b08be29253f5e636cd8447057da3cf4b0b5"
+    },
+    "assets/kart/production/meshy_feedback/comet_lod0.res": {
+      "bytes": 9765,
+      "sha256": "21cd4f5a6e3ed1c46f58aa27899d29d465a0b688b5f45ec3b180fa87b0da6c40",
+      "git_blob": "e52d6e1333ec4b496db992362d7453905e2085a3"
+    },
+    "assets/kart/production/meshy_feedback/comet_lod1.res": {
+      "bytes": 8262,
+      "sha256": "750b16a22ae962a1d3558b2bbc5e51e3f627da7a0c9d306158cc0ca6e76690ef",
+      "git_blob": "7e38f5bda849a7256870abebef291629ab31fa93"
+    },
+    "assets/kart/production/meshy_feedback/comet_lod2.res": {
+      "bytes": 7839,
+      "sha256": "09d4e509bc93082603e872b7a620b1f70247814303849312d0f15d83ad980f84",
+      "git_blob": "d92249d7235a327c25b4880dfc2b5d636f6afe9f"
+    },
+    "scripts/games/kart_meshy_feedback.gd": {
+      "bytes": 26063,
+      "sha256": "14d30e71b979fd8e8e1673b96e4896e40ae8ac3df335190cac5e6e914aa5922f",
+      "git_blob": "5dbcaa4bff04ec7a82d18ff5fa2c110506cd3f47"
+    },
+    "scripts/games/kart_meshy_feedback.gd.uid": {
+      "bytes": 19,
+      "sha256": "2ad959168f6bf48038f273492033bf0678c0d94ef58e6bce136f041130d6d164",
+      "git_blob": "246f8791204d92fb73decfde91a86c4d415d0d24"
+    },
+    "assets/kart/production/meshy/comet.glb.import": {
+      "bytes": 1050,
+      "sha256": "c32395e22d86cfcd58b23a72ffe6a8c2054cd9586607fec16d48ffe3d19bf53b",
+      "git_blob": "9ac57741e8dd9dbf05d47a1454c2d3aabb9d1f3f"
+    },
+    "assets/kart/production/meshy_lods/comet_lod1.glb.import": {
+      "bytes": 1070,
+      "sha256": "dad41c53152da8be6bcb850b9532a4b8663bb58b1153f3452facbd78034ae88f",
+      "git_blob": "58a4b73f54245fe37a213537aa028305ad4606bd"
+    },
+    "assets/kart/production/meshy_lods/comet_lod2.glb.import": {
+      "bytes": 1072,
+      "sha256": "027bca3e5abc5242993e602ee8b3fbdd57bb5ff3c6f2154972d6f5c9581df3b1",
+      "git_blob": "75a2b602859e5c4d30d641db6cd575d13d271e66"
+    }
+  },
+  "comparisons": [
+    {
+      "left": "gl_compatibility_threads_false",
+      "right": "gl_compatibility_threads_true",
+      "levels": [
+        {
+          "lod": 0,
+          "same_body_fingerprint": true,
+          "same_frame": true,
+          "same_faces": true,
+          "same_surface_count": true,
+          "surfaces": [
+            {
+              "surface": 0,
+              "same_format": true,
+              "same_aabb": true,
+              "same_uv_scale": true,
+              "same_ordered_geometry": true,
+              "raw_equal": {
+                "attribute_data": true,
+                "index_data": true,
+                "skin_data": true,
+                "vertex_data": true
+              },
+              "packed_parts_equal": {
+                "position_u16": true,
+                "tbn_angle_u16": true,
+                "tbn_axis_oct_u16": true
+              },
+              "decoded": {
+                "bones": {
+                  "equal": true
+                },
+                "color": {
+                  "equal": true
+                },
+                "custom0": {
+                  "equal": true
+                },
+                "custom1": {
+                  "equal": true
+                },
+                "custom2": {
+                  "equal": true
+                },
+                "custom3": {
+                  "equal": true
+                },
+                "index": {
+                  "equal": true,
+                  "bytes": 228636,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "normal": {
+                  "equal": true,
+                  "bytes": 190296,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "position": {
+                  "equal": true,
+                  "bytes": 190296,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "tangent": {
+                  "equal": true,
+                  "bytes": 253728,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv": {
+                  "equal": true,
+                  "bytes": 126864,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv2": {
+                  "equal": true
+                },
+                "weights": {
+                  "equal": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "lod": 1,
+          "same_body_fingerprint": true,
+          "same_frame": true,
+          "same_faces": true,
+          "same_surface_count": true,
+          "surfaces": [
+            {
+              "surface": 0,
+              "same_format": true,
+              "same_aabb": true,
+              "same_uv_scale": true,
+              "same_ordered_geometry": true,
+              "raw_equal": {
+                "attribute_data": true,
+                "index_data": true,
+                "skin_data": true,
+                "vertex_data": true
+              },
+              "packed_parts_equal": {
+                "position_u16": true,
+                "tbn_angle_u16": true,
+                "tbn_axis_oct_u16": true
+              },
+              "decoded": {
+                "bones": {
+                  "equal": true
+                },
+                "color": {
+                  "equal": true
+                },
+                "custom0": {
+                  "equal": true
+                },
+                "custom1": {
+                  "equal": true
+                },
+                "custom2": {
+                  "equal": true
+                },
+                "custom3": {
+                  "equal": true
+                },
+                "index": {
+                  "equal": true,
+                  "bytes": 162948,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "normal": {
+                  "equal": true,
+                  "bytes": 181932,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "position": {
+                  "equal": true,
+                  "bytes": 181932,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "tangent": {
+                  "equal": true,
+                  "bytes": 242576,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv": {
+                  "equal": true,
+                  "bytes": 121288,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv2": {
+                  "equal": true
+                },
+                "weights": {
+                  "equal": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "same_body_fingerprint": true,
+          "same_frame": true,
+          "same_faces": true,
+          "same_surface_count": true,
+          "surfaces": [
+            {
+              "surface": 0,
+              "same_format": true,
+              "same_aabb": true,
+              "same_uv_scale": true,
+              "same_ordered_geometry": true,
+              "raw_equal": {
+                "attribute_data": true,
+                "index_data": true,
+                "skin_data": true,
+                "vertex_data": true
+              },
+              "packed_parts_equal": {
+                "position_u16": true,
+                "tbn_angle_u16": true,
+                "tbn_axis_oct_u16": true
+              },
+              "decoded": {
+                "bones": {
+                  "equal": true
+                },
+                "color": {
+                  "equal": true
+                },
+                "custom0": {
+                  "equal": true
+                },
+                "custom1": {
+                  "equal": true
+                },
+                "custom2": {
+                  "equal": true
+                },
+                "custom3": {
+                  "equal": true
+                },
+                "index": {
+                  "equal": true,
+                  "bytes": 129300,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "normal": {
+                  "equal": true,
+                  "bytes": 159852,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "position": {
+                  "equal": true,
+                  "bytes": 159852,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "tangent": {
+                  "equal": true,
+                  "bytes": 213136,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv": {
+                  "equal": true,
+                  "bytes": 106568,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv2": {
+                  "equal": true
+                },
+                "weights": {
+                  "equal": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "left": "gl_compatibility_threads_false",
+      "right": "forward_plus_threads_false",
+      "levels": [
+        {
+          "lod": 0,
+          "same_body_fingerprint": true,
+          "same_frame": true,
+          "same_faces": true,
+          "same_surface_count": true,
+          "surfaces": [
+            {
+              "surface": 0,
+              "same_format": true,
+              "same_aabb": true,
+              "same_uv_scale": true,
+              "same_ordered_geometry": true,
+              "raw_equal": {
+                "attribute_data": true,
+                "index_data": true,
+                "skin_data": true,
+                "vertex_data": true
+              },
+              "packed_parts_equal": {
+                "position_u16": true,
+                "tbn_angle_u16": true,
+                "tbn_axis_oct_u16": true
+              },
+              "decoded": {
+                "bones": {
+                  "equal": true
+                },
+                "color": {
+                  "equal": true
+                },
+                "custom0": {
+                  "equal": true
+                },
+                "custom1": {
+                  "equal": true
+                },
+                "custom2": {
+                  "equal": true
+                },
+                "custom3": {
+                  "equal": true
+                },
+                "index": {
+                  "equal": true,
+                  "bytes": 228636,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "normal": {
+                  "equal": true,
+                  "bytes": 190296,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "position": {
+                  "equal": true,
+                  "bytes": 190296,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "tangent": {
+                  "equal": true,
+                  "bytes": 253728,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv": {
+                  "equal": true,
+                  "bytes": 126864,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv2": {
+                  "equal": true
+                },
+                "weights": {
+                  "equal": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "lod": 1,
+          "same_body_fingerprint": true,
+          "same_frame": true,
+          "same_faces": true,
+          "same_surface_count": true,
+          "surfaces": [
+            {
+              "surface": 0,
+              "same_format": true,
+              "same_aabb": true,
+              "same_uv_scale": true,
+              "same_ordered_geometry": true,
+              "raw_equal": {
+                "attribute_data": true,
+                "index_data": true,
+                "skin_data": true,
+                "vertex_data": true
+              },
+              "packed_parts_equal": {
+                "position_u16": true,
+                "tbn_angle_u16": true,
+                "tbn_axis_oct_u16": true
+              },
+              "decoded": {
+                "bones": {
+                  "equal": true
+                },
+                "color": {
+                  "equal": true
+                },
+                "custom0": {
+                  "equal": true
+                },
+                "custom1": {
+                  "equal": true
+                },
+                "custom2": {
+                  "equal": true
+                },
+                "custom3": {
+                  "equal": true
+                },
+                "index": {
+                  "equal": true,
+                  "bytes": 162948,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "normal": {
+                  "equal": true,
+                  "bytes": 181932,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "position": {
+                  "equal": true,
+                  "bytes": 181932,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "tangent": {
+                  "equal": true,
+                  "bytes": 242576,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv": {
+                  "equal": true,
+                  "bytes": 121288,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv2": {
+                  "equal": true
+                },
+                "weights": {
+                  "equal": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "same_body_fingerprint": true,
+          "same_frame": true,
+          "same_faces": true,
+          "same_surface_count": true,
+          "surfaces": [
+            {
+              "surface": 0,
+              "same_format": true,
+              "same_aabb": true,
+              "same_uv_scale": true,
+              "same_ordered_geometry": true,
+              "raw_equal": {
+                "attribute_data": true,
+                "index_data": true,
+                "skin_data": true,
+                "vertex_data": true
+              },
+              "packed_parts_equal": {
+                "position_u16": true,
+                "tbn_angle_u16": true,
+                "tbn_axis_oct_u16": true
+              },
+              "decoded": {
+                "bones": {
+                  "equal": true
+                },
+                "color": {
+                  "equal": true
+                },
+                "custom0": {
+                  "equal": true
+                },
+                "custom1": {
+                  "equal": true
+                },
+                "custom2": {
+                  "equal": true
+                },
+                "custom3": {
+                  "equal": true
+                },
+                "index": {
+                  "equal": true,
+                  "bytes": 129300,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "normal": {
+                  "equal": true,
+                  "bytes": 159852,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "position": {
+                  "equal": true,
+                  "bytes": 159852,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "tangent": {
+                  "equal": true,
+                  "bytes": 213136,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv": {
+                  "equal": true,
+                  "bytes": 106568,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv2": {
+                  "equal": true
+                },
+                "weights": {
+                  "equal": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "left": "gl_compatibility_threads_false",
+      "right": "forward_plus_threads_true",
+      "levels": [
+        {
+          "lod": 0,
+          "same_body_fingerprint": true,
+          "same_frame": true,
+          "same_faces": true,
+          "same_surface_count": true,
+          "surfaces": [
+            {
+              "surface": 0,
+              "same_format": true,
+              "same_aabb": true,
+              "same_uv_scale": true,
+              "same_ordered_geometry": true,
+              "raw_equal": {
+                "attribute_data": true,
+                "index_data": true,
+                "skin_data": true,
+                "vertex_data": true
+              },
+              "packed_parts_equal": {
+                "position_u16": true,
+                "tbn_angle_u16": true,
+                "tbn_axis_oct_u16": true
+              },
+              "decoded": {
+                "bones": {
+                  "equal": true
+                },
+                "color": {
+                  "equal": true
+                },
+                "custom0": {
+                  "equal": true
+                },
+                "custom1": {
+                  "equal": true
+                },
+                "custom2": {
+                  "equal": true
+                },
+                "custom3": {
+                  "equal": true
+                },
+                "index": {
+                  "equal": true,
+                  "bytes": 228636,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "normal": {
+                  "equal": true,
+                  "bytes": 190296,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "position": {
+                  "equal": true,
+                  "bytes": 190296,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "tangent": {
+                  "equal": true,
+                  "bytes": 253728,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv": {
+                  "equal": true,
+                  "bytes": 126864,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv2": {
+                  "equal": true
+                },
+                "weights": {
+                  "equal": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "lod": 1,
+          "same_body_fingerprint": true,
+          "same_frame": true,
+          "same_faces": true,
+          "same_surface_count": true,
+          "surfaces": [
+            {
+              "surface": 0,
+              "same_format": true,
+              "same_aabb": true,
+              "same_uv_scale": true,
+              "same_ordered_geometry": true,
+              "raw_equal": {
+                "attribute_data": true,
+                "index_data": true,
+                "skin_data": true,
+                "vertex_data": true
+              },
+              "packed_parts_equal": {
+                "position_u16": true,
+                "tbn_angle_u16": true,
+                "tbn_axis_oct_u16": true
+              },
+              "decoded": {
+                "bones": {
+                  "equal": true
+                },
+                "color": {
+                  "equal": true
+                },
+                "custom0": {
+                  "equal": true
+                },
+                "custom1": {
+                  "equal": true
+                },
+                "custom2": {
+                  "equal": true
+                },
+                "custom3": {
+                  "equal": true
+                },
+                "index": {
+                  "equal": true,
+                  "bytes": 162948,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "normal": {
+                  "equal": true,
+                  "bytes": 181932,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "position": {
+                  "equal": true,
+                  "bytes": 181932,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "tangent": {
+                  "equal": true,
+                  "bytes": 242576,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv": {
+                  "equal": true,
+                  "bytes": 121288,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv2": {
+                  "equal": true
+                },
+                "weights": {
+                  "equal": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "same_body_fingerprint": true,
+          "same_frame": true,
+          "same_faces": true,
+          "same_surface_count": true,
+          "surfaces": [
+            {
+              "surface": 0,
+              "same_format": true,
+              "same_aabb": true,
+              "same_uv_scale": true,
+              "same_ordered_geometry": true,
+              "raw_equal": {
+                "attribute_data": true,
+                "index_data": true,
+                "skin_data": true,
+                "vertex_data": true
+              },
+              "packed_parts_equal": {
+                "position_u16": true,
+                "tbn_angle_u16": true,
+                "tbn_axis_oct_u16": true
+              },
+              "decoded": {
+                "bones": {
+                  "equal": true
+                },
+                "color": {
+                  "equal": true
+                },
+                "custom0": {
+                  "equal": true
+                },
+                "custom1": {
+                  "equal": true
+                },
+                "custom2": {
+                  "equal": true
+                },
+                "custom3": {
+                  "equal": true
+                },
+                "index": {
+                  "equal": true,
+                  "bytes": 129300,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "normal": {
+                  "equal": true,
+                  "bytes": 159852,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "position": {
+                  "equal": true,
+                  "bytes": 159852,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "tangent": {
+                  "equal": true,
+                  "bytes": 213136,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv": {
+                  "equal": true,
+                  "bytes": 106568,
+                  "changed_components": 0,
+                  "max_absolute_delta": 0.0
+                },
+                "uv2": {
+                  "equal": true
+                },
+                "weights": {
+                  "equal": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "interpretation": "Capture only. Actual production body-hash agreement is reported per level and is not waived."
+}

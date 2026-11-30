@@ -21,10 +21,15 @@ static func build(world) -> void:
 			"view":
 				_build_view(world, entry)
 		# Two signs: the first one ≥ 3 s ahead even at full pace (1.17 × fastest kart ≈ 54 m/s).
+		var fit_harbor_board: bool = str(entry.id) == "hafenschranke"
 		_warning_sign(
-			world, float(entry.zone_start) - PASSAGES.SIGN_LEAD_M, str(entry.sign), _accent(entry)
+			world, float(entry.zone_start) - PASSAGES.SIGN_LEAD_M, str(entry.sign),
+			_accent(entry), fit_harbor_board
 		)
-		_warning_sign(world, float(entry.zone_start) - 30.0, str(entry.sign), _accent(entry))
+		_warning_sign(
+			world, float(entry.zone_start) - 30.0, str(entry.sign),
+			_accent(entry), fit_harbor_board
+		)
 
 
 static func _accent(entry: Dictionary) -> Color:
@@ -36,7 +41,9 @@ static func _accent(entry: Dictionary) -> Color:
 	return Color("ffd23a")
 
 
-static func _warning_sign(world, distance: float, text: String, color: Color) -> void:
+static func _warning_sign(
+	world, distance: float, text: String, color: Color, fit_harbor_board: bool = false
+) -> void:
 	var basis: Basis = world.frame(distance)
 	var side: float = world.road_width_at(distance) * 0.5 + 1.6
 	var post: Vector3 = world.position_at(distance, side)
@@ -49,7 +56,19 @@ static func _warning_sign(world, distance: float, text: String, color: Color) ->
 		Color("13233a"),
 		basis
 	)
-	world._sign(post + basis.y * 3.6 + basis.z * 0.10, basis, text, 0.015)
+	if fit_harbor_board:
+		var lines: PackedStringArray = text.split("\n", true, 1)
+		assert(lines.size() == 2, "Hafenschranke board requires its title and instruction")
+		world._sign(
+			post + basis.y * 3.94 + basis.z * 0.10, basis, lines[0],
+			0.015, Vector2(2.72, 0.56)
+		)
+		world._sign(
+			post + basis.y * 3.26 + basis.z * 0.10, basis, lines[1],
+			0.015, Vector2(2.72, 0.56)
+		)
+	else:
+		world._sign(post + basis.y * 3.6 + basis.z * 0.10, basis, text, 0.015)
 
 
 ## Box-förmiges Band entlang der Fahrbahn (Deck, Kanten, Vorplatz-Belag).

@@ -1,0 +1,29 @@
+{
+  "scope": "Actual parser-only source binding in existing44-file preload fixture; no rendered fleet or Android proof.",
+  "sources": [
+    {
+      "path": "scripts/tests/kart_nextgen_fleet_capture.gd",
+      "sha256": "258d04366065107918c02ba685ea640f5f7901f5e8889bcdb502f0ff6fa49ad1",
+      "bytes": 25938,
+      "git_sha": "d7f3b679580297c5243ca8be2dd79b8750c90cb6"
+    },
+    {
+      "path": "scripts/games/kart_production_vehicle.gd",
+      "sha256": "ea6d24d8875c354facdebb8898c836834a43cc79b882ca2edb9c618faa49d4d7",
+      "bytes": 36014,
+      "git_sha": "87e20491f33834d831304ed25439cead37355f47"
+    },
+    {
+      "path": "scripts/games/kart_meshy_feedback.gd",
+      "sha256": "14d30e71b979fd8e8e1673b96e4896e40ae8ac3df335190cac5e6e914aa5922f",
+      "bytes": 26063,
+      "git_sha": "5dbcaa4bff04ec7a82d18ff5fa2c110506cd3f47"
+    },
+    {
+      "path": "tools/art/build_meshy_feedback.gd",
+      "sha256": "c60ad92f6679ef4819a3e9c04f8b069d49aa553abbbfa2aa75eec1287e3c53e5",
+      "bytes": 7624,
+      "git_sha": "440dba3809e93806d3b90e23342db9ebf42d4a19"
+    }
+  ]
+}

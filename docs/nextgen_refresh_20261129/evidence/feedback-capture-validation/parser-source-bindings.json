@@ -1,0 +1,61 @@
+{
+  "scope": "Actual exact-engine parser closure; not a rendered or full-project test",
+  "local_sources_sha256": {
+    "scripts/tests/kart_nextgen_fleet_capture.gd": "2f0fd55e6e7cf465ee97f40de38bf574f691eb80b1a84cb173151eed79b2e0d3",
+    "scripts/games/kart_stage.gd": "2a137dfd4750a9d5dfdc2be2e370f3ab1c258c32b044a2018641822662d579e5",
+    "scripts/games/kart_world_meshes.gd": "151d53221a24cf5a4d79de946273144f30c01bc52cd995bf1a6f7ab473c4c416",
+    "scripts/games/kart_production_vehicle.gd": "546611c4cf60f8d9669d410bf07db2cf78a4470e05d19a5a6ceaa880480b7f00",
+    "scripts/games/kart_tuning.gd": "bb996a1f2ab05aedaaefbfb80342106bff776273df00430f0367415a1daaa2cb",
+    "scripts/games/kart_fine_tuning.gd": "b061dc4f467b51a174fa121b5a8fd3080067538a43675755cf5b60725d9cc680",
+    "scripts/games/kart_part_catalog.gd": "7ac70fe3f0211e012625704827a697acd8af0f76b35fc237363e3fb25bc31456",
+    "scripts/games/kart_powertrain.gd": "6cfa8f404f46d36933761cc45da6ce4ae4968ccc57e90d9912a5a5d619bb8824",
+    "scripts/games/kart_catalog.gd": "0bfd6d69fd085ac251e990e7d55d439b8ea61b36d855da81f46fa2c6adb712ad",
+    "scripts/games/kart_signature/kart_signature_tracks.gd": "68a9302bd43194898183d2380663d689ec12b8e559848f0443ae342eab08df91",
+    "scripts/games/kristallflut/flut_course.gd": "c158d83078a459cdc617825886136edc1a2e3cefa1a8743ce982e35775c400b7",
+    "scripts/games/wolkensturm/wolken_course.gd": "002356c9c4b3ac414b0cd03863300793e448754e044609fe4958d131e62a1010",
+    "scripts/games/vulkanexpress/vulkan_course.gd": "fadb5927c4648d39d8fcc9a4b7d99b152f468e3a1e087f579a8a187ca5589b6b",
+    "scripts/games/kart_signature/kart_signature_geometry.gd": "8e8787ab8cea424a695c2e8bc5874c4098a055e02bd195c5864a2e6609740aaa",
+    "scripts/games/kart_fleet.gd": "b2700294c1aa870d13e3a9dda6ff7b4c99fcf1f1a64626a421e2ca44cfc955b0",
+    "scripts/games/kart_expansion_tracks.gd": "fa5091461ba8c33603950898d0140d11e7cfedf0fd7044fb7bcf25785fd60514",
+    "scripts/games/kart_adventure_routes.gd": "b42e4e1adb1b2382a21d20150fa7fc4cfe0a885ee6d96f1319e502244ebec171",
+    "scripts/games/kart_evolution_geometry.gd": "8bad0055d564686a15c709f7563a288496d6954e2f83525923ef5aa7902f6da5",
+    "scripts/games/kart_vehicle_finish.gd": "6e338a4405a5435903cd076f91808e7dcc40deefcb4fb1b3b77470905312ed40",
+    "assets/fonts/Nunito-Black.ttf": "3a373c4d17cffecdc9f3c351e2ce9ec83edb0622925a59d802be24fd442346f8",
+    "scripts/games/kart_meshy_material.gd": "a418afee73eb3b2ffedd8ae2c75faec34c6a6de5f18ea2f7fbd61e37afdb4d12",
+    "assets/shaders/kart_meshy_paint.gdshader": "ac6a787b825f8dd552d65922b7e2d7d8ec540b96f415e036cc3aba72a57ee0e3",
+    "scripts/games/kart_vehicle.gd": "9a20063b6d87270b4bc00f646eb5b02e3ed9d57a142700b16be73b35a157c26d",
+    "scripts/games/kart_production_lumo_seat.gd": "a52e2aad5a0d6df17dfc3f1abe14115afcbd0571d17da1e0450ee6b84bf43eaa",
+    "scripts/games/kart_production_driver.gd": "043a524b102d3e6c48987344e54d60ca723101bd643a5ffbde82d95762649401",
+    "scripts/games/lumo_opponent_roster.gd": "2325f73413f75ba818bc0b40e6df20ca2305dde957c86391e32fb2a43bb4978a",
+    "scripts/games/kart_rival_model_contract.gd": "9f649cc2575590f0b36fdb41e7267623b24cd1e3c5ba211d2ff2fb711282a3a2",
+    "scripts/games/visual/kart_cinema_materials.gd": "69fc8def6197e5173104f015d82daf7a6b7c8574e0e6b158ae3e2a083ba0df15",
+    "assets/shaders/kart_lumo_cinema_mobile.gdshader": "928e51083968d94e4361f6aa75f84c60a7c21141f3130a3901fc445c58582536",
+    "assets/shaders/kart_lumo_cinema_high.gdshader": "85881b8a48a4b4f48e772d4518f846b4e3934eeaf418d52a9db33e37104c49f4",
+    "scripts/characters/lumo/lumo_kart_animation_adapter.gd": "e7ee9141f00e7db3e90c2af79b8c3841ac63127e927046fdc4de00a21f9d0e1a",
+    "scripts/characters/lumo/lumo_rigged_actor.gd": "cd135879284d8ac7fd7a23889e6f8aff719c4a4d7fe4e0d5e6fd46434e547f47",
+    "scripts/characters/lumo/lumo_facial_pose.gd": "2d89319ccb622cad1b54c36113bda8594706c024d77f2a0605ec057d51a0f6ef",
+    "scripts/characters/lumo/lumo_teacher_pose.gd": "202750b1b59c1c07f94024f100549b2cc3968eabba8a1cc8ba04ceaa4719a340",
+    "scripts/characters/lumo/lumo_platform_pose.gd": "6cffe97d947067806e8d25589e159870f6b83da4e155f0ffa4030e31a76bae69",
+    "scripts/characters/lumo/lumo_body_space_pose.gd": "043d9eb3cbd1d56f2be4ad62aff71b99753540b524f3d4b69c030fc9217dcd9e",
+    "assets/characters/lumo_animated/lumo_studio_clips.gd": "c0b4be7f094b4f69942d92ad25d54c8c45f01b6cb8471c00e7d5a0513ee8df18",
+    "scripts/characters/lumo/lumo_walk_locomotion.gd": "95366a2716a557b27383757771923ec73971a385651749c78da8f2cc14a24ec2",
+    "scripts/games/kart_modular_aero_kit.gd": "de42e297af639a9a4a39e6be0d80dbdbcef4459c5307608f05e6a3fcdbac6529",
+    "scripts/games/kart_coachwork_finish.gd": "80d0e9fe300c43743d528098a7548a1ff7abb011db456d282439ed13efbeee09",
+    "scripts/games/kart_rival_visual_adapter.gd": "8e6425e7f450acd5602a8c9837e8f33acda2cf143238654658b2a91cf0a0f1be",
+    "scripts/games/kart_rival_character_finish.gd": "00acdcd5787af3054786a3d669083a8884ebf3888abb8fd275affdc53b95616d",
+    "scripts/games/kart_character_finish.gd": "42182df326361dcce398f1a8e3210bce53c760db467cb4b64ed59df4b5da16ef",
+    "scripts/games/kart_fur_geometry.gd": "eaee8cabfe93e5c7f39d16a371f87d2c20fa3bc78bc5b99c955e9e0e20491eba"
+  },
+  "downloaded_exact1049": [
+    {
+      "path": "assets/fonts/Nunito-Black.ttf",
+      "git_blob": "9e7743ebb7efc2bda51e99eda079cb9b2061f566",
+      "sha256": "3a373c4d17cffecdc9f3c351e2ce9ec83edb0622925a59d802be24fd442346f8"
+    },
+    {
+      "path": "assets/characters/lumo_animated/lumo_studio_clips.gd",
+      "git_blob": "10b38ae0590626db40b24080e8a55edcb47ecf2b",
+      "sha256": "c0b4be7f094b4f69942d92ad25d54c8c45f01b6cb8471c00e7d5a0513ee8df18"
+    }
+  ]
+}

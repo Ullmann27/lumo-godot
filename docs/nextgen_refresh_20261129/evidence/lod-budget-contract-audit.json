@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-11-29 19:59:31 UTC",
+  "scope": "Read-only consistency map for an explicit, still undecided change to fixed Meshy LOD triangle caps. No product file or Git ref changed. No renderer, Android or performance acceptance is claimed.",
+  "architecture_decision": "Retain original source atlas, original shared material, material-free derived GLBs and all independent spatial, UV, topology, normals and import gates. No new baked textures.",
+  "approved_new_caps": null,
+  "native_scan": {
+    "root": "/workspace/scratch/9cef84347a83/lumo-fleet-integration/lumo-godot",
+    "locations": [
+      "scripts",
+      "tools",
+      ".github"
+    ],
+    "extensions": [
+      "gd",
+      "py",
+      "yml",
+      "yaml",
+      "json",
+      "sh"
+    ],
+    "patterns": [
+      "8000",
+      "3000",
+      "8_000",
+      "3_000",
+      "8,000",
+      "3,000",
+      "LOD_BUDGETS",
+      "MESHY_LOD_TRIANGLE_BUDGETS",
+      "triangle_budget_proposal",
+      "lod_triangle_budget_proposals",
+      "base_surface_triangles"
+    ],
+    "unrelated_hits": "Audio frequencies, ports, timeouts, track lengths, character budgets and historical facts are unrelated and must not be blindly replaced."
+  },
+  "executable_caps": [
+    {
+      "path": "scripts/games/kart_production_vehicle.gd",
+      "line": 38,
+      "current": "const MESHY_LOD_TRIANGLE_BUDGETS: Array[int] = [0, 8000, 3000]",
+      "consumer_line": 379,
+      "required_change": "Use exactly the approved fixed level caps. Preserve complete family validation and strictly decreasing triangles."
+    },
+    {
+      "path": "tools/art/build_meshy_lods.py",
+      "line": 36,
+      "current": "LOD_BUDGETS = {1: 8000, 2: 3000}",
+      "consumer_lines": [
+        440,
+        464,
+        476,
+        547
+      ],
+      "required_change": "Use the same fixed caps in generation, hard failure and declared metadata. Generate real geometry and provenance using the reviewed algorithm. Do not relabel old output."
+    },
+    {
+      "path": "tools/art/validate_meshy_lods.py",
+      "line": 152,
+      "current": "for lod, budget in zip(lods, (8000, 3000)):",
+      "consumer_lines": [
+        96,
+        97,
+        156
+      ],
+      "required_change": "Update independent fixed caps and cross-check declared caps against them. Preserve exact binary hash/count identity, source reduction and LOD2 < LOD1."
+    },
+    {
+      "path": ".github/workflows/lumo-nextgen-fleet-review.yml",
+      "line": 247,
+      "current": "assert exterior['base_surface_triangles'] <= {1: 8000, 2: 3000}[level]",
+      "consumer_lines": [
+        245,
+        246,
+        248,
+        249,
+        250,
+        251
+      ],
+      "required_change": "Update only the fixed cap tuple. Preserve measured count equality, strict level decrease, original shared material and transform/source identity."
+    }
+  ],
+  "manifest": {
+    "path": "assets/kart/production/meshy_lods/manifest.json",
+    "cap_fields": [
+      "contract.lod_triangle_budget_proposals",
+      "vehicles[].lods[].triangle_budget_proposal"
+    ],
+    "global_cap_map": {
+      "1": 8000,
+      "2": 3000
+    },
+    "per_lod_cap_declarations": 28,
+    "must_regenerate": [
+      "derived GLB bytes",
+      "derived SHA256",
+      "per-level actual triangle and vertex counts",
+      "generator source SHA256 and provenance",
+      "quality measurements",
+      "Godot import sidecars"
+    ],
+    "must_preserve": [
+      "all fourteen original source GLB hashes and bytes",
+      "original source manifest SHA256 763df5822780b995ceff8b87d927341374141fb3aa8b3a3d6dda4add49c25f31"
+    ],
+    "measured_history": "triangles, faces_before, faces_after, triangles_after and old validation reports are measured observations, not configurable caps. Preserve them as historical evidence and publish a separately bound superseding report."
+  },
+  "runtime_test_consumers": [
+    {
+      "path": "scripts/tests/kart_meshy_assets_regression.gd",
+      "line": 187,
+      "behavior": "Uses PRODUCTION.MESHY_LOD_TRIANGLE_BUDGETS directly; no duplicate literal. Keep triangle reduction and all original texture/material/UV/normals/source/transform checks."
+    },
+    {
+      "path": "scripts/tests/kart_fleet_regression.gd",
+      "line": 111,
+      "behavior": "Independently counts only the active visible_shell ArrayMesh vertices, not mechanical geometry, and requires strict decrease at each LOD. Do not substitute triangle counts or silently relax."
+    },
+    {
+      "path": "scripts/tests/kart_production_vehicle_regression.gd",
+      "behavior": "No separate 8000/3000 Meshy hull limit found. Actual family, material, tuning and resource tests continue unchanged in source and extracted-PCK execution."
+    }
+  ],
+  "independent_vertex_risk": {
+    "original_glider": {
+      "sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+      "raw_vertices": 13973
+    },
+    "original_atlas_candidate_before_normal_fix": {
+      "sha256": "b050b38fbee5f30ac790a14d136fc780012ddeaefeb309202e2024c6fb412f64",
+      "triangles": 8814,
+      "raw_vertices": 14470
+    },
+    "observation": "Raw candidate vertex count increased despite triangle reduction. The real Godot imported shell arrays must be measured. Export agent is preparing a narrower normal-sharing correction; its acceptance is separate from this audit.",
+    "imported_vertex_acceptance": "Pending; no pass claimed."
+  },
+  "documentation": {
+    "path": "docs/nextgen_refresh_20261129/FLEET_LOD_EXPORT_VALIDATION.md",
+    "affected_claims": "Line5 fixed 8000/3000 caps and old 28-output totals; the model table and prior Blender/UV implementation descriptions describe old output.",
+    "action": "Explicitly supersede old results with the new approved budget rationale, exact regenerated assets and real measured results. Preserve old observations, failed alternatives and prior evidence as history."
+  },
+  "host_scan": {
+    "prepared_unpublished_commit": "ba26a8c75f1eee1182be943250cedf83cd87975c",
+    "prepared_tree": "6b0d0986edaa9bf3b2a425c7d10543b55f8a5044",
+    "publication": "Still held; existing remote lease head 715fe8e1c4f4aa8131ea28aa28387bfc991ba0c4. publish:false remains.",
+    "files_scanned": 27,
+    "result": "No independent Meshy 8000/3000 triangle cap found in these complete known relevant workflow/export/PCK/verification/test/document-generator sources. This is not an assertion that every host repository blob was content-searched.",
+    "only_unrelated_numeric_hit": "scripts/verify_android_apk.py stderr[-3000:] is an error-log truncation length and must remain unchanged.",
+    "behavior": "Source and isolated extracted-APK PCK Production/Fleet regressions consume the exact pinned native implementation. Final host pin, narrow exact import-blob identity and real CI must bind the eventual native SHA.",
+    "source_bindings": [
+      {
+        "path": ".github/workflows/lumo-intelligence-2-0.yml",
+        "git_blob": "1218e235914d4112c9f550317b74430938a34a98"
+      },
+      {
+        "path": "config/godot-source.json",
+        "git_blob": "462e85c6cd467b1a4245084d7843230e4b916f0c"
+      },
+      {
+        "path": "config/intelligence-2-0-apk-request.json",
+        "git_blob": "5bb256c7a9b6844ac7f07c3d630708a1465d82e5"
+      },
+      {
+        "path": "config/lumo-notices.json",
+        "git_blob": "cf515763761a9663cf0a58463abd14f5503952d8"
+      },
+      {
+        "path": "config/test-apk-request.json",
+        "git_blob": "b468c41b49faeb08df510fdc0d2a2c2b1ef46f75"
+      },
+      {
+        "path": "docs/nextgen_refresh_20261129/evidence/audio-2105/import-blob-identity.json",
+        "git_blob": "125dabec3047b422b4398f052b54c9220d496924"
+      },
+      {
+        "path": "scripts/lumo_recovered_import_cleanup.py",
+        "git_blob": "96c15af8e3ae9eed2ca9ae8dd66e81057d32d628"
+      },
+      {
+        "path": "scripts/tests/test_recovered_import_cleanup.py",
+        "git_blob": "62bb1546c826cdc49aa5a2d645a56f802f018591"
+      },
+      {
+        "path": "tools/nextgen/build_lumo_dossier.py",
+        "git_blob": "96199c43922991206b8963a1e77d6bd9d237a4fa"
+      },
+      {
+        "path": "scripts/export_embedded_game.py",
+        "git_blob": "76d162b80b266686a24b263f58fa7321eeb15881"
+      },
+      {
+        "path": "scripts/package_notices.py",
+        "git_blob": "e706edf1d87c4222f17498ff8ef67ade30443dfc"
+      },
+      {
+        "path": "scripts/tests/notice_fixtures.py",
+        "git_blob": "fc99b36bce1f647ca6134acd37cc2fc6247e527c"
+      },
+      {
+        "path": "scripts/tests/test_export_embedded_game.py",
+        "git_blob": "f69c54fccae8dee347cd6a41cefb89bd233f13e3"
+      },
+      {
+        "path": "scripts/tests/test_packaged_notices.py",
+        "git_blob": "f6dba61589a15220cea4fe3eb7800d6c58b5f776"
+      },
+      {
+        "path": "scripts/verify_test_apk_candidate.py",
+        "git_blob": "2a8b436345f57fe62f7de19438f4c11be225c066"
+      },
+      {
+        "path": "scripts/tests/test_verify_test_apk_candidate.py",
+        "git_blob": "50ce72ee1ec5e0906d1864355de03f3883527643"
+      },
+      {
+        "path": "scripts/verify_play_bundle.py",
+        "git_blob": "1a7aac51f55132aac2d607867e3bdee8bf5787ab"
+      },
+      {
+        "path": "scripts/prepare_android.py",
+        "git_blob": "9cde270bb94cd3d06aeb34c54bf588c5bcb9adc2"
+      },
+      {
+        "path": "scripts/verify_android_apk.py",
+        "git_blob": "02b08f5aff49e9dc71c30ff9f37fa686c4d73d64"
+      },
+      {
+        "path": "scripts/verify_unified_apk.py",
+        "git_blob": "7a7d8ef42c3c38e7106e2a3f6ba01ca1eda24f40"
+      },
+      {
+        "path": "docs/nextgen_refresh_20261129/evidence/fleet-2106/import-blob-identity.json",
+        "git_blob": "07c066bc9b9d7ab27598b100b627a214ce654bea"
+      },
+      {
+        "path": "docs/nextgen_refresh_20261129/evidence/fleet-2106/host-regression.json",
+        "git_blob": "793613c7dd62594159d1bfeb3e70d16ab920a6aa"
+      },
+      {
+        "path": "docs/nextgen_refresh_20261129/evidence/fleet-2106/host-source-bindings.json",
+        "git_blob": "7eaac4339580d812173a1ecf772709e9f929f4d1"
+      },
+      {
+        "path": "docs/nextgen_refresh_20261129/evidence/fleet-2106-r30/import-blob-identity.json",
+        "git_blob": "3dd3407e74473e6c4de9fb41bc0caf9f40365a01"
+      },
+      {
+        "path": "docs/nextgen_refresh_20261129/evidence/fleet-2106-r30/initial-ci-outcome.json",
+        "git_blob": "610bd39e47b385f6e6b559274a2b9c1921354510"
+      },
+      {
+        "path": "docs/nextgen_refresh_20261129/evidence/fleet-2106-r30/host-regression.json",
+        "git_blob": "52780e230398eeeea58236a71143a0bfda295d90"
+      },
+      {
+        "path": "docs/nextgen_refresh_20261129/evidence/fleet-2106-r30/host-source-bindings.json",
+        "git_blob": "5194946b59639f4319f088990e5ad161d044e02e"
+      }
+    ]
+  },
+  "native_source_bindings": [
+    {
+      "path": "scripts/games/kart_production_vehicle.gd",
+      "bytes": 34026,
+      "git_blob": "755566ca68698021a5591eb928abe86cba1e7131",
+      "sha256": "546611c4cf60f8d9669d410bf07db2cf78a4470e05d19a5a6ceaa880480b7f00"
+    },
+    {
+      "path": "tools/art/build_meshy_lods.py",
+      "bytes": 32656,
+      "git_blob": "fb05e05a8a0c0b36c1622250b88b3ae7f9ec9648",
+      "sha256": "64c2db7a76319f0d52bacdef79892f027f83b0a689edacb1802045a4ca1b01f3"
+    },
+    {
+      "path": "tools/art/validate_meshy_lods.py",
+      "bytes": 11319,
+      "git_blob": "9e70a2fc55a6459e7116574f0409193702edebb7",
+      "sha256": "3fe86a4a04bb3625e1a265b050b120b6216bcb07350c7c6da21042e128d94a54"
+    },
+    {
+      "path": ".github/workflows/lumo-nextgen-fleet-review.yml",
+      "bytes": 19531,
+      "git_blob": "7c6fa93a6e7e97282b011cf65a6bfa8538e77271",
+      "sha256": "f2339c79b7ab40b714783591cc92869d302c6a3f6cc49b5864568d600a764b7b"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/manifest.json",
+      "bytes": 140517,
+      "git_blob": "c7364097307b380db387a45000a844417cb55211",
+      "sha256": "183f3de94d9fbf805cf677b40074169e604081c363e02a885813d989398aca12"
+    },
+    {
+      "path": "scripts/tests/kart_meshy_assets_regression.gd",
+      "bytes": 25064,
+      "git_blob": "a88cb82f84e0e46b10ae790ce0632ec168619273",
+      "sha256": "b7f0bd09535972e7f716bc7db8b20b2ffe71cc7c717c9f5cda69166aab1fb8e5"
+    },
+    {
+      "path": "scripts/tests/kart_fleet_regression.gd",
+      "bytes": 10984,
+      "git_blob": "5daec4503c8d7d62803562dff5f00a1ba5ed1a33",
+      "sha256": "37157e70c54e90330b080cb72aa0b7e3c239fbeb4ad15eca02cd8874b020a032"
+    },
+    {
+      "path": "scripts/tests/kart_production_vehicle_regression.gd",
+      "bytes": 19928,
+      "git_blob": "bc6c91143f4c00d097ed7d3a295fbdac9903a63b",
+      "sha256": "f5b13cd5610585fea66598ed615c231cfc5ae1ce2d0b345cc2b195ce437eb5a3"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/FLEET_LOD_EXPORT_VALIDATION.md",
+      "bytes": 4426,
+      "git_blob": "28cea315fa340cf3d7ceff1c87c7d4b8a45e6cad",
+      "sha256": "fa2f142b6accefa842cd3443596f08d14734b8d1dbaa418e51eafc5abe4f774f"
+    }
+  ]
+}

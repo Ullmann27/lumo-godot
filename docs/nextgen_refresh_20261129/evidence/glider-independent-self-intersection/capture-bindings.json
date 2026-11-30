@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "files": {
+    "glider_geometry_probe.py": {
+      "original_bytes": 10109,
+      "original_sha256": "2385557b9f8ee56cb1568f46138ce99213990853c1e61749933b6a0f8cc88259",
+      "saved_bytes": 10109,
+      "characters": 10109,
+      "sha256": "2385557b9f8ee56cb1568f46138ce99213990853c1e61749933b6a0f8cc88259",
+      "git_blob": "6090e88f9ed47c9cd59b6c0e8404943570ff2554",
+      "serialization": "original bytes"
+    },
+    "glider-two-witnesses.json": {
+      "original_bytes": 14403,
+      "original_sha256": "060d7a3957b9098c4de14594e5b8101b54368d0c020f3110038dc843a3515ad8",
+      "saved_bytes": 14403,
+      "characters": 14403,
+      "sha256": "060d7a3957b9098c4de14594e5b8101b54368d0c020f3110038dc843a3515ad8",
+      "git_blob": "fa87c437988a4a47a7d76a799dbca54afeec9d97",
+      "serialization": "original bytes"
+    },
+    "compare_glider_crossings.py": {
+      "original_bytes": 5768,
+      "original_sha256": "9c83ea7ce1c903593ad01a8ce3aa894f4c49d486d9f513499b95965ac9e0725b",
+      "saved_bytes": 5768,
+      "characters": 5768,
+      "sha256": "9c83ea7ce1c903593ad01a8ce3aa894f4c49d486d9f513499b95965ac9e0725b",
+      "git_blob": "556c82f0649fb2d1d3d194c31e232743eb28a0e8",
+      "serialization": "original bytes"
+    },
+    "glider-crossing-comparison.json": {
+      "original_bytes": 552676,
+      "original_sha256": "0aecbd597da72f3bb25b5b516b1cab6872a341310f4f19828f33ae4c60444647",
+      "saved_bytes": 140637,
+      "characters": 140637,
+      "sha256": "b5ffae2964dd6e04b282faf5d805999192ca1d1c6a8fe2be03f4325049c51bb3",
+      "git_blob": "5b857ab40bf9ff79698fc17597472bc7bc6ae5fb",
+      "serialization": "compact JSON, values unchanged"
+    },
+    "measure_glider_distances.py": {
+      "original_bytes": 8847,
+      "original_sha256": "acfebc1a830192c08e306e5990ff2b4bfd46e29821b463953ceb3ba03d3645fb",
+      "saved_bytes": 8847,
+      "characters": 8847,
+      "sha256": "acfebc1a830192c08e306e5990ff2b4bfd46e29821b463953ceb3ba03d3645fb",
+      "git_blob": "62571e5c7007ee5fc72b1c359f5a27355a641ba0",
+      "serialization": "original bytes"
+    },
+    "glider-distance-and-ray-comparison.json": {
+      "original_bytes": 11691,
+      "original_sha256": "538400fcc97ae4df8258d68899ca9584b931b41143d7e90c59b72780757928ac",
+      "saved_bytes": 11691,
+      "characters": 11691,
+      "sha256": "538400fcc97ae4df8258d68899ca9584b931b41143d7e90c59b72780757928ac",
+      "git_blob": "f6e1b79a083e3f806651ff008ac50c70bdf0693b",
+      "serialization": "original bytes"
+    },
+    "glider-local-ray-records.json": {
+      "original_bytes": 255710,
+      "original_sha256": "f65a34aeca018f1b9f57e7a56b9bb1b5931ffabee0a2306b85febf7d84916836",
+      "saved_bytes": 255710,
+      "characters": 255710,
+      "sha256": "f65a34aeca018f1b9f57e7a56b9bb1b5931ffabee0a2306b85febf7d84916836",
+      "git_blob": "85649d541d738cf99d55f8d7be5ad7131e600a03",
+      "serialization": "original bytes"
+    },
+    "original-source-exact-controls.json": {
+      "original_bytes": 9119,
+      "original_sha256": "5afb92a6cf298c28594e3adf2462e7b9a9c35fafa05dc43d8cb9f266f8586389",
+      "saved_bytes": 9119,
+      "characters": 9119,
+      "sha256": "5afb92a6cf298c28594e3adf2462e7b9a9c35fafa05dc43d8cb9f266f8586389",
+      "git_blob": "e5c43e1751e517cf658db86f3d6a7c820c796723",
+      "serialization": "original bytes"
+    },
+    "classify_spatial_witnesses.py": {
+      "original_bytes": 2068,
+      "original_sha256": "ba0fee380008c040eb446f092f0264f06b41b924bb4e4809e47ab265e6109287",
+      "saved_bytes": 2068,
+      "characters": 2068,
+      "sha256": "ba0fee380008c040eb446f092f0264f06b41b924bb4e4809e47ab265e6109287",
+      "git_blob": "c93afe42b76291cf05273cfae76296ebcdfad6df",
+      "serialization": "original bytes"
+    },
+    "spatial-prototype-exact-witnesses.json": {
+      "original_bytes": 13100,
+      "original_sha256": "0e447a3e2dc7325d62e17deeee461fa94503261f4d22e08c5e1156cc5933a19e",
+      "saved_bytes": 13100,
+      "characters": 13100,
+      "sha256": "0e447a3e2dc7325d62e17deeee461fa94503261f4d22e08c5e1156cc5933a19e",
+      "git_blob": "c5a2b002ce0decbe382be8869d3d17f1f9a367d9",
+      "serialization": "original bytes"
+    },
+    "measure_strict_glider_6972.py": {
+      "original_bytes": 1796,
+      "original_sha256": "2a7aeb9bd35f9ef9404a979baab4a46766f610c451ea0fdc5314b492aedca33f",
+      "saved_bytes": 1796,
+      "characters": 1796,
+      "sha256": "2a7aeb9bd35f9ef9404a979baab4a46766f610c451ea0fdc5314b492aedca33f",
+      "git_blob": "66575bb5625e3594fe829e6b4d4b3350e69ff8c7",
+      "serialization": "original bytes"
+    },
+    "glider-strict-6972-distance-and-ray-comparison.json": {
+      "original_bytes": 5420,
+      "original_sha256": "8aa1c6ea22096db5d7290ebac443a41d7459d470e01cabf54f43df79cad3d7c6",
+      "saved_bytes": 5420,
+      "characters": 5420,
+      "sha256": "8aa1c6ea22096db5d7290ebac443a41d7459d470e01cabf54f43df79cad3d7c6",
+      "git_blob": "0cafd8c2a9e6f55ab5112f8eb861306c758878fb",
+      "serialization": "original bytes"
+    },
+    "glider-strict-6972-local-ray-records.json": {
+      "original_bytes": 120425,
+      "original_sha256": "4a59096b16e511c4c54f2256d2d8a0abb5d075cb8efea27ca5af9f95d1b72c1c",
+      "saved_bytes": 120425,
+      "characters": 120425,
+      "sha256": "4a59096b16e511c4c54f2256d2d8a0abb5d075cb8efea27ca5af9f95d1b72c1c",
+      "git_blob": "c913e022100338a19a4db9b1f98234b300b8a936",
+      "serialization": "original bytes"
+    },
+    "measure_local_lock_glider.py": {
+      "original_bytes": 2372,
+      "original_sha256": "fd520ee498b8e589168a634d013465b12af7f99c759a34b931ce507e9f843d58",
+      "saved_bytes": 2372,
+      "characters": 2372,
+      "sha256": "fd520ee498b8e589168a634d013465b12af7f99c759a34b931ce507e9f843d58",
+      "git_blob": "c265329ecc53024b5b694e1b7e89a47076ebca69",
+      "serialization": "original bytes"
+    },
+    "glider-local-lock-distance-and-ray-comparison.json": {
+      "original_bytes": 5648,
+      "original_sha256": "1ec35564022405a815e59188f6a5a4df50f4a45322a7871e3094dc4b7aff83cc",
+      "saved_bytes": 5648,
+      "characters": 5648,
+      "sha256": "1ec35564022405a815e59188f6a5a4df50f4a45322a7871e3094dc4b7aff83cc",
+      "git_blob": "bad2dfdfd9cb73c3e269a2af673e5061e8166451",
+      "serialization": "original bytes"
+    },
+    "glider-local-lock-ray-records.json": {
+      "original_bytes": 191155,
+      "original_sha256": "15f2a2c1defde3ce690f4e0618fa5a99ac76c7b7d840d72da544a60504743379",
+      "saved_bytes": 191155,
+      "characters": 191155,
+      "sha256": "15f2a2c1defde3ce690f4e0618fa5a99ac76c7b7d840d72da544a60504743379",
+      "git_blob": "76a4fa26552403feac3d45a5cf1f53e2a709db25",
+      "serialization": "original bytes"
+    }
+  }
+}

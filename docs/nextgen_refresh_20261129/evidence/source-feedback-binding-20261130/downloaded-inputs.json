@@ -1,0 +1,369 @@
+{
+  "source_commit": "67ba1b0e516bb685dbbb84350f180715a0213077",
+  "files": [
+    {
+      "path": "assets/kart/production/meshy_feedback/comet_lod0.res",
+      "sha256": "b6520c027bfa0283748fe5c26d9922631c2a6e4718f9d924941ac6e452ceddfe",
+      "bytes": 41105,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/comet_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/comet_lod1.res",
+      "sha256": "4e32b5eff2519069f71a9273054eef8ae85649759c03b7ed96a0f57cc702cf6b",
+      "bytes": 38199,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/comet_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/comet_lod2.res",
+      "sha256": "dafe29571b22c8d87635b0933d13705194a80c5e8e8792a295698ed1bc3bb7c7",
+      "bytes": 34170,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/comet_lod2.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/fleet/gecko_velo.glb",
+      "sha256": "fb7c4e3c37b46fea2c5267785c9ca62deae33840b131b2e862ff239eeb3864cf",
+      "bytes": 531972,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/fleet/gecko_velo.glb",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/gecko_velo_lod0.res",
+      "sha256": "f8a2dc354de9988d6e50a5638d82d908154c3ec1f6f15a6e94d991265304ecc4",
+      "bytes": 6788,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/gecko_velo_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/gecko_velo_lod1.res",
+      "sha256": "7269ab0acc9607631e31f2567c837f71a390000dd13bf5db1764b213ac1a9ada",
+      "bytes": 33135,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/gecko_velo_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/gecko_velo_lod2.res",
+      "sha256": "7bec6b6061cd5d29e116f55e45991ece0fb268b98170f6a0f11ff09ad0aad125",
+      "bytes": 32511,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/gecko_velo_lod2.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/boru_rally_lod0.res",
+      "sha256": "0b2ec31cc2fa6714321e2124cfeb850ecb40cf34f563cf8e6315c7d12c899352",
+      "bytes": 49600,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/boru_rally_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/boru_rally_lod1.res",
+      "sha256": "0288e5edc045c8c76fffb8abab869b74a23f04e5274f2bf134722b1b509474f2",
+      "bytes": 45224,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/boru_rally_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/boru_rally_lod2.res",
+      "sha256": "596286d1b80ab8b2d96cd441363ce988e899a2b28738edf31ecbad0c4ae47807",
+      "bytes": 44845,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/boru_rally_lod2.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/fleet/glider.glb",
+      "sha256": "79e5649ba3744ce23a32b8f2bcaeee6913e6fee282080f16d8a93bb036230308",
+      "bytes": 377236,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/fleet/glider.glb",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/glider_lod0.res",
+      "sha256": "3b178438cecb953660434ba619b50568bd8e8e98c18a4f71f5d87921008288c5",
+      "bytes": 32210,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/glider_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/glider_lod1.res",
+      "sha256": "8fe1a274c3f1a1fb45134b696b69652e4eab41daf9922197018aab6c43f2ea5a",
+      "bytes": 29083,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/glider_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/glider_lod2.res",
+      "sha256": "ca33d4e90730140f7f56759bd5cc1285aa0bb30cc4281503034269837046ff40",
+      "bytes": 24700,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/glider_lod2.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/fleet/nala_comet.glb",
+      "sha256": "949f5d0f6eeb2464a352b6363ebb6195412229fb512f8cb61def9dbce483a36d",
+      "bytes": 641440,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/fleet/nala_comet.glb",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/nala_comet_lod0.res",
+      "sha256": "86fe5587977f42f39e8fb2ec5a01d95fbecdf2f22c9dc7f5e1a61891920aac96",
+      "bytes": 45210,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/nala_comet_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/nala_comet_lod1.res",
+      "sha256": "c8992301f9336b37ad92f703d5e0cf57472f01e1b7ab0438aab6ef90ef12c4c6",
+      "bytes": 41874,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/nala_comet_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/nala_comet_lod2.res",
+      "sha256": "f0dbe2366f9944d58e7877466f6748ffdbc1afe37e9e249955a7be976dfedc96",
+      "bytes": 41535,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/nala_comet_lod2.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/noa_tide_lod0.res",
+      "sha256": "6f32bae20d2a2a1991b9cb9245296e1f1e67a318e982e00809950aa909237b03",
+      "bytes": 37994,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/noa_tide_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/noa_tide_lod1.res",
+      "sha256": "d9736142f1d29b8fb810095b81eb413f9409d14b9731aafae83fb273429284a8",
+      "bytes": 35260,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/noa_tide_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/noa_tide_lod2.res",
+      "sha256": "c3beda17372dd9a3de64975c7d43fffd2e2f4cf8f72593007638ac9a1bc342e2",
+      "bytes": 34647,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/noa_tide_lod2.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/fleet/iva_aurora.glb",
+      "sha256": "8de52cfb12699e76d9ed739a12602d8b4659f9819e5f543ffe31cb7ff246ab60",
+      "bytes": 426092,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/fleet/iva_aurora.glb",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/iva_aurora_lod0.res",
+      "sha256": "53f6bd0bcdd0443910510eb9467ee63ee81a12160c76ea26f3e26bd98651cf78",
+      "bytes": 36949,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/iva_aurora_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/iva_aurora_lod1.res",
+      "sha256": "ee7b50967a359187a0c24ca63c4329fbf8eb3c82e2a844cbaf1357ad7d15b64c",
+      "bytes": 32353,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/iva_aurora_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/iva_aurora_lod2.res",
+      "sha256": "3a936cf8a83af806e87f92638423a8aa8e92922618ef2e5237ccfd235bd53134",
+      "bytes": 31959,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/iva_aurora_lod2.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/turbo_lod0.res",
+      "sha256": "bc4ecd34419abcc4fa0346e73c3138d28d4683b6fcb8da589714770178e8fe11",
+      "bytes": 57321,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/turbo_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/turbo_lod1.res",
+      "sha256": "c16e04c8aaba0a75c5ee08a0f36af5f497bd3956cadf3984e89cf43351c36eaf",
+      "bytes": 47742,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/turbo_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/turbo_lod2.res",
+      "sha256": "2b1786c415b1a9ea55c459254edd3dce07af3993ff3898c2b9ee7a7b09e4d39e",
+      "bytes": 40317,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/turbo_lod2.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/fleet/zuri_volt.glb",
+      "sha256": "2a9c3861ee3ae14941cb68c8ba214c03272b89a181fe3e468284d8b3891e5f74",
+      "bytes": 589932,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/fleet/zuri_volt.glb",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/zuri_volt_lod0.res",
+      "sha256": "b6ed3fb0ccaff8e985481f1f40d4056b672876a7fe6ef56d5916bcfb03a4448f",
+      "bytes": 39401,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/zuri_volt_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/zuri_volt_lod1.res",
+      "sha256": "6bd555c46ad7e7913d0880306277dbafe7ba75817c2472f7ecabade2d12f3635",
+      "bytes": 35957,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/zuri_volt_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/zuri_volt_lod2.res",
+      "sha256": "29d865c0cf5d5f634acb721ebf1107e385c87f86c25c6543cd5c238fa35a7649",
+      "bytes": 35745,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/zuri_volt_lod2.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/fleet/blitz.glb",
+      "sha256": "66d8037ca7f909fa3e1c4ed72a48fd4d60e923f260323e7038cd0c80e3950b25",
+      "bytes": 484296,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/fleet/blitz.glb",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/blitz_lod0.res",
+      "sha256": "5bcb8b889ce8eedd7ad552f665c600be7e57c1f8f8f2e0b267dee0e0bb25821f",
+      "bytes": 35201,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/blitz_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/blitz_lod1.res",
+      "sha256": "6d7fe275ec0b3226866de4d63b280dc9952bedb6f67c81353297fcc117399280",
+      "bytes": 31414,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/blitz_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/blitz_lod2.res",
+      "sha256": "72c1290332d10679c900a199f55e084ac9844cf61470131a3060111669d7548f",
+      "bytes": 31003,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/blitz_lod2.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/fleet/terra.glb",
+      "sha256": "94cf325347427d33ed07b51c2f6442dcb0764c58703f286148e8c9112b128c10",
+      "bytes": 753112,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/fleet/terra.glb",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/terra_lod0.res",
+      "sha256": "0e488536ea702dfcd021b7870f344d690d9e6f7c848b328efade55feddac6143",
+      "bytes": 7983,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/terra_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/terra_lod1.res",
+      "sha256": "dd434b421224d07eee9f10f284d47737dec49fffdf2e848d3785ea000ca77e5e",
+      "bytes": 34248,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/terra_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/terra_lod2.res",
+      "sha256": "221daf94e9f5e981a79dac349adce00720c95c76963d61932d417798816123d5",
+      "bytes": 33425,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/terra_lod2.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/fleet/koloss.glb",
+      "sha256": "13550e8c904cc346068d82c39c02036bb8cdf93d4c388f4611dafff7c9f891ce",
+      "bytes": 1076224,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/fleet/koloss.glb",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/koloss_lod0.res",
+      "sha256": "db33f46468f12e41c732844473c081e351cdfe95af897de136090cdf47b98be2",
+      "bytes": 37868,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/koloss_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/koloss_lod1.res",
+      "sha256": "8c3ae05123ee88a7ab9f8a2f522ab67ca43b686d94c7c1809d22bd6be3904504",
+      "bytes": 33706,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/koloss_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/koloss_lod2.res",
+      "sha256": "8ff59d6b94ebadfc1246933e8f3f26fd854c6cf19ed097bb282eb0f713146854",
+      "bytes": 33039,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/koloss_lod2.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/fleet/phantom.glb",
+      "sha256": "f92f154b9c78ac6d175c6e7fd97049244e1fc609bb28565212af05683efa7f17",
+      "bytes": 460056,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/fleet/phantom.glb",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/phantom_lod0.res",
+      "sha256": "32bc2a8c19ecefc37e6ccf736c3028ef6a21a9db6871e30b248bccfb5f9429cc",
+      "bytes": 84395,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/phantom_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/phantom_lod1.res",
+      "sha256": "8cc2cb54f9bdc31c822ea509487d3d386a97dea5d5fe5c8123abe06baaed9a94",
+      "bytes": 76568,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/phantom_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/phantom_lod2.res",
+      "sha256": "600747fcb226be9db38bdcfadd7298d9c1c60f8c6482f31e9d8f5ebab104d483",
+      "bytes": 70206,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/phantom_lod2.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/fleet/stella.glb",
+      "sha256": "aff95ce948a095bfcf587bcdcb15e677c93d23f75638b5f35290fa96705e4daa",
+      "bytes": 514404,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/fleet/stella.glb",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/stella_lod0.res",
+      "sha256": "d62b41b3d03d4d4c85b913e3d2178b99534728e98d8649eceae604a41808adc4",
+      "bytes": 41959,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/stella_lod0.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/stella_lod1.res",
+      "sha256": "f212f4f18ee46f8724b82c7538865b01a94ccbf6be28f1147d85e8204534e03f",
+      "bytes": 38714,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/stella_lod1.res",
+      "verified": true
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/stella_lod2.res",
+      "sha256": "658af981051cefa43504703b2eeb8d138934a5d41889554a2a897dd335fd3d06",
+      "bytes": 33703,
+      "url": "https://raw.githubusercontent.com/Ullmann27/lumo-godot/67ba1b0e516bb685dbbb84350f180715a0213077/assets/kart/production/meshy_feedback/stella_lod2.res",
+      "verified": true
+    }
+  ]
+}

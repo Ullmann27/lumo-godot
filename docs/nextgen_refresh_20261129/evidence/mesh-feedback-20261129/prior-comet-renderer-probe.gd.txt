@@ -1,0 +1,101 @@
+extends SceneTree
+const PRODUCTION = preload("res://scripts/games/kart_production_vehicle.gd")
+const FLEET = preload("res://scripts/games/kart_fleet.gd")
+
+class DiagnosticVehicle:
+	extends "res://scripts/games/kart_production_vehicle.gd"
+	var output_dir: String
+	var observations: Dictionary = {}
+
+	func _digest(bytes: PackedByteArray) -> String:
+		var context: HashingContext = HashingContext.new()
+		context.start(HashingContext.HASH_SHA256)
+		if not bytes.is_empty():
+			context.update(bytes)
+		return context.finish().hex_encode()
+
+	func _capture_mesh(mesh: ArrayMesh, label: String) -> Dictionary:
+		var surfaces: Array[Dictionary] = []
+		for surface: int in range(mesh.get_surface_count()):
+			var raw: Dictionary = RenderingServer.mesh_get_surface(mesh.get_rid(), surface)
+			var arrays: Array = mesh.surface_get_arrays(surface)
+			var serial: PackedByteArray = var_to_bytes(arrays)
+			var path: String = output_dir + "/" + label + "_surface%d.arrays" % surface
+			var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+			file.store_buffer(serial)
+			file.close()
+			var buffers: Dictionary = {}
+			for channel: String in ["vertex_data", "attribute_data", "skin_data", "index_data"]:
+				var bytes: PackedByteArray = raw.get(channel, PackedByteArray())
+				buffers[channel] = {"bytes": bytes.size(), "sha256": _digest(bytes)}
+				var buffer_file: FileAccess = FileAccess.open(
+					output_dir + "/" + label + "_surface%d_" % surface + channel + ".bin", FileAccess.WRITE)
+				buffer_file.store_buffer(bytes)
+				buffer_file.close()
+			surfaces.append({
+				"surface": surface, "primitive": raw.get("primitive"), "format": raw.get("format"),
+				"vertex_count": raw.get("vertex_count"), "index_count": raw.get("index_count"),
+				"aabb": str(raw.get("aabb")), "uv_scale": str(raw.get("uv_scale")),
+				"raw_buffers": buffers, "decoded_arrays_sha256": _digest(serial),
+				"decoded_arrays_bytes": serial.size(), "decoded_arrays_file": path.get_file(),
+			})
+		return {"fingerprint": MESHY_FEEDBACK.fingerprint(mesh), "surfaces": surfaces}
+
+	func _prepare_feedback_family(shell: Node3D, source: MeshInstance3D,
+			family: Array[Dictionary], common_fit: Transform3D) -> Array[ArrayMesh]:
+		var source_frame: Transform3D = _relative_transform(source, shell)
+		var source_record: Dictionary = _capture_mesh(source.mesh as ArrayMesh, "source")
+		var levels: Array[Dictionary] = []
+		for level: int in range(family.size()):
+			var body: ArrayMesh = family[level].mesh as ArrayMesh
+			var body_transform: Transform3D = common_fit * (family[level].transform as Transform3D)
+			var prepared: ArrayMesh = ResourceLoader.load(_feedback_source_paths()[level], "ArrayMesh") as ArrayMesh
+			var body_record: Dictionary = _capture_mesh(body, "body%d" % level)
+			var prepared_record: Dictionary = _capture_mesh(prepared, "prepared%d" % level)
+			levels.append({
+				"lod": level, "body": body_record, "prepared": prepared_record,
+				"expected_source_fingerprint": str(prepared.get_meta("feedback_source_fingerprint", "")),
+				"source_fingerprint_matches": source_record.fingerprint == str(prepared.get_meta("feedback_source_fingerprint", "")),
+				"expected_body_fingerprint": str(prepared.get_meta("feedback_body_fingerprint", "")),
+				"body_fingerprint_matches": body_record.fingerprint == str(prepared.get_meta("feedback_body_fingerprint", "")),
+				"expected_prepared_fingerprint": str(prepared.get_meta("feedback_geometry_fingerprint", "")),
+				"prepared_fingerprint_matches": prepared_record.fingerprint == str(prepared.get_meta("feedback_geometry_fingerprint", "")),
+				"source_frame_matches": (prepared.get_meta("feedback_source_transform") as Transform3D).is_equal_approx(source_frame),
+				"body_frame_matches": (prepared.get_meta("feedback_body_transform") as Transform3D).is_equal_approx(body_transform),
+			})
+		observations = {"source": source_record, "levels": levels}
+		return super._prepare_feedback_family(shell, source, family, common_fit)
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	var output_dir: String = ""
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--output-dir="):
+			output_dir = argument.trim_prefix("--output-dir=")
+	if output_dir.is_empty() or DirAccess.make_dir_recursive_absolute(output_dir) != OK:
+		quit(1)
+		return
+	var kart: DiagnosticVehicle = DiagnosticVehicle.new()
+	kart.output_dir = output_dir
+	root.add_child(kart)
+	var stock: Dictionary = FLEET.entry("comet").look
+	var built: bool = kart.build("comet", stock, stock)
+	var report: Dictionary = {
+		"engine": Engine.get_version_info(),
+		"arguments": OS.get_cmdline_args(),
+		"configured_renderer": ProjectSettings.get_setting("rendering/renderer/rendering_method"),
+		"built": built, "meshy_lod_count": kart.meshy_lod_meshes.size(),
+		"fallback_reason": kart.meshy_fallback_reason,
+		"observations": kart.observations,
+	}
+	var file: FileAccess = FileAccess.open(output_dir + "/report.json", FileAccess.WRITE)
+	file.store_string(JSON.stringify(report, "\t") + "\n")
+	file.close()
+	print(JSON.stringify({"built": built, "meshy_lod_count": kart.meshy_lod_meshes.size(),
+		"fallback_reason": kart.meshy_fallback_reason, "output_dir": output_dir}))
+	kart.free()
+	quit(0)

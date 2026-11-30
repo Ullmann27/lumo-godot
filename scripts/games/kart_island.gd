@@ -1995,6 +1995,10 @@ func _on_modal_visibility_changed() -> void:
 
 
 func _end_result_view() -> void:
+	# Result widgets own their already-scaled fonts and minimum sizes. Retire
+	# them before the ordinary modal scaler resumes, including a direct Cup
+	# transition while the previous result is still awaiting its next frame.
+	_clear_column(modal_column)
 	result_view = false
 	if is_instance_valid(player):
 		var animator = player.get("lumo_animation")

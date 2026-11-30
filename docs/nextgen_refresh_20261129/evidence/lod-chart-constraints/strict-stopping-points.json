@@ -1,0 +1,1081 @@
+[
+  {
+    "model": "blitz",
+    "source_sha256": "90bb0b38c788c32b5ec7169df12a08d898eb09c09dd8a0cb5bfe7165a025860f",
+    "source_triangles": 18961,
+    "requested_experiment_target": 0,
+    "actual_triangles": 8783,
+    "result_error": 0.038564834743738174,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 18961,
+      "positions": 9504,
+      "surface_components": 20,
+      "boundary_edges": 115,
+      "boundary_length": 2.094910051894611,
+      "nonmanifold_edges": 2,
+      "duplicate_faces": 1,
+      "minimum_triangle_area": 1.1596735989571741e-07
+    },
+    "final_topology": {
+      "triangles": 8783,
+      "positions": 4415,
+      "surface_components": 20,
+      "boundary_edges": 115,
+      "boundary_length": 2.094910051894611,
+      "nonmanifold_edges": 2,
+      "duplicate_faces": 1,
+      "minimum_triangle_area": 1.1810253600086362e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 8783,
+      "zero": 0,
+      "min_abs_double_area": 1.3383615993234343e-08
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.717769974437,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/blitz.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/blitz_8783_observed_stop.glb",
+      "candidate_sha256": "89c1608f20c41951c540195178c2b44e4dc496e33c311c58988e071385adef27",
+      "source_uv_charts": 884,
+      "triangles": 8783,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.5382701368390913,
+      "outside_uv_area": 4.7584962500294564e-14,
+      "outside_uv_area_fraction": 8.840349713571321e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/blitz_8783_observed_stop.glb",
+    "export": {
+      "sha256": "89c1608f20c41951c540195178c2b44e4dc496e33c311c58988e071385adef27",
+      "bytes": 623092,
+      "triangles": 8783,
+      "vertices": 17790
+    },
+    "seconds": 2.8392933949999133,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  },
+  {
+    "model": "boru_rally",
+    "source_sha256": "f5bffd23d3a95dbe002fccca5c1f0a591f2efb28d0957e48201661273a0bb107",
+    "source_triangles": 18964,
+    "requested_experiment_target": 0,
+    "actual_triangles": 9686,
+    "result_error": 0.06601604074239731,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 18964,
+      "positions": 9536,
+      "surface_components": 12,
+      "boundary_edges": 351,
+      "boundary_length": 6.316297579537585,
+      "nonmanifold_edges": 1,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 1.2004600152826228e-07
+    },
+    "final_topology": {
+      "triangles": 9686,
+      "positions": 4897,
+      "surface_components": 12,
+      "boundary_edges": 351,
+      "boundary_length": 6.316297579537585,
+      "nonmanifold_edges": 1,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 2.0620987243589184e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 9686,
+      "zero": 0,
+      "min_abs_double_area": 8.401542572755716e-09
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.71387464845127,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/boru_rally.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/boru_rally_9686_observed_stop.glb",
+      "candidate_sha256": "dc0f1a82a3da2d57a3ec09f59e33a2eca50408eadd35d72293af4932dd4d614a",
+      "source_uv_charts": 1354,
+      "triangles": 9686,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.4465205918271197,
+      "outside_uv_area": 4.220498869009562e-14,
+      "outside_uv_area_fraction": 9.451969172887824e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/boru_rally_9686_observed_stop.glb",
+    "export": {
+      "sha256": "dc0f1a82a3da2d57a3ec09f59e33a2eca50408eadd35d72293af4932dd4d614a",
+      "bytes": 695576,
+      "triangles": 9686,
+      "vertices": 19886
+    },
+    "seconds": 2.9867061060003834,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  },
+  {
+    "model": "comet",
+    "source_sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+    "source_triangles": 19053,
+    "requested_experiment_target": 0,
+    "actual_triangles": 9105,
+    "result_error": 0.02560470439493656,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 19053,
+      "positions": 9511,
+      "surface_components": 9,
+      "boundary_edges": 147,
+      "boundary_length": 2.040314467507757,
+      "nonmanifold_edges": 2,
+      "duplicate_faces": 1,
+      "minimum_triangle_area": 1.6569897776980393e-07
+    },
+    "final_topology": {
+      "triangles": 9105,
+      "positions": 4537,
+      "surface_components": 9,
+      "boundary_edges": 147,
+      "boundary_length": 2.040314467507757,
+      "nonmanifold_edges": 2,
+      "duplicate_faces": 1,
+      "minimum_triangle_area": 2.383879926617146e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 9105,
+      "zero": 0,
+      "min_abs_double_area": 6.41483373087226e-08
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.7093680281795347,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/comet.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/comet_9105_observed_stop.glb",
+      "candidate_sha256": "7e34e553b6e944c45af3bcd141d10eb9b5428634d3d3ddeea2da4d59341bec3b",
+      "source_uv_charts": 839,
+      "triangles": 9105,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.5463575361474167,
+      "outside_uv_area": 4.8401241375299955e-14,
+      "outside_uv_area_fraction": 8.858895169012635e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/comet_9105_observed_stop.glb",
+    "export": {
+      "sha256": "7e34e553b6e944c45af3bcd141d10eb9b5428634d3d3ddeea2da4d59341bec3b",
+      "bytes": 579552,
+      "triangles": 9105,
+      "vertices": 16369
+    },
+    "seconds": 2.9289293980000366,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  },
+  {
+    "model": "gecko_velo",
+    "source_sha256": "a939ce258d2a4774f1337c5050df291e616abce5eae4521b363e8bde028fbc13",
+    "source_triangles": 19129,
+    "requested_experiment_target": 0,
+    "actual_triangles": 8485,
+    "result_error": 0.030444277450442314,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 19129,
+      "positions": 9503,
+      "surface_components": 3,
+      "boundary_edges": 65,
+      "boundary_length": 1.2100576444930884,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 1.193192364079554e-07
+    },
+    "final_topology": {
+      "triangles": 8485,
+      "positions": 4181,
+      "surface_components": 3,
+      "boundary_edges": 65,
+      "boundary_length": 1.2100576444930884,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 2.062466222191218e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 8485,
+      "zero": 0,
+      "min_abs_double_area": 2.6365269301109606e-08
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.7199119219445922,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/gecko_velo.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/gecko_velo_8485_observed_stop.glb",
+      "candidate_sha256": "5e6df61366b11a846e8116b64161962db58ab47d2ae2e2344d72303c81b03701",
+      "source_uv_charts": 711,
+      "triangles": 8485,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.5893833177192751,
+      "outside_uv_area": 5.4186384925488523e-14,
+      "outside_uv_area_fraction": 9.193742560473631e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/gecko_velo_8485_observed_stop.glb",
+    "export": {
+      "sha256": "5e6df61366b11a846e8116b64161962db58ab47d2ae2e2344d72303c81b03701",
+      "bytes": 560792,
+      "triangles": 8485,
+      "vertices": 15899
+    },
+    "seconds": 2.974434107999514,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  },
+  {
+    "model": "glider",
+    "source_sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+    "source_triangles": 18624,
+    "requested_experiment_target": 0,
+    "actual_triangles": 6972,
+    "result_error": 0.04797378182411194,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 18624,
+      "positions": 9503,
+      "surface_components": 22,
+      "boundary_edges": 524,
+      "boundary_length": 7.065256017736293,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 5.9526453544123115e-08
+    },
+    "final_topology": {
+      "triangles": 6972,
+      "positions": 3677,
+      "surface_components": 22,
+      "boundary_edges": 524,
+      "boundary_length": 7.065256017736293,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 1.6908230822701882e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 6972,
+      "zero": 0,
+      "min_abs_double_area": 2.339692439790042e-08
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.7190335308538907,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/glider.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/glider_6972_observed_stop.glb",
+      "candidate_sha256": "f91e0c81ddc6ffd2c632190fb2848d20118e98f2dec6f25893d3ac803ac60aa8",
+      "source_uv_charts": 486,
+      "triangles": 6972,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.5839330415945923,
+      "outside_uv_area": 4.528261852944013e-14,
+      "outside_uv_area_fraction": 7.754762156596463e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/glider_6972_observed_stop.glb",
+    "export": {
+      "sha256": "f91e0c81ddc6ffd2c632190fb2848d20118e98f2dec6f25893d3ac803ac60aa8",
+      "bytes": 443584,
+      "triangles": 6972,
+      "vertices": 12520
+    },
+    "seconds": 2.5840868349996526,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  },
+  {
+    "model": "iva_aurora",
+    "source_sha256": "adf80a9760556277ce334ebe7e210926fef0cc9576eba6a8ba3b54a21c57451c",
+    "source_triangles": 19015,
+    "requested_experiment_target": 0,
+    "actual_triangles": 9263,
+    "result_error": 0.03470708429813385,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 19015,
+      "positions": 9521,
+      "surface_components": 20,
+      "boundary_edges": 305,
+      "boundary_length": 5.66750264500849,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 1.1906745056577961e-07
+    },
+    "final_topology": {
+      "triangles": 9263,
+      "positions": 4645,
+      "surface_components": 20,
+      "boundary_edges": 305,
+      "boundary_length": 5.66750264500849,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 1.1906745056577961e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 9263,
+      "zero": 0,
+      "min_abs_double_area": 3.852619556710124e-09
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.7178365918895411,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/iva_aurora.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/iva_aurora_9263_observed_stop.glb",
+      "candidate_sha256": "1c9462a292b4d5548bf8e0d7675bca1c8b4a171d9b6d4129e46ed8d34bfc6632",
+      "source_uv_charts": 864,
+      "triangles": 9263,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.611242550349559,
+      "outside_uv_area": 5.0236141743882634e-14,
+      "outside_uv_area_fraction": 8.21869186219995e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/iva_aurora_9263_observed_stop.glb",
+    "export": {
+      "sha256": "1c9462a292b4d5548bf8e0d7675bca1c8b4a171d9b6d4129e46ed8d34bfc6632",
+      "bytes": 573204,
+      "triangles": 9263,
+      "vertices": 16141
+    },
+    "seconds": 2.940795022000202,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  },
+  {
+    "model": "koloss",
+    "source_sha256": "9f2a475faed1f2dbac01254508ae5f6ed6c9c373828341caa72cc79cefbdae1a",
+    "source_triangles": 18899,
+    "requested_experiment_target": 0,
+    "actual_triangles": 8119,
+    "result_error": 0.040017735213041306,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 18899,
+      "positions": 9497,
+      "surface_components": 28,
+      "boundary_edges": 61,
+      "boundary_length": 1.3083149174262492,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 3.357560897807807e-07
+    },
+    "final_topology": {
+      "triangles": 8119,
+      "positions": 4107,
+      "surface_components": 28,
+      "boundary_edges": 61,
+      "boundary_length": 1.3083149174262492,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 3.99444365036676e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 8119,
+      "zero": 0,
+      "min_abs_double_area": 1.4504874272253804e-07
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.7147860291866786,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/koloss.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/koloss_8119_observed_stop.glb",
+      "candidate_sha256": "99c5a8b024558cf4de7d8fdbc67c4bcf694239cc0e1e543968777b32d3111136",
+      "source_uv_charts": 814,
+      "triangles": 8119,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.5872093797349818,
+      "outside_uv_area": 4.501498999942566e-14,
+      "outside_uv_area_fraction": 7.665918078444479e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/koloss_8119_observed_stop.glb",
+    "export": {
+      "sha256": "99c5a8b024558cf4de7d8fdbc67c4bcf694239cc0e1e543968777b32d3111136",
+      "bytes": 574816,
+      "triangles": 8119,
+      "vertices": 16406
+    },
+    "seconds": 2.730569251999441,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  },
+  {
+    "model": "nala_comet",
+    "source_sha256": "bf1891545681b6ae1ce368de2f4a2837fe0145f511fdf4bdcdd6c2192779f99f",
+    "source_triangles": 19070,
+    "requested_experiment_target": 0,
+    "actual_triangles": 8610,
+    "result_error": 0.04828229919075966,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 19070,
+      "positions": 9551,
+      "surface_components": 27,
+      "boundary_edges": 371,
+      "boundary_length": 13.290827909030925,
+      "nonmanifold_edges": 10,
+      "duplicate_faces": 4,
+      "minimum_triangle_area": 2.3839123181046418e-07
+    },
+    "final_topology": {
+      "triangles": 8610,
+      "positions": 4321,
+      "surface_components": 27,
+      "boundary_edges": 371,
+      "boundary_length": 13.290827909030925,
+      "nonmanifold_edges": 10,
+      "duplicate_faces": 4,
+      "minimum_triangle_area": 4.765320402808776e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 8610,
+      "zero": 0,
+      "min_abs_double_area": 2.1122717241972566e-08
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.7095398560381856,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/nala_comet.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/nala_comet_8610_observed_stop.glb",
+      "candidate_sha256": "b5e3a1fce9fb11b3c33fcbdbe8e0ca3e89543fc70f1bb5cddfb648025d807d76",
+      "source_uv_charts": 761,
+      "triangles": 8610,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.5716452420142114,
+      "outside_uv_area": 4.627657442359337e-14,
+      "outside_uv_area_fraction": 8.095330988942774e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/nala_comet_8610_observed_stop.glb",
+    "export": {
+      "sha256": "b5e3a1fce9fb11b3c33fcbdbe8e0ca3e89543fc70f1bb5cddfb648025d807d76",
+      "bytes": 578276,
+      "triangles": 8610,
+      "vertices": 16422
+    },
+    "seconds": 2.8937238989992693,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  },
+  {
+    "model": "noa_tide",
+    "source_sha256": "06bb5b26551146fc82b4decb47cee26948765e4a43d2ca8004255209a1126d1d",
+    "source_triangles": 19205,
+    "requested_experiment_target": 0,
+    "actual_triangles": 8709,
+    "result_error": 0.03173607960343361,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 19205,
+      "positions": 9527,
+      "surface_components": 16,
+      "boundary_edges": 211,
+      "boundary_length": 3.871452556165326,
+      "nonmanifold_edges": 12,
+      "duplicate_faces": 4,
+      "minimum_triangle_area": 1.180979892767553e-07
+    },
+    "final_topology": {
+      "triangles": 8709,
+      "positions": 4279,
+      "surface_components": 16,
+      "boundary_edges": 211,
+      "boundary_length": 3.871452556165326,
+      "nonmanifold_edges": 12,
+      "duplicate_faces": 4,
+      "minimum_triangle_area": 1.1825155410427612e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 8709,
+      "zero": 0,
+      "min_abs_double_area": 4.03413125127372e-09
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.7173731249683744,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/noa_tide.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/noa_tide_8709_observed_stop.glb",
+      "candidate_sha256": "63bf215da7a56f0f4b8281914a5b9ff9fb95a4770fd35117e7f355de59c7a0fa",
+      "source_uv_charts": 680,
+      "triangles": 8709,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.6186475128943069,
+      "outside_uv_area": 5.1015913498861365e-14,
+      "outside_uv_area_fraction": 8.246362013190086e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/noa_tide_8709_observed_stop.glb",
+    "export": {
+      "sha256": "63bf215da7a56f0f4b8281914a5b9ff9fb95a4770fd35117e7f355de59c7a0fa",
+      "bytes": 568632,
+      "triangles": 8709,
+      "vertices": 16102
+    },
+    "seconds": 2.9060630530002527,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  },
+  {
+    "model": "phantom",
+    "source_sha256": "6b1bdb9e2d9348719ebb30a866bb8f40daeba8f2f4a89ca9f3fb73cd1b8f6a8d",
+    "source_triangles": 19123,
+    "requested_experiment_target": 0,
+    "actual_triangles": 9065,
+    "result_error": 0.03190508112311363,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 19123,
+      "positions": 9522,
+      "surface_components": 2,
+      "boundary_edges": 81,
+      "boundary_length": 1.2932517372710894,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 1.1931514509733177e-07
+    },
+    "final_topology": {
+      "triangles": 9065,
+      "positions": 4493,
+      "surface_components": 2,
+      "boundary_edges": 81,
+      "boundary_length": 1.2932517372710894,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 2.381494446090926e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 9065,
+      "zero": 0,
+      "min_abs_double_area": 1.0055054233681915e-08
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.7198834543158904,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/phantom.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/phantom_9065_observed_stop.glb",
+      "candidate_sha256": "b066e0f90546b49ae7d17483657464ae19aa4b02565883c894b13923e320575c",
+      "source_uv_charts": 657,
+      "triangles": 9065,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.5992817649895934,
+      "outside_uv_area": 5.213625348500853e-14,
+      "outside_uv_area_fraction": 8.699789736788316e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/phantom_9065_observed_stop.glb",
+    "export": {
+      "sha256": "b066e0f90546b49ae7d17483657464ae19aa4b02565883c894b13923e320575c",
+      "bytes": 568016,
+      "triangles": 9065,
+      "vertices": 16016
+    },
+    "seconds": 3.101178527999764,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  },
+  {
+    "model": "stella",
+    "source_sha256": "ea9cd38d226a3d8394fb7156b9bf980d5d64585adf112e7dd067ed14c92d2ab0",
+    "source_triangles": 19100,
+    "requested_experiment_target": 0,
+    "actual_triangles": 7804,
+    "result_error": 0.03445254638791084,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 19100,
+      "positions": 9532,
+      "surface_components": 3,
+      "boundary_edges": 332,
+      "boundary_length": 9.502080005130077,
+      "nonmanifold_edges": 4,
+      "duplicate_faces": 1,
+      "minimum_triangle_area": 1.608956599878442e-07
+    },
+    "final_topology": {
+      "triangles": 7804,
+      "positions": 3884,
+      "surface_components": 3,
+      "boundary_edges": 332,
+      "boundary_length": 9.502080005130077,
+      "nonmanifold_edges": 4,
+      "duplicate_faces": 1,
+      "minimum_triangle_area": 1.188238966630395e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 7804,
+      "zero": 0,
+      "min_abs_double_area": 2.3028281503911785e-09
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.7124676142757169,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/stella.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/stella_7804_observed_stop.glb",
+      "candidate_sha256": "9a6c0426d2a3e6d2c877e452f1d9125145860bf22129d187de7e7e5797029fbb",
+      "source_uv_charts": 753,
+      "triangles": 7804,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.5474821057022923,
+      "outside_uv_area": 5.089985643256037e-14,
+      "outside_uv_area_fraction": 9.29708129314431e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/stella_7804_observed_stop.glb",
+    "export": {
+      "sha256": "9a6c0426d2a3e6d2c877e452f1d9125145860bf22129d187de7e7e5797029fbb",
+      "bytes": 528288,
+      "triangles": 7804,
+      "vertices": 15011
+    },
+    "seconds": 2.9380163509995327,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  },
+  {
+    "model": "terra",
+    "source_sha256": "4ba213e5cb6a57f4eb7ccfc19f35f9a5a17053c80bee6fe9aabb424064edef28",
+    "source_triangles": 19083,
+    "requested_experiment_target": 0,
+    "actual_triangles": 7537,
+    "result_error": 0.044107455760240555,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 19083,
+      "positions": 9521,
+      "surface_components": 1,
+      "boundary_edges": 85,
+      "boundary_length": 2.1139574967703045,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 1.2060283660630944e-07
+    },
+    "final_topology": {
+      "triangles": 7537,
+      "positions": 3748,
+      "surface_components": 1,
+      "boundary_edges": 85,
+      "boundary_length": 2.1139574967703045,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 3.574604984235563e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 7537,
+      "zero": 0,
+      "min_abs_double_area": 1.2759855394506303e-08
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.714819827611345,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/terra.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/terra_7537_observed_stop.glb",
+      "candidate_sha256": "b00ead3c0b6e554958d18669ecbcaa1662f69838a735fb9111d3b51e15883297",
+      "source_uv_charts": 677,
+      "triangles": 7537,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.5600041947629217,
+      "outside_uv_area": 4.8652976179092144e-14,
+      "outside_uv_area_fraction": 8.687966382053517e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/terra_7537_observed_stop.glb",
+    "export": {
+      "sha256": "b00ead3c0b6e554958d18669ecbcaa1662f69838a735fb9111d3b51e15883297",
+      "bytes": 531196,
+      "triangles": 7537,
+      "vertices": 15152
+    },
+    "seconds": 2.792097833999833,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  },
+  {
+    "model": "turbo",
+    "source_sha256": "67ab2519fab0fdc080af68efcb269d50332bb0398a233e06fab48e2f44ce0f13",
+    "source_triangles": 18976,
+    "requested_experiment_target": 0,
+    "actual_triangles": 7750,
+    "result_error": 0.03428924083709717,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 18976,
+      "positions": 9501,
+      "surface_components": 3,
+      "boundary_edges": 140,
+      "boundary_length": 1.2529520964334298,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 1.1907290436985463e-07
+    },
+    "final_topology": {
+      "triangles": 7750,
+      "positions": 3888,
+      "surface_components": 3,
+      "boundary_edges": 140,
+      "boundary_length": 1.2529520964334298,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 1.1930741794508037e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 7750,
+      "zero": 0,
+      "min_abs_double_area": 1.9764101466535067e-09
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.725352087356973,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/turbo.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/turbo_7750_observed_stop.glb",
+      "candidate_sha256": "43270a44c7e78bc8c1b1a48410f7e0dc75cdc81b3cb23be6e2e118749461b647",
+      "source_uv_charts": 457,
+      "triangles": 7750,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.6108199499069631,
+      "outside_uv_area": 5.512669314089447e-14,
+      "outside_uv_area_fraction": 9.025031541502709e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/turbo_7750_observed_stop.glb",
+    "export": {
+      "sha256": "43270a44c7e78bc8c1b1a48410f7e0dc75cdc81b3cb23be6e2e118749461b647",
+      "bytes": 478236,
+      "triangles": 7750,
+      "vertices": 13457
+    },
+    "seconds": 2.923795089000123,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  },
+  {
+    "model": "zuri_volt",
+    "source_sha256": "5a26928fa92938b38a6081251331e31f8700fbd235995d2e197a69ed0b7fe2c6",
+    "source_triangles": 17786,
+    "requested_experiment_target": 0,
+    "actual_triangles": 8642,
+    "result_error": 0.034703876823186874,
+    "technical_3000_goal_met": false,
+    "observed_stopping_point_not_global_optimum": true,
+    "recipe": {
+      "uv_weight": 1,
+      "lock_border": true,
+      "max_combined_error": 0.1,
+      "topology_link_guard": true,
+      "uv_orientation_guard": true,
+      "uv_chart_expansion_guard": true
+    },
+    "original_topology": {
+      "triangles": 17786,
+      "positions": 9499,
+      "surface_components": 59,
+      "boundary_edges": 2298,
+      "boundary_length": 34.81008869289383,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 1.215099896013927e-07
+    },
+    "final_topology": {
+      "triangles": 8642,
+      "positions": 4927,
+      "surface_components": 59,
+      "boundary_edges": 2298,
+      "boundary_length": 34.81008869289383,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "minimum_triangle_area": 1.215099896013927e-07
+    },
+    "exact_boundary_edges_preserved": true,
+    "exact_nonmanifold_edges_preserved": true,
+    "exact_duplicate_faces_preserved": true,
+    "uv": {
+      "positive": 0,
+      "negative": 8642,
+      "zero": 0,
+      "min_abs_double_area": 8.796561701274186e-09
+    },
+    "normal_generation": {
+      "method": "connected_manifold_angle_weighted_final_geometry_fans",
+      "maximum_fan_angle_degrees": 45.0,
+      "minimum_face_corner_normal_dot": 0.7095885311940415,
+      "opposed_final_corners": 0
+    },
+    "chart_coverage": {
+      "source": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/zuri_volt.glb",
+      "candidate": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/zuri_volt_8642_observed_stop.glb",
+      "candidate_sha256": "9287b2d4f2be9d7100a7141b84d1f4998547b637752a8f46a7c282b4b84392ef",
+      "source_uv_charts": 1015,
+      "triangles": 8642,
+      "mixed_chart_triangles": 0,
+      "triangles_extending_original_chart": 0,
+      "total_uv_area": 0.5572618657832484,
+      "outside_uv_area": 4.2465007476111954e-14,
+      "outside_uv_area_fraction": 7.620296683396073e-14,
+      "maximum_outside_triangle_fraction": 0,
+      "largest_outside_triangles": [],
+      "method": "Sum of exact convex triangle intersections within original UV chart, after duplicate-UV-triangle removal; diagnostic assumes no other source UV triangle overlap."
+    },
+    "file": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict-chart-stopping-points/zuri_volt_8642_observed_stop.glb",
+    "export": {
+      "sha256": "9287b2d4f2be9d7100a7141b84d1f4998547b637752a8f46a7c282b4b84392ef",
+      "bytes": 601316,
+      "triangles": 8642,
+      "vertices": 17136
+    },
+    "seconds": 2.7616693250001845,
+    "production_status": "not_approved_no_budget_or_manifest_change"
+  }
+]
+

@@ -1,0 +1,39 @@
+{
+  "yaml_valid": true,
+  "bash_blocks_checked": 23,
+  "kart_modes_gate_cases": [
+    {
+      "case": "clean",
+      "exit": 0,
+      "expected_exit": 0
+    },
+    {
+      "case": "fontglyph",
+      "exit": 1,
+      "expected_exit": 1
+    },
+    {
+      "case": "script",
+      "exit": 1,
+      "expected_exit": 1
+    },
+    {
+      "case": "parse",
+      "exit": 1,
+      "expected_exit": 1
+    }
+  ],
+  "headless_repro_window": [
+    64,
+    64
+  ],
+  "red_exit": 1,
+  "green_exit": 0,
+  "modes_godot_check_only_exit": 0,
+  "full_game_runtime_regression": "pending CI",
+  "logs": {
+    "exit-red.log": "0cb5bf9f82cdf36a389dd2073bca3cfd65bc152382a08dcd1967a2da7b8cf8f5",
+    "exit-green.log": "29ae5f50fddc482712d422eb134bcd77ee0971e05c6908cf790f2e0ede3d1a57",
+    "modes-check-only.log": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+  }
+}

@@ -5,6 +5,7 @@ const WORLD = preload("res://scripts/games/kart_world.gd")
 const RIDE = preload("res://scripts/games/kart_sonnenhafen_darkride.gd")
 const KART = preload("res://scripts/games/kart_vehicle.gd")
 const CRANE = preload("res://scripts/games/kart_harbor_crane.gd")
+const PASSAGES = preload("res://scripts/games/kart_passages.gd")
 const OUTPUT: String = "res://artifacts/sonnenhafen-darkride"
 var folder: String = OUTPUT
 var cinema := false
@@ -87,10 +88,13 @@ func _run() -> void:
 			camera.look_at(berth * Vector3(0.0, 9.0, 5.0))
 			camera.fov = 60.0
 		elif str(view.name) == "driver_camera":
-			kart.transform = Transform3D(world.frame(d), world.position_at(d))
+			var lane: Dictionary = _driver_capture_lane(world, d)
+			var lateral: float = float(lane["lateral_m"])
+			view["driver_placement"] = lane
+			kart.transform = Transform3D(world.frame(d), world.position_at(d, lateral))
 			kart.show()
-			camera.global_position = world.position_at(d - 6.2) + Vector3.UP * 2.9
-			camera.look_at(world.position_at(d + 17.0) + Vector3.UP * 1.2)
+			camera.global_position = world.position_at(d - 6.2, lateral) + Vector3.UP * 2.9
+			camera.look_at(world.position_at(d + 17.0, lateral) + Vector3.UP * 1.2)
 		elif str(view.name) == "kart_closeup":
 			kart.transform = Transform3D(world.frame(d), world.position_at(d))
 			kart.show()
@@ -133,6 +137,7 @@ func _run() -> void:
 			"primitives": Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
 			"objects": Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME),
 			"frame_intervals_ms": frame_durations,
+			"driver_placement": view.get("driver_placement", {}),
 		})
 		if flat_reference != null:
 			var altered_pixels: int = 0
@@ -163,6 +168,26 @@ func _run() -> void:
 	if cinema:
 		print("[KartCinemaCapture] PASS: six fixed cameras, frozen animation, real Compatibility frames")
 	quit(0)
+
+
+func _driver_capture_lane(world, distance: float) -> Dictionary:
+	# This fixed sample crosses the authored Hafenschranke. Follow its always-open
+	# lane with kart and camera while retaining the complete obstacle geometry.
+	var gate: Dictionary = {}
+	for entry in PASSAGES.of(world):
+		if str(entry.id) == "hafenschranke":
+			gate = entry
+			break
+	assert(not gate.is_empty(), "Driver capture requires the authored Hafenschranke")
+	assert(distance >= float(gate.zone_start) and distance - 6.2 <= float(gate.zone_end),
+		"Driver sample must remain tied to the measured gate approach")
+	var state: Dictionary = PASSAGES.swing_state(gate, 0.0)
+	return {
+		"passage_id": str(gate.id),
+		"lateral_m": PASSAGES.free_lane(world, gate, state),
+		"frozen_phase": str(state.phase),
+		"rule": "authored_always_open_lane",
+	}
 
 
 func _transform(value: Transform3D) -> Array:

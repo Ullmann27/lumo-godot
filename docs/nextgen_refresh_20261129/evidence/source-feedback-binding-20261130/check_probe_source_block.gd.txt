@@ -1,0 +1,40 @@
+extends SceneTree
+const MESHY_FEEDBACK = preload("res://candidate_feedback.gd")
+func describe(source: MeshInstance3D, prepared: ArrayMesh) -> Dictionary:
+	var row: Dictionary = {}
+	row["source_fingerprint_scope"] = "Historical exact raw-storage comparison; production acceptance uses source_binding_matches."
+	var source_reference_value: Variant = prepared.get_meta("feedback_source_reference", null)
+	row["source_binding_matches"] = MESHY_FEEDBACK.source_matches(source.mesh as ArrayMesh,
+		str(prepared.get_meta("feedback_source_fingerprint", "")), source_reference_value)
+	var source_reference_summary: Dictionary = {"type": type_string(typeof(source_reference_value))}
+	if source_reference_value is Dictionary:
+		source_reference_summary["kind"] = str(source_reference_value.get("kind", ""))
+		source_reference_summary["surface_count"] = source_reference_value.get("surface_count", null)
+		var surface_values: Variant = source_reference_value.get("surfaces", null)
+		source_reference_summary["surfaces_type"] = type_string(typeof(surface_values))
+		var summaries: Array[Dictionary] = []
+		if surface_values is Array:
+			for value: Variant in surface_values:
+				var item: Dictionary = {"type": type_string(typeof(value))}
+				if value is Dictionary:
+					item["kind"] = str(value.get("kind", ""))
+					item["format"] = value.get("format", null)
+					item["vertex_count"] = value.get("vertex_count", null)
+					var angles_value: Variant = value.get("angles", null)
+					item["angle_type"] = type_string(typeof(angles_value))
+					item["angle_bytes"] = angles_value.size() if angles_value is PackedByteArray else 0
+				summaries.append(item)
+		source_reference_summary["surfaces"] = summaries
+	row["source_binding_reference_summary"] = source_reference_summary
+	return row
+func _initialize() -> void:
+	var scene: Node = (ResourceLoader.load("res://assets/kart/production/fleet/comet.glb", "PackedScene") as PackedScene).instantiate()
+	var source: MeshInstance3D = scene.find_child("LOD0", true, false) as MeshInstance3D
+	var prepared: ArrayMesh = ResourceLoader.load(OS.get_cmdline_user_args()[0], "ArrayMesh") as ArrayMesh
+	var row: Dictionary = describe(source, prepared)
+	assert(bool(row.source_binding_matches))
+	assert(int(row.source_binding_reference_summary.surface_count) == 8)
+	assert(row.source_binding_reference_summary.surfaces.size() == 8)
+	print("[SourceProbeBlock] PASS: ", JSON.stringify(row))
+	scene.free()
+	quit(0)

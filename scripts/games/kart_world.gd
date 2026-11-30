@@ -1330,12 +1330,25 @@ func _navigation() -> void:
 			_prop("box",p+Vector3.UP*2.1+basis.x*offset+basis.z*0.09,Vector3(0.64,0.14,0.05),Color("cdf8f3"),basis.rotated(basis.z,-0.5*turn),true)
 			_prop("box",p+Vector3.UP*1.8+basis.x*offset+basis.z*0.09,Vector3(0.64,0.14,0.05),Color("cdf8f3"),basis.rotated(basis.z,0.5*turn),true)
 
-func _sign(at: Vector3, basis: Basis, text: String, pixel_size: float=0.026) -> void:
+func _sign(
+	at: Vector3, basis: Basis, text: String, pixel_size: float = 0.026,
+	max_size: Vector2 = Vector2.ZERO
+) -> void:
 	var label := Label3D.new()
 	label.text=text
 	label.font_size=44
 	label.pixel_size=pixel_size
 	label.outline_size=3
+	if max_size.x > 0.0 and max_size.y > 0.0:
+		var font: Font = label.font if label.font != null else ThemeDB.fallback_font
+		var measured: Vector2 = font.get_multiline_string_size(
+			text, HORIZONTAL_ALIGNMENT_CENTER, -1.0, label.font_size
+		)
+		# Reserve the existing outline as well as the shaped text on this board.
+		measured += Vector2.ONE * float(label.outline_size * 2)
+		label.pixel_size = minf(pixel_size, minf(
+			max_size.x / maxf(measured.x, 1.0), max_size.y / maxf(measured.y, 1.0)
+		))
 	label.modulate=Color("f2ffff")
 	label.position=at
 	label.basis=basis

@@ -1,0 +1,9 @@
+{
+  "product_commit": "b69baef6e11c05cf33900039786d4e2a92d9248d",
+  "workflow_run": 46288948741,
+  "workflow_job": 141427905444,
+  "artifact_id": 15321238770,
+  "artifact_zip_sha256": "ced55d048338e8b39a29f83b055070168ad03b76b33b74e56ae0927896f3b033",
+  "logs": "unmodified original artifact entries",
+  "result": "FAIL: imported rear brake lenses not reached; nil neon material access"
+}

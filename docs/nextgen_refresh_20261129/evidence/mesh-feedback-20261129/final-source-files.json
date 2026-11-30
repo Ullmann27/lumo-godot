@@ -1,0 +1,56 @@
+[
+  {
+    "path": "scripts/games/kart_production_vehicle.gd",
+    "bytes": 36014,
+    "sha256": "ea6d24d8875c354facdebb8898c836834a43cc79b882ca2edb9c618faa49d4d7",
+    "git_blob_sha": "87e20491f33834d831304ed25439cead37355f47"
+  },
+  {
+    "path": "scripts/games/kart_meshy_feedback.gd",
+    "bytes": 26063,
+    "sha256": "14d30e71b979fd8e8e1673b96e4896e40ae8ac3df335190cac5e6e914aa5922f",
+    "git_blob_sha": "5dbcaa4bff04ec7a82d18ff5fa2c110506cd3f47"
+  },
+  {
+    "path": "scripts/games/kart_meshy_feedback.gd.uid",
+    "bytes": 19,
+    "sha256": "2ad959168f6bf48038f273492033bf0678c0d94ef58e6bce136f041130d6d164",
+    "git_blob_sha": "246f8791204d92fb73decfde91a86c4d415d0d24"
+  },
+  {
+    "path": "tools/art/build_meshy_feedback.gd",
+    "bytes": 7624,
+    "sha256": "c60ad92f6679ef4819a3e9c04f8b069d49aa553abbbfa2aa75eec1287e3c53e5",
+    "git_blob_sha": "440dba3809e93806d3b90e23342db9ebf42d4a19"
+  },
+  {
+    "path": "tools/art/build_meshy_feedback.gd.uid",
+    "bytes": 19,
+    "sha256": "433f56c07c802a61f5f5ad6deb652e3aad8687510aa4ee027f34d2366c82af12",
+    "git_blob_sha": "639de78060d3268433d14370c037b3a50d69de06"
+  },
+  {
+    "path": "scripts/tests/kart_meshy_assets_regression.gd",
+    "bytes": 38453,
+    "sha256": "e2677756981fb33293c45cd16f6450ff2c57133eee2fd2ff129a238dda6fe252",
+    "git_blob_sha": "8a9320abc38a843299042577917bdfde393f11ac"
+  },
+  {
+    "path": "scripts/tests/kart_production_vehicle_regression.gd",
+    "bytes": 20146,
+    "sha256": "07f2565fd1dd9d12524c526d04bb66a7250f37af81492b97e67ca3d9a465bf4a",
+    "git_blob_sha": "c59546d28b9162b194f65d57fa7c42a1bd37a9cc"
+  },
+  {
+    "path": "scripts/tests/kart_fleet_regression.gd",
+    "bytes": 11223,
+    "sha256": "72baca69cb43248309ebb6321682e81e2dfd172bb148e9a230707a3b0cc3032b",
+    "git_blob_sha": "bfe0da13d3af146f3e0c98f65b870e90f8e4e6a7"
+  },
+  {
+    "path": ".github/workflows/lumo-meshy-runtime-qa.yml",
+    "bytes": 9488,
+    "sha256": "e25a256cf84ccb4794f7079686ffc5653ea77702c3440260f66c4f6197bda884",
+    "git_blob_sha": "321ba2244c503541a01a4a380e3ee9546f47ee3b"
+  }
+]

@@ -1,0 +1,38 @@
+2026-11-29T17:32:59.4906746Z [Mobile] runtime ready screen:(64, 64) safe-area:[P: (16.0, 32.0), S: (16.0, 48.0)]
+2026-11-29T17:32:59.4907553Z [AssetLoader] manifest loaded: 0 models, 13 materials, 175 textures, 0 audio
+2026-11-29T17:32:59.4907886Z [Audio] manager ready (muted:false)
+2026-11-29T17:32:59.4908098Z [Soundscape] ready
+2026-11-29T17:32:59.4908308Z [Progress] no save file (first run) - starting fresh
+2026-11-29T17:32:59.4908553Z [Perf] quality_profile:low
+2026-11-29T17:32:59.4909068Z [Kart] Holographic garage ready: 6 modes, 18 worlds, free steering
+2026-11-29T17:32:59.4909646Z [Kart] race_world_ready: sonnenhafen mode=training
+2026-11-29T17:32:59.4910373Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 32 ms
+2026-11-29T17:32:59.4911213Z [Kart] completed: mode=training track=sonnenhafen stars=1 place=1
+2026-11-29T17:32:59.4911683Z [Kart] race_world_ready: sonnenhafen mode=race
+2026-11-29T17:32:59.4912384Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T17:32:59.4913130Z [Kart] race_world_ready: sonnenhafen mode=cup
+2026-11-29T17:32:59.4913869Z [KartDetail] sonnenhafen low {"facade":0,"life":24,"light":0,"props":0,"stage":5,"triangles":{"banner":4,"decal":24,"props":15148},"wear":12} 5 ms
+2026-11-29T17:32:59.4914654Z [Kart] completed: mode=cup track=sonnenhafen stars=3 place=1
+2026-11-29T17:32:59.4915150Z ERROR: Condition "mw > 4096" is true. Returning: FontGlyph()
+2026-11-29T17:32:59.4915696Z    at: rasterize_bitmap (modules/text_server_adv/text_server_adv.cpp:1147)
+2026-11-29T17:32:59.4916200Z    GDScript backtrace (most recent call first):
+2026-11-29T17:32:59.4916649Z        [0] _apply_ui_scale (res://scripts/games/kart_island.gd:2027)
+2026-11-29T17:32:59.4917122Z        [1] _apply_ui_scale (res://scripts/games/kart_island.gd:2031)
+2026-11-29T17:32:59.4917629Z        [2] _apply_ui_scale (res://scripts/games/kart_island.gd:2031)
+2026-11-29T17:32:59.4918128Z        [3] _apply_ui_scale (res://scripts/games/kart_island.gd:2031)
+2026-11-29T17:32:59.4918602Z        [4] _apply_ui_scale (res://scripts/games/kart_island.gd:2031)
+2026-11-29T17:32:59.4922201Z        [5] _apply_ui_scale (res://scripts/games/kart_island.gd:2031)
+2026-11-29T17:32:59.4922518Z        [6] _apply_ui_scale (res://scripts/games/kart_island.gd:2031)
+2026-11-29T17:32:59.4922848Z        [7] _apply_ui_scale (res://scripts/games/kart_island.gd:2031)
+2026-11-29T17:32:59.4923381Z        [8] _apply_ui_scale (res://scripts/games/kart_island.gd:2031)
+2026-11-29T17:32:59.4923719Z        [9] _apply_responsive_layout (res://scripts/games/kart_island.gd:1586)
+2026-11-29T17:32:59.4924056Z        [10] _begin_race (res://scripts/games/kart_island.gd:1189)
+2026-11-29T17:32:59.4924375Z        [11] _next_cup_race (res://scripts/games/kart_island.gd:5060)
+2026-11-29T17:32:59.4924681Z        [12] _run (res://scripts/tests/kart_modes_regression.gd:66)
+2026-11-29T17:32:59.4924987Z        [13] _start (res://scripts/tests/kart_modes_regression.gd:14)
+2026-11-29T17:32:59.4925262Z [Kart] race_world_ready: zauberwald mode=cup
+2026-11-29T17:32:59.4925540Z ERROR: Condition "mw > 4096" is true. Returning: FontGlyph()
+2026-11-29T17:32:59.4925874Z    at: rasterize_bitmap (modules/text_server_adv/text_server_adv.cpp:1147)
+2026-11-29T17:32:59.4926185Z    GDScript backtrace (most recent call first):
+2026-11-29T17:32:59.4926488Z        [0] _apply_responsive_layout (res://scripts/games/kart_island.gd:1712)
+2026-11-29T17:32:59.4927039Z [KartDetail] zauberwald low {"facade":0,"life":8,"light":0,"props":0,"scenery_skips":1,"stage":5,"triangles":{"banner":4,"decal":16,"props":5468},"wear":8} 4 ms

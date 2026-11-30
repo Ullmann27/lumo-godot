@@ -1,0 +1,412 @@
+{
+  "results": [
+    {
+      "model": "nala_comet",
+      "source_sha256": "bf1891545681b6ae1ce368de2f4a2837fe0145f511fdf4bdcdd6c2192779f99f",
+      "source_triangles": 19070,
+      "source_charts": 761,
+      "unique_uv_triangles_after_exact_duplicate_removal": 19070,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 19070,
+        "zero": 0,
+        "min_abs_double_area": 2.5935165126611537e-08
+      },
+      "broad_phase_triangle_pairs": 54683,
+      "positive_area_overlap_pairs": 0,
+      "pairwise_overlap_area_sum": 0.0,
+      "maximum_pairwise_overlap_area": 0.0,
+      "examples": [],
+      "elapsed_seconds": 1.3129104319996259,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 3704176,
+      "manifest_sha256_match": true
+    },
+    {
+      "model": "glider",
+      "source_sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+      "source_triangles": 18624,
+      "source_charts": 486,
+      "unique_uv_triangles_after_exact_duplicate_removal": 18624,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 18624,
+        "zero": 0,
+        "min_abs_double_area": 2.5304002448933716e-08
+      },
+      "broad_phase_triangle_pairs": 57156,
+      "positive_area_overlap_pairs": 0,
+      "pairwise_overlap_area_sum": 0.0,
+      "maximum_pairwise_overlap_area": 0.0,
+      "examples": [],
+      "elapsed_seconds": 1.1492835619992547,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 3220640,
+      "manifest_sha256_match": true
+    },
+    {
+      "model": "blitz",
+      "source_sha256": "90bb0b38c788c32b5ec7169df12a08d898eb09c09dd8a0cb5bfe7165a025860f",
+      "source_triangles": 18961,
+      "source_charts": 884,
+      "unique_uv_triangles_after_exact_duplicate_removal": 18961,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 18961,
+        "zero": 0,
+        "min_abs_double_area": 3.323321884352026e-08
+      },
+      "broad_phase_triangle_pairs": 61784,
+      "positive_area_overlap_pairs": 0,
+      "pairwise_overlap_area_sum": 0.0,
+      "maximum_pairwise_overlap_area": 0.0,
+      "examples": [],
+      "elapsed_seconds": 1.2543016589997933,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 3771340,
+      "manifest_sha256_match": true
+    },
+    {
+      "model": "boru_rally",
+      "source_sha256": "f5bffd23d3a95dbe002fccca5c1f0a591f2efb28d0957e48201661273a0bb107",
+      "source_triangles": 18964,
+      "source_charts": 1354,
+      "unique_uv_triangles_after_exact_duplicate_removal": 18964,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 18964,
+        "zero": 0,
+        "min_abs_double_area": 6.682766828802755e-08
+      },
+      "broad_phase_triangle_pairs": 59013,
+      "positive_area_overlap_pairs": 0,
+      "pairwise_overlap_area_sum": 0.0,
+      "maximum_pairwise_overlap_area": 0.0,
+      "examples": [],
+      "elapsed_seconds": 1.1826271969994195,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 4128408,
+      "manifest_sha256_match": true
+    },
+    {
+      "model": "comet",
+      "source_sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+      "source_triangles": 19053,
+      "source_charts": 839,
+      "unique_uv_triangles_after_exact_duplicate_removal": 19053,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 19053,
+        "zero": 0,
+        "min_abs_double_area": 1.2578762920156805e-07
+      },
+      "broad_phase_triangle_pairs": 57021,
+      "positive_area_overlap_pairs": 0,
+      "pairwise_overlap_area_sum": 0.0,
+      "maximum_pairwise_overlap_area": 0.0,
+      "examples": [],
+      "elapsed_seconds": 1.120497250999506,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 4038768,
+      "manifest_sha256_match": true
+    },
+    {
+      "model": "gecko_velo",
+      "source_sha256": "a939ce258d2a4774f1337c5050df291e616abce5eae4521b363e8bde028fbc13",
+      "source_triangles": 19129,
+      "source_charts": 711,
+      "unique_uv_triangles_after_exact_duplicate_removal": 19129,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 19129,
+        "zero": 0,
+        "min_abs_double_area": 9.47356681990641e-08
+      },
+      "broad_phase_triangle_pairs": 59097,
+      "positive_area_overlap_pairs": 0,
+      "pairwise_overlap_area_sum": 0.0,
+      "maximum_pairwise_overlap_area": 0.0,
+      "examples": [],
+      "elapsed_seconds": 1.1350252180000098,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 4162172,
+      "manifest_sha256_match": true
+    },
+    {
+      "model": "iva_aurora",
+      "source_sha256": "adf80a9760556277ce334ebe7e210926fef0cc9576eba6a8ba3b54a21c57451c",
+      "source_triangles": 19015,
+      "source_charts": 864,
+      "unique_uv_triangles_after_exact_duplicate_removal": 19015,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 19015,
+        "zero": 0,
+        "min_abs_double_area": 9.471266082528018e-08
+      },
+      "broad_phase_triangle_pairs": 54969,
+      "positive_area_overlap_pairs": 0,
+      "pairwise_overlap_area_sum": 0.0,
+      "maximum_pairwise_overlap_area": 0.0,
+      "examples": [],
+      "elapsed_seconds": 1.1279365519994826,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 4446488,
+      "manifest_sha256_match": true
+    },
+    {
+      "model": "koloss",
+      "source_sha256": "9f2a475faed1f2dbac01254508ae5f6ed6c9c373828341caa72cc79cefbdae1a",
+      "source_triangles": 18899,
+      "source_charts": 814,
+      "unique_uv_triangles_after_exact_duplicate_removal": 18899,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 18899,
+        "zero": 0,
+        "min_abs_double_area": 8.098464121530924e-08
+      },
+      "broad_phase_triangle_pairs": 58138,
+      "positive_area_overlap_pairs": 0,
+      "pairwise_overlap_area_sum": 0.0,
+      "maximum_pairwise_overlap_area": 0.0,
+      "examples": [],
+      "elapsed_seconds": 1.1970150060005835,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 4659856,
+      "manifest_sha256_match": true
+    },
+    {
+      "model": "noa_tide",
+      "source_sha256": "06bb5b26551146fc82b4decb47cee26948765e4a43d2ca8004255209a1126d1d",
+      "source_triangles": 19205,
+      "source_charts": 680,
+      "unique_uv_triangles_after_exact_duplicate_removal": 19205,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 19205,
+        "zero": 0,
+        "min_abs_double_area": 3.18976870194998e-08
+      },
+      "broad_phase_triangle_pairs": 58222,
+      "positive_area_overlap_pairs": 0,
+      "pairwise_overlap_area_sum": 0.0,
+      "maximum_pairwise_overlap_area": 0.0,
+      "examples": [],
+      "elapsed_seconds": 1.198694247000276,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 3278228,
+      "manifest_sha256_match": true
+    },
+    {
+      "model": "phantom",
+      "source_sha256": "6b1bdb9e2d9348719ebb30a866bb8f40daeba8f2f4a89ca9f3fb73cd1b8f6a8d",
+      "source_triangles": 19123,
+      "source_charts": 657,
+      "unique_uv_triangles_after_exact_duplicate_removal": 19123,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 19123,
+        "zero": 0,
+        "min_abs_double_area": 1.0655865745334836e-07
+      },
+      "broad_phase_triangle_pairs": 62300,
+      "positive_area_overlap_pairs": 1,
+      "pairwise_overlap_area_sum": 1.553702791423639e-10,
+      "maximum_pairwise_overlap_area": 1.553702791423639e-10,
+      "examples": [
+        {
+          "chart": 3014,
+          "chart_face_indices": [
+            9,
+            17
+          ],
+          "intersection_area": 1.553702791423639e-10,
+          "triangle_areas": [
+            2.9404347525185948e-06,
+            3.49915114883359e-07
+          ]
+        }
+      ],
+      "elapsed_seconds": 1.216901195999526,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 4623304,
+      "manifest_sha256_match": true,
+      "exact_rational_overlap_confirmation": {
+        "fraction": "3720267182243979/23944522731345305812336640",
+        "uv_area": 1.5537027920685385e-10,
+        "source_triangles_uv": [
+          [
+            [
+              0.7999510169029236,
+              0.026446999981999397
+            ],
+            [
+              0.8025749921798706,
+              0.023377999663352966
+            ],
+            [
+              0.8057870268821716,
+              0.0173799991607666
+            ]
+          ],
+          [
+            [
+              0.8035910129547119,
+              0.023685000836849213
+            ],
+            [
+              0.8028920292854309,
+              0.022785000503063202
+            ],
+            [
+              0.8025749921798706,
+              0.023377999663352966
+            ]
+          ]
+        ],
+        "scope": "A tiny existing Phantom source overlap is real, not floating-point clipping noise. The other 13 sources had no overlap above the declared threshold; not a universal exact-zero proof."
+      }
+    },
+    {
+      "model": "stella",
+      "source_sha256": "ea9cd38d226a3d8394fb7156b9bf980d5d64585adf112e7dd067ed14c92d2ab0",
+      "source_triangles": 19100,
+      "source_charts": 753,
+      "unique_uv_triangles_after_exact_duplicate_removal": 19100,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 19100,
+        "zero": 0,
+        "min_abs_double_area": 2.7219391962596262e-08
+      },
+      "broad_phase_triangle_pairs": 65218,
+      "positive_area_overlap_pairs": 0,
+      "pairwise_overlap_area_sum": 0.0,
+      "maximum_pairwise_overlap_area": 0.0,
+      "examples": [],
+      "elapsed_seconds": 1.2768142229997466,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 3541772,
+      "manifest_sha256_match": true
+    },
+    {
+      "model": "terra",
+      "source_sha256": "4ba213e5cb6a57f4eb7ccfc19f35f9a5a17053c80bee6fe9aabb424064edef28",
+      "source_triangles": 19083,
+      "source_charts": 677,
+      "unique_uv_triangles_after_exact_duplicate_removal": 19083,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 19083,
+        "zero": 0,
+        "min_abs_double_area": 1.3828505984747608e-07
+      },
+      "broad_phase_triangle_pairs": 60813,
+      "positive_area_overlap_pairs": 0,
+      "pairwise_overlap_area_sum": 0.0,
+      "maximum_pairwise_overlap_area": 0.0,
+      "examples": [],
+      "elapsed_seconds": 1.2188368549996085,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 3986076,
+      "manifest_sha256_match": true
+    },
+    {
+      "model": "turbo",
+      "source_sha256": "67ab2519fab0fdc080af68efcb269d50332bb0398a233e06fab48e2f44ce0f13",
+      "source_triangles": 18976,
+      "source_charts": 457,
+      "unique_uv_triangles_after_exact_duplicate_removal": 18976,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 18976,
+        "zero": 0,
+        "min_abs_double_area": 4.7156753169019794e-08
+      },
+      "broad_phase_triangle_pairs": 64550,
+      "positive_area_overlap_pairs": 0,
+      "pairwise_overlap_area_sum": 0.0,
+      "maximum_pairwise_overlap_area": 0.0,
+      "examples": [],
+      "elapsed_seconds": 1.4395002909996037,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 4205864,
+      "manifest_sha256_match": true
+    },
+    {
+      "model": "zuri_volt",
+      "source_sha256": "5a26928fa92938b38a6081251331e31f8700fbd235995d2e197a69ed0b7fe2c6",
+      "source_triangles": 17786,
+      "source_charts": 1015,
+      "unique_uv_triangles_after_exact_duplicate_removal": 17786,
+      "uv_orientations": {
+        "positive": 0,
+        "negative": 17786,
+        "zero": 0,
+        "min_abs_double_area": 2.108509500331479e-08
+      },
+      "broad_phase_triangle_pairs": 51427,
+      "positive_area_overlap_pairs": 0,
+      "pairwise_overlap_area_sum": 0.0,
+      "maximum_pairwise_overlap_area": 0.0,
+      "examples": [],
+      "elapsed_seconds": 1.2816398530003426,
+      "numerical_threshold": "max(1e-12 UV area, min(source face areas)*1e-7); touching edges excluded; no external geometry library",
+      "scope": "Checks the nonoverlap assumption of summed clipping areas for these exact source charts; not a production LOD acceptance.",
+      "source_bytes": 3712420,
+      "manifest_sha256_match": true
+    }
+  ],
+  "schema_version": 1,
+  "observed_at_utc": "2026-11-29T19:08:53.905567+00:00",
+  "source_manifest": {
+    "path": "/workspace/scratch/9cef84347a83/lumo-feedback-mount-candidate/project/assets/kart/production/meshy/manifest.json",
+    "bytes": 3493,
+    "sha256": "763df5822780b995ceff8b87d927341374141fb3aa8b3a3d6dda4add49c25f31",
+    "git_blob": "b336e35a861228dc73297dcb0ac98c1ae31460fd"
+  },
+  "summary": {
+    "models": 14,
+    "source_triangles": 264988,
+    "tested_broad_phase_pairs": 824391,
+    "sources_with_no_overlap_above_threshold": 13,
+    "sources_with_existing_overlap": [
+      "phantom"
+    ],
+    "not_a_lod_acceptance": true
+  },
+  "review_dependencies": [
+    {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/strict_probe.py",
+      "bytes": 12061,
+      "sha256": "164923310007cef3b21c347aec680ecb0d0d24def797b0adfe49d55491b6ac84",
+      "git_blob": "4c8434a6b9555b6f9047d7c55cae38a87b20377c"
+    },
+    {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/chart_coverage_probe.py",
+      "bytes": 4282,
+      "sha256": "443289a6144ee924b2ed031ee69bde4090648e5def38a5c5e831b66913b302c9",
+      "git_blob": "bc2f8aacad1b06c7ba0231421bdcd269cbf126ed"
+    },
+    {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/independent-review/source_uv_overlap.py",
+      "bytes": 3326,
+      "sha256": "0b7a48177e6d91c6b6c80b1209af5707d326d4c21a208b3407702d0288bfe131",
+      "git_blob": "3049c58b227b3ef345a535c886a75e769b2dc8ad"
+    }
+  ]
+}

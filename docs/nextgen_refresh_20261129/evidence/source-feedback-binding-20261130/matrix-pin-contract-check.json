@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "changed_input_pins": {
+    "assets/kart/production/meshy_feedback/comet_lod0.res": "5dcc3a576ad2490c5fbec41d4c83eb3fec3317dc",
+    "assets/kart/production/meshy_feedback/comet_lod1.res": "7b627f644e836f5aa23cd31541bcaa9541959a00",
+    "assets/kart/production/meshy_feedback/comet_lod2.res": "bba9864f5ebc5d27b3fa88f4919ffda4e27faeb6",
+    "scripts/games/kart_meshy_feedback.gd": "9b7f87e7aadc5285c883cf59eabff6b35c4b0a25"
+  },
+  "unchanged_input_pin_count": 7,
+  "engine_and_error_gates_unchanged": true,
+  "all_runner_functions_except_schema_labels_in_main_unchanged": true,
+  "positive_fixtures": 1,
+  "negative_fixtures": 15
+}
