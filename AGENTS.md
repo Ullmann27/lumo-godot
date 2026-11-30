@@ -25,3 +25,4 @@ Ein exportierbarer PCK bekommt die vollständige native Quell-SHA und eine aus s
 Der LUMO-Lernen-Host erhält einen maschinenlesbaren Übergabebeleg mit Commit, PCK-Hash, beiden Anbieterläufen und verbleibenden Grenzen. Build und interne Testkandidaten dürfen vor der Gesamtfreigabe entstehen, müssen aber als ungeprüft/unvollständig gekennzeichnet bleiben; keine Auslieferungs- oder Veröffentlichungsfreigabe daraus ableiten.
 
 Details: `docs/DUAL_PLATFORM_STANDARD.md`.
+
