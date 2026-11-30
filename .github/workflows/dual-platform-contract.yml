@@ -5,18 +5,20 @@ on:
     paths:
       - 'ci/dual-platform-policy.json'
       - 'tools/verify_dual_platform_provenance.py'
+      - 'tools/require_native_release.py'
       - 'tools/tests/test_dual_platform_provenance.py'
-      - 'tools/require_native_release.py'
-      - 'tools/tests/test_native_release_guard.py'
-      - 'tools/require_native_release.py'
       - 'tools/tests/test_native_release_guard.py'
       - '.github/workflows/dual-platform-contract.yml'
+      - '.github/workflows/build.yml'
   pull_request:
     paths:
       - 'ci/dual-platform-policy.json'
       - 'tools/verify_dual_platform_provenance.py'
+      - 'tools/require_native_release.py'
       - 'tools/tests/test_dual_platform_provenance.py'
+      - 'tools/tests/test_native_release_guard.py'
       - '.github/workflows/dual-platform-contract.yml'
+      - '.github/workflows/build.yml'
   workflow_dispatch:
 
 permissions:
@@ -38,4 +40,3 @@ jobs:
           python3 -m unittest discover -s tools/tests -p test_native_release_guard.py -v
       - name: State scope explicitly
         run: echo 'Contract tests are not native Godot, Android, or dual-platform release acceptance.'
-
