@@ -1,5 +1,6 @@
 from __future__ import annotations
 import contextlib
+import fnmatch
 import io
 import itertools
 import json
@@ -230,6 +231,23 @@ class CandidateContract(unittest.TestCase):
     def test_incomplete_minimum_cannot_be_packaged(self):
         with self.assertRaisesRegex(ValueError, "successful exact-source"):
             candidate.package_candidate(Path("unused"), {"source": {"commit": "a" * 40, "tree": "b" * 40}}, {"status": "passed"})
+
+    def test_full_acceptance_reaches_the_current_integration_without_building_checkpoints(self):
+        # BaseLoader preserves GitHub's `on` key instead of YAML 1.1 boolean conversion.
+        workflow = yaml.load((candidate.ROOT / ".github/workflows/dual-platform-acceptance.yml").read_text(), Loader=yaml.BaseLoader)
+        events = workflow["on"]
+        self.assertIn("workflow_dispatch", events)
+        push = events["push"]
+        self.assertNotIn("paths", push)
+        self.assertNotIn("paths-ignore", push)
+        self.assertNotIn("branches-ignore", push)
+        branches = push["branches"]
+        for ref in ("integration/lumo-geometry-cloud-20261130", "integration/lumo-consolidated-review", "integration/lumo-dual-platform-review"):
+            with self.subTest(ref=ref):
+                self.assertTrue(any(fnmatch.fnmatchcase(ref, pattern) for pattern in branches))
+        for ref in ("main", "checkpoint/lumo-cloud-layout-20261130", "checkpoint/lumo-full-ci-trigger-20261130", "feature/lumo-test", "integration/lumo-geometry-cloud-unreviewed"):
+            with self.subTest(ref=ref):
+                self.assertFalse(any(fnmatch.fnmatchcase(ref, pattern) for pattern in branches))
 
     def test_required_job_rejects_skipped_cancelled_failed_and_missing_results(self):
         workflow = yaml.safe_load((candidate.ROOT / ".github/workflows/dual-platform-acceptance.yml").read_text())

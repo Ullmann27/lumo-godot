@@ -2,7 +2,7 @@ name: Complete native GitHub acceptance
 on:
   workflow_dispatch:
   push:
-    branches: ['integration/lumo-consolidated-*', 'integration/lumo-dual-platform-*']
+    branches: ['integration/lumo-consolidated-*', 'integration/lumo-dual-platform-*', 'integration/lumo-geometry-cloud-20261130']
 permissions:
   contents: read
   actions: read
