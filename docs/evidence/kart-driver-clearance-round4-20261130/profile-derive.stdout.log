@@ -1,1 +1,1 @@
-{"status": "AUTHORING_INPUT_ONLY_UNVERIFIED_MODEL", "sections": 36, "operand_vertices": 2304, "operand_polygons": 2242, "output_sha256": "ab9d84a2f7dd9cf23f2f22bc7ed6d07c7a86eff6810096bd59e4f56a08804afc", "original_poses": 9, "tail_triangles_per_pose": 2463}
+{"status": "AUTHORING_INPUT_ONLY_UNVERIFIED_MODEL", "sections": 36, "operand_vertices": 2304, "operand_polygons": 2242, "output_sha256": "0a22b8fa0d79de6b2194265a87087b248ff01792377890caee226b5d5c3047c4", "original_poses": 9, "tail_triangles_per_pose": 2463}

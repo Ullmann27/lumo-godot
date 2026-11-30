@@ -39,7 +39,7 @@
     "original_complete_skin_triangles": 34320,
     "authoring_tail_triangles_per_pose": 2463,
     "generator_sha256": "78591783f7c4e9152899deb8a66d8159486e02638a4affa186c45d05b4d8fa11",
-    "component_module_sha256": "ae18162b004f4360126277c80758bbe9fb7e3f3003d3542a876c3b9c27e42059"
+    "component_module_sha256": "dc2e3b4319d719d9c744a663749e04615d5b46ea1ab1b71b0dc2edb15213b6c1"
   },
   "tail_sections": [
     {

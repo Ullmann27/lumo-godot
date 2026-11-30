@@ -118,14 +118,20 @@ def tunnel_mesh(profile):
     return vertices, faces
 
 
-def load_profile(path):
+def load_profile(path, expected_sha256):
     raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise ValueError("The complete component profile differs from the reviewed authoring pin")
     profile = json.loads(raw)
     if profile.get("schema") != SCHEMA or profile.get("design") != "kupferpfeil":
         raise ValueError("This component authoring path is limited to Kupferpfeil")
     if profile.get("production_registered") is not False:
         raise ValueError("A development profile must not assert production registration")
     provenance = profile.get("provenance", {})
+    generator = Path(__file__).resolve().parents[1] / "review/derive_kupferpfeil_sections.py"
+    if (provenance.get("component_module_sha256") != digest(__file__)
+            or provenance.get("generator_sha256") != digest(generator)):
+        raise ValueError("The component profile is not bound to the current authoring code")
     if (provenance.get("capture_sha256") != EXPECTED_CAPTURE_SHA256
             or provenance.get("r03_spec_sha256") != EXPECTED_SPEC_SHA256
             or profile.get("tail_reserve_m") != TAIL_RESERVE
@@ -133,6 +139,41 @@ def load_profile(path):
         raise ValueError("The original-skin source binding or unchanged reserve differs")
     tunnel_mesh(profile)
     return profile
+
+
+def require_candidate_blender(version):
+    if tuple(version) != (4, 3, 2):
+        raise ValueError("The component candidate requires exactly Blender 4.3.2")
+
+
+def prepare_candidate_output(output_root, source_root):
+    original = Path(output_root)
+    target, source = original.resolve(), Path(source_root).resolve()
+    if original.is_symlink() or target == source or source in target.parents:
+        raise ValueError("Candidate output must be a separate fresh directory")
+    if target.exists():
+        raise ValueError("Candidate output already exists; retain it and choose a fresh directory")
+    target.mkdir(parents=True, exist_ok=False)
+    return target
+
+
+def candidate_output_path(output_root, relative):
+    """Reject existing targets and every symlinked output parent before each write."""
+    root, suffix = Path(output_root), Path(relative)
+    if (not root.is_dir() or root.is_symlink() or root.resolve() != root
+            or suffix.is_absolute() or not suffix.parts
+            or any(part in (".", "..") for part in suffix.parts)):
+        raise ValueError("Invalid candidate output path")
+    current = root
+    for part in suffix.parts[:-1]:
+        current = current / part
+        if current.is_symlink() or (current.exists() and not current.is_dir()):
+            raise ValueError("Candidate output parent is not an ordinary directory")
+        current.mkdir(exist_ok=True)
+    target = current / suffix.name
+    if target.exists() or target.is_symlink() or root not in target.resolve().parents:
+        raise ValueError("Candidate output must not replace or escape through an existing target")
+    return target
 
 
 def build_seat(c, k):
@@ -196,7 +237,7 @@ def stitch_segments(side):
 
 
 def cut_seat_passage(c, k):
-    """Cut only the two named, already-profiled seat solids; never the whole body."""
+    """Difference the two profiled seat solids jointly; never the whole body."""
     import bpy
 
     vertices, faces = tunnel_mesh(c.component_profile)
@@ -206,17 +247,27 @@ def cut_seat_passage(c, k):
         bpy.data.objects.remove(cutter, do_unlink=True)
         raise ValueError("Both original seat components are required for the passage")
     try:
+        # Independent differences of overlapping closed solids create coincident
+        # cut caps. Keep this operation joint, bounded to these two seat parts.
+        bpy.ops.object.select_all(action="DESELECT")
         for obj in targets:
-            bpy.context.view_layer.objects.active = obj
-            modifier = obj.modifiers.new("Measured rounded tail passage", "BOOLEAN")
-            modifier.operation = "DIFFERENCE"
-            modifier.solver = "EXACT"
-            modifier.use_self = True
-            modifier.use_hole_tolerant = True
-            modifier.object = cutter
-            bpy.ops.object.modifier_apply(modifier=modifier.name)
-            if not obj.data.polygons:
-                raise ValueError("The sectional passage consumed an entire seat component")
+            obj.select_set(True)
+        seat = targets[0]
+        bpy.context.view_layer.objects.active = seat
+        bpy.ops.object.join()
+        seat.name = "Profiled seat assembly"
+        modifier = seat.modifiers.new("Measured rounded tail passage", "BOOLEAN")
+        modifier.operation = "DIFFERENCE"
+        modifier.solver = "EXACT"
+        modifier.use_self = True
+        modifier.use_hole_tolerant = True
+        modifier.object = cutter
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
+        used_materials = {seat.data.materials[face.material_index].name
+                          for face in seat.data.polygons
+                          if 0 <= face.material_index < len(seat.data.materials)}
+        if not {c.mats["c"].name, c.mats["s"].name}.issubset(used_materials):
+            raise ValueError("The passage must preserve actual carbon and upholstery polygons")
     finally:
         bpy.data.objects.remove(cutter, do_unlink=True)
 

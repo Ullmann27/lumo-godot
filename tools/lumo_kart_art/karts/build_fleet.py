@@ -20,6 +20,9 @@ import build_karts as k
 import console_fleet
 import component_seat_profile as profile
 
+# Reviewed candidate input; regenerated only with its mathematical checks.
+COMPONENT_PROFILE_SHA256 = "0a22b8fa0d79de6b2194265a87087b248ff01792377890caee226b5d5c3047c4"
+
 # Mechanical platform, paint, trim, accent, luminous accent.
 DESIGNS = {
     "comet": ("comet", "2557d6", "dfe9f6", "f08a2c", "2fd0ff"),
@@ -552,13 +555,15 @@ def render(c,output,samples):
 def build(design,args):
     profile_path = getattr(args, "component_profile", None)
     output_root = Path(getattr(args, "output_root", None) or k.ROOT)
-    component_profile = profile.load_profile(profile_path) if profile_path else None
+    component_profile = profile.load_profile(profile_path, COMPONENT_PROFILE_SHA256) if profile_path else None
     if component_profile is not None and design != "kupferpfeil":
         raise ValueError("The component candidate is limited to Kupferpfeil")
     if component_profile is not None:
         target, source = output_root.resolve(), k.ROOT.resolve()
         if target == source or source in target.parents or args.flutter:
             raise ValueError("Candidate output must be outside the source repository, without a Flutter write")
+        profile.require_candidate_blender(bpy.app.version)
+        output_root = profile.prepare_candidate_output(output_root, k.ROOT)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     c=Coachwork(design, component_profile)
     c.cockpit()
@@ -582,29 +587,40 @@ def build(design,args):
         bpy.ops.object.modifier_apply(modifier=dec.name)
         levels.append(reduced)
     make_showroom(c)
-    model_dir=output_root/"assets/kart/production/fleet"
-    model_dir.mkdir(parents=True, exist_ok=True)
-    export(model_dir/(design+".glb"),c.root)
+    model_path=output_root/"assets/kart/production/fleet"/(design+".glb")
+    if component_profile is not None:
+        model_path=profile.candidate_output_path(output_root, "assets/kart/production/fleet/"+design+".glb")
+    else:
+        model_path.parent.mkdir(parents=True, exist_ok=True)
+    export(model_path,c.root)
     for reduced in levels:
         reduced.hide_render=True
     portrait=output_root/"assets/kart/menu/fleet"/(design+".webp")
     if not getattr(args, "skip_preview", False):
-        portrait.parent.mkdir(parents=True, exist_ok=True)
+        if component_profile is not None:
+            portrait=profile.candidate_output_path(output_root, "assets/kart/menu/fleet/"+design+".webp")
+        else:
+            portrait.parent.mkdir(parents=True, exist_ok=True)
         render(c,portrait,args.samples)
     if args.flutter:
         shutil.copyfile(portrait,Path(args.flutter)/"assets/lumo_design/karts"/portrait.name)
     if component_profile is not None:
         evidence = {"status": "AUTHORED_CANDIDATE_UNVERIFIED", "design": design,
                     "production_registered": False,
-                    "model_sha256": profile.digest(model_dir/(design+".glb")),
+                    "blender_version": list(bpy.app.version),
+                    "blender_version_string": bpy.app.version_string,
+                    "blender_binary_sha256": profile.digest(bpy.app.binary_path),
+                    "model_sha256": profile.digest(model_path),
                     "profile_sha256": profile.digest(profile_path),
                     "generator_sha256": profile.digest(__file__),
                     "component_module_sha256": profile.digest(profile.__file__),
                     "source_skin_provenance": component_profile["provenance"],
                     "driver_or_mechanical_anchor_changes": False,
                     "cosmetic_surface_mounts_recomputed": True,
+                    "boolean_scope": "Seat base + Seat squab only; one joint exact difference",
                     "remaining_gates": component_profile["remaining_gates"]}
-        (output_root/"candidate-authoring.json").write_text(json.dumps(evidence,indent=2)+"\n")
+        receipt=profile.candidate_output_path(output_root, "candidate-authoring.json")
+        receipt.write_text(json.dumps(evidence,indent=2)+"\n")
     print("FLEET COMPLETE",design,flush=True)
 
 

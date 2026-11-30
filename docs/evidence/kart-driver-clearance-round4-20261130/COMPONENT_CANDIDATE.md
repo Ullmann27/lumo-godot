@@ -8,7 +8,7 @@ Der vorhandene `build_fleet.py` erhält einen ausdrücklich wählbaren Komponent
 
 Der Kandidat erzeugt das vorhandene Sitzkissen und die Sitzbasis mit einer glatten, nach hinten auf 30 mm ansteigenden Absenkung. Die bisherige hohe zentrale Lehne wird als zwei geschlossene seitliche Karbon-/Polsterprofile mit unterer Verbindung konstruiert. Gurte und Ziernähte folgen diesen tatsächlichen Bauteilen. Ein geschlossenes niedrigeres Haubenprofil führt unter dem Schweif hindurch; seine Kühlrippen folgen der neuen Höhe. Die seitlichen Cockpitrohre enden weiter vorn.
 
-Ein gerundeter, aus den tatsächlichen Schweifdreiecken berechneter Durchlass wird ausschließlich von Sitzbasis und Sitzpolster abgezogen. Es gibt keine globale Boolesche Differenz über die gesamte Karosserie. Der vollständige Originalfahrer, seine Kontakte und sämtliche Prüfgrenzen bleiben unverändert. Kosmetische Oberflächen-Montagepunkte werden wie im ursprünglichen Generator auf die tatsächliche Karosserie projiziert; sie sind nicht als unveränderte Chassis-/Fahreranker auszugeben.
+Ein gerundeter, aus den tatsächlichen Schweifdreiecken berechneter Durchlass wird in einer einzigen gemeinsamen EXACT-Differenz ausschließlich von Sitzbasis und Sitzpolster abgezogen. Das gemeinsame Verfahren vermeidet zwei getrennte Differenzläufe, die zuvor überlappende Schnittkappen erzeugt hatten; beide ursprünglichen Materialien müssen anschließend tatsächliche Polygone besitzen. Der endgültige Exportnachweis bleibt trotzdem erforderlich. Es gibt keine globale Boolesche Differenz über die gesamte Karosserie. Der vollständige Originalfahrer, seine Kontakte und sämtliche Prüfgrenzen bleiben unverändert. Kosmetische Oberflächen-Montagepunkte werden wie im ursprünglichen Generator auf die tatsächliche Karosserie projiziert; sie sind nicht als unveränderte Chassis-/Fahreranker auszugeben.
 
 ## Tatsächliche Rechengrundlage
 
@@ -20,7 +20,7 @@ Die Dreiecke werden an einzelnen z-Intervallen tatsächlich geschnitten. Je Inte
 
 ## Lokal ausgeführte Prüfungen
 
-[component-math-checks.json](component-math-checks.json) dokumentiert **12/12 bestandene kleine Prüfungen**, ohne Blender oder Godot:
+[component-math-checks.json](component-math-checks.json) dokumentiert **22/22 bestandene kleine Prüfungen**, ohne Blender oder Godot:
 
 - Alle neun unveränderten Originalskin-Pins und die vollständige Topologiezuordnung.
 - Bindung des Profils an die tatsächlich ausgeführten Generator- und Komponentenquellen.
@@ -29,8 +29,13 @@ Die Dreiecke werden an einzelnen z-Intervallen tatsächlich geschnitten. Je Inte
 - Keine der geprüften Vertices von Seitenlehnen und Haube sowie Rippen-Begrenzungsproben innerhalb des Operanden.
 - Verwerfung ungültiger Auflösung, doppelter z-Stationen und eines einzelnen veränderten Originalskin-Bytes.
 - Bytegebundener ursprünglicher Generator, exakt identische Default-Cockpit-Aufrufliste und syntaktisch kompilierbare Quellen.
+- Verwerfung halbierter Supportwerte trotz unveränderter Reservebeschriftung und eines veralteten Komponenten-Codehashs.
+- Erhalt bestehender Kandidatenverzeichnisse und Dateien; Abweisung eines Symlink-Rückwegs in Produktdateien.
+- Exakte Blender-4.3.2-Bedingung nur für den Kandidatenpfad; ein fehlgeschlagener Prüfwiederholungslauf ersetzt einen alten PASS-Beleg durch FAIL.
 
 Die erste rechnerische Formfassung hatte zwei Haubenvertices und fünf Vertices der linken Karbonlehne im konservativen Durchlass. Haubenprofil und seitliche Lehnenparameter wurden daraufhin gezielt geändert; der gespeicherte Bericht gehört zur danach bestandenen Fassung. Ein anfänglicher Eingabetransfer fügte der R03-Datei einen Zeilenumbruch hinzu und wurde korrekt durch deren Hashprüfung abgewiesen. Vor der tatsächlichen Profilberechnung wurden die exakten ursprünglichen Bytes wiederhergestellt.
+
+Der unabhängige Review bestätigte die Koordinatenumrechnung und das konservative Slab-Prinzip. Seine konkreten Schreibschutz-, Profilbindungs- und Berichtsbefunde sind mit den neuen Negativtests geschlossen. Ein beim Umbau vorübergehend auftretender NameError in der Zusammenfassung führte zu Exit 1 und wird nicht als bestandener Lauf gezählt; der gesicherte abschließende Lauf hat Exit 0.
 
 Diese Prüfungen beweisen weder die endgültige Boolesche Exporttopologie noch eine kollisionsfreie vollständige Karosserie. Die Vertexdiagnose ersetzt ausdrücklich keine Flächenprüfung. Insbesondere Blender-Export, sämtliche LODs nach Decimation, frischer tatsächlicher Godot-Import, der unveränderte 27er-BVH-Lauf, Materialbelege und Modellvergleich sind noch offen.
 
@@ -45,7 +50,7 @@ OPENBLAS_NUM_THREADS=1 python tools/lumo_kart_art/review/derive_kupferpfeil_sect
   --output /absolute/candidate/kupferpfeil_component_v1.json
 ```
 
-Der erste spätere Blender-Lauf muss eine eigene Ausgabe außerhalb des Quellcheckouts verwenden:
+Der erste spätere Blender-Lauf muss exakt Blender 4.3.2 und einen frischen, noch nicht existierenden Ausgabeordner außerhalb des Quellcheckouts verwenden:
 
 ```bash
 blender -b -t 1 --python-exit-code 1 \
@@ -55,7 +60,7 @@ blender -b -t 1 --python-exit-code 1 \
   --output-root /absolute/candidate/kupferpfeil-profile-v1 --skip-preview
 ```
 
-Der Kandidatenpfad verhindert im CLI und im eigentlichen `build()` eine Ausgabe im Quellrepository und eine Flutter-Rückschreibung. Die Ausgabe wird als `AUTHORED_CANDIDATE_UNVERIFIED` gekennzeichnet. Zum Originalvergleich kann derselbe Generator ohne Komponentenprofil in eine andere getrennte Ausgabe schreiben. Die freigegebene Engine bleibt exakt Godot 4.6.3; das bisherige Problem der Importkompression muss auch am tatsächlichen Kandidatenprofil gebunden geprüft werden.
+Der Kandidatenpfad verhindert im CLI und im eigentlichen `build()` eine Ausgabe im Quellrepository und eine Flutter-Rückschreibung. Das konkrete Profil wird am tatsächlichen Blender-Einstieg mit seinem vollständigen SHA256 `0a22b8fa0d79de6b2194265a87087b248ff01792377890caee226b5d5c3047c4` sowie den aktuellen Modul- und Ableitungscodehashes geprüft. Vor Export, Vorschau und Beleg werden die tatsächlichen Ausgabeeltern auf Symlinks und die Zieldateien auf vorheriges Bestehen geprüft. Ein vorhandener Kandidatenroot bleibt erhalten; für einen Wiederholungslauf ist ein anderer neuer Root erforderlich. Die Ausgabe wird als `AUTHORED_CANDIDATE_UNVERIFIED` gekennzeichnet. Zum Originalvergleich kann derselbe Generator ohne Komponentenprofil in eine andere getrennte Ausgabe schreiben. Die freigegebene Engine bleibt exakt Godot 4.6.3; das bisherige Problem der Importkompression muss auch am tatsächlichen Kandidatenprofil gebunden geprüft werden.
 
 ## Sitzauflage bleibt eine eigene Aufgabe
 

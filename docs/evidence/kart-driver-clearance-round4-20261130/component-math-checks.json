@@ -1,5 +1,9 @@
 {
   "status": "MATHEMATICAL_AUTHORING_CHECKS_PASS",
+  "math_environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "numpy": "2.3.5"
+  },
   "checks": [
     {
       "name": "nine_pinned_original_skins",
@@ -83,6 +87,56 @@
       "detail": null
     },
     {
+      "name": "shrunk_supports_with_unchanged_labels_fail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "stale_component_code_binding_fails_even_with_rebound_file_pin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate_output_inside_source_fails",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "existing_candidate_root_is_preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "symlinked_output_parent_fails",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "symlink_rejection_preserves_original_source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "existing_candidate_artifact_is_preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "different_blender_version_fails",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pinned_blender_version_is_allowed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "failed_rerun_replaces_old_pass_with_fail",
+      "passed": true,
+      "detail": null
+    },
+    {
       "name": "original_generator_baseline_pin",
       "passed": true,
       "detail": null
@@ -101,12 +155,12 @@
       "detail": null
     }
   ],
-  "check_count": 12,
-  "profile_sha256": "ab9d84a2f7dd9cf23f2f22bc7ed6d07c7a86eff6810096bd59e4f56a08804afc",
-  "generator_sha256": "3b23ab610a9d674e9a94a3dff276dfbce318aa44d9c3924678bf6aa25cb99542",
-  "component_module_sha256": "ae18162b004f4360126277c80758bbe9fb7e3f3003d3542a876c3b9c27e42059",
+  "check_count": 22,
+  "profile_sha256": "0a22b8fa0d79de6b2194265a87087b248ff01792377890caee226b5d5c3047c4",
+  "generator_sha256": "891b3271f4d401dac57e221b6c7bb4549534a77f32cf0b911510804c01e1bbbe",
+  "component_module_sha256": "dc2e3b4319d719d9c744a663749e04615d5b46ea1ab1b71b0dc2edb15213b6c1",
   "section_generator_sha256": "78591783f7c4e9152899deb8a66d8159486e02638a4affa186c45d05b4d8fa11",
-  "checker_sha256": "4462dc7c756d297019f9a15ad07307737a09abaa512ceadc1e521dbff6e1425a",
+  "checker_sha256": "5d907121fa830081daa68d0a6d6871e8df980a4a9478467c1674ed93ec52836e",
   "source_skin_sha256": {
     "kupferpfeil_seated_lod0": "385116d4f0e17137a8e964809d3bdbf1a9fbe734125b66bbc9d7e54a9b1fac66",
     "kupferpfeil_left_lod0": "6e35372a4266bc37fdcb5120dd52807f04d734433ae6a3ef17ea30366c682678",

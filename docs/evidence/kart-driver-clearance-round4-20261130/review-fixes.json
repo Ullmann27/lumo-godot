@@ -1,0 +1,70 @@
+{
+  "schema": "lumo.component-authoring-review-fixes/v1",
+  "status": "SOURCE_AND_MATHEMATICAL_CHECKS_ONLY",
+  "before_commit": "2c4f2476ea0ffc8e5962e757633916a19fe85f36",
+  "fixes": [
+    {
+      "id": "OUTPUT_SYMLINK_ESCAPE",
+      "change": "Fresh nonexistent candidate output root; canonical separate root and symlink-free ordinary parents checked before model, preview and receipt writes; existing artifacts are never replaced",
+      "negative_checks": [
+        "candidate_output_inside_source_fails",
+        "existing_candidate_root_is_preserved",
+        "symlinked_output_parent_fails",
+        "symlink_rejection_preserves_original_source",
+        "existing_candidate_artifact_is_preserved"
+      ]
+    },
+    {
+      "id": "UNBOUND_PROFILE",
+      "change": "Complete reviewed profile SHA256 bound at the actual build_fleet entry; load_profile also checks current component and derivation source hashes",
+      "negative_checks": [
+        "shrunk_supports_with_unchanged_labels_fail",
+        "stale_component_code_binding_fails_even_with_rebound_file_pin"
+      ]
+    },
+    {
+      "id": "STALE_PASS_OUTPUT",
+      "change": "Every check run replaces old status with RUNNING; failures write FAIL; summary and report completion are inside the guarded block",
+      "negative_checks": [
+        "failed_rerun_replaces_old_pass_with_fail"
+      ]
+    },
+    {
+      "id": "CANDIDATE_ENGINE_PIN",
+      "change": "Exactly Blender4.3.2 required only in the opt-in path; actual binary SHA recorded in the later receipt",
+      "negative_checks": [
+        "different_blender_version_fails",
+        "pinned_blender_version_is_allowed"
+      ]
+    },
+    {
+      "id": "OVERLAPPING_BOOLEAN_CAPS",
+      "change": "Seat base and Seat squab are joined and differenced exactly once; both original material families must retain real polygons",
+      "scope": "Seat base + Seat squab only",
+      "status": "IMPLEMENTED_ACTUAL_EXPORT_TOPOLOGY_STILL_OPEN"
+    }
+  ],
+  "independent_static_review": {
+    "frames": "captured kart-local skin is mapped through inverse measured sprung transform; k.g and inverse agree",
+    "operand": "fixed normals, expanded source slabs and neighboring endpoint support maxima are conservative",
+    "gate_lowering_found": false
+  },
+  "final_local_math_run": {
+    "exit_code": 0,
+    "wall_time_seconds": 0.483087613,
+    "stdout": "{\"status\": \"MATHEMATICAL_AUTHORING_CHECKS_PASS\", \"checks\": 22, \"profile_sha256\": \"0a22b8fa0d79de6b2194265a87087b248ff01792377890caee226b5d5c3047c4\"}\n",
+    "checks": 22
+  },
+  "implementation_failure": {
+    "exception": "NameError in post-refactor summary",
+    "exit_code": 1,
+    "resolution": "Summary uses result.checks; summary/report completion included in guarded failure reporting; subsequent 22-check command exit0",
+    "counted_as_pass": false
+  },
+  "blender_started": false,
+  "godot_started": false,
+  "production_registered": false,
+  "actual_glb_exported": false,
+  "full_bvh_complete": false,
+  "visual_acceptance": false
+}
