@@ -1,0 +1,23 @@
+test_authorized_stricter_process_cap_retains_output_and_global_floor (__main__.GeometryBudgetTests.test_authorized_stricter_process_cap_retains_output_and_global_floor) ... ok
+test_blocked_admission_never_starts_probe (__main__.GeometryBudgetTests.test_blocked_admission_never_starts_probe) ... ok
+test_complete_capture_admission_needs_three_and_half_gib (__main__.GeometryBudgetTests.test_complete_capture_admission_needs_three_and_half_gib) ... ok
+test_during_live_capture_global_floor_cannot_be_consumed (__main__.GeometryBudgetTests.test_during_live_capture_global_floor_cannot_be_consumed) ... ok
+test_exact_fixed_admission_is_accepted (__main__.GeometryBudgetTests.test_exact_fixed_admission_is_accepted) ... ok
+test_final_resource_failure_cannot_become_zero (__main__.GeometryBudgetTests.test_final_resource_failure_cannot_become_zero) ... ok
+test_hardlinks_count_once (__main__.GeometryBudgetTests.test_hardlinks_count_once) ... ok
+test_no_rss_credit_argument_exists (__main__.GeometryBudgetTests.test_no_rss_credit_argument_exists) ... ok
+test_only_verified_private_bytes_reduce_remaining_process (__main__.GeometryBudgetTests.test_only_verified_private_bytes_reduce_remaining_process) ... ok
+test_output_cap_has_no_process_trade (__main__.GeometryBudgetTests.test_output_cap_has_no_process_trade) ... ok
+test_output_filesystem_has_an_independent_floor (__main__.GeometryBudgetTests.test_output_filesystem_has_an_independent_floor) ... ok
+test_output_symlink_is_rejected (__main__.GeometryBudgetTests.test_output_symlink_is_rejected) ... ok
+test_process_cap_has_no_output_trade (__main__.GeometryBudgetTests.test_process_cap_has_no_output_trade) ... ok
+test_remaining_output_is_reserved_with_process (__main__.GeometryBudgetTests.test_remaining_output_is_reserved_with_process) ... ok
+test_running_identity_still_requires_pss (__main__.GeometryBudgetTests.test_running_identity_still_requires_pss) ... ok
+test_unknown_live_pss_blocks (__main__.GeometryBudgetTests.test_unknown_live_pss_blocks) ... ok
+test_zombie_is_not_a_live_missing_pss_observation (__main__.GeometryBudgetTests.test_zombie_is_not_a_live_missing_pss_observation) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.002s
+
+OK
+Preserved original preparation and binding failure; bound narrow starter corrections

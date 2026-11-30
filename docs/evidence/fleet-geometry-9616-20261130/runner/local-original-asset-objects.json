@@ -1,0 +1,863 @@
+{
+  "scope": "Read-only local Git object SHA256 verification and GLB JSON counts; no engine run or geometry acceptance",
+  "source_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "objects": 117,
+  "bytes": 105014553,
+  "glb_triangles_total": 1404280,
+  "rows": [
+    {
+      "path": "assets/characters/lumo_facial/Lumo-Facial-Mobile.glb",
+      "bytes": 8408740,
+      "sha256": "e14aea79eb9918f5184c8ded64e8c1343bf71f553772a4f59298ada6862d9524",
+      "git_blob": "4d18f240a34a5aa6320ecd61c0ab0fa719c0b0ad",
+      "mesh_triangles": 34320,
+      "mesh_vertices": 24027
+    },
+    {
+      "path": "assets/kart/production/fleet/blitz.glb",
+      "bytes": 484296,
+      "sha256": "66d8037ca7f909fa3e1c4ed72a48fd4d60e923f260323e7038cd0c80e3950b25",
+      "git_blob": "49c5de3aeb05c4aba4bfff2240a0e152e120667e",
+      "mesh_triangles": 17502,
+      "mesh_vertices": 11112
+    },
+    {
+      "path": "assets/kart/production/fleet/boru_rally.glb",
+      "bytes": 815784,
+      "sha256": "54061fe3996e21b58db8751f88d95615306ea366b66d21cb312fd6c8a8e9a725",
+      "git_blob": "1adb10581a35ef89523c519c4144f407e071c4dc",
+      "mesh_triangles": 31742,
+      "mesh_vertices": 18714
+    },
+    {
+      "path": "assets/kart/production/fleet/comet.glb",
+      "bytes": 501876,
+      "sha256": "897d9642f05fc42f689ac334a6890d34c21fede82af02dc66b184443c9889517",
+      "git_blob": "fe238629de4c6a5667d0d2cc6cfcdb7c7c67732f",
+      "mesh_triangles": 18078,
+      "mesh_vertices": 11467
+    },
+    {
+      "path": "assets/kart/production/fleet/duenenspur.glb",
+      "bytes": 618908,
+      "sha256": "fd05fecada9a222b510e93c37474c0c1fb39ac77d1bab88755e8e695a94d3777",
+      "git_blob": "f0385c352feb2f9bae04ede44ad62a82a838667c",
+      "mesh_triangles": 23550,
+      "mesh_vertices": 14096
+    },
+    {
+      "path": "assets/kart/production/fleet/gecko_velo.glb",
+      "bytes": 531972,
+      "sha256": "fb7c4e3c37b46fea2c5267785c9ca62deae33840b131b2e862ff239eeb3864cf",
+      "git_blob": "0a29a8202a55ef10306bd64856add5420d3da75c",
+      "mesh_triangles": 20556,
+      "mesh_vertices": 11942
+    },
+    {
+      "path": "assets/kart/production/fleet/glider.glb",
+      "bytes": 377236,
+      "sha256": "79e5649ba3744ce23a32b8f2bcaeee6913e6fee282080f16d8a93bb036230308",
+      "git_blob": "3d288e99ec32689efa4888f008af28d19a49ab75",
+      "mesh_triangles": 13866,
+      "mesh_vertices": 8448
+    },
+    {
+      "path": "assets/kart/production/fleet/glutstrom.glb",
+      "bytes": 533244,
+      "sha256": "bf5c7c12540af7ebb8bd64e5cf4baa46174b98d7a3a1714c8e07833bac4ac524",
+      "git_blob": "37235f7867063705a583d2e43b2205dcb7c503bd",
+      "mesh_triangles": 18828,
+      "mesh_vertices": 12306
+    },
+    {
+      "path": "assets/kart/production/fleet/hafenflitzer.glb",
+      "bytes": 530156,
+      "sha256": "dd255a3fbdbb447875d87b71fe5eec99ce143337aad0db1f11e8579db9a2f3a7",
+      "git_blob": "bbfdbb500b8e828747faebb55cb55d43b7de69e8",
+      "mesh_triangles": 20580,
+      "mesh_vertices": 11879
+    },
+    {
+      "path": "assets/kart/production/fleet/iva_aurora.glb",
+      "bytes": 426092,
+      "sha256": "8de52cfb12699e76d9ed739a12602d8b4659f9819e5f543ffe31cb7ff246ab60",
+      "git_blob": "ae35cf41a1d04676e8195fb5e57025b8d6caf5dc",
+      "mesh_triangles": 15442,
+      "mesh_vertices": 9677
+    },
+    {
+      "path": "assets/kart/production/fleet/koloss.glb",
+      "bytes": 1076224,
+      "sha256": "13550e8c904cc346068d82c39c02036bb8cdf93d4c388f4611dafff7c9f891ce",
+      "git_blob": "ffe25449d00eb13c8442729a9ef37a7258483490",
+      "mesh_triangles": 38590,
+      "mesh_vertices": 25567
+    },
+    {
+      "path": "assets/kart/production/fleet/kristallfalter.glb",
+      "bytes": 403772,
+      "sha256": "6ad7d3756a2bd252713eed78572cc9e3b25e47364212af81e9632defd5d43e25",
+      "git_blob": "523013c93fa92cea19c402b77cff06bf065c3c88",
+      "mesh_triangles": 14328,
+      "mesh_vertices": 9103
+    },
+    {
+      "path": "assets/kart/production/fleet/mondsprint.glb",
+      "bytes": 441144,
+      "sha256": "2d1b67f8c5a6b25b22ae2a3f20cbf3103114e11f0667862d3a8f7dbf081446ef",
+      "git_blob": "e49489789b7e22114774b9dddc569f722f8284d6",
+      "mesh_triangles": 16018,
+      "mesh_vertices": 9962
+    },
+    {
+      "path": "assets/kart/production/fleet/mooslaeufer.glb",
+      "bytes": 588692,
+      "sha256": "87a36a45a0e7ecff72aa2d122b8a8afdd8d05c4b8bb8546918c9cb188593392b",
+      "git_blob": "fa64269365a0eef4deaf54a466bbae8f50fa62aa",
+      "mesh_triangles": 23032,
+      "mesh_vertices": 13251
+    },
+    {
+      "path": "assets/kart/production/fleet/nala_comet.glb",
+      "bytes": 641440,
+      "sha256": "949f5d0f6eeb2464a352b6363ebb6195412229fb512f8cb61def9dbce483a36d",
+      "git_blob": "4aa3ea24b885d122c0ef32b9e616d67096e970f5",
+      "mesh_triangles": 24044,
+      "mesh_vertices": 14711
+    },
+    {
+      "path": "assets/kart/production/fleet/noa_tide.glb",
+      "bytes": 484564,
+      "sha256": "64a77775ab6398f9505034ea03d8afbf295b8c9b91fb15ae0484cbd45969b341",
+      "git_blob": "1243490cec0217e1d6113688ba8e3c38171cc294",
+      "mesh_triangles": 18680,
+      "mesh_vertices": 10812
+    },
+    {
+      "path": "assets/kart/production/fleet/phantom.glb",
+      "bytes": 460056,
+      "sha256": "f92f154b9c78ac6d175c6e7fd97049244e1fc609bb28565212af05683efa7f17",
+      "git_blob": "b999e0ccdefe23cde02eb8dbaaad473dff70b13b",
+      "mesh_triangles": 16900,
+      "mesh_vertices": 10383
+    },
+    {
+      "path": "assets/kart/production/fleet/schneewacht.glb",
+      "bytes": 658676,
+      "sha256": "4f218d8b26a1b2d64c3fc201ea7d28f78c2d9eec02867edd9c2b4ce1a458bab1",
+      "git_blob": "ea7c68d4b61569df18fc26ae864b60f3c3ee4409",
+      "mesh_triangles": 24272,
+      "mesh_vertices": 15203
+    },
+    {
+      "path": "assets/kart/production/fleet/stella.glb",
+      "bytes": 514404,
+      "sha256": "aff95ce948a095bfcf587bcdcb15e677c93d23f75638b5f35290fa96705e4daa",
+      "git_blob": "6e2c1463c943c01aa82d1162093b1c4c6f7c99de",
+      "mesh_triangles": 19974,
+      "mesh_vertices": 11504
+    },
+    {
+      "path": "assets/kart/production/fleet/terra.glb",
+      "bytes": 753112,
+      "sha256": "94cf325347427d33ed07b51c2f6442dcb0764c58703f286148e8c9112b128c10",
+      "git_blob": "8fc85d3c806e8fcea03d7e387edc53000b5d5c29",
+      "mesh_triangles": 28888,
+      "mesh_vertices": 17291
+    },
+    {
+      "path": "assets/kart/production/fleet/turbo.glb",
+      "bytes": 553744,
+      "sha256": "87580a13cc85ed5320570561388f1cbdec8919fbe21f905eab66a0cddd0c4103",
+      "git_blob": "2e5a4614e1db9c071d0ea2f68c0402aab39b3b1a",
+      "mesh_triangles": 21208,
+      "mesh_vertices": 12510
+    },
+    {
+      "path": "assets/kart/production/fleet/werkmeister.glb",
+      "bytes": 686100,
+      "sha256": "54ff5341829bde746ed0a257f8c3a47753ec675621f06207d9fb131b05051c59",
+      "git_blob": "5abcb2851dd86319f41b7c7bd07ad5095e3cb3c2",
+      "mesh_triangles": 25816,
+      "mesh_vertices": 15771
+    },
+    {
+      "path": "assets/kart/production/fleet/wolkenkurier.glb",
+      "bytes": 473972,
+      "sha256": "b62ffd4eecc59988b8d0eef1cbe0dbcb7770fd0e72efe1a7b11f650e7f1cbeac",
+      "git_blob": "9da9bc87c5558d34b9f309dd4d49e3766589219f",
+      "mesh_triangles": 17298,
+      "mesh_vertices": 10740
+    },
+    {
+      "path": "assets/kart/production/fleet/zuri_volt.glb",
+      "bytes": 589932,
+      "sha256": "2a9c3861ee3ae14941cb68c8ba214c03272b89a181fe3e468284d8b3891e5f74",
+      "git_blob": "67f2ef657526573cef0299588d134f693ac926ab",
+      "mesh_triangles": 20094,
+      "mesh_vertices": 13847
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_comet.glb",
+      "bytes": 2072640,
+      "sha256": "cd938b0680b0532906e3b99517c29cc61a69ba919a4d061253ffa79ce3d4c213",
+      "git_blob": "e15e2fec58aeca13013ebd9472c70b03659035a0",
+      "mesh_triangles": 58880,
+      "mesh_vertices": 52451
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_comet_lod1.glb",
+      "bytes": 1016808,
+      "sha256": "01a8ef9dc0d12a257df2a18ce0d6933cf6b372139112dc0e56368b95995e095b",
+      "git_blob": "4709e65019fee88ed68ee17605954feed18fdb60",
+      "mesh_triangles": 24118,
+      "mesh_vertices": 25874
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_comet_lod2.glb",
+      "bytes": 740716,
+      "sha256": "43f08e3c3330d5b92645d446aa959b36ee9b964eddcce5c3effe155671b8803a",
+      "git_blob": "c3dab84fab775182305d4bd82a3d444aac0b457a",
+      "mesh_triangles": 15876,
+      "mesh_vertices": 18791
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_glider.glb",
+      "bytes": 2101384,
+      "sha256": "fdaee62eae925122595e506d2d8ff119bb1fe01106955781222a63e043634fd6",
+      "git_blob": "6c40afbe62e40b8abd076dc3588c3411fb81f29d",
+      "mesh_triangles": 59596,
+      "mesh_vertices": 53170
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_glider_lod1.glb",
+      "bytes": 1033044,
+      "sha256": "586ceb3baf05a4a0e360d2a2d3fed857426df8dd2bb61d78d65209b8700aa268",
+      "git_blob": "a179c4b8c57fd02b45097da4cc88924056179d6f",
+      "mesh_triangles": 24412,
+      "mesh_vertices": 26321
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_glider_lod2.glb",
+      "bytes": 750780,
+      "sha256": "98e015b1c54e09f11eb5128fd241d7ac808d14360d4bfcc194099fca25879d9f",
+      "git_blob": "9937997ba42efffce95a28ba8eb72d6c09fe6186",
+      "mesh_triangles": 16067,
+      "mesh_vertices": 19054
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_turbo.glb",
+      "bytes": 2094320,
+      "sha256": "8460482a2da24f96d26844c952f90406a15e856b366ea010eed30805b888ca07",
+      "git_blob": "1c00cbb12303548848a8a5168e33c1aab0694508",
+      "mesh_triangles": 59596,
+      "mesh_vertices": 53021
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_turbo_lod1.glb",
+      "bytes": 1026304,
+      "sha256": "b48914572d12393feff94a5f953663bd79f7f74b0305a01e6ad17fcc2df63625",
+      "git_blob": "64b931b5a9249e435b966c7a1d8c16487a62a205",
+      "mesh_triangles": 24412,
+      "mesh_vertices": 26098
+    },
+    {
+      "path": "assets/kart/production/karts/aurora_turbo_lod2.glb",
+      "bytes": 745828,
+      "sha256": "ceace31bbb285d63b2b919f9cc1a7b1911fa5d4ca58c8aac85fc6a2eb4bfba3b",
+      "git_blob": "3a3021f50ac09d354e28be35d22c968dd6ad2fe7",
+      "mesh_triangles": 16067,
+      "mesh_vertices": 18924
+    },
+    {
+      "path": "assets/kart/production/meshy/blitz.glb",
+      "bytes": 3771340,
+      "sha256": "90bb0b38c788c32b5ec7169df12a08d898eb09c09dd8a0cb5bfe7165a025860f",
+      "git_blob": "1c3cf662a7f6e151315f94d810918386271abaee",
+      "mesh_triangles": 18961,
+      "mesh_vertices": 15894
+    },
+    {
+      "path": "assets/kart/production/meshy/boru_rally.glb",
+      "bytes": 4128408,
+      "sha256": "f5bffd23d3a95dbe002fccca5c1f0a591f2efb28d0957e48201661273a0bb107",
+      "git_blob": "f76de1f3a5041f9249d3181920c0fcccb2586d20",
+      "mesh_triangles": 18964,
+      "mesh_vertices": 17216
+    },
+    {
+      "path": "assets/kart/production/meshy/comet.glb",
+      "bytes": 4038768,
+      "sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+      "git_blob": "f82dc389b0d3f6498e0b5331b8e26c45c4b1fc60",
+      "mesh_triangles": 19053,
+      "mesh_vertices": 15858
+    },
+    {
+      "path": "assets/kart/production/meshy/gecko_velo.glb",
+      "bytes": 4162172,
+      "sha256": "a939ce258d2a4774f1337c5050df291e616abce5eae4521b363e8bde028fbc13",
+      "git_blob": "f79e9008bd8d06d925cc4be4e04292852df3e120",
+      "mesh_triangles": 19129,
+      "mesh_vertices": 15408
+    },
+    {
+      "path": "assets/kart/production/meshy/glider.glb",
+      "bytes": 3220640,
+      "sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+      "git_blob": "047fc3bee255496d61ced5824b3d798d384b267e",
+      "mesh_triangles": 18624,
+      "mesh_vertices": 13973
+    },
+    {
+      "path": "assets/kart/production/meshy/iva_aurora.glb",
+      "bytes": 4446488,
+      "sha256": "adf80a9760556277ce334ebe7e210926fef0cc9576eba6a8ba3b54a21c57451c",
+      "git_blob": "02c2b24e2a0d593c504f4cc5ffe14cbd447b8cba",
+      "mesh_triangles": 19015,
+      "mesh_vertices": 16015
+    },
+    {
+      "path": "assets/kart/production/meshy/koloss.glb",
+      "bytes": 4659856,
+      "sha256": "9f2a475faed1f2dbac01254508ae5f6ed6c9c373828341caa72cc79cefbdae1a",
+      "git_blob": "25d287cdeffd06e5c417a744c02b4b12de0313ca",
+      "mesh_triangles": 18899,
+      "mesh_vertices": 15508
+    },
+    {
+      "path": "assets/kart/production/meshy/nala_comet.glb",
+      "bytes": 3704176,
+      "sha256": "bf1891545681b6ae1ce368de2f4a2837fe0145f511fdf4bdcdd6c2192779f99f",
+      "git_blob": "ae90f5188cfbe81724316e7020199dc83dee6a7b",
+      "mesh_triangles": 19070,
+      "mesh_vertices": 15507
+    },
+    {
+      "path": "assets/kart/production/meshy/noa_tide.glb",
+      "bytes": 3278228,
+      "sha256": "06bb5b26551146fc82b4decb47cee26948765e4a43d2ca8004255209a1126d1d",
+      "git_blob": "24c1a015b5b278e9445cbfae31b3dd165c2209b0",
+      "mesh_triangles": 19205,
+      "mesh_vertices": 15361
+    },
+    {
+      "path": "assets/kart/production/meshy/phantom.glb",
+      "bytes": 4623304,
+      "sha256": "6b1bdb9e2d9348719ebb30a866bb8f40daeba8f2f4a89ca9f3fb73cd1b8f6a8d",
+      "git_blob": "7e5b03f7cbeee5cdc1463ce87b9e5d317c7532a4",
+      "mesh_triangles": 19123,
+      "mesh_vertices": 15498
+    },
+    {
+      "path": "assets/kart/production/meshy/stella.glb",
+      "bytes": 3541772,
+      "sha256": "ea9cd38d226a3d8394fb7156b9bf980d5d64585adf112e7dd067ed14c92d2ab0",
+      "git_blob": "c7dba330a186bcf1d02059cdf57845904c975787",
+      "mesh_triangles": 19100,
+      "mesh_vertices": 15052
+    },
+    {
+      "path": "assets/kart/production/meshy/terra.glb",
+      "bytes": 3986076,
+      "sha256": "4ba213e5cb6a57f4eb7ccfc19f35f9a5a17053c80bee6fe9aabb424064edef28",
+      "git_blob": "84fde7bdfb5f3e1ffe31c7e01d52e0eec48d51d0",
+      "mesh_triangles": 19083,
+      "mesh_vertices": 14889
+    },
+    {
+      "path": "assets/kart/production/meshy/turbo.glb",
+      "bytes": 4205864,
+      "sha256": "67ab2519fab0fdc080af68efcb269d50332bb0398a233e06fab48e2f44ce0f13",
+      "git_blob": "1bea05a7cfabef4fad4c88b109957a247a4fc2c1",
+      "mesh_triangles": 18976,
+      "mesh_vertices": 14447
+    },
+    {
+      "path": "assets/kart/production/meshy/zuri_volt.glb",
+      "bytes": 3712420,
+      "sha256": "5a26928fa92938b38a6081251331e31f8700fbd235995d2e197a69ed0b7fe2c6",
+      "git_blob": "62c8c5ca2bf9bbe4e358e8cf18cfbd39ff64c92c",
+      "mesh_triangles": 17786,
+      "mesh_vertices": 15309
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/blitz_lod0.res",
+      "bytes": 44445,
+      "sha256": "3cd2443a96ceef0cec5ef61b52cf7de17554702e5008aa9b37bf343f83c3edb5",
+      "git_blob": "c5f644aaca8f4251972a5a29685494475b1176dd"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/blitz_lod1.res",
+      "bytes": 40389,
+      "sha256": "54ebe8d3db6ad3bcd4a3d76c1bb74ceac445115868134f27c6786c3c59a44ac3",
+      "git_blob": "604b79f6c80b4a6a8b8530246c0400842c4c6496"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/blitz_lod2.res",
+      "bytes": 40196,
+      "sha256": "3960fa8fd1fcea1bb62c4ba56191dea72442e9333dd06bac94f4d27514a77a88",
+      "git_blob": "092c0d490cf6b260c123c8f648bec06ef168f725"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/boru_rally_lod0.res",
+      "bytes": 62094,
+      "sha256": "0d64a1c933af51c52a2a481063ce3dc88621262fb67bdd99190d639665e30cc8",
+      "git_blob": "b6af5c00eb4e4f7a631058e6efbbd8e8c074a0df"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/boru_rally_lod1.res",
+      "bytes": 57719,
+      "sha256": "6a5ee03090b00dfcac3d3b57485385dc2486ac0d8ca9aae266f6c151121adace",
+      "git_blob": "7d5d74ff3c48d8a88147ca921ccde32064212701"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/boru_rally_lod2.res",
+      "bytes": 57306,
+      "sha256": "8c7b17e83d351cecb573b844c5817244720441e39241cfdcce078393727be55a",
+      "git_blob": "c6540a8dd339f0dc482aceaa64ce7259c90229ac"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/comet_lod0.res",
+      "bytes": 50963,
+      "sha256": "3748ed2b1df8ab0769ce50bd18521af90466725a162cb338814e15b8f2ac439b",
+      "git_blob": "50ccede0a2a12e2d31a8f446f8875f49c63f65ec"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/comet_lod1.res",
+      "bytes": 48019,
+      "sha256": "bd4ba97c1893e503693e61680f224a8c780ecf9cf1c1635a40b774a625a4da96",
+      "git_blob": "1744e8230313a4b96f0bdb4f3e3ad95087efabe1"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/comet_lod2.res",
+      "bytes": 44081,
+      "sha256": "0b7b438cdc16d86766646111d6796944d3ba1e2027ee228579f255f434a74e79",
+      "git_blob": "d3fe59409c0f00880cf5001f734e4bf3413f637d"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/gecko_velo_lod0.res",
+      "bytes": 18412,
+      "sha256": "9101aef517aa885c1057db5cae6fa3c19433361c6e746216a50a0d1c2aa7e5ca",
+      "git_blob": "f31aadd38650b751712b738e02ae0255d2345bfc"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/gecko_velo_lod1.res",
+      "bytes": 43539,
+      "sha256": "414d030c63b7a24db1ff8e5cb910979b445a22f9313504170e9e70437ea58bd2",
+      "git_blob": "330a084fbdcea76b91a9437fad23aef5f680f737"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/gecko_velo_lod2.res",
+      "bytes": 43182,
+      "sha256": "39dd054be1eece2fcec9ec5fa112f52ee7f2a9bfaf87e306701655538183e7e5",
+      "git_blob": "d3d3a2903eda92302c1c1389c874d9be9b3bddc9"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/glider_lod0.res",
+      "bytes": 40658,
+      "sha256": "bda38f98133f548cebfd6cb5c2cdb8309a1b2065b746f5a0b120a2fb3d9bbcf8",
+      "git_blob": "51e81ab1cb4e2c6ba1d89845045897d4912ef0b7"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/glider_lod1.res",
+      "bytes": 36666,
+      "sha256": "23ccb5741ad9d974107e6087d00c6c9125977bee93fcab01571cd4fe079649fb",
+      "git_blob": "77a7168b78749542fcff3a5adc8202baf5e9e689"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/glider_lod2.res",
+      "bytes": 32564,
+      "sha256": "3ee09abaa529a985d40fab93870bdc95a789832fdd7b67c98c9d763acfe7ae89",
+      "git_blob": "0f198e6c8a38c57c388e1d454934427ba9bb4f28"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/iva_aurora_lod0.res",
+      "bytes": 45254,
+      "sha256": "988d52bf1f02bc8007867c2e031dbbdcc8248684733a2bd49010ec03a8fae216",
+      "git_blob": "3c39dca8f503ef6c6c329e70847f46978e54e848"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/iva_aurora_lod1.res",
+      "bytes": 40919,
+      "sha256": "59f2ac6dcd015cc41f150f02791b9977e8b4f54dbaa9aaf1ee745386e54ccd75",
+      "git_blob": "cc24dd45a51f0cbec6df0d484199d6f26a26fc84"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/iva_aurora_lod2.res",
+      "bytes": 40717,
+      "sha256": "e95aefbf52a4cb0aae33ac7fa37d57a4690745f6bf1884d4c411fcc54443e7a5",
+      "git_blob": "65532c2d81e3bd008ef3daf09ce98eeb516eb432"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/koloss_lod0.res",
+      "bytes": 56004,
+      "sha256": "17dddbe4698c03825ab16057853d6f0ce1d9fe00f4df7a90bf95025e9694ba16",
+      "git_blob": "d5d032b8ddba089eca43d7fb1312e0efe6d236cb"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/koloss_lod1.res",
+      "bytes": 52306,
+      "sha256": "d88750443917a83f02f3cc78bc3fdd4f73c219b34f6a79e326508648589d990f",
+      "git_blob": "6f715148270bf0b6aef71778918f7fb1ba794170"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/koloss_lod2.res",
+      "bytes": 50424,
+      "sha256": "0ca677cd86a23f64219b22eefbb3d28efa780fe3e78a56f8b199d5a16fbe426b",
+      "git_blob": "c03e011c8a81c6ae2a937aaa1a92b27d20d9d829"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/nala_comet_lod0.res",
+      "bytes": 56808,
+      "sha256": "603afa2cede35d629b0cf5951819404120b0e87cbdc5b65725c3c1bd39574d9c",
+      "git_blob": "a9f8cf39f740c54dc14fc5ad0c39a2574d6be09a"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/nala_comet_lod1.res",
+      "bytes": 53138,
+      "sha256": "74887e1aa527355871efbf2abbe04b3cb2f47f0b026d0bc43fa735b5594d28de",
+      "git_blob": "8c1b4a81d06d9e01de05846f29c46c97cb1b083d"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/nala_comet_lod2.res",
+      "bytes": 52189,
+      "sha256": "2b21923e9fa2570dbb43fe51bcfe018eaab95e51b310141ac61e076b54119ed3",
+      "git_blob": "627039a582615d62f236c9bc01a8c25e90a63e1c"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/noa_tide_lod0.res",
+      "bytes": 47946,
+      "sha256": "9f5716b7658d78f9586aad5cc9421f08d5931804da21c259be747f57d2dab5f2",
+      "git_blob": "a47aa3b8b63af3e47d945e8e7c0355d32d21f6db"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/noa_tide_lod1.res",
+      "bytes": 46090,
+      "sha256": "c5774324bc84c08e31971d1cda7653de1008053350e570188f2e407e73451fe7",
+      "git_blob": "45cf4d7f474dcc1ced8ffa8be5081a48e5369b27"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/noa_tide_lod2.res",
+      "bytes": 44710,
+      "sha256": "386bc9178f63ca870f137714dae7b9d3e7af5f54a67169a54833c2b9c1e0ec50",
+      "git_blob": "9bd9fe79f59acf019dbebdcdcfaa5cc430d6afbc"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/phantom_lod0.res",
+      "bytes": 94286,
+      "sha256": "d9cd39fea8c95fc2fb59864be0dd6c16abc1ed1a80589c1b1b1f2c6ec74c0180",
+      "git_blob": "4ef8db9e1fe7cccc2679c6956cb7d1c7d20d04e6"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/phantom_lod1.res",
+      "bytes": 86387,
+      "sha256": "22ed610eedb6c1e1e9dbd49dfdfead80edffb30a1602f81840abcf4b142350e9",
+      "git_blob": "fba0286da3b872f5d5aebf499033ec8d96f93efd"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/phantom_lod2.res",
+      "bytes": 80215,
+      "sha256": "c331ae5c13f674708869ffdfe1bf96ba5d208621449395b8035af79e82cd8229",
+      "git_blob": "7853779e781b12d68bfed0bffd319698b37acc08"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/stella_lod0.res",
+      "bytes": 51924,
+      "sha256": "8c3000cdc107aadc28d2717586c04815c5f5c3d45eb92307d25ec7d748dd8ac5",
+      "git_blob": "80977e858d1e0e345fb04dc2cd91607ba2a7bb08"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/stella_lod1.res",
+      "bytes": 48624,
+      "sha256": "24d2b29c17c91e2371f88a92fd9eba2bac2289ab85b957c200aa84f8dd6a1b1e",
+      "git_blob": "860b07a3de9548b640f04d7f069b4bc29dbd1b83"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/stella_lod2.res",
+      "bytes": 43637,
+      "sha256": "6924229cda62f0d8c4567b7ec0d0c7389079ff73066a1f524a02c1d6fe41f738",
+      "git_blob": "a117ae33d6aef35057b3b5486c90cdcdf4463e16"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/terra_lod0.res",
+      "bytes": 21530,
+      "sha256": "f3c4085e0d1b0630a7529b7b6c4d3e04d3af0e8726f217d80d1476c97a403cec",
+      "git_blob": "d355536911c6750decf3e7fc646835dbdb986183"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/terra_lod1.res",
+      "bytes": 47366,
+      "sha256": "37170b75497a7cf21d5315fd7a167c6a4497f340c167c561fb53c5e9ba79fbae",
+      "git_blob": "2650548adec8d1bdf9a21faee8c0c7c32897cf8d"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/terra_lod2.res",
+      "bytes": 46420,
+      "sha256": "c8e7fff5c57c582e589d845de12f3925f7cb3650cb9e2ba4721a8ebbff790fd5",
+      "git_blob": "4b61ebaccf58d02c2cbe98524251336f893c88d5"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/turbo_lod0.res",
+      "bytes": 67675,
+      "sha256": "99bfc3e54be720851bc640f2158f097b56073ff9e40d15ca29e6e91910f92b42",
+      "git_blob": "ca9548acf4a73faa6114a575e617aa81991345c5"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/turbo_lod1.res",
+      "bytes": 59332,
+      "sha256": "252f234d0b64cf3ce88db16774e6027ee290b0bda159944cc7562c2e12a9286b",
+      "git_blob": "01b7fabf7b106055f36ea66149f664143ddffae7"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/turbo_lod2.res",
+      "bytes": 52112,
+      "sha256": "398c58df2507688a04c0a931a0f52978336ae3ac9d6fb9b6d6b9f4d437348d39",
+      "git_blob": "706be5c343b1d843be3b8fa277f7b6dd44bef7f3"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/zuri_volt_lod0.res",
+      "bytes": 47625,
+      "sha256": "6e81c7a1f5b234433cc31d6197dda575b2561027f6bce825f257b91bcbd283c5",
+      "git_blob": "562ee29702b9b255f53e86d75da0979ec932a5fe"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/zuri_volt_lod1.res",
+      "bytes": 44199,
+      "sha256": "9769e016fc07483e7e348f44293936993ebecd55aaa7b8f70a9e58753b43f033",
+      "git_blob": "173363b31702d0630f4686544ea58ec60e838803"
+    },
+    {
+      "path": "assets/kart/production/meshy_feedback/zuri_volt_lod2.res",
+      "bytes": 43887,
+      "sha256": "51b2ed50f707e065df3b44444039919b99442e9bb34475b1f68f42a493eb0243",
+      "git_blob": "3a2971bc662e438b2e8f9b23ae3152fccc56b0d3"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/blitz_lod1.glb",
+      "bytes": 519068,
+      "sha256": "5495bfde99043c20635794c057f89029693ff626b97b8519a528b67cf52d73e4",
+      "git_blob": "99bf2b32ae5bd6f8a1307bfd639371b153478d3f",
+      "mesh_triangles": 10789,
+      "mesh_vertices": 14163
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/blitz_lod2.glb",
+      "bytes": 511160,
+      "sha256": "134a67786b4419b990b883ec0bc1a66009b67821e0f987679b7a60f1724149a3",
+      "git_blob": "4ed7f49f903165a5404ff5dee9186b130c4346e8",
+      "mesh_triangles": 10559,
+      "mesh_vertices": 13959
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/boru_rally_lod1.glb",
+      "bytes": 578956,
+      "sha256": "30da9d4495907e7d864772be48bf29f1b70aaf51f7eef9939ab67294bb623b6b",
+      "git_blob": "1fc4bd6151e1582b8da9b5453168cb0c50886e74",
+      "mesh_triangles": 12334,
+      "mesh_vertices": 15745
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/boru_rally_lod2.glb",
+      "bytes": 569948,
+      "sha256": "d6e1908fdc59fb25221ed9636b6cdcb4e39c01ef9716a22f20dbcb1bb61192e7",
+      "git_blob": "0f3e4ea1bbb7cdbdb9fef45220ac8a55586ce09b",
+      "mesh_triangles": 12038,
+      "mesh_vertices": 15519
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/comet_lod1.glb",
+      "bytes": 567744,
+      "sha256": "f175c380107b2475eba44c680eed4d178e8ce1571c73b99fe8a84091b42bed2d",
+      "git_blob": "dda7f71c51995017ffb94d380ca3d8a3e5c7c261",
+      "mesh_triangles": 13579,
+      "mesh_vertices": 15161
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/comet_lod2.glb",
+      "bytes": 492040,
+      "sha256": "62521fdff48c01488ed47c6179f3b8845a9fe61bb19be76732ee00f90468f6c2",
+      "git_blob": "0d5a1b08be29253f5e636cd8447057da3cf4b0b5",
+      "mesh_triangles": 10775,
+      "mesh_vertices": 13321
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/gecko_velo_lod1.glb",
+      "bytes": 512760,
+      "sha256": "e718e581075b5db218c35426ce4ffb5907839f582f4fd6dc10b7fdac9142c265",
+      "git_blob": "046b0c301e643391f77dc704f72934ec633f831e",
+      "mesh_triangles": 11423,
+      "mesh_vertices": 13847
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/gecko_velo_lod2.glb",
+      "bytes": 502684,
+      "sha256": "b6a8b152a7907ce603d8e820d9897d544f2755303919df4cd4a77c80ea99ac10",
+      "git_blob": "acf640cfc40540b4f16abae4e633f7c93ca8b905",
+      "mesh_triangles": 11093,
+      "mesh_vertices": 13594
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/glider_lod1.glb",
+      "bytes": 474512,
+      "sha256": "052fb769c66d709c2c1ecc6aa8a429ac919fb54471dd7df35b6b332dbbef78d5",
+      "git_blob": "83b7555058296587751938b08581f0b6636c0505",
+      "mesh_triangles": 11790,
+      "mesh_vertices": 12583
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/glider_lod2.glb",
+      "bytes": 391340,
+      "sha256": "ef6bf0d5c79ad6f14b1248e7bb5ee6900002fddf41b519afbf8bca1b5f29d77f",
+      "git_blob": "814d37fde98b39917ec74e5d549ca00979323bc7",
+      "mesh_triangles": 8814,
+      "mesh_vertices": 10542
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/iva_aurora_lod1.glb",
+      "bytes": 525324,
+      "sha256": "eb6c90b52f8c9543de6958925ed97faf4950894f31107973f75d6f803b05ca0f",
+      "git_blob": "eeb87d5396d90bd76e0b00bdc295842bfb5606df",
+      "mesh_triangles": 11229,
+      "mesh_vertices": 14276
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/iva_aurora_lod2.glb",
+      "bytes": 518412,
+      "sha256": "d8a77c530d3812c548a02a4eab689a73ab77d5111621b4c19d2e493cbe1a274c",
+      "git_blob": "388421d9178f4d54513a77b588f859a497b91866",
+      "mesh_triangles": 10973,
+      "mesh_vertices": 14108
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/koloss_lod1.glb",
+      "bytes": 517780,
+      "sha256": "152a9d5ffb00d535d96ff0fd34a86e1863775ccd7d7b0111b17e4ece25e15da9",
+      "git_blob": "85eec28b1e60d94f10aad66e1debff764e060b1b",
+      "mesh_triangles": 12447,
+      "mesh_vertices": 13812
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/koloss_lod2.glb",
+      "bytes": 505400,
+      "sha256": "54baf9ad16594947febe776be3814a68a057bc06adda62134cd7cb4d58df1fbd",
+      "git_blob": "3b8997e29da8e00aaba699987e90b943fcd6bb2b",
+      "mesh_triangles": 11973,
+      "mesh_vertices": 13514
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/nala_comet_lod1.glb",
+      "bytes": 553900,
+      "sha256": "1cf6dd6b51bc41edaeb67cebb6842d01235211c6bcf9a778729fd0c6130dd735",
+      "git_blob": "087f50bdee321ce3f671a37fefb6cfab37504b06",
+      "mesh_triangles": 11944,
+      "mesh_vertices": 15035
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/nala_comet_lod2.glb",
+      "bytes": 542700,
+      "sha256": "49c9117880e8bbdb61aa452e1480484a857ef8af80e3b9896d75a7e2d560a6da",
+      "git_blob": "443d0d930cbab76671a887417698f910bad230f0",
+      "mesh_triangles": 11560,
+      "mesh_vertices": 14757
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/noa_tide_lod1.glb",
+      "bytes": 535984,
+      "sha256": "c248e59db1e1536aa72b76dfadc369db196ec3c12ce121f70e87ca9ae3ea1fa5",
+      "git_blob": "8defbeb23aafd000b781856e9bb5032e00d3ec6e",
+      "mesh_triangles": 11299,
+      "mesh_vertices": 14596
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/noa_tide_lod2.glb",
+      "bytes": 526580,
+      "sha256": "b1b7556e579ac1b2bb3819d8f7f3f1dd7b9e4efced1a1134ccc0488b35156f93",
+      "git_blob": "59fcf59225a6c5a6a32b6456492c0f2a2e30fce4",
+      "mesh_triangles": 10969,
+      "mesh_vertices": 14364
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/phantom_lod1.glb",
+      "bytes": 548504,
+      "sha256": "fa21c02df9751df1471770a8568d50b21b3a665c12461fe1c57c55fef7bf5e3d",
+      "git_blob": "5b8595e605df9d9eff304cf20430826ac2b78f14",
+      "mesh_triangles": 13087,
+      "mesh_vertices": 14652
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/phantom_lod2.glb",
+      "bytes": 475428,
+      "sha256": "e916be7a3d93e359b6452bebdcfd1413b4bcc65615035a8c1abffee3521591da",
+      "git_blob": "2d1d134879323ccb3a12883852fd2e09513c2b34",
+      "mesh_triangles": 10449,
+      "mesh_vertices": 12863
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/stella_lod1.glb",
+      "bytes": 542644,
+      "sha256": "5e205a79dd64363cd0824ce80d1ae537d1cd54672fbda1e9b5be88cc7ddab5dc",
+      "git_blob": "d2cb08d9d8938f6889ee851c637a7dc3551e8800",
+      "mesh_triangles": 12916,
+      "mesh_vertices": 14501
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/stella_lod2.glb",
+      "bytes": 452264,
+      "sha256": "da49c49ebd116cbfaf94a5617e7c9d5169892dc6eab5195bbb484fd806709334",
+      "git_blob": "4f7186fbf79674343201f724d722cc04a76c2d2f",
+      "mesh_triangles": 9736,
+      "mesh_vertices": 12273
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/terra_lod1.glb",
+      "bytes": 511144,
+      "sha256": "342784b8b886b024e97dfe06e414463bd7f2f74ac52b0916afc1cfb0222e6315",
+      "git_blob": "cb01812ca2cd641ea6e7ab7052a4bbbaeb9bf256",
+      "mesh_triangles": 11229,
+      "mesh_vertices": 13833
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/terra_lod2.glb",
+      "bytes": 498656,
+      "sha256": "2013cee442d8f6e0477c71566b92c9e216cfe09faf598459571e7cc7779dabe2",
+      "git_blob": "d8c8f343c29f6aa7587e053811995d20b10e93eb",
+      "mesh_triangles": 10849,
+      "mesh_vertices": 13514
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/turbo_lod1.glb",
+      "bytes": 467688,
+      "sha256": "792e169fe6d4835f159ad1674b929064571b541ed04924ed03847f7d3a468c6e",
+      "git_blob": "21084e7c915b10e0aa5c5bba32332576b410704b",
+      "mesh_triangles": 11592,
+      "mesh_vertices": 12407
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/turbo_lod2.glb",
+      "bytes": 399676,
+      "sha256": "3b9d51ab2eb0e9213221a375019a0be14c0efb0e0a86eba574fe3f180b4af79b",
+      "git_blob": "5dee517ecc7bb16ea9ce168762b85558fff7b782",
+      "mesh_triangles": 9094,
+      "mesh_vertices": 10750
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/zuri_volt_lod1.glb",
+      "bytes": 541796,
+      "sha256": "11628d461229eec4ec6e98ac40b10c1b13d452c4b9958f3fdf2f9ffe2901ff6d",
+      "git_blob": "5dc8e39d3cfd8fa65bb96877343b4ac56eb4045b",
+      "mesh_triangles": 11202,
+      "mesh_vertices": 14796
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/zuri_volt_lod2.glb",
+      "bytes": 533032,
+      "sha256": "e34003441e35e4353ecd7af24f4810d6e89d4925deb6fe6302ca6bca00154bab",
+      "git_blob": "32d894414d3e35b6df92127b13bf5f3d1a0371d1",
+      "mesh_triangles": 10920,
+      "mesh_vertices": 14575
+    }
+  ],
+  "elapsed_seconds": 0.3899122990005708,
+  "python_peak_rss_kib": 30672
+}

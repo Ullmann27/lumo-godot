@@ -1,0 +1,9 @@
+{
+  "path": "/workspace/scratch/a419059a55eb/fleet-geometry-20261130/kupferpfeil-9616.glb",
+  "bytes": 665324,
+  "sha256": "7a2b9d0343240685a0ea6bf2fef2b88be75fff5baa7e01fd70f69af2d8a95b71",
+  "git_blob": "f1c6b5ce8841e9eb121317f02445855af5343d6b",
+  "source_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "glb_triangles": 25194,
+  "scope": "Original committed 9616 bytes; no new geometry activation or visual acceptance"
+}

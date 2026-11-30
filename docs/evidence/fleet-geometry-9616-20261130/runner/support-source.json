@@ -1,0 +1,14 @@
+[
+  {
+    "path": "support/run_monitored_apk.py",
+    "sha256": "8c09f5d1bede199ac73b246ed73f6997cc1ea598445e2800f74a586572c3844e",
+    "original_commit": "083b11b39b15cba265f6ccdad4113b974349ef5e",
+    "source_path": "tools/local_apk/run_monitored_apk.py"
+  },
+  {
+    "path": "support/output_budget.py",
+    "sha256": "7477f8f5a88fe4eda24a9ec42607879ed74b5de2e53fe6d64d3b88a8e77d4829",
+    "original_commit": "083b11b39b15cba265f6ccdad4113b974349ef5e",
+    "source_path": "tools/local_apk/output_budget.py"
+  }
+]

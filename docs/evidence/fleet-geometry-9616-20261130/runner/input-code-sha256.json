@@ -1,0 +1,92 @@
+[
+  {
+    "path": "scripts/games/kart_production_lumo_seat.gd",
+    "bytes": 21438,
+    "sha256": "0be5254fbaab1909bfd2f9a69367d883ccf10b61fed9fbce29c7e370c4712498",
+    "kind": "unchanged_production_or_probe_source"
+  },
+  {
+    "path": "scripts/games/kart_lumo_tail_motion.gd",
+    "bytes": 2409,
+    "sha256": "938bfc10b4fb6a2a9bf8e563d2781b010cd362ff7bf65f6b1a5f023557ca2d61",
+    "kind": "unchanged_production_or_probe_source"
+  },
+  {
+    "path": "scripts/games/kart_vehicle.gd",
+    "bytes": 135550,
+    "sha256": "9e0e477bd4fdf99072531baa46dfd14cba2db9d5da377ca1d44309802d69cc3f",
+    "kind": "unchanged_production_or_probe_source"
+  },
+  {
+    "path": "scripts/games/kart_production_vehicle.gd",
+    "bytes": 36660,
+    "sha256": "f1b37b83c5d9b028880d65344b98505f89fd33dccf7277b676b145d330ecf61a",
+    "kind": "unchanged_production_or_probe_source"
+  },
+  {
+    "path": "scripts/characters/lumo/lumo_rigged_actor.gd",
+    "bytes": 16484,
+    "sha256": "cd135879284d8ac7fd7a23889e6f8aff719c4a4d7fe4e0d5e6fd46434e547f47",
+    "kind": "unchanged_production_or_probe_source"
+  },
+  {
+    "path": "scripts/tests/helpers/kart_driver_skin_probe.gd",
+    "bytes": 4231,
+    "sha256": "eb4f7b000e98e22c7cc5acb8ae38847afeddeac9fd250d5f2e56b673bba80a75",
+    "kind": "unchanged_production_or_probe_source"
+  },
+  {
+    "path": "scripts/tests/helpers/kart_visible_mesh_probe.gd",
+    "bytes": 3897,
+    "sha256": "48d1ac5b9a33beb6254f893912dab971497621666204ec13700f182de219307b",
+    "kind": "unchanged_production_or_probe_source"
+  },
+  {
+    "path": "scripts/tests/kart_tail_fleet_capture.gd",
+    "bytes": 13752,
+    "sha256": "c03f35f8c3b9da7abfa906e5bffb9766293bf57f8555b2b17d3d508b05fa5421",
+    "kind": "unchanged_production_or_probe_source"
+  },
+  {
+    "variant": "9616",
+    "path": "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+    "bytes": 14684,
+    "sha256": "e7ee9141f00e7db3e90c2af79b8c3841ac63127e927046fdc4de00a21f9d0e1a"
+  },
+  {
+    "variant": "028",
+    "path": "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+    "bytes": 15785,
+    "sha256": "a89b7709689d9589554880863c6750c867a0d64e3261a0ae1908b716b5aacff5"
+  },
+  {
+    "path": "tools/run_godot_probe.py",
+    "bytes": 3059,
+    "sha256": "666f0adc5e987fd63d7a7928e39d6d4788a59d2d2a6f306ad6517a554a23fa34",
+    "kind": "unchanged_original_tool"
+  },
+  {
+    "path": "tools/lumo_kart_art/review/verify_tail_fleet.py",
+    "bytes": 15470,
+    "sha256": "2c2db7e02479581a8c5c9514d9c07ed1d02a55deb276392687b6da2e895fe72c",
+    "kind": "unchanged_original_tool"
+  },
+  {
+    "path": "tools/lumo_kart_art/review/test_tail_fleet_geometry.py",
+    "bytes": 5030,
+    "sha256": "f4015692bb8571f76298a457efdb525e34289af835ef0640136f893f18e4eec3",
+    "kind": "unchanged_original_tool"
+  },
+  {
+    "path": "tools/lumo_kart_art/review/test_gltf_geometry_writer.py",
+    "bytes": 5603,
+    "sha256": "99326ae464e62826e1f0ce0a24f587c5efe65915550829fb401383237df394ed",
+    "kind": "unchanged_original_tool"
+  },
+  {
+    "path": "tools/lumo_kart_art/review/gltf_mesh_geometry.py",
+    "bytes": 8888,
+    "sha256": "e5f65104f0d1c3df5c23b9a675319c565f58765fe22ac78d1be8310001d6c5c2",
+    "kind": "unchanged_original_tool"
+  }
+]
