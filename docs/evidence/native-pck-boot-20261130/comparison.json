@@ -1,0 +1,65 @@
+{
+  "schema": "game.native-pck-boot-comparison/v1",
+  "source_commit": "163efaf251ae962275ad9fa40e7419edb17793fd",
+  "source_tree": "44168013a7483932efbd7bb1ca9c9a1ffbf30adc",
+  "engine_version": "4.6.3.stable.official.7d41c59c4",
+  "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "pck_sha256": "9a25df7d0f2520e98a3d30048fe0800aa7fa5789f254631d6a8a577a86b8f678",
+  "pck_bytes": 479059752,
+  "export_exit_code": 0,
+  "forced_exit_boots": {
+    "passed": false,
+    "observed_route": "games",
+    "resource_errors": 4,
+    "retired_controller_marker_missing": true
+  },
+  "controlled_boot": {
+    "exit_code": 0,
+    "checks": 28,
+    "failure_count": 0,
+    "native_errors": 0,
+    "leak_messages": 0,
+    "boot_elapsed_ms": 718,
+    "shutdown_elapsed_ms": 132,
+    "shutdown_frames": 8,
+    "tracked_playbacks": 2,
+    "tracked_streams": 3
+  },
+  "probe_sha256": "b4b7adbd3335558e3c0a419fa9ef33b910d32ac2ac12818932722f6baf524ddc",
+  "files": {
+    "controlled-boot-runtime.json": {
+      "sha256": "c5ef5d9521195eaac6f7ff8ab77defef6ff9f106650df1b807b0ada4b6667da8",
+      "bytes": 3191
+    },
+    "controlled-boot.log": {
+      "sha256": "0125dae8f0d3a604890f6d1da8d6a657e8f807c99609c475b2d95ced642db122",
+      "bytes": 624
+    },
+    "forced-360-boot.log": {
+      "sha256": "1a272a863bb336245fe55b6ae462bf2cb9921a23413ba6bb21c72a86f3e474e3",
+      "bytes": 781
+    },
+    "forced-600-paced-boot.log": {
+      "sha256": "83c6e235d94047716f556ef4e70f757012c274d96ca36807a8b4dce4a781c15c",
+      "bytes": 12916
+    }
+  },
+  "validation": {
+    "producer_contract_tests": {
+      "command": "python3 -m unittest ci.dual_native.test_contract -v",
+      "tests": 17,
+      "passed": true
+    },
+    "python_compile": true,
+    "diff_check": true
+  },
+  "release_accepted": false,
+  "scope": "One local controlled PCK boot and a narrowly reproduced CI-harness correction; no complete provider or Android acceptance.",
+  "first_provider_run": {
+    "provider": "github",
+    "run_id": "46372950384",
+    "status": "failure",
+    "product_checks_executed": false
+  },
+  "second_provider_started": false
+}

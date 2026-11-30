@@ -1,5 +1,6 @@
 """Real Git, process and original-archive failure tests for the native producer."""
 from __future__ import annotations
+import copy
 import hashlib
 import json
 import os
@@ -140,6 +141,64 @@ class NativeProducerTests(unittest.TestCase):
         gl=yaml.safe_load((root/'.gitlab/ci/dual-native.yml').read_text())
         self.assertEqual(jobs,set(gl['native:full']['parallel']['matrix'][0]['NATIVE_JOB']))
         self.assertIn('reference-driver-all',jobs);self.assertIn('lumo-nextgen-fleet-review',jobs)
+
+    def observed_pack_boot(self):
+        evidence = Path(__file__).resolve().parents[2] / 'docs/evidence/native-pck-boot-20261130'
+        return json.loads((evidence/'controlled-boot-runtime.json').read_text()), evidence
+
+    def test_real_observed_pack_boot_is_accepted_without_retired_controller_marker(self):
+        report, evidence = self.observed_pack_boot()
+        aggregate.validate_boot_report(report)
+        log = (evidence/'controlled-boot.log').read_text()
+        self.assertNotIn('[Lumo] character_ready', log)
+        aggregate.validate_boot_log(log)
+
+    def test_pack_boot_rejects_failed_empty_duplicate_and_wrong_route_evidence(self):
+        original, _ = self.observed_pack_boot()
+        mutations = [
+            lambda r: r.update(status='failed'),
+            lambda r: r.update(failure_count=1),
+            lambda r: r.update(failure_count=False),
+            lambda r: r.update(checks=[]),
+            lambda r: r['checks'][0].update(passed=False),
+            lambda r: r['checks'].__setitem__(0, r['checks'][1]),
+            lambda r: r['observations'].update(hub_scene='res://a_fixture.tscn'),
+            lambda r: r['observations'].update(lumo_usable=False),
+            lambda r: r['observations'].update(model_load_kind='runtime_glb_fallback'),
+        ]
+        for mutate in mutations:
+            report = copy.deepcopy(original); mutate(report)
+            with self.subTest(report=report), self.assertRaises(prepare.provenance.GateError):
+                aggregate.validate_boot_report(report)
+
+    def test_pack_boot_requires_real_audio_and_bounded_observed_release(self):
+        original, _ = self.observed_pack_boot()
+        for key, value in [('tracked_playbacks', 0), ('tracked_streams', 0), ('visible_meshes', 0),
+                           ('shutdown_frames', 0), ('shutdown_elapsed_ms', 2000), ('boot_elapsed_ms', 45000),
+                           ('retained_playbacks', ['AudioStreamPlaybackOggVorbis']),
+                           ('retained_streams', ['AudioStreamOggVorbis']), ('audio_players_before_release', [])]:
+            report = copy.deepcopy(original); report['observations'][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(prepare.provenance.GateError):
+                aggregate.validate_boot_report(report)
+        report = copy.deepcopy(original)
+        del report['observations']['retained_streams']
+        with self.assertRaises(prepare.provenance.GateError): aggregate.validate_boot_report(report)
+
+    def test_original_forced_exit_failures_remain_blocking(self):
+        _, evidence = self.observed_pack_boot()
+        for name in ['forced-360-boot.log', 'forced-600-paced-boot.log']:
+            log = (evidence/name).read_text()
+            self.assertIn('ERROR: 4 resources still in use at exit', log)
+            with self.subTest(log=name), self.assertRaises(prepare.provenance.GateError):
+                aggregate.validate_boot_log(log)
+
+    def test_success_marker_cannot_hide_a_native_error_or_leak_warning(self):
+        _, evidence = self.observed_pack_boot()
+        clean = (evidence/'controlled-boot.log').read_text()
+        for extra in ['ERROR: broken resource', 'WARNING: ObjectDB instances leaked at exit',
+                      'Leaked instance: AudioStreamPlaybackOggVorbis', 'Resource still in use: hub.ogg']:
+            with self.subTest(extra=extra), self.assertRaises(prepare.provenance.GateError):
+                aggregate.validate_boot_log(clean + '\n' + extra)
 
 
 if __name__ == '__main__':unittest.main()
