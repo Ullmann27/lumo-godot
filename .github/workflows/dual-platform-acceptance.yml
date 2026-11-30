@@ -1,0 +1,105 @@
+name: Complete native acceptance for the dual-platform policy
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['integration/**', 'review/native-acceptance-**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-acceptance-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  LUMO_SOURCE_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: python3 -m pip install 'PyYAML==6.0.3'
+      - name: Validate executable scope mapping and rejection fixtures
+        run: |
+          python3 ci/native/acceptance.py check-plan
+          python3 -m unittest discover -s ci/native -p test_acceptance.py -v
+      - id: matrix
+        run: |
+          matrix=$(python3 ci/native/acceptance.py matrix)
+          printf 'matrix=%s\n' "$matrix" >> "$GITHUB_OUTPUT"
+
+  native:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.timeout }}
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      LUMO_INSTALL_BLENDER: ${{ matrix.blender }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+      - name: Install checksum-bound engine and required tools
+        run: bash ci/native/bootstrap.sh
+      - name: Execute every original required command on a fresh detached candidate
+        run: .native-tools/python/bin/python ci/native/acceptance.py run --provider github --job '${{ matrix.job }}'
+      - name: Preserve complete original logs, images and job results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-original-${{ matrix.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: native-proof/${{ matrix.job }}/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve verified same-run receipts and the actual PCK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-receipt-${{ matrix.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: native-receipts/
+          if-no-files-found: error
+          retention-days: 30
+
+  acceptance:
+    if: always()
+    needs: [plan, native]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-receipt-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: native-receipts
+          merge-multiple: true
+      - name: Derive all twelve mandatory checks from actual execution evidence
+        if: always()
+        run: python3 ci/native/acceptance.py collect --provider github
+      - name: Preserve incomplete or blocked results without approving a release
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dual-native-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            dual-proof/
+            native-receipts/
+          if-no-files-found: error
+          retention-days: 30

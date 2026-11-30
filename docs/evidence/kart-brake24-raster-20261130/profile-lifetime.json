@@ -1,0 +1,102 @@
+{
+	"check_count": 24,
+	"checks": [
+		{
+			"name": "A wallet120",
+			"ok": true
+		},
+		{
+			"name": "A budget120",
+			"ok": true
+		},
+		{
+			"name": "B wallet0",
+			"ok": true
+		},
+		{
+			"name": "B own lifetime0",
+			"ok": true
+		},
+		{
+			"name": "B own budget0",
+			"ok": true
+		},
+		{
+			"name": "B cannot afford4",
+			"ok": true
+		},
+		{
+			"name": "B purchase refuses4",
+			"ok": true
+		},
+		{
+			"name": "B lifetime0 survives reload",
+			"ok": true
+		},
+		{
+			"name": "B budget0 survives reload",
+			"ok": true
+		},
+		{
+			"name": "A spendable wallet follows host2",
+			"ok": true
+		},
+		{
+			"name": "A lifetime120 survives spending",
+			"ok": true
+		},
+		{
+			"name": "A actual reward adds3 to wallet",
+			"ok": true
+		},
+		{
+			"name": "A actual reward adds3 to own lifetime",
+			"ok": true
+		},
+		{
+			"name": "Nonpositive rewards change nothing",
+			"ok": true
+		},
+		{
+			"name": "Keyed old host without lifetime never borrows A",
+			"ok": true
+		},
+		{
+			"name": "B own earned4",
+			"ok": true
+		},
+		{
+			"name": "A return preserves own earned123",
+			"ok": true
+		},
+		{
+			"name": "A own123 persists",
+			"ok": true
+		},
+		{
+			"name": "No-key old host keeps legacy high-water",
+			"ok": true
+		},
+		{
+			"name": "Standalone keeps legacy high-water",
+			"ok": true
+		},
+		{
+			"name": "Valid own saved integer12 restores",
+			"ok": true
+		},
+		{
+			"name": "Bool saved lifetime rejected",
+			"ok": true
+		},
+		{
+			"name": "Negative saved lifetime rejected",
+			"ok": true
+		},
+		{
+			"name": "Invalid keyed rows preserve legacy scalar77",
+			"ok": true
+		}
+	],
+	"failure_count": 0
+}

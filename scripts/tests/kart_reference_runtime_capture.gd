@@ -10,10 +10,10 @@ const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
 const CATALOG = preload("res://scripts/games/kart_catalog.gd")
 const FLEET = preload("res://scripts/games/kart_fleet.gd")
-const INPUT_DRIVER = preload("res://scripts/tests/kart_reference_input_driver.gd")
 const CATALOG_REVIEW = preload("res://scripts/tests/kart_catalog_review_plan.gd")
 const ROAD_SURFACES = preload("res://scripts/games/kart_road_surfaces.gd")
 const SECTION_TIMING = preload("res://scripts/tests/kart_section_timing.gd")
+const INPUT_DRIVER = preload("res://scripts/tests/kart_reference_input_driver.gd")
 const STEP: float = 1.0 / 60.0
 const VIDEO_FPS: int = 15
 const MAX_RACE_STEPS: int = 54000
@@ -376,6 +376,7 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 	var report: Dictionary = {"track": id, "kind": "whole_race_input_only", "finished": game.finished,
 		"kart": game.selected_kart, "driver": game.selected_driver, "difficulty": game.difficulty,
 		"race_seed": game.race_seed, "applied_setup": applied_setup.duplicate(true),
+		"pilot_source": "scripts/tests/kart_reference_input_driver.gd",
 		"pilot_decisions": input_driver.decisions.duplicate(true),
 		"vehicle_factors": game.kart_factors.duplicate(true),
 		"simulated_seconds": game.elapsed, "steps": frame, "checkpoints": game.checkpoint_index,

@@ -1,0 +1,1580 @@
+{
+	"assertions": 2479,
+	"design_count": 24,
+	"designs": [
+		{
+			"design_id": "comet",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "gecko_velo",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "boru_rally",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "glider",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				}
+			]
+		},
+		{
+			"design_id": "nala_comet",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "noa_tide",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "iva_aurora",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				}
+			]
+		},
+		{
+			"design_id": "turbo",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "zuri_volt",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "blitz",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				},
+				{
+					"actual_materials": [
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 0
+				}
+			]
+		},
+		{
+			"design_id": "terra",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "koloss",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "phantom",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "stella",
+			"family": "prepared_meshy",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "kupferpfeil",
+			"family": "authored",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "duenenspur",
+			"family": "authored",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "schneewacht",
+			"family": "authored",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "kristallfalter",
+			"family": "authored",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "hafenflitzer",
+			"family": "authored",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "glutstrom",
+			"family": "authored",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "wolkenkurier",
+			"family": "authored",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "mooslaeufer",
+			"family": "authored",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "mondsprint",
+			"family": "authored",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		},
+		{
+			"design_id": "werkmeister",
+			"family": "authored",
+			"levels": [
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 0,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 1,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": false,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				},
+				{
+					"actual_materials": [
+						"InsetCyanLens",
+						"RearBrakeLens"
+					],
+					"lod": 2,
+					"tuned": true,
+					"visible_brake_surfaces": 1,
+					"visible_neon_surfaces": 1
+				}
+			]
+		}
+	],
+	"failures": [],
+	"lod_count": 3,
+	"result": "PASS",
+	"scope": "Actual imported geometry, active visible carrier nodes, per-vehicle materials and brake states. No raster, driving, Android or FPS acceptance.",
+	"variants_per_design": [
+		"factory",
+		"custom_neon"
+	]
+}

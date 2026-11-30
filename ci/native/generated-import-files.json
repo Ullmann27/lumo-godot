@@ -1,0 +1,1769 @@
+{
+  "schema_version": 1,
+  "scope": "Exact source-blob-bound output names observed during successful fresh Godot import; every tracked mutation and unknown output remains fatal",
+  "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "observation": {
+    "provider": "local",
+    "engine_version": "4.6.3.stable.official.7d41c59c4",
+    "import_exit_code": 0,
+    "tracked_changes": [],
+    "base_fresh_import_commit": "b687e6a375e5769a02065afdb61cf32e0ee29770",
+    "base_fresh_import_tree": "8795671520dbc2f2ef1006b00b0ae25710870609",
+    "commit": "f1e60eebe68ba00c2f628fe47b5fc9db0beb6624",
+    "tree": "576d590daefa0bae8762d127dd1c0fff172a0127",
+    "followup": "Successful incremental import of one newly added native_candidate_render_smoke.gd after the clean 289-file base import; future CI still requires a new independent import",
+    "file_count": 290,
+    "source_binding_commit": "1aec24e1b8161a7c0586d816d6ba78ae38252671",
+    "source_binding_changes_after_observation": [
+      {
+        "path": "scripts/tests/kart_reference_runtime_capture.gd.uid",
+        "source_path": "scripts/tests/kart_reference_runtime_capture.gd",
+        "previous_source_blob": "4a4c9ebc1c3fc327ac64b2957d45a929e84d28d0",
+        "source_blob": "4dc9b27ffb424754a951436e38415a37d8051eba"
+      }
+    ],
+    "new_provider_fresh_import_required": true
+  },
+  "files": [
+    {
+      "path": "assets/characters/lumo_animated/lumo_studio_clips.gd.uid",
+      "kind": "script_uid",
+      "source_path": "assets/characters/lumo_animated/lumo_studio_clips.gd",
+      "source_blob": "10b38ae0590626db40b24080e8a55edcb47ecf2b"
+    },
+    {
+      "path": "assets/creative/lumo_world/meshy/lumo_house_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/creative/lumo_world/meshy/lumo_house.glb",
+      "source_blob": "33a3418ed04139d289c14b6b92eecde6eb3b78f7"
+    },
+    {
+      "path": "assets/creative/lumo_world/meshy/market_stall_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/creative/lumo_world/meshy/market_stall.glb",
+      "source_blob": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced"
+    },
+    {
+      "path": "assets/creative/puzzle/puzzle_alive.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/creative/puzzle/puzzle_alive.gdshader",
+      "source_blob": "06de356f25de7075b43b4505ae68d48cbe2d055d"
+    },
+    {
+      "path": "assets/creative/puzzle/puzzle_table.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/creative/puzzle/puzzle_table.gdshader",
+      "source_blob": "6540c9a391e86ff2cea81c4264b0884a2829eb77"
+    },
+    {
+      "path": "assets/creative/shaders/treasure_wisp.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/creative/shaders/treasure_wisp.gdshader",
+      "source_blob": "63fd420156242d2bea3a5a9d3ec04eac9da4974b"
+    },
+    {
+      "path": "assets/kart/production/garage/meshy_tool_workbench.glb.import",
+      "kind": "scene_import",
+      "source_path": "assets/kart/production/garage/meshy_tool_workbench.glb",
+      "source_blob": "df5ff0901009d96dee8f6d94e5410f3641157328"
+    },
+    {
+      "path": "assets/kart/production/garage/meshy_tool_workbench_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/garage/meshy_tool_workbench.glb",
+      "source_blob": "df5ff0901009d96dee8f6d94e5410f3641157328"
+    },
+    {
+      "path": "assets/kart/production/garage/meshy_turntable.glb.import",
+      "kind": "scene_import",
+      "source_path": "assets/kart/production/garage/meshy_turntable.glb",
+      "source_blob": "3b30a281a8aa7340831d56dbcf836d54d96054d6"
+    },
+    {
+      "path": "assets/kart/production/garage/meshy_turntable_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/garage/meshy_turntable.glb",
+      "source_blob": "3b30a281a8aa7340831d56dbcf836d54d96054d6"
+    },
+    {
+      "path": "assets/kart/production/meshy/blitz_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/blitz.glb",
+      "source_blob": "1c3cf662a7f6e151315f94d810918386271abaee"
+    },
+    {
+      "path": "assets/kart/production/meshy/boru_rally_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/boru_rally.glb",
+      "source_blob": "f76de1f3a5041f9249d3181920c0fcccb2586d20"
+    },
+    {
+      "path": "assets/kart/production/meshy/comet_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/comet.glb",
+      "source_blob": "f82dc389b0d3f6498e0b5331b8e26c45c4b1fc60"
+    },
+    {
+      "path": "assets/kart/production/meshy/gecko_velo_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/gecko_velo.glb",
+      "source_blob": "f79e9008bd8d06d925cc4be4e04292852df3e120"
+    },
+    {
+      "path": "assets/kart/production/meshy/glider_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/glider.glb",
+      "source_blob": "047fc3bee255496d61ced5824b3d798d384b267e"
+    },
+    {
+      "path": "assets/kart/production/meshy/iva_aurora_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/iva_aurora.glb",
+      "source_blob": "02c2b24e2a0d593c504f4cc5ffe14cbd447b8cba"
+    },
+    {
+      "path": "assets/kart/production/meshy/koloss_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/koloss.glb",
+      "source_blob": "25d287cdeffd06e5c417a744c02b4b12de0313ca"
+    },
+    {
+      "path": "assets/kart/production/meshy/nala_comet_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/nala_comet.glb",
+      "source_blob": "ae90f5188cfbe81724316e7020199dc83dee6a7b"
+    },
+    {
+      "path": "assets/kart/production/meshy/noa_tide_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/noa_tide.glb",
+      "source_blob": "24c1a015b5b278e9445cbfae31b3dd165c2209b0"
+    },
+    {
+      "path": "assets/kart/production/meshy/phantom_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/phantom.glb",
+      "source_blob": "7e5b03f7cbeee5cdc1463ce87b9e5d317c7532a4"
+    },
+    {
+      "path": "assets/kart/production/meshy/stella_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/stella.glb",
+      "source_blob": "c7dba330a186bcf1d02059cdf57845904c975787"
+    },
+    {
+      "path": "assets/kart/production/meshy/terra_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/terra.glb",
+      "source_blob": "84fde7bdfb5f3e1ffe31c7e01d52e0eec48d51d0"
+    },
+    {
+      "path": "assets/kart/production/meshy/turbo_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/turbo.glb",
+      "source_blob": "1bea05a7cfabef4fad4c88b109957a247a4fc2c1"
+    },
+    {
+      "path": "assets/kart/production/meshy/zuri_volt_0.png",
+      "kind": "embedded_texture",
+      "source_path": "assets/kart/production/meshy/zuri_volt.glb",
+      "source_blob": "62c8c5ca2bf9bbe4e358e8cf18cfbd39ff64c92c"
+    },
+    {
+      "path": "assets/learning/studio/studio_leaf_motion.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/learning/studio/studio_leaf_motion.gdshader",
+      "source_blob": "61df8690c84dbbd6c75453d68235c5f804a0e693"
+    },
+    {
+      "path": "assets/shaders/kart_catalog_dune.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_catalog_dune.gdshader",
+      "source_blob": "a882f87ef0130f79e4bdedb61697624fa29a49a3"
+    },
+    {
+      "path": "assets/shaders/kart_coastal_headland.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_coastal_headland.gdshader",
+      "source_blob": "4bf71b5cadb37a47ac22e93c0662a3a6498f5464"
+    },
+    {
+      "path": "assets/shaders/kart_jungle_road.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_jungle_road.gdshader",
+      "source_blob": "006022eab68ce36f0ffe417553a8f41653e9e07a"
+    },
+    {
+      "path": "assets/shaders/kart_ramp_surface.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_ramp_surface.gdshader",
+      "source_blob": "8d89ef78886c0217cb3bec2c2afea103fdfcec23"
+    },
+    {
+      "path": "assets/shaders/kart_reference_asphalt.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_reference_asphalt.gdshader",
+      "source_blob": "22f89a1a832b9cd6687ebff379e41712a473440f"
+    },
+    {
+      "path": "assets/shaders/kart_reference_bay_fire.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_reference_bay_fire.gdshader",
+      "source_blob": "a433020b07f77b6948e111286051937614a2bc69"
+    },
+    {
+      "path": "assets/shaders/kart_reference_fire.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_reference_fire.gdshader",
+      "source_blob": "50d68339afaf8c542dd41aeef49dbba82650ac68"
+    },
+    {
+      "path": "assets/shaders/kart_reference_loop.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_reference_loop.gdshader",
+      "source_blob": "cb8a80d94c6e2e3fb9aca582e3b46e2e39f0262f"
+    },
+    {
+      "path": "assets/shaders/kart_reference_stone.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_reference_stone.gdshader",
+      "source_blob": "57822e23ad00ad7f6521f0943f542d76e044043f"
+    },
+    {
+      "path": "assets/shaders/kart_reference_turf.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_reference_turf.gdshader",
+      "source_blob": "7315989821ace88fc18e9afb28affec771757302"
+    },
+    {
+      "path": "assets/shaders/kart_reference_water.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_reference_water.gdshader",
+      "source_blob": "4966eaff5432f62e70c6f91ca3899a76b550f818"
+    },
+    {
+      "path": "assets/shaders/kart_track_art.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_track_art.gdshader",
+      "source_blob": "bd0ed705be84ff849670a4b960962ae72333a6ae"
+    },
+    {
+      "path": "assets/shaders/kart_tyre_sparks.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_tyre_sparks.gdshader",
+      "source_blob": "9c0c86afa8987fce9c996e11036be0a9da306c17"
+    },
+    {
+      "path": "assets/shaders/kart_water_lane_marks.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_water_lane_marks.gdshader",
+      "source_blob": "05f464585c2cf2bd9015f39ef0dc5ff4949bd340"
+    },
+    {
+      "path": "assets/shaders/kart_water_window_streams.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_water_window_streams.gdshader",
+      "source_blob": "2981e30959c79f8e6903ae413a69f50124007ed9"
+    },
+    {
+      "path": "assets/shaders/kart_winter_ice.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/kart_winter_ice.gdshader",
+      "source_blob": "ca2099829567e0ca066c8b24274d4e714b2d2548"
+    },
+    {
+      "path": "assets/shaders/learning_wonder_petals.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/learning_wonder_petals.gdshader",
+      "source_blob": "3476215f84242a665594e9aa01b4eb35ed151932"
+    },
+    {
+      "path": "assets/shaders/lumo_dream_ambience.gdshader.uid",
+      "kind": "script_uid",
+      "source_path": "assets/shaders/lumo_dream_ambience.gdshader",
+      "source_blob": "14ff7da92f330f97a82d2579c009db8c981c2cb8"
+    },
+    {
+      "path": "scripts/app/android_safe_area.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/app/android_safe_area.gd",
+      "source_blob": "9658440b3effad06358fe7cfe62f04a95ccbe279"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_body_space_pose.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/characters/lumo/lumo_body_space_pose.gd",
+      "source_blob": "2b0c2f5b379535cbc4e54c9c1badca72c0f1bc19"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_facial_pose.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/characters/lumo/lumo_facial_pose.gd",
+      "source_blob": "91b8a8cd25f21dab84b77f178aa82d06673b54f9"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_platform_pose.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/characters/lumo/lumo_platform_pose.gd",
+      "source_blob": "ee2b8ac81fea30a9476abb5741da335442ac5a75"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_teacher_pose.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/characters/lumo/lumo_teacher_pose.gd",
+      "source_blob": "b65d03e860c5fed21ed654e16bd72b86fea2b563"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_walk_locomotion.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/characters/lumo/lumo_walk_locomotion.gd",
+      "source_blob": "0f5f8f508cf6cfb6f67c8178a25e5522580a5e85"
+    },
+    {
+      "path": "scripts/creative/lumo_world_meshy_detail.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/creative/lumo_world_meshy_detail.gd",
+      "source_blob": "beaead7bc6d87b7ee282436c17c3ad01ede1adfb"
+    },
+    {
+      "path": "scripts/creative/lumo_world_npc_brain.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/creative/lumo_world_npc_brain.gd",
+      "source_blob": "5150a14e75962a9d3b6f01c9d577388caa4647ce"
+    },
+    {
+      "path": "scripts/creative/lumo_world_npc_crowd.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/creative/lumo_world_npc_crowd.gd",
+      "source_blob": "38f909822177319f247f0875d6efcf15ee493067"
+    },
+    {
+      "path": "scripts/creative/lumo_world_sonnenhafen.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/creative/lumo_world_sonnenhafen.gd",
+      "source_blob": "b2443d59d1be348d177c16355dbb73562646aec0"
+    },
+    {
+      "path": "scripts/creative/lumo_world_sternenstadt.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/creative/lumo_world_sternenstadt.gd",
+      "source_blob": "753423fd57d3b8fdaa9d70a6d0861255e2d75807"
+    },
+    {
+      "path": "scripts/creative/lumo_world_waldheim.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/creative/lumo_world_waldheim.gd",
+      "source_blob": "4fec30622de7230ae9096c554579d697983bea65"
+    },
+    {
+      "path": "scripts/games/authoring/track_authoring_loop_preview.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/authoring/track_authoring_loop_preview.gd",
+      "source_blob": "add6e83e3d802b87e2bf53627b0ec5c4f278f281"
+    },
+    {
+      "path": "scripts/games/cards/cards_table.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/cards/cards_table.gd",
+      "source_blob": "a906e537fdbb3341318040477ca70c37b788b228"
+    },
+    {
+      "path": "scripts/games/connect_four/connect_four_table.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/connect_four/connect_four_table.gd",
+      "source_blob": "954ffb6551726f620acb6d13415de8cf19139ed9"
+    },
+    {
+      "path": "scripts/games/game_hub_magic_stage.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/game_hub_magic_stage.gd",
+      "source_blob": "8c2372ca47fcccb7b2570a3d200a9bff4017bfa9"
+    },
+    {
+      "path": "scripts/games/game_hub_routes.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/game_hub_routes.gd",
+      "source_blob": "0339bccc3b38159301a881a475ec5afdb50a76cd"
+    },
+    {
+      "path": "scripts/games/jump_expeditions.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/jump_expeditions.gd",
+      "source_blob": "94bc6d78cb09e7bc248f5c5cb0d23eabdc512bf6"
+    },
+    {
+      "path": "scripts/games/jump_touch_button.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/jump_touch_button.gd",
+      "source_blob": "ba66aaa0ad7b5f151457b467b4c1d89bd97a0e99"
+    },
+    {
+      "path": "scripts/games/kart_adventure_drama.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_adventure_drama.gd",
+      "source_blob": "a22296e32bf12715577e6774afbdff6ead53feb7"
+    },
+    {
+      "path": "scripts/games/kart_adventure_dressing.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_adventure_dressing.gd",
+      "source_blob": "4ec1635134d826ccbd97c120466c3aa321b52686"
+    },
+    {
+      "path": "scripts/games/kart_adventure_routes.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_adventure_routes.gd",
+      "source_blob": "df05f9020bc5d466271d6230645a6e7df6257ce5"
+    },
+    {
+      "path": "scripts/games/kart_adventure_tunnels.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_adventure_tunnels.gd",
+      "source_blob": "e5f80a32068cabf5f14d0d3b22899f02e1df402e"
+    },
+    {
+      "path": "scripts/games/kart_air_trick.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_air_trick.gd",
+      "source_blob": "3c33a8b0ea18cbac64a269899cde982d09c8f876"
+    },
+    {
+      "path": "scripts/games/kart_catalog_landforms.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_catalog_landforms.gd",
+      "source_blob": "114418469c050072cda1fb2e0a256611caf7f283"
+    },
+    {
+      "path": "scripts/games/kart_catalog_material_finish.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_catalog_material_finish.gd",
+      "source_blob": "113c7e9ef4898e36e3a0ef156908d222e698ed8c"
+    },
+    {
+      "path": "scripts/games/kart_catalog_quality.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_catalog_quality.gd",
+      "source_blob": "aaf64b4eae6a9b1001eaca24744235be540cc0fb"
+    },
+    {
+      "path": "scripts/games/kart_cavern_geology.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_cavern_geology.gd",
+      "source_blob": "6f45ec9c00dc22950ae6b83a6e90c87b2d5759c7"
+    },
+    {
+      "path": "scripts/games/kart_cavern_mineral_kit.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_cavern_mineral_kit.gd",
+      "source_blob": "36cdcb1b8b4d8ad244fe8f2100e0638debf7a03e"
+    },
+    {
+      "path": "scripts/games/kart_character_finish.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_character_finish.gd",
+      "source_blob": "630f3b2bff9e38175dad53bc03fdd27228a256f2"
+    },
+    {
+      "path": "scripts/games/kart_chase_follow.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_chase_follow.gd",
+      "source_blob": "4933d2e436772139778f8bda7327acea4a47f7f1"
+    },
+    {
+      "path": "scripts/games/kart_child_assist.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_child_assist.gd",
+      "source_blob": "950e34f9aed603de1beffb4ff9884e791e556825"
+    },
+    {
+      "path": "scripts/games/kart_coachwork_finish.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_coachwork_finish.gd",
+      "source_blob": "1d8ebc55111dd713f10132ea7f42e4112541b57c"
+    },
+    {
+      "path": "scripts/games/kart_crystal_resonance_world.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_crystal_resonance_world.gd",
+      "source_blob": "93c73a2d40c1e42ec25066006ba8d01d717e8622"
+    },
+    {
+      "path": "scripts/games/kart_darkride_cartoon_burst.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_darkride_cartoon_burst.gd",
+      "source_blob": "2a1f699358725332c71adfae39baac3f8b117d00"
+    },
+    {
+      "path": "scripts/games/kart_darkride_event_director.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_darkride_event_director.gd",
+      "source_blob": "9d9fe25cdb0d0cb6efdd252928f6472cc48f70b6"
+    },
+    {
+      "path": "scripts/games/kart_expansion_tracks.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_expansion_tracks.gd",
+      "source_blob": "93310e5488ae23a5e6d4d463bca5b5be2393de41"
+    },
+    {
+      "path": "scripts/games/kart_expansion_world.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_expansion_world.gd",
+      "source_blob": "8a828336e96c524398193df573f9533aed0e5e37"
+    },
+    {
+      "path": "scripts/games/kart_fur_geometry.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_fur_geometry.gd",
+      "source_blob": "eb490584250d021f88ff8652f4c4a491beec7a02"
+    },
+    {
+      "path": "scripts/games/kart_fx/kart_fx_ground_effects.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_fx/kart_fx_ground_effects.gd",
+      "source_blob": "ec8123d97a23d4d60b7174102311764f53cde3ad"
+    },
+    {
+      "path": "scripts/games/kart_garage_service_station.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_garage_service_station.gd",
+      "source_blob": "63e8c2b50ab6800115740c1ba7a196c5f83999c3"
+    },
+    {
+      "path": "scripts/games/kart_harbor_crane.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_harbor_crane.gd",
+      "source_blob": "b3c8d995b19dc89f41d1e57050b2f878c09795b9"
+    },
+    {
+      "path": "scripts/games/kart_harbor_dressing.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_harbor_dressing.gd",
+      "source_blob": "c4852d015649bd6a41d7bdee2ed81a59766e3873"
+    },
+    {
+      "path": "scripts/games/kart_harbor_lookout_towers.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_harbor_lookout_towers.gd",
+      "source_blob": "1304abaeb694d114a3c65632b2d863e30eaee88d"
+    },
+    {
+      "path": "scripts/games/kart_harbor_pavilions.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_harbor_pavilions.gd",
+      "source_blob": "19f796605dd431c5ffaf566380bf5ebaf8114a31"
+    },
+    {
+      "path": "scripts/games/kart_harbor_visual_finish.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_harbor_visual_finish.gd",
+      "source_blob": "d845846afcef0f3bae91e8fd57beb5077e574efc"
+    },
+    {
+      "path": "scripts/games/kart_home_mode_choice.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_home_mode_choice.gd",
+      "source_blob": "b84a3b00fccf8fded142ac00241558a51903558f"
+    },
+    {
+      "path": "scripts/games/kart_home_promenade.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_home_promenade.gd",
+      "source_blob": "b231f08927d2c805b53f4c4a0be5e86c8264a032"
+    },
+    {
+      "path": "scripts/games/kart_intro.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_intro.gd",
+      "source_blob": "07ed75f248b4bcb695a110f070c0b48c4e64d9da"
+    },
+    {
+      "path": "scripts/games/kart_item_symbols.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_item_symbols.gd",
+      "source_blob": "18b5bd7551c2af8fc982a455561662ebb7c1a6e6"
+    },
+    {
+      "path": "scripts/games/kart_jungle_audio.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_jungle_audio.gd",
+      "source_blob": "cc8a855f9ec993d5c7e07e87f72e0d0f81d9ffb6"
+    },
+    {
+      "path": "scripts/games/kart_jungle_course.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_jungle_course.gd",
+      "source_blob": "8d3eebbcc205c5c303fce4c234845f8c34b6fd81"
+    },
+    {
+      "path": "scripts/games/kart_jungle_environment.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_jungle_environment.gd",
+      "source_blob": "1e7c23b17bb8c08a7a466845d720e51cafea3a46"
+    },
+    {
+      "path": "scripts/games/kart_landmarks.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_landmarks.gd",
+      "source_blob": "a8f97e163e7c6f3dbf714e29d90dd96e726174a3"
+    },
+    {
+      "path": "scripts/games/kart_lasso_rules.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_lasso_rules.gd",
+      "source_blob": "aad24ad100a554f6ec397e9b77fba65726fe40eb"
+    },
+    {
+      "path": "scripts/games/kart_menu_art.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_menu_art.gd",
+      "source_blob": "3bc166896e3de8716a84af898b750f9a2bd98498"
+    },
+    {
+      "path": "scripts/games/kart_menu_choice.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_menu_choice.gd",
+      "source_blob": "c34c54347d8e13a171a342e5a3e5dd749d9c768f"
+    },
+    {
+      "path": "scripts/games/kart_meshy_material.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_meshy_material.gd",
+      "source_blob": "52ee560c3e88f6d2c1c2d4aabe0ced65b8455bfa"
+    },
+    {
+      "path": "scripts/games/kart_meshy_start_gate.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_meshy_start_gate.gd",
+      "source_blob": "ad619fd9b4cec42f039774ba463fd39b89d711f7"
+    },
+    {
+      "path": "scripts/games/kart_modular_aero_kit.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_modular_aero_kit.gd",
+      "source_blob": "59c8ddaeeb8c91e98d93d6df760e41575b205964"
+    },
+    {
+      "path": "scripts/games/kart_modular_route_props.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_modular_route_props.gd",
+      "source_blob": "f2709be5f2a6c4d51b582f68c77352c08353ca5b"
+    },
+    {
+      "path": "scripts/games/kart_mystery_prism.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_mystery_prism.gd",
+      "source_blob": "282abb5851962a15be0e9e4387cd77ad224d318d"
+    },
+    {
+      "path": "scripts/games/kart_neon_arena.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_neon_arena.gd",
+      "source_blob": "e3e81425c01a515a4d6cb7be1c1ce188678fbc11"
+    },
+    {
+      "path": "scripts/games/kart_neon_hub.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_neon_hub.gd",
+      "source_blob": "5dc335f4bfaae57c53286db18c20dad7b70244b0"
+    },
+    {
+      "path": "scripts/games/kart_neon_icons.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_neon_icons.gd",
+      "source_blob": "836a73aa8e4e27bf267cf31a1f2c2247468dc5ce"
+    },
+    {
+      "path": "scripts/games/kart_neon_layout.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_neon_layout.gd",
+      "source_blob": "75bb1b28172f9239f3ea15faf0c82f5dac14692c"
+    },
+    {
+      "path": "scripts/games/kart_neon_player_card.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_neon_player_card.gd",
+      "source_blob": "a8e6943190bfaaa47cc48758c56361f2f34f7b86"
+    },
+    {
+      "path": "scripts/games/kart_neon_season_bar.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_neon_season_bar.gd",
+      "source_blob": "38c4317ce1b5472945c287521e83903fe2f51414"
+    },
+    {
+      "path": "scripts/games/kart_neon_tile.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_neon_tile.gd",
+      "source_blob": "4fe16fc144a94b7e8c4297cfbfaee7475d7c4903"
+    },
+    {
+      "path": "scripts/games/kart_physical_loop.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_physical_loop.gd",
+      "source_blob": "7f50d21ae63ed4f5774312ce63732651d7952f29"
+    },
+    {
+      "path": "scripts/games/kart_premium_rail_kit.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_premium_rail_kit.gd",
+      "source_blob": "baa13a3c15fcf37c295cb7ce02e106d0b408fa28"
+    },
+    {
+      "path": "scripts/games/kart_production_driver.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_production_driver.gd",
+      "source_blob": "e005b862da68155e4cce7e7f6912c84087a8555d"
+    },
+    {
+      "path": "scripts/games/kart_production_lumo_seat.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_production_lumo_seat.gd",
+      "source_blob": "1537d1b868be8609ef3331737290b27e74a73e0c"
+    },
+    {
+      "path": "scripts/games/kart_production_tunnel_layout.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_production_tunnel_layout.gd",
+      "source_blob": "b20edfd703310bcd3689338b143156c41d866b10"
+    },
+    {
+      "path": "scripts/games/kart_production_tunnel_mesh.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_production_tunnel_mesh.gd",
+      "source_blob": "9d7da3200d8d2ff142727b8f1f9d4fe7edc6d641"
+    },
+    {
+      "path": "scripts/games/kart_production_tunnels.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_production_tunnels.gd",
+      "source_blob": "37867d362da08558a187f1906d0e6991a6df01cc"
+    },
+    {
+      "path": "scripts/games/kart_production_vehicle.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_production_vehicle.gd",
+      "source_blob": "d2e246e42b279c3f0e8447fdcb19309fba06d46d"
+    },
+    {
+      "path": "scripts/games/kart_record_revision.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_record_revision.gd",
+      "source_blob": "7757f3fb124ef808d12aa8992871ba0b92339f6f"
+    },
+    {
+      "path": "scripts/games/kart_reference_architecture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_reference_architecture.gd",
+      "source_blob": "4a5e33f831eba542aee04206f412ebdcebb7d406"
+    },
+    {
+      "path": "scripts/games/kart_reference_bay_visuals.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_reference_bay_visuals.gd",
+      "source_blob": "5bd5e8932e6036cb41f644afec1b877bb6df1290"
+    },
+    {
+      "path": "scripts/games/kart_reference_environment.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_reference_environment.gd",
+      "source_blob": "7f6b86bbe92ec7d42aa2cb229808125d7c86f7bd"
+    },
+    {
+      "path": "scripts/games/kart_reference_landing.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_reference_landing.gd",
+      "source_blob": "e38f07a4aea0873ce2c12b2c89391b79e62e43ce"
+    },
+    {
+      "path": "scripts/games/kart_reference_lighting.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_reference_lighting.gd",
+      "source_blob": "bda96c8f52451dc8c8e96351bcb51dfac960236f"
+    },
+    {
+      "path": "scripts/games/kart_reference_rivals.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_reference_rivals.gd",
+      "source_blob": "9d6d36be23794ebb0c9e32505300a01943597ab6"
+    },
+    {
+      "path": "scripts/games/kart_resonance_system.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_resonance_system.gd",
+      "source_blob": "4ee7b58ce3987f1e08bc1f5e80abf5405477f145"
+    },
+    {
+      "path": "scripts/games/kart_rival_character_finish.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_rival_character_finish.gd",
+      "source_blob": "415a5d06d829a90c8994e5d134322358e368b41a"
+    },
+    {
+      "path": "scripts/games/kart_rival_driving.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_rival_driving.gd",
+      "source_blob": "64221132922a160a464247c1b8a7d84c1fac29f7"
+    },
+    {
+      "path": "scripts/games/kart_rival_flight.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_rival_flight.gd",
+      "source_blob": "de3ba6fb9c2a416444e9075ed16d7a5549fcc572"
+    },
+    {
+      "path": "scripts/games/kart_rival_item_fx.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_rival_item_fx.gd",
+      "source_blob": "d35c177e99c02f987c8826a06b5ba7ff6092f57f"
+    },
+    {
+      "path": "scripts/games/kart_rival_model_contract.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_rival_model_contract.gd",
+      "source_blob": "b38ba1c6c9d5eb0c2f073948d952565aac35849b"
+    },
+    {
+      "path": "scripts/games/kart_rival_racecraft.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_rival_racecraft.gd",
+      "source_blob": "85bb1dee5c3e89a48b5e217e76489727aaf8f53d"
+    },
+    {
+      "path": "scripts/games/kart_rival_ramp_plan.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_rival_ramp_plan.gd",
+      "source_blob": "48ad14952a4c18eae40219cbfb074fe365dda3ce"
+    },
+    {
+      "path": "scripts/games/kart_rival_stunts.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_rival_stunts.gd",
+      "source_blob": "c53752d6b79cc4188d0911669b114d1f7c16dbf0"
+    },
+    {
+      "path": "scripts/games/kart_rival_visual_adapter.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_rival_visual_adapter.gd",
+      "source_blob": "ec4020ae99cb88958c29c4df9213f3ed07f874a1"
+    },
+    {
+      "path": "scripts/games/kart_roadside_lasso.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_roadside_lasso.gd",
+      "source_blob": "74b116a504a8341bb13da2d74ca6bcf9efa3b77b"
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_attraction.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_sonnenhafen_attraction.gd",
+      "source_blob": "b7767ab55d8ca3ab132e2787ab68e405d9deebad"
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_coastal_viaduct.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_sonnenhafen_coastal_viaduct.gd",
+      "source_blob": "9fcc998f322b48a976815e86ae6b99089aa68510"
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_darkride.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_sonnenhafen_darkride.gd",
+      "source_blob": "5fb3009d074c1b4202776b95b8a55dc2ec4e3502"
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_generation.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_sonnenhafen_generation.gd",
+      "source_blob": "1fd11b048a077ed54218cdb12d23db856932a52d"
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_hero_coast.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_sonnenhafen_hero_coast.gd",
+      "source_blob": "5052737817f80300d2ade10f749610db4df6e806"
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_long_bridge.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_sonnenhafen_long_bridge.gd",
+      "source_blob": "5e2eb1258621d77f57539362c401fd98e97d4d0c"
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_long_course.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_sonnenhafen_long_course.gd",
+      "source_blob": "fa1fd0d34b4bd6d430e1f35cb0e528957515a1dc"
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_shopfront.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_sonnenhafen_shopfront.gd",
+      "source_blob": "a2976fcda34ea5226ca4240ac994ff483f0fb483"
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_stunt_sequence.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_sonnenhafen_stunt_sequence.gd",
+      "source_blob": "78feacf5267100f73dbceb473563b39d916b33b7"
+    },
+    {
+      "path": "scripts/games/kart_spatial_landing.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_spatial_landing.gd",
+      "source_blob": "976b35e945d8214a0a00f4698a98b2d244e4e975"
+    },
+    {
+      "path": "scripts/games/kart_spatial_menu.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_spatial_menu.gd",
+      "source_blob": "b38fd221d7cf02738e22055b719b06aa4f867257"
+    },
+    {
+      "path": "scripts/games/kart_speed_fx.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_speed_fx.gd",
+      "source_blob": "8b8235073ef9189f10d3078a8cb2567b169b7c4d"
+    },
+    {
+      "path": "scripts/games/kart_speed_measurement.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_speed_measurement.gd",
+      "source_blob": "7e62ffae997f8493fddf4b7afc3237aad645e7e7"
+    },
+    {
+      "path": "scripts/games/kart_stage_pinch.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_stage_pinch.gd",
+      "source_blob": "30116708021f59a6af7438c589899298496bb095"
+    },
+    {
+      "path": "scripts/games/kart_star_path.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_star_path.gd",
+      "source_blob": "649df03627f94cb87e3b66bde7e12a8a576d2664"
+    },
+    {
+      "path": "scripts/games/kart_track_detail.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_track_detail.gd",
+      "source_blob": "1df7c64abf93d1ceac942344a9157ef4f21f667b"
+    },
+    {
+      "path": "scripts/games/kart_track_pass.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_track_pass.gd",
+      "source_blob": "39be8e6c8b58acd1d63f1d93196aac41b7aea88c"
+    },
+    {
+      "path": "scripts/games/kart_tyre_sparks.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_tyre_sparks.gd",
+      "source_blob": "59584fbe3743fd637f6c31e90d064fa2c5943dba"
+    },
+    {
+      "path": "scripts/games/kart_ui_theme.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_ui_theme.gd",
+      "source_blob": "e3e95240df1a2e4df7a87b6085f98cdd40433285"
+    },
+    {
+      "path": "scripts/games/kart_visual_grade.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_visual_grade.gd",
+      "source_blob": "c09d479e18075f97af3d2af28ec7e63f0356cfc6"
+    },
+    {
+      "path": "scripts/games/kart_volcano_mesh.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_volcano_mesh.gd",
+      "source_blob": "9789923a18cdaf0cde7655f029bddcae77a8ef64"
+    },
+    {
+      "path": "scripts/games/kart_water_lane_marks.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_water_lane_marks.gd",
+      "source_blob": "254ef5914189ff844d080e0d489f549e215f5d0a"
+    },
+    {
+      "path": "scripts/games/kart_water_window_streams.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_water_window_streams.gd",
+      "source_blob": "b63997170e2e4531bed566114028ffe03bade737"
+    },
+    {
+      "path": "scripts/games/kart_winter_alpine_world.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_winter_alpine_world.gd",
+      "source_blob": "1e9f8f0f2c861b1b77a004b17f8411992bd082ec"
+    },
+    {
+      "path": "scripts/games/kart_winter_cable_cars.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/kart_winter_cable_cars.gd",
+      "source_blob": "27ee04cb68caf6c2424b254fb8ec527a5b37fc63"
+    },
+    {
+      "path": "scripts/games/lumo_opponent_roster.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/lumo_opponent_roster.gd",
+      "source_blob": "d8415866e14996b390be873c57787bd083bc8888"
+    },
+    {
+      "path": "scripts/games/memory/memory_table.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/memory/memory_table.gd",
+      "source_blob": "419d0fd7c0cb6450c7e39c59059f37d1af123e7a"
+    },
+    {
+      "path": "scripts/games/memory/memory_table_look.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/memory/memory_table_look.gd",
+      "source_blob": "4fcc9869bc0f1994f6cc94ae76ed7ec01782972c"
+    },
+    {
+      "path": "scripts/games/quiz/quiz_studio.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/quiz/quiz_studio.gd",
+      "source_blob": "6a2c8d659b78d0142e9f83f9adfca14bfb772861"
+    },
+    {
+      "path": "scripts/games/track_pieces/kart_ramp_piece.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/track_pieces/kart_ramp_piece.gd",
+      "source_blob": "d1aa29e8f0bf72ef98586c459caeb1eb33b934ca"
+    },
+    {
+      "path": "scripts/games/track_pieces/kart_track_pieces.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/track_pieces/kart_track_pieces.gd",
+      "source_blob": "4d119af7637c6b1c4eb1f6ec8fed8b6673f7a507"
+    },
+    {
+      "path": "scripts/games/track_themes/nature_track_details.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/track_themes/nature_track_details.gd",
+      "source_blob": "f1c343c4edbc01e8de25208f8c1a145b78626a82"
+    },
+    {
+      "path": "scripts/games/track_themes/sky_fantasy_track_details.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/track_themes/sky_fantasy_track_details.gd",
+      "source_blob": "b8d55b6f96b62a6b5219aff78365846ce2f899bd"
+    },
+    {
+      "path": "scripts/games/track_themes/technology_track_details.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/track_themes/technology_track_details.gd",
+      "source_blob": "9d4172d114cc13be39c18bcfe39db051d8c5c8e4"
+    },
+    {
+      "path": "scripts/games/track_themes/track_ground_profile.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/track_themes/track_ground_profile.gd",
+      "source_blob": "3e5a62149a16cdf3f19e2cefbf1ad3aba20461c7"
+    },
+    {
+      "path": "scripts/games/track_themes/track_theme_geometry.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/track_themes/track_theme_geometry.gd",
+      "source_blob": "ebff0dfde279a84d094f8826d062b64b29b97a10"
+    },
+    {
+      "path": "scripts/games/track_themes/track_theme_registry.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/track_themes/track_theme_registry.gd",
+      "source_blob": "4ce77e6f31461fbcc42b99e4da0b11e7fdc60ca8"
+    },
+    {
+      "path": "scripts/games/track_themes/zauberwald_library_canopy.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/track_themes/zauberwald_library_canopy.gd",
+      "source_blob": "e6f1665ab73a5c4f9e4f662de5ed2480c12b409d"
+    },
+    {
+      "path": "scripts/games/visual/kart_cinema_materials.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/visual/kart_cinema_materials.gd",
+      "source_blob": "9b10945c42d91086739c49b4b64ce272b7828043"
+    },
+    {
+      "path": "scripts/games/visual/kart_environment_polish.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/visual/kart_environment_polish.gd",
+      "source_blob": "b57367ee4e015a01e106b58a9b1fa5976b8d4849"
+    },
+    {
+      "path": "scripts/games/visual/kart_harbor_cinema.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/visual/kart_harbor_cinema.gd",
+      "source_blob": "5a409d72db69d93b861576aaa2eb53052eb88e1d"
+    },
+    {
+      "path": "scripts/games/visual/kart_neon_gate_pulse.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/visual/kart_neon_gate_pulse.gd",
+      "source_blob": "162bb8ad7875996f49980d97b53b7c0b9175ebf6"
+    },
+    {
+      "path": "scripts/games/visual/kart_neon_gates.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/visual/kart_neon_gates.gd",
+      "source_blob": "e8da7241d184ad4042250e60d1e047cb55000682"
+    },
+    {
+      "path": "scripts/games/visual/kart_premium_glass.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/visual/kart_premium_glass.gd",
+      "source_blob": "8a76117591deffc989c0b63e1eaaae028733b653"
+    },
+    {
+      "path": "scripts/games/visual/kart_sonnenhafen_streetfronts.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/visual/kart_sonnenhafen_streetfronts.gd",
+      "source_blob": "85f9f8fad9de88ed3a17121255dd5623dad012f1"
+    },
+    {
+      "path": "scripts/games/visual/kart_tail_spring_adapter.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/visual/kart_tail_spring_adapter.gd",
+      "source_blob": "f1c96e8fb6d6c2a81a61aa25fe48d96598d3fe54"
+    },
+    {
+      "path": "scripts/games/visual/kart_track_art_finish.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/visual/kart_track_art_finish.gd",
+      "source_blob": "371175f0a5d901a7955bcdb276e676538ab837f2"
+    },
+    {
+      "path": "scripts/games/visual/kart_track_art_meshes.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/games/visual/kart_track_art_meshes.gd",
+      "source_blob": "a9a692b35f482deecfbe5ec06fe29ae3207b10f8"
+    },
+    {
+      "path": "scripts/learning/english_object_gallery.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/english_object_gallery.gd",
+      "source_blob": "b8a4a265e4e6a90194054faf86e6f01a644f0f52"
+    },
+    {
+      "path": "scripts/learning/english_vocabulary.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/english_vocabulary.gd",
+      "source_blob": "dee41f8af20b636afdef85ea0e17d70ff76bf5ae"
+    },
+    {
+      "path": "scripts/learning/learning_activity.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/learning_activity.gd",
+      "source_blob": "e54c2606fb7d56233333a08d1bf3b7f368f53b6c"
+    },
+    {
+      "path": "scripts/learning/learning_atelier.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/learning_atelier.gd",
+      "source_blob": "6bca8ad6d91e9e4378104a9afef4dc8b9ebf54a9"
+    },
+    {
+      "path": "scripts/learning/learning_companion_scope.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/learning_companion_scope.gd",
+      "source_blob": "f689bcf1584af05f1c803c2d88be40f923e2f720"
+    },
+    {
+      "path": "scripts/learning/learning_conversation_panel.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/learning_conversation_panel.gd",
+      "source_blob": "111443c5696a58a72378c8352f14b9451f02b3f6"
+    },
+    {
+      "path": "scripts/learning/learning_frame_probe.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/learning_frame_probe.gd",
+      "source_blob": "9388a01fea9e0e2a66c43165c2a76773879d1302"
+    },
+    {
+      "path": "scripts/learning/learning_wonder_garden.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/learning_wonder_garden.gd",
+      "source_blob": "616e9824e3c14f9ab4f5e29da0d926a577516b5e"
+    },
+    {
+      "path": "scripts/learning/learning_wonder_world.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/learning_wonder_world.gd",
+      "source_blob": "d83df5dff13132b22bd8273400ff2e735eac82b1"
+    },
+    {
+      "path": "scripts/learning/learning_world.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/learning_world.gd",
+      "source_blob": "2cb2d4b3f8baae954e585853925f8e15e25a9400"
+    },
+    {
+      "path": "scripts/learning/lumo_dream_props.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/lumo_dream_props.gd",
+      "source_blob": "e042f4295acfb2e6fa7d95a4789ff149383d77af"
+    },
+    {
+      "path": "scripts/learning/lumo_holo_atrium.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/lumo_holo_atrium.gd",
+      "source_blob": "1e748b2f2f1645e96f97b51350d4257356262f16"
+    },
+    {
+      "path": "scripts/learning/lumo_voice_conversation.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/lumo_voice_conversation.gd",
+      "source_blob": "3a6deca2a6f1b1dbe4ef0bbba766b5aa11b3b824"
+    },
+    {
+      "path": "scripts/learning/tutor/tutor_bead_frame.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/tutor/tutor_bead_frame.gd",
+      "source_blob": "5e6cd59e0d41ac025c4e282bd72c34bdae870704"
+    },
+    {
+      "path": "scripts/learning/tutor/tutor_number_path.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/tutor/tutor_number_path.gd",
+      "source_blob": "0a5848b172b61bc158db303899beecd59396c332"
+    },
+    {
+      "path": "scripts/learning/tutor/tutor_plan.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/tutor/tutor_plan.gd",
+      "source_blob": "86eb516e2d8c9696b65853bfd6a86791e952701a"
+    },
+    {
+      "path": "scripts/learning/tutor/tutor_split_blocks.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/tutor/tutor_split_blocks.gd",
+      "source_blob": "6c6cb38c6d0c3358d4a33fe9d8ef3f306a678309"
+    },
+    {
+      "path": "scripts/learning/tutor/tutor_world.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/learning/tutor/tutor_world.gd",
+      "source_blob": "f006b42be7f05ee50536abbcd915f6e9696d5407"
+    },
+    {
+      "path": "scripts/lumo_next/avatar_director.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/lumo_next/avatar_director.gd",
+      "source_blob": "836bba8a2b27c612e41545aa67c1843847d10221"
+    },
+    {
+      "path": "scripts/lumo_next/learning_asset_meshes.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/lumo_next/learning_asset_meshes.gd",
+      "source_blob": "3f8f4331520d02df59e0274464672c7f6293fa21"
+    },
+    {
+      "path": "scripts/lumo_next/learning_lumo_actor.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/lumo_next/learning_lumo_actor.gd",
+      "source_blob": "763eaae4a9c1c4349072be45d8d60aac275a2464"
+    },
+    {
+      "path": "scripts/lumo_next/learning_target_registry.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/lumo_next/learning_target_registry.gd",
+      "source_blob": "a899dbc5287426f34e11f09b54a008a63ea4bf97"
+    },
+    {
+      "path": "scripts/lumo_next/learning_world_next.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/lumo_next/learning_world_next.gd",
+      "source_blob": "59e20b0e5cb12439d140bd9db004fc08931ba534"
+    },
+    {
+      "path": "scripts/prototypes/sternenretter_showroom.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/prototypes/sternenretter_showroom.gd",
+      "source_blob": "ea55a8f910950542dadf3ff401e2b97e35449558"
+    },
+    {
+      "path": "scripts/systems/render/lumo_dream_ambience.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/systems/render/lumo_dream_ambience.gd",
+      "source_blob": "1feeac23da42e04923129862a1cf91fff3883106"
+    },
+    {
+      "path": "scripts/tests/bauwelt_hud_capture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/bauwelt_hud_capture.gd",
+      "source_blob": "bbedd3990380d3463d7f87ba33a9e6b0cd880210"
+    },
+    {
+      "path": "scripts/tests/build_campaign_map_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/build_campaign_map_regression.gd",
+      "source_blob": "dfc54a710591c75f97fcaac55ab7d8807ba338f6"
+    },
+    {
+      "path": "scripts/tests/build_defense_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/build_defense_regression.gd",
+      "source_blob": "e72e21033474aeee7396772a56254f8e8c71bdb7"
+    },
+    {
+      "path": "scripts/tests/cards_durchspiel_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/cards_durchspiel_regression.gd",
+      "source_blob": "3fd60a3bedb38a128fdc245865d977d345fa2d9c"
+    },
+    {
+      "path": "scripts/tests/cards_punktlandung_reveal_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/cards_punktlandung_reveal_regression.gd",
+      "source_blob": "7f2abe3058dce6cc401e9e1716d259f63ba88fe2"
+    },
+    {
+      "path": "scripts/tests/chess_durchspiel_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/chess_durchspiel_regression.gd",
+      "source_blob": "431984dd9432f47fea61cff9892418477c1721e7"
+    },
+    {
+      "path": "scripts/tests/completeness_2094_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/completeness_2094_regression.gd",
+      "source_blob": "8b9fb0b59074f611a6b3609b0e747904e434eecd"
+    },
+    {
+      "path": "scripts/tests/console_scene_probe.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/console_scene_probe.gd",
+      "source_blob": "9bb32aff9999e22b71a58400ce5f209847b617f1"
+    },
+    {
+      "path": "scripts/tests/desktop_presentation_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/desktop_presentation_regression.gd",
+      "source_blob": "2fb92f20822d4086cc3a9cf2cd2af1d01aba74e8"
+    },
+    {
+      "path": "scripts/tests/kart_adventure_drama_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_adventure_drama_regression.gd",
+      "source_blob": "a3e8ff7e7bf5de4c7b4b7e2f08e70079659d50ea"
+    },
+    {
+      "path": "scripts/tests/kart_catalog_dune_geometry.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_catalog_dune_geometry.gd",
+      "source_blob": "f2827c19fa688e0d812bfb2f72230a2c8d50684b"
+    },
+    {
+      "path": "scripts/tests/kart_catalog_manifest.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_catalog_manifest.gd",
+      "source_blob": "f4f378e99e4e8bcd5d37a7f99aae9d880aae1770"
+    },
+    {
+      "path": "scripts/tests/kart_catalog_mechanics_survey.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_catalog_mechanics_survey.gd",
+      "source_blob": "255cd9f0fa0d5f53213fe7a7c76ef9f7a2d58bec"
+    },
+    {
+      "path": "scripts/tests/kart_catalog_warning_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_catalog_warning_regression.gd",
+      "source_blob": "c29b0533af85cdca4bda5c8eaa63bf401360754b"
+    },
+    {
+      "path": "scripts/tests/kart_chase_follow_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_chase_follow_regression.gd",
+      "source_blob": "31e40494b1c2c958b9353876d6399c572a1cd9e0"
+    },
+    {
+      "path": "scripts/tests/kart_driver_clearance_candidate_capture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_driver_clearance_candidate_capture.gd",
+      "source_blob": "7b3b62c150d4f45e7dccb74410ea62fb7c77456a"
+    },
+    {
+      "path": "scripts/tests/kart_fahrgefuehl_capture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_fahrgefuehl_capture.gd",
+      "source_blob": "988f15b4a4eefce2e7ddeebc04a67ceec0143472"
+    },
+    {
+      "path": "scripts/tests/kart_fahrgefuehl_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_fahrgefuehl_regression.gd",
+      "source_blob": "33b814bbd6ef71c324cb5e3bb6177da1f5031c0d"
+    },
+    {
+      "path": "scripts/tests/kart_fleet_feedback_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_fleet_feedback_regression.gd",
+      "source_blob": "d174d0fa49bf8cd8e33561985749e69bd36672b4"
+    },
+    {
+      "path": "scripts/tests/kart_fold_parts_focus_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_fold_parts_focus_regression.gd",
+      "source_blob": "b045934637f4341124418376b08be6d49d306a13"
+    },
+    {
+      "path": "scripts/tests/kart_harbor_route_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_harbor_route_regression.gd",
+      "source_blob": "748746bc075cbfc3671f8d640858462a7e94a317"
+    },
+    {
+      "path": "scripts/tests/kart_jungle_environment_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_jungle_environment_regression.gd",
+      "source_blob": "6ff7a50e6a28e4cfeeb671f2ab8decc5a22ae569"
+    },
+    {
+      "path": "scripts/tests/kart_loop_seam_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_loop_seam_regression.gd",
+      "source_blob": "b7faa78e75f80206287172c8596aa185270bfac2"
+    },
+    {
+      "path": "scripts/tests/kart_menu_ziel_capture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_menu_ziel_capture.gd",
+      "source_blob": "b328664cab15b3ac26f4d6eba17179d2488b78cd"
+    },
+    {
+      "path": "scripts/tests/kart_meshy_material_capture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_meshy_material_capture.gd",
+      "source_blob": "9603a7143e5857d30dd2d8f347896f0d4a6bb5ce"
+    },
+    {
+      "path": "scripts/tests/kart_meshy_material_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_meshy_material_regression.gd",
+      "source_blob": "333e2df4c37f14282bc02a961d8e53aec857bc6f"
+    },
+    {
+      "path": "scripts/tests/kart_motor_loop_bounds.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_motor_loop_bounds.gd",
+      "source_blob": "bbee438bb190cd49e863b5d034c3c1f66b98f35c"
+    },
+    {
+      "path": "scripts/tests/kart_music_refresh_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_music_refresh_regression.gd",
+      "source_blob": "d7a8fd506c3bd1cdbc729b1510811011173b0e48"
+    },
+    {
+      "path": "scripts/tests/kart_nextgen_fleet_capture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_nextgen_fleet_capture.gd",
+      "source_blob": "0f4c1ef2955da5e007112844a5139832c5eadc7c"
+    },
+    {
+      "path": "scripts/tests/kart_phone_race_capture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_phone_race_capture.gd",
+      "source_blob": "7e84372ea0888be0875744a24ac72880e9c49b70"
+    },
+    {
+      "path": "scripts/tests/kart_race_world_lifetime_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_race_world_lifetime_regression.gd",
+      "source_blob": "830eba48b636e9d3419ece69b18d9c994fd3d94c"
+    },
+    {
+      "path": "scripts/tests/kart_record_revision_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_record_revision_regression.gd",
+      "source_blob": "02e07096790c30bfb330ebe8f19fb14c8e9717e0"
+    },
+    {
+      "path": "scripts/tests/kart_reference_architecture_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_reference_architecture_regression.gd",
+      "source_blob": "e41de652e8e0d75b825ace124f6fa07d39d743a5"
+    },
+    {
+      "path": "scripts/tests/kart_reference_coast_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_reference_coast_regression.gd",
+      "source_blob": "508c613d8b0dc03f9f2019eb0c8296931877a6e9"
+    },
+    {
+      "path": "scripts/tests/kart_reference_course_contract.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_reference_course_contract.gd",
+      "source_blob": "eacec6f1ee984b9756f1dc1427c7eb2cd7ab26b5"
+    },
+    {
+      "path": "scripts/tests/kart_reference_environment_smoke.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_reference_environment_smoke.gd",
+      "source_blob": "2e7f97b9ace9bb98a28998b5f4f3cceaeb5090b9"
+    },
+    {
+      "path": "scripts/tests/kart_reference_headland_geometry.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_reference_headland_geometry.gd",
+      "source_blob": "4122e8245524a28d5a7abf45cc6c95eae1b3a0b5"
+    },
+    {
+      "path": "scripts/tests/kart_reference_input_driver.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_reference_input_driver.gd",
+      "source_blob": "7ba9ad9c30470f370e518bad9872e3911e4a2c2c"
+    },
+    {
+      "path": "scripts/tests/kart_reference_input_pilot.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_reference_input_pilot.gd",
+      "source_blob": "077f033a565afb89654b072680fe80755d5f85c6"
+    },
+    {
+      "path": "scripts/tests/kart_reference_lighting_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_reference_lighting_regression.gd",
+      "source_blob": "79d71289afadd18f634d9ac852966b0a56e699bf"
+    },
+    {
+      "path": "scripts/tests/kart_reference_quality_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_reference_quality_regression.gd",
+      "source_blob": "76f1784c96612a7db12b625c03264e8a3cd15181"
+    },
+    {
+      "path": "scripts/tests/kart_reference_rival_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_reference_rival_regression.gd",
+      "source_blob": "9348b930827cc5716b9b9b744b104b1a83075dd0"
+    },
+    {
+      "path": "scripts/tests/kart_reference_runtime_capture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_reference_runtime_capture.gd",
+      "source_blob": "4dc9b27ffb424754a951436e38415a37d8051eba"
+    },
+    {
+      "path": "scripts/tests/kart_reference_speed_measurement_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_reference_speed_measurement_regression.gd",
+      "source_blob": "59b58bec89267a64bd8b56c60c4c84b0f89617f4"
+    },
+    {
+      "path": "scripts/tests/kart_reference_visibility_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_reference_visibility_regression.gd",
+      "source_blob": "f21286e4e459a8c7097791bcf88610407615bfc8"
+    },
+    {
+      "path": "scripts/tests/kart_rival_ai_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_rival_ai_regression.gd",
+      "source_blob": "d8cc7dbfb31b3c9cf92e840b8fde4970c5fbeb8b"
+    },
+    {
+      "path": "scripts/tests/kart_sample_motor_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_sample_motor_regression.gd",
+      "source_blob": "96f80df560ae268118958ab5fb2d1633a6494eab"
+    },
+    {
+      "path": "scripts/tests/kart_section_timing.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_section_timing.gd",
+      "source_blob": "b13e2f06117dc7b08230b5f3017fe211dfee594d"
+    },
+    {
+      "path": "scripts/tests/kart_speed_measurement_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_speed_measurement_regression.gd",
+      "source_blob": "23f48ec5bc07031874942cdb122975d21788c28b"
+    },
+    {
+      "path": "scripts/tests/kart_surface_grip_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_surface_grip_regression.gd",
+      "source_blob": "901e07d45cef9b92ed23c2c42508e7a5064bb9ba"
+    },
+    {
+      "path": "scripts/tests/kart_tail_fleet_visual_capture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_tail_fleet_visual_capture.gd",
+      "source_blob": "7f8650244c690c43ba57ba7bc3beb572d7a976f7"
+    },
+    {
+      "path": "scripts/tests/kart_track_pieces_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_track_pieces_regression.gd",
+      "source_blob": "28d865e85adb52387c8f207f000d6b8c44c1feb0"
+    },
+    {
+      "path": "scripts/tests/kart_track_seam_capture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_track_seam_capture.gd",
+      "source_blob": "adcd6d9daa7fe6f122cb1c9aaeed32956ff661b8"
+    },
+    {
+      "path": "scripts/tests/kart_vehicle_persistence_audio_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_vehicle_persistence_audio_regression.gd",
+      "source_blob": "5e21019d2ffbfbedb2ef0450755be422b1a0d481"
+    },
+    {
+      "path": "scripts/tests/kart_workshop_motor_voices.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/kart_workshop_motor_voices.gd",
+      "source_blob": "81419ad82cfa3966007296f6471885158b7446bb"
+    },
+    {
+      "path": "scripts/tests/learning_tangent_material_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/learning_tangent_material_regression.gd",
+      "source_blob": "9d38bd25ed723f1d5c99dcb93674f2b8fb96b8fa"
+    },
+    {
+      "path": "scripts/tests/lumo_world_meshy_detail_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/lumo_world_meshy_detail_regression.gd",
+      "source_blob": "6f11ad76ed210812ea4f8cda5e889c6620ccb4d7"
+    },
+    {
+      "path": "scripts/tests/lumo_world_sonnenhafen_capture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/lumo_world_sonnenhafen_capture.gd",
+      "source_blob": "f32053463624f61df99a3b1f50972318174be633"
+    },
+    {
+      "path": "scripts/tests/lumo_world_sonnenhafen_mission_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/lumo_world_sonnenhafen_mission_regression.gd",
+      "source_blob": "484a1f27455ef80509741540a8903d0ee750e366"
+    },
+    {
+      "path": "scripts/tests/lumo_world_sonnenhafen_npc_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/lumo_world_sonnenhafen_npc_regression.gd",
+      "source_blob": "2a275b6bb6bdf11342e53457d4c61fce55cbc8e9"
+    },
+    {
+      "path": "scripts/tests/lumo_world_sonnenhafen_save_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/lumo_world_sonnenhafen_save_regression.gd",
+      "source_blob": "3023d13101f8e571ec899537af4f4eea3de3496c"
+    },
+    {
+      "path": "scripts/tests/lumo_world_sternenstadt_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/lumo_world_sternenstadt_regression.gd",
+      "source_blob": "47c3452756fc994b28fadccad53cd5fdbc7bcd00"
+    },
+    {
+      "path": "scripts/tests/lumo_world_waldheim_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/lumo_world_waldheim_regression.gd",
+      "source_blob": "1080bc98fab588427de604f53b31b34e731dd6cb"
+    },
+    {
+      "path": "scripts/tests/memory_compact_layout_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/memory_compact_layout_regression.gd",
+      "source_blob": "6058294a7a34ded9ccdea80116424c91ad90d88a"
+    },
+    {
+      "path": "scripts/tests/memory_table_capture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/memory_table_capture.gd",
+      "source_blob": "789df597f41fdcd25ad75b8ac2eb160dcc8d0081"
+    },
+    {
+      "path": "scripts/tests/native_candidate_render_smoke.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/native_candidate_render_smoke.gd",
+      "source_blob": "0d11f165da319701bfe4b25992d8d0b9d44abdf3"
+    },
+    {
+      "path": "scripts/tests/parent_mute_restart_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/parent_mute_restart_regression.gd",
+      "source_blob": "9934f3893314ad1a72ac0c1fc7db5cfba047acb1"
+    },
+    {
+      "path": "scripts/tests/sky_post_menu_layout_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/sky_post_menu_layout_regression.gd",
+      "source_blob": "07a7a4ecee2963221b32af2e4ae6411905919f5e"
+    },
+    {
+      "path": "scripts/tests/star_collect_durchspiel_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/star_collect_durchspiel_regression.gd",
+      "source_blob": "bed85c84b79abfd304cc254f751db770128a4f84"
+    },
+    {
+      "path": "scripts/tests/sternenretter_pilot_capture.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/sternenretter_pilot_capture.gd",
+      "source_blob": "e38026b15e8dc71dcc11ffb7d0e5b7d6c22b3101"
+    },
+    {
+      "path": "scripts/tests/sternenretter_pilot_regression.gd.uid",
+      "kind": "script_uid",
+      "source_path": "scripts/tests/sternenretter_pilot_regression.gd",
+      "source_blob": "a8bb9191541780b1a8efb8a23753d4fcf9e99ffb"
+    },
+    {
+      "path": "test/qa_lumo_english_lab_animals.gd.uid",
+      "kind": "script_uid",
+      "source_path": "test/qa_lumo_english_lab_animals.gd",
+      "source_blob": "ac41c9f668a9916090aecd987f323fadf549a499"
+    },
+    {
+      "path": "tools/aaa_capture_metadata.gd.uid",
+      "kind": "script_uid",
+      "source_path": "tools/aaa_capture_metadata.gd",
+      "source_blob": "e6d43884d10d8ea6ea5f3327e204802d740e5abf"
+    },
+    {
+      "path": "tools/aaa_export_runtime_asset.gd.uid",
+      "kind": "script_uid",
+      "source_path": "tools/aaa_export_runtime_asset.gd",
+      "source_blob": "685f7779b281b72dac3eca38826d89a517f471a7"
+    },
+    {
+      "path": "tools/aaa_verify_glb.gd.uid",
+      "kind": "script_uid",
+      "source_path": "tools/aaa_verify_glb.gd",
+      "source_blob": "9ea7462496ae4a2ccb31de1ce61d0c3943c5255d"
+    },
+    {
+      "path": "tools/jungle_emerald_3600/export_geometry.gd.uid",
+      "kind": "script_uid",
+      "source_path": "tools/jungle_emerald_3600/export_geometry.gd",
+      "source_blob": "a0101c9a3dcd19c8c0dea867728163437a43495b"
+    },
+    {
+      "path": "tools/jungle_emerald_3600/export_road_assets.gd.uid",
+      "kind": "script_uid",
+      "source_path": "tools/jungle_emerald_3600/export_road_assets.gd",
+      "source_blob": "1cb5d4b48acc2c7c4c764193884bb5045009a2ed"
+    },
+    {
+      "path": "tools/lumo_kart_art/asset_contract_loader.gd.uid",
+      "kind": "script_uid",
+      "source_path": "tools/lumo_kart_art/asset_contract_loader.gd",
+      "source_blob": "f05a14eb6eba63db02747b2c426825520130c2a6"
+    },
+    {
+      "path": "tools/lumo_next/capture_learning_scene.gd.uid",
+      "kind": "script_uid",
+      "source_path": "tools/lumo_next/capture_learning_scene.gd",
+      "source_blob": "81cc470adceafc04e02449e7867ed007e56f24b8"
+    }
+  ]
+}

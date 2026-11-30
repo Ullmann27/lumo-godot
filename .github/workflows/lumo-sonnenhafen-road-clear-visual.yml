@@ -37,7 +37,12 @@ jobs:
           set -euo pipefail
           timeout 900s godot --headless --path . --single-threaded-scene --editor --import --quit \
             2>&1 | tee "$RUNNER_TEMP/import-after.log"
-          ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/import-after.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load|SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/import-after.log"; then
+            exit 1
+          else
+            native_grep_status=$?
+            test "$native_grep_status" -eq 1
+          fi
       - name: Render five actual post-fix Sonnenhafen driving camera frames
         env:
           LUMO_CAPTURE_DIR: ${{ github.workspace }}/exports/road-clearance/after

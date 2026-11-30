@@ -9,6 +9,7 @@ var failures: Array[String] = []
 class MeterWorld extends Node3D:
 	var length: float = 10000.0
 	var ramp_active: bool = false
+	var dive_multiplier: float = 1.0
 	func frame(_distance: float) -> Basis:
 		return Basis.IDENTITY
 	func ramp_height(_distance: float) -> float:
@@ -16,7 +17,7 @@ class MeterWorld extends Node3D:
 	func ramp_pitch(_distance: float) -> float:
 		return 0.3 if ramp_active else 0.0
 	func dive_factor(_distance: float) -> float:
-		return 1.0
+		return dive_multiplier
 
 class MeterGame extends RefCounted:
 	var player: Node3D
@@ -85,6 +86,7 @@ func _run() -> void:
 		_test_gameplay_modifier(step, 1.01370439433136)
 		_test_gameplay_modifier(step, 0.99)
 	_test_ramp_exclusion()
+	_test_transient_exclusions()
 	print("[ReferenceSpeedMeasurement] ", "PASS" if failures.is_empty() else "FAIL",
 		" checks=", checks, " failures=", JSON.stringify(failures))
 	quit(0 if failures.is_empty() else 1)
@@ -167,4 +169,31 @@ func _test_ramp_exclusion() -> void:
 		_advance(fixture, 1.0 / 60.0, game.speed)
 	_check(absf(runtime.measured_normal_mps - game.speed) < 0.02,
 		"Returning to ordinary ground establishes a clean reference")
+	fixture.world.free()
+
+
+func _test_transient_exclusions() -> void:
+	for field: String in ["rival_contact_timer", "landing_settle", "drifting", "brake", "control_brake"]:
+		var fixture: Dictionary = _fixture()
+		var game: MeterGame = fixture.game
+		var runtime: Variant = fixture.runtime
+		game.set(field, true if field == "drifting" else 0.2)
+		for _tick in range(120):
+			_advance(fixture, 1.0 / 60.0, game.speed)
+		_check(runtime.measured_normal_mps == 0.0 and runtime._reference_samples == 0,
+			field + ": transient input or contact cannot establish ordinary speed")
+		game.set(field, false if field == "drifting" else 0.0)
+		for _tick in range(120):
+			_advance(fixture, 1.0 / 60.0, game.speed)
+		_check(absf(runtime.measured_normal_mps - game.speed) < 0.02,
+			field + ": ordinary settled movement establishes a clean reference")
+		fixture.world.free()
+	var fixture: Dictionary = _fixture()
+	var world: MeterWorld = fixture.world
+	var game: MeterGame = fixture.game
+	world.dive_multiplier = 1.01
+	for _tick in range(120):
+		_advance(fixture, 1.0 / 60.0, game.speed)
+	_check(fixture.runtime.measured_normal_mps == 0.0,
+		"A dive multiplier cannot supply the ordinary reference")
 	fixture.world.free()
