@@ -26,7 +26,7 @@ Die Original-LOD0/LOD1 sind geschlossen. LOD2 enthält sieben bereits ursprüngl
 
 ## Gesicherter Arbeitsentwurf
 
-Die vier Dateien in `in-progress-code/` sind vollständige, inaktive Quellkopien. `authoring-existing-files.patch` zeigt Änderungen an den beiden vorhandenen Generatoren. Ihre Rückführung in aktive Werkzeugpfade erfordert die ausstehenden Prüfungen. Dieser Checkpoint aktiviert weder einen neuen Fahrzeugkörper noch einen neuen Produktionsloader.
+Die vier Dateien in `in-progress-code/` sind vollständige, inaktive Quellkopien. Ihre zusätzliche `.txt`-Endung verhindert versehentliches Einlesen durch Godot oder Test-Discovery. `authoring-existing-files.patch` zeigt Änderungen an den beiden vorhandenen Generatoren. Ihre Rückführung in aktive Werkzeugpfade erfordert die ausstehenden Prüfungen. Dieser Checkpoint aktiviert weder einen neuen Fahrzeugkörper noch einen neuen Produktionsloader.
 
 Der Entwurf trennt Originalteile anhand ihrer tatsächlichen Topologie. Geschlossene Teile werden separat geschnitten; ursprüngliche offene Lamellen erhalten über den vorhandenen Thin-Panel-Pfad eine begrenzte innere Wand von 4 mm. Verzweigte oder nichtmannigfaltige Quellverbindungen, degenerierte Dreiecke, NaN und unbelegte Gesamtentfernung werden abgewiesen. Entfernte komplette Teile müssen nachweislich vollständig innerhalb eines einzelnen konvexen Freiraumvolumens liegen.
 

@@ -16,25 +16,25 @@
   "code_snapshots": [
     {
       "working_path": "tools/lumo_kart_art/review/build_tail_passage.py",
-      "snapshot_path": "docs/evidence/kart-driver-clearance-20261130/in-progress-code/build_tail_passage.py",
+      "snapshot_path": "docs/evidence/kart-driver-clearance-20261130/in-progress-code/build_tail_passage.py.txt",
       "sha256": "377e00489fce26837ce1c9679fe2e0c0545bb34e4fa4fe0ef8ed657cad19e97c",
       "bytes": 46140
     },
     {
       "working_path": "tools/lumo_kart_art/review/build_driver_clearance_fleet.py",
-      "snapshot_path": "docs/evidence/kart-driver-clearance-20261130/in-progress-code/build_driver_clearance_fleet.py",
+      "snapshot_path": "docs/evidence/kart-driver-clearance-20261130/in-progress-code/build_driver_clearance_fleet.py.txt",
       "sha256": "a53973a39926d251d4b36580f1da6c2b0c2f1523fad7f285b557b55521acf747",
       "bytes": 20130
     },
     {
       "working_path": "tools/lumo_kart_art/review/test_authored_clearance_components.py",
-      "snapshot_path": "docs/evidence/kart-driver-clearance-20261130/in-progress-code/test_authored_clearance_components.py",
+      "snapshot_path": "docs/evidence/kart-driver-clearance-20261130/in-progress-code/test_authored_clearance_components.py.txt",
       "sha256": "23ee51c070c458acd6e6f632ced3866d4413e72a922fac88fba9caeeccfb42aa",
       "bytes": 6508
     },
     {
       "working_path": "scripts/tests/kart_authored_clearance_candidate_capture.gd",
-      "snapshot_path": "docs/evidence/kart-driver-clearance-20261130/in-progress-code/kart_authored_clearance_candidate_capture.gd",
+      "snapshot_path": "docs/evidence/kart-driver-clearance-20261130/in-progress-code/kart_authored_clearance_candidate_capture.gd.txt",
       "sha256": "51c8abd755f564056673c5db3f9afcaa7e0f207c56a61d17448f3775de83de6b",
       "bytes": 5929
     }
