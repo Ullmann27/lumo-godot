@@ -27,6 +27,8 @@ def main():
     p.add_argument("--width", type=int, default=1280)
     p.add_argument("--samples", type=int, default=24)
     p.add_argument("--threads", type=int, default=4)
+    p.add_argument("--denoise", choices=("on", "off"), default="on",
+                   help="Keep normal denoising on; explicitly disable only for a documented raw CPU probe")
     a = p.parse_args(sys.argv[sys.argv.index("--") + 1:])
     started = time.monotonic()
     if bpy.app.version[:3] != (4, 3, 2):
@@ -51,7 +53,7 @@ def main():
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.samples = a.samples
-    scene.cycles.use_denoising = True
+    scene.cycles.use_denoising = a.denoise == "on"
     scene.cycles.max_bounces = 5
     scene.cycles.diffuse_bounces = 3
     scene.cycles.glossy_bounces = 3
@@ -88,6 +90,8 @@ def main():
         "renderer": bpy.app.version_string, "device": "CPU",
         "width": scene.render.resolution_x, "height": scene.render.resolution_y,
         "samples": a.samples, "threads": a.threads,
+        "denoising_requested": a.denoise,
+        "denoising_enabled": bool(scene.cycles.use_denoising),
         "mesh_objects": sum(o.type == "MESH" for o in scene.objects),
         "materials": len(bpy.data.materials),
         "shader_transfers": material_transfers,
