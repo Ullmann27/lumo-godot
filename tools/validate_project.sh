@@ -92,3 +92,26 @@ godot_log_ok /tmp/lumo-garage-targets-tests.log '\[GarageTargets\] PASS' || exit
 
 timeout 120s "$GODOT" --headless --script scripts/tests/kart_compact_selection_regression.gd 2>&1 | tee /tmp/lumo-compact-selection-tests.log
 godot_log_ok /tmp/lumo-compact-selection-tests.log '\[CompactKartSelection\] PASS' || exit 1
+
+# Run the new and recovered regressions in disposable profiles. They may
+# create/remove user:// fixtures, never use a real family profile.
+(
+  profile="$(mktemp -d "${TMPDIR:-/tmp}/lumo-refresh-qa.XXXXXXXX")"
+  trap 'rm -rf -- "$profile"' EXIT
+  export XDG_DATA_HOME="$profile/data" XDG_CONFIG_HOME="$profile/config" XDG_CACHE_HOME="$profile/cache"
+  mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+  for entry in 'kart_track_action_refresh_regression TrackActionRefresh' 'kart_parts_flow_regression KartPartsFlow' 'kart_menu_views_regression KartMenuViews' 'kart_record_revision_regression KartRecordRevisions'; do
+    read -r script marker <<< "$entry"
+    log="/tmp/lumo-${script}.log"
+    timeout 240s "$GODOT" --headless --audio-driver Dummy --script "scripts/tests/${script}.gd" 2>&1 | tee "$log"
+    godot_log_ok "$log" "^\\[${marker}\\] PASS" || exit 1
+  done
+  if [[ -n "${DISPLAY:-}" ]] || command -v xvfb-run >/dev/null 2>&1; then
+    render_command=("$GODOT")
+    if [[ -z "${DISPLAY:-}" ]]; then render_command=(xvfb-run -a -s '-screen 0 1920x2560x24' "$GODOT"); fi
+    timeout 480s "${render_command[@]}" --audio-driver Dummy --rendering-method gl_compatibility --script scripts/tests/kart_complete_menu_journey.gd -- --output="$profile/journey" 2>&1 | tee /tmp/lumo-complete-menu-journey.log
+    godot_log_ok /tmp/lumo-complete-menu-journey.log '^\[CompleteMenuJourney\] PASS' || exit 1
+  else
+    echo '[CompleteMenuJourney] NOT RUN: no rendering server; visual acceptance remains open.'
+  fi
+)

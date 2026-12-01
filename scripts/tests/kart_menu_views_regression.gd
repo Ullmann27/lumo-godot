@@ -88,13 +88,24 @@ func _run() -> void:
 		var entry: Dictionary = catalog.DIFFICULTIES[index]
 		var lines: PackedStringArray = levels[index].lines
 		_check(levels[index].title == str(entry.name), "Stufe %s heißt %s" % [index, entry.name])
-		_check(lines == sections.level_facts(entry), "%s nutzt die Katalogaussagen" % entry.name)
+		# Compact layouts combine the same four facts into two lines. Compare
+		# all actual facts, not their layout-specific grouping or order.
+		var actual: Array[String] = []
+		for line in lines:
+			for fact in line.split(" · ", false):
+				actual.append(fact)
+		var expected: Array[String] = []
+		for fact in sections.level_facts(entry):
+			expected.append(fact)
+		actual.sort()
+		expected.sort()
+		_check(actual == expected, "%s nutzt vollständig die Katalogaussagen" % entry.name)
 		_check(
-			lines.has("Rivalen: %d %% Kraft" % roundi(float(entry.rival) * 100.0)),
+			actual.has("Rivalen: %d %% Kraft" % roundi(float(entry.rival) * 100.0)),
 			"%s nennt die Rivalenkraft" % entry.name
 		)
 		_check(
-			lines.has("Lenkhilfe: an") == (str(entry.id) == "gemuetlich"),
+			actual.has("Lenkhilfe: an") == (str(entry.id) == "gemuetlich"),
 			"%s Lenkhilfe wie im Rennen" % entry.name
 		)
 		_check(

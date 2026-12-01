@@ -65,6 +65,15 @@ const KICKERS: Dictionary = {
 ## Je Strecke: Wunschlage in Metern (negativ = vor dem Ziel). Die Planung rückt jedes
 ## Element auf den nächsten freien, passenden Abschnitt (± SEARCH_M).
 const SPECS: Dictionary = {
+	# Neue Elemente werden in den größten geometrisch geeigneten Freiraum gesetzt.
+	"holo_city": [
+		{"kind": "hoehepunkt", "id": "neon_sprung", "at": 0.0, "name": "Neon-Sprung", "refresh": true},
+		{"kind": "turbobahn", "id": "lichtgeschwindigkeit", "at": 0.0, "name": "Lichtgeschwindigkeit", "refresh": true},
+	],
+	"crystal_canyon": [
+		{"kind": "schanze", "id": "kristall_sprung", "at": 0.0, "name": "Kristall-Sprung", "refresh": true},
+		{"kind": "turbobahn", "id": "kristall_turbo", "at": 0.0, "name": "Kristall-Turbo", "refresh": true},
+	],
 	# Funkel-Labor (Spannungsstellen aus kart_track_thrills.gd): dazu die Funken-Kante als
 	# Risiko-Wahl in einer echten Kurve – außen offene Kante mit zwei Turbo-Feldern, innen
 	# sicher. Vorher gab es hier keine offene Kante.
@@ -110,12 +119,13 @@ static func extend_action(world) -> void:
 		var wish: float = float(spec.at)
 		if wish < 0.0:
 			wish += length
-		var entry: Dictionary = _place(world, spec, wish, length, blocked)
+		var refresh: bool = bool(spec.get("refresh", false))
+		var entry: Dictionary = _place_refresh(world, spec, length, blocked) if refresh else _place(world, spec, wish, length, blocked)
 		if entry.is_empty():
 			push_warning("[KartHighlights] %s: kein Platz für %s" % [world.track_id, spec.id])
 			continue
 		_apply(world, entry)
-		blocked.append(Vector2(float(entry.start) - CLEARANCE, float(entry.end) + CLEARANCE))
+		blocked.append(Vector2(float(entry.start) - (20.0 if refresh else CLEARANCE), float(entry.end) + (30.0 if refresh else CLEARANCE)))
 		placed.append(entry)
 	world.set_meta(META, placed)
 
@@ -274,6 +284,35 @@ static func _place(
 			entry["side"] = 1.0 if bend > 0.0 else -1.0
 		return entry
 	return {}
+
+
+## Deterministic maximum-clearance placement for new ramps and turbo lanes.
+## Preserve a 20 m warning approach and 30 m runout; no overlap with authored
+## events, tunnels, bridge decks or existing jump trajectories. Reject unsafe
+## placements rather than changing the road or forcing an obstacle into it.
+static func _place_refresh(world, spec: Dictionary, length: float, blocked: Array) -> Dictionary:
+	var kind: String = str(spec.kind)
+	var best: Dictionary = {}
+	var best_clearance: float = -1.0
+	var start: float = SAFE_START_M + 20.0
+	while start < length - 75.0:
+		var span: Vector2 = _span(kind, start)
+		var envelope := Vector2(span.x - 20.0, span.y + 30.0)
+		if envelope.y <= length - 45.0 and _free(envelope, blocked):
+			var clearance: float = minf(envelope.x - SAFE_START_M, length - 45.0 - envelope.y)
+			for zone in blocked:
+				var area: Vector2 = zone
+				if area.y <= envelope.x:
+					clearance = minf(clearance, envelope.x - area.y)
+				elif area.x >= envelope.y:
+					clearance = minf(clearance, area.x - envelope.y)
+			if clearance > best_clearance and _straight(world, envelope.x, envelope.y) and _open_sky(world, envelope.x, envelope.y):
+				best = spec.duplicate(true)
+				best["start"] = span.x
+				best["end"] = span.y
+				best_clearance = clearance
+		start += STEP_M * 2.0
+	return best
 
 
 static func _apply(world, entry: Dictionary) -> void:

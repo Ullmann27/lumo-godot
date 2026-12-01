@@ -90,7 +90,9 @@ func _run() -> void:
 		await _tap(game.modal_column.get_node("AudioToggle"))
 		assert(game.muted != was_muted, "Menu audio control must change real preferences")
 		var detail: Button = game.modal_column.get_node("GraphicsProfileToggle")
-		var choices := LumoQuality.TIERS if PerformanceManager.software_rendered_mobile() else LumoQuality.GRAPHICS_CHOICES
+		var performance := root.get_node("PerformanceManager")
+		var quality_choices: Array[String] = LumoQuality.TIERS if performance.get_script().software_rendered_mobile() else LumoQuality.GRAPHICS_CHOICES
+		var choices := quality_choices
 		var current: int = choices.find(game._graphics_choice())
 		for _step in choices:
 			await _tap(detail)
@@ -98,7 +100,7 @@ func _run() -> void:
 			var choice: String = choices[current]
 			assert(detail.text == "Grafik: " + LumoQuality.GRAPHICS_LABELS[choice])
 			assert(game._graphics_choice() == choice and game.menu_active)
-			assert(SettingsStore.get_graphics_choice() == choice)
+			assert(root.get_node("SettingsStore").get_graphics_choice() == choice)
 			assert(game.graphics_profile == LumoQuality.base_tier(choice))
 		assert(not is_instance_valid(game.player), "Menu preferences must not build or mutate a race")
 		var old_gas: bool = game.auto_gas
