@@ -21,6 +21,7 @@ func _settle(frames := 2) -> void:
 
 
 func _tap(control: Control) -> void:
+	assert(is_instance_valid(control), "Journey control is missing")
 	var ancestor: Node = control.get_parent()
 	while ancestor != null:
 		if ancestor is ScrollContainer:
@@ -55,6 +56,22 @@ func _capture(label: String) -> void:
 		"engine": Engine.get_version_info().string, "physical_android": false})
 
 
+func _assert_live_landing() -> void:
+	# The current spatial menu shares its original 3D stage with the landing.
+	# Hide the setup controls, not the live Kart or its rendering target.
+	assert(game.reference_landing.is_visible_in_tree(), "Landing must be visible")
+	assert(game.garage.is_visible_in_tree() and game.garage._landing_active,
+		"Landing must retain its live shared stage")
+	assert(game.garage.preview_viewport.render_target_update_mode == SubViewport.UPDATE_ALWAYS,
+		"The live landing preview must render")
+	assert(is_instance_valid(game.garage.preview_kart) and game.garage.preview_kart.is_visible_in_tree(),
+		"Landing must show the real selected kart")
+	for control in game.garage._stage_controls:
+		assert(not control.is_visible_in_tree(), "Setup controls must not intercept landing input")
+	assert(not game.garage._selection_surface.is_visible_in_tree())
+	assert(not game.garage.view_choice.is_visible_in_tree())
+
+
 func _run() -> void:
 	assert(DisplayServer.get_name() != "headless")
 	DirAccess.make_dir_recursive_absolute(output)
@@ -77,8 +94,7 @@ func _run() -> void:
 			game.reference_landing.get_global_transform().get_scale(),
 			" physical_window=", game.reference_landing.get_window().size,
 			" canvas=", root.get_visible_rect().size)
-		assert(not game.garage.visible)
-		assert(game.garage.preview_viewport.render_target_update_mode == SubViewport.UPDATE_DISABLED)
+		_assert_live_landing()
 		assert(root.get_visible_rect().grow(1).encloses(
 			game.reference_landing.find_child("LiveQuickStart", true, false).get_global_rect()))
 		await _tap(game.reference_landing.find_child("Landing_time_trial", true, false))
@@ -119,33 +135,52 @@ func _run() -> void:
 		for step in range(5):
 			await _tap(game.garage.step_buttons[step])
 			assert(game.garage.step == step)
+			assert(not game.garage._landing_active and not game.reference_landing.visible)
 			if step == 0:
-				for choice in game.garage.choices.get_child(0).get_children():
-					if choice.title == "Einzelrennen":
-						await _tap(choice)
-						break
+				await _tap(game.garage.choices.get_child(0).get_node("ModeCard_race"))
 				assert(game.garage.setup.mode == "race")
 			elif step == 1:
-				await _tap(game.garage.choices.get_child(1))
+				await _tap(game.garage.choices.get_node("DriverCard_rabbit"))
 				assert(game.garage.setup.driver == "rabbit")
 			elif step == 2:
 				await _tap(game.garage.choices.get_child(0).get_node("KartCard_gecko_velo"))
 				assert(game.garage.setup.kart == "gecko_velo")
 			elif step == 3:
-				await _tap(game.garage.choices.get_child(0))
+				var course_card: Control
+				for card in game.garage.choices.get_children():
+					if str(card.get("track_id")) == "sonnenhafen":
+						course_card = card
+						break
+				await _tap(course_card)
 				assert(game.garage.setup.track == "sonnenhafen")
-				assert(is_instance_valid(game.garage.preview_world))
+				assert(game.garage.track_stage.is_visible_in_tree()
+					and game.garage.track_stage.track_id == "sonnenhafen",
+					"Track gallery must show the selected real course")
+				await _tap(game.garage.track_stage.overview_button)
+				assert(game.garage.track_stage.overview)
+				assert(is_instance_valid(game.garage.preview_world)
+					and str(game.garage.preview_world.track_id) == "sonnenhafen",
+					"3D overview must contain the selected real course")
+				await _tap(game.garage.track_stage.overview_button)
+				assert(not game.garage.track_stage.overview)
 			else:
-				await _tap(game.garage.choices.get_child(0))
+				await _tap(game.garage.choices.get_node("LevelCard_gemuetlich"))
 				assert(game.garage.setup.difficulty == "gemuetlich")
 			await _capture("setup-%d" % (step + 1))
 			assert(root.get_visible_rect().grow(1).encloses(game.garage.next_button.get_global_rect()))
-		var selected: Dictionary = game.garage.setup.duplicate(true)
-		for step in range(4, -1, -1):
-			assert(game.garage.step == step)
+			# Every section now returns directly to the shared landing. Verify
+			# the actual back button and retained selections from all five pages.
+			var section_selection: Dictionary = game.garage.setup.duplicate(true)
 			await _tap(game.garage.back_button)
+			_assert_live_landing()
+			assert(game.reference_landing.current_mode == str(section_selection.mode))
+			assert(game.garage.setup == section_selection,
+				"Returning from setup page must preserve every choice")
+			if step < 4:
+				await _tap(game.reference_landing.find_child("Landing_garage", true, false))
+				assert(game.garage.step == 2 and not game.reference_landing.visible)
+		var selected: Dictionary = game.garage.setup.duplicate(true)
 		assert(game.reference_landing.visible and game.reference_landing.current_mode == "race")
-		assert(game.garage.setup == selected, "Returning to the main menu must preserve every setup choice")
 		if dimensions == Vector2i(1280, 720):
 			await _tap(game.reference_landing.find_child("LiveQuickStart", true, false))
 			assert(not game.menu_active and game.mode == "race", "START must preserve the configured mode")
