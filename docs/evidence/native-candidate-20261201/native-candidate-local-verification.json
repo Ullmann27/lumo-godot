@@ -1,0 +1,136 @@
+{
+  "source": {
+    "repository": "Ullmann27/lumo-godot",
+    "commit": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+    "tree": "160d98d121087a8d193ca628890f404bc6d27fb4",
+    "files_sha256": "f74ef2ff45931854c2653e84048fe88803b160682a7f2f45a3cb01915d68ade4",
+    "resources_sha256": "e3beee873cdeef958064052e46411b9eea0db2e8029f3e50d7ce321f86318062",
+    "dependencies_sha256": "befb6ed4c019e10feb92b9a907f2ea48bdae07aa10787922350a52af09901b42"
+  },
+  "candidate_status": "candidate_available",
+  "release_accepted": false,
+  "checksums_verified": [
+    {
+      "file": "lumo3d.pck",
+      "sha256": "931ad8149f1f3ff1fc3d20970999726588dddd65bc4dd3b03e3895b045643dea",
+      "bytes": 479120216
+    },
+    {
+      "file": "lumo_game_source.json",
+      "sha256": "d9cea86f7854db25b5a40a2808561327c157ac062cda2e116f62d3d0154d11e6",
+      "bytes": 553
+    },
+    {
+      "file": "candidate.json",
+      "sha256": "c9f424a6c8f6de599cb12158575f3832c57919b972651fb462dcf966d087a4b6",
+      "bytes": 12617
+    },
+    {
+      "file": "runtime-proof.zip",
+      "sha256": "2b505496cad280aafb36e30dc8b3812dde3a3144708d55729546db227790c6a2",
+      "bytes": 935901
+    }
+  ],
+  "zip_crc_passed": true,
+  "zip_members": [
+    "candidate.json",
+    "source-files.json",
+    "build-dependencies.json",
+    "environment.json",
+    "lumo_game_source.json",
+    "checks/pck-export-boot/boot-runtime.json",
+    "checks/pck-export-boot/boot.log",
+    "checks/pck-export-boot/export.log",
+    "checks/pck-export-boot/import-derivatives.json",
+    "checks/pck-export-boot/import.log",
+    "checks/pck-export-boot/native_pck_boot_probe.gd",
+    "checks/pck-export-boot/result.json"
+  ],
+  "packaged_candidate_record_matches_final": true,
+  "original_and_producer_complete_inventories_equal": true,
+  "original_source_clean_after_production": true,
+  "original_input_still_without_import_cache": true,
+  "candidate_files": [
+    {
+      "path": "SHA256SUMS",
+      "bytes": 330,
+      "sha256": "12f7c6905513d48e39868db81c74d2d54479b203fb10deec91ec3872f5675f43"
+    },
+    {
+      "path": "build-dependencies.json",
+      "bytes": 563,
+      "sha256": "5c41f26da5f0459e715c9cec02fff9a2bf889a5b29ba3e2b23673de6c5510e64"
+    },
+    {
+      "path": "candidate.json",
+      "bytes": 12617,
+      "sha256": "c9f424a6c8f6de599cb12158575f3832c57919b972651fb462dcf966d087a4b6"
+    },
+    {
+      "path": "checks/pck-export-boot/boot-runtime.json",
+      "bytes": 3191,
+      "sha256": "568695c44555f37900bfe3a49974ace3f3cfc9116ffcc861a5f86557d799073d"
+    },
+    {
+      "path": "checks/pck-export-boot/boot.log",
+      "bytes": 624,
+      "sha256": "0125dae8f0d3a604890f6d1da8d6a657e8f807c99609c475b2d95ced642db122"
+    },
+    {
+      "path": "checks/pck-export-boot/export.log",
+      "bytes": 660402,
+      "sha256": "3414196a320e55657d25ab27fc63e2898450e9e6949acfd839815ea7299e63dd"
+    },
+    {
+      "path": "checks/pck-export-boot/import-derivatives.json",
+      "bytes": 48374,
+      "sha256": "ad66f9239fcb638af869171b07793fbeeb775fcabd745bc146b78c04c5fa7d25"
+    },
+    {
+      "path": "checks/pck-export-boot/import.log",
+      "bytes": 851907,
+      "sha256": "136414bf6e3f38c0231939a23ac5ef529dec244353b0376562d5854ace5aa8ba"
+    },
+    {
+      "path": "checks/pck-export-boot/native_pck_boot_probe.gd",
+      "bytes": 8208,
+      "sha256": "b4b7adbd3335558e3c0a419fa9ef33b910d32ac2ac12818932722f6baf524ddc"
+    },
+    {
+      "path": "checks/pck-export-boot/result.json",
+      "bytes": 1533,
+      "sha256": "a536be876c038997cc348d604e6d5b79b01fb131a8d9638a30ea05d087589ea6"
+    },
+    {
+      "path": "environment.json",
+      "bytes": 4344,
+      "sha256": "34800dbce1128eec21b024f81507a9290699930202b0d78be6f5aaae7dbcf7aa"
+    },
+    {
+      "path": "index.html",
+      "bytes": 845,
+      "sha256": "cd323f6a20a3b8553e001613348808ba0ed8ed2b3746b86f380626887b4b769a"
+    },
+    {
+      "path": "lumo3d.pck",
+      "bytes": 479120216,
+      "sha256": "931ad8149f1f3ff1fc3d20970999726588dddd65bc4dd3b03e3895b045643dea"
+    },
+    {
+      "path": "lumo_game_source.json",
+      "bytes": 553,
+      "sha256": "d9cea86f7854db25b5a40a2808561327c157ac062cda2e116f62d3d0154d11e6"
+    },
+    {
+      "path": "runtime-proof.zip",
+      "bytes": 935901,
+      "sha256": "2b505496cad280aafb36e30dc8b3812dde3a3144708d55729546db227790c6a2"
+    },
+    {
+      "path": "source-files.json",
+      "bytes": 2763227,
+      "sha256": "b9687c8c4e9f547d8890730543d6605e8f3412c15b70aefc4003ca2250f2492f"
+    }
+  ],
+  "independent_download_verified": false
+}

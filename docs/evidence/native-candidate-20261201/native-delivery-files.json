@@ -1,0 +1,18 @@
+{
+  "source_commit": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "pck_is_same_inode_no_second_full_copy": true,
+  "metadata_members": 15,
+  "files": [
+    {
+      "local_path": "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/delivery/LUMO-native-candidate-a21a8b30-20261201.pck",
+      "bytes": 479120216,
+      "sha256": "931ad8149f1f3ff1fc3d20970999726588dddd65bc4dd3b03e3895b045643dea"
+    },
+    {
+      "local_path": "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/delivery/LUMO-native-candidate-a21a8b30-20261201-metadata.zip",
+      "bytes": 1870709,
+      "sha256": "f66002c9c0616f93eea422b51a7a81ea2a994adc623ea0dc2135d657e838e050"
+    }
+  ],
+  "restore": "Extract metadata ZIP into a new candidate directory and name the exact PCK lumo3d.pck there. SHA256SUMS validates the original candidate files. release_accepted remains false."
+}

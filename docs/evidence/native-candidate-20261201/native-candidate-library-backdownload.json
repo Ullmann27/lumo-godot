@@ -1,0 +1,26 @@
+{
+  "results": [
+    {
+      "file_name": "LUMO-native-candidate-a21a8b30-20261201.pck",
+      "file_id": "file_000000004fc481f49f61c84608267f18",
+      "library_file_id": "libfile_fde3_f-9602e9dae0208191b00b70389fbd2208_6ebd937ff63881919793f20afab4b8a6",
+      "current_version_number": 0,
+      "local_path": "/workspace/scratch/d0f109f79329/native-candidate-backdownload-20261201/LUMO-native-candidate-a21a8b30-20261201.pck",
+      "bytes": 479120216,
+      "sha256": "931ad8149f1f3ff1fc3d20970999726588dddd65bc4dd3b03e3895b045643dea",
+      "matches_original": true,
+      "transfer_method": "independent full signed-URL download through bundled helper"
+    },
+    {
+      "file_name": "LUMO-native-candidate-a21a8b30-20261201-metadata.zip",
+      "file_id": "file_00000000378c8243b8cad767785216c8",
+      "library_file_id": "libfile_fde3_f-d3ac3a518e5881919853481999160296_6ebd937ff63881919793f20afab4b8a6",
+      "current_version_number": 0,
+      "local_path": "/workspace/scratch/d0f109f79329/native-candidate-backdownload-20261201/LUMO-native-candidate-a21a8b30-20261201-metadata.zip",
+      "bytes": 1870709,
+      "sha256": "f66002c9c0616f93eea422b51a7a81ea2a994adc623ea0dc2135d657e838e050",
+      "matches_original": true,
+      "transfer_method": "independent full signed-URL download through bundled helper"
+    }
+  ]
+}

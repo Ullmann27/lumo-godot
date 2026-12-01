@@ -1,0 +1,59 @@
+{
+  "source_commit": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "files": [
+    {
+      "path": "docs/evidence/native-candidate-20261201/README.md",
+      "bytes": 4924,
+      "sha256": "de604758eb2297d40ee5825f9c522153645cdd253bbd441322d13f2d7f4e48e5",
+      "git_blob": "cd757efd8508fbfbade0613afeb7998dd1d25bdf"
+    },
+    {
+      "path": "docs/evidence/native-candidate-20261201/candidate.json",
+      "bytes": 12617,
+      "sha256": "c9f424a6c8f6de599cb12158575f3832c57919b972651fb462dcf966d087a4b6",
+      "git_blob": "a9b2364806a52acce9d066af656a14f61181d3eb"
+    },
+    {
+      "path": "docs/evidence/native-candidate-20261201/lumo_game_source.json",
+      "bytes": 553,
+      "sha256": "d9cea86f7854db25b5a40a2808561327c157ac062cda2e116f62d3d0154d11e6",
+      "git_blob": "1f97859ccc675e3c6cb61c5c078fe727450ce8d4"
+    },
+    {
+      "path": "docs/evidence/native-candidate-20261201/native-candidate-library-backdownload.json",
+      "bytes": 1334,
+      "sha256": "eb7e1b4168c00c37d2f508c70a53e1b066cbcd77422ca1b3f6fec99d85828865",
+      "git_blob": "c29c379a0ffa7f6a28b26e0f1b103a0a3f082c5e"
+    },
+    {
+      "path": "docs/evidence/native-candidate-20261201/native-candidate-local-verification.json",
+      "bytes": 4521,
+      "sha256": "82c5951ab299a6bf5be571eeed02dce021880ca1d27f4ffcb7ff4e056bcffd2a",
+      "git_blob": "97517cebb9bef6e2f2e0fecaefdfdc389946615c"
+    },
+    {
+      "path": "docs/evidence/native-candidate-20261201/native-delivery-files.json",
+      "bytes": 903,
+      "sha256": "83ffc9c0a30100312940f38444bf48ef28474a15f3298c255197a98af5a5dd6f",
+      "git_blob": "c9c4c9c9776bf5c9abf770dfaa8d2b11e286c874"
+    },
+    {
+      "path": "docs/evidence/native-candidate-20261201/native-doctor-2048-01.json",
+      "bytes": 4344,
+      "sha256": "51a66f007bf92ea062267f2d7aba821dd142f7cc98d1410036799c3c3c4d0dcc",
+      "git_blob": "eb75be463c6e5d29b3ac7dac775a76d391a78cf7"
+    },
+    {
+      "path": "docs/evidence/native-candidate-20261201/native-producer-result.json",
+      "bytes": 1627,
+      "sha256": "5cf3a19d8ff6e53590afc8ca1e7a85532d2f6eea23d17192b6364108a2f1a5d3",
+      "git_blob": "81f47ad7e75d9f19db73125af9f29081e4533043"
+    },
+    {
+      "path": "docs/evidence/native-candidate-20261201/run-original-native-candidate.py",
+      "bytes": 5417,
+      "sha256": "f954a3fe86e5d8a14656194ece341c302da15eb4946aa87e1a1fb4914b69386c",
+      "git_blob": "36168f1251c7125dbbfbdcd5e60debc13a7a9c10"
+    }
+  ]
+}

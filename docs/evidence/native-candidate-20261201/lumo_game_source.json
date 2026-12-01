@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/Ullmann27/lumo-godot.git",
+  "revision": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "tree": "160d98d121087a8d193ca628890f404bc6d27fb4",
+  "engine": "4.6.3",
+  "engine_version_full": "4.6.3.stable.official.7d41c59c4",
+  "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "pck_sha256": "931ad8149f1f3ff1fc3d20970999726588dddd65bc4dd3b03e3895b045643dea",
+  "bytes": 479120216,
+  "acceptance_status": "test-candidate-full-acceptance-blocked",
+  "release_accepted": false
+}

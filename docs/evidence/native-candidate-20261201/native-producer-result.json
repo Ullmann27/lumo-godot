@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/tools/python/bin/python",
+    "-B",
+    "tools/cloud/lumo_candidate.py",
+    "pck",
+    "--commit",
+    "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+    "--output",
+    "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/candidate-a21a8b30",
+    "--tools-directory",
+    "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/tools",
+    "--work-directory",
+    "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/producer-work-a21a8b30",
+    "--memory-budget-mib",
+    "2048",
+    "--budget-reason",
+    "Same policy-pinned engine and identical asset, scene, art, evidence, project, export and CI trees as actual 9616 producer (max RSS 1087420 KiB). All 61 changed or added files total 1431045 bytes. Full source and fresh work/output are ext4; original disk and all product gates unchanged. External monitor stops only owned processes below 900 MiB available."
+  ],
+  "cwd": "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/source",
+  "source_commit": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "started_at": "2026-12-01T04:25:10Z",
+  "external_memory_abort_floor_bytes": 943718400,
+  "resource_abort": null,
+  "producer_modified": false,
+  "remote_refs_modified": false,
+  "monitor_sha256": "f954a3fe86e5d8a14656194ece341c302da15eb4946aa87e1a1fb4914b69386c",
+  "exit_code": 0,
+  "finished_at": "2026-12-01T04:28:48Z",
+  "elapsed_seconds": 218.342,
+  "minimum_available_memory_bytes": 1805688832,
+  "max_child_rss_kib": 1028604
+}
