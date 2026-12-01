@@ -17,7 +17,10 @@ godot_log_ok() {
   return 0
 }
 
-timeout 120s "$GODOT" --headless --editor --import --quit 2>&1 | tee /tmp/lumo-import.log
+# A cold import of the full asset tree (2105 import steps with serial
+# imports, see project.godot) needs about three minutes; 120s cut it off at
+# 74% (run 45422038390). Keep a hard hang guard, but sized for the real tree.
+timeout 480s "$GODOT" --headless --editor --import --quit 2>&1 | tee /tmp/lumo-import.log
 if grep -qE 'SCRIPT ERROR|Parse Error|ERROR:' /tmp/lumo-import.log; then exit 1; fi
 timeout 120s "$GODOT" --headless --script scripts/tests/kart_regression.gd 2>&1 | tee /tmp/lumo-kart-tests.log
 godot_log_ok /tmp/lumo-kart-tests.log '\[KartTests\] PASS' || exit 1
