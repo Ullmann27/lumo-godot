@@ -32,8 +32,10 @@ func _initialize() -> void:
 			var authored_revision: String = "20261129-r3" if id == "apex_lagune" else "20261129-r2"
 			_check(definition.course_revision == authored_revision, id + ": independently versioned reference geometry retained")
 		elif id in ["holo_city", "crystal_canyon"]:
-			_check(definition.course_revision == "20261201-r1", id + ": new action layout revision")
+			_check(definition.course_revision == "20261201-r2", id + ": new action layout revision")
 			_check(not REVISIONS.can_resume(REVISIONS.combined("20261129-r2"), definition), id + ": previous race layout is not resumed")
+			_check(not REVISIONS.can_resume(REVISIONS.combined("20261201-r1"), definition), id + ": unfinished pre-repair race is not resumed")
+			_check(REVISIONS.can_resume(REVISIONS.combined("20261201-r1"), definition, true), id + ": completed pre-repair reward is retained")
 		else:
 			_check(definition.course_revision == "20261129-r2", id + ": actual changed World plan is versioned")
 	var previous_reference_revision: String = REVISIONS.combined("20261129-r2")

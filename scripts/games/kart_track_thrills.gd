@@ -172,21 +172,21 @@ const SPECS: Dictionary = {
 	],
 	"holo_city":
 	[
-		{"kind": "turbo", "id": "aurora", "at": 380.0, "name": "Aurora-Turbo"},
+		{"kind": "turbo", "id": "aurora", "at": 686.0, "name": "Aurora-Turbo"},
 		{"kind": "crest", "id": "neonbuckel", "at": 640.0, "name": "Neon-Buckel"},
 		{
 			"kind": "leap",
 			"id": "datenkluft",
-			"at": 900.0,
+			"at": 1086.0,
 			"side": -1.0,
 			"theme": "neon",
 			"name": "Datenkluft-Sprung"
 		},
-		{"kind": "crest", "id": "datenwelle", "at": 1120.0, "name": "Datenwelle"},
+		{"kind": "crest", "id": "datenwelle", "at": 1380.0, "name": "Datenwelle"},
 		{
 			"kind": "crest",
 			"id": "skyline",
-			"at": 1440.0,
+			"at": 804.0,
 			"name": "Skyline-Flug",
 			"hero": true,
 			"height": 1.6
@@ -199,7 +199,7 @@ const SPECS: Dictionary = {
 			"window": 30.0,
 			"name": "Neonkurve"
 		},
-		{"kind": "crest", "id": "zielrampe", "at": 1885.0, "name": "Ziel-Buckel"},
+		{"kind": "crest", "id": "zielrampe", "at": 1380.0, "name": "Ziel-Buckel"},
 	],
 	"crystal_canyon":
 	[
@@ -208,7 +208,7 @@ const SPECS: Dictionary = {
 		{
 			"kind": "crest",
 			"id": "amethystflug",
-			"at": 1000.0,
+			"at": 1264.0,
 			"name": "Amethyst-Flug",
 			"hero": true,
 			"height": 1.6
