@@ -155,7 +155,9 @@ static func layout(menu: Control, area_dp: Vector2, scale_factor: float, short_v
 	if not side_by_side:
 		height = maxf((area_dp.y - gap * (count - 1)) / count, 96.0 if short_view else 116.0)
 	for card in shown:
-		card.custom_minimum_size = Vector2(0, floorf(height * scale_factor))
+		# Driver portraits retain their 120 dp minimum even when the drawer scrolls.
+		var card_height: float = maxf(height, 120.0) if card.chevrons == 0 else height
+		card.custom_minimum_size = Vector2(0, ceilf(card_height * scale_factor))
 		if card.chevrons > 0:
 			# Untereinander (schmales Hochformat) dieselben Aussagen in zwei breiten Zeilen.
 			var facts := level_facts(
