@@ -423,6 +423,10 @@ func _apply_responsive_layout() -> void:
 	var narrow := available.x < 520.0
 	var short_view := available.y < 440.0
 	var ultra_short := available.y < 300.0
+	# Short, sufficiently wide landscape: put inspection/parts actions beside
+	# navigation instead of consuming a separate row above the vehicle list.
+	# This leaves a complete 72/90dp card reachable even with Android insets.
+	var shared_toolbar := side_toolbar and short_view
 	# Short landscapes also need the footer workshop: at 351dp safe height
 	# a separate 48dp workshop leaves only 82dp for a readable 90dp card.
 	var workshop_in_footer := step == 2 and (
@@ -460,12 +464,23 @@ func _apply_responsive_layout() -> void:
 		header_height = maxf(header_height, _stage_header.get_combined_minimum_size().y / scale_factor)
 	_stage_rect(_stage_header, Rect2(margin, margin, available.x - margin * 2, header_height), scale_factor)
 	var tabs_y := margin + header_height + (0.0 if ultra_short else 8.0)
+	var tabs_width := available.x - margin * 2.0
+	var toolbar_rect := Rect2()
+	if shared_toolbar:
+		var toolbar_width := clampf(available.x * 0.42, 272.0, 390.0)
+		tabs_width -= toolbar_width + 8.0
+		toolbar_rect = Rect2(margin + tabs_width + 8.0, tabs_y, toolbar_width, 48.0)
+	var compact_tabs := shared_toolbar and tabs_width < 360.0
+	step_strip.add_theme_constant_override("separation", roundi(4.0 * scale_factor) if shared_toolbar else 8)
 	for index in range(step_buttons.size()):
 		var tab := step_buttons[index]
-		tab.text = ["Rennen", "Fahrer", "Karts", "Strecken", "Tempo"][index]
+		var label: String = ["Rennen", "Fahrer", "Karts", "Strecken", "Tempo"][index]
+		tab.text = ["Modus", "Fahrer", "Kart", "Welt", "Tempo"][index] if compact_tabs else label
+		tab.tooltip_text = label
+		tab.clip_text = compact_tabs
 		_set_physical_minimum(tab, Vector2(48, 48), scale_factor)
-		_set_physical_font(tab, 12 if narrow else 15, scale_factor)
-	_stage_rect(step_strip, Rect2(margin, tabs_y, available.x - margin * 2, 48), scale_factor)
+		_set_physical_font(tab, 12 if narrow or compact_tabs else 15, scale_factor)
+	_stage_rect(step_strip, Rect2(margin, tabs_y, tabs_width, 48), scale_factor)
 	var top := tabs_y + 60.0
 	var choices_rect: Rect2
 	if portrait:
@@ -482,8 +497,9 @@ func _apply_responsive_layout() -> void:
 	var parts_rect := choices_rect
 	if landscape_workshop:
 		# Reserve the toolbar above the list without reducing the height of the photo.
-		choices_rect.position.y += row_one + 56.0 if two_rows else 56.0
-		choices_rect.size.y = maxf(48.0, choices_rect.size.y - (row_one + 56.0 if two_rows else 56.0))
+		if not shared_toolbar:
+			choices_rect.position.y += row_one + 56.0 if two_rows else 56.0
+			choices_rect.size.y = maxf(48.0, choices_rect.size.y - (row_one + 56.0 if two_rows else 56.0))
 		parts_rect.size.y = available.y - margin - top
 	if parts_open:
 		# The parts editor owns its drawer. Its measured outer edge defines the camera stage.
@@ -560,12 +576,17 @@ func _apply_responsive_layout() -> void:
 	var actions := Rect2()
 	if landscape_workshop:
 		var view_width := choices_rect.size.x
-		if two_rows:  # Fold 2176x1812 cut a shared row to "R" and "We…"
+		if shared_toolbar:
+			view_width = maxf(112.0, roundf(toolbar_rect.size.x * 0.42))
+			actions = Rect2(toolbar_rect.position.x + view_width + 4.0, toolbar_rect.position.y,
+				toolbar_rect.size.x - view_width - 4.0, 48.0)
+		elif two_rows:  # Fold 2176x1812 cut a shared row to "R" and "We…"
 			actions = Rect2(margin, top + row_one, choices_rect.size.x, 48.0)
 		elif side_toolbar:
 			view_width = roundf(choices_rect.size.x * 0.42)
 			actions = Rect2(margin + view_width + 4.0, top, choices_rect.size.x - view_width - 4.0, 48.0)
-		_stage_rect(view_choice, Rect2(margin, top, view_width, 48.0), scale_factor)
+		var view_position := toolbar_rect.position if shared_toolbar else Vector2(margin, top)
+		_stage_rect(view_choice, Rect2(view_position, Vector2(view_width, 48.0)), scale_factor)
 	else:
 		view_choice.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 		view_choice.offset_left = -256 * scale_factor

@@ -40,6 +40,19 @@ func _run() -> void:
 		# The original 183-second limit predates the 6.18-km mine. Reference
 		# acceptance uses the same finite 900-second simulation bound here.
 		var maximum_frames: int = 54000 if is_reference else 11000
+		var refresh_jump: Dictionary = {}
+		var refresh_pads: Array[int] = []
+		var observed_pads: Dictionary = {}
+		var observed_landing := false
+		var launched := false
+		if track in ["holo_city", "crystal_canyon"]:
+			for ramp in game.world.action.kickers:
+				if ramp.get("highlight", "") == ("neon_sprung" if track == "holo_city" else "kristall_sprung"):
+					refresh_jump = ramp
+			for i in range(game.world.action.pads.size()):
+				if game.world.action.pads[i].get("highlight", "") == ("lichtgeschwindigkeit" if track == "holo_city" else "kristall_turbo"):
+					refresh_pads.append(i)
+			assert(not refresh_jump.is_empty() and refresh_pads.size() == 3, "Refresh must be installed")
 		var frames: int = 0
 		while not game.finished and frames < maximum_frames:
 			if is_reference:
@@ -49,10 +62,34 @@ func _run() -> void:
 				var direction: Vector3 = target - game.player.position
 				var heading: float = atan2(-direction.x, -direction.z)
 				game.steering = clampf(-angle_difference(game.player_heading, heading) * 2.3, -1, 1)
+			var was_airborne: bool = game.airborne
+			var prior_pads: int = game.action_pads_triggered
 			game._physics_process(1.0 / 60)
+			if not refresh_jump.is_empty():
+				var at: float = game.previous_road_distance
+				if not was_airborne and game.airborne:
+					launched = absf(at - float(refresh_jump.take_off)) < 3.0
+				if launched and was_airborne and not game.airborne:
+					var road: Dictionary = game.world.sample_road(game.player.position, at)
+					observed_landing = observed_landing or (
+						at > float(refresh_jump.take_off) and at <= float(refresh_jump.landing_road_end)
+						and absf(float(road.lateral)) < game.world.road_width_at(at) * 0.5
+						and absf(game.player.position.y - float(road.height)) < 0.5)
+					if observed_landing:
+						print("[RefreshDrive] ", refresh_jump.highlight, " lip=", refresh_jump.take_off, " landing=", at)
+					launched = false
+				if game.action_pads_triggered > prior_pads and game.boost_time > 0.0:
+					for i in refresh_pads:
+						var pad: Dictionary = game.world.action.pads[i]
+						if at >= float(pad.start) and at <= float(pad.end):
+							observed_pads[i] = true
+
 			frames += 1
 			if frames % 60 == 0:
 				await process_frame
+		if not refresh_jump.is_empty():
+			print("[RefreshDrive] ", track, " landed=", observed_landing, " triggered pads=", observed_pads.keys())
+			assert(observed_landing and observed_pads.size() == 3, "Real landing and all three turbo activations required")
 		assert(game.finished, "Every selected track must be finishable with physical input")
 		assert(game.checkpoint_index == 16, "Two laps cross all sixteen ordered gates")
 		assert(game.reset_count == 0, "A complete physical drive must not need a rescue")

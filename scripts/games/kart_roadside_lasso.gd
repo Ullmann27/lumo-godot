@@ -60,6 +60,9 @@ static func plan(race_world) -> Array[Dictionary]:
 		blocked.append(Vector2(thrill.x - 60.0, thrill.y + 30.0))
 	var taken: Array = []
 	var fractions: Array = [0.28, 0.87] if track_length > 900.0 else [0.51]
+	# Keep the final straight clear for the neon ramp and its landing.
+	if str(race_world.track_id) == "holo_city":
+		fractions = [0.28, 0.67]
 	for fraction in fractions:
 		var at: float = ACTION._free_start(fraction * track_length, 5.0, track_length, blocked, taken)
 		if at < 0.0:

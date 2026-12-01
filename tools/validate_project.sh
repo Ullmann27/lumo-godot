@@ -77,7 +77,9 @@ if [[ -n "${DISPLAY:-}" ]] || command -v xvfb-run >/dev/null 2>&1; then
   fi
   timeout 120s "${render_command[@]}" --audio-driver Dummy --rendering-method gl_compatibility --script scripts/tests/kart_world_regression.gd 2>&1 | tee /tmp/lumo-world-tests.log
   godot_log_ok /tmp/lumo-world-tests.log '\[KartWorldTests\] PASS' || exit 1
-  timeout 180s "${render_command[@]}" --verbose --audio-driver Dummy --rendering-method gl_compatibility --script scripts/tests/kart_pause_layout_regression.gd 2>&1 | tee /tmp/lumo-pause-layout-tests.log
+  # Full-size Fold matrix on software-rendered CI continued at the old 180s cutoff
+  # (GitLab job 18533994939). Keep every assertion and a finite watchdog.
+  timeout 600s "${render_command[@]}" --verbose --audio-driver Dummy --rendering-method gl_compatibility --script scripts/tests/kart_pause_layout_regression.gd 2>&1 | tee /tmp/lumo-pause-layout-tests.log
   godot_log_ok /tmp/lumo-pause-layout-tests.log '\[KartPauseLayoutTests\] PASS' || exit 1
 fi
 
