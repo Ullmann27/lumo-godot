@@ -100,6 +100,30 @@ func _case(pixels: Vector2i, saved: bool, density: float = 1.0,
 		if density > 1.0:
 			_check(card.size.y / garage._preview_dp_scale() >= 89.99,
 				"%s retains the readable 90dp Android card" % card.name)
+	_check(visible_cards == fleet.get_child_count(), "every fleet card can be shown completely")
+	# The recovered row must not overlap navigation, the scroll area or footer.
+	# Check the actual laid-out controls, not just requested rectangle sizes.
+	var controls: Array[Control] = []
+	for tab in garage.step_buttons:
+		controls.append(tab)
+	controls.append(garage.view_choice)
+	controls.append(garage.parts_bay.open_button)
+	controls.append(garage.parts_bay.stats_button)
+	var safe: Rect2 = game.safe_ui.get_global_rect().grow(0.01)
+	for i in range(controls.size()):
+		var control := controls[i]
+		var rect := control.get_global_rect()
+		_check(control.is_visible_in_tree() and safe.encloses(rect),
+			"%s visible inside safe area" % control.name)
+		_check(minf(rect.size.x, rect.size.y) / garage._preview_dp_scale() >= 47.99,
+			"%s has 48dp touch target" % control.name)
+		_check(not rect.intersects(scroll.get_global_rect()),
+			"%s does not overlap vehicle list" % control.name)
+		_check(not rect.intersects(garage.footer.get_global_rect()),
+			"%s does not overlap footer" % control.name)
+		for j in range(i + 1, controls.size()):
+			_check(not rect.intersects(controls[j].get_global_rect()),
+				"%s and %s do not overlap" % [control.name, controls[j].name])
 	var gecko: Button = fleet.get_node("KartCard_gecko_velo")
 	scroll.ensure_control_visible(gecko)
 	await _settle()
@@ -107,7 +131,7 @@ func _case(pixels: Vector2i, saved: bool, density: float = 1.0,
 		" density=", density, " safe_dp=", game.safe_ui.size / garage._preview_dp_scale(),
 		" list_dp=", scroll.size / garage._preview_dp_scale(),
 		" gecko_dp=", gecko.size / garage._preview_dp_scale(),
-		" complete_cards=", visible_cards, "/14",
+		" complete_cards=", visible_cards, "/", fleet.get_child_count(),
 		" list=", scroll.get_global_rect(), " gecko=", gecko.get_global_rect(),
 		" workshop=", garage.workshop_button.get_global_rect(),
 		" footer=", garage.footer.get_global_rect())
