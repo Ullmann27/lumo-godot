@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "4669b7d30bb5007025075d61d892fbc6ff17297a21ef3ee922e990637c52c90a",
+  "tools_root": "/tmp/lumo-release-20261201/native-agent/tools-restore/native-tools",
+  "verified_regular_files": 904,
+  "verified_symlinks": 4,
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "engine_version": "4.6.3.stable.official.7d41c59c4",
+  "python_probe": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "PyYAML": "6.0.3"
+  },
+  "engine_import_executed": false,
+  "candidate_export_executed": false
+}

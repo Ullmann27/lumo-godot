@@ -1,0 +1,12 @@
+{
+  "commit": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "tree": "160d98d121087a8d193ca628890f404bc6d27fb4",
+  "all_unique_blobs": 9649,
+  "unique_blob_raw_bytes": 1299295637,
+  "missing_blobs": 0,
+  "type_and_size_check": true,
+  "git_no_lazy_fetch": true,
+  "full_source_files_verified": false,
+  "independent_complete_backup": false,
+  "observed_at": "2026-12-01T04:07:43Z"
+}

@@ -1,0 +1,78 @@
+{
+  "started": {
+    "at": "2026-12-01T04:15:03Z",
+    "available_memory_bytes": 3908403200,
+    "free_bytes": {
+      "/tmp": 1550626816,
+      "/dev/shm": 5225701376,
+      "/workspace": 189009920
+    }
+  },
+  "verified_at": {
+    "at": "2026-12-01T04:15:06Z",
+    "available_memory_bytes": 3808243712,
+    "free_bytes": {
+      "/tmp": 1550622720,
+      "/dev/shm": 5225701376,
+      "/workspace": 189009920
+    }
+  },
+  "new_root": "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent",
+  "commit": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "tree": "160d98d121087a8d193ca628890f404bc6d27fb4",
+  "new_own_git_alternates": [
+    "/workspace/scratch/4e8c417d55ea/g/.git/objects",
+    "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/git-objects/workspace",
+    "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/git-objects/tmp"
+  ],
+  "all_unique_git_blobs_available": 9649,
+  "source_refs_unchanged": true,
+  "old_external_pools_modified": false,
+  "engine_executed": false,
+  "library_item_created_or_replaced": false,
+  "independent_complete_backup": false,
+  "materializer_sha256": "8ff8ec9426435cf106fa2936e1b0103707eb32e41f9ac3ce15f3aecf2850c348",
+  "migration_script_sha256": "4e9537e758703f7d4ccebb403d38c80295774d8624b88295a8945b4fab7839aa",
+  "own_old_copies_removed": [
+    "/workspace/scratch/d0f109f79329/lumo-native-objects-20261201/objects",
+    "/tmp/lumo-release-20261201/native-agent/blob-objects",
+    "/tmp/lumo-release-20261201/native-agent/source",
+    "/tmp/lumo-release-20261201/native-agent/tools-restore/native-tools"
+  ],
+  "finished": {
+    "at": "2026-12-01T04:15:06Z",
+    "available_memory_bytes": 4286615552,
+    "free_bytes": {
+      "/tmp": 1968013312,
+      "/dev/shm": 5225701376,
+      "/workspace": 769339392
+    }
+  },
+  "copies": [
+    {
+      "source": "/workspace/scratch/d0f109f79329/lumo-native-objects-20261201/objects",
+      "target": "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/git-objects/workspace",
+      "regular_bytes": 580304726,
+      "full_sha256_mode_link_readback": true
+    },
+    {
+      "source": "/tmp/lumo-release-20261201/native-agent/blob-objects",
+      "target": "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/git-objects/tmp",
+      "regular_bytes": 261776898,
+      "full_sha256_mode_link_readback": true
+    },
+    {
+      "source": "/tmp/lumo-release-20261201/native-agent/source",
+      "target": "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/source",
+      "regular_bytes": 470104,
+      "full_sha256_mode_link_readback": true
+    },
+    {
+      "source": "/tmp/lumo-release-20261201/native-agent/tools-restore/native-tools",
+      "target": "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/tools",
+      "regular_bytes": 153271358,
+      "full_sha256_mode_link_readback": true
+    }
+  ],
+  "full_migration_record_sha256": "abfea3c5454799986e97caddc89ce5208dbe85bc4b83ab90a81167dd5c60b7c9"
+}

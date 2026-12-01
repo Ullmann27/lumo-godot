@@ -1,0 +1,27 @@
+{
+  "commit": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "tree": "160d98d121087a8d193ca628890f404bc6d27fb4",
+  "checkout": "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/source",
+  "files": 10293,
+  "source_bytes": 1327374622,
+  "all_bytes_modes_git_blobs_verified": true,
+  "git_alternates": [
+    "/workspace/scratch/4e8c417d55ea/g/.git/objects",
+    "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/git-objects/workspace",
+    "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/git-objects/tmp"
+  ],
+  "history_shallow": true,
+  "independent_complete_backup": false,
+  "source_clean": true,
+  "engine_import_executed": false,
+  "after": {
+    "at": "2026-12-01T04:16:52Z",
+    "available_memory_bytes": 4208664576,
+    "free_bytes": {
+      "/tmp": 1965223936,
+      "/dev/shm": 5225701376,
+      "/workspace": 769339392
+    }
+  },
+  "source_inventory_sha256": "b9687c8c4e9f547d8890730543d6605e8f3412c15b70aefc4003ca2250f2492f"
+}

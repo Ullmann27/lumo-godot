@@ -1,0 +1,13 @@
+{
+  "phase": "workspace-pool",
+  "objects": 1502,
+  "raw_bytes": 590000000,
+  "actual_pool_bytes": 580304726,
+  "all_requested_object_types_and_sizes_verified": true,
+  "source_refs_unchanged": true,
+  "alternates_for_fetch": [
+    "/tmp/lumo-release-20261201/native-agent/source/.git/objects"
+  ],
+  "existing_read_only_object_pool": "/workspace/scratch/4e8c417d55ea/g/.git/objects",
+  "independent_complete_backup": false
+}

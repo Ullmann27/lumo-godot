@@ -1,0 +1,87 @@
+{
+  "source_commit": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "source_tree": "160d98d121087a8d193ca628890f404bc6d27fb4",
+  "files": [
+    {
+      "path": "docs/evidence/native-preparation-20261201/README.md",
+      "bytes": 4442,
+      "sha256": "be3707d66ff2fbe189dfdd40aade3436f0f6c84c6f02bd5540145f0872d95ac3",
+      "git_blob": "b19b992333819b57fadb846de8e3c55c3c53f22c"
+    },
+    {
+      "path": "docs/evidence/native-preparation-20261201/candidate-contract-tests.log",
+      "bytes": 3811,
+      "sha256": "2dff93d36401686eb63d3d5353ac78831732d5a3aac6c73b42346b065bbaf629",
+      "git_blob": "dc945e5fbc3214045584a20a6933844d4e553ebf"
+    },
+    {
+      "path": "docs/evidence/native-preparation-20261201/canonical-tree-crosscheck.json",
+      "bytes": 458,
+      "sha256": "2e9f6682832259ed4eac35c463c7815772befdf15a802683de99852f92a76e90",
+      "git_blob": "00daa34b910112f209dfb1994acd0e46dc9f6cbd"
+    },
+    {
+      "path": "docs/evidence/native-preparation-20261201/complete-git-object-availability.json",
+      "bytes": 382,
+      "sha256": "c4211239177221b33206071af2fd8985aee77def3f63b6ac12c2cf6bfa034665",
+      "git_blob": "49e31a097793b535a4db526dbdfbd5d20b53ee11"
+    },
+    {
+      "path": "docs/evidence/native-preparation-20261201/disk-staging-migration-summary.json",
+      "bytes": 3064,
+      "sha256": "ca166aea7e59c52c2913f2f54967d2adb12159d8bdadf82de39ca903c3214f8e",
+      "git_blob": "a17ff31c03f07219af62fcb113180aeda5717eb7"
+    },
+    {
+      "path": "docs/evidence/native-preparation-20261201/full-input-verified.json",
+      "bytes": 1017,
+      "sha256": "4fec99ca339370f4e2ec643f2366bbd8fd8432c2ee570866f10d7c845fe698f2",
+      "git_blob": "cb4804bd271c6adee91c71d11d4688a1ef7c58e0"
+    },
+    {
+      "path": "docs/evidence/native-preparation-20261201/materialize-native-input.py",
+      "bytes": 11815,
+      "sha256": "8ff8ec9426435cf106fa2936e1b0103707eb32e41f9ac3ce15f3aecf2850c348",
+      "git_blob": "11b526a403580cf38fd54241f12476864924ab1b"
+    },
+    {
+      "path": "docs/evidence/native-preparation-20261201/migrate-own-native-staging.py",
+      "bytes": 4515,
+      "sha256": "4e9537e758703f7d4ccebb403d38c80295774d8624b88295a8945b4fab7839aa",
+      "git_blob": "88c63382297fcfa174d6ba82c6db530bbc0f49cb"
+    },
+    {
+      "path": "docs/evidence/native-preparation-20261201/native-doctor-default-01.json",
+      "bytes": 4171,
+      "sha256": "7eb00d7110535b66b6d46573bafc9df9e8ff651ee110ccf776af820ef9fd1ae3",
+      "git_blob": "3ef3549b98cdbb15e20cf35e86da95363fb590c3"
+    },
+    {
+      "path": "docs/evidence/native-preparation-20261201/restored-tool-verification.json",
+      "bytes": 569,
+      "sha256": "5976b2921ea871601576f632025f7d19f832cdb3cdc7a56dd619b35b48d90e1a",
+      "git_blob": "711f6a59fe8b0b8c31d00b288862914624d829d6"
+    },
+    {
+      "path": "docs/evidence/native-preparation-20261201/tmp-pool-verified.json",
+      "bytes": 496,
+      "sha256": "87843573fc7a01929585d0ab829c4ce8fdc442d4165794792bbdfee47554d318",
+      "git_blob": "dc0b149254fbbd5ab0411b1cf7163bc9539eff71"
+    },
+    {
+      "path": "docs/evidence/native-preparation-20261201/tool-archive-inspection.json",
+      "bytes": 894,
+      "sha256": "a936a02141630ca80dfe7b5626746f9def247897cdcd23c7fd639b04d3372a9c",
+      "git_blob": "4c01d2a56f9a0a518956392fa779fc6f4b6e5117"
+    },
+    {
+      "path": "docs/evidence/native-preparation-20261201/workspace-pool-verified.json",
+      "bytes": 426,
+      "sha256": "c015bd286137e75b68980b896f3e74cd27458eba0879c419037d913660f3b46a",
+      "git_blob": "c7d4037f6642500757c34b1121c04b07c4109437"
+    }
+  ],
+  "engine_import_executed": false,
+  "candidate_export_executed": false,
+  "release_accepted": false
+}

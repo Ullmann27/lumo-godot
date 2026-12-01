@@ -1,0 +1,34 @@
+{
+  "archive": "/workspace/scratch/d0f109f79329/native-library-recovery-20261201/LUMO-native-tools-4.6.3-20261130.tar.gz",
+  "bytes": 81668815,
+  "sha256": "4669b7d30bb5007025075d61d892fbc6ff17297a21ef3ee922e990637c52c90a",
+  "members": 1028,
+  "expanded_regular_bytes": 153271358,
+  "top_level": [
+    "native-tools"
+  ],
+  "links": [
+    {
+      "name": "native-tools/python/bin/python",
+      "target": "python3",
+      "kind": "symlink"
+    },
+    {
+      "name": "native-tools/python/bin/python3",
+      "target": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "kind": "symlink"
+    },
+    {
+      "name": "native-tools/python/bin/python3.12",
+      "target": "python3",
+      "kind": "symlink"
+    },
+    {
+      "name": "native-tools/python/lib64",
+      "target": "lib",
+      "kind": "symlink"
+    }
+  ],
+  "executed": false,
+  "extracted": false
+}

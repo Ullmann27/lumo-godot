@@ -1,0 +1,12 @@
+{
+  "commit": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "tree": "160d98d121087a8d193ca628890f404bc6d27fb4",
+  "tracked_entries": 10293,
+  "every_path_mode_blob_matches_github_tree": true,
+  "git_no_lazy_fetch": true,
+  "lfs_materialized": false,
+  "full_checkout_materialized": false,
+  "engine_executed": false,
+  "metadata_tree_file_sha256": "16a741c2f9525e3ec8f9bd8d5153c06aefa492ac18db61fce268eca0e1389b40",
+  "observed_at": "2026-12-01T03:56:31Z"
+}
