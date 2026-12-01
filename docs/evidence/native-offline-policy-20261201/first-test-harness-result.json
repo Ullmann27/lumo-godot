@@ -1,0 +1,30 @@
+{
+  "scope": "local product check only",
+  "provider_acceptance": false,
+  "source_commit": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "command": [
+    "python3",
+    "/tmp/lumo-release-20261201/native-agent/run-policy-red-green.py"
+  ],
+  "cwd": "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/producer-work-a21a8b30/pck-export",
+  "started_at": "2026-12-01T05:07:58Z",
+  "timeout_seconds": 200,
+  "resource_abort": null,
+  "timeout_abort": false,
+  "external_memory_abort_floor_bytes": 943718400,
+  "observer_sha256": "df7a4d945bf2a25288ee9e1770ace1d956d7083e4a11dab5da703e75c71a2d0d",
+  "observer_rlimit_as": [
+    -1,
+    -1
+  ],
+  "observer_rlimit_data": [
+    -1,
+    -1
+  ],
+  "cgroup_memory_events_available": false,
+  "exit_code": 1,
+  "finished_at": "2026-12-01T05:09:28Z",
+  "elapsed_seconds": 90.316,
+  "minimum_available_memory_bytes": 4698308608,
+  "max_child_rss_kib": 175080
+}

@@ -4,6 +4,7 @@ extends Node
 ## Nur das eigene Kart wird gesteuert; das andere zeigt die übertragene Fahrt (geglättet).
 ## Bricht die Verbindung ab, fährt das Kind allein weiter.
 
+const CANDIDATE_POLICY = preload("res://scripts/games/kart_friends/kart_candidate_policy.gd")
 const SESSION = preload("res://scripts/games/kart_friends/kart_lan_session.gd")
 const CODEC = preload("res://scripts/games/kart_friends/kart_ghost_codec.gd")
 const VEHICLE = preload("res://scripts/games/kart_vehicle.gd")
@@ -30,6 +31,8 @@ var _entry_skin_scale := -1.0
 
 
 func setup(owner_island: Node, name: String) -> void:
+	if not CANDIDATE_POLICY.LAN_ALLOWED:
+		return
 	island = owner_island
 	player_name = name
 	session = SESSION.new()
@@ -87,6 +90,8 @@ func _info() -> Dictionary:
 
 ## Raum-Fenster: Raum öffnen oder mit Code beitreten.
 func open_lobby() -> void:
+	if not CANDIDATE_POLICY.LAN_ALLOWED:
+		return
 	if is_instance_valid(panel):
 		panel.queue_free()
 	panel = PanelContainer.new()

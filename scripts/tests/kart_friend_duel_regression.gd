@@ -209,7 +209,8 @@ func _run() -> void:
 			FileAccess.get_file_as_bytes("user://kart_geister".path_join(exported[0]))
 		)
 		_check(
-			bool(back.ok) and str(back.meta.name) == "Lena", "Rückspiel-Geist trägt den Namen Lena"
+			bool(back.ok) and str(back.meta.name) == "Freund",
+			"Rückspiel-Geist verwendet trotz altem Profilnamen nur den neutralen Namen"
 		)
 		_check(
 			bool(back.ok) and str(back.meta.track_version) == version,

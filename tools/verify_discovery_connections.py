@@ -21,8 +21,8 @@ HELPERS = {
         "f7296a802d15c382dbcc77640373a0f53e30306fcaab3de869549ff1656de89d",
         "da8eed7d6383fcbc82a03596518a5fcc3b9a00c5"),
     "run_godot_probe.py": (
-        "e1836029a196e4dcd4a4f47fd8c2010c5b460ec5bf4c0578e90e75d3a5d2ea13",
-        "c23859ece2d62101d000d7a89556fda5d3fe4105"),
+        "666f0adc5e987fd63d7a7928e39d6d4788a59d2d2a6f306ad6517a554a23fa34",
+        "dfc7c5ac5e6d7bcd1d9155dde11974f5d034931c"),
 }
 PROBES = (
     ("learning_world_regression", "headless", 420, "[LearningWorld] PASS checks=5347"),

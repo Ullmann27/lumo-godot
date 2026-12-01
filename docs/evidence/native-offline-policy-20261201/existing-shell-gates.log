@@ -1,0 +1,9 @@
+test_clean_pass_is_accepted (test_legacy_log_policy.LegacyLogPolicyTests.test_clean_pass_is_accepted) ... ok
+test_exit_zero_with_post_pass_resource_error_is_rejected (test_legacy_log_policy.LegacyLogPolicyTests.test_exit_zero_with_post_pass_resource_error_is_rejected) ... ok
+test_missing_pass_is_rejected (test_legacy_log_policy.LegacyLogPolicyTests.test_missing_pass_is_rejected) ... ok
+test_post_pass_script_error_is_rejected (test_legacy_log_policy.LegacyLogPolicyTests.test_post_pass_script_error_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.195s
+
+OK

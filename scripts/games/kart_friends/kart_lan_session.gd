@@ -13,6 +13,7 @@ signal race_start(track: String, delay: float)
 signal friend_finished(time: float)
 signal friend_left(text: String)
 
+const CANDIDATE_POLICY = preload("res://scripts/games/kart_friends/kart_candidate_policy.gd")
 const PORT: int = 47630
 const PROTOCOL: int = 1
 const MAX_PACKET: int = 512
@@ -65,6 +66,8 @@ static func octet_for_code(code: String) -> int:
 
 ## Eigene private IPv4-Adresse im WLAN (192.168/16, 10/8, 172.16/12), sonst "".
 static func local_address() -> String:
+	if not CANDIDATE_POLICY.LAN_ALLOWED:
+		return ""
 	var best: String = ""
 	for address in IP.get_local_addresses():
 		var parts: PackedStringArray = str(address).split(".")
@@ -90,6 +93,9 @@ func _prefix() -> String:
 
 ## Gerät A: Raum öffnen. info = {name, driver, kart, track, track_version}.
 func host(info: Dictionary) -> bool:
+	if not CANDIDATE_POLICY.LAN_ALLOWED:
+		_set_state("closed", CANDIDATE_POLICY.LAN_STATUS)
+		return false
 	close("")
 	me = _clean_info(info)
 	var address: String = (
@@ -113,6 +119,9 @@ func host(info: Dictionary) -> bool:
 
 ## Gerät B: Raum mit Code betreten.
 func join(code: String, info: Dictionary) -> bool:
+	if not CANDIDATE_POLICY.LAN_ALLOWED:
+		_set_state("closed", CANDIDATE_POLICY.LAN_STATUS)
+		return false
 	close("")
 	me = _clean_info(info)
 	var octet: int = octet_for_code(code)
@@ -205,6 +214,8 @@ func _process(delta: float) -> void:
 
 
 func poll(delta: float) -> void:
+	if not CANDIDATE_POLICY.LAN_ALLOWED:
+		return
 	if peer == null:
 		return
 	_clock += delta
@@ -349,6 +360,8 @@ func _begin_race(track: String, delay: float) -> void:
 
 
 func _send(message: Dictionary, reliable: bool = true) -> void:
+	if not CANDIDATE_POLICY.LAN_ALLOWED:
+		return
 	if peer == null or peer.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED:
 		return
 	peer.transfer_mode = (

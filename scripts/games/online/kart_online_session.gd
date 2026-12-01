@@ -1,6 +1,6 @@
 extends Node
-## Internet transport for a consented two-player race. No cloud account, chat or profile data.
-## The full device key never leaves this file except in the first TLS-authenticated packet.
+## Legacy Internet account transport, disabled by the fixed candidate policy.
+## Re-enabling requires a separately reviewed source change and complete release checks.
 
 signal status_changed(state: String, text: String)
 signal invitation_received(invitation: Dictionary)
@@ -15,6 +15,7 @@ signal friend_finished(time: float)
 signal result_received(result: Dictionary)
 signal friend_left(text: String)
 
+const CANDIDATE_POLICY = preload("res://scripts/games/kart_friends/kart_candidate_policy.gd")
 const PROTOCOL: int = 1
 const MAX_PACKET: int = 4096
 const MAX_INCOMING: int = 16384
@@ -101,6 +102,9 @@ static func id_for_key(value: String) -> String:
 
 
 func configure(url: String, child_key: String = "standalone") -> bool:
+	if not CANDIDATE_POLICY.ONLINE_ALLOWED:
+		_set_status("offline", CANDIDATE_POLICY.ONLINE_STATUS)
+		return false
 	endpoint = url.strip_edges()
 	var scope: String = child_key.sha256_text()
 	if identity_path == IDENTITY_FILE:
@@ -163,6 +167,8 @@ func _save_identity() -> bool:
 
 
 func set_alias(value: String) -> bool:
+	if not CANDIDATE_POLICY.ONLINE_ALLOWED:
+		return false
 	if _socket != null or not valid_alias(value) or (registered and value != alias):
 		return false
 	var previous: String = alias
@@ -217,6 +223,9 @@ func forget_friend(uid: String) -> void:
 
 
 func connect_online() -> bool:
+	if not CANDIDATE_POLICY.ONLINE_ALLOWED:
+		_set_status("offline", CANDIDATE_POLICY.ONLINE_STATUS)
+		return false
 	if not _valid_endpoint(endpoint) or my_id.is_empty() or not valid_alias(alias):
 		_set_status("offline", "Online ist noch nicht eingerichtet.")
 		return false
@@ -336,6 +345,8 @@ func send_finish() -> void:
 
 
 func _send(message: Dictionary) -> void:
+	if not CANDIDATE_POLICY.ONLINE_ALLOWED:
+		return
 	if _socket == null or _socket.get_ready_state() != WebSocketPeer.STATE_OPEN:
 		return
 	var encoded: String = JSON.stringify(message)
@@ -348,6 +359,8 @@ func _process(_delta: float) -> void:
 
 
 func poll() -> void:
+	if not CANDIDATE_POLICY.ONLINE_ALLOWED:
+		return
 	if _socket == null:
 		return
 	_socket.poll()
