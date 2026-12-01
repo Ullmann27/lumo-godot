@@ -12,13 +12,19 @@ func _initialize() -> void:
 
 
 func _game(mode: String, reduced: bool = false):
+	var router: Node = root.get_node("SceneRouter")
+	var previous_options: Dictionary = router.get("launch_options").duplicate(true)
+	if reduced:
+		var reduced_options: Dictionary = previous_options.duplicate(true)
+		reduced_options["reduceAnimations"] = true
+		router.set("launch_options", reduced_options)
 	var game = load(GAME).instantiate()
 	game.intro_mode = mode
 	root.add_child(game)
-	await process_frame
-	await process_frame
 	if reduced:
-		game.reduced_motion = true
+		router.set("launch_options", previous_options)
+	await process_frame
+	await process_frame
 	return game
 
 
@@ -39,6 +45,19 @@ func _run() -> void:
 	assert(plain.menu_active and is_instance_valid(plain.garage))
 	assert(not is_instance_valid(plain.intro), "--script-Prüfungen sehen das Menü sofort")
 	await _drop(plain)
+
+	# Der Host-Schalter unterdrückt auch einen erzwungenen Vorspann vor dem Aufbau.
+	var reduced_game = await _game("force", true)
+	assert(
+		reduced_game.host_reduce_motion and reduced_game.reduced_motion,
+		"Host-Einstellung aktiviert reduzierte Bewegung"
+	)
+	assert(not is_instance_valid(reduced_game.intro), "Reduzierte Bewegung überspringt den Vorspann")
+	assert(
+		reduced_game.menu_active and reduced_game.garage.is_visible_in_tree(),
+		"Menü ist ohne Vorspann verfügbar"
+	)
+	await _drop(reduced_game)
 
 	var game = await _game("force")
 	assert(is_instance_valid(game.intro), "Erster Kart-Einstieg zeigt das Intro")
@@ -92,7 +111,7 @@ func _run() -> void:
 	if render:
 		DirAccess.make_dir_recursive_absolute(out_path.get_base_dir())
 		assert(sheet.save_png(out_path) == OK)
-	print("[KartIntro] PASS: Film, Dekoder, Touch/Zurück, Menü und einmaliger Einstieg")
+	print("[KartIntro] PASS: Film, Dekoder, Reduced Motion, Touch/Zurück, Menü und einmaliger Einstieg")
 	# Let the asynchronous audio mixer release the final stopped playback.
 	await create_timer(0.2).timeout
 	quit(0)
