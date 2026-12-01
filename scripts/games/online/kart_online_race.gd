@@ -3,6 +3,7 @@ extends Node
 ## Online uses the normal kart physics and two laps; the other kart is a real
 ## interpolated opponent, with no invented AI replacement after a disconnect.
 
+const CANDIDATE_POLICY = preload("res://scripts/games/kart_friends/kart_candidate_policy.gd")
 const SESSION = preload("res://scripts/games/online/kart_online_session.gd")
 const CODEC = preload("res://scripts/games/kart_friends/kart_ghost_codec.gd")
 const CATALOG = preload("res://scripts/games/kart_catalog.gd")
@@ -35,6 +36,8 @@ var _offered_setup: Dictionary = {}
 
 
 func setup(owner_island: Node, url: String, child_key: String = "standalone") -> void:
+	if not CANDIDATE_POLICY.ONLINE_ALLOWED:
+		return
 	island = owner_island
 	session = SESSION.new()
 	session.name = "KartOnlineSession"
@@ -72,6 +75,8 @@ func setup(owner_island: Node, url: String, child_key: String = "standalone") ->
 
 
 func connect_if_registered() -> void:
+	if not CANDIDATE_POLICY.ONLINE_ALLOWED:
+		return
 	if _configured and session.registered and session.state == "offline":
 		session.connect_online()
 
@@ -128,6 +133,8 @@ func _selected_track() -> String:
 
 
 func open_lobby() -> void:
+	if not CANDIDATE_POLICY.ONLINE_ALLOWED:
+		return
 	if is_instance_valid(overlay):
 		return
 	_stop_lan()

@@ -312,6 +312,16 @@ func _make_route(
 
 
 func _open_game(destination: String) -> void:
+	if destination == "world" and HostBridge.is_embedded():
+		# Re-enter through Flutter's existing World owner/lesson flow. Local
+		# class/subject choices cannot replace the child's active school profile.
+		if HostBridge.request_world_from_hub():
+			_subtitle.text = "Deine Welt wird geöffnet …"
+			for button in _choice_buttons:
+				button.disabled = true
+		else:
+			_subtitle.text = "Deine Welt konnte gerade nicht geöffnet werden. Bitte versuche es erneut."
+		return
 	# Deep-copy existing child, motion and save keys. A direct village card
 	# selects the real economy, not the classic empty settlement.
 	var subject := "Deutsch" if _subject.selected == 1 else "Mathematik"

@@ -8,6 +8,7 @@ extends RefCounted
 ## Der Freundes-Geist verändert nie die eigenen Bestzeiten: er ersetzt nur die
 ## Abspiel-Liste dieses einen Rennens; gespeichert wird weiterhin nur die eigene Fahrt.
 
+const CANDIDATE_POLICY = preload("res://scripts/games/kart_friends/kart_candidate_policy.gd")
 const CODEC = preload("res://scripts/games/kart_friends/kart_ghost_codec.gd")
 const CATALOG = preload("res://scripts/games/kart_catalog.gd")
 const VEHICLE = preload("res://scripts/games/kart_vehicle.gd")
@@ -36,10 +37,10 @@ var online: Node
 var share_allowed: bool = false
 
 
-## Liest Startoptionen (App: kartFriendGhost = Textform, playerName = Vorname).
+## Liest den ausdrücklich gewählten lokalen Freundes-Geist. Profilnamen bleiben privat.
 func load_options(options: Dictionary) -> void:
-	# Leerer Vorname (keine Freigabe) → Anzeigename „Freund“, nie ein Fehler.
-	player_name = CODEC.clean_name(str(options.get("playerName", "")))
+	# Auch alte Startoptionen dürfen keinen Profilnamen in eine geteilte Datei übernehmen.
+	player_name = CANDIDATE_POLICY.SHARED_DRIVER_NAME
 	share_allowed = options.get("friendsGhostShare", false) == true
 	friend = {}
 	rejected = ""
@@ -73,12 +74,12 @@ func attach(island: Node) -> void:
 	var options: Dictionary = SceneRouter.launch_options.duplicate(true)
 	options.merge(HostBridge.launch_options(), true)
 	load_options(options)
-	if options.get("friendsLan", false) == true and lan == null:
+	if CANDIDATE_POLICY.LAN_ALLOWED and options.get("friendsLan", false) == true and lan == null:
 		lan = LAN_RACE.new()
 		lan.name = "KartLanRace"
 		island.add_child(lan)
 		lan.setup(island, player_name)
-	if options.get("friendsOnline", false) == true and online == null:
+	if CANDIDATE_POLICY.ONLINE_ALLOWED and options.get("friendsOnline", false) == true and online == null:
 		online = ONLINE_RACE.new()
 		online.name = "KartOnlineRace"
 		island.add_child(online)
@@ -335,7 +336,7 @@ func export_best(island: Node) -> Dictionary:
 				"driver": str(island.selected_driver),
 				"kart": str(island.selected_kart),
 				"difficulty": str(island.difficulty),
-				"name": player_name,
+				"name": CANDIDATE_POLICY.SHARED_DRIVER_NAME,
 				"time": time,
 			}
 		)
@@ -354,12 +355,12 @@ func share_best(island: Node) -> void:
 		return
 	var bytes: PackedByteArray = result.bytes
 	var file_name: String = (
-		"Lumo-Geist_%s_%s.lumogeist" % [player_name.replace(" ", "-"), str(island.track_id)]
+		"Lumo-Geist_%s_%s.lumogeist" % [CANDIDATE_POLICY.SHARED_DRIVER_NAME, str(island.track_id)]
 	)
 	var title: String = (
 		"%s fordert dich in Lumo Kart heraus: %s in %s"
 		% [
-			player_name,
+			CANDIDATE_POLICY.SHARED_DRIVER_NAME,
 			_track_name(str(island.track_id)),
 			format_time(
 				float(island.records.config.get_value("times", island.records.record_key, 0.0))

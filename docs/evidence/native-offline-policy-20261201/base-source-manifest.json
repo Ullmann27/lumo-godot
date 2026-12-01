@@ -1,0 +1,57 @@
+{
+  "base_commit": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "base_tree": "160d98d121087a8d193ca628890f404bc6d27fb4",
+  "scope": "partial isolated source patch; no assets or full checkout claimed",
+  "files": [
+    {
+      "path": "scripts/games/online/kart_online_session.gd",
+      "sha256": "3a88506b85deda0c99a182cbc97028487c6c0f1ffb311f31ab649bd8e853bcd1",
+      "git_blob": "d07f1c8ad6cacd08598b0380246fdf119f2abb7d",
+      "bytes": 21709
+    },
+    {
+      "path": "scripts/games/online/kart_online_race.gd",
+      "sha256": "bdd0ce32f33f2b2b39a3f3bb90122975cdfaabb5a85699c03315ccc682746dc1",
+      "git_blob": "6aa0fa886e3bde428465fede247a5304a3671f39",
+      "bytes": 24189
+    },
+    {
+      "path": "scripts/games/kart_friends/kart_lan_session.gd",
+      "sha256": "67d3c61f25649ee63c28f59e149c487c2d274b1c81b884c460e3f360ce61b313",
+      "git_blob": "24f7a3afcf5c406972104fb55073fa4269c8fe35",
+      "bytes": 13384
+    },
+    {
+      "path": "scripts/games/kart_friends/kart_lan_race.gd",
+      "sha256": "2705247a8cd7796fe2740babe13366c5af0e887d862e20b7c60c2a62cdf380b4",
+      "git_blob": "1d2aa28badabe3d91ebe0436cd818bba144e8a7a",
+      "bytes": 13377
+    },
+    {
+      "path": "scripts/games/kart_friends/kart_friend_duel.gd",
+      "sha256": "3bef5eb924adc5388f95e8d256318ebfeb526f27c11075709fdb14f88238669c",
+      "git_blob": "88b2e308866425278ae51ea42af554a4e3f38dc6",
+      "bytes": 16356
+    },
+    {
+      "path": "tools/verify_discovery_connections.py",
+      "sha256": "5edab9f77acaa4114281b74166eec3dbf306eb5b574f677c03190a379081dfaf",
+      "git_blob": "c00ca9873106c974d66282cddfdcfaf5eb3bbebc",
+      "bytes": 23700
+    },
+    {
+      "path": "tools/validate_project.sh",
+      "bytes": 5883,
+      "git_blob": "8bf701e08e32a0f4edd833b0a5bb8378f11acfdc",
+      "sha256": "b021147be4fe905879ce2874b323c9afef30a6c83ea241029c310cbc32f349d4",
+      "mode": "100755"
+    },
+    {
+      "path": "scripts/tests/kart_friend_duel_regression.gd",
+      "bytes": 10762,
+      "git_blob": "ecf59699e58fc6fc82a68ac6ead84aafd39f9d4d",
+      "sha256": "7c76bbac7f60d61363c1174b7eea67bbb9d11bf7762ad0cb2fb38ef74520576e",
+      "mode": "100644"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "files": [
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/README.md",
+      "bytes": 6967,
+      "sha256": "c097c04896a822d00107ae0ae9aed7b005ee7570fedd6896f8d8532cff94ba18",
+      "git_blob": "b6290706711bae8d8b0fd46313faade3f795e3e1",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/actual-method-observer.json",
+      "bytes": 926,
+      "sha256": "9d5922fc620f5de59ef6a760d54aa0dd63d4cfc00c1e38eec3238c22a59d373c",
+      "git_blob": "4f01a5c4cfa4a117822393709e92d65066a35101",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/actual-method-observer.py",
+      "bytes": 6193,
+      "sha256": "df7a4d945bf2a25288ee9e1770ace1d956d7083e4a11dab5da703e75c71a2d0d",
+      "git_blob": "075a87924bf6874aa7e77d5de25880319926f51e",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/actual-method-results.json",
+      "bytes": 7353,
+      "sha256": "e7bb0f5da7e299a156098cad6d9b8365e19bba0d749117dd80ee0fdd178190b0",
+      "git_blob": "da7bab5d850b50cda69ffe3ef9b3cf3652c88657",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/actual-method-runner.py",
+      "bytes": 5172,
+      "sha256": "7882c39f6f79439fa46a414d05f085b1cfd79bc9f0ab04da888faf732d47f462",
+      "git_blob": "a6d0ab1e84a27dbd67cf013dc3f5737e00431f7c",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/base-source-manifest.json",
+      "bytes": 2175,
+      "sha256": "307c39652163d889ab9a1f3d7241dd219695d84a4d67c29fe2d69d9efabb2edc",
+      "git_blob": "3dc9c0c191490d5e81fb936696140583a679785d",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/candidate-green.log",
+      "bytes": 714,
+      "sha256": "8429b65fc3ba4ef8bc7844a0db15453d1bcd53cfc4bc03b6cebfde2bb60d9799",
+      "git_blob": "959fb5795868a1cfea739c9008091aec6492f6ec",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/discovery-helper-pin-green.log",
+      "bytes": 3643,
+      "sha256": "b632571906911358afc43e1b5e8b407f38fd3401f373c93145e888d929130ab2",
+      "git_blob": "842756191539cb7783a9fcfcbd6f5c7e8907240d",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/discovery-original-suite.log",
+      "bytes": 44033,
+      "sha256": "c1f5bd39465f6c68e0f4096f8f034d144d63b74048698ae58eeea2860531cd75",
+      "git_blob": "71b630636b929c86f171a33e4554d59fe4c913f2",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/existing-shell-gates.log",
+      "bytes": 620,
+      "sha256": "8dcde0744c89b02b62d7ec98d4a6f475cfa68c69492278e38df9bd9ab48d162c",
+      "git_blob": "a777d571a18af7e9411cdb276a2fbd253ec271ed",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/first-test-harness-error.log",
+      "bytes": 1409,
+      "sha256": "4fc940e0cde75d9a37fc556a19c599d0103fc84752a9b99b470dfd262a3c9a63",
+      "git_blob": "483c9654efd4ce7f097e9b53a2bd0ccd39ea92c3",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/first-test-harness-result.json",
+      "bytes": 924,
+      "sha256": "958c13a04dc6e264fcc94113eb25f58534dbbfcc34eab9a162da8027cd387866",
+      "git_blob": "b111cc8546d9d6c8f0a88a347ce4a11f20dbeb82",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/independent-review-v2.json",
+      "bytes": 3216,
+      "sha256": "7af149510ee5d50a130b659c9c64b4655e4b124bf6f773cb4c2ef2485b9e2e3e",
+      "git_blob": "c940d2531e77c71635fa043949d9d348f4cfa109",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/independent-review.json",
+      "bytes": 4551,
+      "sha256": "ec9dbee0c9623a10a765835bc6a0a27e9831e73ee07c532c572130d0672f5b9f",
+      "git_blob": "a441ef88ff2a69818c5d0f2e7607bb9a6b81d2f4",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/original-red.log",
+      "bytes": 769,
+      "sha256": "70c6682afceaff5fc2ee36c2896fc6efbc7e98518598d7fab67d86822e205682",
+      "git_blob": "b41360c70c2433f2191c29e8a711e40479ac41a5",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/evidence/native-offline-policy-20261201/source-patch-manifest.json",
+      "bytes": 3724,
+      "sha256": "91761e294d1f1618c9eb75301c1ee56de4d369daebcc07143541b7aac689b2b1",
+      "git_blob": "a8fa946bcda1c7c80db0dfc468f6b401e61efbbb",
+      "mode": "100644"
+    }
+  ],
+  "scope": "exact evidence bytes; no full-product acceptance"
+}

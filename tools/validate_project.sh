@@ -21,6 +21,8 @@ timeout 120s "$GODOT" --headless --editor --import --quit 2>&1 | tee /tmp/lumo-i
 if grep -qE 'SCRIPT ERROR|Parse Error|ERROR:' /tmp/lumo-import.log; then exit 1; fi
 timeout 120s "$GODOT" --headless --script scripts/tests/kart_regression.gd 2>&1 | tee /tmp/lumo-kart-tests.log
 godot_log_ok /tmp/lumo-kart-tests.log '\[KartTests\] PASS' || exit 1
+timeout 120s "$GODOT" --headless --audio-driver Dummy --script scripts/tests/kart_candidate_policy_regression.gd 2>&1 | tee /tmp/lumo-kart-candidate-policy-tests.log
+godot_log_ok /tmp/lumo-kart-candidate-policy-tests.log '^\[KartCandidatePolicy\] PASS checks=[1-9][0-9]*;' || exit 1
 timeout 120s "$GODOT" --headless --script scripts/tests/host_bridge_regression.gd 2>&1 | tee /tmp/lumo-host-tests.log
 godot_log_ok /tmp/lumo-host-tests.log '\[HostBridgeTests\] PASS' || exit 1
 timeout 120s "$GODOT" --headless --script scripts/tests/jump_regression.gd 2>&1 | tee /tmp/lumo-jump-tests.log

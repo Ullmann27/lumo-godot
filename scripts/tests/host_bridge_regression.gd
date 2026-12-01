@@ -4,6 +4,7 @@ extends SceneTree
 ## Contract/lifecycle regression for Flutter's native LumoHost plugin.
 
 const SCENE_TEARDOWN = preload("res://scripts/tests/helpers/kart_scene_teardown.gd")
+const HUB_WORLD_HANDOFF = preload("res://scripts/tests/helpers/hub_world_handoff_checks.gd")
 
 
 class FakeHost:
@@ -70,6 +71,9 @@ func _run() -> void:
 	var bridge = root.get_node("HostBridge")
 	assert(not bridge.is_embedded(), "Standalone has no native host")
 	assert(not bridge.return_to_app("games"))
+	if not HUB_WORLD_HANDOFF.run(self):
+		quit(1)
+		return
 	_test_integer_ack_bridge(bridge)
 	var fake := FakeHost.new()
 	root.add_child(fake)

@@ -19,11 +19,16 @@ from pathlib import Path
 import re
 import subprocess
 
+import git_identity_guard as identity_guard
+
 SOURCE = "https://github.com/Ullmann27/lumo-godot.git"
 TARGETS = {
     "88341388": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot.git",
     "89650561": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot-import-20261130.git",
+    "88341389": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen.git",
 }
+CANONICAL_SOURCES = {project: SOURCE for project in TARGETS}
+CANONICAL_SOURCES["88341389"] = "https://github.com/Ullmann27/lumo-lernen.git"
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 
 
@@ -37,6 +42,10 @@ def require(condition: bool, message: str) -> None:
 
 
 def git(repo: Path | None, *arguments: str, allow_failure: bool = False) -> subprocess.CompletedProcess:
+    try:
+        identity_guard.check_environment()
+    except identity_guard.GitIdentityError as error:
+        raise TransportError(str(error)) from error
     command = ["git"] + (["-C", str(repo)] if repo is not None else []) + list(arguments)
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}, timeout=1800)
@@ -86,11 +95,19 @@ def digest(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def require_unambiguous_repository(repo: Path) -> None:
+    try:
+        identity_guard.check_repository(repo)
+    except identity_guard.GitIdentityError as error:
+        raise TransportError(str(error)) from error
+
+
 def backup_target(target: str, before: dict[str, str], directory: Path) -> tuple[Path, dict]:
     require(bool(before), "An empty target needs a separately reviewed initialization")
     directory.mkdir(parents=True, exist_ok=False)
     repo = directory / "objects.git"
-    git(None, "init", "--bare", str(repo))
+    git(None, "init", "--bare", "--template=", str(repo))
+    require_unambiguous_repository(repo)
     git(repo, "fetch", "--no-tags", target,
         "refs/heads/*:refs/snapshot/heads/*", "refs/tags/*:refs/snapshot/tags/*")
     raw = git(repo, "for-each-ref", "--format=%(objectname) %(refname)", "refs/snapshot").stdout.decode()
@@ -102,9 +119,17 @@ def backup_target(target: str, before: dict[str, str], directory: Path) -> tuple
     bundle = directory / "target-before.bundle"
     git(repo, "bundle", "create", str(bundle.resolve()), "--all")
     empty = directory / "verification.git"
-    git(None, "init", "--bare", str(empty))
+    git(None, "init", "--bare", "--template=", str(empty))
+    require_unambiguous_repository(empty)
     # Verification in an empty repository rejects a bundle needing prerequisites.
     git(empty, "bundle", "verify", str(bundle.resolve()))
+    git(empty, "fetch", "--no-tags", "--no-write-fetch-head", str(bundle.resolve()),
+        "refs/snapshot/*:refs/verified/*")
+    git(empty, "fsck", "--full", "--strict")
+    restored_raw = git(empty, "for-each-ref", "--format=%(objectname) %(refname)", "refs/verified").stdout.decode()
+    restored = {name.replace("refs/verified/", "refs/", 1): oid
+                for oid, name in (line.split(" ", 1) for line in restored_raw.splitlines())}
+    require(restored == before, "Independent bundle reconstruction does not preserve every target head and tag")
     bundled = git(repo, "bundle", "list-heads", str(bundle.resolve())).stdout.decode()
     heads = {name.replace("refs/snapshot/", "refs/", 1): oid
              for oid, name in (line.split(" ", 1) for line in bundled.splitlines())}
@@ -172,28 +197,63 @@ def synchronize(source: str, target: str, ref: str, expected: str, directory: Pa
     return result
 
 
+def local_identity(repo: Path, expected: str) -> dict:
+    require_unambiguous_repository(repo)
+    require(git(repo, "rev-parse", "--is-shallow-repository").stdout.strip() == b"false",
+            "Local production checkout must have complete history")
+    require(not git(repo, "status", "--porcelain=v1", "--untracked-files=all").stdout.strip(),
+            "Local production checkout changed; preserve and reconcile it first")
+    flags = git(repo, "ls-files", "-v", "-z").stdout.split(b"\0")
+    require(all(not item or item[:1] == b"H" for item in flags),
+            "Local index has hidden/skip-worktree entries; explicit source verification is required")
+    commit = git(repo, "rev-parse", "HEAD^{commit}").stdout.decode().strip()
+    require(commit == expected, "Local production HEAD differs from the selected canonical commit")
+    tree = git(repo, "rev-parse", expected + "^{tree}").stdout.decode().strip()
+    return {"commit": commit, "tree": tree, "git_worktree_clean": True,
+            "external_resources_verified": False}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project-id", choices=sorted(TARGETS), required=True)
     parser.add_argument("--branch", required=True)
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--backup-directory", type=Path)
+    parser.add_argument("--local-repository", type=Path,
+                        help="Also verify the clean local production HEAD before and after the remote operation")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     try:
         ref = branch_ref(args.branch)
         require(SHA.fullmatch(args.source_commit) is not None, "Full canonical GitHub commit required")
         target = TARGETS[args.project_id]
+        source_url = CANONICAL_SOURCES[args.project_id]
+        local_before = local_identity(args.local_repository, args.source_commit) if args.local_repository else None
         if args.apply:
             require(args.backup_directory is not None, "An unused backup directory is required before writing")
-            result = synchronize(SOURCE, target, ref, args.source_commit, args.backup_directory.resolve())
+            result = synchronize(source_url, target, ref, args.source_commit, args.backup_directory.resolve())
         else:
-            source, destination = refs(SOURCE), refs(target)
+            source, destination = refs(source_url), refs(target)
             require(source.get(ref) == args.source_commit, "Canonical branch does not match requested source")
             result = {"status": "READ_ONLY_INVENTORY", "source_refs": source, "target_refs": destination,
                       "source_commit": args.source_commit, "destination_commit": destination.get(ref),
                       "ancestry_and_payload_verification": "NOT_RUN", "push_performed": False,
                       "release_accepted": False}
+        if args.local_repository:
+            local_after = local_identity(args.local_repository, args.source_commit)
+            require(local_after == local_before, "Local checkout changed during synchronization")
+            source_after, destination_after = refs(source_url), refs(target)
+            same = source_after.get(ref) == destination_after.get(ref) == args.source_commit
+            parity = {"schema": "lumo.local-github-gitlab-parity/v1", "project_id": args.project_id,
+                      "local": local_after, "github": source_after.get(ref), "gitlab": destination_after.get(ref),
+                      "same_commit_and_git_tree": same, "resource_acceptance": False,
+                      "checked_at_utc": datetime.now(timezone.utc).isoformat()}
+            if args.apply:
+                save_new(args.backup_directory.resolve() / "local-remote-parity.json", parity)
+                require(same, "Post-operation GitHub/GitLab heads diverge; preserve the partial result")
+            result["local_remote_parity"] = parity
+        else:
+            result["local_remote_parity"] = "NOT_CHECKED"
         print(json.dumps(result, sort_keys=True))
         return 0
     except (TransportError, OSError, subprocess.TimeoutExpired) as error:

@@ -12,6 +12,7 @@ var _host: Object
 var _options: Dictionary = {}
 var _result_ids: Dictionary = {}
 var _return_pending: bool = false
+var _world_handoff_pending: bool = false
 var _pending_rewards: Dictionary = {}
 var _persisted_reward_ids: Dictionary = {}
 
@@ -208,6 +209,31 @@ func return_to_app(destination: String, payload: Dictionary = {}) -> bool:
 	_return_pending = true
 	returned.emit(target, result)
 	print("[LumoHost] return: %s" % target)
+	return true
+
+
+## The embedded hub must let Flutter establish World's original mission owner
+## and fresh Activity session. Do not send a school result from the hub session.
+func request_world_from_hub() -> bool:
+	if (
+		not is_embedded()
+		or str(_options.get("scene", "")) != "games"
+		or not supports_method(_host, &"requestWorldFromHub")
+	):
+		return false
+	if _return_pending:
+		return _world_handoff_pending
+	if not retry_pending_rewards():
+		return_failed.emit(SAVE_FAILURE)
+		return false
+	var session := str(_options.get("sessionId", ""))
+	var accepted = _host.call("requestWorldFromHub", session)
+	if not durable_ack(accepted):
+		return_failed.emit(SAVE_FAILURE)
+		return false
+	_return_pending = true
+	_world_handoff_pending = true
+	returned.emit("games", {"sessionId": session, "openGame": "world"})
 	return true
 
 
