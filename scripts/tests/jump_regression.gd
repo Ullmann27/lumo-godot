@@ -1,5 +1,7 @@
 extends SceneTree
 
+const TEARDOWN = preload("res://scripts/tests/helpers/kart_scene_teardown.gd")
+
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -99,6 +101,12 @@ func _run() -> void:
 	)
 	game.queue_free()
 	await process_frame
+	# Sky-trial stingers (GameSoundscape -> AudioManager) can still be playing
+	# here; the mixer must really release them before the process ends.
+	assert(
+		await TEARDOWN.release_audio(self, root, "[JumpTests]"),
+		"Jump stinger playback must be released before exit"
+	)
 	print(
 		(
 			"[JumpTests] PASS: full twelve-island adventure, collisions, jump, "
