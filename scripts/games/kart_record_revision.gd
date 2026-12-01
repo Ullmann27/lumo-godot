@@ -10,8 +10,9 @@ const PHYSICS_REVISION: String = "p20261129-r2"
 const COURSE_REVISIONS: Dictionary = {
 	"sonnenhafen": "20261129-r2",
 	"bergwelt": "20261129-r2",
-	"holo_city": "20261129-r2",
-	"crystal_canyon": "20261129-r2",
+	# New action layout candidate; prior records remain stored under r2.
+	"holo_city": "20261201-r1",
+	"crystal_canyon": "20261201-r1",
 	"jungle_temple": "20261129-r2",
 	"candy_cloud": "20261129-r2",
 	"volcano_night": "20261129-r2",
