@@ -78,6 +78,14 @@ func _performance_parts(garage, bay) -> void:
 	var base_factors: Dictionary = workshop.multipliers("comet")
 	bay._on_open()
 	bay._on_slot("engine")
+	await _frames(2)
+	_check(bay.slot_tabs.size() == TUNING.PART_SLOTS.size(), "Alle Steckplätze direkt in der Teileleiste")
+	_check(bay.slot_tabs["engine"].button_pressed, "Motor-Tab ist markiert")
+	_check(bay.slot_tabs["engine"].custom_minimum_size.y >= 48.0 * _dp - 0.5, "Direkter Tab hat mindestens 48 dp")
+	bay.slot_tabs["tires"].pressed.emit()
+	_check(bay.slot == "tires" and bay.slot_tabs["tires"].button_pressed, "Reifen direkt anwählbar")
+	bay.slot_tabs["engine"].pressed.emit()
+	_check(bay.slot == "engine" and not bay.slot_tabs["tires"].button_pressed, "Kategorien bleiben synchron")
 	_check(bay.tiles.size() >= 3 and bay.tiles.has("serie"), "Motor: Serie + Varianten")
 	var pictures := 0
 	for id in bay.tiles:
@@ -89,6 +97,8 @@ func _performance_parts(garage, bay) -> void:
 	await _frames(4)
 	var vehicle = _vehicle(garage.preview_kart)
 	_check(_count_mounts(vehicle, "Engine_Sprint") == 1, "Sprintmotor sofort am Kart (Vorschau)")
+	var preview_tag := bay.tiles["sprint"].find_child("PartTag", true, false) as Label
+	_check(preview_tag != null and preview_tag.text == "Vorschau", "Nicht montierter Motor ist als Vorschau gekennzeichnet")
 	var values: Dictionary = bay.dyno_values
 	_check(
 		values.has("top_kmh") and values.has("sprint_s"), "Prüfstand zeigt Endtempo und Anfahren"

@@ -45,6 +45,8 @@ var stats_bars
 var stats_title: Label
 var title_label: Label
 var category: OptionButton
+var slot_scroll: ScrollContainer
+var slot_tabs: Dictionary = {}
 var part_title: Label
 var tile_scroll: ScrollContainer
 var body_scroll: ScrollContainer
@@ -238,6 +240,29 @@ func _build_panel() -> void:
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body_scroll.add_child(body)
 	column = body
+	# Direct, scrollable slot buttons: no mandatory dropdown navigation.
+	slot_scroll = ScrollContainer.new()
+	slot_scroll.name = "PartSlotStrip"
+	slot_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	slot_scroll.follow_focus = true
+	column.add_child(slot_scroll)
+	var slot_row := HBoxContainer.new()
+	slot_row.add_theme_constant_override("separation", 6)
+	slot_scroll.add_child(slot_row)
+	for slot_id in TUNING.PART_SLOTS:
+		var tab := Button.new()
+		tab.name = "PartSlot_" + str(slot_id)
+		tab.text = str(TUNING.SLOT_NAMES[slot_id])
+		tab.toggle_mode = true
+		tab.custom_minimum_size = Vector2(48, 48)
+		tab.add_theme_font_override("font", UI.HEADING)
+		tab.add_theme_stylebox_override("normal", _style(Color("21333f"), Color("465f6b"), 12))
+		tab.add_theme_stylebox_override("hover", _style(Color("28434e"), ACCENT, 12))
+		tab.add_theme_stylebox_override("pressed", _style(Color("30483f"), ACCENT, 12))
+		tab.add_theme_stylebox_override("hover_pressed", _style(Color("30483f"), ACCENT, 12))
+		tab.pressed.connect(_on_slot.bind(str(slot_id)))
+		slot_row.add_child(tab)
+		slot_tabs[slot_id] = tab
 	tile_scroll = ScrollContainer.new()
 	tile_scroll.name = "PartVariants"
 	tile_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -365,6 +390,9 @@ func _on_slot(slot_id: String) -> void:
 	slot = slot_id
 	_focused = false
 	category.select(TUNING.PART_SLOTS.find(slot))
+	for key in slot_tabs:
+		slot_tabs[key].set_pressed_no_signal(key == slot)
+	_reveal_current_slot.call_deferred()
 	tile_scroll.scroll_horizontal = 0
 	body_scroll.scroll_vertical = 0
 	_build_tiles()
@@ -432,6 +460,12 @@ func _build_tiles() -> void:
 	_refresh_dyno()
 
 
+func _reveal_current_slot() -> void:
+	var tab: Button = slot_tabs.get(slot)
+	if _open and is_instance_valid(tab) and tab.is_visible_in_tree():
+		slot_scroll.ensure_control_visible(tab)
+
+
 func _reveal_current_tile() -> void:
 	var tile: Button = tiles.get(_current(slot))
 	if _open and is_instance_valid(tile) and tile.is_visible_in_tree():
@@ -455,6 +489,8 @@ func _tag_text(option: Dictionary, id: String) -> String:
 	var mounted: bool = id == _saved(slot)
 	if not _owned(slot, id):
 		return "★ %d" % int(option.get("cost", 0))
+	if pending.has(slot) and id == _current(slot):
+		return "Vorschau"
 	return "Montiert" if mounted else "Verfügbar"
 
 
@@ -476,7 +512,17 @@ func _on_tile(id: String) -> void:
 	else:
 		pending[slot] = id
 	for key in tiles:
-		tiles[key].set_pressed_no_signal(key == id)
+		var tile: Button = tiles[key]
+		tile.set_pressed_no_signal(key == id)
+		var tag := tile.find_child("PartTag", true, false) as Label
+		if tag != null:
+			tag.text = _tag_text(TUNING.option(slot, key), str(key))
+			tag.add_theme_color_override("font_color", _tag_colour(str(key)))
+	if not menu.reduced_motion:
+		var picture := tiles[id].find_child("PartPicture", true, false) as TextureRect
+		if picture != null:
+			picture.self_modulate = Color(1, 1, 1, 0.62)
+			picture.create_tween().tween_property(picture, "self_modulate", Color.WHITE, 0.18)
 	_reveal_current_tile.call_deferred()
 	var vehicle = _vehicle()
 	if vehicle != null:
@@ -495,6 +541,7 @@ func _enter_focus() -> void:
 func _sync_focus() -> void:
 	var close_view := _compact_portrait and _focused
 	category.visible = not close_view
+	slot_scroll.visible = not close_view
 	tile_scroll.visible = not close_view
 	part_title.visible = close_view
 	if close_view:
@@ -889,6 +936,10 @@ func relayout(ui_scale: float, stage: Rect2, drawer: Rect2, actions: Rect2) -> v
 	var compact := drawer.size.x < 380.0 * ui_scale
 	category.custom_minimum_size = Vector2((108 if compact else 150) * ui_scale, 48 * ui_scale)
 	category.add_theme_font_size_override("font_size", roundi(16 * ui_scale))
+	for tab in slot_tabs.values():
+		tab.custom_minimum_size = Vector2(48, 48) * ui_scale
+		tab.add_theme_font_size_override("font_size", roundi(14 * ui_scale))
+	slot_scroll.custom_minimum_size.y = 48.0 * ui_scale + slot_scroll.get_h_scroll_bar().get_combined_minimum_size().y
 	var popup := category.get_popup()
 	var popup_font_size := roundi(17 * ui_scale)
 	popup.add_theme_font_size_override("font_size", popup_font_size)
