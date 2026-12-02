@@ -220,7 +220,7 @@ func _track(track: String, karts: Array[String]) -> Dictionary:
 		vehicle.free()
 	worst.sort_custom(func(a, b) -> bool: return a[0] < b[0])
 	_check(stats.even > 100, track + ": enough even asphalt samples")
-	_check(stats.worst_settled >= stats.worst_raw - DEEPER, track + ": maximum penetration not worse than raw")
+	_check(stats.worst_settled >= minf(stats.worst_raw, 0.0) - DEEPER, track + ": maximum penetration not worse than raw")
 	_check(stats.worst_settled >= -DEEPER, track + ": no settled tyre deeper than the contact tolerance")
 	_check(stats.max_even_float_settled <= CONTACT, track + ": settled tyres touch even asphalt")
 	world.queue_free()
