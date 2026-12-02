@@ -255,7 +255,12 @@ func _reference_road(world, data: Dictionary, root: Node3D) -> void:
 			var bb: Basis = world.frame(b)
 			var ha: float = world.road_width_at(a) * 0.5
 			var hb: float = world.road_width_at(b) * 0.5
-			ENV._strip(world, deck, a, b, -ha, ha, -hb, hb, 0.0)
+			# Deck columns (ENV.DECK_COLUMNS) as in production, still built
+			# through the uncached _strip(): the comparison stays about the cache.
+			for column in range(ENV.DECK_COLUMNS):
+				var u0: float = float(column) / float(ENV.DECK_COLUMNS) * 2.0 - 1.0
+				var u1: float = float(column + 1) / float(ENV.DECK_COLUMNS) * 2.0 - 1.0
+				ENV._strip(world, deck, a, b, ha * u0, ha * u1, hb * u0, hb * u1, 0.0)
 			for side: float in [-1.0, 1.0]:
 				ENV._strip(world, paint, a, b, side * (ha - 0.28), side * (ha - 0.10), side * (hb - 0.28), side * (hb - 0.10), 0.018)
 				var curb_tool: SurfaceTool = red if floori(a / 3.0) % 2 == 0 else paint

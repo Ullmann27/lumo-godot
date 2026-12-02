@@ -18,6 +18,8 @@ const GOLD: Color = Color("ffcc60")
 const WOOD: Color = Color("966037")
 const STONE: Color = Color("bfa47b")
 const CHUNK: float = 160.0
+## Strips across the drawn road deck (see _road).
+const DECK_COLUMNS: int = 8
 
 
 static func build(world, geometry_only: bool) -> void:
@@ -190,7 +192,15 @@ static func _road(world, data: Dictionary) -> void:
 			var pb: Vector3 = centres[index + 1]
 			var ha: float = halves[index]
 			var hb: float = halves[index + 1]
-			_span(deck, a, b, pa, pb, ba, bb, -ha, ha, -hb, hb, 0.0)
+			# The deck is 14-16 m wide. As one quad per 2 m it folded along its
+			# diagonal wherever the bank changes and lay up to 10 cm above the
+			# road between two rows (Apex 1167 m); tyres dipped into that fold.
+			# DECK_COLUMNS strips of about 1.9 m follow the road surface. Same
+			# vertices on both edges, same UV (lateral metres, distance).
+			for column in range(DECK_COLUMNS):
+				var u0: float = float(column) / float(DECK_COLUMNS) * 2.0 - 1.0
+				var u1: float = float(column + 1) / float(DECK_COLUMNS) * 2.0 - 1.0
+				_span(deck, a, b, pa, pb, ba, bb, ha * u0, ha * u1, hb * u0, hb * u1, 0.0)
 			for side: float in [-1.0, 1.0]:
 				_span(paint, a, b, pa, pb, ba, bb, side * (ha - 0.28), side * (ha - 0.10), side * (hb - 0.28), side * (hb - 0.10), 0.018)
 				var curb_tool: SurfaceTool = red if floori(a / 3.0) % 2 == 0 else paint
