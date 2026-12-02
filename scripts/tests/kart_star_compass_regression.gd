@@ -328,6 +328,7 @@ func _touch_target() -> void:
 
 
 func _run() -> void:
+	root.size = Vector2i(1280,720)
 	root.get_node("SceneRouter").launch_options = {"childKey": "star-compass"}
 	_timing()
 	game = load("res://scenes/games/kart_island.tscn").instantiate()

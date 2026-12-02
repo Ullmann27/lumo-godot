@@ -359,6 +359,7 @@ func _course_run(track: String) -> void:
 
 
 func _run() -> void:
+	root.size = Vector2i(1280,720)
 	root.get_node("SceneRouter").launch_options = {"childKey": "items-all-courses"}
 	var selected: Array[String] = TRACKS.IDS.duplicate()
 	var report := ""
