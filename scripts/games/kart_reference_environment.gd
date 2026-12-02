@@ -487,6 +487,13 @@ static func _coastal_ground(world, data: Dictionary) -> void:
 	terrain.name = "ConnectedLagoonHeadlands"
 	world.add_child(terrain)
 	var built: int = 0
+	# Adjacent 6 m strips share their border section exactly: the end distance
+	# of one strip is the start distance of the next, chunk borders included.
+	# _coast_section is a pure function of the finished road, so the end
+	# section is carried over instead of being sampled a second time. Strips
+	# after a gap (bridge, bay, cut) do not match and are sampled as before.
+	var carried_at: Array[float] = [NAN, NAN]
+	var carried: Array = [[], []]
 	for chunk in range(ceili(float(world.length) / CHUNK)):
 		var rock := _new_surface()
 		var turf := _new_surface()
@@ -499,8 +506,15 @@ static func _coastal_ground(world, data: Dictionary) -> void:
 			if not _ground_at(data, a + 0.01) or not _ground_at(data, b - 0.01):
 				continue
 			for side in [-1.0, 1.0]:
-				var left: Array[Vector3] = _coast_section(world, data, a, side)
+				var slot: int = 0 if side < 0.0 else 1
+				var left: Array[Vector3]
+				if carried_at[slot] == a:
+					left = carried[slot]
+				else:
+					left = _coast_section(world, data, a, side)
 				var right: Array[Vector3] = _coast_section(world, data, b, side)
+				carried_at[slot] = b
+				carried[slot] = right
 				for layer in range(left.size() - 1):
 					var a0: Vector3 = left[layer]
 					var a1: Vector3 = left[layer + 1]
