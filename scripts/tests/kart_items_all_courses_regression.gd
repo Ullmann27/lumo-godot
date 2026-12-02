@@ -65,6 +65,9 @@ func _place_racers() -> void:
 		fposmod(game.distance, game.track_length), game.lane
 	)
 	game.player_heading = game._heading(fposmod(game.distance, game.track_length))
+	# Teleport fixtures must update attitude as the production driver does.
+	# Otherwise the old ramp normal turns a lead rival into false vertical separation.
+	game.player.global_basis = game.world.frame(fposmod(game.distance, game.track_length))
 	for i in range(game.opponents.size()):
 		game.opponents[i].global_position = game._track_position(
 			fposmod(game.opponent_distances[i], game.track_length), game.opponent_lanes[i]
@@ -186,6 +189,10 @@ func _rockets(row: Dictionary, base: float) -> void:
 	_check(is_instance_valid(game.player_pods) and game.player_pods.pairs_left() == 2, "Halter links/rechts gefüllt")
 	game._use_item()
 	_check(game.rocket_phase == "armed" and game.item_runtime.projectiles.is_empty(), "erster Druck schärft, feuert nicht")
+	var rival_at: Vector3 = game.opponents[1].global_position
+	game.opponents[1].global_position = rival_at + game.player.global_basis.y * 6.0
+	_check(game._pick_lock_target() != 1, "ein Rivale auf einer getrennten Höhenebene wird nicht gewählt")
+	game.opponents[1].global_position = rival_at
 	for frame in range(90):
 		game._update_item_experience(STEP)
 	_check(game.lock_target == 1 and game.lock_progress >= 1.0, "Zielerfassung rastet auf den Rivalen voraus ein")

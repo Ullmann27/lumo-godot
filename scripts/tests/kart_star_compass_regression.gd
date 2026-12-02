@@ -297,11 +297,19 @@ func _reduced_motion() -> void:
 
 
 func _touch_target() -> void:
-	# 48 dp auf einem 360-dp-Handy = 96 px der 720er Projektbasis.
-	var side: float = minf(
-		game.item_button.custom_minimum_size.x, game.item_button.custom_minimum_size.y
-	)
-	_check(side >= 96.0, "Item-Feld ≥ 48 dp (%.0f px Basis)" % side)
+	# Measure the real target in device-independent units on a 360-dp wide
+	# display. The unrelated desktop fixture (1280×720) has a mouse layout.
+	var host := root.get_node("HostBridge")
+	host._options["displayDensity"] = 3.0
+	root.size = Vector2i(1080,2340)
+	await process_frame
+	await process_frame
+	game._apply_safe_area(Rect2(0,44,0,52), Vector2(root.size))
+	game._apply_responsive_layout()
+	await process_frame
+	var target_dp: Vector2 = game.item_button.size * Vector2(root.size) / root.get_visible_rect().size / 3.0
+	var side: float = minf(target_dp.x,target_dp.y)
+	_check(side >= 47.5, "Item-Feld ≥ 48 dp (%.1f dp)" % side)
 	# Kart läuft quer: schmales Handy (2340×1080 → 1560×720 Basis) und Fold offen.
 	for case in [
 		[Vector2(1560, 720), Rect2(Vector2(1240, 560), Vector2(112, 112))],
@@ -345,7 +353,7 @@ func _run() -> void:
 	_direct_grant_ends_compass()
 	_race_end()
 	_reduced_motion()
-	_touch_target()
+	await _touch_target()
 	game.abandoned = true
 	game.queue_free()
 	await process_frame
