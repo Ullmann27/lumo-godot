@@ -114,6 +114,10 @@ const BOOST_ACCELERATION_MULTIPLIER: float = POWERTRAIN.BOOST_ACCELERATION
 const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
 const PART_CATALOG = preload("res://scripts/games/kart_part_catalog.gd")
 const PRODUCTION_VEHICLE = preload("res://scripts/games/kart_production_vehicle.gd")
+## Grounded karts ride this far above the sampled road (gameplay height used by
+## placement, landing and tests). The visible kart is lowered by the same amount
+## so production tyres touch the asphalt instead of floating 3.5 cm above it.
+const GROUND_CLEARANCE: float = 0.035
 const RESULT_KIT = preload("res://scripts/games/kart_result_kit.gd")
 const RESULT_BADGE = preload("res://scripts/games/kart_result_badge.gd")
 const RESULT_WIDGETS = preload("res://scripts/games/kart_result_widgets.gd")
@@ -653,6 +657,7 @@ func _build_world() -> void:
 	var driver: Dictionary = CATALOG.entry(CATALOG.DRIVERS, selected_driver)
 	player.set_look(_ensure_workshop().look(selected_kart))
 	player.configure(selected_driver, driver.color, selected_kart)
+	player.set_road_contact_drop(GROUND_CLEARANCE)
 	player.set_animated_lumo_enabled(true)
 	player.reduced_motion = reduced_motion
 	player.set_graphics_quality(graphics_profile)
@@ -715,6 +720,7 @@ func _build_world() -> void:
 	var rival_karts: Array[String] = _rival_karts()
 	for i in range(rival_count):
 		var opponent: LumoRaceKart = VEHICLE.new()
+		opponent.set_road_contact_drop(GROUND_CLEARANCE)
 		opponent.set_meta("roadside_speed_factor", 1.0)
 		opponent.set_meta("reference_rival", reference_rivals)
 		# Without the authored roster a fox can race as a rival: then it is
@@ -779,6 +785,7 @@ func _build_world() -> void:
 			ghost = friend_duel.build_ghost(self)
 			if ghost == null and not records.replay.is_empty():
 				ghost = VEHICLE.new()
+				ghost.set_road_contact_drop(GROUND_CLEARANCE)
 				# Lumo's ghost is the real Lumo as well, not the stand-in figure.
 				ghost.set_animated_lumo_enabled(selected_driver == "fox")
 				ghost.configure(selected_driver, Color("d3faff"), selected_kart)

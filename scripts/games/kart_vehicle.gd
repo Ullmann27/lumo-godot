@@ -97,6 +97,12 @@ var racing_rest_grips: Array[Vector3] = []
 var wheel_rest_grips: Array[Vector3] = []
 ## Seat height of the stand-in figure; its bob and hop move around this value.
 var driver_rest_height: float = 0.0
+## Race placement keeps the vehicle origin a fixed clearance above the sampled
+## road (gameplay height). Production tyres end at vehicle y = 0, so a racing
+## context lowers the whole visible kart (body, tyres, driver, lamps, far mesh)
+## by that clearance; garage and menu previews keep 0.
+var road_contact_drop: float = 0.0
+var _applied_contact_drop: float = 0.0
 ## Original Lumo stays behind his existing explicit adapter switch. Authored
 ## rival rigs have their own helper and never replace this character path.
 var animated_lumo_enabled := false
@@ -512,6 +518,7 @@ func _rebuild() -> void:
 	racing_rest_grips.clear()
 	wheel_rest_grips.clear()
 	driver_rest_height = 0.0
+	_applied_contact_drop = 0.0
 	head = null
 	tail = null
 	jaw = null
@@ -733,6 +740,7 @@ func _build() -> void:
 		_seat_stand_in_driver()
 		_make_far_mesh()
 		_merge_static(self)
+		_apply_road_contact_drop()
 		return
 	# Comet, Glider, Aurora GT und die sechs Profil-Designs nutzen die gelofteten Karosserien,
 	# Blitz, Terra, Koloss, Phantom und Stella den Plattenbaukasten (_build_aero).
@@ -766,6 +774,27 @@ func _seat_stand_in_driver() -> void:
 	driver.position += Vector3(0.0, -0.38, 0.13)
 	driver_rest_height = driver.position.y
 	wheel_rest_grips.assign(production_vehicle.wheel_rest_grips)
+
+
+func set_road_contact_drop(value: float) -> void:
+	road_contact_drop = maxf(0.0, value)
+	_apply_road_contact_drop()
+
+
+## Moves every direct visual child by the change in drop. Seat-bound drivers
+## that attach later read the lowered seat and follow automatically.
+func _apply_road_contact_drop() -> void:
+	if not is_instance_valid(production_vehicle):
+		return
+	var change: float = road_contact_drop - _applied_contact_drop
+	if absf(change) < 0.000001:
+		return
+	for child in get_children():
+		var node := child as Node3D
+		if node != null:
+			node.position.y -= change
+	driver_rest_height -= change
+	_applied_contact_drop = road_contact_drop
 
 
 func _build_production_vehicle() -> bool:
