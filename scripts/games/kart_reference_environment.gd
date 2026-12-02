@@ -166,24 +166,38 @@ static func _road(world, data: Dictionary) -> void:
 		var caps: SurfaceTool = _new_surface()
 		var underside: SurfaceTool = _new_surface()
 		var wrote: bool = false
+		# Road frame, centre line point and width of every sample are evaluated
+		# once and shared by all strips of both neighbouring spans. Previously
+		# each 2 m span re-evaluated frame() about 48 times through _strip() and
+		# position_at(). position_at(d, lateral) is exactly centre + frame.x *
+		# lateral, so every vertex, normal and UV stays bit-identical.
+		var frames: Array[Basis] = []
+		var centres: Array[Vector3] = []
+		var halves: Array[float] = []
+		for d: float in samples:
+			frames.append(world.frame(d))
+			centres.append(world.curve.sample_baked(fposmod(d, world.length), true))
+			halves.append(world.road_width_at(d) * 0.5)
 		for index in range(samples.size() - 1):
 			var a: float = samples[index]
 			var b: float = samples[index + 1]
 			if b - a < 0.001 or _inside_cut((a + b) * 0.5, cuts):
 				continue
 			wrote = true
-			var ba: Basis = world.frame(a)
-			var bb: Basis = world.frame(b)
-			var ha: float = world.road_width_at(a) * 0.5
-			var hb: float = world.road_width_at(b) * 0.5
-			_strip(world, deck, a, b, -ha, ha, -hb, hb, 0.0)
+			var ba: Basis = frames[index]
+			var bb: Basis = frames[index + 1]
+			var pa: Vector3 = centres[index]
+			var pb: Vector3 = centres[index + 1]
+			var ha: float = halves[index]
+			var hb: float = halves[index + 1]
+			_span(deck, a, b, pa, pb, ba, bb, -ha, ha, -hb, hb, 0.0)
 			for side: float in [-1.0, 1.0]:
-				_strip(world, paint, a, b, side * (ha - 0.28), side * (ha - 0.10), side * (hb - 0.28), side * (hb - 0.10), 0.018)
+				_span(paint, a, b, pa, pb, ba, bb, side * (ha - 0.28), side * (ha - 0.10), side * (hb - 0.28), side * (hb - 0.10), 0.018)
 				var curb_tool: SurfaceTool = red if floori(a / 3.0) % 2 == 0 else paint
-				_strip(world, curb_tool, a, b, side * ha, side * (ha + 0.60), side * hb, side * (hb + 0.60), 0.028)
-				_strip(world, teal, a, b, side * (ha + 0.60), side * (ha + 1.20), side * (hb + 0.60), side * (hb + 1.20), -0.025)
-				var left: Vector3 = world.position_at(a, side * (ha + 0.30))
-				var right: Vector3 = world.position_at(b, side * (hb + 0.30))
+				_span(curb_tool, a, b, pa, pb, ba, bb, side * ha, side * (ha + 0.60), side * hb, side * (hb + 0.60), 0.028)
+				_span(teal, a, b, pa, pb, ba, bb, side * (ha + 0.60), side * (ha + 1.20), side * (hb + 0.60), side * (hb + 1.20), -0.025)
+				var left: Vector3 = pa + ba.x * (side * (ha + 0.30))
+				var right: Vector3 = pb + bb.x * (side * (hb + 0.30))
 				# Open rails retain the view of the coast and supported lower decks.
 				for band: Vector2 in [Vector2(0.18, 0.36), Vector2(0.51, 0.65), Vector2(0.83, 0.96)]:
 					_quad(walls, left + ba.y * band.x, right + bb.y * band.x,
@@ -212,6 +226,14 @@ static func _road(world, data: Dictionary) -> void:
 		_mesh(segment, "DeckFoundation", underside, foundation)
 	world.set_meta("reference_road_chunks", chunk_count)
 	world.set_meta("reference_road_gaps", cuts)
+
+
+## _strip() with the frames and centre points of both ends already known.
+static func _span(tool: SurfaceTool, a: float, b: float, pa: Vector3, pb: Vector3,
+		ba: Basis, bb: Basis, la: float, ra: float, lb: float, rb: float, rise: float) -> void:
+	_quad(tool, pa + ba.x * la + ba.y * rise, pa + ba.x * ra + ba.y * rise,
+		pb + bb.x * rb + bb.y * rise, pb + bb.x * lb + bb.y * rise,
+		ba.y.lerp(bb.y, 0.5).normalized(), Vector2(la, a), Vector2(ra, a), Vector2(rb, b), Vector2(lb, b))
 
 
 static func _strip(world, tool: SurfaceTool, a: float, b: float, la: float, ra: float,
@@ -405,14 +427,30 @@ static func _ground_at(data: Dictionary, d: float) -> bool:
 
 
 static func _coast_section(world, data: Dictionary, d: float, side: float) -> Array[Vector3]:
+	# All points of one section lie at the same distance d. Its road frame and
+	# centre point are evaluated once; world.position_at(d, lateral) is exactly
+	# centre + frame.x * lateral, so every point stays bit-identical while
+	# frame() runs once instead of up to about 33 times per section.
+	var basis: Basis = world.frame(d)
+	var centre: Vector3 = world.curve.sample_baked(fposmod(d, world.length), true)
 	var half: float = world.road_width_at(d) * 0.5
 	var inner: float = half + 1.24
 	var outer: float = (74.0 if side < 0.0 else 44.0) + sin(d * 0.011 + side) * 7.0 + sin(d * 0.027) * 3.5
+	# The horizontal distance to the nearest road sample changes by at most the
+	# lateral step between two probes (frame.x is a unit vector), so probes up
+	# to (distance - 10 m) further out cannot be near the road and are skipped.
+	# A 0.25 m margin covers float rounding; the first near probe and therefore
+	# the outer edge stay exactly the same.
+	var clear_until: float = -INF
 	for step in range(ceili((outer - half - 6.0) / 4.0)):
 		var lateral: float = half + 6.0 + float(step) * 4.0
-		if world._near_road(world.position_at(d, side * lateral), 10.0):
+		if lateral <= clear_until:
+			continue
+		var nearest: float = world._nearest_horizontal(centre + basis.x * (side * lateral)).x
+		if nearest < 10.0:
 			outer = maxf(inner + 4.0, lateral - 4.0)
 			break
+		clear_until = lateral + nearest - 10.25
 	var plateau: float = half + 6.2
 	var civic: bool = false
 	if side < 0.0 and d < 120.0:
@@ -435,7 +473,7 @@ static func _coast_section(world, data: Dictionary, d: float, side: float) -> Ar
 	var angle: float = acos(clampf(before.dot(after), -1.0, 1.0))
 	if turn * side < 0.0:
 		ridge *= 1.0 - smoothstep(0.12, 0.65, angle)
-	var road_y: float = world.position_at(d).y
+	var road_y: float = (centre + basis.x * 0.0).y
 	var sea: float = float(data.sea_level)
 	# Rock faces and grass benches share all border vertices. The previous
 	# six-point section stretched one brown slope across most of each view.
@@ -449,15 +487,15 @@ static func _coast_section(world, data: Dictionary, d: float, side: float) -> Ar
 		high + ridge * 0.38, high + ridge * 0.70, high + ridge * 0.70,
 		high + ridge * 0.96, high + ridge * 0.96, middle, lower, lower,
 		sea + 1.4, sea + 1.0, sea + 0.25]
-	var result: Array[Vector3] = [world.position_at(d, side * inner) - Vector3.UP * 0.20]
+	var result: Array[Vector3] = [centre + basis.x * (side * inner) - Vector3.UP * 0.20]
 	for index in range(fractions.size()):
 		var u: float = fractions[index]
 		var irregular: float = sin(d * 0.09 + u * 12.0) * minf(0.65, room * 0.025) * sin(PI * u)
-		var p: Vector3 = world.position_at(d, side * (plateau + room * u + irregular))
+		var p: Vector3 = centre + basis.x * (side * (plateau + room * u + irregular))
 		var erosion: float = (sin(d * 0.15 + u * 8.0) * 0.55 + sin(d * 0.39 + u * 12.0) * 0.30)
 		p.y = heights[index] + erosion * sin(PI * u) * smoothstep(5.0, 18.0, room)
 		result.append(p)
-	var seabed: Vector3 = world.position_at(d, side * (outer + 3.0))
+	var seabed: Vector3 = centre + basis.x * (side * (outer + 3.0))
 	seabed.y = sea - 7.0
 	result.append(seabed)
 	return result
