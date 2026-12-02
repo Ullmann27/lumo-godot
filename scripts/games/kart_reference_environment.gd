@@ -88,6 +88,42 @@ static func _quad(tool: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vect
 		tool.add_vertex(points[index])
 
 
+## One 2 m deck span as DECK_COLUMNS strips that share their corner
+## vertices (indexed: 2 x (DECK_COLUMNS + 1) vertices instead of 6 per
+## strip). Every strip has the corners, normal, UV, winding and diagonal
+## _span()/_quad() would give it; kart_world.deck_clearance() relies on that
+## diagonal. Returns the next free vertex index of tool.
+static func _deck_span(tool: SurfaceTool, a: float, b: float, pa: Vector3, pb: Vector3,
+		ba: Basis, bb: Basis, ha: float, hb: float, first: int) -> int:
+	var normal: Vector3 = ba.y.lerp(bb.y, 0.5).normalized()
+	var near: Array[Vector3] = []
+	var far: Array[Vector3] = []
+	for column in range(DECK_COLUMNS + 1):
+		var u: float = float(column) / float(DECK_COLUMNS) * 2.0 - 1.0
+		var at_a: Vector3 = pa + ba.x * (ha * u) + ba.y * 0.0
+		var at_b: Vector3 = pb + bb.x * (hb * u) + bb.y * 0.0
+		near.append(at_a)
+		far.append(at_b)
+		tool.set_normal(normal)
+		tool.set_uv(Vector2(ha * u, a))
+		tool.add_vertex(at_a)
+		tool.set_normal(normal)
+		tool.set_uv(Vector2(hb * u, b))
+		tool.add_vertex(at_b)
+	for column in range(DECK_COLUMNS):
+		# _quad(left a, right a, right b, left b): diagonal left a -> right b.
+		var left_a: int = first + column * 2
+		var left_b: int = left_a + 1
+		var right_a: int = left_a + 2
+		var right_b: int = left_a + 3
+		var order: Array[int] = [left_a, right_a, right_b, left_a, right_b, left_b]
+		if (near[column + 1] - near[column]).cross(far[column + 1] - near[column]).dot(normal) > 0.0:
+			order = [left_a, right_b, right_a, left_a, left_b, right_b]
+		for index: int in order:
+			tool.add_index(index)
+	return first + (DECK_COLUMNS + 1) * 2
+
+
 static func _new_surface() -> SurfaceTool:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -168,6 +204,7 @@ static func _road(world, data: Dictionary) -> void:
 		var caps: SurfaceTool = _new_surface()
 		var underside: SurfaceTool = _new_surface()
 		var wrote: bool = false
+		var deck_vertices: int = 0
 		# Road frame, centre line point and width of every sample are evaluated
 		# once and shared by all strips of both neighbouring spans. Previously
 		# each 2 m span re-evaluated frame() about 48 times through _strip() and
@@ -197,10 +234,7 @@ static func _road(world, data: Dictionary) -> void:
 			# road between two rows (Apex 1167 m); tyres dipped into that fold.
 			# DECK_COLUMNS strips of about 1.9 m follow the road surface. Same
 			# vertices on both edges, same UV (lateral metres, distance).
-			for column in range(DECK_COLUMNS):
-				var u0: float = float(column) / float(DECK_COLUMNS) * 2.0 - 1.0
-				var u1: float = float(column + 1) / float(DECK_COLUMNS) * 2.0 - 1.0
-				_span(deck, a, b, pa, pb, ba, bb, ha * u0, ha * u1, hb * u0, hb * u1, 0.0)
+			deck_vertices = _deck_span(deck, a, b, pa, pb, ba, bb, ha, hb, deck_vertices)
 			for side: float in [-1.0, 1.0]:
 				_span(paint, a, b, pa, pb, ba, bb, side * (ha - 0.28), side * (ha - 0.10), side * (hb - 0.28), side * (hb - 0.10), 0.018)
 				var curb_tool: SurfaceTool = red if floori(a / 3.0) % 2 == 0 else paint

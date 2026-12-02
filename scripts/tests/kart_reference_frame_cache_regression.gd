@@ -245,6 +245,7 @@ func _reference_road(world, data: Dictionary, root: Node3D) -> void:
 		var caps: SurfaceTool = ENV._new_surface()
 		var underside: SurfaceTool = ENV._new_surface()
 		var wrote: bool = false
+		var deck_vertices: int = 0
 		for index in range(samples.size() - 1):
 			var a: float = samples[index]
 			var b: float = samples[index + 1]
@@ -255,12 +256,10 @@ func _reference_road(world, data: Dictionary, root: Node3D) -> void:
 			var bb: Basis = world.frame(b)
 			var ha: float = world.road_width_at(a) * 0.5
 			var hb: float = world.road_width_at(b) * 0.5
-			# Deck columns (ENV.DECK_COLUMNS) as in production, still built
-			# through the uncached _strip(): the comparison stays about the cache.
-			for column in range(ENV.DECK_COLUMNS):
-				var u0: float = float(column) / float(ENV.DECK_COLUMNS) * 2.0 - 1.0
-				var u1: float = float(column + 1) / float(ENV.DECK_COLUMNS) * 2.0 - 1.0
-				ENV._strip(world, deck, a, b, ha * u0, ha * u1, hb * u0, hb * u1, 0.0)
+			# Deck strips (ENV._deck_span) as in production, fed with uncached
+			# frame() and position_at(): the comparison stays about the cache.
+			deck_vertices = ENV._deck_span(deck, a, b, world.position_at(a, 0.0), world.position_at(b, 0.0),
+				world.frame(a), world.frame(b), ha, hb, deck_vertices)
 			for side: float in [-1.0, 1.0]:
 				ENV._strip(world, paint, a, b, side * (ha - 0.28), side * (ha - 0.10), side * (hb - 0.28), side * (hb - 0.10), 0.018)
 				var curb_tool: SurfaceTool = red if floori(a / 3.0) % 2 == 0 else paint
