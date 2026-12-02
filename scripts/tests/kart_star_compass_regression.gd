@@ -212,7 +212,9 @@ func _save_and_load() -> void:
 	game._update_item_experience(1.0)
 	var left: float = game.item_roulette_time
 	var draws: int = game.item_telemetry.draws.size()
+	game._player_prism_history.assign(["boost", "boost"])
 	game._save_session()
+	game._player_prism_history.clear()
 	game.item = "boost"
 	game.item_roulette_time = 0.0
 	var restored: bool = game._restore_session()
@@ -223,6 +225,8 @@ func _save_and_load() -> void:
 		"geladen: Ziehung läuft weiter (%.2f/%.2f)" % [game.item_roulette_time, left]
 	)
 	_check(game.item_telemetry.draws.size() <= draws, "Laden erzeugt keine neue Ziehung")
+	_check(game._player_prism_history == ["boost", "boost"], "geladen: letzte Prismen-Ziehungen bleiben erhalten")
+	_check(game._roll_catalog_item(1) != "boost", "nach Laden keine dritte gleiche Prismen-Ziehung")
 	game.paused = false
 	game.racing = true
 

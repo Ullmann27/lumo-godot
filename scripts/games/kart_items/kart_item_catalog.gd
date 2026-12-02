@@ -111,17 +111,26 @@ static func _weight(row: Dictionary, index: int, for_player: bool) -> float:
 
 ## Weighted roll; `place` is 1..6. `catch_up` (0..1) shifts the roll one or two
 ## places further back so a child who is far behind gets the stronger helpers.
-static func roll(place: int, rng: RandomNumberGenerator, catch_up: float = 0.0, for_player: bool = false) -> String:
+static func roll(place: int, rng: RandomNumberGenerator, catch_up: float = 0.0, for_player: bool = false, previous_streak: String = "") -> String:
 	var effective: int = clampi(place + int(round(clampf(catch_up, 0.0, 1.0) * 2.0)), 1, PLACES)
-	var total: float = 0.0
+	var total := 0.0
+	var other_total := 0.0
 	for row in all():
-		total += _weight(row, effective - 1, for_player)
+		var weight: float = _weight(row, effective - 1, for_player)
+		total += weight
+		if str(row.id) != previous_streak:
+			other_total += weight
 	if total <= 0.0:
 		return ""
-	var pick: float = rng.randf() * total
+	# Keep the rank-specific weights and draw exactly once. If this pool has
+	# no alternative, it is still preferable to award its one eligible item.
+	var exclude := not previous_streak.is_empty() and other_total > 0.0
+	var pick: float = rng.randf() * (other_total if exclude else total)
 	var last_eligible := ""
 	for row in all():
-		var weight := _weight(row, effective - 1, for_player)
+		if exclude and str(row.id) == previous_streak:
+			continue
+		var weight: float = _weight(row, effective - 1, for_player)
 		if weight <= 0.0:
 			continue
 		last_eligible = str(row.id)

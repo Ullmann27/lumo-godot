@@ -157,6 +157,13 @@ func _driven_pickup(row: Dictionary) -> void:
 	_check(not str(game.item).is_empty(), "nach der Box hat der Spieler ein Item (%s)" % game.item)
 	_check(game.reset_count == resets_before, "kein Rücksetzer auf dem Weg zur Box")
 	row["item_aus_box"] = str(game.item)
+	if _check(is_instance_valid(game.item_hud), "das echte Renn-HUD ist verfügbar"):
+		game._update_item_hud(0.0)
+		var compass: Dictionary = game.item_hud.state.get("compass", {})
+		_check(game.item_hud.is_visible_in_tree() and game.item_roulette_time > 0.0
+			and bool(compass.get("spinning", false)) and str(compass.get("result", "")) == str(game.item),
+			"Zufallsprisma startet sichtbares Itemrad mit dem tatsächlich gezogenen Item")
+
 	# Der Sternenkompass zeigt die Ziehung rund 3,5 s; danach ist das Item nutzbar.
 	var roulette_frames := 0
 	while roulette_frames < 300 and game.item_roulette_time > 0.0:

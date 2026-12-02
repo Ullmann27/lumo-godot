@@ -75,6 +75,28 @@ func _run() -> void:
 	_check(garage.has_method("preview_problem"), "Garage hat den Vorschau-Wächter")
 	await _healthy("Hauptmenü")
 
+	# Back navigates through the real Garage button into the real landing.
+	# Simulate a hidden preview parent and disabled 3D while the submenu owns
+	# the shared stage. The first Home frames must already show the selected Kart;
+	# do not wait for or spend the in-place watchdog's limited repair budget.
+	game._reference_select_mode("garage")
+	await _frames(6)
+	_check(garage.step == 2 and not game.reference_landing.visible, "Garage submenu is active")
+	var selected_kart: String = str(garage.setup.kart)
+	var stage_viewport_id: int = garage.preview_viewport.get_instance_id()
+	garage.preview_viewport.disable_3d = true
+	garage.preview_pivot.hide()
+	garage.back_button.pressed.emit()
+	await _frames(6)
+	_check(game.reference_landing.visible and garage._landing_active, "Back button returns to Kart Home")
+	_check(not garage.preview_viewport.disable_3d, "Home restores 3D rendering")
+	_check(garage.preview_viewport.get_instance_id() == stage_viewport_id, "Home retains the shared viewport")
+	_check(str(garage.setup.kart) == selected_kart, "Home preserves the selected Kart")
+	_healthy("nach echter Rückkehr aus Garage")
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		_check(garage.preview_pixels_problem().is_empty(), "Home renders non-empty pixels immediately")
+
 	# Ohne Ausfall greift der Wächter nicht ein (auch nach vielen Prüfrunden).
 	for _i in range(5):
 		await _watch_now()

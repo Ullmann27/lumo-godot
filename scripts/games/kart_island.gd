@@ -5697,6 +5697,7 @@ func _save_session() -> void:
 	config.set_value("race", "version", SESSION_VERSION)
 	config.set_value("race", "prism_layout", 2)
 	config.set_value("race", "rival_catalog_collected", rival_catalog_collected)
+	config.set_value("race", "player_prism_history", _player_prism_history)
 	config.set_value("race", "track_pass_owner", _track_pass_owner)
 	if is_instance_valid(world):
 		config.set_value("race", "track_revision", str(world.definition.get("track_revision", "")))
@@ -5950,6 +5951,12 @@ func _restore_item_continuity(config: ConfigFile) -> void:
 	item_roulette_time = 0.0
 	star_compass.clear()
 	# Eine laufende Ziehung läuft mit demselben Ergebnis weiter (nie neu gezogen).
+	_player_prism_history.clear()
+	var saved_history: Variant = config.get_value("race", "player_prism_history", [])
+	if saved_history is Array and saved_history.size() <= 2:
+		for id in saved_history:
+			if id is String and ITEM_CATALOG.has(id):
+				_player_prism_history.append(id)
 	var saved_roulette = config.get_value("race", "item_roulette_time", 0.0)
 	var roulette_saved: bool = typeof(saved_roulette) in [TYPE_INT, TYPE_FLOAT]
 	if not item.is_empty() and roulette_saved and float(saved_roulette) > 0.0:
@@ -6117,16 +6124,25 @@ func _roll_item_for_place(_place: int) -> String:
 
 ## Surprise item boxes draw from the data-driven catalogue (assets/kart/items/kart_items.json).
 ## Skill resonance rings keep their deterministic award.
+var _player_prism_history: Array[String] = []
+
+
 func _roll_catalog_item(place: int, progress: float = -INF, for_player: bool = true) -> String:
-	# Data-driven odds from assets/kart/items/kart_items.json; the legacy three-item
-	# pool stays as a safe fallback if the catalog cannot be read.
+	var previous_streak := ""
+	if for_player and _player_prism_history.size() == 2 and _player_prism_history[0] == _player_prism_history[1]:
+		previous_streak = _player_prism_history[0]
 	var rolled: String = ITEM_CATALOG.roll(
-		place, rng, _catch_up_amount(place, distance if progress == -INF else progress), for_player
+		place, rng, _catch_up_amount(place, distance if progress == -INF else progress),
+		for_player, previous_streak
 	)
-	if not rolled.is_empty():
-		return rolled
-	var pool: Array[String] = _item_pool_for_place(place)
-	return pool[rng.randi_range(0, pool.size() - 1)]
+	if rolled.is_empty():
+		var pool: Array[String] = _item_pool_for_place(place)
+		rolled = pool[rng.randi_range(0, pool.size() - 1)]
+	if for_player:
+		if _player_prism_history.size() >= 2:
+			_player_prism_history.pop_front()
+		_player_prism_history.append(rolled)
+	return rolled
 
 
 func _item_box(distance_on_track: float, lateral: float) -> void:
@@ -6325,6 +6341,7 @@ func _frame_at(progress: float, lateral: float) -> Transform3D:
 
 
 func _reset_gameplay_layer() -> void:
+	_player_prism_history.clear()
 	item_charges = 0
 	player_spin_time = 0.0
 	player_spin_total = 1.0

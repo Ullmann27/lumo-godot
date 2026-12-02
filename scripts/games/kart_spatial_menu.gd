@@ -129,6 +129,12 @@ func set_landing_active(active: bool) -> void:
 	if active:
 		step = 0
 		_refresh()
+		# Submenus deliberately borrow this shared stage; restore its rendering
+		# and parent visibility before Home appears, not five seconds later.
+		preview_viewport.disable_3d = false
+		preview_pivot.show()
+		if is_instance_valid(preview_kart):
+			preview_kart.show()
 	for control in _stage_controls:
 		control.visible = not active
 	_selection_surface.visible = not active
