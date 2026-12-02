@@ -78,6 +78,7 @@ jobs:
             --case 'kart_catalog_review_plan_regression.gd:CATALOG_REVIEW_PLAN_OK' \
             --case 'kart_reference_coast_regression.gd:[CoastalGeometry]' \
             --case 'kart_coastal_ground_reuse_regression.gd:[CoastalGroundReuse] PASS' \
+            --case 'kart_rival_prefetch_regression.gd:[RivalPrefetch] PASS' \
             --case 'kart_reference_architecture_regression.gd:REFERENCE_ARCHITECTURE_CONTRACT_OK' \
             --case 'kart_reference_headland_geometry.gd:REFERENCE_HEADLAND_GEOMETRY_OK' \
             --case 'kart_jump_hint_layout_regression.gd:[JumpHintLayout] PASS' \

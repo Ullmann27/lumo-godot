@@ -113,6 +113,7 @@ const PREFERENCES: String = "user://kart_preferences.cfg"
 const BOOST_ACCELERATION_MULTIPLIER: float = POWERTRAIN.BOOST_ACCELERATION
 const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
 const PART_CATALOG = preload("res://scripts/games/kart_part_catalog.gd")
+const PRODUCTION_VEHICLE = preload("res://scripts/games/kart_production_vehicle.gd")
 const RESULT_KIT = preload("res://scripts/games/kart_result_kit.gd")
 const RESULT_BADGE = preload("res://scripts/games/kart_result_badge.gd")
 const RESULT_WIDGETS = preload("res://scripts/games/kart_result_widgets.gd")
@@ -577,6 +578,11 @@ func _build_world() -> void:
 	battle = null
 	crystal_mesh = _gem_mesh()
 	star_mesh = SHAPES.star()
+	if mode not in ["time_trial", "training"]:
+		# The five rival karts read their production scenes on a loader thread
+		# while the course below is being built; the opponent loop then gets
+		# finished resources instead of loading them on the main thread.
+		PRODUCTION_VEHICLE.prefetch(_rival_karts())
 	if mode == "arena":
 		arena = ARENA.new()
 		race_root.add_child(arena)
