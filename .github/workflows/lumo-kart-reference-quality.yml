@@ -81,6 +81,7 @@ jobs:
             --case 'kart_reference_frame_cache_regression.gd:[ReferenceFrameCache] PASS' \
             --case 'kart_rival_prefetch_regression.gd:[RivalPrefetch] PASS' \
             --case 'kart_road_contact_drop_regression.gd:[RoadContactDrop] PASS' \
+            --case 'kart_drawn_contact_bounds_regression.gd:[DrawnContactBounds] PASS' \
             --case 'kart_reference_architecture_regression.gd:REFERENCE_ARCHITECTURE_CONTRACT_OK' \
             --case 'kart_reference_headland_geometry.gd:REFERENCE_HEADLAND_GEOMETRY_OK' \
             --case 'kart_jump_hint_layout_regression.gd:[JumpHintLayout] PASS' \

@@ -103,6 +103,13 @@ var driver_rest_height: float = 0.0
 ## by that clearance; garage and menu previews keep 0.
 var road_contact_drop: float = 0.0
 var _applied_contact_drop: float = 0.0
+## Contact points of the four production tyres in vehicle space without any
+## road contact drop (tyre bottom y = 0); empty for stand-in karts.
+var contact_corners := PackedVector3Array()
+## Most the drawn kart is lifted where a road kink would push a tyre into the
+## deck at the race height (kart_island passes karts in the air, in a loop or
+## past an edge the plain race drop instead).
+const CONTACT_LIFT_LIMIT: float = 0.10
 ## Original Lumo stays behind his existing explicit adapter switch. Authored
 ## rival rigs have their own helper and never replace this character path.
 var animated_lumo_enabled := false
@@ -519,6 +526,7 @@ func _rebuild() -> void:
 	wheel_rest_grips.clear()
 	driver_rest_height = 0.0
 	_applied_contact_drop = 0.0
+	contact_corners.clear()
 	head = null
 	tail = null
 	jaw = null
@@ -740,6 +748,7 @@ func _build() -> void:
 		_seat_stand_in_driver()
 		_make_far_mesh()
 		_merge_static(self)
+		_record_contact_corners()
 		_apply_road_contact_drop()
 		return
 	# Comet, Glider, Aurora GT und die sechs Profil-Designs nutzen die gelofteten Karosserien,
@@ -776,9 +785,44 @@ func _seat_stand_in_driver() -> void:
 	wheel_rest_grips.assign(production_vehicle.wheel_rest_grips)
 
 
+## Negative values lift the drawn kart (see settle_on_deck).
 func set_road_contact_drop(value: float) -> void:
-	road_contact_drop = maxf(0.0, value)
+	road_contact_drop = value if is_finite(value) else 0.0
 	_apply_road_contact_drop()
+
+
+## Race contact against the drawn deck of kart_world: lowers the drawn kart by
+## the clearance of its lowest tyre corner, at most race_drop (contact on even
+## asphalt), and lifts it by up to CONTACT_LIFT_LIMIT where a road kink would
+## push a tyre into the deck at the race height. Drawing only: the vehicle
+## origin, and with it the race physics, stays where kart_island put it.
+## Returns the measured clearance (INF when nothing was measured).
+func settle_on_deck(world, hint: float, race_drop: float) -> float:
+	if contact_corners.is_empty() or not is_instance_valid(world) or not is_inside_tree():
+		return INF
+	var to_world: Transform3D = (world as Node3D).global_transform.affine_inverse() * global_transform
+	var points := PackedVector3Array()
+	for corner: Vector3 in contact_corners:
+		points.append(to_world * corner)
+	var clearance: float = world.deck_clearance(points, hint)
+	set_road_contact_drop(clampf(clearance, -CONTACT_LIFT_LIMIT, race_drop))
+	return clearance
+
+
+## Wheel centres of the production kart projected to the authored tyre bottom
+## (y = 0), before any road contact drop is applied.
+func _record_contact_corners() -> void:
+	contact_corners.clear()
+	if not is_instance_valid(production_vehicle) or not is_zero_approx(_applied_contact_drop):
+		return
+	for pivot: Node3D in production_vehicle.wheel_pivots:
+		var to_self: Transform3D = Transform3D.IDENTITY
+		var node: Node = pivot
+		while node != null and node != self:
+			if node is Node3D:
+				to_self = (node as Node3D).transform * to_self
+			node = node.get_parent()
+		contact_corners.append(Vector3(to_self.origin.x, 0.0, to_self.origin.z))
 
 
 ## Moves every direct visual child by the change in drop. Seat-bound drivers

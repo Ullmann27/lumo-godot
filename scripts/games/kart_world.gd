@@ -91,6 +91,11 @@ var thrill_bank := PackedFloat32Array()
 ## zwei 256er-Spiegelungstexturen bis zum Beenden liegen („Texture … leaked“).
 static var _skies: Dictionary = {}
 var loop_layout: Dictionary = {}
+## Row spacing and strips of the drawn reference deck, as in
+## kart_reference_environment._road() and its DECK_COLUMNS (test-checked).
+const REFERENCE_DECK_STEP: float = 2.0
+const REFERENCE_DECK_COLUMNS: int = 8
+var _deck_rows: Dictionary = {}
 var _road_samples := PackedVector3Array()
 var _road_distances := PackedFloat32Array()
 ## 2D k-d search over the SAME baked road samples used by the original scan.
@@ -105,6 +110,7 @@ func build(
 	spread_frames: bool = false
 ) -> void:
 	_piece_markers = TRACK_PIECES.collect_markers(self)
+	_deck_rows.clear()
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
@@ -472,6 +478,86 @@ func sample_road(world_position: Vector3, hint_distance: float = -1.0) -> Dictio
 	var lateral: float = (world_position-centre).dot(basis.x)
 	var surface_position: Vector3 = centre+basis.x*lateral
 	return {"distance":best_distance,"lateral":lateral,"height":surface_position.y,"position":surface_position,"basis":basis,"on_road":absf(lateral)<=road_width_at(best_distance)*0.5,"width":road_width_at(best_distance),"forward":-basis.z}
+
+## Clearance (m) of the lowest given point above the drawn road deck, along
+## the deck normal. Ramps and raised lanes count with the height the race
+## gives them. points are in this world's space, near road distance hint.
+## Reference courses use the drawn deck triangles themselves: rows every
+## REFERENCE_DECK_STEP metres, REFERENCE_DECK_COLUMNS strips across, each quad
+## split along the same diagonal as kart_reference_environment._quad(). Other
+## courses use the road surface. Drawn kart contact only; physics never read it.
+func deck_clearance(points: PackedVector3Array, hint: float) -> float:
+	var base: float = fposmod(hint, length)
+	var ahead: Vector3 = forward(base)
+	var origin: Vector3 = curve.sample_baked(base, true)
+	var reference: bool = REFERENCES.has(track_id)
+	var lowest: float = INF
+	for point: Vector3 in points:
+		var d: float = fposmod(base + (point - origin).dot(ahead), length)
+		var gap: float
+		var up: Vector3
+		var lateral: float
+		if reference:
+			var a: float = 0.0
+			var b: float = 0.0
+			var t: float = 0.0
+			var row_a: Array = []
+			var row_b: Array = []
+			# The tangent guess drifts in bends away from the centre line; two
+			# steps along the drawn rows find the span the point lies over.
+			for _refine in range(3):
+				a = floorf(d / REFERENCE_DECK_STEP) * REFERENCE_DECK_STEP
+				b = minf(a + REFERENCE_DECK_STEP, length)
+				row_a = _deck_row(a)
+				row_b = _deck_row(b)
+				var run: Vector3 = (row_b[0] as Vector3) - (row_a[0] as Vector3)
+				var along: float = (point - (row_a[0] as Vector3)).dot(run) / maxf(run.length_squared(), 0.000001)
+				t = clampf(along, 0.0, 1.0)
+				if along >= 0.0 and along <= 1.0:
+					break
+				d = fposmod(a + along * (b - a), length)
+			var centre: Vector3 = (row_a[0] as Vector3).lerp(row_b[0], t)
+			var right: Vector3 = (row_a[1] as Vector3).lerp(row_b[1], t)
+			up = (row_a[2] as Vector3).lerp(row_b[2], t).normalized()
+			lateral = (point - centre).dot(right) / maxf(right.length_squared(), 0.000001)
+			var half: float = lerpf(float(row_a[3]), float(row_b[3]), t)
+			var columns: int = REFERENCE_DECK_COLUMNS
+			var u: float = clampf(lateral / maxf(half, 0.001), -1.0, 1.0)
+			var column: int = clampi(floori((u + 1.0) * 0.5 * float(columns)), 0, columns - 1)
+			var u0: float = float(column) / float(columns) * 2.0 - 1.0
+			var u1: float = float(column + 1) / float(columns) * 2.0 - 1.0
+			var across: float = (u - u0) / (u1 - u0)
+			var a_left: Vector3 = (row_a[0] as Vector3) + (row_a[1] as Vector3) * (float(row_a[3]) * u0)
+			var a_right: Vector3 = (row_a[0] as Vector3) + (row_a[1] as Vector3) * (float(row_a[3]) * u1)
+			var b_right: Vector3 = (row_b[0] as Vector3) + (row_b[1] as Vector3) * (float(row_b[3]) * u1)
+			var b_left: Vector3 = (row_b[0] as Vector3) + (row_b[1] as Vector3) * (float(row_b[3]) * u0)
+			var second: Vector3 = a_right if across >= t else b_right
+			var third: Vector3 = b_right if across >= t else b_left
+			var normal: Vector3 = (second - a_left).cross(third - a_left).normalized()
+			if normal.dot(up) < 0.0:
+				normal = -normal
+			gap = (point - a_left).dot(normal)
+			up = normal
+		else:
+			var basis: Basis = frame(d)
+			var centre: Vector3 = curve.sample_baked(d, true)
+			up = basis.y
+			lateral = (point - centre).dot(basis.x)
+			gap = (point - centre - basis.x * lateral).dot(up)
+		var lift: float = ramp_height(d) + alternate_route_height(d, lateral)
+		lowest = minf(lowest, gap - lift * up.y)
+	return lowest
+
+
+## Centre, right, up and half width of one drawn deck row, exactly as
+## kart_reference_environment._road() evaluates it (cached per world build).
+func _deck_row(distance: float) -> Array:
+	if not _deck_rows.has(distance):
+		var basis: Basis = frame(distance)
+		_deck_rows[distance] = [curve.sample_baked(fposmod(distance, length), true), basis.x, basis.y,
+			road_width_at(distance) * 0.5]
+	return _deck_rows[distance]
+
 
 func in_gap(distance: float) -> bool:
 	var d: float = fposmod(distance, length)

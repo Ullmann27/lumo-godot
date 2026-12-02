@@ -412,6 +412,7 @@ var friend_duel = FRIEND_DUEL.new()
 var track_pass
 var _track_pass_owner := ""
 var ghost: LumoRaceKart
+var ghost_road_hint: float = -1.0
 var ghost_valid: bool = true
 var best_record: bool = false
 var setup_snapshot: Dictionary = {}
@@ -574,6 +575,7 @@ func _build_world() -> void:
 	track_triggers.clear()
 	trigger_cooldowns.clear()
 	ghost = null
+	ghost_road_hint = -1.0
 	windwerk_trials = null
 	roadside_lasso = null
 	world = null
@@ -2322,6 +2324,7 @@ func _race_physics_step(delta: float) -> void:
 	if is_instance_valid(world) and mode != "arena":
 		PASSAGE_ART.update_visuals(world, elapsed)
 	_update_vehicles(delta)
+	_settle_drawn_contact()
 	_update_camera(delta)
 	_update_hud()
 	_update_start_lights(delta)
@@ -3890,6 +3893,31 @@ func _reset_kart() -> void:
 			passage_falls += 1
 		message.text = "Die Lumo-Wolke bringt dich zurück. Ausrichten und langsam hinüber!"
 		_sound_effect("whoosh")
+
+
+## Drawn tyre contact of the race karts against the drawn deck (see
+## LumoRaceKart.settle_on_deck). Karts in the air, in a loop or past an edge
+## and distant rivals keep the plain GROUND_CLEARANCE drop or their last one.
+func _settle_drawn_contact() -> void:
+	if mode == "arena" or not is_instance_valid(world) or track_length <= 0.0:
+		return
+	if airborne or open_edge_fall or loop_state.active or not spatial_flight.is_empty():
+		player.set_road_contact_drop(GROUND_CLEARANCE)
+	else:
+		player.settle_on_deck(world, previous_road_distance, GROUND_CLEARANCE)
+	for i in range(mini(opponents.size(), opponent_distances.size())):
+		var kart: LumoRaceKart = opponents[i]
+		if kart.far_detail:
+			continue
+		var flight: Variant = kart.get_meta(RIVAL_FLIGHT.STATE_KEY) if kart.has_meta(RIVAL_FLIGHT.STATE_KEY) else null
+		if flight != null and bool(flight.active):
+			kart.set_road_contact_drop(GROUND_CLEARANCE)
+		else:
+			kart.settle_on_deck(world, opponent_distances[i], GROUND_CLEARANCE)
+	if is_instance_valid(ghost) and ghost.visible and not ghost.far_detail:
+		var road: Dictionary = world.sample_road(ghost.position, ghost_road_hint)
+		ghost_road_hint = float(road.distance)
+		ghost.settle_on_deck(world, ghost_road_hint, GROUND_CLEARANCE)
 
 
 func _update_ghost() -> void:
