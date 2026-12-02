@@ -1,0 +1,87 @@
+name: Lumo NextGen material renderer review
+on:
+  push:
+    branches: [refresh/lumo-nextgen-20261129]
+    paths:
+      - .github/workflows/lumo-nextgen-material-review.yml
+      - scripts/games/kart_meshy_material.gd
+      - assets/shaders/kart_meshy_paint.gdshader
+      - scripts/tests/kart_meshy_material_capture.gd
+      - scripts/tests/kart_meshy_material_regression.gd
+      - tools/verify_nextgen_material_capture.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lumo-nextgen-material-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render-materials:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/games/kart_meshy_material.gd
+            /assets/shaders/kart_meshy_paint.gdshader
+            /scripts/tests/kart_meshy_material_capture.gd
+            /scripts/tests/kart_meshy_material_regression.gd
+            /tools/verify_nextgen_material_capture.py
+            /assets/kart/production/meshy/comet.glb
+            /assets/kart/production/meshy/glider.glb
+            /assets/kart/production/meshy/phantom.glb
+      - name: Install pinned engine and software renderer
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get -o Dir::Etc::sourceparts=- -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -qq update
+          sudo apt-get -o Dir::Etc::sourceparts=- -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources install -y xvfb libgl1-mesa-dri python3-pil
+          curl --fail --location --retry 3 https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          printf '%s  %s\n' d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3 "$RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-engine"
+          ln -s "$RUNNER_TEMP/godot-engine/Godot_v4.6.3-stable_linux.x86_64" "$RUNNER_TEMP/godot-engine/godot"
+          echo "$RUNNER_TEMP/godot-engine" >> "$GITHUB_PATH"
+      - name: Prepare exact source harness
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lumo-material/scripts/games" "$RUNNER_TEMP/lumo-material/scripts/tests" "$RUNNER_TEMP/lumo-material/assets/shaders" proof
+          cp scripts/games/kart_meshy_material.gd "$RUNNER_TEMP/lumo-material/scripts/games/"
+          cp scripts/tests/kart_meshy_material_capture.gd scripts/tests/kart_meshy_material_regression.gd "$RUNNER_TEMP/lumo-material/scripts/tests/"
+          cp assets/shaders/kart_meshy_paint.gdshader "$RUNNER_TEMP/lumo-material/assets/shaders/"
+          printf 'config_version=5\n\n[application]\nconfig/name="LUMO material review"\n\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n' > "$RUNNER_TEMP/lumo-material/project.godot"
+          git rev-parse HEAD > proof/GODOT-SOURCE-COMMIT.txt
+          godot --version | tee proof/ENGINE.txt
+          test "$(godot --version)" = 4.6.3.stable.official.7d41c59c4
+          sha256sum scripts/games/kart_meshy_material.gd assets/shaders/kart_meshy_paint.gdshader scripts/tests/kart_meshy_material_capture.gd scripts/tests/kart_meshy_material_regression.gd assets/kart/production/meshy/{comet,glider,phantom}.glb > proof/SOURCE-SHA256.txt
+      - name: Verify material ownership and actual source imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 90s godot --headless --path "$RUNNER_TEMP/lumo-material" --script res://scripts/tests/kart_meshy_material_regression.gd -- --asset-dir="$GITHUB_WORKSPACE/assets/kart/production/meshy" 2>&1 | tee proof/material-regression.log
+          grep -F 'checks=90 failures=0 source_assets=3' proof/material-regression.log
+          ! grep -E 'SCRIPT ERROR|Parse Error|ERROR:' proof/material-regression.log
+      - name: Render all nine real comparison images
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 180s xvfb-run -a -s '-screen 0 1200x800x24' godot --path "$RUNNER_TEMP/lumo-material" --audio-driver Dummy --rendering-method gl_compatibility --script res://scripts/tests/kart_meshy_material_capture.gd -- --asset-dir="$GITHUB_WORKSPACE/assets/kart/production/meshy" --output-dir="$GITHUB_WORKSPACE/proof/captures" 2>&1 | tee proof/material-renderer.log
+          grep -F '[MeshyMaterialCapture] PASS captures=9' proof/material-renderer.log
+          ! grep -E 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' proof/material-renderer.log
+          python3 tools/verify_nextgen_material_capture.py proof/captures assets/kart/production/meshy
+      - name: Save exact renderer evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-NEXTGEN-MATERIAL-${{ github.run_id }}
+          path: proof/
+          retention-days: 30
+          if-no-files-found: error

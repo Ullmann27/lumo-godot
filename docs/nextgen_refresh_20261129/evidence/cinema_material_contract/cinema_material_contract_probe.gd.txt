@@ -1,0 +1,239 @@
+extends SceneTree
+## External read-only production-material probe. This file is stored as .gd.txt
+## so that evidence cannot become an imported project script accidentally.
+## Copy to a temporary .gd file and use the companion runner after a real import.
+## Helper below is byte-extracted from test blob 2d371de58b56eda589d9f3bce5dde7d8d11c505f.
+const PRODUCTION = preload("res://scripts/games/kart_production_vehicle.gd")
+const FLEET = preload("res://scripts/games/kart_fleet.gd")
+const MESHY_FINISH = preload("res://scripts/games/kart_meshy_material.gd")
+const EXPECTED_MESHY: Array[String] = [
+	"comet", "gecko_velo", "boru_rally", "glider", "nala_comet", "noa_tide",
+	"iva_aurora", "turbo", "zuri_volt", "blitz", "terra", "koloss", "phantom", "stella",
+]
+var _case_name: String = "positive"
+var _positive_complete: bool = false
+var _single_case_ready: bool = false
+var _single_production: Node3D
+
+func _check_imported_material_binding(
+	production: Node3D, mesh: MeshInstance3D, surface: int, active: Material
+) -> void:
+	if not production.meshy_lod_meshes.has(mesh):
+		assert(active is StandardMaterial3D, "Imported authored PBR remains active")
+		return
+	assert(bool(mesh.get_meta("meshy_visual_only", false)), "Only installed Meshy shells use the paint adapter")
+	var source: StandardMaterial3D = production.meshy_close_mesh.mesh.surface_get_material(surface) as StandardMaterial3D
+	assert(source != null, "Every Meshy detail level binds the original material")
+	if active is ShaderMaterial:
+		var finish := active as ShaderMaterial
+		assert(finish.shader == MESHY_FINISH.PAINT_SHADER, "Only the exact Meshy paint shader may replace an eligible shell finish")
+		assert(source.albedo_texture != null, "The Meshy paint shader retains a real original atlas")
+		assert(source.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED and source.albedo_color.a >= 1.0)
+		assert(source.shading_mode == BaseMaterial3D.SHADING_MODE_PER_PIXEL and source.cull_mode == BaseMaterial3D.CULL_DISABLED)
+		assert(source.metallic_texture == null and source.roughness_texture == null, "Rich PBR maps must not enter the albedo-only adapter")
+		for feature in ["vertex_color_use_as_albedo", "uv1_triplanar", "normal_enabled", "ao_enabled",
+				"emission_enabled", "detail_enabled", "clearcoat_enabled", "heightmap_enabled",
+				"rim_enabled", "refraction_enabled", "subsurf_scatter_enabled", "anisotropy_enabled"]:
+			assert(not bool(source.get(feature)), "Rich authored PBR features must remain outside the Meshy paint adapter")
+		assert(finish.get_shader_parameter("original_albedo") == source.albedo_texture, "All Meshy LODs retain the same original atlas")
+		assert(finish.get_shader_parameter("original_albedo_factor") == source.albedo_color, "Original albedo factors remain exact")
+		assert(finish.get_shader_parameter("source_uv_scale") == source.uv1_scale, "Original atlas scale remains exact")
+		assert(finish.get_shader_parameter("source_uv_offset") == source.uv1_offset, "Original atlas offset remains exact")
+		assert(is_equal_approx(float(finish.get_shader_parameter("factory_roughness")), source.roughness))
+		assert(is_equal_approx(float(finish.get_shader_parameter("factory_metallic")), source.metallic))
+		assert(is_equal_approx(float(finish.get_shader_parameter("factory_specular")), source.metallic_specular))
+	else:
+		assert(active is StandardMaterial3D, "Rich Meshy PBR remains an authored StandardMaterial3D")
+
+
+func _check_legacy_material_binding(active: Material) -> void:
+	# Exact assertion from the old test blob f63a2ebf9094925af36b9ee544ce198efa7fed64.
+	assert(active is StandardMaterial3D, "Imported authored PBR remains active")
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	var arguments: PackedStringArray = OS.get_cmdline_user_args()
+	if not arguments.is_empty():
+		_case_name = arguments[0]
+	call_deferred("_finish_probe")
+	if _case_name == "positive":
+		_run_positive()
+	else:
+		_run_single_case()
+
+
+func _build_production(identity: String) -> Node3D:
+	var production := PRODUCTION.new()
+	var entry: Dictionary = FLEET.entry(identity)
+	var stock: Dictionary = entry.look.duplicate(true)
+	if not production.build(identity, stock.duplicate(true), stock):
+		push_error("Cinema probe could not build actual production kart: " + identity)
+		production.free()
+		return null
+	root.add_child(production)
+	if EXPECTED_MESHY.has(identity) and production.meshy_lod_meshes.size() != 3:
+		push_error("Cinema probe needs the installed complete Meshy family for %s; reason=%s" % [
+			identity, production.meshy_fallback_reason])
+		production.free()
+		return null
+	return production
+
+
+func _run_positive() -> void:
+	var identities: Array[String] = FLEET.ids()
+	assert(identities.size() == 24, "Probe requires the actual complete 24-kart fleet")
+	var families: int = 0
+	var shell_count: int = 0
+	var material_checks: int = 0
+	for identity in identities:
+		var production: Node3D = _build_production(identity)
+		if production == null:
+			return
+		var expected_shells: int = 3 if EXPECTED_MESHY.has(identity) else 0
+		assert(production.meshy_lod_meshes.size() == expected_shells)
+		if expected_shells == 3:
+			families += 1
+			shell_count += 3
+		var meshes: Array[MeshInstance3D] = []
+		var originals: Array[Array] = []
+		var geometry: Array[Mesh] = []
+		var initial_shader_surfaces: int = 0
+		var initial_standard_surfaces: int = 0
+		for item in production.asset_root.find_children("*", "MeshInstance3D", true, false):
+			var mesh := item as MeshInstance3D
+			assert(mesh.mesh != null)
+			meshes.append(mesh)
+			geometry.append(mesh.mesh)
+			var row: Array = []
+			for surface in range(mesh.mesh.get_surface_count()):
+				var active: Material = mesh.get_active_material(surface)
+				row.append(active)
+				if active is ShaderMaterial:
+					initial_shader_surfaces += 1
+					assert(production.meshy_lod_meshes.has(mesh),
+						"Authored non-Meshy surfaces must never be accepted as shader surfaces")
+				elif active is StandardMaterial3D:
+					initial_standard_surfaces += 1
+			originals.append(row)
+		assert(meshes.size() >= 30, "All three imported LODs retain their material families")
+		for quality in ["high", "low", "high"]:
+			production.set_graphics_quality(quality)
+			for level in range(3):
+				production.set_lod(level)
+				for shell: MeshInstance3D in production.meshy_lod_meshes:
+					assert(shell.visible == (int(shell.get_meta("lod_level", -1)) == level),
+						"The probe must actually select each installed shell LOD")
+				for index in range(meshes.size()):
+					assert(meshes[index].mesh == geometry[index],
+						"Quality and LOD changes retain imported geometry resources")
+					for surface in range(meshes[index].mesh.get_surface_count()):
+						var active: Material = meshes[index].get_active_material(surface)
+						_check_imported_material_binding(production, meshes[index], surface, active)
+						assert(active == originals[index][surface],
+							"Quality cannot replace authored material resources")
+						material_checks += 1
+		print("[CinemaMaterialProbe] FAMILY " + JSON.stringify({
+			"identity": identity, "meshy_shells": expected_shells,
+			"meshes": meshes.size(), "shader_surfaces": initial_shader_surfaces,
+			"standard_surfaces": initial_standard_surfaces,
+			"qualities": ["high", "low", "high"], "selected_lods": [0, 1, 2],
+		}))
+		production.free()
+	assert(families == 14 and shell_count == 42)
+	print("[CinemaMaterialProbe] COUNTS " + JSON.stringify({
+		"vehicles": identities.size(), "meshy_families": families,
+		"meshy_shells": shell_count, "material_checks": material_checks,
+	}))
+	_positive_complete = true
+
+
+func _run_single_case() -> void:
+	_single_production = _build_production("comet")
+	if _single_production == null:
+		return
+	var production: Node3D = _single_production
+	var target: MeshInstance3D = production.meshy_lod_meshes[0]
+	var active := target.get_active_material(0) as ShaderMaterial
+	assert(active != null and active.shader == MESHY_FINISH.PAINT_SHADER,
+		"Negative cases require the actual eligible installed Meshy paint adapter")
+	var source := production.meshy_close_mesh.mesh.surface_get_material(0) as StandardMaterial3D
+	assert(source != null)
+	if _case_name == "legacy_assert":
+		_single_case_ready = true
+		_check_legacy_material_binding(active)
+		return
+	var finish := active.duplicate() as ShaderMaterial
+	assert(finish != null)
+	match _case_name:
+		"foreign_shader":
+			var foreign := Shader.new()
+			foreign.code = "shader_type spatial; render_mode unshaded; void fragment() { ALBEDO = vec3(1.0); }"
+			finish.shader = foreign
+		"wrong_atlas":
+			var image := Image.create(2, 2, false, Image.FORMAT_RGBA8)
+			image.fill(Color.MAGENTA)
+			finish.set_shader_parameter("original_albedo", ImageTexture.create_from_image(image))
+		"wrong_albedo_factor":
+			finish.set_shader_parameter("original_albedo_factor",
+				Color(source.albedo_color.r + 0.125, source.albedo_color.g,
+					source.albedo_color.b, source.albedo_color.a))
+		"wrong_uv_scale":
+			finish.set_shader_parameter("source_uv_scale", source.uv1_scale + Vector3(0.125, 0.0, 0.0))
+		"wrong_uv_offset":
+			finish.set_shader_parameter("source_uv_offset", source.uv1_offset + Vector3(0.0, 0.125, 0.0))
+		"wrong_roughness":
+			finish.set_shader_parameter("factory_roughness", source.roughness + 0.125)
+		"wrong_metallic":
+			finish.set_shader_parameter("factory_metallic", source.metallic + 0.125)
+		"wrong_specular":
+			finish.set_shader_parameter("factory_specular", source.metallic_specular + 0.125)
+		"rich_source_normal":
+			# Local resource copies only: imported geometry and files stay untouched.
+			var copied_mesh := production.meshy_close_mesh.mesh.duplicate() as ArrayMesh
+			var copied_source := source.duplicate() as StandardMaterial3D
+			assert(copied_mesh != null and copied_source != null)
+			copied_source.normal_enabled = true
+			copied_mesh.surface_set_material(0, copied_source)
+			production.meshy_close_mesh.mesh = copied_mesh
+		"missing_meshy_meta":
+			target.remove_meta("meshy_visual_only")
+		"authored_shader":
+			var authored: MeshInstance3D
+			for item in production.asset_root.find_children("*", "MeshInstance3D", true, false):
+				var candidate := item as MeshInstance3D
+				if not production.meshy_lod_meshes.has(candidate) and candidate.mesh != null \
+						and candidate.mesh.get_surface_count() > 0 \
+						and candidate.get_active_material(0) is StandardMaterial3D:
+					authored = candidate
+					break
+			assert(authored != null, "Need an actual imported authored PBR surface")
+			target = authored
+		_:
+			push_error("Unknown Cinema probe case: " + _case_name)
+			return
+	target.set_surface_override_material(0, finish)
+	_single_case_ready = true
+	_check_imported_material_binding(production, target, 0, target.get_active_material(0))
+
+
+func _finish_probe() -> void:
+	if is_instance_valid(_single_production):
+		_single_production.free()
+	if _case_name == "positive":
+		if not _positive_complete:
+			push_error("Cinema positive probe did not complete all required families")
+			quit(2)
+			return
+		print("[CinemaMaterialProbe] PASS: 24 vehicles, 14 actual Meshy families, 42 shells, all LODs and quality identity")
+	elif not _single_case_ready:
+		push_error("Cinema rejection probe could not establish its actual imported source case")
+		quit(2)
+		return
+	else:
+		# Completion is not a PASS: the runner must find the exact intended assertion.
+		print("[CinemaMaterialProbe] CASE_END " + _case_name)
+	quit(0)

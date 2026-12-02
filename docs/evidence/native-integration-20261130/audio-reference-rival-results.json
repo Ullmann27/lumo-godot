@@ -1,0 +1,32 @@
+[
+  {
+    "script": "kart_sample_motor_regression",
+    "exit_code": 0,
+    "seconds": 4.491,
+    "log": "../qa/kart_sample_motor_regression.log"
+  },
+  {
+    "script": "kart_workshop_motor_voices",
+    "exit_code": 0,
+    "seconds": 0.825,
+    "log": "../qa/kart_workshop_motor_voices.log"
+  },
+  {
+    "script": "kart_music_refresh_regression",
+    "exit_code": 0,
+    "seconds": 16.186,
+    "log": "../qa/kart_music_refresh_regression.log"
+  },
+  {
+    "script": "kart_motor_loop_bounds",
+    "exit_code": 0,
+    "seconds": 1.025,
+    "log": "../qa/kart_motor_loop_bounds.log"
+  },
+  {
+    "script": "kart_reference_rival_regression",
+    "exit_code": 0,
+    "seconds": 0.465,
+    "log": "../qa/kart_reference_rival_regression.log"
+  }
+]

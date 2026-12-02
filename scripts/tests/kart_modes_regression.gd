@@ -63,10 +63,26 @@ func _run() -> void:
 		assert(game.result_payload.stars == 3 and game.result_payload.solved == 0)
 		if round_index < cup_track_count - 1:
 			assert(game.pending_cup_next)
+			# Keep the default 64x64 headless surface: its scale of 20 exposed
+			# already-scaled result fonts being multiplied again on the next race.
+			if game.finish_cine_left > 0.0:
+				game._update_finish_cine(game.finish_cine_left)
+			assert(game.result_view and game.modal.visible,
+				"Cup transition starts from the actual finished-race result")
+			var retired_results: Array[Node] = game.modal_column.get_children()
+			assert(not retired_results.is_empty(), "The completed race has result widgets")
 			game._next_cup_race()
+			for control in retired_results:
+				assert(not control.is_inside_tree(),
+					"Next Cup race must retire the previous result before ordinary UI scaling")
+			for layout_repeat in range(3):
+				game._apply_responsive_layout()
 			game._end_preview()
 			assert(game.boosts == 1, "Every cup race starts with the same single boost")
 			await process_frame
+			for control in retired_results:
+				assert(not is_instance_valid(control),
+					"Retired result widgets must be freed after the frame")
 	assert(not game.pending_cup_next and game.cup_index == cup_track_count - 1)
 	# Saved setups from older builds may still name the removed learning cup.
 	await _start("learn_cup")

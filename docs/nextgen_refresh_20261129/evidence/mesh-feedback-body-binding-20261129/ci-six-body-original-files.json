@@ -1,0 +1,138 @@
+{
+  "source_artifact_file": "runtime-pr.zip",
+  "source_artifact_sha256": "862a97daef7a761e296d85d13ee51fd83f1be8f3943d986c9b94e7a96634413c",
+  "source_commit": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+  "scope": "Exact original Comet and Glider reports plus all three body surface raw buffers and decoded arrays from the checked PR runtime artifact; no recomputed engine output.",
+  "archive_bytes": 4578447,
+  "archive_sha256": "c123fa269355f3d10f04a7c248b036ad80a7f7d9ec35398d4eb9fa4b704635f3",
+  "files": {
+    "comet/report.json": {
+      "bytes": 88736,
+      "sha256": "a42b0d83c12e41ead91620a36d36edcb1640cc93554c647fe1e14879f3255002"
+    },
+    "comet/body0_surface0.arrays": {
+      "bytes": 989900,
+      "sha256": "6e1309503c041a5a5d68e911e223487d78d7ca5176cf79f1af6267c1c46bfa1b"
+    },
+    "comet/body0_surface0_attribute_data.bin": {
+      "bytes": 63432,
+      "sha256": "5e35f1473022567c0cf26a4e3d847d8c25cf2bcaed1310e11fe5eeee4dba89d8"
+    },
+    "comet/body0_surface0_index_data.bin": {
+      "bytes": 114318,
+      "sha256": "aaa97c72258689932ff328e3343f3d0f2da3ef39012c12054d949363e538d1f8"
+    },
+    "comet/body0_surface0_skin_data.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "comet/body0_surface0_vertex_data.bin": {
+      "bytes": 190296,
+      "sha256": "fb405322424f63a1fec0ee8556c18c304084a796f4a57c8522d4c06b328535c3"
+    },
+    "comet/body1_surface0.arrays": {
+      "bytes": 890756,
+      "sha256": "69ee01bfe34af43cb4079dc099090192d25038628bb64716cdf73f7794bb17f8"
+    },
+    "comet/body1_surface0_attribute_data.bin": {
+      "bytes": 60644,
+      "sha256": "d638290833b0b78236d508ad0b1bf9276e2f2917552302aa9702fe3872946017"
+    },
+    "comet/body1_surface0_index_data.bin": {
+      "bytes": 81474,
+      "sha256": "31b1e90ed07c176fab39f67a1cc702fd63a939fb6f1f3c052a1f72e132153957"
+    },
+    "comet/body1_surface0_skin_data.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "comet/body1_surface0_vertex_data.bin": {
+      "bytes": 181932,
+      "sha256": "477b41decdaabddb5a34d77943cad407ef789806ea7be53c2633c16279fa0f57"
+    },
+    "comet/body2_surface0.arrays": {
+      "bytes": 768788,
+      "sha256": "190f6cc2fc34b75676a5693a5f3e12eb598ebda8b9b6aa86cb16ffc13ed24413"
+    },
+    "comet/body2_surface0_attribute_data.bin": {
+      "bytes": 53284,
+      "sha256": "80124acdc2cb6591f33d27804754273dce0124193d1c3a8f1fbc5c406d800740"
+    },
+    "comet/body2_surface0_index_data.bin": {
+      "bytes": 64650,
+      "sha256": "08a3d541d740f71badbe2d1692e98a526764521eff365dfe7155c3d9ff862e14"
+    },
+    "comet/body2_surface0_skin_data.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "comet/body2_surface0_vertex_data.bin": {
+      "bytes": 159852,
+      "sha256": "ede4c3246b1f6a3858a7ec815e352b3e7c7a372d4dfbbf422b1b3fb24aba0776"
+    },
+    "glider/report.json": {
+      "bytes": 72356,
+      "sha256": "5d3bf49397662475f9cfd862e8283cd505b1a6e26d412398a7098ced8d2b6b37"
+    },
+    "glider/body0_surface0.arrays": {
+      "bytes": 894272,
+      "sha256": "6bd1925d0f3c3914990c06f11a38856ba76026a6836a2e110730a48a50eb4911"
+    },
+    "glider/body0_surface0_attribute_data.bin": {
+      "bytes": 55892,
+      "sha256": "68dd11cf3f9c6bd61f8564e49880aa2250e8c260f47f8e47c11850133c464478"
+    },
+    "glider/body0_surface0_index_data.bin": {
+      "bytes": 111744,
+      "sha256": "0e4e91102510f7c000cc772192362eb38aa68ed52bf997e1edb7c2c13cc4aab2"
+    },
+    "glider/body0_surface0_skin_data.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "glider/body0_surface0_vertex_data.bin": {
+      "bytes": 167676,
+      "sha256": "7a7e838d11c88cea34d30258e912e3808da8d9920f99e46151bb95c106b22f22"
+    },
+    "glider/body1_surface0.arrays": {
+      "bytes": 745544,
+      "sha256": "f1d9a12a9f9c338abec967350dae0fed4865c94b387ba3b19c325a04629315bd"
+    },
+    "glider/body1_surface0_attribute_data.bin": {
+      "bytes": 50332,
+      "sha256": "cca825483fcd1c9ec94b3982964042ee7ced9eedcb11204affd3c271a72e65e0"
+    },
+    "glider/body1_surface0_index_data.bin": {
+      "bytes": 70740,
+      "sha256": "6ecb8e0d0823f614db23d6726b949a6cd61b364e519e43c379ae96158eb012b7"
+    },
+    "glider/body1_surface0_skin_data.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "glider/body1_surface0_vertex_data.bin": {
+      "bytes": 150996,
+      "sha256": "6768ef87021c4152a006ec4bfa80de25a7ba514c8d17f0820f63cd6249a1dd55"
+    },
+    "glider/body2_surface0.arrays": {
+      "bytes": 611864,
+      "sha256": "68e4afeedb2a87d5c48ec956aafa4318eb71cfda2c76edd2a2b8f187a9bbaf6a"
+    },
+    "glider/body2_surface0_attribute_data.bin": {
+      "bytes": 42168,
+      "sha256": "7ae5f1399ad5f89e387e81c1ca8feef8fbb30d33aa38cc8ec37d251c8e25dc62"
+    },
+    "glider/body2_surface0_index_data.bin": {
+      "bytes": 52884,
+      "sha256": "8d5dca4ba277f28dc1a144449c42b956317743555b2f0bda140bc65d4cba10dc"
+    },
+    "glider/body2_surface0_skin_data.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "glider/body2_surface0_vertex_data.bin": {
+      "bytes": 126504,
+      "sha256": "f40ef38c65349885ae790be85f6f9ce61af34772fedbdf7cc36217f98647b1e5"
+    }
+  }
+}

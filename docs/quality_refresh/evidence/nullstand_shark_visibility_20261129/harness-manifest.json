@@ -1,0 +1,1131 @@
+{
+  "scope": "Dependency-scoped test project; no application autoloads or replaced game code",
+  "source_project_settings_sha256": null,
+  "source": "/workspace/scratch/017f2851f019/native-work",
+  "entries": [
+    "scripts/tests/kart_reference_visibility_regression.gd"
+  ],
+  "files": [
+    {
+      "path": "assets/characters/lumo_animated/lumo_studio_clips.gd",
+      "sha256": "c0b4be7f094b4f69942d92ad25d54c8c45f01b6cb8471c00e7d5a0513ee8df18",
+      "bytes": 196296
+    },
+    {
+      "path": "assets/fonts/Nunito-Black.ttf",
+      "sha256": "3a373c4d17cffecdc9f3c351e2ce9ec83edb0622925a59d802be24fd442346f8",
+      "bytes": 39260
+    },
+    {
+      "path": "assets/kart/cavern/mineral_kit/crystal_fan_high.glb",
+      "sha256": "c37c9b6ea7a2f833514cbac00d1507552f21272f3255fabc50722cc046974ba3",
+      "bytes": 32812
+    },
+    {
+      "path": "assets/kart/cavern/mineral_kit/crystal_fan_mobile.glb",
+      "sha256": "747cfe4a9613e6e9f0fdb0cacfb324ab4c55b383590f573ddb251b6cf85d43ac",
+      "bytes": 12528
+    },
+    {
+      "path": "assets/kart/cavern/mineral_kit/crystal_rosette_high.glb",
+      "sha256": "02116501a978afb9392b5ee850e2e64cdc18c58623986130cfd95f2b1ec425a9",
+      "bytes": 41828
+    },
+    {
+      "path": "assets/kart/cavern/mineral_kit/crystal_rosette_mobile.glb",
+      "sha256": "930a6eb2d80df15e195f47c03eebf770a9e9e212bcbd5ee990aabcc86ded9742",
+      "bytes": 12540
+    },
+    {
+      "path": "assets/kart/cavern/mineral_kit/crystal_spire_high.glb",
+      "sha256": "bb7af11c32f7157e6660d4062f3c3e79ce37262addd724b57924687d787aceab",
+      "bytes": 23820
+    },
+    {
+      "path": "assets/kart/cavern/mineral_kit/crystal_spire_mobile.glb",
+      "sha256": "588da95a533cb6d1bf2c9577197ce92578616cb7be4cf680f4b500b6e299227c",
+      "bytes": 8044
+    },
+    {
+      "path": "assets/kart/cavern/mineral_kit/hanging_canopy_high.glb",
+      "sha256": "42b367f00022f92d7fbbf66be2647ae6eef634dfb51633d3aa814eca3f3cc3cb",
+      "bytes": 74404
+    },
+    {
+      "path": "assets/kart/cavern/mineral_kit/hanging_canopy_mobile.glb",
+      "sha256": "504cb9b923740d761bdcc3ca113bb952489920c566c944213b5ceb6f7dd79fc7",
+      "bytes": 26892
+    },
+    {
+      "path": "assets/kart/cavern/mineral_kit/split_ledge_high.glb",
+      "sha256": "535c57172b2dc3753fd5cda2daa39793d6c86514149770bfedab10d98ac1c482",
+      "bytes": 56500
+    },
+    {
+      "path": "assets/kart/cavern/mineral_kit/split_ledge_mobile.glb",
+      "sha256": "5b2ab7ba67bec21a023cc8486ccaeb5099d37acde08ab7074c73d696fa952821",
+      "bytes": 20136
+    },
+    {
+      "path": "assets/kart/cavern/mineral_kit/strata_shelf_high.glb",
+      "sha256": "692bbbe6c3300fc6c8cb66c314d5cc554afd04a18ea61796bece13a34a1293e6",
+      "bytes": 71404
+    },
+    {
+      "path": "assets/kart/cavern/mineral_kit/strata_shelf_mobile.glb",
+      "sha256": "978449a8b5170eb64e8f114cf029b08994222cdde22a298ee9b326cb86abd5e3",
+      "bytes": 25972
+    },
+    {
+      "path": "assets/kart/harbor_pavilion/wave_pavilion_lod0.glb",
+      "sha256": "cc45ba2f6bc891922a44c89eb996e0207b2dd5251048c73b80e39e7deca4eccb",
+      "bytes": 135164
+    },
+    {
+      "path": "assets/kart/harbor_pavilion/wave_pavilion_lod1.glb",
+      "sha256": "8da0d4f47f5352b18833d9b33362cf770cfae6f573a0416928888cdb698d8863",
+      "bytes": 59548
+    },
+    {
+      "path": "assets/kart/harbor_pavilion/wave_pavilion_lod2.glb",
+      "sha256": "3b12d1cbf0d1c4a794a8c16883cf2ba2e8f45c32c570572742bac98d4c238049",
+      "bytes": 26224
+    },
+    {
+      "path": "assets/kart/stunt/lumo_balloon_emblem.png",
+      "sha256": "7ec4f4ab0c1fc2a667c54f204eecf2e243b1bb254df23b3db40448d0a0f6eec0",
+      "bytes": 94898
+    },
+    {
+      "path": "assets/materials/kart_terrain_grain.tres",
+      "sha256": "c7b3f6ed2539cea30ea7802dba567d70f7ba04d0da124a72e4daa333dd5c325b",
+      "bytes": 308
+    },
+    {
+      "path": "assets/shaders/garden/kart_garden_beam.gdshader",
+      "sha256": "ffab4d4ec6dbf075826724f2a8bc5ed46ba878e918f20d9df48e91a00ce51d74",
+      "bytes": 884
+    },
+    {
+      "path": "assets/shaders/garden/kart_garden_drop.gdshader",
+      "sha256": "a5d3106d4bf30f57b5a740538f086aab50bbf9abe4b9cecaf0f4b0374fb26e2c",
+      "bytes": 1402
+    },
+    {
+      "path": "assets/shaders/garden/kart_garden_glass.gdshader",
+      "sha256": "f5efdd9556a4d326dce79dbb5b495826c3c02cfe49b18c630c7cb8066382760e",
+      "bytes": 1614
+    },
+    {
+      "path": "assets/shaders/garden/kart_garden_lawn.gdshader",
+      "sha256": "1570093e210a39e79e548d4e5da258d0d7c7df171607b2b0faeefb92dcfeec89",
+      "bytes": 1426
+    },
+    {
+      "path": "assets/shaders/garden/kart_garden_rainbow.gdshader",
+      "sha256": "855c85cfeea6b7eae098b1222992b22894cff558d2e7bd8cf3ee3a63000c6040",
+      "bytes": 606
+    },
+    {
+      "path": "assets/shaders/garden/kart_garden_road.gdshader",
+      "sha256": "c4f8fcc20e7c1693053beea57fc690dd93c55135adbf414265df5a32dc99b5a1",
+      "bytes": 6240
+    },
+    {
+      "path": "assets/shaders/garden/kart_garden_spray.gdshader",
+      "sha256": "8f621a26006ac2ee5961e924061d463b3560c62d02775d503c08b1360c90970d",
+      "bytes": 1157
+    },
+    {
+      "path": "assets/shaders/garden/kart_garden_water.gdshader",
+      "sha256": "09e5413afb92f418a8130d4589b3a5b60a0bf5d7f9ec64ad91d105daa677da1b",
+      "bytes": 2102
+    },
+    {
+      "path": "assets/shaders/kart_aquarium.gdshader",
+      "sha256": "88b002617763986a880bf190a2c3424ec8c906eb47ba7814943d00698caf18c6",
+      "bytes": 491
+    },
+    {
+      "path": "assets/shaders/kart_asphalt.gdshader",
+      "sha256": "cda47e94c164b6665ea51f31cfef229112ba2112237bfcf4efa6ecd59c390eac",
+      "bytes": 13302
+    },
+    {
+      "path": "assets/shaders/kart_balloon.gdshader",
+      "sha256": "bf5945947c53b8cd4521de4bf75b48c951fa17cd3f134e7c435e2857fa3b5437",
+      "bytes": 905
+    },
+    {
+      "path": "assets/shaders/kart_basalt.gdshader",
+      "sha256": "a1b354cb7f951c819d96649ae91c1ac3114a43fb58eb822b9d788c30cdfafe94",
+      "bytes": 480
+    },
+    {
+      "path": "assets/shaders/kart_candy_road.gdshader",
+      "sha256": "ea4e9422b522a43307c922c0b1dbb389e6809a79e8a0b8b0480c5433d6d7306e",
+      "bytes": 556
+    },
+    {
+      "path": "assets/shaders/kart_candy_sky.gdshader",
+      "sha256": "dedbd991243eb7aec2751ad6c6366e8912dc630a3e9d98e5d1eec4401683961b",
+      "bytes": 1215
+    },
+    {
+      "path": "assets/shaders/kart_cinema_stylized.gdshader",
+      "sha256": "110274e870ec3781ebca31fe46afe6b0553ac38bb6f14b39d52c69b7247328d8",
+      "bytes": 2445
+    },
+    {
+      "path": "assets/shaders/kart_city_glass.gdshader",
+      "sha256": "1f2a34ea41660e42d7b60804b1ca9c919c702b90d3b5246556bd826a10b1b2fe",
+      "bytes": 1023
+    },
+    {
+      "path": "assets/shaders/kart_cloud_sea.gdshader",
+      "sha256": "ae3cb16ddb62ca060d0346cd3f31d304c5d1bc7ba67e3e49884722512ad0a7c3",
+      "bytes": 1324
+    },
+    {
+      "path": "assets/shaders/kart_coastal_headland.gdshader",
+      "sha256": "1743602287ee838fb3cce7186f180bd13948335bf5fc94c4b033a3988d65477a",
+      "bytes": 1288
+    },
+    {
+      "path": "assets/shaders/kart_lava.gdshader",
+      "sha256": "38b99a403df0166ae523b91f871a6271cd08cc0fd616c9c5a5bc6c645e9e0262",
+      "bytes": 1142
+    },
+    {
+      "path": "assets/shaders/kart_lumo_cinema_high.gdshader",
+      "sha256": "85881b8a48a4b4f48e772d4518f846b4e3934eeaf418d52a9db33e37104c49f4",
+      "bytes": 3921
+    },
+    {
+      "path": "assets/shaders/kart_lumo_cinema_mobile.gdshader",
+      "sha256": "928e51083968d94e4361f6aa75f84c60a7c21141f3130a3901fc445c58582536",
+      "bytes": 2254
+    },
+    {
+      "path": "assets/shaders/kart_meshy_paint.gdshader",
+      "sha256": "ac6a787b825f8dd552d65922b7e2d7d8ec540b96f415e036cc3aba72a57ee0e3",
+      "bytes": 2111
+    },
+    {
+      "path": "assets/shaders/kart_night_sky.gdshader",
+      "sha256": "8910218cec95e2d0ae957359a00647be490f446bfc8b9c8ec36612a239f0968f",
+      "bytes": 1662
+    },
+    {
+      "path": "assets/shaders/kart_ramp_surface.gdshader",
+      "sha256": "4b0f9595d7069f0fedd2f343a0a93d3c9b7b546d8b57fba38155932992e145b2",
+      "bytes": 2057
+    },
+    {
+      "path": "assets/shaders/kart_reference_asphalt.gdshader",
+      "sha256": "859ba2309495cdb4c61792c1c7581d3298637d109a522e60bd1ea3288e94e518",
+      "bytes": 1482
+    },
+    {
+      "path": "assets/shaders/kart_reference_fire.gdshader",
+      "sha256": "d46f786694eb1cee703fdac44834ee98e13d25cf219695e3a640cff2b9e921f0",
+      "bytes": 674
+    },
+    {
+      "path": "assets/shaders/kart_reference_loop.gdshader",
+      "sha256": "89a9116019458eb1d9930d70924a2f3858e6dac76ae6addcca791aae3a6e6519",
+      "bytes": 1775
+    },
+    {
+      "path": "assets/shaders/kart_reference_stone.gdshader",
+      "sha256": "a6da1bac01cdb8f8a2d1e1a62c26723ae1cc3b2de7a4b96660656f492ef40d69",
+      "bytes": 1644
+    },
+    {
+      "path": "assets/shaders/kart_road_marking.gdshader",
+      "sha256": "c40b48d951468ed29449edb1c3a61dfb1367e24e16fc798f8f44322621bafd43",
+      "bytes": 1744
+    },
+    {
+      "path": "assets/shaders/kart_scenery_foliage.gdshader",
+      "sha256": "4356dc7213f06d4c55980ecc539f7a3e0a8547c6198f2fae880555afecc6ed62",
+      "bytes": 6588
+    },
+    {
+      "path": "assets/shaders/kart_scenery_lamp_glow.gdshader",
+      "sha256": "9ca1dd50e8f798099d70dba4ac908c60c14de7c498f9a38e27d38bce0558e54f",
+      "bytes": 2281
+    },
+    {
+      "path": "assets/shaders/kart_scenery_particles.gdshaderinc",
+      "sha256": "dd151ce0745be3f5673954f0fd73f7791d16f8c749c8d39f36198258848f18c7",
+      "bytes": 1933
+    },
+    {
+      "path": "assets/shaders/kart_scenery_particles_add.gdshader",
+      "sha256": "ff9f2cbbc19dd5d4d740412e71e133bca5ae1709d5e10cc61e8a3ce152c1c97a",
+      "bytes": 435
+    },
+    {
+      "path": "assets/shaders/kart_scenery_particles_mix.gdshader",
+      "sha256": "71bcbe4410328d41c30df9c7dcb8e0479f1dcdba24b163d680c87b11e1cef6b2",
+      "bytes": 360
+    },
+    {
+      "path": "assets/shaders/kart_scenery_reflector.gdshader",
+      "sha256": "10094758c93fdf61a2dd94051c95f3c105a39e3f21d5a6b4cfa45e4367d4480b",
+      "bytes": 719
+    },
+    {
+      "path": "assets/shaders/kart_scenery_sky.gdshader",
+      "sha256": "c4470c4eaf081efab32126a78d0b353e5ee1373de9a95e2990c85aa52893d914",
+      "bytes": 3533
+    },
+    {
+      "path": "assets/shaders/kart_sonnenhafen_darkride.gdshader",
+      "sha256": "ea7346343dc5ee98a61cb5bc2d8e1b63860627e961e1407f17e216b624b1fafd",
+      "bytes": 5507
+    },
+    {
+      "path": "assets/shaders/kart_spectacle_flow.gdshader",
+      "sha256": "ea62178345549cf4dc94fe3934fb7e4cf4bd0ad2220b40c7c8a4aaedc2df2f79",
+      "bytes": 1017
+    },
+    {
+      "path": "assets/shaders/kart_stunt_loop.gdshader",
+      "sha256": "907e99178de9aeede99c7c221db284bf84d51ae59546ee4b80314086fee88836",
+      "bytes": 1250
+    },
+    {
+      "path": "assets/shaders/kart_stylized_vertex_tint.gdshader",
+      "sha256": "2691f7b1d9e8aa31f7b03635dd1463b776f85fcf74cca122c742aff0c6849f5d",
+      "bytes": 1722
+    },
+    {
+      "path": "assets/shaders/kart_track_art.gdshader",
+      "sha256": "5151fe28b3a7f80593eda9c11d9c72a84952cef03f0ed636698fe61b8c6653d2",
+      "bytes": 3994
+    },
+    {
+      "path": "assets/shaders/kart_water.gdshader",
+      "sha256": "c9a0c0a616f9db96b2e47fa3d5c6e973894ca98647b0fa9cee86da12d8b53e74",
+      "bytes": 1959
+    },
+    {
+      "path": "assets/shaders/kart_waterfall.gdshader",
+      "sha256": "dd11f9e30f19ee5964e326da161395ca1e935a07121b70e1db81d52a60615f25",
+      "bytes": 1390
+    },
+    {
+      "path": "assets/shaders/kart_windwerk_deck.gdshader",
+      "sha256": "644c977c3a5e04b6d26a39a34dc2d9f86048970b2c9173f2d9fc0673d4dda4aa",
+      "bytes": 1164
+    },
+    {
+      "path": "assets/shaders/signature/kart_signature_road.gdshader",
+      "sha256": "42d113978285b5ff063140ed208a2ad9fb543697eb8440550ccecd31b4e5f6f0",
+      "bytes": 4741
+    },
+    {
+      "path": "assets/shaders/signature/signature_cloud_sea.gdshader",
+      "sha256": "9b11527dd05e043465871d83bd87740dccee68d9def73fe2be5fc5fcd3ac83ab",
+      "bytes": 1378
+    },
+    {
+      "path": "assets/shaders/signature/signature_fish.gdshader",
+      "sha256": "64178750887e325e46e572589e3990731983afe9cec079abbc5cbd09b393a237",
+      "bytes": 1116
+    },
+    {
+      "path": "assets/shaders/signature/signature_lava_flow.gdshader",
+      "sha256": "5a609436f2cd776016cf6b1b2dfcbce7f793ee866373d389dba09344a93a96ba",
+      "bytes": 1593
+    },
+    {
+      "path": "assets/shaders/signature/signature_puff.gdshaderinc",
+      "sha256": "ba6072932d8d9d8a6e04a6f0d61a68f80ec062add2716ef9bf90bc90f6395fa7",
+      "bytes": 1451
+    },
+    {
+      "path": "assets/shaders/signature/signature_puff_add.gdshader",
+      "sha256": "c00985ec1cc324a7fc907ee3dd1652417f1c570338f39d85d52929b7d3bf7f59",
+      "bytes": 418
+    },
+    {
+      "path": "assets/shaders/signature/signature_puff_mix.gdshader",
+      "sha256": "0de7b92af747c6a669f347242b3d3af6a52c8d4209d1a1a4a16ad8e085d4343c",
+      "bytes": 495
+    },
+    {
+      "path": "assets/shaders/signature/signature_streaks.gdshader",
+      "sha256": "47ff94422e7e111f6a4a9c9874f3a6a0b3c68c14305f90eea3bc52947baf5f73",
+      "bytes": 1010
+    },
+    {
+      "path": "assets/shaders/signature/signature_water.gdshader",
+      "sha256": "0904ca34b03a5f935cdfec829dd7c05f64ebc8713cd55a6e8ca74948db540722",
+      "bytes": 1928
+    },
+    {
+      "path": "assets/shaders/signature/signature_waterfall.gdshader",
+      "sha256": "bae4fffd9a6c543de27f2c3953ae43e2e0a36dfa3b89c3efc556e397431843bc",
+      "bytes": 1460
+    },
+    {
+      "path": "assets/shaders/signature/signature_windows.gdshader",
+      "sha256": "a111f79f07b29f663656ae437f7de1c6bf1a4701e18c4f913081ef53fc5a9dfe",
+      "bytes": 1396
+    },
+    {
+      "path": "scenes/games/props/harbor_wave_pavilion.tscn",
+      "sha256": "2b71c1c6a4c1f5452eb6853302d3483eda25c9816db6611cd284c131a8c4300b",
+      "bytes": 958
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_body_space_pose.gd",
+      "sha256": "043d9eb3cbd1d56f2be4ad62aff71b99753540b524f3d4b69c030fc9217dcd9e",
+      "bytes": 2902
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_facial_pose.gd",
+      "sha256": "2d89319ccb622cad1b54c36113bda8594706c024d77f2a0605ec057d51a0f6ef",
+      "bytes": 6120
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+      "sha256": "e7ee9141f00e7db3e90c2af79b8c3841ac63127e927046fdc4de00a21f9d0e1a",
+      "bytes": 14684
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_platform_pose.gd",
+      "sha256": "6cffe97d947067806e8d25589e159870f6b83da4e155f0ffa4030e31a76bae69",
+      "bytes": 6362
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_rigged_actor.gd",
+      "sha256": "cd135879284d8ac7fd7a23889e6f8aff719c4a4d7fe4e0d5e6fd46434e547f47",
+      "bytes": 16484
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_teacher_pose.gd",
+      "sha256": "202750b1b59c1c07f94024f100549b2cc3968eabba8a1cc8ba04ceaa4719a340",
+      "bytes": 5611
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_walk_locomotion.gd",
+      "sha256": "95366a2716a557b27383757771923ec73971a385651749c78da8f2cc14a24ec2",
+      "bytes": 2736
+    },
+    {
+      "path": "scripts/games/garden/kart_garden_course.gd",
+      "sha256": "f09a899a010058f434faba66d26994bc07ee19bb9d5943159223f65977487263",
+      "bytes": 18179
+    },
+    {
+      "path": "scripts/games/garden/kart_garden_edges.gd",
+      "sha256": "cccacaa7893d6710b48497276464328c7df5334babc3aa027792cb544b739e66",
+      "bytes": 5283
+    },
+    {
+      "path": "scripts/games/garden/kart_garden_environment.gd",
+      "sha256": "7131c949febe9f9e7ae611d20a351f1028746fcfc7e88087327f8e9db5b39a87",
+      "bytes": 10952
+    },
+    {
+      "path": "scripts/games/garden/kart_garden_events.gd",
+      "sha256": "2c8c79a33fbc1a213d41e034f68aebfdd9af046146a0917071b72a01e2edc648",
+      "bytes": 1904
+    },
+    {
+      "path": "scripts/games/garden/kart_garden_landmarks.gd",
+      "sha256": "69b71cbc9c711cc8c507a8e05d66046daf8cd74af12edd4379841e59b5577c06",
+      "bytes": 39973
+    },
+    {
+      "path": "scripts/games/garden/kart_garden_models.gd",
+      "sha256": "0f6b25d3a53d707c681dfde4bc3adb6aa8690d94014578cbb35d72f6f266ceb3",
+      "bytes": 5356
+    },
+    {
+      "path": "scripts/games/garden/kart_garden_world.gd",
+      "sha256": "8fb832b874afddd2bd3c6e4d06dc735d18f7e95ff9aa47ef736d7ed8aa2753a4",
+      "bytes": 6288
+    },
+    {
+      "path": "scripts/games/kart_action_course.gd",
+      "sha256": "53674769faa055d1acd50aa45b89ccff94f746b63ca66ed1e692dd2efcf4c534",
+      "bytes": 22650
+    },
+    {
+      "path": "scripts/games/kart_adventure_drama.gd",
+      "sha256": "0fe1b186bef5e0d0eb35265136f8cd5246e7735c804a7c71d5904b8807febb4d",
+      "bytes": 8249
+    },
+    {
+      "path": "scripts/games/kart_adventure_dressing.gd",
+      "sha256": "a8628b9ef5a3f4b03b1540c44704c38c45971f01694c6f3e0bbb6071d1428d50",
+      "bytes": 15708
+    },
+    {
+      "path": "scripts/games/kart_adventure_routes.gd",
+      "sha256": "b42e4e1adb1b2382a21d20150fa7fc4cfe0a885ee6d96f1319e502244ebec171",
+      "bytes": 13453
+    },
+    {
+      "path": "scripts/games/kart_adventure_tunnels.gd",
+      "sha256": "ad0a2b738d4daa779532a999cd55d04d1fe3cd6aa25949fd6a46c1d288ced29a",
+      "bytes": 17389
+    },
+    {
+      "path": "scripts/games/kart_catalog.gd",
+      "sha256": "bb2b3e7686918095b7fac2394cdbe999a390498b4af396e2a0f821c9e6d617d3",
+      "bytes": 5959
+    },
+    {
+      "path": "scripts/games/kart_catalog_quality.gd",
+      "sha256": "bfd7eee2ca4f5a5d49dd1dcfc0cf4ec92cad4ab6c202cb01654e4e21c7068678",
+      "bytes": 13897
+    },
+    {
+      "path": "scripts/games/kart_cavern_geology.gd",
+      "sha256": "d8c55e9b7a2714d9febfacd2ba2fb1729fd4f48ab235e2682893c853150b463b",
+      "bytes": 8731
+    },
+    {
+      "path": "scripts/games/kart_cavern_mineral_kit.gd",
+      "sha256": "99e70db0b347ca6e027a725ccaacd463667866dd46a5f206e89b3e5af849bb29",
+      "bytes": 2396
+    },
+    {
+      "path": "scripts/games/kart_character_finish.gd",
+      "sha256": "42182df326361dcce398f1a8e3210bce53c760db467cb4b64ed59df4b5da16ef",
+      "bytes": 9469
+    },
+    {
+      "path": "scripts/games/kart_coachwork_finish.gd",
+      "sha256": "80d0e9fe300c43743d528098a7548a1ff7abb011db456d282439ed13efbeee09",
+      "bytes": 5518
+    },
+    {
+      "path": "scripts/games/kart_course_spectacle.gd",
+      "sha256": "82aa9af798287d177fa91a9cf873efb62cd592f1ec23efed804540ce1094c162",
+      "bytes": 20485
+    },
+    {
+      "path": "scripts/games/kart_crystal_resonance_world.gd",
+      "sha256": "3813fcc8d5396c6c567111f57619d932b4b10991fd2612a17bfecae39b5a6b25",
+      "bytes": 5586
+    },
+    {
+      "path": "scripts/games/kart_evolution_geometry.gd",
+      "sha256": "8bad0055d564686a15c709f7563a288496d6954e2f83525923ef5aa7902f6da5",
+      "bytes": 12482
+    },
+    {
+      "path": "scripts/games/kart_expansion_tracks.gd",
+      "sha256": "fa5091461ba8c33603950898d0140d11e7cfedf0fd7044fb7bcf25785fd60514",
+      "bytes": 6162
+    },
+    {
+      "path": "scripts/games/kart_expansion_world.gd",
+      "sha256": "d02888569da1a286b798e4ea57c0d206731dee203ecbf89aacbed2e43c2b6330",
+      "bytes": 14458
+    },
+    {
+      "path": "scripts/games/kart_fine_tuning.gd",
+      "sha256": "b061dc4f467b51a174fa121b5a8fd3080067538a43675755cf5b60725d9cc680",
+      "bytes": 4388
+    },
+    {
+      "path": "scripts/games/kart_fleet.gd",
+      "sha256": "b2700294c1aa870d13e3a9dda6ff7b4c99fcf1f1a64626a421e2ca44cfc955b0",
+      "bytes": 20966
+    },
+    {
+      "path": "scripts/games/kart_fleet_dressing.gd",
+      "sha256": "0836e9f2a992746da9e33ce4914503c5823b9ce57d9881697037bc23c59ea36e",
+      "bytes": 5744
+    },
+    {
+      "path": "scripts/games/kart_fur_geometry.gd",
+      "sha256": "eaee8cabfe93e5c7f39d16a371f87d2c20fa3bc78bc5b99c955e9e0e20491eba",
+      "bytes": 3477
+    },
+    {
+      "path": "scripts/games/kart_fx/kart_fx_ground.gd",
+      "sha256": "d9def8d545e6b5796eae4777f518950bc8811153fedcd990376595060dfb708c",
+      "bytes": 4415
+    },
+    {
+      "path": "scripts/games/kart_harbor_aquarium.gd",
+      "sha256": "39c60998613d6206c7a6182a99bf90084a281a429120449df675e79280a795e0",
+      "bytes": 11480
+    },
+    {
+      "path": "scripts/games/kart_harbor_crane.gd",
+      "sha256": "bf7014f57d23b6c539094a3a4e83bd3de051b7adfdf3681bda3a596a193ad7cf",
+      "bytes": 18321
+    },
+    {
+      "path": "scripts/games/kart_harbor_dressing.gd",
+      "sha256": "670b6b48390f9ee5d3c1d3c397912f1a12b6f99d371bc58ee807d07d5525b195",
+      "bytes": 11510
+    },
+    {
+      "path": "scripts/games/kart_harbor_lookout_towers.gd",
+      "sha256": "28e463a8147875c3977cbc49fa68810a9d920ed417089fd337cbe64edeb699bd",
+      "bytes": 3753
+    },
+    {
+      "path": "scripts/games/kart_harbor_pavilions.gd",
+      "sha256": "5d7dc36d0d97b0f6910d9e064800da9ab77a29df810b3bbeac1896b9e3d3e2e9",
+      "bytes": 1228
+    },
+    {
+      "path": "scripts/games/kart_harbor_visual_finish.gd",
+      "sha256": "fc756a9289437d0588748cf4b41cbee8b9ec3f7a5402d682e073b518123a92d1",
+      "bytes": 3374
+    },
+    {
+      "path": "scripts/games/kart_items/kart_race_rules.gd",
+      "sha256": "a7f70a2250328e95003b434f0c8e74534b7657c2a4a4350e23255eb5aa302ef7",
+      "bytes": 5120
+    },
+    {
+      "path": "scripts/games/kart_jungle_course.gd",
+      "sha256": "eed9550c069085e20e19c6e6a0d6ab7f02725ef99ad22f37424eb0218c96c382",
+      "bytes": 12570
+    },
+    {
+      "path": "scripts/games/kart_jungle_environment.gd",
+      "sha256": "e72cc085674644e0e8275d481231dad342b138cccef7edda70e279a5b5b4645f",
+      "bytes": 14948
+    },
+    {
+      "path": "scripts/games/kart_landmarks.gd",
+      "sha256": "37f22fec705f16236a3a266137eb304583a6e5db4805890445568a25f7f9c9e9",
+      "bytes": 15433
+    },
+    {
+      "path": "scripts/games/kart_lasso_rules.gd",
+      "sha256": "2238d18613243822606e8a526559e1acd924f2d2fcc4706a9d7f5312b7dccef6",
+      "bytes": 4534
+    },
+    {
+      "path": "scripts/games/kart_lumo_tail_motion.gd",
+      "sha256": "938bfc10b4fb6a2a9bf8e563d2781b010cd362ff7bf65f6b1a5f023557ca2d61",
+      "bytes": 2409
+    },
+    {
+      "path": "scripts/games/kart_meshy_material.gd",
+      "sha256": "a418afee73eb3b2ffedd8ae2c75faec34c6a6de5f18ea2f7fbd61e37afdb4d12",
+      "bytes": 2156
+    },
+    {
+      "path": "scripts/games/kart_meshy_start_gate.gd",
+      "sha256": "02f6cc6651fd36afc89a3c6a3116b01ac5717269b96794299c9db63b6bfe3ab9",
+      "bytes": 9490
+    },
+    {
+      "path": "scripts/games/kart_modular_aero_kit.gd",
+      "sha256": "de42e297af639a9a4a39e6be0d80dbdbcef4459c5307608f05e6a3fcdbac6529",
+      "bytes": 4296
+    },
+    {
+      "path": "scripts/games/kart_modular_route_props.gd",
+      "sha256": "4729e7def9188d107b434779e81f802a6720ade157689ab211d4f3f84c279704",
+      "bytes": 9098
+    },
+    {
+      "path": "scripts/games/kart_part_catalog.gd",
+      "sha256": "7ac70fe3f0211e012625704827a697acd8af0f76b35fc237363e3fb25bc31456",
+      "bytes": 25995
+    },
+    {
+      "path": "scripts/games/kart_passage_art.gd",
+      "sha256": "fc09412e0a8aa95c4a7bac7a350917d68cb97ceb9d753ffaa0bfe662a021b200",
+      "bytes": 24178
+    },
+    {
+      "path": "scripts/games/kart_passage_gate_art.gd",
+      "sha256": "23491332aa17bc830c3ad2dc5164890297ff3de4e291eb9dd1793e72fab2864f",
+      "bytes": 12060
+    },
+    {
+      "path": "scripts/games/kart_passage_mesh.gd",
+      "sha256": "6f065c1e1886efe273a0a0f944c018946be1854da99b84f6ff10ca62160387e3",
+      "bytes": 3236
+    },
+    {
+      "path": "scripts/games/kart_passage_specs.gd",
+      "sha256": "e6fb417d57005aa051428b938ba7364568eb5b8b158cd0feda43021d8f1182fc",
+      "bytes": 10424
+    },
+    {
+      "path": "scripts/games/kart_passages.gd",
+      "sha256": "ab93c0550ed00aa28120ec12fcf89d86dbf846bb2b45fe2b225a049a2b99ebb8",
+      "bytes": 23542
+    },
+    {
+      "path": "scripts/games/kart_physical_loop.gd",
+      "sha256": "32c4bf958c9eed2530ca239b37eaf43d5c9dc9e52413c139d97a16439aa0ba70",
+      "bytes": 20819
+    },
+    {
+      "path": "scripts/games/kart_powertrain.gd",
+      "sha256": "085736bd5ba5e89eb3b84a672b8e85e11a68fbe6f93b33c47a6cb323fafb9d9a",
+      "bytes": 5036
+    },
+    {
+      "path": "scripts/games/kart_precision_jump.gd",
+      "sha256": "8202a46643409f24d2e22e1bb7d08d1dd223c602d2084e423d31e8c8a1278e84",
+      "bytes": 7828
+    },
+    {
+      "path": "scripts/games/kart_premium_rail_kit.gd",
+      "sha256": "4402d4c8a6300adf37083c8525b6c274a0ace199b75d6ab97410016d4159830b",
+      "bytes": 2672
+    },
+    {
+      "path": "scripts/games/kart_production_driver.gd",
+      "sha256": "043a524b102d3e6c48987344e54d60ca723101bd643a5ffbde82d95762649401",
+      "bytes": 15260
+    },
+    {
+      "path": "scripts/games/kart_production_lumo_seat.gd",
+      "sha256": "0be5254fbaab1909bfd2f9a69367d883ccf10b61fed9fbce29c7e370c4712498",
+      "bytes": 21438
+    },
+    {
+      "path": "scripts/games/kart_production_tunnel_layout.gd",
+      "sha256": "7227dd664203fac9638c0c97b4c68cc3d446d30f208ae2e4b53ba085fd7c5ea4",
+      "bytes": 6535
+    },
+    {
+      "path": "scripts/games/kart_production_tunnel_mesh.gd",
+      "sha256": "fae04724633e5d72006eee8a9f0d8ce8f956a7b21ca26c0c845b4db258108f3e",
+      "bytes": 7372
+    },
+    {
+      "path": "scripts/games/kart_production_tunnels.gd",
+      "sha256": "17ead6668ec80a91a2014858810b5d20c17e14f4517b657ace828b6dc5b41209",
+      "bytes": 11547
+    },
+    {
+      "path": "scripts/games/kart_production_vehicle.gd",
+      "sha256": "546611c4cf60f8d9669d410bf07db2cf78a4470e05d19a5a6ceaa880480b7f00",
+      "bytes": 34026
+    },
+    {
+      "path": "scripts/games/kart_record_revision.gd",
+      "sha256": "2a1898a0866770f9393e704aa27fc2e3be4801327d4d69835c2859e337b5ad7d",
+      "bytes": 2655
+    },
+    {
+      "path": "scripts/games/kart_reference_courses.gd",
+      "sha256": "d3ccfa607ffa275e736bd7c377d6666effe1ed6d7826abcb65f82a0229882c1a",
+      "bytes": 23337
+    },
+    {
+      "path": "scripts/games/kart_reference_environment.gd",
+      "sha256": "058cac5bc7349c1093870cd8f207fd9d6eee985f8dee43378bfa0b43fff248f8",
+      "bytes": 56379
+    },
+    {
+      "path": "scripts/games/kart_reference_lighting.gd",
+      "sha256": "0f91027df1f3a5252d0c2da12052f1a2b0d402db043e3626542717a2a3ce7231",
+      "bytes": 4797
+    },
+    {
+      "path": "scripts/games/kart_reference_rules.gd",
+      "sha256": "6233d4d62b51afe7bb284122dff7a3ffc9d269b57256f4bac6be287a23ca6fbc",
+      "bytes": 11607
+    },
+    {
+      "path": "scripts/games/kart_reference_runtime.gd",
+      "sha256": "09d69a6a0f59580da0ae440acf7339e5c41ab73bc3ea74e2376ddeb8b625b7be",
+      "bytes": 23603
+    },
+    {
+      "path": "scripts/games/kart_rival_character_finish.gd",
+      "sha256": "00acdcd5787af3054786a3d669083a8884ebf3888abb8fd275affdc53b95616d",
+      "bytes": 8627
+    },
+    {
+      "path": "scripts/games/kart_rival_model_contract.gd",
+      "sha256": "9f649cc2575590f0b36fdb41e7267623b24cd1e3c5ba211d2ff2fb711282a3a2",
+      "bytes": 6362
+    },
+    {
+      "path": "scripts/games/kart_rival_visual_adapter.gd",
+      "sha256": "8e6425e7f450acd5602a8c9837e8f33acda2cf143238654658b2a91cf0a0f1be",
+      "bytes": 3779
+    },
+    {
+      "path": "scripts/games/kart_road_surfaces.gd",
+      "sha256": "97f12963f05a8862a10b5be431eacc2c63c546cb54edda53cf8c6303c5aa079f",
+      "bytes": 8678
+    },
+    {
+      "path": "scripts/games/kart_roadside_lasso.gd",
+      "sha256": "1998095e2aad9c5479bbc03f85136f231d1f332a4387fee01f38ef4d17bf4402",
+      "bytes": 13031
+    },
+    {
+      "path": "scripts/games/kart_signature/kart_signature_audio.gd",
+      "sha256": "dc4d570f6e09fe4744cb0b078070b2159aeb5d1ee6b365772b286f949cea091e",
+      "bytes": 4207
+    },
+    {
+      "path": "scripts/games/kart_signature/kart_signature_environment.gd",
+      "sha256": "3c97f8655c02689dc78143b880184a385e30b43d2ac6b1a15918ad701883de1a",
+      "bytes": 21115
+    },
+    {
+      "path": "scripts/games/kart_signature/kart_signature_geometry.gd",
+      "sha256": "8e8787ab8cea424a695c2e8bc5874c4098a055e02bd195c5864a2e6609740aaa",
+      "bytes": 9905
+    },
+    {
+      "path": "scripts/games/kart_signature/kart_signature_tracks.gd",
+      "sha256": "68a9302bd43194898183d2380663d689ec12b8e559848f0443ae342eab08df91",
+      "bytes": 4691
+    },
+    {
+      "path": "scripts/games/kart_signature/kart_signature_world.gd",
+      "sha256": "2e6d690393f3d9b992c99d00cdf03ec77c6c094cfe37ace827472843c1c5a018",
+      "bytes": 6614
+    },
+    {
+      "path": "scripts/games/kart_sky_islands.gd",
+      "sha256": "dec210df1533615906df2822a6b64c2a9f26749b00769ca1839a73ce0f4db5ff",
+      "bytes": 47978
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_attraction.gd",
+      "sha256": "301cd66c527cdf084dc46cf2fbf31ea3b7641f71439009a4bb7967ede849db9a",
+      "bytes": 4628
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_coastal_viaduct.gd",
+      "sha256": "7e5bfb9f11f2f2989f166455c42b388528a8de55b01dd80c75524b49aafe47a0",
+      "bytes": 4888
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_darkride.gd",
+      "sha256": "75d6f82443b051918b2d9d79083ab967503c1e8750c065004d7515000ae2a699",
+      "bytes": 13585
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_generation.gd",
+      "sha256": "af5568aa0d6e9bd714c3988ca133122c23892c868b34c3db4209c84528a55c8e",
+      "bytes": 25884
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_hero_coast.gd",
+      "sha256": "8f9622a1fac4a811762b783b39f93c0acb784c47e9b1640f21697675c82d1315",
+      "bytes": 8994
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_long_bridge.gd",
+      "sha256": "69a750b4276ff9013cc65fb0e926dca796635cfea4177f8c1c9c931044da8272",
+      "bytes": 2503
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_long_course.gd",
+      "sha256": "e8ac2cbedcbd4804a64b8e6ecfb18b88c8dbdf9d1d350ec5b0d1a1fe731a5c01",
+      "bytes": 1618
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_shopfront.gd",
+      "sha256": "6d155b794be0bf9912a2fe8e03d7b46d0dcc0a035279309fa55994cdc93fc6a9",
+      "bytes": 2694
+    },
+    {
+      "path": "scripts/games/kart_sonnenhafen_stunt_sequence.gd",
+      "sha256": "85c979dfd7a3d240d5a2cc9083d20080d718c915e742c6114203cf70d378c618",
+      "bytes": 29444
+    },
+    {
+      "path": "scripts/games/kart_stunt_speed_zone.gd",
+      "sha256": "77881bd13ed9c2eccce1a71ebab254135d5fb68d28d1f7eefdc1419acaf1d9fa",
+      "bytes": 6668
+    },
+    {
+      "path": "scripts/games/kart_track_detail.gd",
+      "sha256": "88a311a8324eea62694a9238fa6c7d7db8f5d4f672c9b284fc7abe36fb58ab76",
+      "bytes": 7149
+    },
+    {
+      "path": "scripts/games/kart_track_highlights.gd",
+      "sha256": "01bc21b695796292e166d5e7f27e4b789f6ef4f9fe5fa3682b8f69cdb5f21681",
+      "bytes": 15458
+    },
+    {
+      "path": "scripts/games/kart_track_thrill_art.gd",
+      "sha256": "b4bca4d47125b17f9fd46209db38fee949d45831412a446b3e55c04a1dcac0d7",
+      "bytes": 12769
+    },
+    {
+      "path": "scripts/games/kart_track_thrills.gd",
+      "sha256": "55e9c653be730ea9150e22a02ea7eae9e10b2f3272e9ad0c14171692ec92f2db",
+      "bytes": 32746
+    },
+    {
+      "path": "scripts/games/kart_tracks.gd",
+      "sha256": "821b07c7861d1755c394b5c5cbf2e1e9f7f39bafa82221d289ed08e8b768984e",
+      "bytes": 4811
+    },
+    {
+      "path": "scripts/games/kart_tuning.gd",
+      "sha256": "bb996a1f2ab05aedaaefbfb80342106bff776273df00430f0367415a1daaa2cb",
+      "bytes": 29525
+    },
+    {
+      "path": "scripts/games/kart_vehicle.gd",
+      "sha256": "afa7d6c36b2892bce77cfc582d148e9c984a52e5b4a5bf23c039c9a89ed151d0",
+      "bytes": 136254
+    },
+    {
+      "path": "scripts/games/kart_vehicle_finish.gd",
+      "sha256": "6e338a4405a5435903cd076f91808e7dcc40deefcb4fb1b3b77470905312ed40",
+      "bytes": 12706
+    },
+    {
+      "path": "scripts/games/kart_visual_grade.gd",
+      "sha256": "25bf4935e8b4c7b4556b1f38ed04f849d69d845161a16182572c6725ab2e8b32",
+      "bytes": 2238
+    },
+    {
+      "path": "scripts/games/kart_volcano_mesh.gd",
+      "sha256": "374f3e2da2945d9d1340e70c7738ce86b18041beb81976fb31afa06eea843e3a",
+      "bytes": 1188
+    },
+    {
+      "path": "scripts/games/kart_windwerk_art.gd",
+      "sha256": "76ac4a3be08078dd90c16d6937abb47d37de56ffede15b93defd50b012e591ae",
+      "bytes": 6490
+    },
+    {
+      "path": "scripts/games/kart_winter_alpine_world.gd",
+      "sha256": "4867927755c9dab57750ad5535b5de8d6375ff0102322a5c8b3e64df2776ada1",
+      "bytes": 9587
+    },
+    {
+      "path": "scripts/games/kart_winter_cable_cars.gd",
+      "sha256": "44d59b1cb5ba6a4c09a335c45214a33991f90f349ed292daa106ed225c2ba7a9",
+      "bytes": 4267
+    },
+    {
+      "path": "scripts/games/kart_world.gd",
+      "sha256": "6393ebbb9c5c7f4b656ea87c43e81b54f9a42c294d6fe9e6ba4eb86e2604ed1d",
+      "bytes": 103703
+    },
+    {
+      "path": "scripts/games/kart_world_meshes.gd",
+      "sha256": "151d53221a24cf5a4d79de946273144f30c01bc52cd995bf1a6f7ab473c4c416",
+      "bytes": 7894
+    },
+    {
+      "path": "scripts/games/kristallflut/flut_course.gd",
+      "sha256": "c158d83078a459cdc617825886136edc1a2e3cefa1a8743ce982e35775c400b7",
+      "bytes": 8706
+    },
+    {
+      "path": "scripts/games/kristallflut/flut_environment.gd",
+      "sha256": "2b99383671818a4ae6cc142b53e38d2c11541ecfd151a08edca2a70b72ff1429",
+      "bytes": 6757
+    },
+    {
+      "path": "scripts/games/kristallflut/flut_landmarks.gd",
+      "sha256": "e98dca6cf6e9a3c38db13c8a46e867f758600bc124e2bb792b4853fde28070b7",
+      "bytes": 22177
+    },
+    {
+      "path": "scripts/games/kristallflut/flut_passages.gd",
+      "sha256": "8546d90e532faadb6530b267d9c9507857c40558bf4aafab09e79f61df1ad619",
+      "bytes": 2255
+    },
+    {
+      "path": "scripts/games/lumo_opponent_roster.gd",
+      "sha256": "2325f73413f75ba818bc0b40e6df20ca2305dde957c86391e32fb2a43bb4978a",
+      "bytes": 4756
+    },
+    {
+      "path": "scripts/games/track_pieces/kart_ramp_piece.gd",
+      "sha256": "9fb9f7e08406747254bcae469ea90889cf7edc78bae6968f1899ca85d350a4da",
+      "bytes": 3462
+    },
+    {
+      "path": "scripts/games/track_pieces/kart_track_pieces.gd",
+      "sha256": "fdfac3d387a07bf7e8e485326fce72f37d4ec4923b6561fd2fc7dcf10862ebcb",
+      "bytes": 17203
+    },
+    {
+      "path": "scripts/games/track_themes/nature_track_details.gd",
+      "sha256": "d7973552fe84e049668ee1cbe9bd2233dc5f891f97202f798a155553a678f6e0",
+      "bytes": 19016
+    },
+    {
+      "path": "scripts/games/track_themes/sky_fantasy_track_details.gd",
+      "sha256": "e5155fcdcb3c06ff12ab70b6e00c5b545e34938c645e7ae79c3bf777208e4ec2",
+      "bytes": 27007
+    },
+    {
+      "path": "scripts/games/track_themes/technology_track_details.gd",
+      "sha256": "ac88994a0c2451ab47c07b70124d26db5bb51831749e6f41e8c32b596a997ffa",
+      "bytes": 21251
+    },
+    {
+      "path": "scripts/games/track_themes/track_ground_profile.gd",
+      "sha256": "12bcc45a6762a0cc37c590192bbc841b4f836af15d83ef7458c93998b53ed3c9",
+      "bytes": 484
+    },
+    {
+      "path": "scripts/games/track_themes/track_theme_geometry.gd",
+      "sha256": "3a9442d407c0bd0f0920e10ab5fbeeaf286ef1f5dfbfaa13718d68ac94c0f5db",
+      "bytes": 778
+    },
+    {
+      "path": "scripts/games/track_themes/track_theme_registry.gd",
+      "sha256": "a8207886851bfd7bd8e7db9d7f1e5275de496e9d56cfce063874af2874d782cf",
+      "bytes": 1144
+    },
+    {
+      "path": "scripts/games/track_themes/zauberwald_library_canopy.gd",
+      "sha256": "86e970f4032dd0f0eaa57fe62c364235eb6d50110dc101393366420188994a33",
+      "bytes": 2858
+    },
+    {
+      "path": "scripts/games/visual/kart_cinema_materials.gd",
+      "sha256": "69fc8def6197e5173104f015d82daf7a6b7c8574e0e6b158ae3e2a083ba0df15",
+      "bytes": 2016
+    },
+    {
+      "path": "scripts/games/visual/kart_course_landmark.gd",
+      "sha256": "2b911cf9f9c07214486b1c51bfcfc7bdf34c9b9691e414d7ed0504c0d76dd9ca",
+      "bytes": 2287
+    },
+    {
+      "path": "scripts/games/visual/kart_detail_kit.gd",
+      "sha256": "8d80a8c4cfc06e8f124871c90a8311312a12a402d80e70f1681f811e0668c6b0",
+      "bytes": 8891
+    },
+    {
+      "path": "scripts/games/visual/kart_detail_layer.gd",
+      "sha256": "5a271d28263b77352a40e4684338ecc998d305b4c49ecaef235ff9f1738e50f4",
+      "bytes": 46120
+    },
+    {
+      "path": "scripts/games/visual/kart_detail_themes.gd",
+      "sha256": "089eca66d67fc2f94b019cdde025f6880835f0c1dbeae06346ec67cae86d4e14",
+      "bytes": 10438
+    },
+    {
+      "path": "scripts/games/visual/kart_environment_polish.gd",
+      "sha256": "96ee702b55bb11caeaa34e23165e151da651de09a8760a3cf9b024b01fb99447",
+      "bytes": 1588
+    },
+    {
+      "path": "scripts/games/visual/kart_harbor_cinema.gd",
+      "sha256": "bc180fa343ad690680d52c8223e1ceca105457bf8db8db6e487060098511eb90",
+      "bytes": 11619
+    },
+    {
+      "path": "scripts/games/visual/kart_neon_gate_pulse.gd",
+      "sha256": "27d2adbe0afc7f41c12342f6b2fee161910115543eccc367d819f6b4c81c44e4",
+      "bytes": 350
+    },
+    {
+      "path": "scripts/games/visual/kart_neon_gates.gd",
+      "sha256": "dcdc213ccd0d083df396925c31cd5de216f474d13db10ee25b747b0a3f769006",
+      "bytes": 3038
+    },
+    {
+      "path": "scripts/games/visual/kart_scenery.gd",
+      "sha256": "3a3938b3c4cde01d47c32f3f1e6052666517992a297e78cbbb10e6b8dfeedd0d",
+      "bytes": 37048
+    },
+    {
+      "path": "scripts/games/visual/kart_scenery_light_pool.gd",
+      "sha256": "7955bcba2c6c8af07188a76d64741be8db2736500f64d9b101c7127a862fcd8a",
+      "bytes": 2047
+    },
+    {
+      "path": "scripts/games/visual/kart_sonnenhafen_streetfronts.gd",
+      "sha256": "83911978f09036a57dca098d1ce2079e425d593f4cd669ed6493bea2ef83c0cb",
+      "bytes": 16189
+    },
+    {
+      "path": "scripts/games/visual/kart_track_art_finish.gd",
+      "sha256": "ba3a1c6c8e2ba820ae6ec6f3ddb43f6f950ed2030fb90348a5975daf1d328f65",
+      "bytes": 4952
+    },
+    {
+      "path": "scripts/games/visual/kart_track_art_meshes.gd",
+      "sha256": "aace67d9df6a06e1b75d16a902ef70fd081cd2dfc3aad84e8a2fa3ccb2696ca8",
+      "bytes": 2328
+    },
+    {
+      "path": "scripts/games/vulkanexpress/vulkan_course.gd",
+      "sha256": "fadb5927c4648d39d8fcc9a4b7d99b152f468e3a1e087f579a8a187ca5589b6b",
+      "bytes": 10593
+    },
+    {
+      "path": "scripts/games/vulkanexpress/vulkan_environment.gd",
+      "sha256": "c398590af0b83c663451d1a0d780431c3838912bf88e01a3bbcbf4013613f051",
+      "bytes": 23974
+    },
+    {
+      "path": "scripts/games/vulkanexpress/vulkan_landmarks.gd",
+      "sha256": "c64f26cbd70bcb4ec2eaaab02c0f9421d801b7fdd482bb8001446993dbd1b6ba",
+      "bytes": 11527
+    },
+    {
+      "path": "scripts/games/vulkanexpress/vulkan_passages.gd",
+      "sha256": "bb86ef10c92cd856a804fe7f460ea9d92044102176202aaf349df658ef9ce799",
+      "bytes": 2385
+    },
+    {
+      "path": "scripts/games/windwerk/kart_windwerk_course.gd",
+      "sha256": "1cd2f269a7beea502825ce9a4b0f883097e78de71769c0b86dade6c368630664",
+      "bytes": 4241
+    },
+    {
+      "path": "scripts/games/windwerk/kart_windwerk_world.gd",
+      "sha256": "3d9b3dfa2a872c0be51e7f6537abfe2e92187df2aaf8df5f7cb8ed66c3d5a292",
+      "bytes": 7108
+    },
+    {
+      "path": "scripts/games/wolkensturm/wolken_course.gd",
+      "sha256": "002356c9c4b3ac414b0cd03863300793e448754e044609fe4958d131e62a1010",
+      "bytes": 9761
+    },
+    {
+      "path": "scripts/games/wolkensturm/wolken_environment.gd",
+      "sha256": "41c8cd0e139efb5f77e99011cfb7fab73b2ed2aec5ac1300f4ac01fb99d2d5e4",
+      "bytes": 10033
+    },
+    {
+      "path": "scripts/games/wolkensturm/wolken_landmarks.gd",
+      "sha256": "491a21d91ce9fba8276cdcbdfe9e5ee59fdd8db1939c164fcdbf4f840fd7f281",
+      "bytes": 14594
+    },
+    {
+      "path": "scripts/games/wolkensturm/wolken_passages.gd",
+      "sha256": "4634a538136355a5bf7a12d17bb8e0c93d94ef5a13f08ee598c7789b223191b7",
+      "bytes": 1739
+    },
+    {
+      "path": "scripts/systems/render/lumo_quality.gd",
+      "sha256": "c1e771b7829d6024bb4bdcb3ebe46ed2c06ed611ca8f77dc7a4896ab5728771f",
+      "bytes": 2580
+    },
+    {
+      "path": "scripts/tests/kart_reference_visibility_regression.gd",
+      "sha256": "32c394920267049da843a58c443d7d61a7138f6982ee15811e9a1d2f509943a8",
+      "bytes": 9843
+    }
+  ],
+  "unresolved_literals": []
+}

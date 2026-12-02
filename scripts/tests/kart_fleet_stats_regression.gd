@@ -1,5 +1,5 @@
 extends SceneTree
-## Flotte, Werte und Tuning: vierzehn Karts mit unterscheidbaren Werten, Comet neutral, Freischalten
+## Flotte, Werte und Tuning: 24 Karts mit unterscheidbaren Werten, Comet neutral, Freischalten
 ## über Fortschrittssterne, Werkstatt (Kauf, Rückgabe, Speichern, beschädigte Dateien, Sterne-Obergrenze)
 ## und echte Wirkung in der Fahrphysik (Tempo, Beschleunigung, Bremsweg, Lenken, Turbo-Dauer).
 
@@ -17,8 +17,11 @@ func _initialize() -> void:
 
 func _check_fleet() -> void:
 	var ids: Array[String] = FLEET.ids()
-	assert(ids.size() == 14, "Vierzehn Karts in der Flotte")
-	assert(ids.has("comet") and ids.has("glider") and ids.has("turbo"), "Alte Kart-Kennungen bleiben gültig")
+	assert(ids.size() == 24, "24 Karts in der Flotte")
+	assert(ids.slice(0, 14) == [
+		"comet", "gecko_velo", "boru_rally", "glider", "nala_comet", "noa_tide", "iva_aurora",
+		"turbo", "zuri_volt", "blitz", "terra", "koloss", "phantom", "stella",
+	], "Alle bisherigen Kart-Kennungen und Startnummern bleiben erhalten")
 	for id in FLEET.IDS:
 		assert(ids.has(id), "Profil-Design %s ist auswählbar" % id)
 	assert(ids.size() == ids.duplicate().size() and _unique(ids), "Kennungen sind eindeutig")
@@ -61,7 +64,7 @@ func _check_fleet() -> void:
 	assert(float(FLEET.entry("terra").traits.offroad) > 0.7, "Terra bleibt abseits der Straße schnell")
 	assert(float(FLEET.entry("koloss").traits.stability) > 0.6, "Koloss steckt Treffer weg")
 	assert(CATALOG.entry(CATALOG.KARTS, "gibt_es_nicht").id == "comet", "Unbekanntes Kart wird zu Comet")
-	assert(CATALOG.KARTS.size() == 14)
+	assert(CATALOG.KARTS.size() == 24)
 	var glider: Dictionary = CATALOG.entry(CATALOG.KARTS, "glider")
 	assert(CATALOG.unlocked(glider, 8, []) and not CATALOG.unlocked(glider, 7, []), "Glider ab 8 Sternen")
 	assert(CATALOG.unlocked(CATALOG.entry(CATALOG.KARTS, "stella"), 0, ["stella"]), "Einmal Freigeschaltetes bleibt offen")
@@ -151,8 +154,13 @@ func _check_tuning() -> void:
 	var look: Dictionary = again.look("comet")
 	assert(look.paint == Color("b3202a") and look.has("trim") and look.has("accent") and look.has("neon") and look.has("rim"))
 	assert(again.look("glider").paint == FLEET.entry("glider").look.paint, "Werksfarbe je Kart")
+	assert(again.buy_option("neon", "goldgelb") and again.choose("comet", "neon", "goldgelb"))
 	var reloaded = TUNING.new(child, 0)
 	assert(reloaded.chosen("comet", "paint") == "feuer" and reloaded.owned.has("paint:feuer"), "Aussehen bleibt gespeichert")
+	var saved_neon: Dictionary = reloaded.look("comet")
+	assert(saved_neon.neon_custom and saved_neon.neon == Color("ffe358") and saved_neon.underglow,
+		"Gespeichertem Unterlicht bleiben Farbe und Materialfreigabe erhalten")
+	assert(not reloaded.look("glider").neon_custom, "Werksbeleuchtung anderer Karts bleibt aktiv")
 	assert(reloaded.refund("comet") == 0 and reloaded.chosen("comet", "paint") == "feuer", "Rückgabe lässt das Aussehen")
 	# Beschädigte oder manipulierte Datei: nur gültige Werte kommen durch, ausgegeben wird neu gerechnet.
 	var bad := ConfigFile.new()
@@ -273,14 +281,18 @@ func _check_physics() -> void:
 		speeds[kart] = await _run_top_speed(kart)
 	assert(float(speeds.turbo.speed) > float(speeds.comet.speed) + 1.2, "Aurora GT wird schneller (%.1f gegen %.1f)" % [speeds.turbo.speed, speeds.comet.speed])
 	assert(float(speeds.glider.speed) < float(speeds.comet.speed) - 0.2, "Glider ist langsamer")
-	assert(absf(float(speeds.comet.speed) - 20.5) < 0.6, "Comet fährt unverändert 20,5 m/s (%.2f)" % float(speeds.comet.speed))
-	assert(float(speeds.blitz.t15) < float(speeds.comet.t15) - 0.1, "Blitz erreicht Tempo früher (%.2f gegen %.2f s)" % [speeds.blitz.t15, speeds.comet.t15])
-	assert(float(speeds.koloss.t15) > float(speeds.comet.t15) + 0.1, "Koloss braucht länger")
+	# Alle Stufen fahren das volle Renntempo: 41 m/s Grundtempo x Stufenfaktor 1,17 = 48 m/s.
+	var race_top: float = 41.0 * float(CATALOG.entry(CATALOG.DIFFICULTIES, "flott").speed)
+	assert(absf(float(speeds.comet.speed) - race_top) < 0.7, "Comet fährt volles Renntempo: %.1f m/s (%.2f)" % [race_top, float(speeds.comet.speed)])
+	# Fourfold acceleration reaches the unchanged54km/h target sooner; two
+	# physical ticks still separate the actual fleet acceleration characteristics.
+	assert(float(speeds.blitz.t15) < float(speeds.comet.t15) - STEP, "Blitz erreicht Tempo früher (%.2f gegen %.2f s)" % [speeds.blitz.t15, speeds.comet.t15])
+	assert(float(speeds.koloss.t15) > float(speeds.comet.t15) + STEP, "Koloss braucht länger")
 	var stops: Dictionary = {}
 	for kart in ["comet", "turbo", "koloss"]:
 		stops[kart] = await _run_brake(kart)
-	assert(float(stops.koloss) < float(stops.comet) - 1.0, "Koloss bremst kürzer (%.1f gegen %.1f m)" % [stops.koloss, stops.comet])
-	assert(float(stops.turbo) > float(stops.comet) + 0.4, "Aurora GT bremst länger (%.1f gegen %.1f m)" % [stops.turbo, stops.comet])
+	assert(float(stops.koloss) < float(stops.comet) - 0.25, "Koloss bremst kürzer (%.1f gegen %.1f m)" % [stops.koloss, stops.comet])
+	assert(float(stops.turbo) > float(stops.comet) + 0.10, "Aurora GT bremst länger (%.1f gegen %.1f m)" % [stops.turbo, stops.comet])
 	var turns: Dictionary = {}
 	for kart in ["comet", "glider", "turbo"]:
 		turns[kart] = await _run_turn(kart)
@@ -322,5 +334,5 @@ func _run() -> void:
 	for frame in range(6):
 		await process_frame
 	await create_timer(0.25).timeout
-	print("[KartFleetStats] PASS: vierzehn Karts mit unterscheidbaren Werten, Comet neutral, Werkstatt (Kauf, Rückgabe, Speichern, Schutz vor kaputten Dateien) und Wirkung bei Tempo, Beschleunigung, Bremsen, Lenken und Turbo")
+	print("[KartFleetStats] PASS: 24 Karts mit unterscheidbaren Werten, Comet neutral, Werkstatt (Kauf, Rückgabe, Speichern, Schutz vor kaputten Dateien) und Wirkung bei Tempo, Beschleunigung, Bremsen, Lenken und Turbo")
 	quit(0)

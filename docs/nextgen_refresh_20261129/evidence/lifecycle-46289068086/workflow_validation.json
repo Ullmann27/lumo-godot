@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "workflow": ".github/workflows/lumo-native-lifecycle-bauwelt-proof.yml",
+  "workflow_sha256": "534092d6b132547a56d4fd5f0b2bcaf97f66989083464c8c0089fdaf926c39b2",
+  "yaml_parsed": true,
+  "bash_blocks_checked": 4,
+  "inline_python_parsed": true,
+  "exact_change_check": "Only job budget and editor-import timeout/thread-dispatch arguments differ",
+  "all_runtime_steps_unchanged": true,
+  "all_existing_error_and_pass_gates_unchanged": true,
+  "source_workflow_git_blob": "2f299694af716e48553ad769588b7080f06411a7"
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "Observed tool-result summary only; this is not a replacement for the original local JSON or log files.",
+  "executed_probe_blob": "a18ba39e947a4faf7610bacd656202b1066306c4",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "imported_source_scope": "Existing imported Comet fixture; no new import performed.",
+  "processes": [
+    {
+      "requested_method": "gl_compatibility",
+      "exit_code": 0,
+      "meshy_lod_count": 3,
+      "fallback_reason": "",
+      "all_source_body_geometry_fingerprints_and_frames_match": true
+    },
+    {
+      "requested_method": "forward_plus",
+      "exit_code": 0,
+      "meshy_lod_count": 3,
+      "fallback_reason": "",
+      "all_source_body_geometry_fingerprints_and_frames_match": true
+    },
+    {
+      "requested_method": "mobile",
+      "exit_code": 0,
+      "meshy_lod_count": 3,
+      "fallback_reason": "",
+      "all_source_body_geometry_fingerprints_and_frames_match": true
+    }
+  ],
+  "independent_file_comparison": "The executed Python comparison emitted no differing format, count, AABB, uv_scale, decoded-array hash or raw buffer channel between these three existing-import probes.",
+  "limitation": "All runs were headless. The executor became unavailable before the original local JSON files could be copied into functions.store or remote blobs; their raw hash values are therefore not reconstructed here.",
+  "new_probe_status": "Expanded CI probe has not been executed or syntax-checked locally; executor unavailable. The new CI step must perform that validation."
+}

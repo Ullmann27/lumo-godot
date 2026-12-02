@@ -1,0 +1,2 @@
+# Offline asset build only; the independent validator uses the standard library.
+numpy==2.3.5

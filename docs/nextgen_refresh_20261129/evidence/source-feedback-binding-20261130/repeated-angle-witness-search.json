@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "scope": "Full SHA256-verified reconstruction of actual CI raw vertex buffers",
+  "surfaces": 3,
+  "changed_angle_codes": 4,
+  "records": [
+    {
+      "design": "boru_rally",
+      "surface": 2,
+      "method": "single angle",
+      "local_sha256": "be0b6d54887e24d49202936d18065875089a25760ecfe3e27bf89158eada9ded",
+      "actual_ci_sha256": "005b0551c6763c9823b886f0f33fac0fafe1f30fe96ba4c896aec2a45f986027",
+      "matches": [
+        {
+          "vertex": 2405,
+          "byte_offset": 19246,
+          "stored": 45950,
+          "ci": 45949,
+          "delta": -1
+        }
+      ]
+    },
+    {
+      "design": "noa_tide",
+      "surface": 5,
+      "method": "single angle",
+      "local_sha256": "ec8afb7de4be28c4098336b9e34487676fff2a3fd3535213babdf93beb405b79",
+      "actual_ci_sha256": "241ef201a39560b99f869846acf7b9d1fe360b5824f01cffffb5c9dcb27af301",
+      "matches": [
+        {
+          "vertex": 285,
+          "byte_offset": 2286,
+          "stored": 56092,
+          "ci": 56091,
+          "delta": -1
+        }
+      ]
+    },
+    {
+      "design": "turbo",
+      "surface": 0,
+      "method": "identical angle/axis group",
+      "local_sha256": "82ed9dbc81d445954b45b92bd1841daf5e3add7e1c97acebd08dec184af31bb3",
+      "actual_ci_sha256": "03fc764145f1f00bc46b99cd5b1aefd90e00966d75b60e7350339a44cb79ced9",
+      "matches": [
+        {
+          "vertex": 344,
+          "byte_offset": 2758,
+          "stored": 62659,
+          "ci": 62658,
+          "delta": -1
+        },
+        {
+          "vertex": 800,
+          "byte_offset": 6406,
+          "stored": 62659,
+          "ci": 62658,
+          "delta": -1
+        }
+      ]
+    }
+  ]
+}

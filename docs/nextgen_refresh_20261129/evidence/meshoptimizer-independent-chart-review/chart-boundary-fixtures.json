@@ -1,0 +1,57 @@
+{
+  "observed_at_utc": "2026-11-29T19:08:54.987625+00:00",
+  "scope": "Actual compiled helper behavior on nine synthetic fixtures; no LOD or renderer acceptance",
+  "compile": {
+    "argv": [
+      "g++",
+      "-std=c++11",
+      "-O2",
+      "-I",
+      "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/meshopt",
+      "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/independent-review/chart_boundary_fixture.cpp",
+      "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/meshopt/allocator.cpp",
+      "-o",
+      "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/independent-review/chart_boundary_fixture"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "run": {
+    "returncode": 0,
+    "stdout": "PASS clockwise-convex-shrink reject=0\nPASS same-pass-remapped-neighbor-causes-expansion reject=1\nPASS clockwise-collinear-boundary reject=0\nPASS clockwise-concave-expansion reject=1\nPASS counterclockwise-convex-shrink reject=0\nPASS counterclockwise-concave-expansion reject=1\nPASS missing-boundary-neighbor-fails reject=1\nPASS collapsed-boundary-neighbors-fail reject=1\nPASS all-incident-orientations-degenerate-fail reject=1\nBOUNDARY GUARD FIXTURE PASS checks=9; synthetic helper fixtures only, no LOD acceptance\n",
+    "stderr": ""
+  },
+  "inputs": [
+    {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/meshopt/simplifier.chart.cpp",
+      "bytes": 107580,
+      "sha256": "cfc9bd33488b37d3e16d8b29d7a8b14e3476fce9ddcad43ccd44aadda3d4a714",
+      "git_blob": "a998181212f12711f1ef6100ea6bbfe2ab02b6ab"
+    },
+    {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/meshopt/meshoptimizer.h",
+      "bytes": 87147,
+      "sha256": "c896a6d31dae787202172098e560eeef7780519e5ca085cf1a03e3f07ef0bb8a",
+      "git_blob": "e7fb2fecfe02371b80dd8b3dc7cf18c39cd15fc5"
+    },
+    {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/meshopt/allocator.cpp",
+      "bytes": 552,
+      "sha256": "0bff407ee165d338026badacce8bd37320372cc687631a2a8054afa7147f1e26",
+      "git_blob": "6b6083da280b85ef2d1071a72ae58108b23de5ea"
+    },
+    {
+      "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/independent-review/chart_boundary_fixture.cpp",
+      "bytes": 1805,
+      "sha256": "8af6fa72cd1e9e84b600fcfb6e3e143f5edbf81c18df7564c44251a76aabf772",
+      "git_blob": "fc5bdddfa32f9ab7639eda940f9611b8a6a655a5"
+    }
+  ],
+  "output_executable": {
+    "path": "/workspace/scratch/9cef84347a83/lumo-shared-runtime/lod/independent-review/chart_boundary_fixture",
+    "bytes": 66848,
+    "sha256": "c69b371def25c45883934c87d6bd8c230a088874747ae92539e277190df021c3",
+    "git_blob": "c4ff643337f004677bee55c6076b51b764955969"
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "scope": "Classifies all unique candidate face pairs from the four/six new backface-first witness rays. A changed first visible face is not automatically a crossing between that particular pair.",
+  "results": [
+    {
+      "model": "spatial_error_0.001",
+      "candidate_sha256": "5e3846d3a56923d85102c3e66cee2d70f2f8e436d4721ac3ce93e4a8c178a48c",
+      "pixel": [
+        347,
+        418
+      ],
+      "candidate_faces": [
+        7054,
+        1983
+      ],
+      "shared_geometric_vertices": 0,
+      "signed_gap_at_ray": -0.004032397206682692,
+      "classification": "proper transverse triangle crossing",
+      "exact_certificate": {
+        "strict_intersection": true,
+        "method": "exact rational plane cuts and strictly positive midpoint barycentric coordinates on float32-origin vertex coordinates",
+        "plane_membership_exact": [
+          true,
+          true
+        ],
+        "midpoint": [
+          -0.2202506581770182,
+          0.018418440978695626,
+          -0.07637782249493429
+        ],
+        "midpoint_rationals": [
+          "-11196970155928398924172150741458016742794933/50837397030292887730649254468181323895799808",
+          "119852236379259637541023077085851251188973327/6507186819877489629523104571927209458662375424",
+          "-62125594983747352860079118734565584907352545/813398352484686203690388071490901182332796928"
+        ],
+        "barycentric_a": [
+          "7859063709338957505881314791775848214/24241159930368846764874102815714513729",
+          "8195884266111109070673803761195767010/24241159930368846764874102815714513729",
+          "299431413003954885/886681753511623133"
+        ],
+        "barycentric_b": [
+          "6587491086087007470/27339188873983161013",
+          "13861622561666734316602465561483647242/24241159930368846764874102815714513729",
+          "4538529221248297926174534871835062977/24241159930368846764874102815714513729"
+        ]
+      }
+    },
+    {
+      "model": "spatial_error_0.001",
+      "candidate_sha256": "5e3846d3a56923d85102c3e66cee2d70f2f8e436d4721ac3ce93e4a8c178a48c",
+      "pixel": [
+        345,
+        420
+      ],
+      "candidate_faces": [
+        4633,
+        1983
+      ],
+      "shared_geometric_vertices": 0,
+      "signed_gap_at_ray": -0.005559540295559051,
+      "classification": "proper transverse triangle crossing",
+      "exact_certificate": {
+        "strict_intersection": true,
+        "method": "exact rational plane cuts and strictly positive midpoint barycentric coordinates on float32-origin vertex coordinates",
+        "plane_membership_exact": [
+          true,
+          true
+        ],
+        "midpoint": [
+          -0.21422258262626923,
+          0.02339200397910619,
+          -0.07172186128822115
+        ],
+        "midpoint_rationals": [
+          "-65148552778398072785155848582373570458599039/304116176640702938210192051725722325702672384",
+          "2032539089739966923631528780485239435931931/86890336183057982345769157635920664486477824",
+          "-741600460041974376549196454024539369899692073/10339950005783899899146529758674559073890861056"
+        ],
+        "barycentric_a": [
+          "12972895617489865964145404753916774483/77038630886255948984224570979733460202",
+          "20645162672680522859321710274211298127/38519315443127974492112285489866730101",
+          "3294507755986733065/11143789192770950282"
+        ],
+        "barycentric_b": [
+          "28456076741047239658213211301621644047/77038630886255948984224570979733460202",
+          "9883523267960199195/48392015218092955927",
+          "32848282748066553222297705738945898585/77038630886255948984224570979733460202"
+        ]
+      }
+    },
+    {
+      "model": "spatial_error_0.001",
+      "candidate_sha256": "5e3846d3a56923d85102c3e66cee2d70f2f8e436d4721ac3ce93e4a8c178a48c",
+      "pixel": [
+        341,
+        424
+      ],
+      "candidate_faces": [
+        7903,
+        7904
+      ],
+      "shared_geometric_vertices": 2,
+      "signed_gap_at_ray": -0.00024223730678918365,
+      "classification": "ray-order/visibility regression; this pair has no certified strict crossing",
+      "exact_certificate": {
+        "strict_intersection": false,
+        "method": "exact rational plane cuts and strictly positive midpoint barycentric coordinates on float32-origin vertex coordinates",
+        "plane_membership_exact": [
+          true,
+          true
+        ],
+        "midpoint": [
+          -0.24755850434303284,
+          0.015137000009417534,
+          -0.06738249957561493
+        ],
+        "midpoint_rationals": [
+          "-8306685/33554432",
+          "8126615/536870912",
+          "-4521963/67108864"
+        ],
+        "barycentric_a": [
+          "1/2",
+          "1/2",
+          "0"
+        ],
+        "barycentric_b": [
+          "1/2",
+          "0",
+          "1/2"
+        ]
+      }
+    },
+    {
+      "model": "spatial_error_0.002",
+      "candidate_sha256": "18a13e125c85fd25e3f127b2e80ebbdffd083100dca5b6000aec85f027c921ba",
+      "pixel": [
+        490,
+        422
+      ],
+      "candidate_faces": [
+        467,
+        1902
+      ],
+      "shared_geometric_vertices": 0,
+      "signed_gap_at_ray": -1.702044226070676e-05,
+      "classification": "proper transverse triangle crossing",
+      "exact_certificate": {
+        "strict_intersection": true,
+        "method": "exact rational plane cuts and strictly positive midpoint barycentric coordinates on float32-origin vertex coordinates",
+        "plane_membership_exact": [
+          true,
+          true
+        ],
+        "midpoint": [
+          -0.09831351462165919,
+          0.025441449328818325,
+          0.1042360571936529
+        ],
+        "midpoint_rationals": [
+          "-203727701366219676913720817700704139971698905/2072224781610411307270993015403355861831122944",
+          "421763214234103158601613025799155363177533941/16577798252883290458167944123226846894648983552",
+          "1728004326832381909360654597809482146315300041/16577798252883290458167944123226846894648983552"
+        ],
+        "barycentric_a": [
+          "26407998794279610961769894777361859636/61757111001324990608423740130762930567",
+          "636706961148469571/5008857286141712908",
+          "109995128943301204644903312649371363333/247028444005299962433694960523051722268"
+        ],
+        "barycentric_b": [
+          "12097432261820921849/98636647000810922842",
+          "84758698130735629176657745008865132933/123514222002649981216847480261525861134",
+          "11803472969928732728125379873272548239/61757111001324990608423740130762930567"
+        ]
+      }
+    },
+    {
+      "model": "spatial_error_0.002",
+      "candidate_sha256": "18a13e125c85fd25e3f127b2e80ebbdffd083100dca5b6000aec85f027c921ba",
+      "pixel": [
+        490,
+        424
+      ],
+      "candidate_faces": [
+        466,
+        1852
+      ],
+      "shared_geometric_vertices": 0,
+      "signed_gap_at_ray": -0.0001750312078996341,
+      "classification": "proper transverse triangle crossing",
+      "exact_certificate": {
+        "strict_intersection": true,
+        "method": "exact rational plane cuts and strictly positive midpoint barycentric coordinates on float32-origin vertex coordinates",
+        "plane_membership_exact": [
+          true,
+          true
+        ],
+        "midpoint": [
+          -0.09742914689757706,
+          0.022445952372423323,
+          0.10550461900967413
+        ],
+        "midpoint_rationals": [
+          "-145217009283471607565819961208613893347464613785/1490488359054727198163207553370166201357900447744",
+          "133821722875975191962737005366428003314225841331/5961953436218908792652830213480664805431601790976",
+          "78626703230211689944553566597059522497961182359/745244179527363599081603776685083100678950223872"
+        ],
+        "barycentric_a": [
+          "2794936983104733263787998393628929760401/5552501823956993215394048219063007091574",
+          "4454414441338184171092703338289052434893/11105003647913986430788096438126014183148",
+          "12097432261820921849/126652304299423868284"
+        ],
+        "barycentric_b": [
+          "12097432261820921849/175362046657440913994",
+          "4351633127867018007035736899157561191805/11105003647913986430788096438126014183148",
+          "5987286684014062947893424538113236122785/11105003647913986430788096438126014183148"
+        ]
+      }
+    },
+    {
+      "model": "spatial_error_0.002",
+      "candidate_sha256": "18a13e125c85fd25e3f127b2e80ebbdffd083100dca5b6000aec85f027c921ba",
+      "pixel": [
+        347,
+        418
+      ],
+      "candidate_faces": [
+        3716,
+        2563
+      ],
+      "shared_geometric_vertices": 0,
+      "signed_gap_at_ray": -0.0009355249333320437,
+      "classification": "proper transverse triangle crossing",
+      "exact_certificate": {
+        "strict_intersection": true,
+        "method": "exact rational plane cuts and strictly positive midpoint barycentric coordinates on float32-origin vertex coordinates",
+        "plane_membership_exact": [
+          true,
+          true
+        ],
+        "midpoint": [
+          -0.21518074324637232,
+          0.020017358074050827,
+          -0.0768749679825662
+        ],
+        "midpoint_rationals": [
+          "-93224446381887926590490822502586259998437045/433237867735915877644235153440431303722795008",
+          "138756440475329591849160384352880633994249367/6931805883774654042307762455046900859564720128",
+          "-66610294422067559220905352051585516403674781/866475735471831755288470306880862607445590016"
+        ],
+        "barycentric_a": [
+          "310323623850823415/1684097389597081021",
+          "6025566193545289492309953918951204243/12911494604823466469175671143544653169",
+          "4506765650353891503642566213511500491/12911494604823466469175671143544653169"
+        ],
+        "barycentric_b": [
+          "310323623850823415/7666714932627816389",
+          "6572994044506555960456418608706550860/12911494604823466469175671143544653169",
+          "5815885355459432323848419503519195594/12911494604823466469175671143544653169"
+        ]
+      }
+    },
+    {
+      "model": "spatial_error_0.002",
+      "candidate_sha256": "18a13e125c85fd25e3f127b2e80ebbdffd083100dca5b6000aec85f027c921ba",
+      "pixel": [
+        345,
+        420
+      ],
+      "candidate_faces": [
+        2426,
+        2563
+      ],
+      "shared_geometric_vertices": 0,
+      "signed_gap_at_ray": -0.0026531494136750045,
+      "classification": "proper transverse triangle crossing",
+      "exact_certificate": {
+        "strict_intersection": true,
+        "method": "exact rational plane cuts and strictly positive midpoint barycentric coordinates on float32-origin vertex coordinates",
+        "plane_membership_exact": [
+          true,
+          true
+        ],
+        "midpoint": [
+          -0.2166718925533128,
+          0.022330606012586296,
+          -0.07291111429843976
+        ],
+        "midpoint_rationals": [
+          "-3041312098854986554584900940298466002969231373/14036486518927055373254938374045255071275417600",
+          "626886500510278006146096656296476175787732469/28072973037854110746509876748090510142550835200",
+          "-6140495237579995469965241525709144632067387773/84218919113562332239529630244271530427652505600"
+        ],
+        "barycentric_a": [
+          "5193637009729377563/81844681869022100550",
+          "187562962911012033574621136201262827059/313739922320702419577276819364247956975",
+          "5193637009729377563/15333429865255632778"
+        ],
+        "barycentric_b": [
+          "68892893952449787394174973203233790361/313739922320702419577276819364247956975",
+          "275246205639061272165378442269427148651/627479844641404839154553638728495913950",
+          "71482617032481330733608416684200394859/209159948213801613051517879576165304650"
+        ]
+      }
+    },
+    {
+      "model": "spatial_error_0.002",
+      "candidate_sha256": "18a13e125c85fd25e3f127b2e80ebbdffd083100dca5b6000aec85f027c921ba",
+      "pixel": [
+        341,
+        424
+      ],
+      "candidate_faces": [
+        4166,
+        4167
+      ],
+      "shared_geometric_vertices": 2,
+      "signed_gap_at_ray": -0.00024223730678918365,
+      "classification": "ray-order/visibility regression; this pair has no certified strict crossing",
+      "exact_certificate": {
+        "strict_intersection": false,
+        "method": "exact rational plane cuts and strictly positive midpoint barycentric coordinates on float32-origin vertex coordinates",
+        "plane_membership_exact": [
+          true,
+          true
+        ],
+        "midpoint": [
+          -0.24755850434303284,
+          0.015137000009417534,
+          -0.06738249957561493
+        ],
+        "midpoint_rationals": [
+          "-8306685/33554432",
+          "8126615/536870912",
+          "-4521963/67108864"
+        ],
+        "barycentric_a": [
+          "1/2",
+          "1/2",
+          "0"
+        ],
+        "barycentric_b": [
+          "1/2",
+          "0",
+          "1/2"
+        ]
+      }
+    }
+  ],
+  "script_sha256": "ba0fee380008c040eb446f092f0264f06b41b924bb4e4809e47ab265e6109287"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "base_commit": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+  "new_step": "Compare four isolated fresh-import settings",
+  "inserted_after": "Import production GLBs and parse project",
+  "bash_blocks": 9,
+  "embedded_python_blocks": 2,
+  "exact_matrix_source_pins": 11,
+  "watch_paths_per_event": 2,
+  "all_other_yaml_nodes_unchanged": true,
+  "permissions_unchanged": true,
+  "job_timeouts_unchanged": true,
+  "all_existing_error_and_regression_steps_preserved": true,
+  "before_sha256": "4e1e0629f587a81d459de0be2ea355f0fff024488c6d20f84e13b20c6791b8d1",
+  "after_sha256": "1b67b65efd5190002f87dab445da7b42fa8476a42a05fa9b5d896ad948ae57e5"
+}

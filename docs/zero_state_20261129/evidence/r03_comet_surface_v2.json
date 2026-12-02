@@ -1,0 +1,71 @@
+{
+  "method": "meshy-source-surface-and-cut-rim-v1",
+  "historical_surface_openness_preserved": true,
+  "closed_solid_claimed": false,
+  "maximum_cut_rim_width_m": 0.004,
+  "source_triangles": 19053,
+  "output_triangles": 19427,
+  "exterior": [
+    {
+      "source_primitive": 0,
+      "source_triangles": 19053,
+      "exterior_triangles": 18640,
+      "cut_source_triangles": 1063,
+      "source_area_m2": 13.869547933258517,
+      "remaining_original_area_m2": 12.937661813995971,
+      "omitted_float32_area_source_units2": 0.0
+    }
+  ],
+  "cut_edges": 385,
+  "cut_edges_with_physical_return": 385,
+  "rim_clipping_rounding_m": 1e-07,
+  "cut_rim_triangles": 787,
+  "omitted_rim_float32_area_source_units2": 2.184013101438563e-15,
+  "vehicle_bounds_axis_change_m": [
+    0.0,
+    0.020464929827440432,
+    0.0
+  ],
+  "source_bounds_max_change": 0.005432337522506714,
+  "runtime_accepted": false,
+  "exported_contract": {
+    "triangles": 19427,
+    "triangle_budget": null,
+    "material_triangles": {
+      "0": 18640,
+      "1": 787
+    }
+  },
+  "elapsed_s": 2.2699156740000035,
+  "candidate_sha256": "6a98871de941ea9002afe6473b98b314aafc0b0b492c12a3c54cb3d3398c468e",
+  "source_sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+  "spec_sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00",
+  "all_exported_triangles_convex_separation": [
+    {
+      "volume": "tail",
+      "missing_separating_plane": 0,
+      "minimum_support_separation_m": -1.0634330427361505e-07
+    },
+    {
+      "volume": "seat_and_controls",
+      "missing_separating_plane": 0,
+      "minimum_support_separation_m": -1.1018819467967234e-07
+    },
+    {
+      "volume": "head_clearance",
+      "missing_separating_plane": 0,
+      "minimum_support_separation_m": -1.1962952808919347e-07
+    },
+    {
+      "volume": "left_footwell",
+      "missing_separating_plane": 0,
+      "minimum_support_separation_m": -6.104228011949431e-09
+    },
+    {
+      "volume": "right_footwell",
+      "missing_separating_plane": 0,
+      "minimum_support_separation_m": -1.3612043714417155e-08
+    }
+  ],
+  "scope": "Partial Comet near-distance candidate. No independent full-source-area/BVH/render or runtime acceptance yet."
+}

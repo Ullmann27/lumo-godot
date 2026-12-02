@@ -1,0 +1,20 @@
+{
+  "schema": "game.native-candidate-config/v1",
+  "repository": "Ullmann27/lumo-godot",
+  "engine_archive_url": "https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip",
+  "engine_archive_sha256": "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3",
+  "engine_binary": "Godot_v4.6.3-stable_linux.x86_64",
+  "python_packages": ["PyYAML==6.0.3"],
+  "reservation": {
+    "disk_free_bytes": 8589934592,
+    "memory_available_bytes": 4294967296,
+    "meaning": "Conservative requested workspace budget, not a measured minimum or a guarantee that the complete build fits. APK toolchain capacity is checked by the existing LUMO host builder."
+  },
+  "disk_role_weights": {"tools": 1, "work": 5, "output": 2},
+  "host_repository": "Ullmann27/lumo-lernen",
+  "host_entrypoint": "scripts/build_unified_apk.sh",
+  "host_native_checkout_option": "--repo",
+  "host_native_checkout_requirement": "Absolute path to the complete native checkout whose full commit and tree match the reviewed host configuration",
+  "host_environment": {"LUMO_SPLIT_PER_ABI": "1"},
+  "release_accepted": false
+}

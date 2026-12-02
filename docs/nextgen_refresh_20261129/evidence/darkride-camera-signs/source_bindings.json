@@ -1,0 +1,116 @@
+{
+  "source_commit": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+  "bindings": {
+    "scripts/games/kart_world.gd": {
+      "git_blob": "265255f3c1fd5e16e82616614364abac1492d440",
+      "bytes": 100883,
+      "sha256": "1be1ec97824a87a5587a7b187eae20e500426fc4290fda1ed674b6e60999a723"
+    },
+    "scripts/games/kart_passage_gate_art.gd": {
+      "git_blob": "215a63c199c4320d361ae4b3f26b5bbbc3c04cce",
+      "bytes": 12060,
+      "sha256": "23491332aa17bc830c3ad2dc5164890297ff3de4e291eb9dd1793e72fab2864f"
+    },
+    "scripts/games/kart_passage_art.gd": {
+      "git_blob": "1388a65f522c649e0fe393e12b5f43b2e8ae99f0",
+      "bytes": 24178,
+      "sha256": "fc09412e0a8aa95c4a7bac7a350917d68cb97ceb9d753ffaa0bfe662a021b200"
+    },
+    "scripts/games/kart_passages.gd": {
+      "git_blob": "ac3fd64911fd6d2a2465d06ce8ffd56fcc87a144",
+      "bytes": 23542,
+      "sha256": "ab93c0550ed00aa28120ec12fcf89d86dbf846bb2b45fe2b225a049a2b99ebb8"
+    },
+    "scripts/games/kart_passage_specs.gd": {
+      "git_blob": "87a7ade8e5dcf0fdff543f6ccae181e84150c344",
+      "bytes": 10424,
+      "sha256": "e6fb417d57005aa051428b938ba7364568eb5b8b158cd0feda43021d8f1182fc"
+    },
+    "scripts/games/kart_passage_mesh.gd": {
+      "git_blob": "aaf3946177c9f17d184c3546b2f24884dede159b",
+      "bytes": 3236,
+      "sha256": "6f065c1e1886efe273a0a0f944c018946be1854da99b84f6ff10ca62160387e3"
+    },
+    "scripts/games/kart_sonnenhafen_long_course.gd": {
+      "git_blob": "fa1fd0d34b4bd6d430e1f35cb0e528957515a1dc",
+      "bytes": 1618,
+      "sha256": "e8ac2cbedcbd4804a64b8e6ecfb18b88c8dbdf9d1d350ec5b0d1a1fe731a5c01"
+    },
+    "scripts/games/kart_track_thrills.gd": {
+      "git_blob": "72dd8a923efaa20ae6ab31b749fb05d511efd4a3",
+      "bytes": 32746,
+      "sha256": "55e9c653be730ea9150e22a02ea7eae9e10b2f3272e9ad0c14171692ec92f2db"
+    },
+    "scripts/games/kart_tracks.gd": {
+      "git_blob": "0b62b392867498023c8b16066c3275a305f6a8ed",
+      "bytes": 4433,
+      "sha256": "cfe747797f0f5dc93751059ffad9beae89ce5cf7d11b85570136e34bd3bef10c"
+    },
+    "scripts/games/kart_adventure_routes.gd": {
+      "git_blob": "df05f9020bc5d466271d6230645a6e7df6257ce5",
+      "bytes": 13453,
+      "sha256": "b42e4e1adb1b2382a21d20150fa7fc4cfe0a885ee6d96f1319e502244ebec171"
+    },
+    "scripts/games/kart_sonnenhafen_stunt_sequence.gd": {
+      "git_blob": "ff1f22a28ffd2b1a5614c9c36065a5b7905378fd",
+      "bytes": 29444,
+      "sha256": "85c979dfd7a3d240d5a2cc9083d20080d718c915e742c6114203cf70d378c618"
+    },
+    "scripts/games/vulkanexpress/vulkan_passages.gd": {
+      "git_blob": "751de466f3ed1e5d6d903cd450984db1485ca89a",
+      "bytes": 2385,
+      "sha256": "bb86ef10c92cd856a804fe7f460ea9d92044102176202aaf349df658ef9ce799"
+    },
+    "scripts/games/wolkensturm/wolken_passages.gd": {
+      "git_blob": "04c193a29678ac084aa6f832d1b01db83ee25ca0",
+      "bytes": 1739,
+      "sha256": "4634a538136355a5bf7a12d17bb8e0c93d94ef5a13f08ee598c7789b223191b7"
+    },
+    "scripts/games/kristallflut/flut_passages.gd": {
+      "git_blob": "9b9f03f5f6c811b7c3366d5e9d14b2aa5788fd18",
+      "bytes": 2255,
+      "sha256": "8546d90e532faadb6530b267d9c9507857c40558bf4aafab09e79f61df1ad619"
+    },
+    "scripts/tests/kart_sonnenhafen_darkride_capture.gd": {
+      "git_blob": "2e7d70538c6ff4f17beb95f476b725282ee15914",
+      "bytes": 8648,
+      "sha256": "c12f5a5d91a7bc4549264a5efff7c11a1d47933bb5f6c29a57a7235c860e5a64"
+    },
+    "project.godot": {
+      "git_blob": "af44a1d48b5167b9743b70db943f1e5c42c98a19",
+      "bytes": 2199,
+      "sha256": "fdc11ca39b57bf970b0ddd9d412fb42e6cca7628153054246a243ba3bf7ffced"
+    },
+    "candidate/scripts/games/kart_world.gd": {
+      "git_blob": "233148446624e9eb3ad57574017a2ef5de947dd7",
+      "bytes": 101423,
+      "sha256": "9f8143d21565790f4fceb1efcaa48915317e01389e15bd5c74e4a96151baed35"
+    },
+    "candidate/scripts/games/kart_sonnenhafen_stunt_sequence.gd": {
+      "git_blob": "78feacf5267100f73dbceb473563b39d916b33b7",
+      "bytes": 29514,
+      "sha256": "67d86fe058079e2145b4b86695bba223168f309d4376c79bffaee1fcb13cc7bc"
+    },
+    "candidate/scripts/games/kart_passage_art.gd": {
+      "git_blob": "6d7490f9633e2f26754df2fb8d7bcfc58004826b",
+      "bytes": 24719,
+      "sha256": "80fe469c109a76aeb1e3423db254c7be77346fcf66e6db02be2b0349499db4d9"
+    },
+    "candidate/scripts/tests/kart_sonnenhafen_darkride_capture.gd": {
+      "git_blob": "cc2e2e03b24d86e2114343b2da4cebfe055eab0b",
+      "bytes": 9753,
+      "sha256": "8c1ac88f434373efe8016d9e34f988121e5b8f17db0463af207959b050857ed8"
+    },
+    "observed72/capture.json": {
+      "bytes": 4111,
+      "sha256": "de70b6c0a5ab69da43a00596b136dc3676593df41c5647c321651d3c97fbf8ca"
+    }
+  },
+  "scope": "Exact source-extracted Sonnenhafen curve/frame/sign/portal and full unchanged gate builder. Headless geometric and text-layout measurement; not a full-world render or gameplay acceptance.",
+  "fixture_specializations": [
+    "Garden-only frame branch removed; selected track is Sonnenhafen.",
+    "Sonnenhafen road width 10.8 m is the unchanged non-bridge return in road_width_at.",
+    "Bank weight is zero in the passage-protected interval: thrill _base_blocked includes zone_start-40 to zone_end+25 and _bake_bank writes only inside the selected bank span.",
+    "_prop records the unchanged Transform3D(basis.scaled_local(size), at) instead of building unrelated MultiMesh decoration."
+  ]
+}

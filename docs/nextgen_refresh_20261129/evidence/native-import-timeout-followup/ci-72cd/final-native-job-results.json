@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "native_head": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+  "scope": "Actual final CI results for the three previously observed 240-second timeout jobs. Successful import is separated from later product regression failures.",
+  "reports": [
+    {
+      "workflow": ".github/workflows/kart-video-visual-grade.yml",
+      "run": 46312257649,
+      "job": 141501090244,
+      "expected_conclusion": "failure",
+      "head_sha": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+      "job_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46312257649/job/141501090244",
+      "checkout_line": "HEAD is now at 7600170 Merge 72cd124f37d7bca04bcb4d772718176cf0baacc2 into f53f28ce772521a67fe707e29136048897a696e9",
+      "import_step": {
+        "name": "Import project and reject script or shader errors",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      "observed_seconds_between_import_command_and_next_step_group": 224.798,
+      "raw_import_output_in_job_log": true,
+      "import_error_diagnostic_count_in_printed_output": 0,
+      "import_error_count_scope": "Complete actual printed import output inspected, command echo excluded.",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Install Godot 4.6.3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Import project and reject script or shader errors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Capture and validate reference-grade runtime",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 5
+        },
+        {
+          "name": "Existing rival fairness",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Existing mode and physics regressions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Upload real captures and logs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ],
+      "job_log_characters": 1273631,
+      "overall_conclusion": "failure"
+    },
+    {
+      "workflow": ".github/workflows/kart-rival-feedback.yml",
+      "run": 46312257651,
+      "job": 141501090457,
+      "expected_conclusion": "success",
+      "head_sha": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+      "job_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46312257651/job/141501090457",
+      "checkout_line": "HEAD is now at 7600170 Merge 72cd124f37d7bca04bcb4d772718176cf0baacc2 into f53f28ce772521a67fe707e29136048897a696e9",
+      "import_step": {
+        "name": "Import and parse",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      "observed_seconds_between_import_command_and_next_step_group": 189.73,
+      "raw_import_output_in_job_log": true,
+      "import_error_diagnostic_count_in_printed_output": 0,
+      "import_error_count_scope": "Complete actual printed import output inspected, command echo excluded.",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Install Godot 4.6.3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Import and parse",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Rival item fairness and visuals",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Capture real rival item feedback frames",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Existing mode regression",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Existing physics regression",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Preserve evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ],
+      "job_log_characters": 1307186,
+      "overall_conclusion": "success"
+    },
+    {
+      "workflow": ".github/workflows/lumo-sonnenhafen-2003-aerial-qa.yml",
+      "run": 46312257720,
+      "job": 141501090567,
+      "expected_conclusion": "success",
+      "head_sha": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+      "job_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46312257720/job/141501090567",
+      "checkout_line": "HEAD is now at 72cd124 Diagnose fresh-import feedback binding and repair scoped CI contracts",
+      "import_step": {
+        "name": "Parse complete original Godot project",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      "observed_seconds_between_import_command_and_next_step_group": 231.097,
+      "raw_import_output_in_job_log": false,
+      "import_error_diagnostic_count_in_printed_output": 0,
+      "import_error_count_scope": "Import log was redirected; CI's strict grep passed, but raw import bytes were not extracted here.",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Install real Godot 4.6.3 and virtual OpenGL display",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Parse complete original Godot project",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Real accelerated steering, long flight, landing, and old action course",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Real bird's-eye route, ramp, flight and landing frames (1280x720)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Preserve proof, including failure diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ],
+      "job_log_characters": 31728,
+      "overall_conclusion": "success"
+    }
+  ],
+  "video_followup": {
+    "status": "confirmed mismatch between authored profile and legacy test; no repair in this evidence handoff",
+    "runtime_failure": "kart_video_visual_regression.gd:65 _validate_grade, called for Sonnenhafen at line168",
+    "test_requirement": "env.adjustment_saturation >= 1.07",
+    "actual_profile_source_value": "environment_profile('sonnenhafen', false).saturation = 1.02",
+    "source_revision": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+    "strict_gate_preserved": "SCRIPT ERROR after printed PASS markers causes exit1",
+    "artifact": {
+      "id": 15329674528,
+      "bytes": 11707479,
+      "sha256": "3b3e2e3d642cdeb2564f9ca62a56674304163d082b27a8739c2192b484dba5bd"
+    },
+    "limitations": [
+      "No new local Godot run or artifact image review was performed."
+    ]
+  }
+}

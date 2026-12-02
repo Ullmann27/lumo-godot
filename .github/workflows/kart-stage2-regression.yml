@@ -1,6 +1,8 @@
 name: Verify Lumo Kart Stage 2
 
 on:
+  push:
+    branches: [integration/lumo-four-chat-zero-20261129]
   pull_request:
     paths:
       - .github/workflows/kart-stage2-regression.yml
@@ -30,7 +32,8 @@ permissions:
 jobs:
   kart-stage2:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Die vollständigen Prüfungen mit Software-Renderer benötigen bis zu 25 Minuten.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -73,6 +76,27 @@ jobs:
             echo "Rejected Godot error output in $RUNNER_TEMP/godot-import.log"
             exit 1
           fi
+          python3 - <<'PY_SOURCE_SNAPSHOT'
+          from pathlib import Path
+          import subprocess
+          snapshot = Path('exports/source-integrity/after-import')
+          snapshot.mkdir(parents=True, exist_ok=True)
+          for filename, arguments in (
+              ('source-sha.txt', ['rev-parse', 'HEAD']),
+              ('status-porcelain.txt', ['status', '--porcelain=v1', '--untracked-files=all']),
+              ('changed-paths.txt', ['diff', '--name-status', 'HEAD', '--']),
+              ('changed-paths-z.bin', ['diff', '--name-status', '-z', 'HEAD', '--']),
+              ('tracked-diff.patch', ['diff', '--no-ext-diff', '--binary', '--full-index', 'HEAD', '--']),
+          ):
+              with (snapshot / filename).open('wb') as output:
+                  subprocess.run(['git', '--no-pager', *arguments], stdout=output, check=True)
+          PY_SOURCE_SNAPSHOT
+
+      - name: Start lights reuse resources and respect motion preferences
+        run: |
+          python3 tools/run_godot_probe.py --log "$RUNNER_TEMP/start-lights.log" --timeout 30 --required '[StartLights] PASS' -- Godot_v4.6.3-stable_linux.x86_64 --headless --path . --script scripts/tests/kart_start_lights_regression.gd
+          python3 tools/run_godot_probe.py --log "$RUNNER_TEMP/quality-persistence.log" --timeout 30 --required '[KartQualityPersist] PASS' -- Godot_v4.6.3-stable_linux.x86_64 --headless --path . --script scripts/tests/kart_quality_persistence_regression.gd
+          python3 tools/run_godot_probe.py --log "$RUNNER_TEMP/quality-scene-switch.log" --timeout 45 --required '[KartQualitySceneSwitch] PASS' -- Godot_v4.6.3-stable_linux.x86_64 --headless --path . --script scripts/tests/kart_quality_scene_switch_regression.gd
 
       - name: Verify actual harbor prefab placement and mobile LODs
         run: |
@@ -301,13 +325,13 @@ jobs:
           print("PASS: forty pause cover/touch/color checks and five actual Fold/phone PNGs")
           PY
 
-      - name: Actual five-step and direct menu entry inside Android safe insets
+      - name: Actual direct sections and race entry inside Android safe insets
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p exports/menu-safe-area
           python3 tools/run_godot_probe.py --log exports/menu-safe-area/menu-flow.log \
-            --timeout 300 --required '[KartMenuFlow] PASS: five touch steps;' -- \
+            --timeout 300 --required '[KartMenuFlow] PASS: five direct sections;' -- \
             xvfb-run -a -s '-screen 0 2500x2500x24' Godot_v4.6.3-stable_linux.x86_64 \
             --path . --rendering-method gl_compatibility --audio-driver Dummy \
             --script res://scripts/tests/kart_menu_flow_regression.gd
@@ -323,7 +347,7 @@ jobs:
             --headless --path . --script res://scripts/tests/kart_modes_regression.gd \
             > "$RUNNER_TEMP/kart-modes.log" 2>&1
           cat "$RUNNER_TEMP/kart-modes.log"
-          if grep -E 'SCRIPT ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-modes.log"; then
+          if grep -E 'ERROR:|Assertion failed|Parse Error:' "$RUNNER_TEMP/kart-modes.log"; then
             echo "Rejected Godot error output in $RUNNER_TEMP/kart-modes.log"
             exit 1
           fi
@@ -418,7 +442,7 @@ jobs:
           set -euo pipefail
           mkdir -p exports/character-review
           for case in \
-            'kart_character_pose_regression|character-pose|[CharacterPose] checks=2325 failures=0' \
+            'kart_character_pose_regression|character-pose|[CharacterPose] checks=2287 failures=0' \
             'kart_face_depth_regression|face-depth|[FaceDepth] checks=23 failures=0' \
             'kart_fox_eye_proportions_regression|fox-eyes|[LumoEyeProportions] PASS:' \
             'kart_stage_visual_regression|face-studio|[LumoFaceStudio] PASS:'; do
@@ -464,11 +488,80 @@ jobs:
           from pathlib import Path
           source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
           assert source == os.environ['LUMO_EXPECT_SOURCE']
+          snapshot = Path('exports/source-integrity/before-character-source-gate')
+          snapshot.mkdir(parents=True, exist_ok=True)
+          for filename, arguments in (
+              ('source-sha.txt', ['rev-parse', 'HEAD']),
+              ('status-porcelain.txt', ['status', '--porcelain=v1', '--untracked-files=all']),
+              ('changed-paths.txt', ['diff', '--name-status', 'HEAD', '--']),
+              ('changed-paths-z.bin', ['diff', '--name-status', '-z', 'HEAD', '--']),
+              ('tracked-diff.patch', ['diff', '--no-ext-diff', '--binary', '--full-index', 'HEAD', '--']),
+          ):
+              with (snapshot / filename).open('wb') as diagnostic:
+                  subprocess.run(['git', '--no-pager', *arguments], stdout=diagnostic, check=True)
           subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--'], check=True)
           output = Path('exports/character-review')
+          import_evidence = output / 'learning-actor-import'
+          import_evidence.mkdir(parents=True, exist_ok=True)
+          actor = 'assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb'
+          metadata = actor + '.import'
+          reviewed_blobs = {
+              actor: 'a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d',
+              metadata: 'e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f',
+          }
+
+          def preserve_import_diff(label):
+              (import_evidence / (label + '.patch')).write_bytes(
+                  subprocess.check_output(['git', 'diff', '--binary', 'HEAD', '--']))
+              (import_evidence / (label + '-status.txt')).write_bytes(
+                  subprocess.check_output(['git', 'status', '--porcelain']))
+
+          def original_after_generated_uid(original, current):
+              if re.search(rb'(?m)^uid=', original):
+                  raise RuntimeError('Reviewed actor metadata unexpectedly contains a UID')
+              if current == original:
+                  return original
+              normalized, count = re.subn(
+                  rb'(?m)(^type="PackedScene"\n)uid="uid://[a-z0-9]+"\n',
+                  rb'\1', current)
+              if count != 1 or normalized != original:
+                  raise RuntimeError('Actor import change is not exactly one generated UID')
+              return original
+
+          preserve_import_diff('before')
+          try:
+              for relative, expected_blob in reviewed_blobs.items():
+                  path = Path(relative)
+                  if path.is_symlink() or not path.is_file():
+                      raise RuntimeError('Unsafe or missing reviewed asset: ' + relative)
+                  head_blob = subprocess.check_output(
+                      ['git', 'rev-parse', 'HEAD:' + relative], text=True).strip()
+                  if head_blob != expected_blob:
+                      raise RuntimeError('Unreviewed source blob: ' + relative)
+              actor_blob = subprocess.check_output(
+                  ['git', 'hash-object', '--no-filters', '--', actor], text=True).strip()
+              if actor_blob != reviewed_blobs[actor]:
+                  raise RuntimeError('Learning actor bytes changed during import')
+              original = subprocess.check_output(['git', 'show', 'HEAD:' + metadata])
+              current = Path(metadata).read_bytes()
+              restored = original_after_generated_uid(original, current)
+              if current != restored:
+                  Path(metadata).write_bytes(restored)
+              (import_evidence / 'verification.json').write_text(json.dumps({
+                  'source': source,
+                  'reviewed_blobs': reviewed_blobs,
+                  'uid_only_restored': current != restored,
+                  'before_sha256': hashlib.sha256(current).hexdigest(),
+                  'after_sha256': hashlib.sha256(Path(metadata).read_bytes()).hexdigest(),
+              }, indent=2) + '\n')
+          finally:
+              preserve_import_diff('after')
+          subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--'], check=True)
           checks = {}
           for name, tag, expected in (
-              ('character-pose', 'CharacterPose', 2325),
+              # Otter/Milo now uses the authored production rig path: 8 fewer normal-mode checks
+              # plus 11 fewer reduced-motion stand-in checks, with the same semantic coverage.
+              ('character-pose', 'CharacterPose', 2287),
               ('face-depth', 'FaceDepth', 23),
               ('start-hero', 'StartHero', 225),
           ):
@@ -481,10 +574,17 @@ jobs:
           for mode in ('headless', 'rendered'):
               log = (output / ('aquarium-' + mode + '.log')).read_text()
               rows = re.findall(r'^\[KartAquarium\] (LOW|HIGH): (\d+) batched props, (\d+) fish$', log, re.MULTILINE)
-              assert rows == [('LOW', '292', '12'), ('HIGH', '324', '40')], mode
+              # Preserve the original 292/324 aquarium instances separately
+              # from the three catalogue landmarks installed by World.flush.
+              components = re.findall(r'^\[KartAquarium\] (LOW|HIGH): (\d+) aquarium props \+ (\d+) catalog props$',
+                  log, re.MULTILINE)
+              assert components == [('LOW', '292', '27'), ('HIGH', '324', '27')], (mode, components)
+              assert rows == [('LOW', '319', '12'), ('HIGH', '351', '40')], (mode, rows)
               assert log.splitlines().count(aquarium_pass) == 1, mode
               aquarium_runs[mode] = {quality: {'batched_props': int(props), 'fish': int(fish)}
                                       for quality, props, fish in rows}
+              for quality, aquarium_props, catalog_props in components:
+                  aquarium_runs[mode][quality].update(aquarium_props=int(aquarium_props), catalog_props=int(catalog_props))
           gpu_marker = '[KartAquarium] GPU instance clearance verified for the complete school motion envelope'
           assert (output / 'aquarium-rendered.log').read_text().splitlines().count(gpu_marker) == 1
           driven_rows = re.findall(r'^\[KartAquariumCapture\] ([0-9]{2}-(?:low|high)-(?:entry|middle|exit)): '
@@ -526,6 +626,7 @@ jobs:
               'scripts/games/kart_vehicle.gd', 'scripts/games/kart_character_finish.gd',
               'scripts/games/kart_garage_menu.gd', 'scripts/games/kart_stage.gd',
               'scripts/games/kart_harbor_aquarium.gd',
+              'scripts/games/kart_catalog_quality.gd',
               'assets/shaders/kart_aquarium.gdshader',
               'scripts/tests/kart_aquarium_clearance_regression.gd',
               'scripts/tests/kart_aquarium_capture.gd',
@@ -576,6 +677,7 @@ jobs:
             exports/holo-city/*.png
             exports/sky-halo-authoring/*.png
             exports/character-review/**
+            exports/source-integrity/**
             exports/menu-safe-area/**
             exports/lumo-kart-production/**
             exports/production-menu/**

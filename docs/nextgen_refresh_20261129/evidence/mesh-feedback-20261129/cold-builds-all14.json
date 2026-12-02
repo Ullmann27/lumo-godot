@@ -1,0 +1,544 @@
+{
+  "scope": "One fresh Godot process for each design; cold imported resource and helper caches, followed by a warm second kart in the same process. OS disk cache is not flushed.",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "probe_sha256": "e5d28545f8df7bf5dbed89b77be2aee2acaa20e12f1cabca8d867d7b38e7eaf9",
+  "feedback_manifest_sha256": "7e581aaa8aa102cdc1c1a7e270c5b6d54b689043bc7daa2c97b23b72f98cb59b",
+  "observations": [
+    {
+      "id": "comet",
+      "exit_code": 0,
+      "elapsed_seconds": 0.432491,
+      "stdout_offset": 0,
+      "stdout_bytes": 582,
+      "stdout_sha256": "960625d0a0b40c39c59d9c7f33d120d619c4f2803a2ebd5944753a205f899ceb"
+    },
+    {
+      "id": "gecko_velo",
+      "exit_code": 0,
+      "elapsed_seconds": 0.4355,
+      "stdout_offset": 582,
+      "stdout_bytes": 587,
+      "stdout_sha256": "7290b4bbe8538f3b7649157f573f1e07b6b66ae5da2f985d9d28fccb5d6a622b"
+    },
+    {
+      "id": "boru_rally",
+      "exit_code": 0,
+      "elapsed_seconds": 0.328157,
+      "stdout_offset": 1169,
+      "stdout_bytes": 587,
+      "stdout_sha256": "d13edad5046111baa59fa5f7e7c12d626bb9767640bff6182269014003d77e30"
+    },
+    {
+      "id": "glider",
+      "exit_code": 0,
+      "elapsed_seconds": 0.420852,
+      "stdout_offset": 1756,
+      "stdout_bytes": 582,
+      "stdout_sha256": "0970eef93744f6567cf134dc2c448d2823d4ef6ca21c5f618656bcdb18c1da1f"
+    },
+    {
+      "id": "nala_comet",
+      "exit_code": 0,
+      "elapsed_seconds": 0.42051,
+      "stdout_offset": 2338,
+      "stdout_bytes": 587,
+      "stdout_sha256": "ed1da8936e131f83d57e7d4d2382d6adc47abfe019da68facde77ce2ce834695"
+    },
+    {
+      "id": "noa_tide",
+      "exit_code": 0,
+      "elapsed_seconds": 0.434882,
+      "stdout_offset": 2925,
+      "stdout_bytes": 585,
+      "stdout_sha256": "17eefb01c96780caeec902076d85f7f4c00b944c0c919f82e117d49030fc4220"
+    },
+    {
+      "id": "iva_aurora",
+      "exit_code": 0,
+      "elapsed_seconds": 0.339384,
+      "stdout_offset": 3510,
+      "stdout_bytes": 587,
+      "stdout_sha256": "94e1800f570898601092f6ecf62ea02f601b2a39e2379c2e8be760a002f57794"
+    },
+    {
+      "id": "turbo",
+      "exit_code": 0,
+      "elapsed_seconds": 0.529768,
+      "stdout_offset": 4097,
+      "stdout_bytes": 581,
+      "stdout_sha256": "16503f6fc3416a347085e81ab6d44078568699836563dcabb91bc72bf394b70d"
+    },
+    {
+      "id": "zuri_volt",
+      "exit_code": 0,
+      "elapsed_seconds": 0.422116,
+      "stdout_offset": 4678,
+      "stdout_bytes": 586,
+      "stdout_sha256": "4cd0548aa46d0b804e72838885e7a1fcdc1e53ac01f1c29c8ca3c35cc7b6b51d"
+    },
+    {
+      "id": "blitz",
+      "exit_code": 0,
+      "elapsed_seconds": 0.330943,
+      "stdout_offset": 5264,
+      "stdout_bytes": 581,
+      "stdout_sha256": "34f71febfc7f1f41e20d28b88e7119dc16113a22947a3295ffb6e3c2e7204a18"
+    },
+    {
+      "id": "terra",
+      "exit_code": 0,
+      "elapsed_seconds": 0.32889,
+      "stdout_offset": 5845,
+      "stdout_bytes": 581,
+      "stdout_sha256": "134dd326d9224e5a32c42dc5d35c20f645a0c2543eabe7792daa2a54a40c1997"
+    },
+    {
+      "id": "koloss",
+      "exit_code": 0,
+      "elapsed_seconds": 0.424133,
+      "stdout_offset": 6426,
+      "stdout_bytes": 583,
+      "stdout_sha256": "d39d1dca1b108f38bae4378d4fa3e2ecaae7cacf04db6c75612fa27aaab21ee2"
+    },
+    {
+      "id": "phantom",
+      "exit_code": 0,
+      "elapsed_seconds": 0.435429,
+      "stdout_offset": 7009,
+      "stdout_bytes": 584,
+      "stdout_sha256": "68ddc8086cdc7d1a7dc9387b20354fc96b6307974ea93a08fa190554ae87e03a"
+    },
+    {
+      "id": "stella",
+      "exit_code": 0,
+      "elapsed_seconds": 0.516384,
+      "stdout_offset": 7593,
+      "stdout_bytes": 581,
+      "stdout_sha256": "555482906c898c35e8be2e879d60f1c454778697f69b9090aa8809eb1e89280e"
+    }
+  ],
+  "rows": [
+    {
+      "cold_build_usec": 115110,
+      "cold_feedback_load_usec": 3418,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "comet",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 19053,
+          "vertices": 15858
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 13579,
+          "vertices": 15161
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 10775,
+          "vertices": 13321
+        }
+      ],
+      "warm_build_usec": 1273,
+      "warm_feedback_load_usec": 55
+    },
+    {
+      "cold_build_usec": 121912,
+      "cold_feedback_load_usec": 3487,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "gecko_velo",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 19129,
+          "vertices": 15408
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 11423,
+          "vertices": 13847
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 11093,
+          "vertices": 13594
+        }
+      ],
+      "warm_build_usec": 1371,
+      "warm_feedback_load_usec": 57
+    },
+    {
+      "cold_build_usec": 105755,
+      "cold_feedback_load_usec": 3858,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "boru_rally",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 18964,
+          "vertices": 17216
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 12334,
+          "vertices": 15745
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 12038,
+          "vertices": 15519
+        }
+      ],
+      "warm_build_usec": 1366,
+      "warm_feedback_load_usec": 66
+    },
+    {
+      "cold_build_usec": 154135,
+      "cold_feedback_load_usec": 2709,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "glider",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 18624,
+          "vertices": 13973
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 11790,
+          "vertices": 12583
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 8814,
+          "vertices": 10542
+        }
+      ],
+      "warm_build_usec": 1292,
+      "warm_feedback_load_usec": 51
+    },
+    {
+      "cold_build_usec": 149025,
+      "cold_feedback_load_usec": 3722,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "nala_comet",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 19070,
+          "vertices": 15507
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 11944,
+          "vertices": 15035
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 11560,
+          "vertices": 14757
+        }
+      ],
+      "warm_build_usec": 1287,
+      "warm_feedback_load_usec": 58
+    },
+    {
+      "cold_build_usec": 107354,
+      "cold_feedback_load_usec": 5399,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "noa_tide",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 19205,
+          "vertices": 15361
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 11299,
+          "vertices": 14596
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 10969,
+          "vertices": 14364
+        }
+      ],
+      "warm_build_usec": 1865,
+      "warm_feedback_load_usec": 94
+    },
+    {
+      "cold_build_usec": 104936,
+      "cold_feedback_load_usec": 3363,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "iva_aurora",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 19015,
+          "vertices": 16015
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 11229,
+          "vertices": 14276
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 10973,
+          "vertices": 14108
+        }
+      ],
+      "warm_build_usec": 1705,
+      "warm_feedback_load_usec": 51
+    },
+    {
+      "cold_build_usec": 180663,
+      "cold_feedback_load_usec": 3712,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "turbo",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 18976,
+          "vertices": 14447
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 11592,
+          "vertices": 12407
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 9094,
+          "vertices": 10750
+        }
+      ],
+      "warm_build_usec": 1389,
+      "warm_feedback_load_usec": 51
+    },
+    {
+      "cold_build_usec": 99946,
+      "cold_feedback_load_usec": 5935,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "zuri_volt",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 17786,
+          "vertices": 15309
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 11202,
+          "vertices": 14796
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 10920,
+          "vertices": 14575
+        }
+      ],
+      "warm_build_usec": 2282,
+      "warm_feedback_load_usec": 100
+    },
+    {
+      "cold_build_usec": 96188,
+      "cold_feedback_load_usec": 3472,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "blitz",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 18961,
+          "vertices": 15894
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 10789,
+          "vertices": 14163
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 10559,
+          "vertices": 13959
+        }
+      ],
+      "warm_build_usec": 1377,
+      "warm_feedback_load_usec": 54
+    },
+    {
+      "cold_build_usec": 94670,
+      "cold_feedback_load_usec": 4035,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "terra",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 19083,
+          "vertices": 14889
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 11229,
+          "vertices": 13833
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 10849,
+          "vertices": 13514
+        }
+      ],
+      "warm_build_usec": 1316,
+      "warm_feedback_load_usec": 59
+    },
+    {
+      "cold_build_usec": 108053,
+      "cold_feedback_load_usec": 3748,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "koloss",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 18899,
+          "vertices": 15508
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 12447,
+          "vertices": 13812
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 11973,
+          "vertices": 13514
+        }
+      ],
+      "warm_build_usec": 1262,
+      "warm_feedback_load_usec": 60
+    },
+    {
+      "cold_build_usec": 111567,
+      "cold_feedback_load_usec": 5277,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "phantom",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 19123,
+          "vertices": 15498
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 13087,
+          "vertices": 14652
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 10449,
+          "vertices": 12863
+        }
+      ],
+      "warm_build_usec": 1813,
+      "warm_feedback_load_usec": 58
+    },
+    {
+      "cold_build_usec": 90066,
+      "cold_feedback_load_usec": 3515,
+      "feedback_lods": 3,
+      "geometry_shared": true,
+      "id": "stella",
+      "material_isolated": true,
+      "shell_counts": [
+        {
+          "automatic_lods": 0,
+          "lod": 0,
+          "triangles": 19100,
+          "vertices": 15052
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 1,
+          "triangles": 12916,
+          "vertices": 14501
+        },
+        {
+          "automatic_lods": 0,
+          "lod": 2,
+          "triangles": 9736,
+          "vertices": 12273
+        }
+      ],
+      "warm_build_usec": 1381,
+      "warm_feedback_load_usec": 56
+    }
+  ],
+  "failures": []
+}

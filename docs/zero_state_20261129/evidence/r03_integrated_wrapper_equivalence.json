@@ -1,0 +1,176 @@
+{
+  "status": "PASS",
+  "builder_sha256": "ac878812a5f25d23c1adfad5b2bb18cb61a7bc1a24c461d6b9084e89c8d206cf",
+  "prototype_sha256": "6a98871de941ea9002afe6473b98b314aafc0b0b492c12a3c54cb3d3398c468e",
+  "integrated_sha256": "15636652e175623ffad496e51dd22b993efb3b8021813287362df9f304fdca71",
+  "geometry_differences": [],
+  "exact_attributes": [
+    "POSITION",
+    "TEXCOORD_0",
+    "TANGENT",
+    "exterior_NORMAL",
+    "indices"
+  ],
+  "maximum_inner_normal_component_delta": 5.144329406903125e-12,
+  "maximum_double_provenance_delta": 1.9817480989559044e-14,
+  "images_identical": true,
+  "fit": {
+    "transform": [
+      -5.96046447753906e-08,
+      0.0,
+      2.47901320457458,
+      0.0,
+      3.76724195480347,
+      0.0,
+      -4.02280426025391,
+      0.0,
+      0.0,
+      0.0,
+      0.512159645557404,
+      -0.0675792694091797
+    ],
+    "target_size": [
+      1.8639999628067017,
+      0.8680000305175781,
+      2.4600000381469727
+    ],
+    "source_size": [
+      0.9526370167732239,
+      0.22119098901748657,
+      0.4448240101337433
+    ],
+    "scale": [
+      2.479013442993164,
+      3.767241954803467,
+      4.022804260253906
+    ],
+    "target_min": [
+      -0.812000036239624,
+      -0.38700002431869507,
+      -2.421999931335449
+    ],
+    "source_min": [
+      -0.47729501128196716,
+      -0.11010699719190598,
+      -0.22241200506687164
+    ],
+    "independently_recomputed_transform": [
+      -1.0836112096512807e-07,
+      0.0,
+      2.479013442993164,
+      0.0,
+      3.767241954803467,
+      0.0,
+      -4.022804260253906,
+      0.0,
+      -1.7584235934009484e-07,
+      -5.21540641784668e-08,
+      0.5121597051620483,
+      -0.06757915019989014
+    ],
+    "maximum_measured_transform_difference": 2.384185839865438e-07
+  },
+  "source_contract": {
+    "path": "/tmp/lumo-driver-clearance/r03-integrated-comet/assets/kart/production/driver_clearance/meshy/comet.glb",
+    "sha256": "15636652e175623ffad496e51dd22b993efb3b8021813287362df9f304fdca71",
+    "bytes": 4583040,
+    "source_sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+    "images_preserved_exactly": true,
+    "original_materials_preserved_exactly": true,
+    "original_nodes_preserved_exactly": true,
+    "meshes": [
+      {
+        "method": "meshy-source-surface-and-cut-rim-v1",
+        "historical_surface_openness_preserved": true,
+        "closed_solid_claimed": false,
+        "maximum_cut_rim_width_m": 0.004,
+        "source_triangles": 19053,
+        "output_triangles": 19427,
+        "exterior": [
+          {
+            "source_primitive": 0,
+            "source_triangles": 19053,
+            "exterior_triangles": 18640,
+            "cut_source_triangles": 1063,
+            "source_area_m2": 13.869547933258517,
+            "remaining_original_area_m2": 12.937661813995971,
+            "omitted_float32_area_source_units2": 0.0
+          }
+        ],
+        "cut_edges": 385,
+        "cut_edges_with_physical_return": 385,
+        "rim_clipping_rounding_m": 1e-07,
+        "cut_rim_triangles": 787,
+        "omitted_rim_float32_area_source_units2": 2.184013101438563e-15,
+        "vehicle_bounds_axis_change_m": [
+          0.0,
+          0.020464929827440432,
+          0.0
+        ],
+        "source_bounds_max_change": 0.005432337522506714,
+        "runtime_accepted": false,
+        "outer_uv_guard": {
+          "changed_vertices": 0,
+          "maximum_source_texel_delta": 0.0,
+          "maximum_allowed_source_texel_delta": 0.25,
+          "source_image_dimensions": [
+            2048.0,
+            2048.0
+          ]
+        },
+        "attempt": 1
+      }
+    ],
+    "exported_primitives": {
+      "0": [
+        {
+          "triangles": 18640,
+          "vertices": 15670,
+          "material": 0,
+          "minimum_area": 1.480861093472452e-11,
+          "normal_min": 0.9999999403953552,
+          "normal_max": 1.0,
+          "uv_min": [
+            3.000000106112566e-06,
+            0.0019940000493079424
+          ],
+          "uv_max": [
+            0.9999070167541504,
+            0.9999930262565613
+          ]
+        },
+        {
+          "triangles": 787,
+          "vertices": 2286,
+          "material": 1,
+          "minimum_area": 1.465157509206172e-11,
+          "normal_min": 0.9999999403953552,
+          "normal_max": 1.0,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            0.14417898654937744,
+            0.004000000189989805
+          ]
+        }
+      ]
+    },
+    "level": 0,
+    "triangle_budget": null,
+    "reduction_attempts": [
+      {
+        "attempt": 1,
+        "surface_ratio": 1.0,
+        "exported_triangles": 19427,
+        "triangle_budget": null,
+        "vehicle_bounds_axis_change_m": [
+          0.0,
+          0.020464929827440432,
+          0.0
+        ]
+      }
+    ]
+  }
+}

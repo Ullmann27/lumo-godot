@@ -1,0 +1,18 @@
+{
+  "exit_code": -9,
+  "elapsed_seconds": 16.970887470999514,
+  "display": 194,
+  "project": "/workspace/scratch/017f2851f019/native-work",
+  "godot_arguments": [
+    "--single-threaded-scene",
+    "--resolution",
+    "1280x720",
+    "--script",
+    "res://scripts/tests/kart_reference_runtime_capture.gd",
+    "--",
+    "--part=tiefenrausch",
+    "--capture=/tmp/lumo-reference-light-r03/mine-captures"
+  ],
+  "timed_out": false,
+  "scope": "Local software renderer; not physical Android performance"
+}

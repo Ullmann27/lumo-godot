@@ -1,0 +1,38 @@
+extends SceneTree
+
+func _initialize() -> void:
+    var rows = JSON.parse_string(FileAccess.get_file_as_string("res://inputs.json"))
+    var results: Array = []
+    for row in rows:
+        var packed: PackedScene = load(row["path"])
+        if packed == null:
+            push_error("Missing imported asset: " + row["path"])
+            quit(1)
+            return
+        var root := packed.instantiate()
+        var pending: Array[Node] = [root]
+        var vertices := 0
+        var indices := 0
+        var surfaces := 0
+        while not pending.is_empty():
+            var node: Node = pending.pop_back()
+            for child in node.get_children():
+                pending.append(child)
+            if node is MeshInstance3D:
+                var mesh: ArrayMesh = node.mesh
+                for surface in range(mesh.get_surface_count()):
+                    vertices += mesh.surface_get_array_len(surface)
+                    indices += mesh.surface_get_array_index_len(surface)
+                    surfaces += 1
+        root.free()
+        if surfaces != 1 or indices != row["triangles"] * 3:
+            push_error("Imported surface/index mismatch: " + row["path"])
+            quit(1)
+            return
+        results.append({"id": row["id"], "level": row["level"], "sha256": row["sha256"], "raw_vertices": row["raw_vertices"], "godot_vertices": vertices, "triangles": indices / 3, "surfaces": surfaces})
+    var report := {"engine": Engine.get_version_info(), "scope": "Real Godot import and shell counts only; no renderer or mobile acceptance", "derived_models": results}
+    var output := FileAccess.open("res://godot-counts.json", FileAccess.WRITE)
+    output.store_string(JSON.stringify(report, "  ") + "\n")
+    output.close()
+    print("LOD_STOP_COUNTS_PASS: ", results.size(), " imported models")
+    quit(0)

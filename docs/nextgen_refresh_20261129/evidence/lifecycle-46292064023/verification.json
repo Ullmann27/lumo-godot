@@ -1,0 +1,21 @@
+{
+  "commit": "1049f441efac2052da6255b62e3cc64262279a6e",
+  "run_id": 46292064023,
+  "job_ids": [
+    141437657810,
+    141437658049
+  ],
+  "conclusions": [
+    "success",
+    "success"
+  ],
+  "precision_actual_marker": [
+    "2026-11-29T18:00:01.8813637Z [PrecisionCapture] PASS: 10 frames"
+  ],
+  "bauwelt_actual_markers": [
+    "2026-11-29T18:01:23.8016824Z [CreativeBuild] PASS: support, collision, crossing, meaningful goals, undo/redo, rejected corrupt save",
+    "2026-11-29T18:01:47.9701743Z [CreativeBuild] PASS: actual world, successful JSON reload, pause, 4 rendered screenshots",
+    "2026-11-29T18:01:48.1473578Z [BauweltArtifact] PASS: all four real frames are 1280x720 PNGs"
+  ],
+  "scope": "Exact native source, successful imports, runtime probes and artifact checks. Log copies are original job logs, not reconstructed. Artifact digests are from GitHub metadata; ZIP bytes not independently downloaded in this verification."
+}

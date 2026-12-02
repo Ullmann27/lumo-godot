@@ -1,0 +1,126 @@
+name: Complete native GitHub acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: ['integration/lumo-consolidated-*', 'integration/lumo-dual-platform-*', 'integration/lumo-geometry-cloud-20261130']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: native-full-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: plan
+        name: Read committed full native roster
+        run: |
+          python3 - <<'PYPLAN'
+          import json, os
+          from pathlib import Path
+          plan = json.loads(Path('ci/dual_native/plan.json').read_text())
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('matrix=' + json.dumps({'job': [item['key'] for item in plan['jobs']]}) + '\n')
+          PYPLAN
+  native:
+    needs: plan
+    runs-on: ubuntu-24.04
+    container: ubuntu:24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      NATIVE_JOB: ${{ matrix.job }}
+      DUAL_NATIVE_MANIFEST: /tmp/lumo-dual/manifest.json
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Enable real Git checkout in the fresh container
+        run: apt-get -o Acquire::Retries=3 update -qq && apt-get -o Acquire::Retries=3 install -y --no-install-recommends git git-lfs ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+      - name: Install verified engine and independent renderer dependencies
+        run: bash ci/dual_native/bootstrap.sh
+      - name: Bind current source and original native commands
+        run: .native-tools/python/bin/python ci/dual_native/prepare.py --provider github --output /tmp/lumo-dual
+      - name: Execute complete original cell in a pristine worktree
+        run: .native-tools/python/bin/python ci/dual_native/run_job.py --job "$NATIVE_JOB"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dual-native-${{ matrix.job }}-${{ github.run_attempt }}
+          path: native-proof/${{ matrix.job }}/
+          if-no-files-found: error
+          retention-days: 90
+  acceptance-proof:
+    needs: [plan, native]
+    runs-on: ubuntu-24.04
+    container: ubuntu:24.04
+    timeout-minutes: 60
+    env:
+      DUAL_NATIVE_MANIFEST: /tmp/lumo-dual/manifest.json
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Enable fresh complete source checkout
+        run: apt-get -o Acquire::Retries=3 update -qq && apt-get -o Acquire::Retries=3 install -y --no-install-recommends git git-lfs ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+      - run: bash ci/dual_native/bootstrap.sh
+      - run: .native-tools/python/bin/python ci/dual_native/prepare.py --provider github --output /tmp/lumo-dual
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dual-native-*-${{ github.run_attempt }}
+          path: .dual-native/downloads
+      - name: Restore original proof directories without flattening
+        run: |
+          .native-tools/python/bin/python - <<'PYPROOF'
+          import json, os, shutil
+          from pathlib import Path
+          plan = json.loads(Path('ci/dual_native/plan.json').read_text())
+          for item in plan['jobs']:
+              source = Path('.dual-native/downloads') / ('dual-native-' + item['key'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+              assert source.is_dir(), source
+              shutil.copytree(source, Path('native-proof') / item['key'])
+          PYPROOF
+      - name: Verify every original proof, then export and boot actual PCK
+        run: .native-tools/python/bin/python ci/dual_native/aggregate.py --evidence native-proof --output dual-proof
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dual-platform-proof
+          path: dual-proof/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6
+  acceptance-gate:
+    name: acceptance-gate
+    if: ${{ always() }}
+    needs: [plan, native, acceptance-proof]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require actual successful completion of every mandatory predecessor
+        env:
+          REQUIRED_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PYGATE'
+          import json, os
+          results = json.loads(os.environ['REQUIRED_RESULTS'])
+          expected = {'plan', 'native', 'acceptance-proof'}
+          if set(results) != expected or any(results[key].get('result') != 'success' for key in expected):
+              raise SystemExit('Complete native acceptance is blocked: ' + json.dumps(results, sort_keys=True))
+          print('Complete GitHub native acceptance finished successfully; independent GitLab acceptance is still required.')
+          PYGATE

@@ -1,0 +1,226 @@
+extends SceneTree
+const BEFORE = preload("res://world_before.gd")
+const AFTER = preload("res://world_after.gd")
+const PORTAL_BEFORE = preload("res://portal_before.gd")
+const PORTAL_AFTER = preload("res://portal_after.gd")
+const WARNING_BEFORE = preload("res://warning_before.gd")
+const WARNING_AFTER = preload("res://warning_after.gd")
+const PASSAGES = preload("res://scripts/games/kart_passages.gd")
+const GATE_ART = preload("res://scripts/games/kart_passage_gate_art.gd")
+const CAPTURE_LANE = preload("res://capture_lane.gd")
+var checks: int = 0
+var failures: Array[String] = []
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _check(condition: bool, message: String) -> void:
+	checks += 1
+	if not condition:
+		failures.append(message)
+		printerr("[DarkrideGeometry] FAIL: ", message)
+
+func _v(value: Vector3) -> Array:
+	return [value.x, value.y, value.z]
+
+func _transform(value: Transform3D) -> Array:
+	return _v(value.basis.x) + _v(value.basis.y) + _v(value.basis.z) + _v(value.origin)
+
+func _faces(node: Node, result: PackedVector3Array) -> void:
+	if node is MeshInstance3D and node.mesh != null and node.visible:
+		for point in node.mesh.get_faces():
+			result.append(node.global_transform * point)
+	for child in node.get_children():
+		_faces(child, result)
+
+func _hit(from: Vector3, to: Vector3, faces: PackedVector3Array) -> bool:
+	for i in range(0, faces.size(), 3):
+		if Geometry3D.segment_intersects_triangle(from, to, faces[i], faces[i + 1], faces[i + 2]) != null:
+			return true
+	return false
+
+func _faces_hash(faces: PackedVector3Array) -> String:
+	var context := HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	context.update(faces.to_byte_array())
+	return context.finish().hex_encode()
+
+func _clip_polygon(points: PackedVector3Array, plane: Plane, reference: Vector3) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	if points.is_empty():
+		return out
+	var sign: float = 1.0 if plane.distance_to(reference) <= 0.0 else -1.0
+	var previous: Vector3 = points[-1]
+	var previous_d: float = plane.distance_to(previous) * sign
+	for current in points:
+		var current_d: float = plane.distance_to(current) * sign
+		if (current_d <= 0.0) != (previous_d <= 0.0):
+			out.append(previous.lerp(current, previous_d / (previous_d - current_d)))
+		if current_d <= 0.0:
+			out.append(current)
+		previous = current
+		previous_d = current_d
+	return out
+
+func _frustum(camera: Camera3D, faces: PackedVector3Array) -> Dictionary:
+	var triangles: int = 0
+	var low := Vector2(INF, INF)
+	var high := Vector2(-INF, -INF)
+	var reference: Vector3 = camera.global_position - camera.global_basis.z * 5.0
+	for i in range(0, faces.size(), 3):
+		var polygon := PackedVector3Array([faces[i], faces[i + 1], faces[i + 2]])
+		for plane in camera.get_frustum():
+			polygon = _clip_polygon(polygon, plane, reference)
+		if polygon.size() < 3:
+			continue
+		triangles += 1
+		for point in polygon:
+			var screen: Vector2 = camera.unproject_position(point)
+			low = low.min(screen)
+			high = high.max(screen)
+	return {"clipped_triangle_count": triangles, "screen_bounds": [low.x, low.y, high.x, high.y] if triangles else []}
+
+func _camera_probe(camera: Camera3D, world, distance: float, lateral: float, faces: PackedVector3Array, post_faces: PackedVector3Array) -> Dictionary:
+	camera.global_position = world.position_at(distance - 6.2, lateral) + Vector3.UP * 2.9
+	var ahead: Vector3 = world.position_at(distance + 17.0, lateral) + Vector3.UP * 1.2
+	camera.look_at(ahead)
+	var target: Vector3 = world.position_at(distance, lateral) + Vector3.UP * 0.95
+	var corridor_hits: int = 0
+	var corridor_min_x: float = INF
+	var corridor_points: Array = []
+	for level in range(7):
+		for column in range(9):
+			var offset: float = (float(column) / 8.0 - 0.5) * PASSAGES.WIDEST_KART_M
+			var corridor_target: Vector3 = world.position_at(distance, lateral + offset) + Vector3.UP * (float(level) * 0.5)
+			var blocked: bool = _hit(camera.global_position, corridor_target, faces)
+			corridor_min_x = minf(corridor_min_x, camera.unproject_position(corridor_target).x)
+			if blocked:
+				corridor_hits += 1
+			corridor_points.append({"lateral_offset_m": offset, "height_m": float(level) * 0.5, "blocked": blocked})
+	var hits: int = 0
+	var pixels: Array = []
+	for row in range(13):
+		for column in range(17):
+			var pixel := Vector2(320.0 + column * 40.0, 144.0 + row * 42.0)
+			var from: Vector3 = camera.project_ray_origin(pixel)
+			if _hit(from, from + camera.project_ray_normal(pixel) * 120.0, faces):
+				hits += 1
+				pixels.append([pixel.x, pixel.y])
+	return {"lateral_m": lateral, "camera": _transform(camera.global_transform), "kart_position": _v(world.position_at(distance, lateral)), "target_sight_hit": _hit(camera.global_position, target, faces), "lookahead_sight_hit": _hit(camera.global_position, ahead, faces), "central_221_ray_hits": hits, "hit_pixels": pixels, "ray_scope": "17x13 grid x=320..960, y=144..648 on the actual 1280x720 camera, 120m segments against every unchanged gate/divider triangle; this grid reports retained obstacles and is not an all-clear requirement", "corridor_63_ray_hits": corridor_hits, "corridor_min_screen_x": corridor_min_x, "corridor_points": corridor_points, "corridor_scope": "9x7 sight segments to the authored PASSAGES.WIDEST_KART_M=2.19m corridor at the kart distance, from road height through 3.0m; no claim of a full vehicle render", "all_gate_frustum": _frustum(camera, faces), "post_frustum": _frustum(camera, post_faces)}
+
+func _labels(world) -> Array[Label3D]:
+	var labels: Array[Label3D] = []
+	for node in world.get_children():
+		if node is Label3D:
+			labels.append(node)
+	return labels
+
+func _label_bounds(label: Label3D, board: Transform3D) -> Dictionary:
+	var bounds: AABB = label.get_aabb()
+	var outline: float = float(label.outline_size) * label.pixel_size
+	var low := Vector2(INF, INF)
+	var high := Vector2(-INF, -INF)
+	for x in [bounds.position.x - outline, bounds.end.x + outline]:
+		for y in [bounds.position.y - outline, bounds.end.y + outline]:
+			var local: Vector3 = board.affine_inverse() * label.global_transform * Vector3(x, y, 0.0)
+			low = low.min(Vector2(local.x, local.y))
+			high = high.max(Vector2(local.x, local.y))
+	return {"text": label.text, "pixel_size": label.pixel_size, "label_aabb": _v(bounds.position) + _v(bounds.size), "outline_included": outline, "board_xy_bounds": [low.x, low.y, high.x, high.y]}
+
+func _inside(bounds: Dictionary, half_size: Vector2) -> bool:
+	var a: Array = bounds.board_xy_bounds
+	return float(a[0]) >= -half_size.x - 0.0001 and float(a[2]) <= half_size.x + 0.0001 and float(a[1]) >= -half_size.y - 0.0001 and float(a[3]) <= half_size.y + 0.0001
+
+func _gap(title: Dictionary, subtitle: Dictionary) -> float:
+	return float(title.board_xy_bounds[1]) - float(subtitle.board_xy_bounds[3])
+
+func _run() -> void:
+	root.size = Vector2i(1280, 720)
+	var old_world = BEFORE.new()
+	var new_world = AFTER.new()
+	root.add_child(old_world)
+	root.add_child(new_world)
+	old_world.setup()
+	new_world.setup()
+	var entries: Array = PASSAGES.plan(old_world)
+	PASSAGES.plan(new_world)
+	var gate: Dictionary = entries[0]
+	_check(str(gate.id) == "hafenschranke", "actual planned gate identity")
+	GATE_ART.build(old_world, gate)
+	GATE_ART.build(new_world, gate)
+	var gate_root: Node3D = old_world.get_node("Passage_hafenschranke")
+	var object: Node3D = gate_root.get_node("GateObject0")
+	var post: MeshInstance3D = object.get_child(0)
+	var old_faces := PackedVector3Array()
+	var new_faces := PackedVector3Array()
+	var post_faces := PackedVector3Array()
+	_faces(gate_root, old_faces)
+	_faces(new_world.get_node("Passage_hafenschranke"), new_faces)
+	_faces(post, post_faces)
+	_check(old_faces == new_faces, "all actual gate/divider vertex buffers are unchanged")
+	var d: float = float(old_world.length) * 0.690 + 62.0
+	_check(d - 6.2 >= float(gate.zone_start) - 40.0 and d + 17.0 <= float(gate.zone_end) + 25.0, "all probe frames remain inside the bank-excluded passage interval")
+	var camera := Camera3D.new()
+	root.add_child(camera)
+	camera.current = true
+	camera.fov = 73.0
+	camera.near = 0.08
+	camera.far = 450.0
+	var before: Dictionary = _camera_probe(camera, old_world, d, 0.0, old_faces, post_faces)
+	var lane: Dictionary = CAPTURE_LANE.new()._driver_capture_lane(new_world, d)
+	var after: Dictionary = _camera_probe(camera, new_world, d, float(lane.lateral_m), new_faces, post_faces)
+	var capture: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://reference_capture.json"))
+	var reference: Array = []
+	for view in capture.views:
+		if str(view.view) == "driver_camera":
+			reference = view.camera
+	var max_delta: float = 0.0
+	for i in range(reference.size()):
+		max_delta = maxf(max_delta, absf(float(reference[i]) - float(before.camera[i])))
+	_check(reference.size() == 12 and max_delta <= 0.0001, "reconstructed old camera matches actual72 capture")
+	_check(int(before.central_221_ray_hits) > 0, "old fixed camera genuinely hits the gate geometry")
+	_check(int(before.corridor_63_ray_hits) > 0 and int(after.corridor_63_ray_hits) == 0, "the authored kart-width sight corridor clears the complete unchanged gate")
+	_check(float(after.post_frustum.screen_bounds[2]) < float(after.corridor_min_screen_x), "entire clipped post silhouette remains left of the authored kart-width corridor")
+	_check(not bool(after.target_sight_hit) and not bool(after.lookahead_sight_hit), "kart and lookahead sight segments clear the complete gate")
+	PORTAL_BEFORE._tunnel_portal(old_world)
+	PORTAL_AFTER._tunnel_portal(new_world)
+	var warning_d: float = float(gate.zone_start) - 30.0
+	WARNING_BEFORE._warning_sign(old_world, warning_d, str(gate.sign), Color("ffd23a"))
+	WARNING_AFTER._warning_sign(new_world, warning_d, str(gate.sign), Color("ffd23a"), true)
+	old_world._sign(Vector3.ZERO, Basis.IDENTITY, "Unchanged default", 0.015)
+	new_world._sign(Vector3.ZERO, Basis.IDENTITY, "Unchanged default", 0.015)
+	await process_frame
+	await process_frame
+	var old_labels: Array[Label3D] = _labels(old_world)
+	var new_labels: Array[Label3D] = _labels(new_world)
+	_check(old_labels.size() == 4 and new_labels.size() == 5, "exact old/new bounded label counts")
+	var portal_d: float = PORTAL_AFTER.tunnel_start(new_world) - PORTAL_AFTER.PORTAL_SETBACK_M
+	var basis: Basis = new_world.frame(portal_d)
+	var top: Vector3 = new_world.position_at(portal_d) + basis.y * (PORTAL_AFTER.PORTAL_BASE_HEIGHT + PORTAL_AFTER.PORTAL_RADIUS - 1.3) + basis.z * 1.1
+	var portal_board := Transform3D(basis, top)
+	var warning_basis: Basis = new_world.frame(warning_d)
+	var warning_post: Vector3 = new_world.position_at(warning_d, new_world.road_width_at(warning_d) * 0.5 + 1.6)
+	var warning_board := Transform3D(warning_basis, warning_post + warning_basis.y * 3.6 + warning_basis.z * 0.06)
+	var portal_old: Array = [_label_bounds(old_labels[0], portal_board), _label_bounds(old_labels[1], portal_board)]
+	var portal_new: Array = [_label_bounds(new_labels[0], portal_board), _label_bounds(new_labels[1], portal_board)]
+	var warning_old: Dictionary = _label_bounds(old_labels[2], warning_board)
+	var warning_new: Array = [_label_bounds(new_labels[2], warning_board), _label_bounds(new_labels[3], warning_board)]
+	_check(not _inside(portal_old[0], Vector2(4.3, 1.1)) and _gap(portal_old[0], portal_old[1]) < 0.0, "old portal overflow and overlap reproduced")
+	_check(not _inside(warning_old, Vector2(1.5, 0.7)), "old warning board overflow reproduced")
+	for label in portal_new:
+		_check(_inside(label, Vector2(4.3, 1.1)), "portal glyph and outline bounds fit physical 8.6x2.2m board")
+	for label in warning_new:
+		_check(_inside(label, Vector2(1.5, 0.7)), "Hafenschranke glyph and outline bounds fit physical 3.0x1.4m face")
+	_check(_gap(portal_new[0], portal_new[1]) >= 0.07, "portal rows retain a positive measured gap")
+	_check(_gap(warning_new[0], warning_new[1]) >= 0.10, "Hafenschranke rows retain a positive measured gap")
+	_check(old_labels[3].get_aabb() == new_labels[4].get_aabb() and old_labels[3].pixel_size == new_labels[4].pixel_size, "unbounded default label remains byte-equivalent in layout")
+	var report: Dictionary = {"status": "PASS" if failures.is_empty() else "FAIL", "checks": checks, "failures": failures, "engine": Engine.get_version_info(), "scope": "Headless exact-source geometric and Label3D layout probe, not a full-world image or Android test", "track_length_m": old_world.length, "driver_distance_m": d, "gate": {"entry": gate, "post_path": "Passage_hafenschranke/GateObject0/(first MeshInstance3D)", "object_transform": _transform(object.global_transform), "post_transform": _transform(post.global_transform), "mesh_aabb": _v(post.mesh.get_aabb().position) + _v(post.mesh.get_aabb().size), "triangle_count": old_faces.size() / 3, "faces_sha256": _faces_hash(old_faces), "unchanged": old_faces == new_faces}, "reference_camera_max_component_delta": max_delta, "before": before, "after": after, "authored_lane": lane, "signs": {"portal_before": portal_old, "portal_after": portal_new, "portal_row_gap_m": _gap(portal_new[0], portal_new[1]), "warning_before": warning_old, "warning_after": warning_new, "warning_row_gap_m": _gap(warning_new[0], warning_new[1])}}
+	var file := FileAccess.open("res://geometry-report.json", FileAccess.WRITE)
+	file.store_string(JSON.stringify(report, "\t") + "\n")
+	file.close()
+	print("[DarkrideGeometry] ", report.status, ": ", checks, " checks; old/new grid hits=", before.central_221_ray_hits, "/", after.central_221_ray_hits, "; camera delta=", max_delta)
+	old_world.queue_free()
+	new_world.queue_free()
+	camera.queue_free()
+	await process_frame
+	quit(0 if failures.is_empty() else 1)

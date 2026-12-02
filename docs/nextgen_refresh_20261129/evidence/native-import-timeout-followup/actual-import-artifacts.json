@@ -1,0 +1,83 @@
+[
+  {
+    "artifact_id": 15329770156,
+    "run_id": 46309271154,
+    "archive_bytes": 33041,
+    "archive_sha256": "94dde4d7ce8acf221adf77c33bb6ffb625c48ca7088700f492b286c8e1260ebc",
+    "entry": "_temp/import.log",
+    "import_log_bytes": 765755,
+    "import_log_sha256": "a403cacea0d0fefaa7025d5c93ace5beb82ba8cc83e2930c3bb0c3d640753fad",
+    "error_lines": [],
+    "last_progress_lines": [
+      "[   0% ] import | Importing Scene...",
+      "[   1% ] import | Running Custom Script...",
+      "[  99% ] import | Saving...",
+      "[ DONE ] import",
+      "",
+      "[  91% ] reimport | pusteblume.glb",
+      "[   0% ] import | Started Import Scene (104 steps)",
+      "[   0% ] import | Importing Scene...",
+      "[   1% ] import | Running Custom Script...",
+      "[  99% ] import | Saving...",
+      "[ DONE ] import",
+      ""
+    ],
+    "archive_entries": [
+      "_temp/import.log"
+    ]
+  },
+  {
+    "artifact_id": 15329401920,
+    "run_id": 46309271115,
+    "archive_bytes": 33935,
+    "archive_sha256": "702f8f5ba9ea9a56f90d781ff09e9fd245bd1ba78bdb7a6db979ffffafc5d58b",
+    "entry": "import.log",
+    "import_log_bytes": 804039,
+    "import_log_sha256": "cf0f1a59897a25797b7181430b3404e79c68eab8579704df502dac19521c1b2d",
+    "error_lines": [],
+    "last_progress_lines": [
+      "[   1% ] import | Running Custom Script...",
+      "[  99% ] import | Saving...",
+      "[ DONE ] import",
+      "",
+      "[  95% ] reimport | grade_up_terrain.glb",
+      "[   0% ] import | Started Import Scene (104 steps)",
+      "[   0% ] import | Importing Scene...",
+      "[   1% ] import | Running Custom Script...",
+      "[  99% ] import | Saving...",
+      "[ DONE ] import",
+      "",
+      "[  95% ] reimport | grade_up_lod1.glb"
+    ],
+    "archive_entries": [
+      "import.log"
+    ]
+  },
+  {
+    "artifact_id": 15329800487,
+    "run_id": 46309271160,
+    "archive_bytes": 34540,
+    "archive_sha256": "2b1a15493518bdfc649b7ca17e064c13d2874b48021fdecda3327218f8749631",
+    "entry": "_temp/import.log",
+    "import_log_bytes": 841398,
+    "import_log_sha256": "c24fb99c080d7c07f118c4e015e8768d2715ad326cf61d084ca916c609724fe0",
+    "error_lines": [],
+    "last_progress_lines": [
+      "[  99% ] reimport | Finalizing Asset Import...",
+      "[ DONE ] reimport",
+      "",
+      "[   0% ] reimport | Started (Re)Importing Assets (2415 steps)",
+      "[   0% ] reimport | Executing post-reimport operations...",
+      "[ DONE ] reimport",
+      "",
+      "[   0% ] loading_editor_layout | Started Loading editor (5 steps)",
+      "[   0% ] loading_editor_layout | Loading editor layout...",
+      "[  16% ] loading_editor_layout | Loading docks...",
+      "[ DONE ] loading_editor_layout",
+      ""
+    ],
+    "archive_entries": [
+      "_temp/import.log"
+    ]
+  }
+]

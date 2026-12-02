@@ -1,0 +1,31 @@
+{
+  "status": "METADATA_BYTES_VERIFIED_ENGINE_AND_RASTER_ACCEPTANCE_PENDING",
+  "base_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+  "base_tree": "71200bffce7a30b10d68324aa4ccd37858854e51",
+  "original_runtime_sha256": "ea6d24d8875c354facdebb8898c836834a43cc79b882ca2edb9c618faa49d4d7",
+  "candidate_runtime_sha256": "4c11b020c41e7e9408f9af4f475f2420202e3ec6b977a11946e4ca4e00b1279b",
+  "generator_source_code_changed": false,
+  "geometry_regenerated": false,
+  "resource_count": 42,
+  "resource_metadata_values_changed": 42,
+  "manifest_provenance_values_changed": 1,
+  "manifest_resource_hashes_updated": 42,
+  "allowed_resource_field": "feedback_generator_sha256[scripts/games/kart_production_vehicle.gd]",
+  "engine_execution_performed": false,
+  "zstandard_version": "0.25.0",
+  "all_unrelated_decompressed_bytes_exact": true,
+  "total_resource_bytes_before": 2081922,
+  "total_resource_bytes_after": 2081943,
+  "manifest": {
+    "path": "assets/kart/production/meshy_feedback/manifest.json",
+    "before_sha256": "375ffb84b3d0ad7d71de737d9d41c9e69c57ebd2bd874265c718d97a0ab4e284",
+    "after_sha256": "6134a7bf8606fed575933dd7c02eee4dda5698efaa4c27ee6d56684151a7da65",
+    "before_blob": "5ecce94fb9fc30eed6645f492c05e0768ba2fe0a",
+    "after_blob": "f8530ffa8369689abdac505f935b6fceae6eb709",
+    "before_bytes": 24653,
+    "after_bytes": 24653,
+    "original_mode": "100644",
+    "mode": "100644",
+    "unchanged_semantics_except_runtime_and_resource_hashes": true
+  }
+}

@@ -1,0 +1,201 @@
+extends SceneTree
+## Read-only, three-mesh importer probe. Invoked outside the copied project.
+const FEEDBACK = preload("res://scripts/games/kart_meshy_feedback.gd")
+const PATHS: Array[String] = [
+	"res://assets/kart/production/meshy/comet.glb",
+	"res://assets/kart/production/meshy_lods/comet_lod1.glb",
+	"res://assets/kart/production/meshy_lods/comet_lod2.glb",
+]
+const CHANNEL_NAMES: Array[String] = [
+	"position", "normal", "tangent", "color", "uv", "uv2", "custom0", "custom1",
+	"custom2", "custom3", "bones", "weights", "index",
+]
+var _output: String = ""
+var _errors: Array[String] = []
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _digest(value: PackedByteArray) -> String:
+	var context: HashingContext = HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	if not value.is_empty():
+		context.update(value)
+	return context.finish().hex_encode()
+
+
+func _write(path: String, value: PackedByteArray) -> void:
+	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		_errors.append("could not write " + path.get_file())
+		return
+	file.store_buffer(value)
+	file.close()
+
+
+func _frame(frame: Transform3D) -> Array:
+	return [frame.basis.x.x, frame.basis.x.y, frame.basis.x.z,
+		frame.basis.y.x, frame.basis.y.y, frame.basis.y.z,
+		frame.basis.z.x, frame.basis.z.y, frame.basis.z.z,
+		frame.origin.x, frame.origin.y, frame.origin.z]
+
+
+func _collect(node: Node, parent_frame: Transform3D, found: Array[Dictionary]) -> void:
+	var frame: Transform3D = parent_frame
+	if node is Node3D:
+		frame = parent_frame * (node as Node3D).transform
+	if node is MeshInstance3D:
+		var instance: MeshInstance3D = node as MeshInstance3D
+		if instance.mesh != null:
+			found.append({"mesh": instance.mesh, "frame": frame})
+	for child: Node in node.get_children():
+		_collect(child, frame, found)
+
+
+func _numeric_bytes(value: Variant) -> PackedByteArray:
+	if value is PackedVector3Array:
+		return (value as PackedVector3Array).to_byte_array()
+	if value is PackedVector2Array:
+		return (value as PackedVector2Array).to_byte_array()
+	if value is PackedFloat32Array:
+		return (value as PackedFloat32Array).to_byte_array()
+	if value is PackedInt32Array:
+		return (value as PackedInt32Array).to_byte_array()
+	if value is PackedColorArray:
+		return (value as PackedColorArray).to_byte_array()
+	if value is PackedByteArray:
+		return value as PackedByteArray
+	return PackedByteArray()
+
+
+func _surface(mesh: ArrayMesh, level: int, surface: int) -> Dictionary:
+	var raw: Dictionary = RenderingServer.mesh_get_surface(mesh.get_rid(), surface)
+	var arrays: Array = mesh.surface_get_arrays(surface)
+	var prefix: String = "lod%d_surface%d" % [level, surface]
+	var channels: Dictionary = {}
+	for slot: int in range(arrays.size()):
+		var value: Variant = arrays[slot]
+		var bytes: PackedByteArray = var_to_bytes(value)
+		var name: String = CHANNEL_NAMES[slot] if slot < CHANNEL_NAMES.size() else str(slot)
+		var numeric: PackedByteArray = _numeric_bytes(value)
+		var row: Dictionary = {"slot": slot, "type": type_string(typeof(value)),
+			"variant_bytes": bytes.size(), "variant_sha256": _digest(bytes)}
+		if not numeric.is_empty():
+			var filename: String = prefix + "_" + name + ".numeric"
+			_write(_output + "/" + filename, numeric)
+			row["numeric_bytes"] = numeric.size()
+			row["numeric_sha256"] = _digest(numeric)
+			row["numeric_file"] = filename
+		channels[name] = row
+	var buffers: Dictionary = {}
+	for name: String in ["vertex_data", "attribute_data", "skin_data", "index_data"]:
+		var value: PackedByteArray = raw.get(name, PackedByteArray())
+		var filename: String = prefix + "_" + name + ".bin"
+		_write(_output + "/" + filename, value)
+		buffers[name] = {"bytes": value.size(), "sha256": _digest(value), "file": filename}
+	var packed_parts: Dictionary = {}
+	var count: int = int(raw.get("vertex_count", 0))
+	var format: int = int(raw.get("format", 0))
+	var packed: PackedByteArray = raw.get("vertex_data", PackedByteArray())
+	# This measured format has an 8*N position/angle region followed by 4*N TBN axes.
+	# Report its bytes separately; do not reinterpret them as a product contract.
+	if format == 34896613399 and count > 0 and packed.size() == count * 12:
+		var positions: PackedByteArray = PackedByteArray()
+		var angles: PackedByteArray = PackedByteArray()
+		for vertex: int in range(count):
+			positions.append_array(packed.slice(vertex * 8, vertex * 8 + 6))
+			angles.append_array(packed.slice(vertex * 8 + 6, vertex * 8 + 8))
+		var axes: PackedByteArray = packed.slice(count * 8)
+		for name: String in ["position_u16", "tbn_angle_u16", "tbn_axis_oct_u16"]:
+			var value: PackedByteArray = positions if name == "position_u16" else angles if name == "tbn_angle_u16" else axes
+			var filename: String = prefix + "_" + name + ".bin"
+			_write(_output + "/" + filename, value)
+			packed_parts[name] = {"bytes": value.size(), "sha256": _digest(value), "file": filename}
+	var box: AABB = raw.get("aabb", AABB())
+	return {
+		"surface": surface, "primitive": raw.get("primitive"), "format": format,
+		"vertex_count": count, "index_count": raw.get("index_count"),
+		"aabb": [box.position.x, box.position.y, box.position.z, box.size.x, box.size.y, box.size.z],
+		"aabb_variant_sha256": _digest(var_to_bytes(raw.get("aabb"))),
+		"uv_scale": str(raw.get("uv_scale")),
+		"uv_scale_variant_sha256": _digest(var_to_bytes(raw.get("uv_scale"))),
+		"automatic_lods": (raw.get("lods", []) as Array).size(),
+		"raw_buffers": buffers, "packed_parts": packed_parts, "decoded_channels": channels,
+		"decoded_arrays_sha256": _digest(var_to_bytes(arrays)),
+		"ordered_geometry_sha256": _digest(var_to_bytes([
+			raw.get("primitive"), arrays[Mesh.ARRAY_VERTEX], arrays[Mesh.ARRAY_INDEX]])),
+	}
+
+
+func _run() -> void:
+	var label: String = ""
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--output-dir="):
+			_output = argument.trim_prefix("--output-dir=").trim_suffix("/")
+		elif argument.begins_with("--cell="):
+			label = argument.trim_prefix("--cell=")
+	if _output.is_empty() or label.is_empty() or DirAccess.make_dir_recursive_absolute(_output) != OK:
+		print("[MeshyFreshImport] FAIL: output directory and cell label required")
+		quit(1)
+		return
+	var levels: Array[Dictionary] = []
+	for level: int in range(PATHS.size()):
+		var packed: PackedScene = ResourceLoader.load(PATHS[level], "PackedScene") as PackedScene
+		var prepared_path: String = "res://assets/kart/production/meshy_feedback/comet_lod%d.res" % level
+		var prepared: ArrayMesh = ResourceLoader.load(prepared_path, "ArrayMesh") as ArrayMesh
+		if packed == null or prepared == null:
+			_errors.append("could not load body or stored feedback at level " + str(level))
+			continue
+		var scene: Node = packed.instantiate()
+		var found: Array[Dictionary] = []
+		_collect(scene, Transform3D.IDENTITY, found)
+		if found.size() != 1 or not found[0].mesh is ArrayMesh:
+			_errors.append("expected exactly one ArrayMesh at level " + str(level))
+			scene.free()
+			continue
+		var mesh: ArrayMesh = found[0].mesh as ArrayMesh
+		var actual: String = FEEDBACK.fingerprint(mesh)
+		var expected: String = str(prepared.get_meta("feedback_body_fingerprint", ""))
+		var binding_matches: bool = (int(prepared.get_meta("feedback_schema", 0)) == FEEDBACK.SCHEMA_VERSION
+			and FEEDBACK.body_matches(mesh, expected, prepared.get_meta("feedback_body_reference", null)))
+		if not binding_matches:
+			_errors.append("schema-3 body binding rejected level " + str(level))
+		var surfaces: Array[Dictionary] = []
+		for surface: int in range(mesh.get_surface_count()):
+			surfaces.append(_surface(mesh, level, surface))
+		var face_bytes: PackedByteArray = mesh.get_faces().to_byte_array()
+		_write(_output + "/lod%d_faces.numeric" % level, face_bytes)
+		levels.append({
+			"lod": level, "path": PATHS[level], "source_sha256": FileAccess.get_sha256(PATHS[level]),
+			"import_sha256": FileAccess.get_sha256(PATHS[level] + ".import"),
+			"prepared_sha256": FileAccess.get_sha256(prepared_path),
+			"expected_body_fingerprint": expected, "actual_body_fingerprint": actual,
+			"body_fingerprint_matches": expected == actual,
+			"body_fingerprint_scope": "Historical exact raw digest only; a raw mismatch may be accepted by the bounded contract.",
+			"body_binding_matches": binding_matches, "mesh_frame": _frame(found[0].frame),
+			"faces_sha256": _digest(face_bytes), "face_bytes": face_bytes.size(),
+			"faces_file": "lod%d_faces.numeric" % level,
+			"prepared_geometry_fingerprint_matches": FEEDBACK.fingerprint(prepared) == str(prepared.get_meta("feedback_geometry_fingerprint", "")),
+			"surfaces": surfaces,
+		})
+		scene.free()
+	var report: Dictionary = {
+		"cell": label, "engine": Engine.get_version_info(), "processor": OS.get_processor_name(),
+		"operating_system": OS.get_name(), "display_server": DisplayServer.get_name(),
+		"configured_renderer": ProjectSettings.get_setting("rendering/renderer/rendering_method", ""),
+		"configured_import_threads": ProjectSettings.get_setting("editor/import/use_multiple_threads", true),
+		"renderer_scope": "Requested headless import method; no GPU or Android raster result is claimed.",
+		"probe_sha256": FileAccess.get_sha256(get_script().resource_path),
+		"helper_sha256": FileAccess.get_sha256("res://scripts/games/kart_meshy_feedback.gd"),
+		"levels": levels, "errors": _errors,
+	}
+	_write(_output + "/report.json", (JSON.stringify(report, "\t") + "\n").to_utf8_buffer())
+	print("[MeshyFreshImport] RECORD ", JSON.stringify(report))
+	if not _errors.is_empty() or levels.size() != 3:
+		print("[MeshyFreshImport] FAIL: ", _errors)
+		quit(1)
+		return
+	print("[MeshyFreshImport] CAPTURED: ", label, "; no production acceptance asserted")
+	quit(0)

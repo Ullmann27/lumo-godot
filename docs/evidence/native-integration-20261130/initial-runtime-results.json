@@ -1,0 +1,50 @@
+[
+  {
+    "script": "kart_speed_measurement_regression.gd",
+    "exit_code": 0,
+    "seconds": 0.283,
+    "log": "../qa/kart_speed_measurement_regression.log"
+  },
+  {
+    "script": "kart_catalog_review_plan_regression.gd",
+    "exit_code": 0,
+    "seconds": 0.278,
+    "log": "../qa/kart_catalog_review_plan_regression.log"
+  },
+  {
+    "script": "kart_catalog_dune_geometry.gd",
+    "exit_code": 0,
+    "seconds": 0.268,
+    "log": "../qa/kart_catalog_dune_geometry.log"
+  },
+  {
+    "script": "kart_reference_course_contract.gd",
+    "exit_code": 1,
+    "seconds": 1.099,
+    "log": "../qa/kart_reference_course_contract.log"
+  },
+  {
+    "script": "kart_reference_loop_support_clearance_regression.gd",
+    "exit_code": 0,
+    "seconds": 2.498,
+    "log": "../qa/kart_reference_loop_support_clearance_regression.log"
+  },
+  {
+    "script": "kart_record_revision_regression.gd",
+    "exit_code": 0,
+    "seconds": 0.392,
+    "log": "../qa/kart_record_revision_regression.log"
+  },
+  {
+    "script": "build_sandbox_tools_regression.gd",
+    "exit_code": 0,
+    "seconds": 0.27,
+    "log": "../qa/build_sandbox_tools_regression.log"
+  },
+  {
+    "script": "lumo_world_regression.gd",
+    "exit_code": 0,
+    "seconds": 11.339,
+    "log": "../qa/lumo_world_regression.log"
+  }
+]

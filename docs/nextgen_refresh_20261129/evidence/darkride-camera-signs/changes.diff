@@ -1,0 +1,163 @@
+--- a/scripts/games/kart_passage_art.gd
++++ b/scripts/games/kart_passage_art.gd
+@@ -21,10 +21,15 @@
+ 			"view":
+ 				_build_view(world, entry)
+ 		# Two signs: the first one ≥ 3 s ahead even at full pace (1.17 × fastest kart ≈ 54 m/s).
++		var fit_harbor_board: bool = str(entry.id) == "hafenschranke"
+ 		_warning_sign(
+-			world, float(entry.zone_start) - PASSAGES.SIGN_LEAD_M, str(entry.sign), _accent(entry)
+-		)
+-		_warning_sign(world, float(entry.zone_start) - 30.0, str(entry.sign), _accent(entry))
++			world, float(entry.zone_start) - PASSAGES.SIGN_LEAD_M, str(entry.sign),
++			_accent(entry), fit_harbor_board
++		)
++		_warning_sign(
++			world, float(entry.zone_start) - 30.0, str(entry.sign),
++			_accent(entry), fit_harbor_board
++		)
+ 
+ 
+ static func _accent(entry: Dictionary) -> Color:
+@@ -36,7 +41,9 @@
+ 	return Color("ffd23a")
+ 
+ 
+-static func _warning_sign(world, distance: float, text: String, color: Color) -> void:
++static func _warning_sign(
++	world, distance: float, text: String, color: Color, fit_harbor_board: bool = false
++) -> void:
+ 	var basis: Basis = world.frame(distance)
+ 	var side: float = world.road_width_at(distance) * 0.5 + 1.6
+ 	var post: Vector3 = world.position_at(distance, side)
+@@ -49,7 +56,19 @@
+ 		Color("13233a"),
+ 		basis
+ 	)
+-	world._sign(post + basis.y * 3.6 + basis.z * 0.10, basis, text, 0.015)
++	if fit_harbor_board:
++		var lines: PackedStringArray = text.split("\n", true, 1)
++		assert(lines.size() == 2, "Hafenschranke board requires its title and instruction")
++		world._sign(
++			post + basis.y * 3.94 + basis.z * 0.10, basis, lines[0],
++			0.015, Vector2(2.72, 0.56)
++		)
++		world._sign(
++			post + basis.y * 3.26 + basis.z * 0.10, basis, lines[1],
++			0.015, Vector2(2.72, 0.56)
++		)
++	else:
++		world._sign(post + basis.y * 3.6 + basis.z * 0.10, basis, text, 0.015)
+ 
+ 
+ ## Box-förmiges Band entlang der Fahrbahn (Deck, Kanten, Vorplatz-Belag).
+--- a/scripts/games/kart_sonnenhafen_stunt_sequence.gd
++++ b/scripts/games/kart_sonnenhafen_stunt_sequence.gd
+@@ -410,8 +410,14 @@
+ 	world._prop("box", top, Vector3(8.6, 2.2, 0.5), Color("173a63"), basis)
+ 	world._prop("box", top + basis.y * 1.18, Vector3(8.9, 0.16, 0.6), ORANGE, basis, true)
+ 	world._prop("box", top - basis.y * 1.18, Vector3(8.9, 0.16, 0.6), CYAN, basis, true)
+-	world._sign(top + basis.z * 0.28, basis, "LUMO KART", 0.05)
+-	world._sign(top + basis.z * 0.28 - basis.y * 0.75, basis, "Kristalltunnel", 0.02)
++	world._sign(
++		top + basis.z * 0.28 + basis.y * 0.35, basis, "LUMO KART",
++		0.05, Vector2(8.0, 1.3)
++	)
++	world._sign(
++		top + basis.z * 0.28 - basis.y * 0.65, basis, "Kristalltunnel",
++		0.02, Vector2(8.0, 0.55)
++	)
+ 
+ 
+ ## Precision stunt ramp in the loop's design language instead of the yellow /
+--- a/scripts/games/kart_world.gd
++++ b/scripts/games/kart_world.gd
+@@ -1330,12 +1330,25 @@
+ 			_prop("box",p+Vector3.UP*2.1+basis.x*offset+basis.z*0.09,Vector3(0.64,0.14,0.05),Color("cdf8f3"),basis.rotated(basis.z,-0.5*turn),true)
+ 			_prop("box",p+Vector3.UP*1.8+basis.x*offset+basis.z*0.09,Vector3(0.64,0.14,0.05),Color("cdf8f3"),basis.rotated(basis.z,0.5*turn),true)
+ 
+-func _sign(at: Vector3, basis: Basis, text: String, pixel_size: float=0.026) -> void:
++func _sign(
++	at: Vector3, basis: Basis, text: String, pixel_size: float = 0.026,
++	max_size: Vector2 = Vector2.ZERO
++) -> void:
+ 	var label := Label3D.new()
+ 	label.text=text
+ 	label.font_size=44
+ 	label.pixel_size=pixel_size
+ 	label.outline_size=3
++	if max_size.x > 0.0 and max_size.y > 0.0:
++		var font: Font = label.font if label.font != null else ThemeDB.fallback_font
++		var measured: Vector2 = font.get_multiline_string_size(
++			text, HORIZONTAL_ALIGNMENT_CENTER, -1.0, label.font_size
++		)
++		# Reserve the existing outline as well as the shaped text on this board.
++		measured += Vector2.ONE * float(label.outline_size * 2)
++		label.pixel_size = minf(pixel_size, minf(
++			max_size.x / maxf(measured.x, 1.0), max_size.y / maxf(measured.y, 1.0)
++		))
+ 	label.modulate=Color("f2ffff")
+ 	label.position=at
+ 	label.basis=basis
+--- a/scripts/tests/kart_sonnenhafen_darkride_capture.gd
++++ b/scripts/tests/kart_sonnenhafen_darkride_capture.gd
+@@ -5,6 +5,7 @@
+ const RIDE = preload("res://scripts/games/kart_sonnenhafen_darkride.gd")
+ const KART = preload("res://scripts/games/kart_vehicle.gd")
+ const CRANE = preload("res://scripts/games/kart_harbor_crane.gd")
++const PASSAGES = preload("res://scripts/games/kart_passages.gd")
+ const OUTPUT: String = "res://artifacts/sonnenhafen-darkride"
+ var folder: String = OUTPUT
+ var cinema := false
+@@ -87,10 +88,13 @@
+ 			camera.look_at(berth * Vector3(0.0, 9.0, 5.0))
+ 			camera.fov = 60.0
+ 		elif str(view.name) == "driver_camera":
+-			kart.transform = Transform3D(world.frame(d), world.position_at(d))
++			var lane: Dictionary = _driver_capture_lane(world, d)
++			var lateral: float = float(lane["lateral_m"])
++			view["driver_placement"] = lane
++			kart.transform = Transform3D(world.frame(d), world.position_at(d, lateral))
+ 			kart.show()
+-			camera.global_position = world.position_at(d - 6.2) + Vector3.UP * 2.9
+-			camera.look_at(world.position_at(d + 17.0) + Vector3.UP * 1.2)
++			camera.global_position = world.position_at(d - 6.2, lateral) + Vector3.UP * 2.9
++			camera.look_at(world.position_at(d + 17.0, lateral) + Vector3.UP * 1.2)
+ 		elif str(view.name) == "kart_closeup":
+ 			kart.transform = Transform3D(world.frame(d), world.position_at(d))
+ 			kart.show()
+@@ -133,6 +137,7 @@
+ 			"primitives": Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
+ 			"objects": Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME),
+ 			"frame_intervals_ms": frame_durations,
++			"driver_placement": view.get("driver_placement", {}),
+ 		})
+ 		if flat_reference != null:
+ 			var altered_pixels: int = 0
+@@ -165,6 +170,26 @@
+ 	quit(0)
+ 
+ 
++func _driver_capture_lane(world, distance: float) -> Dictionary:
++	# This fixed sample crosses the authored Hafenschranke. Follow its always-open
++	# lane with kart and camera while retaining the complete obstacle geometry.
++	var gate: Dictionary = {}
++	for entry in PASSAGES.of(world):
++		if str(entry.id) == "hafenschranke":
++			gate = entry
++			break
++	assert(not gate.is_empty(), "Driver capture requires the authored Hafenschranke")
++	assert(distance >= float(gate.zone_start) and distance - 6.2 <= float(gate.zone_end),
++		"Driver sample must remain tied to the measured gate approach")
++	var state: Dictionary = PASSAGES.swing_state(gate, 0.0)
++	return {
++		"passage_id": str(gate.id),
++		"lateral_m": PASSAGES.free_lane(world, gate, state),
++		"frozen_phase": str(state.phase),
++		"rule": "authored_always_open_lane",
++	}
++
++
+ func _transform(value: Transform3D) -> Array:
+ 	return [value.basis.x.x, value.basis.x.y, value.basis.x.z,
+ 		value.basis.y.x, value.basis.y.y, value.basis.y.z,

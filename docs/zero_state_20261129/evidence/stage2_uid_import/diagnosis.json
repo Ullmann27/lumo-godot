@@ -1,0 +1,52 @@
+{
+  "status": "REPAIR_PREPARED",
+  "workflow_run": 46298966670,
+  "job_id": 141459244280,
+  "source_commit": "30084654b195343b04e13c83da9e2666c7663c96",
+  "artifact_id": 15326531337,
+  "artifact_zip_sha256": "27070ae4c60a15c279f7453145228f81c2d23e09593bf9cdf3a969bfb4b76469",
+  "observed": "All preceding native checks in this job reached their success markers. Strict tracked-source gate failed because Godot 4.6.3 added the missing resource UID to this one existing import sidecar. The tracked patch was identical immediately after import and after all captures.",
+  "file": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+  "before_blob": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f",
+  "observed_and_prepared_blob": "9bee187219a8a131e97fca4588ce1f7349a31987",
+  "change": "Add the exact engine-produced uid://doi1ro1mlahsg; preserve all other sidecar bytes, original GLB, animations, rig, textures and runtime. Keep git-diff gate strict.",
+  "fresh_exact_commit_ci_result": "PENDING",
+  "extracted_evidence": [
+    {
+      "artifact_member": "lumo-godot/lumo-godot/exports/source-integrity/after-import/source-sha.txt",
+      "local_evidence": "after-import-source-sha.txt",
+      "bytes": 41,
+      "sha256": "299d2a85eac9630dbf6d6bea5355224a1562906744ce02eb4f3f1aee21fd256a"
+    },
+    {
+      "artifact_member": "lumo-godot/lumo-godot/exports/source-integrity/after-import/changed-paths.txt",
+      "local_evidence": "after-import-changed-paths.txt",
+      "bytes": 73,
+      "sha256": "085136b092b421968223363635c083c2c73c1ad400dcd3ecd1be864beccbf670"
+    },
+    {
+      "artifact_member": "lumo-godot/lumo-godot/exports/source-integrity/after-import/tracked-diff.patch",
+      "local_evidence": "after-import-tracked-diff.patch",
+      "bytes": 612,
+      "sha256": "04c9483fdbc69c7d41941493fb5127fef359557ac8994f93b735c7a431a44068"
+    },
+    {
+      "artifact_member": "lumo-godot/lumo-godot/exports/source-integrity/before-character-source-gate/source-sha.txt",
+      "local_evidence": "before-character-source-gate-source-sha.txt",
+      "bytes": 41,
+      "sha256": "299d2a85eac9630dbf6d6bea5355224a1562906744ce02eb4f3f1aee21fd256a"
+    },
+    {
+      "artifact_member": "lumo-godot/lumo-godot/exports/source-integrity/before-character-source-gate/changed-paths.txt",
+      "local_evidence": "before-character-source-gate-changed-paths.txt",
+      "bytes": 73,
+      "sha256": "085136b092b421968223363635c083c2c73c1ad400dcd3ecd1be864beccbf670"
+    },
+    {
+      "artifact_member": "lumo-godot/lumo-godot/exports/source-integrity/before-character-source-gate/tracked-diff.patch",
+      "local_evidence": "before-character-source-gate-tracked-diff.patch",
+      "bytes": 612,
+      "sha256": "04c9483fdbc69c7d41941493fb5127fef359557ac8994f93b735c7a431a44068"
+    }
+  ]
+}

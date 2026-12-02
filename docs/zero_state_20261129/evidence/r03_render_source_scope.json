@@ -1,0 +1,30 @@
+{
+  "evidence": "r03_comet_rim_v2_render_binding.json",
+  "render_status": "ACTUAL_PARTIAL_CAPTURE_COMPLETED",
+  "engine": "4.6.3-stable (official)",
+  "runner_exit_code": 0,
+  "actual_images": 16,
+  "archived_review_images": 7,
+  "text_snapshot": {
+    "status": "UNCHANGED",
+    "files": 417,
+    "included_roots": [
+      "scripts/games",
+      "scripts/characters"
+    ],
+    "asset_shaders_in_this_snapshot": false
+  },
+  "asset_binding_before_render": {
+    "source_commit": "f14909019da416f495b25a69154a4d844675ed0c",
+    "source_git_tree": "b0eed6d79519b0b7300480884f2c14c29e729a55",
+    "files_checked": 3358,
+    "missing": 0,
+    "mismatched": 0,
+    "evidence": "local_asset_binding/all_assets_after_import.json"
+  },
+  "asset_binding_after_render": {
+    "status": "NOT_RUN",
+    "reason": "Executor became unavailable before the requested post-render complete asset comparison."
+  },
+  "limitation": "The 417-file before/after snapshot proves script stability. It must not be described as a before/after assets/shaders snapshot. Seven archived PNGs are actual images, not a complete fleet, far-LOD, device or release acceptance."
+}

@@ -1,0 +1,9 @@
+test_existing_single_material_call_remains_supported (__main__.GeometryWriterTests.test_existing_single_material_call_remains_supported) ... ok
+test_material_free_lod_accepts_two_named_physical_materials (__main__.GeometryWriterTests.test_material_free_lod_accepts_two_named_physical_materials) ... ok
+test_nested_or_empty_material_lists_are_rejected (__main__.GeometryWriterTests.test_nested_or_empty_material_lists_are_rejected) ... ok
+test_original_material_and_embedded_png_are_exact_with_two_additions (__main__.GeometryWriterTests.test_original_material_and_embedded_png_are_exact_with_two_additions) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK

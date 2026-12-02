@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/lumo-gitlab-native-20261130/raster-material-contract-fix-20261130/tools/art/verify_meshy_feedback_rasters.py", line 213, in <module>
+    main()
+  File "/tmp/lumo-gitlab-native-20261130/raster-material-contract-fix-20261130/tools/art/verify_meshy_feedback_rasters.py", line 203, in main
+    result = verify(args.proof_dir, args.source_sha, args.source_root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-gitlab-native-20261130/raster-material-contract-fix-20261130/tools/art/verify_meshy_feedback_rasters.py", line 162, in verify
+    require(changed >= 16 and brighter >= 8,
+  File "/tmp/lumo-gitlab-native-20261130/raster-material-contract-fix-20261130/tools/art/verify_meshy_feedback_rasters.py", line 18, in require
+    raise ValueError(message)
+ValueError: No visible rear brake response: nala_comet LOD0, changed=747, brighter_red=3

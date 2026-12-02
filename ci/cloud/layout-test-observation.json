@@ -1,0 +1,62 @@
+{
+  "schema": "game.cloud-adapter-validation/v1",
+  "observed_at": "2026-11-30T08:48:51.462490+00:00",
+  "base_commit": "e38f94dd00ae93eeb2323dd77e3e4c43d9d1d41e",
+  "context": "Reconstructed small CI source set from exact GitHub files after workspace disappearance; no product assets or engine needed for these contract tests.",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/cloud",
+        "-p",
+        "test_candidate.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/cloud/lumo_candidate.py",
+        "tools/cloud/install_tools.py",
+        "ci/dual_native/aggregate.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "tools/cloud/render_build.sh"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "unit_tests": 23,
+  "status": "contract_tests_passed",
+  "log": {
+    "path": "layout-regression-tests.log",
+    "sha256": "83ab402631c676f639d755dc5673736cf1679030c2094039d743ee884e8b8c92",
+    "bytes": 3790
+  },
+  "files": {
+    "ci/dual_native/aggregate.py": "f9770b2ff2d7a81a4791c19822b21d9a38fb57251888878920b1a8dda81d2af7",
+    "ci/cloud/native-candidate.json": "0005e3397f6e9dd99370369e0684a10c6eebea2c3164bbb45bfed546fbf4fed2",
+    "tools/cloud/lumo_candidate.py": "2ce038dcb1a0192c66c83a0019303739c3f44073fe01775e3fbd3bd1dbf7b328",
+    "tools/cloud/install_tools.py": "dd5dd30e76272ada19a2bbefd3e5cf924be6fc78984b82c8d71e5d94f39651e8",
+    "tools/cloud/test_candidate.py": "4b67604658775d973fd9b239870adc7b185e7800300650d15270e7d032258c9c",
+    "ci/cloud/README.md": "0fa8adf3537fe4515faf25c013a54d55f687f4df2fe77c2bda8fe01ae9ad77cf",
+    "ci/cloud/render-blueprint-plan.json": "030d898e8f50e36d5c3e2f19e5927754707fb537ece4a4b9acf121e6e208f54a",
+    "ci/cloud/relocated-environment-observation.json": "7f775d013415d466f6070c235326615865422bace50c9c05eedf2037810bea68"
+  },
+  "godot_executed": false,
+  "apk_built": false,
+  "cloud_compute_started": false,
+  "release_accepted": false
+}

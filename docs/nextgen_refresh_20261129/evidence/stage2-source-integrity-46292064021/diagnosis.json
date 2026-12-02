@@ -1,0 +1,39 @@
+{
+  "format_version": 1,
+  "source_revision": "1049f441efac2052da6255b62e3cc64262279a6e",
+  "source_tree": "c1b6c1b32f992b1cb178377b4894f4accb016e23",
+  "run_id": 46292064021,
+  "job_id": 141437657995,
+  "artifact_id": 15323178182,
+  "artifact_bytes": 46570868,
+  "artifact_sha256": "f9548f9961f1727fe80abba11b091b6d9de1ac4a333271107825bc0293e4e101",
+  "snapshots_identical": true,
+  "tracked_changes": [
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+      "before_blob": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f",
+      "after_blob": "9bee187219a8a131e97fca4588ce1f7349a31987",
+      "before_bytes": 1083,
+      "after_bytes": 1109,
+      "exact_added_line": "uid=\"uid://doi1ro1mlahsg\"",
+      "difference": "Only one UID line after type=\"PackedScene\"; all importer settings, resource paths and source bytes unchanged."
+    }
+  ],
+  "runtime_source_mutations": [],
+  "tracked_exports_count": 0,
+  "untracked_snapshot_paths": 258,
+  "untracked_paths_unchanged_between_snapshots": true,
+  "source_glb": {
+    "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb",
+    "git_blob": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+    "bytes": 6012864,
+    "sha256": "48801da4e10e297902d493c7d9dab6e2fac2800dd3ee6779d3f98ba6d17ffada",
+    "verification": "Fetched the exact-revision public raw source, checked byte count, Git blob SHA and SHA-256 before three real isolated Godot 4.6.3 imports; verified the same SHA-256 afterward in each case."
+  },
+  "correction": "Persist only the actually observed importer-generated UID in the one tracked sidecar. No cleanup operation, extra ignored path, workflow change or source-gate exception.",
+  "validation": {
+    "real_import_cases": "Old sidecar: one UID-only tracked difference and git diff --quiet exit 1. Corrected sidecar: fresh import and repeated import both git diff --quiet exit 0.",
+    "duplicate_uid_scan": "All 2011 tracked Godot UID-definition files from exact source tree hash verified before scan; zero matching definitions originally, exactly one after intended edit."
+  },
+  "limits": "Full native CI must rerun the final integrated source. This proof does not claim the separate FontGlyph or LOD visual defects are repaired."
+}

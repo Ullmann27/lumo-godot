@@ -1,0 +1,92 @@
+{
+  "base_commit": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "base_tree": "160d98d121087a8d193ca628890f404bc6d27fb4",
+  "candidate_tree": "0cb7a538ba06562a68ec19e916b06e9f7423658c",
+  "scope": "partial isolated patch; canonical full Git tree computed with separate index; no source working-file mutation",
+  "files": [
+    {
+      "path": "scripts/games/kart_friends/kart_candidate_policy.gd",
+      "sha256": "3655ed962cb02206ee09d21e8b21ee69f2b8a68a97d7a95b648c64d5cfc62f75",
+      "git_blob": "29594a7559223190d05a947bbaba3c8715327ca9",
+      "bytes": 569,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/games/kart_friends/kart_friend_duel.gd",
+      "sha256": "e23fe28775e93ef466019a36c39dd4616658cf68a9f3e74a6a1b505c9394e2f8",
+      "git_blob": "68254f92bb87589a2b0c8dc289dac63efbbe0bf4",
+      "bytes": 16575,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/games/kart_friends/kart_lan_race.gd",
+      "sha256": "319f4ea9c6f399af30a496d170555224309dbcf930dd8fb877182fe0f3740527",
+      "git_blob": "0d6efaf2e3a483de5263c34168a8f823c5b64807",
+      "bytes": 13565,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/games/kart_friends/kart_lan_session.gd",
+      "sha256": "52c438f2d1eddd40a9f298848765eda8e65d3c94404b3a33dd3266d94685e9e7",
+      "git_blob": "42cbbf58b7f8c07dc1a627d9c13b5cf6ff893ca5",
+      "bytes": 13832,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/games/online/kart_online_race.gd",
+      "sha256": "ec7fc6053a9c49ff6a48e1b9697148ce349c30f3841f3121834e2c740decdb99",
+      "git_blob": "b827c61e046f42cf78c14ce6bd0ebcc3f31a18aa",
+      "bytes": 24433,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/games/online/kart_online_session.gd",
+      "sha256": "8ecf416274be67199df5026fe2e03b723a39a6c9c08f6260834846499c260d79",
+      "git_blob": "d7662fed711a97c3f40afc141b0ab1642501313c",
+      "bytes": 22165,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/tests/kart_candidate_policy_regression.gd",
+      "sha256": "0ba4ba6b1211075b8411a0e66d62b9420ed1524d2d37e640250d290283fece1d",
+      "git_blob": "9ff5cd1db9062caba2689a4e3d330b0a141c3033",
+      "bytes": 10743,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/verify_discovery_connections.py",
+      "sha256": "555d19f192a65aa0feb29a09d04256549fcb8766c831748e898435c9c8896ff6",
+      "git_blob": "c2bcff11a99ad7f97ed02b5e8e5520c76cd80a11",
+      "bytes": 23700,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/validate_project.sh",
+      "sha256": "84ba621d7db6a370e7374adab03ecf5da08eed7729c78ae7fa451ccf40d4c901",
+      "git_blob": "3a790e5e9ef3641601cf686f3f95a0def916b81f",
+      "bytes": 6166,
+      "mode": "100755"
+    },
+    {
+      "path": "scripts/tests/kart_friend_duel_regression.gd",
+      "sha256": "4c302cfcd0472babe0a2083fdafc404294e7da44b034a7ea89736927a21b7c70",
+      "git_blob": "315de7968c47bdb54414e8d7fa26ef139c372b72",
+      "bytes": 10803,
+      "mode": "100644"
+    }
+  ],
+  "patch_sha256": "b1d2795165fe4d5ab37d824c6548fbc01bc090a4a1d4fe9d92f76e443d4d3941",
+  "provider_acceptance": false,
+  "validation": {
+    "actual_methods_tree": "f574f9b3967ac2a6adac3443e2af031829c7f93b",
+    "red_checks": 5,
+    "red_failures": 3,
+    "green_checks": 34,
+    "green_failures": 0,
+    "unmodified_discovery_checker_tests_passed": 24,
+    "unmodified_shell_gate_tests_passed": 4,
+    "full_validator_registration": "added with original deadline and PASS/error guard; syntax passed; full validator has not passed",
+    "existing_ghost_regression": "only required shared-name expectation changed from profile name to fixed neutral name; full scene test not executed for this patch",
+    "complete_native_or_android_acceptance": false
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "product_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+  "product_tree": "71200bffce7a30b10d68324aa4ccd37858854e51",
+  "pipeline_id": "3130509028",
+  "job_id": "18474844259",
+  "actual_result_sha256": "feee9285343572b4982bb19048937a1d941d9827e434576cea70c0141ffaa641",
+  "steps": [
+    {
+      "index": 0,
+      "status": "provider_adapted",
+      "seconds": null,
+      "exit_code": null
+    },
+    {
+      "index": 1,
+      "status": "provider_adapted",
+      "seconds": null,
+      "exit_code": null
+    },
+    {
+      "index": 2,
+      "status": "provider_adapted",
+      "seconds": null,
+      "exit_code": null
+    },
+    {
+      "index": 3,
+      "status": "passed",
+      "seconds": 308.680122,
+      "exit_code": 0
+    },
+    {
+      "index": 4,
+      "status": "passed",
+      "seconds": 87.339252,
+      "exit_code": 0
+    },
+    {
+      "index": 5,
+      "status": "passed",
+      "seconds": 551.362242,
+      "exit_code": 0
+    },
+    {
+      "index": 6,
+      "status": "passed",
+      "seconds": 10.045145,
+      "exit_code": 0
+    },
+    {
+      "index": 7,
+      "status": "failed",
+      "seconds": 0.114789,
+      "exit_code": 1
+    },
+    {
+      "index": 8,
+      "status": "skipped",
+      "seconds": null,
+      "exit_code": null
+    },
+    {
+      "index": 9,
+      "status": "provider_adapted",
+      "seconds": null,
+      "exit_code": null
+    }
+  ],
+  "source_integrity_passed": false,
+  "untracked_outputs": 234,
+  "exactly_same_import_paths_as_small_policy": true,
+  "tracked_source_changes": 0
+}

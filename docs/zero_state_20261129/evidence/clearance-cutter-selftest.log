@@ -1,0 +1,15 @@
+test_all_measured_platform_operands_remain_closed (__main__.ClearanceCutterTests.test_all_measured_platform_operands_remain_closed) ... ok
+test_each_indexed_operand_remains_a_separate_solid (__main__.ClearanceCutterTests.test_each_indexed_operand_remains_a_separate_solid) ... ok
+test_existing_tail_operand_still_has_closed_topology (__main__.ClearanceCutterTests.test_existing_tail_operand_still_has_closed_topology) ... ok
+test_indexed_operand_retains_the_measured_closed_hull (__main__.ClearanceCutterTests.test_indexed_operand_retains_the_measured_closed_hull) ... ok
+test_measured_triangle_soup_does_not_open_at_float32_scale (__main__.ClearanceCutterTests.test_measured_triangle_soup_does_not_open_at_float32_scale) ... ok
+test_nonfinite_vertices_are_rejected (__main__.ClearanceCutterTests.test_nonfinite_vertices_are_rejected) ... ok
+test_open_operand_is_rejected (__main__.ClearanceCutterTests.test_open_operand_is_rejected) ... ok
+test_out_of_range_indices_are_rejected (__main__.ClearanceCutterTests.test_out_of_range_indices_are_rejected) ... ok
+test_shared_positions_keep_distinct_authored_uv_corners (__main__.ClearanceCutterTests.test_shared_positions_keep_distinct_authored_uv_corners) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.477s
+
+OK
+Blender 4.3.2

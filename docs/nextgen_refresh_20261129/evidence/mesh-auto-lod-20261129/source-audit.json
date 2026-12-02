@@ -1,0 +1,30 @@
+{
+  "modified": [
+    "assets/kart/production/meshy/turbo.glb.import",
+    "assets/kart/production/meshy/boru_rally.glb.import",
+    "assets/kart/production/meshy/terra.glb.import",
+    "assets/kart/production/meshy/nala_comet.glb.import",
+    "assets/kart/production/meshy/koloss.glb.import",
+    "assets/kart/production/meshy/gecko_velo.glb.import",
+    "assets/kart/production/meshy/noa_tide.glb.import",
+    "assets/kart/production/meshy/glider.glb.import",
+    "assets/kart/production/meshy/iva_aurora.glb.import",
+    "assets/kart/production/meshy/stella.glb.import",
+    "assets/kart/production/meshy/comet.glb.import",
+    "assets/kart/production/meshy/blitz.glb.import",
+    "assets/kart/production/meshy/zuri_volt.glb.import",
+    "assets/kart/production/meshy/phantom.glb.import"
+  ],
+  "added": [
+    "probe_load_feedback.gd.uid",
+    "probe_prepared_geometry.gd.uid",
+    "probe_mount.gd.uid",
+    "probe_raw_mesh.gd.uid",
+    "api_probe.gd.uid",
+    "tools/art/build_meshy_feedback.gd.uid"
+  ],
+  "unexpected_modified": [],
+  "godot_errors": [],
+  "original_glbs_unchanged": true,
+  "complete_expected_changes": true
+}

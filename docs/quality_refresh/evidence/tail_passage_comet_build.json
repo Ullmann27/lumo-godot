@@ -1,0 +1,352 @@
+{
+  "status": "ASSETS_AUTHORED_NOT_RUNTIME_ACCEPTED",
+  "revision": "tail_passage_r01",
+  "spec_sha256": "57c29e6e73d2f39abcb33f85a3402d56c5e0ad0d8c1258b5decde2cd4d238800",
+  "blender": "4.3.2",
+  "results": [
+    {
+      "path": "assets/kart/production/fleet/comet.glb",
+      "status": "authored",
+      "source_sha256": "897d9642f05fc42f689ac334a6890d34c21fede82af02dc66b184443c9889517",
+      "sha256": "68a00945ed16e538e1583e33839552fe4b20bdbeabd8b0c885f8d7a6b3b74bcd",
+      "images_preserved_exactly": true,
+      "materials_preserved_exactly": true,
+      "meshes": [
+        {
+          "mesh": 0,
+          "source_triangles": 10700,
+          "output_triangles": 12202,
+          "before": {
+            "vertices": 5430,
+            "faces": 10700,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "irregular_edges": []
+          },
+          "after": {
+            "vertices": 6101,
+            "faces": 8248,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "irregular_edges": []
+          },
+          "source_bounds_max_change": 0.0,
+          "method": "closed solid difference"
+        },
+        {
+          "mesh": 1,
+          "source_triangles": 4600,
+          "output_triangles": 7366,
+          "before": {
+            "vertices": 2380,
+            "faces": 4600,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "irregular_edges": []
+          },
+          "after": {
+            "vertices": 3683,
+            "faces": 4376,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "irregular_edges": []
+          },
+          "source_bounds_max_change": 3.3527612686157227e-08,
+          "method": "closed solid difference"
+        },
+        {
+          "mesh": 2,
+          "source_triangles": 1818,
+          "output_triangles": 4034,
+          "before": {
+            "vertices": 989,
+            "faces": 1818,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "irregular_edges": []
+          },
+          "after": {
+            "vertices": 2029,
+            "faces": 2142,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "irregular_edges": []
+          },
+          "source_bounds_max_change": 6.625056266784668e-05,
+          "method": "closed solid difference"
+        },
+        {
+          "mesh": 3,
+          "source_triangles": 960,
+          "output_triangles": 848,
+          "before": {
+            "vertices": 524,
+            "faces": 960,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "irregular_edges": []
+          },
+          "after": {
+            "vertices": 454,
+            "faces": 848,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "irregular_edges": []
+          },
+          "source_bounds_max_change": 7.450580596923828e-09,
+          "method": "closed solid difference"
+        }
+      ]
+    },
+    {
+      "path": "assets/kart/production/meshy/comet.glb",
+      "status": "authored",
+      "source_sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+      "sha256": "bd9d7ec25436b37c640bf68cebcbf6c8cd5c261f93296f0ed84e03b1157f6d27",
+      "images_preserved_exactly": true,
+      "materials_preserved_exactly": true,
+      "meshes": [
+        {
+          "mesh": 0,
+          "source_triangles": 19053,
+          "output_triangles": 38554,
+          "before": {
+            "vertices": 9531,
+            "faces": 18775,
+            "boundary_edges": 501,
+            "nonmanifold_edges": 503,
+            "irregular_edges": [
+              {
+                "points": [
+                  [
+                    -0.6177579164505005,
+                    0.8147520422935486,
+                    1.044223427772522
+                  ],
+                  [
+                    -0.613831639289856,
+                    0.8386664986610413,
+                    1.0793262720108032
+                  ]
+                ],
+                "face_count": 1,
+                "face_areas": [
+                  0.003811777802184224
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.3692273795604706,
+                    0.7552463412284851,
+                    0.954900860786438
+                  ],
+                  [
+                    -0.36471647024154663,
+                    0.7908413410186768,
+                    0.954900860786438
+                  ]
+                ],
+                "face_count": 1,
+                "face_areas": [
+                  0.0004990569432266057
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.562086284160614,
+                    0.7385345101356506,
+                    0.5142071843147278
+                  ],
+                  [
+                    -0.5523062944412231,
+                    0.7399575710296631,
+                    0.5044272541999817
+                  ]
+                ],
+                "face_count": 1,
+                "face_areas": [
+                  5.872894689673558e-05
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.07489702850580215,
+                    0.7673234343528748,
+                    0.7252663969993591
+                  ],
+                  [
+                    0.05181580036878586,
+                    0.7546234130859375,
+                    0.7483476400375366
+                  ]
+                ],
+                "face_count": 1,
+                "face_areas": [
+                  0.0005657192668877542
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.6059751510620117,
+                    0.7503699064254761,
+                    0.6798779368400574
+                  ],
+                  [
+                    -0.6059751510620117,
+                    0.7478359937667847,
+                    0.710742712020874
+                  ]
+                ],
+                "face_count": 1,
+                "face_areas": [
+                  0.00024142084293998778
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.20986616611480713,
+                    0.9092606902122498,
+                    0.4237327575683594
+                  ],
+                  [
+                    -0.1819436252117157,
+                    0.912322461605072,
+                    0.42679452896118164
+                  ]
+                ],
+                "face_count": 1,
+                "face_areas": [
+                  0.0005597150884568691
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.04718538373708725,
+                    0.7338166236877441,
+                    0.8473488092422485
+                  ],
+                  [
+                    0.0009815433295443654,
+                    0.757306694984436,
+                    0.7991818785667419
+                  ]
+                ],
+                "face_count": 1,
+                "face_areas": [
+                  0.0013076127506792545
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.27251213788986206,
+                    0.6640145182609558,
+                    0.8977373242378235
+                  ],
+                  [
+                    -0.2837018668651581,
+                    0.6653681993484497,
+                    0.8990910053253174
+                  ]
+                ],
+                "face_count": 1,
+                "face_areas": [
+                  0.00022356420231517404
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.14754727482795715,
+                    0.8349859118461609,
+                    0.9477106928825378
+                  ],
+                  [
+                    -0.13249267637729645,
+                    0.8347951769828796,
+                    0.9326561093330383
+                  ]
+                ],
+                "face_count": 1,
+                "face_areas": [
+                  9.527402289677411e-05
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.4681301414966583,
+                    0.8066542148590088,
+                    0.9074059724807739
+                  ],
+                  [
+                    -0.4568835198879242,
+                    0.8056603670120239,
+                    0.9176587462425232
+                  ]
+                ],
+                "face_count": 1,
+                "face_areas": [
+                  0.0006877529667690396
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.2752734422683716,
+                    0.8981149792671204,
+                    0.41258704662323
+                  ],
+                  [
+                    -0.2787194848060608,
+                    0.8963943123817444,
+                    0.4108664095401764
+                  ]
+                ],
+                "face_count": 1,
+                "face_areas": [
+                  1.8797452867147513e-05
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.37389278411865234,
+                    0.6833125352859497,
+                    0.8783016800880432
+                  ],
+                  [
+                    -0.3828510344028473,
+                    0.6886565685272217,
+                    0.8746873736381531
+                  ]
+                ],
+                "face_count": 1,
+                "face_areas": [
+                  0.0002127693733200431
+                ]
+              }
+            ]
+          },
+          "after": {
+            "vertices": 19169,
+            "faces": 38051,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "irregular_edges": []
+          },
+          "source_bounds_max_change": 3.9637088775634766e-06,
+          "method": "clipped surface with bounded closed inner panel"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "remaining": "Re-import and capture the exported GLBs with the actual production adapter; check all tail poses, surfaces, contained volume and race-camera images."
+}

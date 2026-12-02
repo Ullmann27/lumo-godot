@@ -1,0 +1,76 @@
+{
+  "runner_sha256": "8ac95a6b48565cade469f7eed835aab98b9d660e4020c07d5f590f5ecdcfed4a",
+  "expected_blob_ids": {
+    "assets/kart/production/meshy/comet.glb": "f82dc389b0d3f6498e0b5331b8e26c45c4b1fc60",
+    "assets/kart/production/meshy_lods/comet_lod1.glb": "dda7f71c51995017ffb94d380ca3d8a3e5c7c261",
+    "assets/kart/production/meshy_lods/comet_lod2.glb": "0d5a1b08be29253f5e636cd8447057da3cf4b0b5",
+    "assets/kart/production/meshy_feedback/comet_lod0.res": "1290929cb6c99af7c0f5e1020e29b0cedb55fd41",
+    "assets/kart/production/meshy_feedback/comet_lod1.res": "703e5a6ff7ac7a8a153bbe164d92fc508d9cb428",
+    "assets/kart/production/meshy_feedback/comet_lod2.res": "9f7fd479c58ab4225441541c846cd2f56f6a8ef6",
+    "scripts/games/kart_meshy_feedback.gd": "c6905e0ee458e3b5db65f6d8f09ba60e56b556a2",
+    "scripts/games/kart_meshy_feedback.gd.uid": "246f8791204d92fb73decfde91a86c4d415d0d24",
+    "assets/kart/production/meshy/comet.glb.import": "9ac57741e8dd9dbf05d47a1454c2d3aabb9d1f3f",
+    "assets/kart/production/meshy_lods/comet_lod1.glb.import": "58a4b73f54245fe37a213537aa028305ad4606bd",
+    "assets/kart/production/meshy_lods/comet_lod2.glb.import": "75a2b602859e5c4d30d641db6cd575d13d271e66"
+  },
+  "sources": {
+    "assets/kart/production/meshy/comet.glb": {
+      "bytes": 4038768,
+      "sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+      "git_blob": "f82dc389b0d3f6498e0b5331b8e26c45c4b1fc60"
+    },
+    "assets/kart/production/meshy_lods/comet_lod1.glb": {
+      "bytes": 567744,
+      "sha256": "f175c380107b2475eba44c680eed4d178e8ce1571c73b99fe8a84091b42bed2d",
+      "git_blob": "dda7f71c51995017ffb94d380ca3d8a3e5c7c261"
+    },
+    "assets/kart/production/meshy_lods/comet_lod2.glb": {
+      "bytes": 492040,
+      "sha256": "62521fdff48c01488ed47c6179f3b8845a9fe61bb19be76732ee00f90468f6c2",
+      "git_blob": "0d5a1b08be29253f5e636cd8447057da3cf4b0b5"
+    },
+    "assets/kart/production/meshy_feedback/comet_lod0.res": {
+      "bytes": 41105,
+      "sha256": "b6520c027bfa0283748fe5c26d9922631c2a6e4718f9d924941ac6e452ceddfe",
+      "git_blob": "1290929cb6c99af7c0f5e1020e29b0cedb55fd41"
+    },
+    "assets/kart/production/meshy_feedback/comet_lod1.res": {
+      "bytes": 38199,
+      "sha256": "4e32b5eff2519069f71a9273054eef8ae85649759c03b7ed96a0f57cc702cf6b",
+      "git_blob": "703e5a6ff7ac7a8a153bbe164d92fc508d9cb428"
+    },
+    "assets/kart/production/meshy_feedback/comet_lod2.res": {
+      "bytes": 34170,
+      "sha256": "dafe29571b22c8d87635b0933d13705194a80c5e8e8792a295698ed1bc3bb7c7",
+      "git_blob": "9f7fd479c58ab4225441541c846cd2f56f6a8ef6"
+    },
+    "scripts/games/kart_meshy_feedback.gd": {
+      "bytes": 30375,
+      "sha256": "b4435e9f9cbe64fc6f4f2f49c10112993db33c1b65026ba2b6c3da1eb58fcdd5",
+      "git_blob": "c6905e0ee458e3b5db65f6d8f09ba60e56b556a2"
+    },
+    "scripts/games/kart_meshy_feedback.gd.uid": {
+      "bytes": 19,
+      "sha256": "2ad959168f6bf48038f273492033bf0678c0d94ef58e6bce136f041130d6d164",
+      "git_blob": "246f8791204d92fb73decfde91a86c4d415d0d24"
+    },
+    "assets/kart/production/meshy/comet.glb.import": {
+      "bytes": 1050,
+      "sha256": "c32395e22d86cfcd58b23a72ffe6a8c2054cd9586607fec16d48ffe3d19bf53b",
+      "git_blob": "9ac57741e8dd9dbf05d47a1454c2d3aabb9d1f3f"
+    },
+    "assets/kart/production/meshy_lods/comet_lod1.glb.import": {
+      "bytes": 1070,
+      "sha256": "dad41c53152da8be6bcb850b9532a4b8663bb58b1153f3452facbd78034ae88f",
+      "git_blob": "58a4b73f54245fe37a213537aa028305ad4606bd"
+    },
+    "assets/kart/production/meshy_lods/comet_lod2.glb.import": {
+      "bytes": 1072,
+      "sha256": "027bca3e5abc5242993e602ee8b3fbdd57bb5ff3c6f2154972d6f5c9581df3b1",
+      "git_blob": "75a2b602859e5c4d30d641db6cd575d13d271e66"
+    }
+  },
+  "mismatches": [],
+  "scope": "The same eleven exact input objects were revalidated with the final positive-binding-gated runner; see the actual final validation report.",
+  "final_validation_report_blob": "806ac1b14ba0009bfd4286d17da65bc4f1e147a8"
+}

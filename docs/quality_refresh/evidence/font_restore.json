@@ -1,0 +1,41 @@
+{
+  "reference_commit": "1f99f7c5fd15ae80ade3bc31cdffda7ec5e14060",
+  "reference_tree": "d59c577ea07f01e4262d95202ef5efaa4be29a13",
+  "prefixes": [
+    "assets/fonts"
+  ],
+  "restored_bytes": 359861,
+  "restored": [
+    {
+      "path": "assets/fonts/Nunito-Black.ttf",
+      "blob_sha1": "9e7743ebb7efc2bda51e99eda079cb9b2061f566",
+      "bytes": 39260,
+      "source": "/workspace/scratch/2c007901863c/lumo-godot-completion"
+    },
+    {
+      "path": "assets/fonts/Nunito-Bold.ttf",
+      "blob_sha1": "e289ba049b167e4fd0e5ba5f537fa3f4b94a92fb",
+      "bytes": 39284,
+      "source": "/workspace/scratch/2c007901863c/lumo-godot-completion"
+    },
+    {
+      "path": "assets/fonts/Nunito-LICENSE.txt",
+      "blob_sha1": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+      "bytes": 4385,
+      "source": "/workspace/scratch/2c007901863c/lumo-godot-completion"
+    },
+    {
+      "path": "assets/fonts/Nunito-Variable.ttf",
+      "blob_sha1": "2ec1f4b0676c83ef33049db87b311171699e9192",
+      "bytes": 276932,
+      "source": "/workspace/scratch/2c007901863c/lumo-godot-completion"
+    }
+  ],
+  "unchanged": [],
+  "existing_mismatch": [],
+  "missing": [
+    "assets/fonts/BarlowSemiCondensed-ExtraBoldItalic.ttf",
+    "assets/fonts/BarlowSemiCondensed-LICENSE.txt"
+  ],
+  "status": "INCOMPLETE"
+}

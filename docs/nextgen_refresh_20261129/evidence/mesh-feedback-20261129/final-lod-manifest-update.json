@@ -1,0 +1,7 @@
+{
+  "path": "assets/kart/production/meshy_lods/manifest.json",
+  "at_bake_sha256": "5bb442d17ea6fe267d308a1e882d8bfb2065072bacee68608a1daa358d02f193",
+  "final_sha256": "2cd522fcab5a298e7524fc67a97ffab13ff7a9f42bd4c29a6b7236b6a221cdd3",
+  "final_git_blob": "fdfec437fd73181994f1663c3ddf924b7e6bc0eb",
+  "change": "Independent validator provenance and normalized-angle metrics only; all 28 GLB and import bytes unchanged."
+}

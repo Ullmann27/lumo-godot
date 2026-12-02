@@ -21,6 +21,32 @@ const _PROFILE_NAMES: Dictionary = {
 
 var current_profile: Profile = Profile.MEDIUM
 var platform: String = ""
+## ULTRA: zusaetzliche Stufe ueber HIGH fuer sehr starke Geraete, nur manuell
+## wählbar. Das Profil-Enum bleibt HIGH für Welten mit drei Detailstufen.
+## Kart-Kulisse und Fahreffekte verwenden den separaten Ultra-Schalter.
+var ultra_enabled: bool = false
+# Opt-in Godot desktop sessions. Neither mode is persisted to a child's settings.
+var desktop_presentation := ""
+
+
+
+## Names of graphics adapters that compute the picture on the processor.
+const SOFTWARE_ADAPTER_WORDS: Array[String] = ["swiftshader", "llvmpipe", "softpipe", "software rasterizer", "android emulator"]
+
+
+static func is_software_adapter(adapter_name: String) -> bool:
+	var lower := adapter_name.to_lower()
+	for word in SOFTWARE_ADAPTER_WORDS:
+		if lower.contains(word):
+			return true
+	return false
+
+
+## True on a phone or tablet without hardware graphics (see is_software_adapter).
+static func software_rendered_mobile() -> bool:
+	if not (OS.has_feature("android") or OS.has_feature("ios")):
+		return false
+	return is_software_adapter(RenderingServer.get_video_adapter_name())
 
 
 func _ready() -> void:
@@ -28,46 +54,93 @@ func _ready() -> void:
 	EventBus.platform_detected.emit(platform)
 	print("[Perf] platform_detected:%s" % platform)
 	# Default-Profil je Plattform; persistierte Wahl gewinnt wenn vorhanden.
-	var auto_profile: Profile = Profile.MEDIUM
-	match platform:
-		"Linux", "macOS", "Windows":
-			auto_profile = Profile.HIGH
-		"Android", "iOS", "Web":
-			auto_profile = Profile.MEDIUM
-		_:
-			auto_profile = Profile.MEDIUM
-	if Engine.has_singleton("SettingsStore"):
-		var store: Node = Engine.get_singleton("SettingsStore")
-		if store.has_method("get_profile"):
-			match store.call("get_profile"):
-				"low":
-					auto_profile = Profile.LOW
-				"medium":
-					auto_profile = Profile.MEDIUM
-				"high":
-					auto_profile = Profile.HIGH
-	# Warte einen Frame damit der erste WorldEnvironment im Tree ist.
-	await get_tree().process_frame
-	set_profile(auto_profile, false)
+	var auto_choice: String = "high" if platform in ["Linux", "macOS", "Windows"] else "medium"
+	var store: Node = get_node_or_null("/root/SettingsStore")
+	if store != null:
+		var stored: String = str(store.call("get_graphics_choice"))
+		if stored.is_empty():
+			stored = str(store.call("get_profile"))
+		if stored in LumoQuality.GRAPHICS_CHOICES:
+			auto_choice = stored
+	# A phone whose pictures are computed by the processor (an emulator, or a
+	# device without a usable graphics chip) starts with the light profile.
+	if software_rendered_mobile():
+		auto_choice = "low"
+		print("[Perf] software_renderer_on_mobile: light profile")
+	desktop_presentation = _desktop_mode(OS.get_cmdline_user_args())
+	if not desktop_presentation.is_empty():
+		auto_choice = "ultra"
+	# SettingsStore loads before this autoload. Apply once before game scenes
+	# can request their own profile, then apply it to each newly entered scene.
+	get_tree().scene_changed.connect(_on_scene_changed)
+	set_graphics_choice(auto_choice, false)
+
+
+func _desktop_mode(arguments: PackedStringArray) -> String:
+	if DisplayServer.get_name() == "headless" or OS.get_name() not in ["Linux", "Windows", "macOS"]:
+		return ""
+	if RenderingServer.get_current_rendering_method() != "forward_plus":
+		return ""
+	for argument in arguments:
+		if argument in ["--lumo-render=desktop-ultra", "--lumo-render=cinematic"]:
+			return argument.get_slice("=", 1)
+	return ""
 
 
 ## Setzt das Quality-Profil und applied alle Schalter.
 ## persist=true: schreibt nach user://settings.cfg (default true)
 func set_profile(profile: Profile, persist: bool = true) -> void:
+	if persist:
+		set_graphics_choice(_PROFILE_NAMES.get(profile, "medium"), true)
+		return
+	_apply_profile(profile)
+
+
+func set_graphics_choice(name: String, persist: bool = true) -> void:
+	if name not in LumoQuality.GRAPHICS_CHOICES:
+		return
+	var index: int = LumoQuality.TIERS.find(LumoQuality.base_tier(name))
+	ultra_enabled = name == "ultra"
+	_apply_profile(index as Profile)
+	if persist:
+		var store: Node = get_node_or_null("/root/SettingsStore")
+		if store != null:
+			store.call("set_graphics_choice", name)
+
+
+func get_graphics_choice() -> String:
+	return "ultra" if is_ultra() else get_profile_name()
+
+
+func _apply_profile(profile: Profile) -> void:
 	current_profile = profile
 	var name: String = _PROFILE_NAMES.get(profile, "medium")
 	print("[Perf] quality_profile:%s" % name)
 	_apply_environment(profile)
 	_apply_viewport(profile)
 	EventBus.quality_profile_changed.emit(name)
-	if persist and Engine.has_singleton("SettingsStore"):
-		var store: Node = Engine.get_singleton("SettingsStore")
-		if store.has_method("set_profile"):
-			store.call("set_profile", name)
+
+
+## Schaltet die ULTRA-Kulisse (volle Dichte, 8 Lichter, weite Sicht) an/aus.
+## Wirkt nur zusammen mit HIGH; set_ultra(true) hebt das Profil daher auf HIGH.
+func set_ultra(enabled: bool) -> void:
+	ultra_enabled = enabled
+	if enabled and current_profile != Profile.HIGH:
+		set_profile(Profile.HIGH, false)
+	print("[Perf] ultra_scenery:%s" % ("on" if is_ultra() else "off"))
+
+
+func is_ultra() -> bool:
+	return ultra_enabled and current_profile == Profile.HIGH
 
 
 func get_profile_name() -> String:
 	return _PROFILE_NAMES.get(current_profile, "medium")
+
+
+func _on_scene_changed() -> void:
+	# The previous WorldEnvironment was freed with the old scene.
+	_apply_environment(current_profile)
 
 
 ## Sucht das erste WorldEnvironment im aktuellen Tree und mutiert dessen
@@ -83,6 +156,10 @@ func _apply_environment(profile: Profile) -> void:
 	if env_node == null or env_node.environment == null:
 		return
 	var env: Environment = env_node.environment
+	if not desktop_presentation.is_empty():
+		# SSR complements authored probes. Indirect light is reserved for capture.
+		env.ssr_enabled = profile == Profile.HIGH
+		env.ssil_enabled = profile == Profile.HIGH and desktop_presentation == "cinematic"
 	match profile:
 		Profile.LOW:
 			env.glow_enabled = false
@@ -98,8 +175,13 @@ func _apply_environment(profile: Profile) -> void:
 		Profile.HIGH:
 			env.glow_enabled = true
 			env.fog_enabled = true
-			env.volumetric_fog_enabled = true
-			env.ssao_enabled = true
+			# Match the renderer/platform gate used by KartEnvironmentPolish.
+			var supports_advanced_effects := (
+				RenderingServer.get_current_rendering_method() == "forward_plus"
+				and not OS.has_feature("mobile")
+			)
+			env.volumetric_fog_enabled = supports_advanced_effects
+			env.ssao_enabled = supports_advanced_effects
 
 
 func _apply_viewport(profile: Profile) -> void:

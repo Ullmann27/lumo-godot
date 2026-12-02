@@ -1,0 +1,41 @@
+[
+  {
+    "run_id": 46309271154,
+    "job_id": 141491707654,
+    "job_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46309271154/job/141491707654",
+    "native_head": "994ae4750cd2ddb051ee2399b744538df696b631",
+    "actual_checkout": "6dcb61791cc30932c7f2f1fa68e90f9b8799ebfd",
+    "provenance_note": "GitHub pull-request merge checkout; retains the shown head and base identity.",
+    "log_excerpt": [
+      "2026-11-29T20:56:26.9068365Z HEAD is now at 6dcb617 Merge 994ae4750cd2ddb051ee2399b744538df696b631 into f53f28ce772521a67fe707e29136048897a696e9",
+      "2026-11-29T20:56:29.2426060Z timeout 240s Godot_v4.6.3-stable_linux.x86_64 \\",
+      "2026-11-29T21:00:29.3156326Z ##[error]Process completed with exit code 124."
+    ]
+  },
+  {
+    "run_id": 46309271115,
+    "job_id": 141491707775,
+    "job_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46309271115/job/141491707775",
+    "native_head": "994ae4750cd2ddb051ee2399b744538df696b631",
+    "actual_checkout": "994ae4750cd2ddb051ee2399b744538df696b631",
+    "provenance_note": "Explicit pull-request head checkout.",
+    "log_excerpt": [
+      "2026-11-29T20:56:25.0404490Z HEAD is now at 994ae47 Fix fleet LOD geometry and bind prepared brake feedback to every detail level",
+      "2026-11-29T20:56:32.0906030Z timeout 240s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit > import.log 2>&1",
+      "2026-11-29T21:00:32.1631939Z ##[error]Process completed with exit code 124."
+    ]
+  },
+  {
+    "run_id": 46309271160,
+    "job_id": 141491707890,
+    "job_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46309271160/job/141491707890",
+    "native_head": "994ae4750cd2ddb051ee2399b744538df696b631",
+    "actual_checkout": "6dcb61791cc30932c7f2f1fa68e90f9b8799ebfd",
+    "provenance_note": "GitHub pull-request merge checkout; retains the shown head and base identity.",
+    "log_excerpt": [
+      "2026-11-29T20:56:25.7640970Z HEAD is now at 6dcb617 Merge 994ae4750cd2ddb051ee2399b744538df696b631 into f53f28ce772521a67fe707e29136048897a696e9",
+      "2026-11-29T20:56:27.2541282Z timeout 240s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit \\",
+      "2026-11-29T21:00:27.3236146Z ##[error]Process completed with exit code 124."
+    ]
+  }
+]

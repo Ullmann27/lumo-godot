@@ -1,0 +1,268 @@
+{
+  "derived_models": [
+    {
+      "godot_vertices": 14163,
+      "id": "blitz",
+      "level": 1.0,
+      "raw_vertices": 14163.0,
+      "sha256": "5495bfde99043c20635794c057f89029693ff626b97b8519a528b67cf52d73e4",
+      "surfaces": 1,
+      "triangles": 10789
+    },
+    {
+      "godot_vertices": 13959,
+      "id": "blitz",
+      "level": 2.0,
+      "raw_vertices": 13959.0,
+      "sha256": "134a67786b4419b990b883ec0bc1a66009b67821e0f987679b7a60f1724149a3",
+      "surfaces": 1,
+      "triangles": 10559
+    },
+    {
+      "godot_vertices": 15745,
+      "id": "boru_rally",
+      "level": 1.0,
+      "raw_vertices": 15745.0,
+      "sha256": "30da9d4495907e7d864772be48bf29f1b70aaf51f7eef9939ab67294bb623b6b",
+      "surfaces": 1,
+      "triangles": 12334
+    },
+    {
+      "godot_vertices": 15519,
+      "id": "boru_rally",
+      "level": 2.0,
+      "raw_vertices": 15519.0,
+      "sha256": "d6e1908fdc59fb25221ed9636b6cdcb4e39c01ef9716a22f20dbcb1bb61192e7",
+      "surfaces": 1,
+      "triangles": 12038
+    },
+    {
+      "godot_vertices": 15161,
+      "id": "comet",
+      "level": 1.0,
+      "raw_vertices": 15161.0,
+      "sha256": "f175c380107b2475eba44c680eed4d178e8ce1571c73b99fe8a84091b42bed2d",
+      "surfaces": 1,
+      "triangles": 13579
+    },
+    {
+      "godot_vertices": 13321,
+      "id": "comet",
+      "level": 2.0,
+      "raw_vertices": 13321.0,
+      "sha256": "62521fdff48c01488ed47c6179f3b8845a9fe61bb19be76732ee00f90468f6c2",
+      "surfaces": 1,
+      "triangles": 10775
+    },
+    {
+      "godot_vertices": 13847,
+      "id": "gecko_velo",
+      "level": 1.0,
+      "raw_vertices": 13847.0,
+      "sha256": "e718e581075b5db218c35426ce4ffb5907839f582f4fd6dc10b7fdac9142c265",
+      "surfaces": 1,
+      "triangles": 11423
+    },
+    {
+      "godot_vertices": 13594,
+      "id": "gecko_velo",
+      "level": 2.0,
+      "raw_vertices": 13594.0,
+      "sha256": "b6a8b152a7907ce603d8e820d9897d544f2755303919df4cd4a77c80ea99ac10",
+      "surfaces": 1,
+      "triangles": 11093
+    },
+    {
+      "godot_vertices": 12583,
+      "id": "glider",
+      "level": 1.0,
+      "raw_vertices": 12583.0,
+      "sha256": "052fb769c66d709c2c1ecc6aa8a429ac919fb54471dd7df35b6b332dbbef78d5",
+      "surfaces": 1,
+      "triangles": 11790
+    },
+    {
+      "godot_vertices": 10542,
+      "id": "glider",
+      "level": 2.0,
+      "raw_vertices": 10542.0,
+      "sha256": "ef6bf0d5c79ad6f14b1248e7bb5ee6900002fddf41b519afbf8bca1b5f29d77f",
+      "surfaces": 1,
+      "triangles": 8814
+    },
+    {
+      "godot_vertices": 14276,
+      "id": "iva_aurora",
+      "level": 1.0,
+      "raw_vertices": 14276.0,
+      "sha256": "eb6c90b52f8c9543de6958925ed97faf4950894f31107973f75d6f803b05ca0f",
+      "surfaces": 1,
+      "triangles": 11229
+    },
+    {
+      "godot_vertices": 14108,
+      "id": "iva_aurora",
+      "level": 2.0,
+      "raw_vertices": 14108.0,
+      "sha256": "d8a77c530d3812c548a02a4eab689a73ab77d5111621b4c19d2e493cbe1a274c",
+      "surfaces": 1,
+      "triangles": 10973
+    },
+    {
+      "godot_vertices": 13812,
+      "id": "koloss",
+      "level": 1.0,
+      "raw_vertices": 13812.0,
+      "sha256": "152a9d5ffb00d535d96ff0fd34a86e1863775ccd7d7b0111b17e4ece25e15da9",
+      "surfaces": 1,
+      "triangles": 12447
+    },
+    {
+      "godot_vertices": 13514,
+      "id": "koloss",
+      "level": 2.0,
+      "raw_vertices": 13514.0,
+      "sha256": "54baf9ad16594947febe776be3814a68a057bc06adda62134cd7cb4d58df1fbd",
+      "surfaces": 1,
+      "triangles": 11973
+    },
+    {
+      "godot_vertices": 15035,
+      "id": "nala_comet",
+      "level": 1.0,
+      "raw_vertices": 15035.0,
+      "sha256": "1cf6dd6b51bc41edaeb67cebb6842d01235211c6bcf9a778729fd0c6130dd735",
+      "surfaces": 1,
+      "triangles": 11944
+    },
+    {
+      "godot_vertices": 14757,
+      "id": "nala_comet",
+      "level": 2.0,
+      "raw_vertices": 14757.0,
+      "sha256": "49c9117880e8bbdb61aa452e1480484a857ef8af80e3b9896d75a7e2d560a6da",
+      "surfaces": 1,
+      "triangles": 11560
+    },
+    {
+      "godot_vertices": 14596,
+      "id": "noa_tide",
+      "level": 1.0,
+      "raw_vertices": 14596.0,
+      "sha256": "c248e59db1e1536aa72b76dfadc369db196ec3c12ce121f70e87ca9ae3ea1fa5",
+      "surfaces": 1,
+      "triangles": 11299
+    },
+    {
+      "godot_vertices": 14364,
+      "id": "noa_tide",
+      "level": 2.0,
+      "raw_vertices": 14364.0,
+      "sha256": "b1b7556e579ac1b2bb3819d8f7f3f1dd7b9e4efced1a1134ccc0488b35156f93",
+      "surfaces": 1,
+      "triangles": 10969
+    },
+    {
+      "godot_vertices": 14652,
+      "id": "phantom",
+      "level": 1.0,
+      "raw_vertices": 14652.0,
+      "sha256": "fa21c02df9751df1471770a8568d50b21b3a665c12461fe1c57c55fef7bf5e3d",
+      "surfaces": 1,
+      "triangles": 13087
+    },
+    {
+      "godot_vertices": 12863,
+      "id": "phantom",
+      "level": 2.0,
+      "raw_vertices": 12863.0,
+      "sha256": "e916be7a3d93e359b6452bebdcfd1413b4bcc65615035a8c1abffee3521591da",
+      "surfaces": 1,
+      "triangles": 10449
+    },
+    {
+      "godot_vertices": 14501,
+      "id": "stella",
+      "level": 1.0,
+      "raw_vertices": 14501.0,
+      "sha256": "5e205a79dd64363cd0824ce80d1ae537d1cd54672fbda1e9b5be88cc7ddab5dc",
+      "surfaces": 1,
+      "triangles": 12916
+    },
+    {
+      "godot_vertices": 12273,
+      "id": "stella",
+      "level": 2.0,
+      "raw_vertices": 12273.0,
+      "sha256": "da49c49ebd116cbfaf94a5617e7c9d5169892dc6eab5195bbb484fd806709334",
+      "surfaces": 1,
+      "triangles": 9736
+    },
+    {
+      "godot_vertices": 13833,
+      "id": "terra",
+      "level": 1.0,
+      "raw_vertices": 13833.0,
+      "sha256": "342784b8b886b024e97dfe06e414463bd7f2f74ac52b0916afc1cfb0222e6315",
+      "surfaces": 1,
+      "triangles": 11229
+    },
+    {
+      "godot_vertices": 13514,
+      "id": "terra",
+      "level": 2.0,
+      "raw_vertices": 13514.0,
+      "sha256": "2013cee442d8f6e0477c71566b92c9e216cfe09faf598459571e7cc7779dabe2",
+      "surfaces": 1,
+      "triangles": 10849
+    },
+    {
+      "godot_vertices": 12407,
+      "id": "turbo",
+      "level": 1.0,
+      "raw_vertices": 12407.0,
+      "sha256": "792e169fe6d4835f159ad1674b929064571b541ed04924ed03847f7d3a468c6e",
+      "surfaces": 1,
+      "triangles": 11592
+    },
+    {
+      "godot_vertices": 10750,
+      "id": "turbo",
+      "level": 2.0,
+      "raw_vertices": 10750.0,
+      "sha256": "3b9d51ab2eb0e9213221a375019a0be14c0efb0e0a86eba574fe3f180b4af79b",
+      "surfaces": 1,
+      "triangles": 9094
+    },
+    {
+      "godot_vertices": 14796,
+      "id": "zuri_volt",
+      "level": 1.0,
+      "raw_vertices": 14796.0,
+      "sha256": "11628d461229eec4ec6e98ac40b10c1b13d452c4b9958f3fdf2f9ffe2901ff6d",
+      "surfaces": 1,
+      "triangles": 11202
+    },
+    {
+      "godot_vertices": 14575,
+      "id": "zuri_volt",
+      "level": 2.0,
+      "raw_vertices": 14575.0,
+      "sha256": "e34003441e35e4353ecd7af24f4810d6e89d4925deb6fe6302ca6bca00154bab",
+      "surfaces": 1,
+      "triangles": 10920
+    }
+  ],
+  "engine": {
+    "build": "official",
+    "hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+    "hex": 263683,
+    "major": 4,
+    "minor": 6,
+    "patch": 3,
+    "status": "stable",
+    "string": "4.6.3-stable (official)",
+    "timestamp": 0
+  },
+  "scope": "Real Godot import and shell counts only; no renderer or mobile acceptance"
+}

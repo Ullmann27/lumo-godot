@@ -1,0 +1,32 @@
+$ python3 -m unittest discover -s tools/cloud -p test_candidate.py -v
+test_abbreviated_commit_is_rejected (test_candidate.CandidateContract.test_abbreviated_commit_is_rejected) ... ok
+test_actual_release_kernel_rejects_the_candidate_schema (test_candidate.CandidateContract.test_actual_release_kernel_rejects_the_candidate_schema) ... ok
+test_blueprint_has_no_paid_resource_or_automatic_build_trigger (test_candidate.CandidateContract.test_blueprint_has_no_paid_resource_or_automatic_build_trigger) ... ok
+test_budget_selection_is_bound_to_the_actual_environment_record (test_candidate.CandidateContract.test_budget_selection_is_bound_to_the_actual_environment_record) ... ok
+test_candidate_never_claims_either_required_provider (test_candidate.CandidateContract.test_candidate_never_claims_either_required_provider) ... ok
+test_cgroup_memory_limit_is_honored (test_candidate.CandidateContract.test_cgroup_memory_limit_is_honored) ... ok
+test_custom_work_and_tools_locations_preserve_provider_defaults (test_candidate.CandidateContract.test_custom_work_and_tools_locations_preserve_provider_defaults) ... ok
+test_distinct_ram_filesystems_cannot_each_spend_the_same_process_memory (test_candidate.CandidateContract.test_distinct_ram_filesystems_cannot_each_spend_the_same_process_memory) ... ok
+test_engine_matches_the_existing_reviewed_bootstrap (test_candidate.CandidateContract.test_engine_matches_the_existing_reviewed_bootstrap) ... ok
+test_environment_symptom_cannot_hide_an_explicit_product_failure (test_candidate.CandidateContract.test_environment_symptom_cannot_hide_an_explicit_product_failure) ... ok
+test_existing_output_is_preserved (test_candidate.CandidateContract.test_existing_output_is_preserved) ... ok
+test_explicit_budget_requires_reason_and_keeps_defaults_visible (test_candidate.CandidateContract.test_explicit_budget_requires_reason_and_keeps_defaults_visible) ... ok
+test_failure_categories_require_observed_evidence (test_candidate.CandidateContract.test_failure_categories_require_observed_evidence) ... ok
+test_filesystem_probe_uses_actual_existing_ancestor_without_creating_paths (test_candidate.CandidateContract.test_filesystem_probe_uses_actual_existing_ancestor_without_creating_paths) ... ok
+test_incomplete_minimum_cannot_be_packaged (test_candidate.CandidateContract.test_incomplete_minimum_cannot_be_packaged) ... ok
+test_missing_capacity_is_blocked_without_calling_it_a_product_failure (test_candidate.CandidateContract.test_missing_capacity_is_blocked_without_calling_it_a_product_failure) ... ok
+test_package_binds_actual_bytes_and_never_accepts_a_release (test_candidate.CandidateContract.test_package_binds_actual_bytes_and_never_accepts_a_release) ... ok
+test_provider_labels_are_not_acceptance_identities (test_candidate.CandidateContract.test_provider_labels_are_not_acceptance_identities) ... ok
+test_required_job_rejects_skipped_cancelled_failed_and_missing_results (test_candidate.CandidateContract.test_required_job_rejects_skipped_cancelled_failed_and_missing_results) ... ok
+test_resource_blocker_never_starts_the_engine (test_candidate.CandidateContract.test_resource_blocker_never_starts_the_engine) ... ok
+test_shared_filesystem_is_counted_once_with_combined_role_growth (test_candidate.CandidateContract.test_shared_filesystem_is_counted_once_with_combined_role_growth) ... ok
+test_source_output_and_tools_must_not_overlap (test_candidate.CandidateContract.test_source_output_and_tools_must_not_overlap) ... ok
+test_unknown_memory_is_not_invented (test_candidate.CandidateContract.test_unknown_memory_is_not_invented) ... ok
+test_wrong_requested_commit_never_starts_the_engine (test_candidate.CandidateContract.test_wrong_requested_commit_never_starts_the_engine) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.042s
+
+OK
+
+$ python3 -m py_compile tools/cloud/lumo_candidate.py tools/cloud/install_tools.py ci/dual_native/aggregate.py

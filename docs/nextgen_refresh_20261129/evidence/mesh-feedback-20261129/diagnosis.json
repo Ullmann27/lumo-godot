@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "status": "local_geometry_and_runtime_checks_passed; final_commit_fresh_CI_and_rendered_review_pending",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "source_commit": "1049f441efac2052da6255b62e3cc64262279a6e",
+  "final_lod_manifest_git_blob": "fdfec437fd73181994f1663c3ddf924b7e6bc0eb",
+  "final_lod_manifest_sha256": "2cd522fcab5a298e7524fc67a97ffab13ff7a9f42bd4c29a6b7236b6a221cdd3",
+  "feedback_manifest_git_blob": "7d82fc1588652a6577d720de9a6670365632ec8a",
+  "feedback_manifest_sha256": "7e581aaa8aa102cdc1c1a7e270c5b6d54b689043bc7daa2c97b23b72f98cb59b",
+  "product_source_files": [
+    {
+      "path": "scripts/games/kart_production_vehicle.gd",
+      "bytes": 36014,
+      "sha256": "ea6d24d8875c354facdebb8898c836834a43cc79b882ca2edb9c618faa49d4d7",
+      "git_blob_sha": "87e20491f33834d831304ed25439cead37355f47"
+    },
+    {
+      "path": "scripts/games/kart_meshy_feedback.gd",
+      "bytes": 26063,
+      "sha256": "14d30e71b979fd8e8e1673b96e4896e40ae8ac3df335190cac5e6e914aa5922f",
+      "git_blob_sha": "5dbcaa4bff04ec7a82d18ff5fa2c110506cd3f47"
+    },
+    {
+      "path": "scripts/games/kart_meshy_feedback.gd.uid",
+      "bytes": 19,
+      "sha256": "2ad959168f6bf48038f273492033bf0678c0d94ef58e6bce136f041130d6d164",
+      "git_blob_sha": "246f8791204d92fb73decfde91a86c4d415d0d24"
+    },
+    {
+      "path": "tools/art/build_meshy_feedback.gd",
+      "bytes": 7624,
+      "sha256": "c60ad92f6679ef4819a3e9c04f8b069d49aa553abbbfa2aa75eec1287e3c53e5",
+      "git_blob_sha": "440dba3809e93806d3b90e23342db9ebf42d4a19"
+    },
+    {
+      "path": "tools/art/build_meshy_feedback.gd.uid",
+      "bytes": 19,
+      "sha256": "433f56c07c802a61f5f5ad6deb652e3aad8687510aa4ee027f34d2366c82af12",
+      "git_blob_sha": "639de78060d3268433d14370c037b3a50d69de06"
+    },
+    {
+      "path": "scripts/tests/kart_meshy_assets_regression.gd",
+      "bytes": 38453,
+      "sha256": "e2677756981fb33293c45cd16f6450ff2c57133eee2fd2ff129a238dda6fe252",
+      "git_blob_sha": "8a9320abc38a843299042577917bdfde393f11ac"
+    },
+    {
+      "path": "scripts/tests/kart_production_vehicle_regression.gd",
+      "bytes": 20146,
+      "sha256": "07f2565fd1dd9d12524c526d04bb66a7250f37af81492b97e67ca3d9a465bf4a",
+      "git_blob_sha": "c59546d28b9162b194f65d57fa7c42a1bd37a9cc"
+    },
+    {
+      "path": "scripts/tests/kart_fleet_regression.gd",
+      "bytes": 11223,
+      "sha256": "72baca69cb43248309ebb6321682e81e2dfd172bb148e9a230707a3b0cc3032b",
+      "git_blob_sha": "bfe0da13d3af146f3e0c98f65b870e90f8e4e6a7"
+    },
+    {
+      "path": ".github/workflows/lumo-meshy-runtime-qa.yml",
+      "bytes": 9488,
+      "sha256": "e25a256cf84ccb4794f7079686ffc5653ea77702c3440260f66c4f6197bda884",
+      "git_blob_sha": "321ba2244c503541a01a4a380e3ee9546f47ee3b"
+    }
+  ],
+  "prepared_resources": {
+    "families": 14,
+    "lods_per_family": 3,
+    "count": 42,
+    "bytes": 496453,
+    "mounted_components": 171
+  },
+  "result": {
+    "full_meshy_regression": {
+      "checks": 3004,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "meshy-final42-regression-green.log"
+    },
+    "geometry_contract": "Every original brake/neon component is mounted on actual exterior skin at all three LODs; independent triangle interior/edge/vertex samples, 1.5–2.5 mm gap, nondegenerate outward winding, wheel-envelope exclusion, shared footprint and controlled depth change.",
+    "fallback_cases": 11,
+    "cold_builds": {
+      "fresh_processes": 14,
+      "failures": 0,
+      "minimum_usec": 90066,
+      "maximum_usec": 180663,
+      "scope": "One fresh Godot process for each design; cold imported resource and helper caches, followed by a warm second kart in the same process. OS disk cache is not flushed."
+    },
+    "feedback_loader": {
+      "minimum_cold_usec": 2709,
+      "maximum_cold_usec": 5935,
+      "maximum_warm_usec": 100
+    },
+    "shell_geometry": "All fourteen families strictly decrease actual imported shell vertices and triangles from original to LOD1 to LOD2; zero hidden automatic LODs. Fixed manual caps 14000/12500.",
+    "material_ownership": "Geometry shared between two karts; brake materials isolated, release 0.35 and held 2.6 simultaneously; original atlas/paint continuity preserved.",
+    "successful_resource_import": {
+      "exit_code": 0,
+      "source_files_before": 283,
+      "source_files_after": 283,
+      "changed": [],
+      "added": [],
+      "removed": [],
+      "godot_errors_or_uid_conflicts": []
+    }
+  },
+  "corrected_regression": {
+    "red_test_blob": "6903806d0d8f8925391bcd41615eb16f615f83ac",
+    "green_test_blob": "8a9320abc38a843299042577917bdfde393f11ac",
+    "red_failures": 3,
+    "reason": "The first new assertion assumed two RearBrakeLens components for every design. Independent raw GLB connectivity proves Nala has four rear lens components and two neon components. The exact per-design count table now retains all four Nala lenses at every LOD.",
+    "original_component_proof": "original-light-components.json",
+    "red_log": "meshy-final42-regression-red.log"
+  },
+  "final_manifest_followup": {
+    "change": "Only the LOD JSON manifest changed after successful full validation, to record the corrected independent normal-angle validator provenance; all 28 GLBs, 42 prepared resources and three generator/fit code files are byte-identical.",
+    "exact_file_hash_check": "final-source-hash-verification.json",
+    "additional_import_exit_code": -9,
+    "additional_import_status": "SIGKILL before import scan; not counted as passed; no source mutations observed and no repeated full import attempted.",
+    "log": "post-manifest-import-killed.log",
+    "next_gate": "Fresh complete import/runtime/rendered review on the final CI commit."
+  },
+  "limits": [
+    "Full game Production/Fleet/Vehicle and exported Android PCK gates remain for final CI; the local fixture covers genuine production meshes, mounted geometry, shared materials, fallback cases and garage assets.",
+    "The 14 cold measurements are Linux headless resource-cache measurements. No Android frame-rate or GPU-rendered visual acceptance is claimed.",
+    "Long authored neon rails are deliberately fitted as compact accents up to 0.36 m long; all original components remain represented."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "game.build-environment/v1",
+  "observed_at": "2026-11-30T08:15:41.545896+00:00",
+  "environment": "local-or-other-runner",
+  "system": "Linux",
+  "machine": "x86_64",
+  "cpu_count": 9,
+  "disk": {
+    "total_bytes": 20957446144,
+    "used_bytes": 16415150080,
+    "free_bytes": 3451777024
+  },
+  "memory": {
+    "host_total_bytes": 10451427328,
+    "host_available_bytes": 4679774208,
+    "cgroup_limit_bytes": null,
+    "cgroup_current_bytes": null,
+    "effective_available_bytes": 4679774208
+  },
+  "tools": {
+    "git": "/usr/local/bin/git",
+    "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "java": "/usr/bin/java",
+    "flutter": null,
+    "sdkmanager": null,
+    "apksigner": null,
+    "claude": null,
+    "render": null
+  },
+  "reservation": {
+    "disk_free_bytes": 8589934592,
+    "memory_available_bytes": 4294967296,
+    "meaning": "Conservative requested workspace budget, not a measured minimum or a guarantee that the complete build fits. APK toolchain capacity is checked by the existing LUMO host builder."
+  },
+  "blockers": [
+    {
+      "category": "resource",
+      "code": "disk_free_bytes_below_reserved_budget",
+      "observed_bytes": 3451777024,
+      "required_bytes": 8589934592
+    }
+  ],
+  "resource_preflight_passed": false,
+  "cloud_budget_verified": false,
+  "cost_scope": "This read-only probe cannot inspect subscriptions, remaining provider quotas or spending limits. No remote build is scheduled.",
+  "release_accepted": false
+}

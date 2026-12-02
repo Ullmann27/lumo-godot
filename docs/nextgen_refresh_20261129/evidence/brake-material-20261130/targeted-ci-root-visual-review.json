@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "reviewer": "root",
+  "reviewed_at_utc": "2026-11-30T06:04:52Z",
+  "status": "TARGETED_NALA_VISUAL_REVIEW_PASSED_READY_FOR_FULL_FLEET",
+  "pipeline_id": 3130720450,
+  "job_id": 18475959723,
+  "harness_commit": "3159f32b18d34bdcd0d54a2b79d20b8130005993",
+  "product_base_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+  "production_overlay_git_blob": "6b145e63507ac6b44cc6e070eacc4bbe1a3218c3",
+  "production_overlay_sha256": "4c11b020c41e7e9408f9af4f475f2420202e3ec6b977a11946e4ca4e00b1279b",
+  "evidence": "EXTRACTED-PROOF.json; original 1280x960 PNG bytes, no reencoding",
+  "viewed_images": [
+    {
+      "file": "nala_comet_lod0_rear_three_quarter_brake_off.png",
+      "sha256": "fa5bc3de72c2794426b83dce2843c8dd68987c0fe6384d5513df85b154b4b5f8"
+    },
+    {
+      "file": "nala_comet_lod0_rear_three_quarter_brake_on.png",
+      "sha256": "e18232e7edcf67709b3c0fd6ce96590c487cd4707fbdc4fd684a74604bb1e77b"
+    },
+    {
+      "file": "nala_comet_lod1_rear_three_quarter_brake_off.png",
+      "sha256": "e13e5ba1fd85eb48e7303295ab33ca2e51dbbad11372caac0822702f2c2653e2"
+    },
+    {
+      "file": "nala_comet_lod1_rear_three_quarter_brake_on.png",
+      "sha256": "2f1670f63d7534e699c0ac6aaafdd0c475950502b438c823ef9fc63257a8143d"
+    },
+    {
+      "file": "nala_comet_lod2_rear_three_quarter_brake_off.png",
+      "sha256": "76264c97374a8d797cfdd8a44e6fb53f4c9b4855b945f658001837772d01ede6"
+    },
+    {
+      "file": "nala_comet_lod2_rear_three_quarter_brake_on.png",
+      "sha256": "4667f29f82ea71dcf303087793e57ce3cbd0745bdb72db66761de52f49fce01e"
+    }
+  ],
+  "observations": [
+    "All six original candidate rear PNGs actually inspected.",
+    "Thin rear brake feedback strips remain red and become visibly brighter when activated at LOD0, LOD1 and LOD2.",
+    "No white washout in the corrected feedback strips.",
+    "Vehicle pose and visible geometry remain consistent within each off/on pair.",
+    "Existing round painted tail lamps remain unchanged."
+  ],
+  "limits": [
+    "Review covers the six targeted Nala rear images only.",
+    "Side attachment review and full-fleet rendering still pending.",
+    "No device or FPS acceptance.",
+    "APK2106 does not include this candidate;2107 has not yet been built."
+  ],
+  "full_fleet_acceptance": false,
+  "apk_includes_material_fix": false
+}

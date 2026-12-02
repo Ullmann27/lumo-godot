@@ -1,0 +1,236 @@
+{
+  "status": "PARTIAL_VALIDATION_NOT_RELEASE",
+  "product_runtime_checkpoint": "45f9d4c81e0ccf8a973050c53dac14437af3f36f",
+  "product_runtime_tree": "ff0e654f6bd957a8180acc8d62969deda8180678",
+  "engine_version": "4.6.3.stable.official.7d41c59c4",
+  "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "full_20_course_runs_completed": 2,
+  "course_contract_initial_invocation": {
+    "classification": "LOCAL_HARNESS_INVOCATION",
+    "cause": "Default PASS marker did not match existing REFERENCE_COURSE_CONTRACT success marker. Actual test reported1087checks/0failures. Corrected invocation passed without product change."
+  },
+  "full_opponent_driving": {
+    "status": "INCOMPLETE",
+    "process_exit_signal": 9,
+    "engine_error_seen": false,
+    "cause": "Unconfirmed. Execution environment disconnected shortly afterwards; no resource-cause attribution is claimed."
+  },
+  "rendered_checks": {
+    "status": "BLOCKED",
+    "cause": "Xvfb local display socket bind rejected with EPERM; sandbox escalation automatically rejected by policy sandbox_approval=false."
+  },
+  "provider_acceptance": "NOT_COMPLETED",
+  "device_performance": "NOT_MEASURED",
+  "logs": [
+    {
+      "log": "build_campaign_map_regression.log",
+      "sha256": "ae47eafff7f1c0677bff1b91aede8468d2e166119da68df8d180bb42fff4242e",
+      "bytes": 1147,
+      "success_markers": [
+        "[CampaignMap] PASS checks=54"
+      ]
+    },
+    {
+      "log": "build_defense_regression.log",
+      "sha256": "f5a7f42df129c5e6cc6b638cf7590b3643c24c7ee57dc7c667e021b1e373edcc",
+      "bytes": 519,
+      "success_markers": [
+        "[BuildDefense] PASS checks=162"
+      ]
+    },
+    {
+      "log": "build_sandbox_tools_regression.log",
+      "sha256": "48c2c6d83ca88869d37edc7c7d5d45188575246523841aee3b1bdc45de1aa72b",
+      "bytes": 568,
+      "success_markers": [
+        "[BauweltSandboxTools] PASS larger world, atomic fill/copy/mirror, undo and save"
+      ]
+    },
+    {
+      "log": "combined-import.log",
+      "sha256": "56faac95ffb8b458d01b21d3ba6d5770d326b895df54e84390fb884f2bca7203",
+      "bytes": 790729,
+      "success_markers": []
+    },
+    {
+      "log": "completeness_2094_regression.log",
+      "sha256": "a5699b3ffc0b63e971d913b33f526def8377731cfa20be598ea92e98d58b9df9",
+      "bytes": 546,
+      "success_markers": [
+        "[Completeness2094] PASS 29 route, actor, and asset checks"
+      ]
+    },
+    {
+      "log": "fresh-import-after-recovery.log",
+      "sha256": "e354a53c2649a92fcf239a70087d89a8c9074f109438222c39300b6f4d542b5e",
+      "bytes": 794569,
+      "success_markers": []
+    },
+    {
+      "log": "kart_catalog_dune_geometry.log",
+      "sha256": "f85ddbdde3e8779576666e6d9ac8943cda42514d0e2f6e410f3780089c702051",
+      "bytes": 819,
+      "success_markers": []
+    },
+    {
+      "log": "kart_catalog_review_plan_regression.log",
+      "sha256": "0b6815f7f301a02c6a7aa77cf4e268a1c4f215b21262ad349b62151cbffec1ba",
+      "bytes": 857,
+      "success_markers": []
+    },
+    {
+      "log": "kart_courses_driving_final.log",
+      "sha256": "ae60963c8a5869c65a33006a0179f546ff796705e53da1e863209e6743a73516",
+      "bytes": 7420,
+      "success_markers": [
+        "[KartCourseDriving] PASS: 20 selected courses completed through physical steering"
+      ]
+    },
+    {
+      "log": "kart_courses_driving_regression.log",
+      "sha256": "d790fdf83f08eb24de829ab28624381314e11dc16d65a5364fcd90d9461c0a6b",
+      "bytes": 7420,
+      "success_markers": [
+        "[KartCourseDriving] PASS: 20 selected courses completed through physical steering"
+      ]
+    },
+    {
+      "log": "kart_motor_loop_bounds.log",
+      "sha256": "205441457c50612aeadf2ec2e69333633f03606b8fa3a16a4ab2c739a6f4e0db",
+      "bytes": 704,
+      "success_markers": [
+        "[KartMotorLoopBounds] PASS loops=80 valid_loops=80 pitch_runs=240 completed_pitch_runs=240 blocks=16096 frames=65929216 sampled_frames=1046240 observed_wraps=720 checks=82184 failures=0 elapsed_ms=684 mix_rate=44100"
+      ]
+    },
+    {
+      "log": "kart_music_refresh_regression.log",
+      "sha256": "c9f6fb496cedc89d8304b42f6f3217c45fffe8564febc900d98f9833afbdd6d8",
+      "bytes": 2298,
+      "success_markers": [
+        "[KartMusicRefresh] PASS checks=276 courses=20 parcours=3 failures=0"
+      ]
+    },
+    {
+      "log": "kart_record_revision_regression.log",
+      "sha256": "2b91fa54cdec22a1c39bcfacc5e32c5911a4dd01c816c8725ba5179c6f5d193e",
+      "bytes": 526,
+      "success_markers": [
+        "[KartRecordRevisions] PASS 324 checks"
+      ]
+    },
+    {
+      "log": "kart_reference_course_contract.corrected-invocation.log",
+      "sha256": "1e604c332bd15a13e82747219a089134df034ab81f9688bc525a11da5faf8646",
+      "bytes": 3921,
+      "success_markers": [
+        "REFERENCE_COURSE_CONTRACT checks=1087 failures=0"
+      ]
+    },
+    {
+      "log": "kart_reference_loop_support_clearance_regression.log",
+      "sha256": "babee262fae8420e498b64a5527c972f604d878b6e158dc27050191bfe5bb9c9",
+      "bytes": 4139,
+      "success_markers": []
+    },
+    {
+      "log": "kart_reference_rival_regression.log",
+      "sha256": "f491a8ab781515ba6e995e23c785c23ebd2d767be3a9ed99dd36efa51c71c5b8",
+      "bytes": 534,
+      "success_markers": [
+        "[ReferenceRivals] PASS checks=172 failures=[]"
+      ]
+    },
+    {
+      "log": "kart_rival_ai_runner.log",
+      "sha256": "a2ff6746c452e6db78069674b94322e85fa68d542c0589189917f31ff9259973",
+      "bytes": 742,
+      "success_markers": []
+    },
+    {
+      "log": "kart_sample_motor_regression.log",
+      "sha256": "437be5994f3c6fd5da46f8bcf56c22564a615379b628bc70cd4da59143cc6592",
+      "bytes": 1106,
+      "success_markers": [
+        "[KartSampleMotor] PASS checks=302 failures=0 engine=4.6.3-stable (official)"
+      ]
+    },
+    {
+      "log": "kart_speed_measurement_regression.log",
+      "sha256": "0f6fdabd2c172c080b7872ab15c37b638c7bf5be67e505c9952fe0c79fd678bc",
+      "bytes": 561,
+      "success_markers": [
+        "[KartSpeedMeasurement] PASS"
+      ]
+    },
+    {
+      "log": "kart_workshop_motor_voices.log",
+      "sha256": "7a24b1c5972bf1f6575036290ccb627fd1b783bf60406ba73ddc956faab9c4ee",
+      "bytes": 618,
+      "success_markers": [
+        "[WorkshopMotorVoices] PASS"
+      ]
+    },
+    {
+      "log": "learning_world_regression.log",
+      "sha256": "bb00a4d3f25b195734212d2325531fb8d6b8c511ca66426f8ff9c835f9b61500",
+      "bytes": 10618,
+      "success_markers": [
+        "[LearningWorld] PASS checks=5351"
+      ]
+    },
+    {
+      "log": "lumo_world_open_world_integration_regression.log",
+      "sha256": "7e33b95d3b53e54f5af0b94162cb103da1034d558391af486efb071d8e177f9e",
+      "bytes": 838,
+      "success_markers": [
+        "[LumoOpenWorldIntegration] PASS 183 checks"
+      ]
+    },
+    {
+      "log": "lumo_world_regression.log",
+      "sha256": "703bcb2270fdfd2e92a76e7a7e97c72325491996bdcdcccd0e1b07dcdd188285",
+      "bytes": 516,
+      "success_markers": [
+        "[LumoWorld] PASS 207 checks"
+      ]
+    },
+    {
+      "log": "lumo_world_sonnenhafen_save_regression.log",
+      "sha256": "93fcda8d41f75d1f8e7fc412f8166d52cba489f1634da08d6d72e8cfc9f90780",
+      "bytes": 1352,
+      "success_markers": [
+        "[SonnenhafenSaves] PASS 92 checks"
+      ]
+    },
+    {
+      "log": "lumo_world_sternenstadt_regression.log",
+      "sha256": "8780098fabb56b2cce60a6171d5b9e69fdffc228b15225b2f6dff89fcc4f1785",
+      "bytes": 902,
+      "success_markers": [
+        "[SternenstadtRegression] PASS 55 checks, 0 failures"
+      ]
+    },
+    {
+      "log": "lumo_world_waldheim_regression.log",
+      "sha256": "c24324f76d326ccbdb2e1a3d5c66f6c830b0617ef25e6f7a6d45ac327cd00dce",
+      "bytes": 949,
+      "success_markers": [
+        "[WaldheimRegression] PASS 223 checks, 0 errors"
+      ]
+    },
+    {
+      "log": "reference-speed.log",
+      "sha256": "9c77e14cbd0c71ca646a07aad57a5902e862f28b1fd39b813a82c13586b1c184",
+      "bytes": 543,
+      "success_markers": [
+        "[ReferenceSpeedMeasurement] PASS checks=47 failures=[]"
+      ]
+    },
+    {
+      "log": "source-parity.log",
+      "sha256": "b61339aac0845a30d98ff81ccfccba80127df673c055052689686fe692121583",
+      "bytes": 3557,
+      "success_markers": []
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "game.cloud-adapter-validation/v1",
+  "observed_at": "2026-11-30T08:55:39.043084+00:00",
+  "base_commit": "523701038b230d5a128f863ec15917f5a9e33580",
+  "unit_tests": 24,
+  "status": "contract_tests_passed",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/cloud",
+        "-p",
+        "test_candidate.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/cloud/lumo_candidate.py",
+        "tools/cloud/install_tools.py",
+        "ci/dual_native/aggregate.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "log": {
+    "path": "memory-regression-tests.log",
+    "sha256": "a7b66d68d8fb9a5b016c0903d395a54e5b7a7a7339a1a9fa3a4e0288d76902db",
+    "bytes": 3937
+  },
+  "files": {
+    "tools/cloud/lumo_candidate.py": "8192623fe13f7902ca3f56070312fc02c8b5ce5e92afd96c16c78bc1bcb16dd2",
+    "tools/cloud/test_candidate.py": "f3b5079438740c8592a76b4bf4254a8568c8d9a26b7edaa253f41adec0dbb67e",
+    "ci/cloud/README.md": "a0d3d905835e24594f270f863f38072615fa6f339870389f9bbd7cc5227722e3",
+    "ci/cloud/relocated-memory-observation.json": "c2b5548ac8d26c9da62ac619b3075ac8dc14656b1bd0b63aff4cb4b9375b63ab"
+  },
+  "resource_scope": "Process reserve plus additional RAM-backed file growth, counted once per actual device; no minimum-footprint claim.",
+  "godot_executed": false,
+  "apk_built": false,
+  "cloud_compute_started": false,
+  "release_accepted": false
+}

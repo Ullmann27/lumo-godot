@@ -1,0 +1,4354 @@
+{
+  "schema_version": 1,
+  "status": "complete_with_findings",
+  "product_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+  "scope": "14 close-range Meshy vehicle GLBs only; garage props excluded",
+  "manifest": {
+    "path": "assets/kart/production/meshy/manifest.json",
+    "sha256": "763df5822780b995ceff8b87d927341374141fb3aa8b3a3d6dda4add49c25f31",
+    "bytes": 3493,
+    "git_blob_oid": "b336e35a861228dc73297dcb0ac98c1ae31460fd"
+  },
+  "expected_vehicle_count": 14,
+  "expected_vehicle_bytes": 55479512,
+  "completed_vehicle_count": 14,
+  "models": [
+    {
+      "id": "blitz",
+      "path": "assets/kart/production/meshy/blitz.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "1c3cf662a7f6e151315f94d810918386271abaee",
+      "git_blob_matches": true,
+      "actual_bytes": 3771340,
+      "actual_sha256": "90bb0b38c788c32b5ec7169df12a08d898eb09c09dd8a0cb5bfe7165a025860f",
+      "manifest_expected_bytes": 3771340,
+      "manifest_expected_sha256": "90bb0b38c788c32b5ec7169df12a08d898eb09c09dd8a0cb5bfe7165a025860f",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1500,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 3769812,
+          "data_offset": 1528
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 18961,
+        "vertices_summed_per_primitive": 15894,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 18961,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 56883,
+              "triangle_count": 18961,
+              "vertex_count": 15894,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 15894,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.4748539924621582,
+                    -0.1462399959564209,
+                    -0.22387699782848358
+                  ],
+                  "actual_max": [
+                    0.47729501128196716,
+                    0.14526399970054626,
+                    0.22387699782848358
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 15894,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    2.099999983329326e-05,
+                    4.8999998398358e-05
+                  ],
+                  "actual_max": [
+                    0.9980019927024841,
+                    0.9999920129776001
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 15894,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.9999462962150574,
+                    -1.0,
+                    -0.9999418258666992
+                  ],
+                  "actual_max": [
+                    1.0,
+                    1.0,
+                    0.9999993443489075
+                  ],
+                  "xyz_length_min": 0.0,
+                  "xyz_length_max": 1.0000000411579657,
+                  "zero_vector_count": 6,
+                  "nonunit_vector_count_tolerance_0_001": 6,
+                  "referenced_zero_vector_count": 6,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 6,
+                  "zero_vertex_index_examples_first_16": [
+                    1459,
+                    1460,
+                    1461,
+                    13321,
+                    13322,
+                    13323
+                  ],
+                  "referenced_zero_vertex_index_examples_first_16": [
+                    1459,
+                    1460,
+                    1461,
+                    13321,
+                    13322,
+                    13323
+                  ]
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 56883,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  15893
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 18961
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "64b5409c0d68f25ce2ceb7f53bc7bb607fd3a6c5fee8dc044fe8f9008d059820",
+              "image_bytes": 3033672,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 3033672,
+          "sha256": "64b5409c0d68f25ce2ceb7f53bc7bb607fd3a6c5fee8dc044fe8f9008d059820",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "finding"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": [
+        {
+          "code": "referenced_zero_normals",
+          "referenced_vertex_count": 6,
+          "scope": "Authored source NORMAL buffer; visible rendering consequence not measured"
+        }
+      ]
+    },
+    {
+      "id": "boru_rally",
+      "path": "assets/kart/production/meshy/boru_rally.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "f76de1f3a5041f9249d3181920c0fcccb2586d20",
+      "git_blob_matches": true,
+      "actual_bytes": 4128408,
+      "actual_sha256": "f5bffd23d3a95dbe002fccca5c1f0a591f2efb28d0957e48201661273a0bb107",
+      "manifest_expected_bytes": 4128408,
+      "manifest_expected_sha256": "f5bffd23d3a95dbe002fccca5c1f0a591f2efb28d0957e48201661273a0bb107",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1512,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 4126868,
+          "data_offset": 1540
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 18964,
+        "vertices_summed_per_primitive": 17216,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 18964,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 56892,
+              "triangle_count": 18964,
+              "vertex_count": 17216,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 17216,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.47680699825286865,
+                    -0.1940920054912567,
+                    -0.2604979872703552
+                  ],
+                  "actual_max": [
+                    0.4782710075378418,
+                    0.1940920054912567,
+                    0.2604979872703552
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 17216,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    6.000000212225132e-06,
+                    0.0005540000274777412
+                  ],
+                  "actual_max": [
+                    0.9999899864196777,
+                    0.999987006187439
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 17216,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.9999956488609314,
+                    -0.9999964237213135,
+                    -0.9999892711639404
+                  ],
+                  "actual_max": [
+                    0.9999980330467224,
+                    1.0,
+                    1.0
+                  ],
+                  "xyz_length_min": 0.0,
+                  "xyz_length_max": 1.0000000462866019,
+                  "zero_vector_count": 9,
+                  "nonunit_vector_count_tolerance_0_001": 9,
+                  "referenced_zero_vector_count": 9,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 9,
+                  "zero_vertex_index_examples_first_16": [
+                    3395,
+                    3396,
+                    3397,
+                    8704,
+                    8705,
+                    8706,
+                    13318,
+                    13319,
+                    13320
+                  ],
+                  "referenced_zero_vertex_index_examples_first_16": [
+                    3395,
+                    3396,
+                    3397,
+                    8704,
+                    8705,
+                    8706,
+                    13318,
+                    13319,
+                    13320
+                  ]
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 56892,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  17215
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 18964
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "62778c28a7208c01781b97d7cf013d40b597f2db2dab880267a652b702eee1fc",
+              "image_bytes": 3348388,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 3348388,
+          "sha256": "62778c28a7208c01781b97d7cf013d40b597f2db2dab880267a652b702eee1fc",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "finding"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": [
+        {
+          "code": "referenced_zero_normals",
+          "referenced_vertex_count": 9,
+          "scope": "Authored source NORMAL buffer; visible rendering consequence not measured"
+        }
+      ]
+    },
+    {
+      "id": "comet",
+      "path": "assets/kart/production/meshy/comet.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "f82dc389b0d3f6498e0b5331b8e26c45c4b1fc60",
+      "git_blob_matches": true,
+      "actual_bytes": 4038768,
+      "actual_sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+      "manifest_expected_bytes": 4038768,
+      "manifest_expected_sha256": "8feb17e921ee2c64a1cfafdb2fff305701d24256ffdc054726d7d743f0669381",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1472,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 4037268,
+          "data_offset": 1500
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 19053,
+        "vertices_summed_per_primitive": 15858,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 19053,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 57159,
+              "triangle_count": 19053,
+              "vertex_count": 15858,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 15858,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.47729501128196716,
+                    -0.11010699719190598,
+                    -0.22241200506687164
+                  ],
+                  "actual_max": [
+                    0.4753420054912567,
+                    0.1110839992761612,
+                    0.22241200506687164
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 15858,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    3.000000106112566e-06,
+                    0.0019940000493079424
+                  ],
+                  "actual_max": [
+                    0.9999070167541504,
+                    0.9999930262565613
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 15858,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -1.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "actual_max": [
+                    1.0,
+                    0.9999978542327881,
+                    1.0
+                  ],
+                  "xyz_length_min": 0.0,
+                  "xyz_length_max": 1.0000000441522205,
+                  "zero_vector_count": 3,
+                  "nonunit_vector_count_tolerance_0_001": 3,
+                  "referenced_zero_vector_count": 3,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 3,
+                  "zero_vertex_index_examples_first_16": [
+                    10853,
+                    10854,
+                    10855
+                  ],
+                  "referenced_zero_vertex_index_examples_first_16": [
+                    10853,
+                    10854,
+                    10855
+                  ]
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 57159,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  15857
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 19053
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "a935390c5197e92790198f00fe3e18633c20e921ee83476a4643310ed237e06b",
+              "image_bytes": 3301176,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 3301176,
+          "sha256": "a935390c5197e92790198f00fe3e18633c20e921ee83476a4643310ed237e06b",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "finding"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": [
+        {
+          "code": "referenced_zero_normals",
+          "referenced_vertex_count": 3,
+          "scope": "Authored source NORMAL buffer; visible rendering consequence not measured"
+        }
+      ]
+    },
+    {
+      "id": "gecko_velo",
+      "path": "assets/kart/production/meshy/gecko_velo.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "f79e9008bd8d06d925cc4be4e04292852df3e120",
+      "git_blob_matches": true,
+      "actual_bytes": 4162172,
+      "actual_sha256": "a939ce258d2a4774f1337c5050df291e616abce5eae4521b363e8bde028fbc13",
+      "manifest_expected_bytes": 4162172,
+      "manifest_expected_sha256": "a939ce258d2a4774f1337c5050df291e616abce5eae4521b363e8bde028fbc13",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1456,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 4160688,
+          "data_offset": 1484
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 19129,
+        "vertices_summed_per_primitive": 15408,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 19129,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 57387,
+              "triangle_count": 19129,
+              "vertex_count": 15408,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 15408,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.47582998871803284,
+                    -0.1389160007238388,
+                    -0.23120099306106567
+                  ],
+                  "actual_max": [
+                    0.4782710075378418,
+                    0.13940399885177612,
+                    0.23120099306106567
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 15408,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    2.700000004551839e-05,
+                    9.999999747378752e-06
+                  ],
+                  "actual_max": [
+                    0.9970070123672485,
+                    0.9999769926071167
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 15408,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -1.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "actual_max": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "xyz_length_min": 0.0,
+                  "xyz_length_max": 1.0000000405506357,
+                  "zero_vector_count": 3,
+                  "nonunit_vector_count_tolerance_0_001": 3,
+                  "referenced_zero_vector_count": 3,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 3,
+                  "zero_vertex_index_examples_first_16": [
+                    6133,
+                    6134,
+                    6135
+                  ],
+                  "referenced_zero_vertex_index_examples_first_16": [
+                    6133,
+                    6134,
+                    6135
+                  ]
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 57387,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  15407
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 19129
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "cee9827c50d440c7a8c3f06c058a88882a3c8c8aa1ddf28d909c6d7fa09c9b2c",
+              "image_bytes": 3438084,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 3438084,
+          "sha256": "cee9827c50d440c7a8c3f06c058a88882a3c8c8aa1ddf28d909c6d7fa09c9b2c",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "finding"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": [
+        {
+          "code": "referenced_zero_normals",
+          "referenced_vertex_count": 3,
+          "scope": "Authored source NORMAL buffer; visible rendering consequence not measured"
+        }
+      ]
+    },
+    {
+      "id": "glider",
+      "path": "assets/kart/production/meshy/glider.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "047fc3bee255496d61ced5824b3d798d384b267e",
+      "git_blob_matches": true,
+      "actual_bytes": 3220640,
+      "actual_sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+      "manifest_expected_bytes": 3220640,
+      "manifest_expected_sha256": "7bfd4d5358f84d9648dd920c3ff30bbdb2655814f91b67ce9f70fe5aff888000",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1456,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 3219156,
+          "data_offset": 1484
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 18624,
+        "vertices_summed_per_primitive": 13973,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 18624,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 55872,
+              "triangle_count": 18624,
+              "vertex_count": 13973,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 13973,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.4748539924621582,
+                    -0.11840800195932388,
+                    -0.20190399885177612
+                  ],
+                  "actual_max": [
+                    0.47729501128196716,
+                    0.11743199825286865,
+                    0.2048339992761612
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 13973,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    1.9999999949504854e-06,
+                    0.004021999891847372
+                  ],
+                  "actual_max": [
+                    0.9999939799308777,
+                    0.9999529719352722
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 13973,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -1.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "actual_max": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "xyz_length_min": 0.9999999570225127,
+                  "xyz_length_max": 1.0000000407059821,
+                  "zero_vector_count": 0,
+                  "nonunit_vector_count_tolerance_0_001": 0,
+                  "referenced_zero_vector_count": 0,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 0,
+                  "zero_vertex_index_examples_first_16": [],
+                  "referenced_zero_vertex_index_examples_first_16": []
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 55872,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  13972
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 18624
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "dc72adb4d36897ea3cd8df4eaddeaeaceb401b3b76caf2ccde3c0cbcc4957df1",
+              "image_bytes": 2548532,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 2548532,
+          "sha256": "dc72adb4d36897ea3cd8df4eaddeaeaceb401b3b76caf2ccde3c0cbcc4957df1",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "pass"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": []
+    },
+    {
+      "id": "iva_aurora",
+      "path": "assets/kart/production/meshy/iva_aurora.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "02c2b24e2a0d593c504f4cc5ffe14cbd447b8cba",
+      "git_blob_matches": true,
+      "actual_bytes": 4446488,
+      "actual_sha256": "adf80a9760556277ce334ebe7e210926fef0cc9576eba6a8ba3b54a21c57451c",
+      "manifest_expected_bytes": 4446488,
+      "manifest_expected_sha256": "adf80a9760556277ce334ebe7e210926fef0cc9576eba6a8ba3b54a21c57451c",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1456,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 4445004,
+          "data_offset": 1484
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 19015,
+        "vertices_summed_per_primitive": 16015,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 19015,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 57045,
+              "triangle_count": 19015,
+              "vertex_count": 16015,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 16015,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.4782710075378418,
+                    -0.12182600051164627,
+                    -0.19848600029945374
+                  ],
+                  "actual_max": [
+                    0.4748539924621582,
+                    0.12231399863958359,
+                    0.19897499680519104
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 16015,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    9.999999974752427e-07,
+                    3.7000001611886546e-05
+                  ],
+                  "actual_max": [
+                    0.9989809989929199,
+                    0.9999949932098389
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 16015,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -1.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "actual_max": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "xyz_length_min": 0.0,
+                  "xyz_length_max": 1.0000000421797437,
+                  "zero_vector_count": 18,
+                  "nonunit_vector_count_tolerance_0_001": 18,
+                  "referenced_zero_vector_count": 18,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 18,
+                  "zero_vertex_index_examples_first_16": [
+                    3322,
+                    3323,
+                    3324,
+                    10354,
+                    10355,
+                    10356,
+                    13494,
+                    13495,
+                    13496,
+                    13987,
+                    13988,
+                    13989,
+                    13994,
+                    13995,
+                    13996,
+                    14700
+                  ],
+                  "referenced_zero_vertex_index_examples_first_16": [
+                    3322,
+                    3323,
+                    3324,
+                    10354,
+                    10355,
+                    10356,
+                    13494,
+                    13495,
+                    13496,
+                    13987,
+                    13988,
+                    13989,
+                    13994,
+                    13995,
+                    13996,
+                    14700
+                  ]
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 57045,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  16014
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 19015
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "2db0bee7705aaeb16b0443b85333fce14e37f9cc029e3175d5b5659cd0c95b7a",
+              "image_bytes": 3704344,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 3704344,
+          "sha256": "2db0bee7705aaeb16b0443b85333fce14e37f9cc029e3175d5b5659cd0c95b7a",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "finding"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": [
+        {
+          "code": "referenced_zero_normals",
+          "referenced_vertex_count": 18,
+          "scope": "Authored source NORMAL buffer; visible rendering consequence not measured"
+        }
+      ]
+    },
+    {
+      "id": "koloss",
+      "path": "assets/kart/production/meshy/koloss.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "25d287cdeffd06e5c417a744c02b4b12de0313ca",
+      "git_blob_matches": true,
+      "actual_bytes": 4659856,
+      "actual_sha256": "9f2a475faed1f2dbac01254508ae5f6ed6c9c373828341caa72cc79cefbdae1a",
+      "manifest_expected_bytes": 4659856,
+      "manifest_expected_sha256": "9f2a475faed1f2dbac01254508ae5f6ed6c9c373828341caa72cc79cefbdae1a",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1468,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 4658360,
+          "data_offset": 1496
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 18899,
+        "vertices_summed_per_primitive": 15508,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 18899,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 56697,
+              "triangle_count": 18899,
+              "vertex_count": 15508,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 15508,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.4777829945087433,
+                    -0.14086900651454926,
+                    -0.2780759930610657
+                  ],
+                  "actual_max": [
+                    0.4743649959564209,
+                    0.14038099348545074,
+                    0.2780759930610657
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 15508,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    4.999999873689376e-06,
+                    0.0004970000009052455
+                  ],
+                  "actual_max": [
+                    0.9999970197677612,
+                    0.9999330043792725
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 15508,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -1.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "actual_max": [
+                    1.0,
+                    0.9999997615814209,
+                    1.0
+                  ],
+                  "xyz_length_min": 0.9999999593570016,
+                  "xyz_length_max": 1.0000000419099662,
+                  "zero_vector_count": 0,
+                  "nonunit_vector_count_tolerance_0_001": 0,
+                  "referenced_zero_vector_count": 0,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 0,
+                  "zero_vertex_index_examples_first_16": [],
+                  "referenced_zero_vertex_index_examples_first_16": []
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 56697,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  15507
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 18899
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "e36697a1200b81123f6ee12ef99a2355ce645a037b8b379b07f9dad158b432f0",
+              "image_bytes": 3935316,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 3935316,
+          "sha256": "e36697a1200b81123f6ee12ef99a2355ce645a037b8b379b07f9dad158b432f0",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "pass"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": []
+    },
+    {
+      "id": "nala_comet",
+      "path": "assets/kart/production/meshy/nala_comet.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "ae90f5188cfbe81724316e7020199dc83dee6a7b",
+      "git_blob_matches": true,
+      "actual_bytes": 3704176,
+      "actual_sha256": "bf1891545681b6ae1ce368de2f4a2837fe0145f511fdf4bdcdd6c2192779f99f",
+      "manifest_expected_bytes": 3704176,
+      "manifest_expected_sha256": "bf1891545681b6ae1ce368de2f4a2837fe0145f511fdf4bdcdd6c2192779f99f",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1488,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 3702660,
+          "data_offset": 1516
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 19070,
+        "vertices_summed_per_primitive": 15507,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 19070,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 57210,
+              "triangle_count": 19070,
+              "vertex_count": 15507,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 15507,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.47631800174713135,
+                    -0.12133800238370895,
+                    -0.23803700506687164
+                  ],
+                  "actual_max": [
+                    0.4753420054912567,
+                    0.12182600051164627,
+                    0.23803700506687164
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 15507,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    3.000000106112566e-06,
+                    7.000000096013537e-06
+                  ],
+                  "actual_max": [
+                    0.9989269971847534,
+                    0.9999939799308777
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 15507,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.9999999403953552,
+                    -0.9999967217445374,
+                    -1.0
+                  ],
+                  "actual_max": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "xyz_length_min": 0.0,
+                  "xyz_length_max": 1.0000000483383509,
+                  "zero_vector_count": 28,
+                  "nonunit_vector_count_tolerance_0_001": 28,
+                  "referenced_zero_vector_count": 28,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 28,
+                  "zero_vertex_index_examples_first_16": [
+                    2813,
+                    2814,
+                    2988,
+                    2989,
+                    3790,
+                    3791,
+                    3792,
+                    5472,
+                    5473,
+                    5474,
+                    8321,
+                    8322,
+                    8323,
+                    8638,
+                    8639,
+                    8640
+                  ],
+                  "referenced_zero_vertex_index_examples_first_16": [
+                    2813,
+                    2814,
+                    2988,
+                    2989,
+                    3790,
+                    3791,
+                    3792,
+                    5472,
+                    5473,
+                    5474,
+                    8321,
+                    8322,
+                    8323,
+                    8638,
+                    8639,
+                    8640
+                  ]
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 57210,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  15506
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 19070
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "0fb914462c622c14691fa585e2c9b23e02fc6715d0c2882b86e7e5497d755a40",
+              "image_bytes": 2977596,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 2977596,
+          "sha256": "0fb914462c622c14691fa585e2c9b23e02fc6715d0c2882b86e7e5497d755a40",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "finding"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": [
+        {
+          "code": "referenced_zero_normals",
+          "referenced_vertex_count": 28,
+          "scope": "Authored source NORMAL buffer; visible rendering consequence not measured"
+        }
+      ]
+    },
+    {
+      "id": "noa_tide",
+      "path": "assets/kart/production/meshy/noa_tide.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "24c1a015b5b278e9445cbfae31b3dd165c2209b0",
+      "git_blob_matches": true,
+      "actual_bytes": 3278228,
+      "actual_sha256": "06bb5b26551146fc82b4decb47cee26948765e4a43d2ca8004255209a1126d1d",
+      "manifest_expected_bytes": 3278228,
+      "manifest_expected_sha256": "06bb5b26551146fc82b4decb47cee26948765e4a43d2ca8004255209a1126d1d",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1456,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 3276744,
+          "data_offset": 1484
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 19205,
+        "vertices_summed_per_primitive": 15361,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 19205,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 57615,
+              "triangle_count": 19205,
+              "vertex_count": 15361,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 15361,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.4748539924621582,
+                    -0.12231399863958359,
+                    -0.20678700506687164
+                  ],
+                  "actual_max": [
+                    0.47582998871803284,
+                    0.12280300259590149,
+                    0.20678700506687164
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 15361,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    1.1000000085914508e-05,
+                    0.002532999962568283
+                  ],
+                  "actual_max": [
+                    0.9999979734420776,
+                    1.0
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 15361,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -1.0,
+                    -0.9999999403953552,
+                    -1.0
+                  ],
+                  "actual_max": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "xyz_length_min": 0.0,
+                  "xyz_length_max": 1.0000000463133645,
+                  "zero_vector_count": 17,
+                  "nonunit_vector_count_tolerance_0_001": 17,
+                  "referenced_zero_vector_count": 17,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 17,
+                  "zero_vertex_index_examples_first_16": [
+                    3807,
+                    3808,
+                    3809,
+                    4980,
+                    4981,
+                    4982,
+                    5111,
+                    6071,
+                    6072,
+                    6073,
+                    6912,
+                    6913,
+                    6914,
+                    8855,
+                    8856,
+                    8857
+                  ],
+                  "referenced_zero_vertex_index_examples_first_16": [
+                    3807,
+                    3808,
+                    3809,
+                    4980,
+                    4981,
+                    4982,
+                    5111,
+                    6071,
+                    6072,
+                    6073,
+                    6912,
+                    6913,
+                    6914,
+                    8855,
+                    8856,
+                    8857
+                  ]
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 57615,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  15360
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 19205
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "b2555642ee8cf8d9493ed321eec8b0c94931cf0914b73e053448880324d4a028",
+              "image_bytes": 2554732,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 2554732,
+          "sha256": "b2555642ee8cf8d9493ed321eec8b0c94931cf0914b73e053448880324d4a028",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "finding"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": [
+        {
+          "code": "referenced_zero_normals",
+          "referenced_vertex_count": 17,
+          "scope": "Authored source NORMAL buffer; visible rendering consequence not measured"
+        }
+      ]
+    },
+    {
+      "id": "phantom",
+      "path": "assets/kart/production/meshy/phantom.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "7e5b03f7cbeee5cdc1463ce87b9e5d317c7532a4",
+      "git_blob_matches": true,
+      "actual_bytes": 4623304,
+      "actual_sha256": "6b1bdb9e2d9348719ebb30a866bb8f40daeba8f2f4a89ca9f3fb73cd1b8f6a8d",
+      "manifest_expected_bytes": 4623304,
+      "manifest_expected_sha256": "6b1bdb9e2d9348719ebb30a866bb8f40daeba8f2f4a89ca9f3fb73cd1b8f6a8d",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1472,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 4621804,
+          "data_offset": 1500
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 19123,
+        "vertices_summed_per_primitive": 15498,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 19123,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 57369,
+              "triangle_count": 19123,
+              "vertex_count": 15498,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 15498,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.4743649959564209,
+                    -0.10815399885177612,
+                    -0.20776399970054626
+                  ],
+                  "actual_max": [
+                    0.4748539924621582,
+                    0.10571300238370895,
+                    0.20678700506687164
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 15498,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    6.0999998822808266e-05,
+                    3.999999989900971e-06
+                  ],
+                  "actual_max": [
+                    0.9994009733200073,
+                    0.999966025352478
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 15498,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.9999094605445862,
+                    -1.0,
+                    -1.0
+                  ],
+                  "actual_max": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "xyz_length_min": 0.0,
+                  "xyz_length_max": 1.000000041843172,
+                  "zero_vector_count": 3,
+                  "nonunit_vector_count_tolerance_0_001": 3,
+                  "referenced_zero_vector_count": 3,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 3,
+                  "zero_vertex_index_examples_first_16": [
+                    11601,
+                    11602,
+                    11603
+                  ],
+                  "referenced_zero_vertex_index_examples_first_16": [
+                    11601,
+                    11602,
+                    11603
+                  ]
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 57369,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  15497
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 19123
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "4316a16cb5f8995b01486276d909d8d877dffd182fa89c6ed57506200dc9e243",
+              "image_bytes": 3896392,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 3896392,
+          "sha256": "4316a16cb5f8995b01486276d909d8d877dffd182fa89c6ed57506200dc9e243",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "finding"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": [
+        {
+          "code": "referenced_zero_normals",
+          "referenced_vertex_count": 3,
+          "scope": "Authored source NORMAL buffer; visible rendering consequence not measured"
+        }
+      ]
+    },
+    {
+      "id": "stella",
+      "path": "assets/kart/production/meshy/stella.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "c7dba330a186bcf1d02059cdf57845904c975787",
+      "git_blob_matches": true,
+      "actual_bytes": 3541772,
+      "actual_sha256": "ea9cd38d226a3d8394fb7156b9bf980d5d64585adf112e7dd067ed14c92d2ab0",
+      "manifest_expected_bytes": 3541772,
+      "manifest_expected_sha256": "ea9cd38d226a3d8394fb7156b9bf980d5d64585adf112e7dd067ed14c92d2ab0",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1500,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 3540244,
+          "data_offset": 1528
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 19100,
+        "vertices_summed_per_primitive": 15052,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 19100,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 57300,
+              "triangle_count": 19100,
+              "vertex_count": 15052,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 15052,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.4782710075378418,
+                    -0.11791999638080597,
+                    -0.25415000319480896
+                  ],
+                  "actual_max": [
+                    0.4743649959564209,
+                    0.11694300174713135,
+                    0.25756800174713135
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 15052,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    3.7999998312443495e-05,
+                    0.0015069999499246478
+                  ],
+                  "actual_max": [
+                    0.9999989867210388,
+                    0.9999679923057556
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 15052,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.9997321963310242,
+                    -0.9999999403953552,
+                    -1.0
+                  ],
+                  "actual_max": [
+                    0.999637246131897,
+                    1.0,
+                    1.0
+                  ],
+                  "xyz_length_min": 0.0,
+                  "xyz_length_max": 1.0000000411940235,
+                  "zero_vector_count": 6,
+                  "nonunit_vector_count_tolerance_0_001": 6,
+                  "referenced_zero_vector_count": 6,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 6,
+                  "zero_vertex_index_examples_first_16": [
+                    9146,
+                    9147,
+                    9148,
+                    9958,
+                    9959,
+                    9960
+                  ],
+                  "referenced_zero_vertex_index_examples_first_16": [
+                    9146,
+                    9147,
+                    9148,
+                    9958,
+                    9959,
+                    9960
+                  ]
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 57300,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  15051
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 19100
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "e3f97f7b5a2e8db2817182fb5bceb7fe8afbc4443ca4fc146fbec5366d086022",
+              "image_bytes": 2829380,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 2829380,
+          "sha256": "e3f97f7b5a2e8db2817182fb5bceb7fe8afbc4443ca4fc146fbec5366d086022",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "finding"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": [
+        {
+          "code": "referenced_zero_normals",
+          "referenced_vertex_count": 6,
+          "scope": "Authored source NORMAL buffer; visible rendering consequence not measured"
+        }
+      ]
+    },
+    {
+      "id": "terra",
+      "path": "assets/kart/production/meshy/terra.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "84fde7bdfb5f3e1ffe31c7e01d52e0eec48d51d0",
+      "git_blob_matches": true,
+      "actual_bytes": 3986076,
+      "actual_sha256": "4ba213e5cb6a57f4eb7ccfc19f35f9a5a17053c80bee6fe9aabb424064edef28",
+      "manifest_expected_bytes": 3986076,
+      "manifest_expected_sha256": "4ba213e5cb6a57f4eb7ccfc19f35f9a5a17053c80bee6fe9aabb424064edef28",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1480,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 3984568,
+          "data_offset": 1508
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 19083,
+        "vertices_summed_per_primitive": 14889,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 19083,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 57249,
+              "triangle_count": 19083,
+              "vertex_count": 14889,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 14889,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.4787600040435791,
+                    -0.1940920054912567,
+                    -0.3068850040435791
+                  ],
+                  "actual_max": [
+                    0.4782710075378418,
+                    0.1936040073633194,
+                    0.30542001128196716
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 14889,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    3.999999989900971e-06,
+                    0.005499999970197678
+                  ],
+                  "actual_max": [
+                    0.9999889731407166,
+                    0.9999759793281555
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 14889,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.9999879598617554,
+                    -1.0,
+                    -1.0
+                  ],
+                  "actual_max": [
+                    0.9999945163726807,
+                    1.0,
+                    1.0
+                  ],
+                  "xyz_length_min": 0.9999999574910836,
+                  "xyz_length_max": 1.0000000472304922,
+                  "zero_vector_count": 0,
+                  "nonunit_vector_count_tolerance_0_001": 0,
+                  "referenced_zero_vector_count": 0,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 0,
+                  "zero_vertex_index_examples_first_16": [],
+                  "referenced_zero_vertex_index_examples_first_16": []
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 57249,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  14888
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 19083
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "ab05da8ecd94773e0a845898434756d155dcc0fd722f249d174c2a92dbd3795a",
+              "image_bytes": 3279124,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 3279124,
+          "sha256": "ab05da8ecd94773e0a845898434756d155dcc0fd722f249d174c2a92dbd3795a",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "pass"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": []
+    },
+    {
+      "id": "turbo",
+      "path": "assets/kart/production/meshy/turbo.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "1bea05a7cfabef4fad4c88b109957a247a4fc2c1",
+      "git_blob_matches": true,
+      "actual_bytes": 4205864,
+      "actual_sha256": "67ab2519fab0fdc080af68efcb269d50332bb0398a233e06fab48e2f44ce0f13",
+      "manifest_expected_bytes": 4205864,
+      "manifest_expected_sha256": "67ab2519fab0fdc080af68efcb269d50332bb0398a233e06fab48e2f44ce0f13",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1472,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 4204364,
+          "data_offset": 1500
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 18976,
+        "vertices_summed_per_primitive": 14447,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 18976,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 56928,
+              "triangle_count": 18976,
+              "vertex_count": 14447,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 14447,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.4748539924621582,
+                    -0.10620100051164627,
+                    -0.18334999680519104
+                  ],
+                  "actual_max": [
+                    0.4738770127296448,
+                    0.10229499638080597,
+                    0.18334999680519104
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 14447,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    4.999999873689376e-05,
+                    0.0009950000094249845
+                  ],
+                  "actual_max": [
+                    0.9999899864196777,
+                    0.9997810125350952
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 14447,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -1.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "actual_max": [
+                    0.9999820590019226,
+                    1.0,
+                    1.0
+                  ],
+                  "xyz_length_min": 0.9999999574642766,
+                  "xyz_length_max": 1.0000000407561798,
+                  "zero_vector_count": 0,
+                  "nonunit_vector_count_tolerance_0_001": 0,
+                  "referenced_zero_vector_count": 0,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 0,
+                  "zero_vertex_index_examples_first_16": [],
+                  "referenced_zero_vertex_index_examples_first_16": []
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 56928,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  14446
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 18976
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "7d10653c8b3c90b5871f9a77fb51e5961f07905ebe9e633fdaccb6ddc0795b4c",
+              "image_bytes": 3514348,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 3514348,
+          "sha256": "7d10653c8b3c90b5871f9a77fb51e5961f07905ebe9e633fdaccb6ddc0795b4c",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "pass"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": []
+    },
+    {
+      "id": "zuri_volt",
+      "path": "assets/kart/production/meshy/zuri_volt.glb",
+      "status": "inspected",
+      "source_commit": "a67345d72a5c055d56fa4447c964a02deddc564e",
+      "git_blob_oid": "62c8c5ca2bf9bbe4e358e8cf18cfbd39ff64c92c",
+      "git_blob_matches": true,
+      "actual_bytes": 3712420,
+      "actual_sha256": "5a26928fa92938b38a6081251331e31f8700fbd235995d2e197a69ed0b7fe2c6",
+      "manifest_expected_bytes": 3712420,
+      "manifest_expected_sha256": "5a26928fa92938b38a6081251331e31f8700fbd235995d2e197a69ed0b7fe2c6",
+      "manifest_bytes_match": true,
+      "manifest_sha256_matches": true,
+      "gltf_asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "glb_chunks": [
+        {
+          "type_hex": "0x4e4f534a",
+          "bytes": 1456,
+          "data_offset": 20
+        },
+        {
+          "type_hex": "0x4e4942",
+          "bytes": 3710936,
+          "data_offset": 1484
+        }
+      ],
+      "extensions_used": [],
+      "extensions_required": [],
+      "inventory": {
+        "mesh_resources": 1,
+        "primitive_count": 1,
+        "triangles_unique_meshes": 17786,
+        "vertices_summed_per_primitive": 15309,
+        "primitives_with_uv0": 1,
+        "primitives_with_normals": 1,
+        "primitives_with_tangents": 0,
+        "triangles_selected_scene_instances": 17786,
+        "selected_scene_mesh_instances": 1,
+        "node_count": 1,
+        "material_count": 1,
+        "texture_count": 1,
+        "image_count": 1
+      },
+      "meshes": [
+        {
+          "mesh_index": 0,
+          "name": "geometry_0",
+          "primitives": [
+            {
+              "primitive_index": 0,
+              "mode": 4,
+              "mode_name": "TRIANGLES",
+              "draw_element_count": 53358,
+              "triangle_count": 17786,
+              "vertex_count": 15309,
+              "material_index": 0,
+              "attributes": {
+                "POSITION": {
+                  "accessor_index": 1,
+                  "count": 15309,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 1,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -0.47582998871803284,
+                    -0.1193849965929985,
+                    -0.24975599348545074
+                  ],
+                  "actual_max": [
+                    0.4748539924621582,
+                    0.1188960000872612,
+                    0.24975599348545074
+                  ]
+                },
+                "TEXCOORD_0": {
+                  "accessor_index": 2,
+                  "count": 15309,
+                  "type": "VEC2",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 3,
+                  "byte_stride": 8,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    1.8000000636675395e-05,
+                    5.8000001445179805e-05
+                  ],
+                  "actual_max": [
+                    0.9989410042762756,
+                    0.9999790191650391
+                  ]
+                },
+                "NORMAL": {
+                  "accessor_index": 3,
+                  "count": 15309,
+                  "type": "VEC3",
+                  "component_type": 5126,
+                  "normalized": false,
+                  "buffer_view": 4,
+                  "byte_stride": 12,
+                  "byte_bounds_valid": true,
+                  "all_values_finite": true,
+                  "actual_min": [
+                    -1.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "actual_max": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "xyz_length_min": 0.0,
+                  "xyz_length_max": 1.0000000398045557,
+                  "zero_vector_count": 18,
+                  "nonunit_vector_count_tolerance_0_001": 18,
+                  "referenced_zero_vector_count": 18,
+                  "referenced_nonunit_vector_count_tolerance_0_001": 18,
+                  "zero_vertex_index_examples_first_16": [
+                    6404,
+                    6405,
+                    6406,
+                    7622,
+                    7623,
+                    7624,
+                    9169,
+                    9170,
+                    9171,
+                    13194,
+                    13195,
+                    13196,
+                    13906,
+                    13907,
+                    13908,
+                    15124
+                  ],
+                  "referenced_zero_vertex_index_examples_first_16": [
+                    6404,
+                    6405,
+                    6406,
+                    7622,
+                    7623,
+                    7624,
+                    9169,
+                    9170,
+                    9171,
+                    13194,
+                    13195,
+                    13196,
+                    13906,
+                    13907,
+                    13908,
+                    15124
+                  ]
+                }
+              },
+              "indices": {
+                "accessor_index": 0,
+                "count": 53358,
+                "type": "SCALAR",
+                "component_type": 5125,
+                "normalized": false,
+                "buffer_view": 0,
+                "byte_stride": 4,
+                "byte_bounds_valid": true,
+                "all_values_finite": true,
+                "actual_min": [
+                  0
+                ],
+                "actual_max": [
+                  15308
+                ],
+                "indices_within_vertex_count": true
+              },
+              "morph_target_count": 0
+            }
+          ]
+        }
+      ],
+      "selected_scene_index": 0,
+      "scene_mesh_instances": [
+        {
+          "node_index": 0,
+          "node_name": "geometry_0",
+          "mesh_index": 0,
+          "triangles": 17786
+        }
+      ],
+      "materials": [
+        {
+          "material_index": 0,
+          "name": null,
+          "raw_gltf_material": {
+            "pbrMetallicRoughness": {
+              "baseColorTexture": {
+                "index": 0
+              },
+              "roughnessFactor": 1.0,
+              "metallicFactor": 0.0
+            },
+            "doubleSided": true
+          },
+          "factors": {
+            "base_color": {
+              "declared": null,
+              "effective": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "metallic": {
+              "declared": 0.0,
+              "effective": 0.0
+            },
+            "roughness": {
+              "declared": 1.0,
+              "effective": 1.0
+            },
+            "emissive": {
+              "declared": null,
+              "effective": [
+                0,
+                0,
+                0
+              ]
+            },
+            "normal_scale": {
+              "declared": null,
+              "effective_when_normal_map_present": null
+            },
+            "occlusion_strength": {
+              "declared": null,
+              "effective_when_ao_map_present": null
+            }
+          },
+          "alpha_mode": {
+            "declared": null,
+            "effective": "OPAQUE"
+          },
+          "alpha_cutoff_declared": null,
+          "double_sided": {
+            "declared": true,
+            "effective": true
+          },
+          "maps": {
+            "base_color": {
+              "present": true,
+              "texture_index": 0,
+              "image_index": 0,
+              "texcoord_declared": null,
+              "texcoord_effective": 0,
+              "texture_info_raw": {
+                "index": 0
+              },
+              "texture_raw": {
+                "source": 0
+              },
+              "sampler_index": null,
+              "sampler_raw": null,
+              "image_sha256": "d207c45300745f753599d087f2c982ae02d503bef96696dcfc4f6a965a7ae743",
+              "image_bytes": 3007616,
+              "image_width": 2048,
+              "image_height": 2048,
+              "image_format": "PNG"
+            },
+            "metallic_roughness": {
+              "present": false
+            },
+            "normal": {
+              "present": false
+            },
+            "occlusion": {
+              "present": false
+            },
+            "emission": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_index": 0,
+          "name": null,
+          "mime_type_declared": "image/png",
+          "decoded_format": "PNG",
+          "decoded_width": 2048,
+          "decoded_height": 2048,
+          "decoded_mode": "RGB",
+          "embedded": true,
+          "buffer_view": 2,
+          "bytes": 3007616,
+          "sha256": "d207c45300745f753599d087f2c982ae02d503bef96696dcfc4f6a965a7ae743",
+          "decoded_successfully": true
+        }
+      ],
+      "structural_checks": {
+        "header_and_chunk_bounds": "pass",
+        "source_buffer_bounds": "pass",
+        "attribute_counts_and_finite_values": "pass",
+        "index_bounds": "pass",
+        "referenced_texture_uv_sets": "pass",
+        "embedded_image_decode": "pass",
+        "referenced_normal_unit_length_tolerance_0_001": "finding"
+      },
+      "quality_acceptance": "not_assessed_by_metadata_inventory",
+      "findings": [
+        {
+          "code": "referenced_zero_normals",
+          "referenced_vertex_count": 18,
+          "scope": "Authored source NORMAL buffer; visible rendering consequence not measured"
+        }
+      ]
+    }
+  ],
+  "method": {
+    "object_source": "git show of exact commit/path; temporary GIT_OBJECT_DIRECTORY with repository objects as alternates",
+    "raw_glb_copies_in_repository": false,
+    "counts": "Unique glTF mesh primitives and selected-scene mesh instances reported separately; TRIANGLES use index count / 3",
+    "attribute_checks": "Accessor buffers decoded; byte bounds, component types, finite values and index range checked",
+    "images": "Embedded image bytes SHA-256 hashed and fully decoded with Pillow; dimensions are source raster dimensions",
+    "maps": "Material-to-texture-to-image references resolved; absent slots marked absent; raw material JSON retained",
+    "defaults": "Declared and effective glTF 2.0 values distinguished; null declared means omitted, not an authored value",
+    "specification": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+    "script_sha256": "5c5849d73d3f12b0101bba191295d6d3fc15ec12a3cdcbe6a134b128b58477c5",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "normal_diagnostic": "Euclidean XYZ length; zero <=1e-12; nonunit difference from1 >0.001; unique referenced vertex indices resolved from the decoded index accessor.",
+    "specification_sections": [
+      "3.7.2.1",
+      "3.9.2",
+      "3.9.3",
+      "4.4",
+      "5.19",
+      "5.22"
+    ],
+    "report_postprocessing": "Summary counts and source-normal findings derived from the persisted per-primitive inventory without changing source files."
+  },
+  "errors": [],
+  "summary": {
+    "inspected_models": 14,
+    "actual_bytes": 55479512,
+    "triangles_unique_meshes": 264988,
+    "mesh_resources": 14,
+    "primitive_count": 14,
+    "images": 14,
+    "image_bytes": 45368700,
+    "material_map_presence_counts": {
+      "base_color": 14,
+      "metallic_roughness": 0,
+      "normal": 0,
+      "occlusion": 0,
+      "emission": 0
+    },
+    "primitives_with_tangents": 0,
+    "models_with_referenced_zero_normals": 10,
+    "referenced_zero_normal_vertices": 111,
+    "vertices_summed_per_primitive": 215935
+  },
+  "limitations": [
+    "Inventory of source hulls only; complete production vehicles, drivers, wheels, anchors, colliders and fallback LODs are outside this audit.",
+    "No visual material quality, UV seam appearance, texel density adequacy, shader rendering or Android performance is inferred from map presence.",
+    "No renderer, GPU upload, mip chain, Godot import tangent generation or compressed runtime texture measurement was performed.",
+    "No self-intersection, manifoldness, degenerate triangle or physical dimension acceptance is claimed by this focused metadata inventory."
+  ],
+  "inspection_complete": true,
+  "findings": [
+    {
+      "code": "albedo_only_source_materials",
+      "affected_model_ids": [
+        "blitz",
+        "boru_rally",
+        "comet",
+        "gecko_velo",
+        "glider",
+        "iva_aurora",
+        "koloss",
+        "nala_comet",
+        "noa_tide",
+        "phantom",
+        "stella",
+        "terra",
+        "turbo",
+        "zuri_volt"
+      ],
+      "classification": "inventory_fact_not_quality_verdict",
+      "detail": "Each hull has one base-color map and no metallic-roughness, normal, occlusion or emission texture binding."
+    },
+    {
+      "code": "referenced_zero_normals",
+      "affected_model_counts": {
+        "blitz": 6,
+        "boru_rally": 9,
+        "comet": 3,
+        "gecko_velo": 3,
+        "iva_aurora": 18,
+        "nala_comet": 28,
+        "noa_tide": 17,
+        "phantom": 3,
+        "stella": 6,
+        "zuri_volt": 18
+      },
+      "classification": "source_attribute_defect_runtime_effect_unmeasured",
+      "referenced_vertex_total": 111,
+      "glTF_reference": "3.7.2.1: NORMAL describes normalized XYZ vertex normals; zero vectors have no normal direction."
+    }
+  ]
+}

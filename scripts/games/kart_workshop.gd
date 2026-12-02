@@ -30,6 +30,7 @@ var left_column: VBoxContainer
 var right_scroll: ScrollContainer
 var preview_container: SubViewportContainer
 var preview_pivot: Node3D
+var preview_camera: Camera3D
 var preview_kart: Node3D
 var preview_angle: float = 0.6
 var rotate_drag: bool = false
@@ -56,18 +57,11 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_STOP
 	theme = UI.create()
-	var background := TextureRect.new()
-	background.texture = preload("res://assets/kart/menu/lumo-world.webp")
-	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	var background := ColorRect.new()
+	background.color = Color("101923")
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(background)
-	var veil := ColorRect.new()
-	veil.color = Color(0.012, 0.035, 0.10, 0.86)
-	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(veil)
 	page_margin = MarginContainer.new()
 	page_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "right", "top", "bottom"]:
@@ -102,6 +96,7 @@ func _ready() -> void:
 	_build_left()
 	_build_right()
 	get_viewport().size_changed.connect(_apply_layout)
+	MobileRuntime.safe_area_changed.connect(_apply_layout)
 	_refresh_all()
 	_apply_layout.call_deferred()
 
@@ -117,15 +112,15 @@ func _label(value: String, font_size: int, color: Color, heading: bool = false) 
 	return label
 
 
-func _glass(selected: bool = false, tint: Color = Color(0.025, 0.085, 0.18, 0.89)) -> StyleBoxFlat:
+func _glass(selected: bool = false, tint: Color = Color("1a2834")) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.055, 0.30, 0.42, 0.96) if selected else tint
-	style.border_color = Color("65e7f0") if selected else Color(0.4, 0.7, 0.9, 0.26)
-	style.set_border_width_all(2 if selected else 1)
-	style.set_corner_radius_all(20)
+	style.bg_color = Color("233b42") if selected else tint
+	style.border_color = Color("74cbb4") if selected else Color("3a505e")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(12)
 	style.set_content_margin_all(12)
 	style.shadow_color = Color(0, 0.02, 0.06, 0.45)
-	style.shadow_size = 8
+	style.shadow_size = 3
 	style.shadow_offset = Vector2(0, 5)
 	return style
 
@@ -136,12 +131,21 @@ func _button(value: String, callback: Callable, primary: bool = false) -> Button
 	button.custom_minimum_size = Vector2(120, 56)
 	button.add_theme_font_size_override("font_size", 18)
 	button.add_theme_font_override("font", UI.HEADING if primary else UI.BODY)
-	button.add_theme_color_override("font_color", Color("f4f8ff"))
+	var face := Color("302410") if primary else Color("f4f8ff")
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		button.add_theme_color_override(state, face)
 	button.add_theme_color_override("font_disabled_color", Color("8295ab"))
-	button.add_theme_stylebox_override("normal", _glass(primary))
-	button.add_theme_stylebox_override("hover", _glass(true))
-	button.add_theme_stylebox_override("pressed", _glass(true))
-	button.add_theme_stylebox_override("focus", _glass(true))
+	var normal := _glass()
+	var hover := _glass(true)
+	if primary:
+		normal.bg_color = GOLD
+		normal.border_color = Color("edb951")
+		hover.bg_color = Color("ffe7ab")
+		hover.border_color = GOLD
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", hover)
+	button.add_theme_stylebox_override("focus", hover)
 	button.add_theme_stylebox_override("disabled", _glass(false, Color(0.04, 0.06, 0.11, 0.7)))
 	button.pressed.connect(callback)
 	return button
@@ -173,6 +177,10 @@ func _build_left() -> void:
 	var stage := Node3D.new()
 	viewport.add_child(stage)
 	var built: Dictionary = STAGE.build(stage)
+	preview_camera = built.camera
+	# A tall stage (inner Fold, landscape) keeps the horizontal field, so the kart
+	# is never cut at the sides; a wide stage keeps the vertical one as before.
+	preview_container.resized.connect(_fit_preview_camera)
 	var fill := DirectionalLight3D.new()
 	fill.rotation_degrees = Vector3(-25, 145, 0)
 	fill.light_color = Color("ceeaff")
@@ -198,6 +206,14 @@ func _build_left() -> void:
 	stats_column.add_child(bars)
 
 
+func _fit_preview_camera() -> void:
+	if not is_instance_valid(preview_camera) or not is_instance_valid(preview_container):
+		return
+	var tall := preview_container.size.y > preview_container.size.x * 1.05
+	preview_camera.keep_aspect = Camera3D.KEEP_WIDTH if tall else Camera3D.KEEP_HEIGHT
+	preview_camera.fov = 46.0 if tall else 37.0
+
+
 func _build_right() -> void:
 	right_scroll = ScrollContainer.new()
 	right_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -210,6 +226,9 @@ func _build_right() -> void:
 	right_scroll.add_child(column)
 	column.add_child(_label("LEISTUNG", 14, Color("74e5f5"), true))
 	var dyno_panel := PanelContainer.new()
+	# Scrolling must work when a finger starts on a button. Both the button
+	# and its containing panel must pass the drag to right_scroll.
+	dyno_panel.mouse_filter = Control.MOUSE_FILTER_PASS
 	dyno_panel.add_theme_stylebox_override("panel", _glass(true))
 	column.add_child(dyno_panel)
 	var dyno_column := VBoxContainer.new()
@@ -221,6 +240,7 @@ func _build_right() -> void:
 	dyno_column.add_child(_label("Simulation auf ebener Straße · Abenteuer · ohne Boost", 12, Color("b5c9df")))
 	dyno_button = _button("Prüflauf starten", _start_dyno, true)
 	dyno_button.name = "WorkshopDynoStart"
+	dyno_button.mouse_filter = Control.MOUSE_FILTER_PASS
 	dyno_column.add_child(dyno_button)
 	for part in TUNING.PARTS:
 		column.add_child(_build_part_row(part))
@@ -230,6 +250,7 @@ func _build_right() -> void:
 		column.add_child(_build_swatch_row(str(entry[0]), str(entry[1])))
 	refund_button = _button("Alle Teile zurücksetzen und Sterne zurückholen", _on_refund)
 	refund_button.name = "WorkshopRefund"
+	refund_button.mouse_filter = Control.MOUSE_FILTER_PASS
 	refund_button.add_theme_font_size_override("font_size", 16)
 	refund_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(refund_button)
@@ -237,6 +258,7 @@ func _build_right() -> void:
 
 func _build_part_row(part: Dictionary) -> Control:
 	var panel := PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_PASS
 	panel.name = "Part_" + str(part.id)
 	panel.add_theme_stylebox_override("panel", _glass(false))
 	var row := HBoxContainer.new()
@@ -263,6 +285,7 @@ func _build_part_row(part: Dictionary) -> Control:
 	row.add_child(pips)
 	var button := _button("", func(): _on_upgrade(str(part.id)), true)
 	button.name = "Upgrade"
+	button.mouse_filter = Control.MOUSE_FILTER_PASS
 	button.custom_minimum_size = Vector2(150, 56)
 	row.add_child(button)
 	part_rows[str(part.id)] = {"panel": panel, "pips": pips, "button": button, "hint": hint, "title": title}
@@ -291,6 +314,7 @@ func _draw_pips(canvas: Control, part_id: String) -> void:
 
 func _build_swatch_row(kind: String, title: String) -> Control:
 	var panel := PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_PASS
 	panel.name = "Look_" + kind
 	panel.add_theme_stylebox_override("panel", _glass(false))
 	var column := VBoxContainer.new()
@@ -304,7 +328,8 @@ func _build_swatch_row(kind: String, title: String) -> Control:
 	head.add_child(name_label)
 	var buy: Button = _button("", func(): _on_buy(kind), true)
 	buy.name = "Buy"
-	buy.custom_minimum_size = Vector2(150, 44)
+	buy.mouse_filter = Control.MOUSE_FILTER_PASS
+	buy.custom_minimum_size = Vector2(150, 48)
 	buy.add_theme_font_size_override("font_size", 15)
 	buy.visible = false
 	head.add_child(buy)
@@ -317,6 +342,7 @@ func _build_swatch_row(kind: String, title: String) -> Control:
 	for option in TUNING.options(kind):
 		var swatch := Button.new()
 		swatch.name = "Swatch_" + str(option.id)
+		swatch.mouse_filter = Control.MOUSE_FILTER_PASS
 		swatch.custom_minimum_size = Vector2(64, 60)
 		swatch.tooltip_text = str(option.name)
 		swatch.add_theme_font_size_override("font_size", 14)
@@ -349,7 +375,8 @@ func _swatch_color(kind: String, option: Dictionary) -> Color:
 
 func _refresh_all() -> void:
 	var item: Dictionary = FLEET.entry(kart_id)
-	title_label.text = "TUNING-WERKSTATT · %s" % str(item.name).to_upper()
+	# Kurz genug für das offene Fold: der Kartname wurde vorher abgeschnitten („· CO…“).
+	title_label.text = "WERKSTATT · %s" % str(item.name).to_upper()
 	budget_label.text = "★ %d frei" % tuning.available()
 	var stats: Dictionary = FLEET.base_stats(kart_id)
 	var extra: Dictionary = tuning.bonus(kart_id)
@@ -459,9 +486,11 @@ func _refresh_preview() -> void:
 				look["underglow"] = str(option.id) != "werk" or look.underglow
 	if not is_instance_valid(preview_kart):
 		preview_kart = VEHICLE.new()
+		preview_kart.set_preview_detail(true)
 		var driver: Dictionary = CATALOG.entry(CATALOG.DRIVERS, driver_id)
 		preview_kart.set_look(look)
 		preview_kart.configure(driver_id, driver.color, kart_id)
+		preview_kart.set_animated_lumo_enabled(true)
 		preview_kart.reduced_motion = reduced_motion
 		preview_kart.set_graphics_quality(graphics_profile)
 		preview_pivot.add_child(preview_kart)
@@ -484,14 +513,18 @@ func _on_upgrade(part_id: String) -> void:
 		refund_armed = 0.0
 		_refresh_all()
 		changed.emit()
+	else:
+		_show_toast("Verbesserung nicht gespeichert.")
 
 
 func _on_swatch(kind: String, id: String) -> void:
 	if tuning.has_option(kind, id):
 		pending_option.erase(kind)
 		if tuning.choose(kart_id, kind, id):
-			_show_toast("%s: %s" % [_kind_title(kind), TUNING.option(kind, id).name])
+			_show_toast("%s gespeichert: %s" % [_kind_title(kind), TUNING.option(kind, id).name])
 			changed.emit()
+		else:
+			_show_toast("Nicht gespeichert – bisheriger Lack bleibt.")
 	else:
 		# Erst ansehen, dann kaufen: Das Kart zeigt den Vorschlag, der Kauf braucht einen zweiten Tipp.
 		pending_option[kind] = id
@@ -506,13 +539,14 @@ func _on_buy(kind: String) -> void:
 	var id: String = str(pending_option.get(kind, ""))
 	if id.is_empty():
 		return
-	if tuning.buy_option(kind, id):
-		tuning.choose(kart_id, kind, id)
+	if tuning.buy_and_choose(kart_id, kind, id):
 		pending_option.erase(kind)
-		_show_toast("%s gekauft: %s" % [_kind_title(kind), TUNING.option(kind, id).name])
+		_show_toast("%s gekauft und gespeichert: %s" % [_kind_title(kind), TUNING.option(kind, id).name])
 		_pop_preview()
 		_refresh_all()
 		changed.emit()
+	else:
+		_show_toast("Nicht gespeichert – bitte erneut versuchen.")
 
 
 func _on_refund() -> void:
@@ -586,10 +620,15 @@ func _apply_layout() -> void:
 	if not is_inside_tree() or not is_instance_valid(body):
 		return
 	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
-	var window_size: Vector2 = Vector2(get_window().size)
-	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0 or window_size.x <= 0.0 or window_size.y <= 0.0:
+	var window_pixels: Vector2 = Vector2(get_window().size)
+	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0 or window_pixels.x <= 0.0 or window_pixels.y <= 0.0:
 		return
+	# The parent garage does not scale this Control. Convert Android pixels to
+	# dp before fitting the workshop, then convert its dp dimensions to canvas
+	# units. A 56px button on a 2.625-density surface is only 21.3dp otherwise.
+	var window_size: Vector2 = window_pixels / MobileRuntime.get_ui_density()
 	var ui_scale: float = maxf(viewport_size.x / window_size.x, viewport_size.y / window_size.y)
+	_scale_text(self, ui_scale)
 	var portrait: bool = window_size.x < window_size.y
 	var short_landscape: bool = not portrait and window_size.y < 600
 	compact = window_size.x < 520 or short_landscape
@@ -599,14 +638,16 @@ func _apply_layout() -> void:
 	for side in ["left", "right", "top", "bottom"]:
 		page_margin.add_theme_constant_override("margin_" + side, roundi(margin * ui_scale))
 	# Sicherer Bereich (Kamera-Ausschnitt, Gesten-Leiste) wie in der Garage.
-	if (OS.has_feature("android") or OS.has_feature("ios")) and not get_parent().get_meta("kart_safe_insets_applied", false):
+	page_margin.visible = MobileRuntime.safe_area_is_ready()
+	if (OS.has_feature("android") or OS.has_feature("ios") or MobileRuntime.requires_safe_area_observation()) and not get_parent().get_meta("kart_safe_insets_applied", false):
 		var insets: Rect2 = MobileRuntime.get_safe_area_insets()
-		var scale: Vector2 = viewport_size / window_size
+		# Safe-area insets are physical pixels, unlike the dp layout above.
+		var scale: Vector2 = viewport_size / window_pixels
 		page_margin.offset_left = insets.position.x * scale.x
 		page_margin.offset_top = insets.position.y * scale.y
 		page_margin.offset_right = -insets.size.x * scale.x
 		page_margin.offset_bottom = -insets.size.y * scale.y
-	var button_height: float = (44.0 if short_landscape else 56.0) * ui_scale
+	var button_height: float = (48.0 if short_landscape else 56.0) * ui_scale
 	back_button.custom_minimum_size = Vector2((96.0 if compact else 130.0) * ui_scale, button_height)
 	back_button.add_theme_font_size_override("font_size", roundi((15 if compact else 18) * ui_scale))
 	title_label.add_theme_font_size_override("font_size", roundi((18 if compact else 30) * ui_scale))
@@ -629,6 +670,27 @@ func _apply_layout() -> void:
 		var swatch_row: Dictionary = swatch_rows[kind]
 		for id in swatch_row.buttons:
 			swatch_row.buttons[id].custom_minimum_size = Vector2((52 if compact else 64) * ui_scale, (48 if compact else 60) * ui_scale)
-		swatch_row.buy.custom_minimum_size = Vector2((120 if compact else 150) * ui_scale, 44 * ui_scale)
+		swatch_row.buy.custom_minimum_size = Vector2((120 if compact else 150) * ui_scale, 48 * ui_scale)
 	refund_button.custom_minimum_size.y = button_height
 	dyno_button.custom_minimum_size.y = button_height
+
+
+func _scale_text(node: Node, ui_scale: float) -> void:
+	# Keep the performance readout, part effects, swatch captions and prices
+	# readable at the same density as their controls. Cache unscaled sizes so
+	# repeated rotations/resizes never multiply the previous scale again.
+	if node is Label or node is Button:
+		if not node.has_meta("workshop_base_font_size"):
+			node.set_meta("workshop_base_font_size", node.get_theme_font_size("font_size"))
+		node.add_theme_font_size_override(
+			"font_size", roundi(float(node.get_meta("workshop_base_font_size")) * ui_scale)
+		)
+	for child in node.get_children():
+		_scale_text(child, ui_scale)
+
+
+func _exit_tree() -> void:
+	if MobileRuntime.safe_area_changed.is_connected(_apply_layout):
+		MobileRuntime.safe_area_changed.disconnect(_apply_layout)
+	if get_viewport().size_changed.is_connected(_apply_layout):
+		get_viewport().size_changed.disconnect(_apply_layout)

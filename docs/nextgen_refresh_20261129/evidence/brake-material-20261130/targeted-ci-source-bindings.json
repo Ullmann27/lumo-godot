@@ -1,0 +1,88 @@
+{
+  "status": "TARGETED_NALA_APPROVED_FOR_FULL_FLEET_VALIDATION",
+  "product_base_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+  "product_base_tree": "71200bffce7a30b10d68324aa4ccd37858854e51",
+  "harness_commit": "3159f32b18d34bdcd0d54a2b79d20b8130005993",
+  "harness_parent": "1c0da7b0e49f30a439105ea3b8ec3a06fe4a698b",
+  "pipeline_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot/-/pipelines/3130720450",
+  "job_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot/-/jobs/18475959723",
+  "trace_api": "https://gitlab.com/api/v4/projects/88341388/jobs/18475959723/trace",
+  "artifacts_api": "https://gitlab.com/api/v4/projects/88341388/jobs/18475959723/artifacts",
+  "artifacts_paths": [
+    "brake-material-proof/",
+    "native-proof/"
+  ],
+  "trace_bytes": 2774327,
+  "trace_sha256": "ad2059cd9497f4fd7ae753118d55bd233df513a049eee55eafca4672aa003686",
+  "selected_log_is_excerpt": true,
+  "selected_original_line_count": 14,
+  "png_bytes": 1969104,
+  "png_count": 6,
+  "full_trace_and_pngs_in_source_repository": false,
+  "harness_files": [
+    {
+      "path": ".gitlab-ci.yml",
+      "bytes": 1086,
+      "blob_sha": "abec58d98a6abaca6e2ebe6413377931f84aeec4",
+      "sha256": "f96a6283628ff498ae0784acffd12e8dc1a9a041787da4eebf905666485471ef"
+    },
+    {
+      "path": "ci/native/brake-material-candidate/kart_production_vehicle.gd.txt",
+      "bytes": 36418,
+      "blob_sha": "6b145e63507ac6b44cc6e070eacc4bbe1a3218c3",
+      "sha256": "4c11b020c41e7e9408f9af4f475f2420202e3ec6b977a11946e4ca4e00b1279b"
+    },
+    {
+      "path": "ci/native/brake-material-candidate/run_probe.py",
+      "bytes": 24190,
+      "blob_sha": "4b35dfd4320bf6108835380b5f928aec2dbfa307",
+      "sha256": "88a9a1ae5f161f837667f0a4617769d84fbd76aa165914f2b11f3bf481b67097"
+    },
+    {
+      "path": "ci/native/brake-material-candidate/test_probe.py",
+      "bytes": 10527,
+      "blob_sha": "4689d645ee345e3daad117ed77f8b95feea5a0c9",
+      "sha256": "8da685873f65c3bb2db527f862e203ac2b457e42f89dad95de51be9f4823824f"
+    },
+    {
+      "path": "ci/native/brake-material-candidate/capture_original.gd.txt",
+      "bytes": 25938,
+      "blob_sha": "d7f3b679580297c5243ca8be2dd79b8750c90cb6",
+      "sha256": "258d04366065107918c02ba685ea640f5f7901f5e8889bcdb502f0ff6fa49ad1"
+    },
+    {
+      "path": "ci/native/brake-material-candidate/evidence/candidate-local-verification.json",
+      "bytes": 1200,
+      "blob_sha": "805991ba1d45eae7b5bf7be185a4dcb6ec6ed57d",
+      "sha256": "65bdaa16bdd987f833785c3ed2441d257641b50013de03ce51f030695ca57716"
+    },
+    {
+      "path": "ci/native/brake-material-candidate/evidence/candidate-adapter-unittest.log",
+      "bytes": 1504,
+      "blob_sha": "e2eb808cb86dcb35ccfd0016d8ae2a72c9d2ec20",
+      "sha256": "bc4df227af6c9433229cececb0e05c7f0a91c3dc3f668bc524ab9162ccee7a15"
+    }
+  ],
+  "engine": {
+    "version": "4.6.3.stable.official.7d41c59c4",
+    "sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+  },
+  "renderer": "OpenGL Compatibility, Mesa llvmpipe; real X11/Xvfb captures, not hardware/device performance",
+  "source_archive": {
+    "commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+    "bytes": 1040389825,
+    "sha256": "48e406f015a35e229b4c35fb749aa4a3ecb1ab0f43f1c734fb77ca707813f087",
+    "whole_tree_check": "Previously verified by Root: all 9680 files and reconstructed tree712; not repeated by this packaging step"
+  },
+  "visual_review_event": {
+    "file": "targeted-ci-root-visual-review.json",
+    "sha256": "0cd368a3dd5ff10d70d5a65ee80e5e851ddf1b1640b3ca3379b79001636def33",
+    "reviewer": "root",
+    "reviewed_at_utc": "2026-11-30T06:04:52Z"
+  },
+  "limits": [
+    "Targeted Nala was rendered with one declared Runtime overlay and original prepared-resource provenance.",
+    "The refreshed43-resource set has passed byte-level and independent review; fresh engine loading is still required.",
+    "Full fleet, side attachment review, new APK/PCK and Android/device performance are not accepted by this evidence."
+  ]
+}

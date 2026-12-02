@@ -1,0 +1,376 @@
+{
+  "schema": "lumo.kart.reference_state_visual_review.v1",
+  "created_at": "2026-11-29T20:48:48.905683+00:00",
+  "source_commit": "f14909019da416f495b25a69154a4d844675ed0c",
+  "run_id": 46304052095,
+  "artifact_id": 15328370240,
+  "retrieval": {
+    "size": 148675393,
+    "out": "/tmp/lumo-reference-f149-state-frames",
+    "source_commit": "f14909019da416f495b25a69154a4d844675ed0c",
+    "run_id": 46304052095,
+    "artifact_id": 15328370240,
+    "artifact_declared_digest": "sha256:62b852bcffc0b299f9a67e19ceed5d93df6ee2900428f9649b37711df241953e",
+    "list_only": false,
+    "member_regex": "",
+    "max_member_bytes": 30000000,
+    "full_zip_digest_locally_verified": false,
+    "retrieval": "bounded HTTP ranges; each selected ZIP member CRC checked and SHA256 recorded",
+    "downloaded_bytes": 8428353,
+    "http_requests": 33,
+    "members": [
+      {
+        "path": "states/precision_valid_event_002_spatial_landing.png",
+        "bytes": 823774,
+        "sha256": "427bb066d74cc9c10b4f6c530c1904b4f0e069ab78dfc9302e4250a0bd17235f",
+        "zip_crc32": "c700df8f",
+        "crc32_verified": true
+      },
+      {
+        "path": "states/precision_short_event_002_spatial_landing.png",
+        "bytes": 841586,
+        "sha256": "52ede7912ac280a594c907b7d8bee2321d27ee57df480b41a4950c202854c0b0",
+        "zip_crc32": "3a4d2092",
+        "crc32_verified": true
+      },
+      {
+        "path": "states/loop_complete_with_100ms_hitch_loop_03.png",
+        "bytes": 608472,
+        "sha256": "77293f337fc2bbc2a49165aa9d66f75f11b97cb90a8ef8c0c1d0d9d38437b5ea",
+        "zip_crc32": "095503f5",
+        "crc32_verified": true
+      },
+      {
+        "path": "states/loop_complete_with_100ms_hitch_loop_05.png",
+        "bytes": 405051,
+        "sha256": "dd2af8cca84608c5fc05b9a056ce1bd2f3799ed6a9769a90dd1abac61bdaf7ab",
+        "zip_crc32": "deeaac23",
+        "crc32_verified": true
+      },
+      {
+        "path": "states/shark_hit_and_safe_recovery_event_002_shark_contact.png",
+        "bytes": 887988,
+        "sha256": "e49c7a447f6fd18998c46a6524da5d60ec70369b7b041caddb5dd0654d21cfac",
+        "zip_crc32": "bdb00071",
+        "crc32_verified": true
+      },
+      {
+        "path": "states/apex_lagune_five_rival_approaches_during.png",
+        "bytes": 1045936,
+        "sha256": "15494878a897364bb84c7ffe87d8b7cdb7255f1a4e9e3d891aed92f8f36ba5b2",
+        "zip_crc32": "cf81a74e",
+        "crc32_verified": true
+      },
+      {
+        "path": "states/tiefenrausch_five_rival_approaches_during.png",
+        "bytes": 827960,
+        "sha256": "0a687941b8f9445db94ac61f807b0ac6883bf1456c6ceaf080cf7fbb30d2964a",
+        "zip_crc32": "185c0b1e",
+        "crc32_verified": true
+      },
+      {
+        "path": "states/harbor_late_lane_change_contact_event_000_harbor_island_contact.png",
+        "bytes": 954271,
+        "sha256": "1ddb81ce8bd7cd25ea28f5109441e4cdd0e71cb77bdef96bc0fe406f00ac63fb",
+        "zip_crc32": "033e14b0",
+        "crc32_verified": true
+      }
+    ]
+  },
+  "frames": [
+    {
+      "path": "states/precision_valid_event_002_spatial_landing.png",
+      "bytes": 823774,
+      "sha256": "427bb066d74cc9c10b4f6c530c1904b4f0e069ab78dfc9302e4250a0bd17235f",
+      "zip_crc32": "c700df8f",
+      "crc32_verified": true,
+      "inspected": true,
+      "visual_note": "Success message is readable; a visible kart is on the landing road. The single landing image does not show the preceding flight arc.",
+      "frame_facts": {
+        "camera_fov": 60.0,
+        "camera_player_distance_m": 5.52417135238647,
+        "camera_transform": "[X: (-0.0, -0.000001, 1.0), Y: (0.181814, 0.983333, 0.000001), Z: (-0.983333, 0.181814, -0.0), O: (537.9894, -25.24813, -121.8496)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 532,
+        "graphics_profile": "high",
+        "image": "precision_valid_event_002_spatial_landing.png",
+        "low_detail_geometry": false,
+        "objects": 744,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (-0.000015, -0.00001, 1.0), Y: (-0.0, 1.0, 0.00001), Z: (-1.0, -0.0, -0.000015), O: (542.7993, -27.965, -121.8363)]",
+        "primitives": 637118,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 1396.23965135689,
+        "simulated_elapsed": 1.4,
+        "static_memory_bytes": 179827965.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "path": "states/precision_short_event_002_spatial_landing.png",
+      "bytes": 841586,
+      "sha256": "52ede7912ac280a594c907b7d8bee2321d27ee57df480b41a4950c202854c0b0",
+      "zip_crc32": "3a4d2092",
+      "crc32_verified": true,
+      "inspected": true,
+      "visual_note": "Too-short message and recovery state are visible. Source event reports one intentional rescue; this is an explicit approach fixture, not a full-race failure.",
+      "frame_facts": {
+        "camera_fov": 58.446231842041,
+        "camera_player_distance_m": 5.15282773971558,
+        "camera_transform": "[X: (-0.0, 0.0, 1.0), Y: (0.185446, 0.982654, 0.0), Z: (-0.982654, 0.185446, -0.0), O: (559.1198, -25.44662, -121.8363)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 509,
+        "graphics_profile": "high",
+        "image": "precision_short_event_002_spatial_landing.png",
+        "low_detail_geometry": false,
+        "objects": 748,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, 0.0), O: (563.6152, -27.965, -121.8363)]",
+        "primitives": 632044,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 1417.05553880806,
+        "simulated_elapsed": 0.983333333333335,
+        "static_memory_bytes": 183966737.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "path": "states/loop_complete_with_100ms_hitch_loop_03.png",
+      "bytes": 608472,
+      "sha256": "77293f337fc2bbc2a49165aa9d66f75f11b97cb90a8ef8c0c1d0d9d38437b5ea",
+      "zip_crc32": "095503f5",
+      "crc32_verified": true,
+      "inspected": true,
+      "visual_note": "Actual uphill loop road and kart are visible but very dark. This is the old f149 lighting, before the local lighting/support patch.",
+      "frame_facts": {
+        "camera_fov": 60.0,
+        "camera_player_distance_m": 7.84952926635742,
+        "camera_transform": "[X: (0.868412, -0.031106, -0.494867), Y: (0.476442, 0.328793, 0.815413), Z: (0.137344, -0.94389, 0.300348), O: (983.8953, 17.04864, -1062.426)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 363,
+        "graphics_profile": "high",
+        "image": "loop_complete_with_100ms_hitch_loop_03.png",
+        "low_detail_geometry": false,
+        "objects": 647,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.865326, -0.038831, -0.499702), Y: (0.500064, -0.000454, 0.865988), Z: (-0.033854, -0.999246, 0.019025), O: (981.6877, 23.25028, -1066.702)]",
+        "primitives": 969931,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 2603.77627005331,
+        "simulated_elapsed": 1.3,
+        "static_memory_bytes": 184236309.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "path": "states/loop_complete_with_100ms_hitch_loop_05.png",
+      "bytes": 405051,
+      "sha256": "dd2af8cca84608c5fc05b9a056ce1bd2f3799ed6a9769a90dd1abac61bdaf7ab",
+      "zip_crc32": "deeaac23",
+      "crc32_verified": true,
+      "inspected": true,
+      "visual_note": "Actual inverted/return loop road is very dark; a separate segment is visible at left. Source before later lighting/support patch.",
+      "frame_facts": {
+        "camera_fov": 60.4104232788086,
+        "camera_player_distance_m": 7.85443687438965,
+        "camera_transform": "[X: (0.860601, 0.04348, -0.50742), Y: (-0.483101, -0.24563, -0.840404), Z: (-0.161178, 0.968388, -0.190385), O: (1093.249, 25.62491, -912.2305)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 435,
+        "graphics_profile": "high",
+        "image": "loop_complete_with_100ms_hitch_loop_05.png",
+        "low_detail_geometry": false,
+        "objects": 719,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.86646, 0.037288, -0.497851), Y: (-0.49924, 0.059822, -0.864396), Z: (-0.00245, 0.997512, 0.070449), O: (1095.664, 19.03323, -908.7076)]",
+        "primitives": 651667,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 2609.80933160334,
+        "simulated_elapsed": 2.61666666666666,
+        "static_memory_bytes": 184321297.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "path": "states/shark_hit_and_safe_recovery_event_002_shark_contact.png",
+      "bytes": 887988,
+      "sha256": "e49c7a447f6fd18998c46a6524da5d60ec70369b7b041caddb5dd0654d21cfac",
+      "zip_crc32": "bdb00071",
+      "crc32_verified": true,
+      "inspected": true,
+      "visual_note": "Actual open shark mouth intersects the view during the intentional hit. The safe-recovery message is readable. No claim of improved bay art beyond this inspected frame.",
+      "frame_facts": {
+        "camera_fov": 59.6155815124512,
+        "camera_player_distance_m": 5.50610303878784,
+        "camera_transform": "[X: (0.000062, 0.0, 1.0), Y: (0.221301, 0.975206, -0.000014), Z: (-0.975206, 0.221301, 0.00006), O: (739.4818, 11.36868, -278.6501)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 627,
+        "graphics_profile": "high",
+        "image": "shark_hit_and_safe_recovery_event_002_shark_contact.png",
+        "low_detail_geometry": false,
+        "objects": 855,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.000059, 0.0, 1.0), Y: (0.190878, 0.981614, -0.000011), Z: (-0.981614, 0.190878, 0.000058), O: (744.2248, 8.572129, -278.6505)]",
+        "primitives": 761066,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 1415.2732347329,
+        "simulated_elapsed": 3.28833333333333,
+        "static_memory_bytes": 187193699.0,
+        "track": "apex_lagune",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "path": "states/apex_lagune_five_rival_approaches_during.png",
+      "bytes": 1045936,
+      "sha256": "15494878a897364bb84c7ffe87d8b7cdb7255f1a4e9e3d891aed92f8f36ba5b2",
+      "zip_crc32": "cf81a74e",
+      "crc32_verified": true,
+      "inspected": true,
+      "visual_note": "Three near rival bodies show conspicuous jagged/overlapping triangular surfaces. Root and the vehicle agent were alerted; cause remains undiagnosed. This frame is after the jump approach and does not itself depict five simultaneous airborne vehicles.",
+      "frame_facts": {
+        "camera_fov": 55.0,
+        "camera_player_distance_m": 926.676330566406,
+        "camera_transform": "[X: (0.193496, 0.0, 0.981101), Y: (0.120285, 0.992456, -0.023723), Z: (-0.9737, 0.122602, 0.192036), O: (889.1869, 9.681997, -277.3803)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 1144,
+        "graphics_profile": "high",
+        "image": "apex_lagune_five_rival_approaches_during.png",
+        "low_detail_geometry": false,
+        "objects": 1294,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, 0.0), O: (5.0, 8.035, 0.0)]",
+        "primitives": 880034,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 5.0,
+        "simulated_elapsed": 10.0166666666667,
+        "static_memory_bytes": 187732032.0,
+        "track": "apex_lagune",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "path": "states/tiefenrausch_five_rival_approaches_during.png",
+      "bytes": 827960,
+      "sha256": "0a687941b8f9445db94ac61f807b0ac6883bf1456c6ceaf080cf7fbb30d2964a",
+      "zip_crc32": "185c0b1e",
+      "crc32_verified": true,
+      "inspected": true,
+      "visual_note": "The selected rival review chase view shows one kart on the cave road. Bright yellow guide curves enter from the right. This image alone does not establish all five jumps; the separate event report does record those.",
+      "frame_facts": {
+        "camera_fov": 55.0,
+        "camera_player_distance_m": 885.53076171875,
+        "camera_transform": "[X: (0.542801, -0.0, 0.839861), Y: (0.180682, 0.976585, -0.116774), Z: (-0.820196, 0.215133, 0.530091), O: (862.6931, -36.92118, -178.5987)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 691,
+        "graphics_profile": "high",
+        "image": "tiefenrausch_five_rival_approaches_during.png",
+        "low_detail_geometry": false,
+        "objects": 841,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, 0.0), O: (5.0, 92.035, 0.0)]",
+        "primitives": 493222,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 5.0,
+        "simulated_elapsed": 10.0166666666666,
+        "static_memory_bytes": 193705760.0,
+        "track": "tiefenrausch",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "path": "states/harbor_late_lane_change_contact_event_000_harbor_island_contact.png",
+      "bytes": 954271,
+      "sha256": "1ddb81ce8bd7cd25ea28f5109441e4cdd0e71cb77bdef96bc0fe406f00ac63fb",
+      "zip_crc32": "033e14b0",
+      "crc32_verified": true,
+      "inspected": true,
+      "visual_note": "Middle island, separated left/right road and a vehicle touching the island edge are visible. The message says to choose a route before the island, matching the recorded physical contact.",
+      "frame_facts": {
+        "camera_fov": 61.3055763244629,
+        "camera_player_distance_m": 5.41127729415894,
+        "camera_transform": "[X: (0.989834, -0.011102, 0.141794), Y: (0.033811, 0.986736, -0.158773), Z: (-0.13815, 0.161953, 0.97708), O: (934.0515, 14.80098, -525.3636)]",
+        "device_frame_time_measurement": false,
+        "draw_calls": 526,
+        "graphics_profile": "high",
+        "image": "harbor_late_lane_change_contact_event_000_harbor_island_contact.png",
+        "low_detail_geometry": false,
+        "objects": 754,
+        "pixels": [
+          1280,
+          720
+        ],
+        "player_transform": "[X: (0.97257, -0.032928, 0.230267), Y: (0.037263, 0.9992, -0.014503), Z: (-0.229605, 0.022686, 0.973019), O: (934.1766, 12.26895, -530.1443)]",
+        "primitives": 745806,
+        "render_cost_counters_only": true,
+        "renderer": "gl_compatibility",
+        "road_distance": 1860.61239515423,
+        "simulated_elapsed": 0.233333333333333,
+        "static_memory_bytes": 187702984.0,
+        "track": "apex_lagune",
+        "window_pixels": [
+          1280,
+          720
+        ]
+      }
+    }
+  ],
+  "scope": "Eight original renderer PNGs were visually inspected. No camera changes or retouching. Functional scenario assertions and visual acceptance remain separate.",
+  "open_findings": [
+    "Jagged/overlapping near rival body geometry requires vehicle diagnosis.",
+    "Dark loop image requires the later lighting patch and actual after images.",
+    "The requested visual upgrades on all 18 legacy courses still need their interior captures."
+  ]
+}

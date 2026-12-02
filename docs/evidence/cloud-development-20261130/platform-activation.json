@@ -1,0 +1,58 @@
+{
+  "schema": "lumo.platform-activation-observations/v1",
+  "observed_date": "2026-11-30",
+  "scope": "Ullmann27/lumo-godot and its LUMO-Lernen Android host",
+  "github": {
+    "repository": "Ullmann27/lumo-godot",
+    "main_commit": "aebfcd7634fc64dbe20b462bcb6e6bffaa2721b4",
+    "main_protected": false,
+    "rulesets": [],
+    "protection_api_status": 403,
+    "protection_api_message": "Resource not accessible by integration",
+    "rules_applied": false,
+    "required_write_permission": "Repository administration"
+  },
+  "gitlab": [
+    {
+      "project_id": 88341388,
+      "main_commit": "aebfcd7634fc64dbe20b462bcb6e6bffaa2721b4",
+      "main_protected": true,
+      "developers_can_push": false,
+      "developers_can_merge": false
+    },
+    {
+      "project_id": 89650561,
+      "main_commit": "aebfcd7634fc64dbe20b462bcb6e6bffaa2721b4",
+      "main_protected": true,
+      "developers_can_push": false,
+      "developers_can_merge": false
+    }
+  ],
+  "git_transport": {
+    "read_only_live_probe": "git-transport-live-preflight.json",
+    "new_canonical_branch_created_on_github": true,
+    "canonical_branch": "integration/lumo-geometry-cloud-20261130",
+    "exact_source_pushed_to_gitlab": false,
+    "status": "BLOCKED_AUTHENTICATION_OR_PERMISSION"
+  },
+  "browser_administration_fallback": {
+    "attempted": true,
+    "error": "Browser runtime unavailable",
+    "settings_changed": false
+  },
+  "host_pipeline": {
+    "gitlab_pipeline_id": 3131195848,
+    "gitlab_execution_commit": "e08b01099b8ac3be9ce0a85cdc85f1acbeeed720",
+    "provenance_job_id": 18478559142,
+    "failure_reason": "ci_quota_exceeded",
+    "started_at": null,
+    "product_tests_executed": false
+  },
+  "drive": {
+    "project_specific_name_and_folder_search_performed": true,
+    "verified_native_production_archive_found": false,
+    "foreign_project_files_imported": false
+  },
+  "full_release_accepted": false,
+  "nullstand": false
+}

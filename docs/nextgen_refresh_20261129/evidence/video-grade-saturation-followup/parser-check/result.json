@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "Exact source delta and isolated Godot parser only; no product import, rendered video, or runtime acceptance.",
+  "commands": [
+    {
+      "command": [
+        "/tmp/lumo-shared-godot-20261129/Godot_v4.6.3-stable_linux.x86_64",
+        "--version"
+      ],
+      "timeout_seconds": 15,
+      "returncode": 0,
+      "timed_out": false,
+      "log": "engine-version.log",
+      "log_bytes": 32,
+      "log_sha256": "1e07780c365549219ffd8e6bd120a818c80424e8295d4ee7451c10d0ed0fa84f"
+    },
+    {
+      "command": [
+        "/tmp/lumo-shared-godot-20261129/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--single-threaded-scene",
+        "--path",
+        "/tmp/lumo-video-saturation-parser-20261129",
+        "--check-only",
+        "--script",
+        "res://scripts/tests/kart_video_visual_regression.gd"
+      ],
+      "timeout_seconds": 60,
+      "returncode": 0,
+      "timed_out": false,
+      "log": "parser.log",
+      "log_bytes": 73,
+      "log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    }
+  ],
+  "source_revision_before": "72cd124f37d7bca04bcb4d772718176cf0baacc2",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "engine_expected_version": "4.6.3.stable.official.7d41c59c4",
+  "source_bindings_before": {
+    "before-kart_video_visual_regression.gd.txt": {
+      "git_blob": "642cda7e31c66a9435a8d915bb54a1245af9c624",
+      "bytes": 7354,
+      "sha256": "2cc9106ee95132cf0906cc1251df4abd9dcdfcb5a4e777a0c1cbb7d381d23268"
+    },
+    "scripts/tests/kart_video_visual_regression.gd": {
+      "git_blob": "71bcd8d86418b9772d6219c5c5313936b4d6bc17",
+      "bytes": 7460,
+      "sha256": "5ea8f8156e16c7fcd6bfbf6e7e642003eae3bf0a9d606e9b7114181dd2083d54"
+    },
+    "scripts/games/kart_visual_grade.gd": {
+      "git_blob": "c09d479e18075f97af3d2af28ec7e63f0356cfc6",
+      "bytes": 2238,
+      "sha256": "25bf4935e8b4c7b4556b1f38ed04f849d69d845161a16182572c6725ab2e8b32"
+    }
+  },
+  "single_exact_assertion_substitution": true,
+  "unchanged_source_sonnenhafen_saturation": 1.02,
+  "fixture_project_sha256": "251971bbe02898a46d170825ec07fa40628926d985c1b985dbd0a8cda7b153c7",
+  "source_bindings_after": {
+    "before-kart_video_visual_regression.gd.txt": {
+      "git_blob": "642cda7e31c66a9435a8d915bb54a1245af9c624",
+      "bytes": 7354,
+      "sha256": "2cc9106ee95132cf0906cc1251df4abd9dcdfcb5a4e777a0c1cbb7d381d23268"
+    },
+    "scripts/tests/kart_video_visual_regression.gd": {
+      "git_blob": "71bcd8d86418b9772d6219c5c5313936b4d6bc17",
+      "bytes": 7460,
+      "sha256": "5ea8f8156e16c7fcd6bfbf6e7e642003eae3bf0a9d606e9b7114181dd2083d54"
+    },
+    "scripts/games/kart_visual_grade.gd": {
+      "git_blob": "c09d479e18075f97af3d2af28ec7e63f0356cfc6",
+      "bytes": 2238,
+      "sha256": "25bf4935e8b4c7b4556b1f38ed04f849d69d845161a16182572c6725ab2e8b32"
+    }
+  },
+  "sources_unchanged": true,
+  "actual_video_runtime": "PENDING_FOLLOWUP_CI",
+  "runner_git_blob": "8e0952ee3e1142baeeb653c520ee91437b1a01c0"
+}

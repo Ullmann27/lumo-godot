@@ -1,0 +1,133 @@
+{
+  "checkpoint": "9b6aa0a68200891326888cd5f17ea4dcf855e4f9",
+  "executor_status": "UNAVAILABLE; filesystem loss is not confirmed",
+  "saved_source_blobs": [
+    {
+      "path": "tools/lumo_kart_art/review/meshy_surface_clearance.py",
+      "sha": "64c850b30ecad7d7c1dffb8e9ef6e1ea126bd250"
+    },
+    {
+      "path": "tools/lumo_kart_art/review/test_meshy_surface_clearance.py",
+      "sha": "ae379e849ad025ea1b3066d5d767d5f6920822a8"
+    },
+    {
+      "path": "tools/lumo_kart_art/review/gltf_mesh_geometry.py",
+      "sha": "dbae7e51a861e0ee1a8713601b9d482ec8393a41"
+    },
+    {
+      "path": "tools/lumo_kart_art/review/test_gltf_geometry_writer.py",
+      "sha": "c1ed9fd94cf7c3c09e49229735398c8f2c6906a7"
+    },
+    {
+      "path": "tools/lumo_kart_art/review/build_driver_clearance_fleet.py",
+      "sha": "7a0185b1cea0ec640f971e85887dc848fa404ceb"
+    },
+    {
+      "path": "tools/lumo_kart_art/review/verify_tail_fleet.py",
+      "sha": "d88eceaf58bea891c9d4cc802da31c270912e1dc"
+    },
+    {
+      "path": "tools/lumo_kart_art/review/test_tail_fleet_geometry.py",
+      "sha": "c7db4bfe9f48ff360c7a156919de01fd4c9a62a9"
+    },
+    {
+      "path": "tools/lumo_kart_art/review/build_driver_clearance_spec_r03.py",
+      "sha": "34bf5a26ad502f6c5695de10c91ec9f950b585fd"
+    },
+    {
+      "path": "scripts/tests/kart_driver_clearance_candidate_capture.gd",
+      "sha": "7b3b62c150d4f45e7dccb74410ea62fb7c77456a"
+    }
+  ],
+  "spec": {
+    "path": "assets/kart/production/tail_passage/r03_driver_clearance.json",
+    "git_blob": "89f8d5da9dea764f9b5e0f133906392f3ae8d9ea",
+    "sha256": "1ae19d982da95a83d42580f979ef710df14e4adc2a1abb3831032cbaead56c00"
+  },
+  "capture": {
+    "repository": "Ullmann27/lumo-godot",
+    "source_commit": "30084654b195343b04e13c83da9e2666c7663c96",
+    "run_id": 46298958863,
+    "artifact_id": 15326016228,
+    "bytes": 155614003,
+    "sha256": "0ed3239548d4d3673fc67c12ab2e8266c2694311947ad48957a0e81f0c3b19ec",
+    "captures_sha256": "92a67f1df7eecf1699ad7fff0f20cd61e3f5b3275ffa996df3ef7f6ef9cc0975",
+    "local_path_before_outage": "/tmp/lumo-driver-clearance/driver_source_300846.zip",
+    "recovery": "Download the entire original workflow artifact again and verify its exact SHA256. Compact or substituted archives are not accepted."
+  },
+  "candidates_not_uploaded_as_glb": [
+    {
+      "path": "/tmp/lumo-driver-clearance/r03-rim-comet-v2/assets/kart/production/driver_clearance/meshy/comet.glb",
+      "sha256": "6a98871de941ea9002afe6473b98b314aafc0b0b492c12a3c54cb3d3398c468e",
+      "triangles": 19427
+    },
+    {
+      "path": "/tmp/lumo-driver-clearance/r03-rim-comet-v2/assets/kart/production/driver_clearance/fleet/comet.glb",
+      "sha256": "796be670c297479c878fb2169cb422d8847a843c33de700d5694c3a5eca9db4e"
+    },
+    {
+      "path": "/tmp/lumo-driver-clearance/r03-integrated-comet/assets/kart/production/driver_clearance/meshy/comet.glb",
+      "sha256": "15636652e175623ffad496e51dd22b993efb3b8021813287362df9f304fdca71",
+      "triangles": 19427
+    }
+  ],
+  "regeneration": "The present fleet generator recreates all authored distances plus Meshy near via --close-only, --spec assets/kart/production/tail_passage/r03_driver_clearance.json. Candidate bytes must receive fresh independent checks. Tool metadata/NumPy differences mean previously observed full-file SHA values must not be presumed regenerated.",
+  "verified_equivalence": "Saved integrated-wrapper report proves equal positions, indices, UVs, tangents and outer normals to frozen v2. Three inner normal components differ by at most 5.144329406903125e-12; double provenance differs by at most 1.9817480989559044e-14.",
+  "render_images": [
+    {
+      "path": "docs/zero_state_20261129/evidence/comet_r03_rim_v2/comet_candidate_meshy_front.png",
+      "blob_sha": "4420f75521083ba230e8c958c23d7fb3f7385c2e",
+      "bytes": 277851,
+      "sha256": "02d7b29ba47a089772b9aa32c9709cdb334ba5a7b3873fbdbbdf1563705e1cb3"
+    },
+    {
+      "path": "docs/zero_state_20261129/evidence/comet_r03_rim_v2/comet_candidate_meshy_rear.png",
+      "blob_sha": "01e48e8ae7658a604dc8acc9dff6d6b93f9db83f",
+      "bytes": 259037,
+      "sha256": "b2b6c5e9bd37a85fe688ed017f54a34bc1bd5ab953303bf546f0938cd0e33521"
+    },
+    {
+      "path": "docs/zero_state_20261129/evidence/comet_r03_rim_v2/comet_candidate_meshy_side.png",
+      "blob_sha": "fa229fc878a964a2aaad304961c2aa0782403cf1",
+      "bytes": 263642,
+      "sha256": "da235ff9d77f0df8e930d3fa1aea933b49be9f6a4167f6acb08a61120ab1dcf9"
+    },
+    {
+      "path": "docs/zero_state_20261129/evidence/comet_r03_rim_v2/comet_candidate_meshy_cockpit.png",
+      "blob_sha": "627d7d58cf69b2b51e99ec1c53680b19052dadab",
+      "bytes": 576024,
+      "sha256": "43063b6963e6d4c13c5cf6cd7b315edea87265a1406c49f3ea011e9ed6ecfae9"
+    },
+    {
+      "path": "docs/zero_state_20261129/evidence/comet_r03_rim_v2/comet_original_meshy_side.png",
+      "blob_sha": "69d7eb573183bd118d8270c5257e807a86dff846",
+      "bytes": 261470,
+      "sha256": "995a10a1ddd1be6a46fbdaa3d7ed065f3a2a5ef585249f7e295526301d6f2426"
+    },
+    {
+      "path": "docs/zero_state_20261129/evidence/comet_r03_rim_v2/comet_original_meshy_cockpit.png",
+      "blob_sha": "0f77f93f56ce4832c68854996c83789b970eaf4b",
+      "bytes": 560377,
+      "sha256": "9d88cc319be5992d8f6d6fbab5c8fec83fb89bdb9ee2693c95ffaecd9f83203a"
+    },
+    {
+      "path": "docs/zero_state_20261129/evidence/comet_r03_rim_v2/comet_candidate_authored_side.png",
+      "blob_sha": "687e3a95a1ffa6c1ff198a8cfd4c2959013f0732",
+      "bytes": 244768,
+      "sha256": "0bc4ed5922ca5d680360fb3694f81fefb267c6d7fb15d319d5bc66d67e17e561"
+    }
+  ],
+  "other_local_data": "Nine of the sixteen current renderer PNGs and earlier discarded-candidate binaries were not uploaded as binaries; their local availability is unknown. Captures, generator reports, BVH reports and code listed in the checkpoint remain remote. No extracted current skin set existed.",
+  "freed_before_outage": {
+    "bytes": 35401432,
+    "inventory_blob": "f357a8c49334a1ff39d1d49db966ed116ca050e8",
+    "scope": "Only owned regenerable shader caches and a byte-identical duplicate of the retained v2 candidate. R03 archive and original screenshots were retained."
+  },
+  "acceptance": {
+    "runtime_registered": false,
+    "complete_fleet": false,
+    "far_lod_8000_3000": false,
+    "device_performance": false,
+    "old_strict_comet_bvh_status": "FAIL on historical/open Meshy components; 18 actual tests had zero crossings and zero contained driver vertices."
+  }
+}

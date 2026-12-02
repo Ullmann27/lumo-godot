@@ -73,13 +73,41 @@ func _fresh(mode: String = "race", track: String = "sonnenhafen") -> void:
 	await process_frame
 
 
-func _collect_first_box() -> void:
-	game.distance = game.item_box_distances[0]
-	game.previous_road_distance = game.distance
+func _place_pickup_probe(lap: int, offset: float = 0.0) -> void:
+	# This is a lifecycle fixture, not a lap-driving proof. Place its probe on
+	# the actual road with a consistent sampling hint and eligible motion.
+	# Moving only the transform can otherwise fake a swept ramp crossing;
+	# letting its speed decay can falsely pass a recollection assertion.
+	var at: float = game.item_box_distances[0] + offset
+	game.distance = float(lap) * game.track_length + at
+	game.previous_road_distance = at
 	game.checkpoint_index = int(game.distance / (game.track_length / 8.0))
-	game.player.position = game.item_boxes[0].position
+	game.lane = game.item_box_laterals[0]
+	game.player.position = game.world.position_at(at, game.lane)
+	var road: Dictionary = game.world.sample_road(game.player.position, at)
+	game.player.position.y = float(road.height) + 0.035 + game.world.ramp_height(at) + game.world.alternate_route_height(at, game.lane)
+	game.player_heading = game._heading(at)
+	game.speed = game.RESONANCE.MIN_PICKUP_SPEED + 1.0
+	game.physical_velocity = game.world.surface_velocity(road, game.world.forward(at), game.speed)
+	game.airborne = false
+	game.vertical_speed = 0.0
+	game.air_time = 0.0
+
+
+func _collect_first_box() -> void:
+	_place_pickup_probe(0)
+	# Diagnose the genuine resonance trigger before rebuilding or altering its
+	# production rules. A teleport fixture must still satisfy every gate.
+	print("[KartContinuityDiag] before: ringCount=%d item=%s airborne=%s speed=%.2f lap=%d distance=%.4f" % [
+		game.item_boxes.size(), game.item, str(game.airborne), game.speed,
+		int(game.distance / game.track_length),
+		game.player.position.distance_to(game.item_boxes[0].position)
+	])
 	game._track_events()
-	game._physics_process(0.0)
+	print("[KartContinuityDiag] after events: keys=%s item=%s" % [str(game.item_box_collected), game.item])
+	# A rendered race advances by a positive tick. The runtime correctly rejects
+	# zero/invalid time; use the real frame path to synchronize consumed visuals.
+	game._physics_process(STEP)
 	assert(game.item_box_collected.has(0), "The actual pickup is consumed in lap one")
 	assert(not game.item_boxes[0].visible, "Consumed pickup is hidden by the race runtime")
 	assert(not game.item.is_empty(), "The pickup actually awarded an item")
@@ -90,7 +118,8 @@ func _collect_first_box() -> void:
 func _cannot_recollect() -> void:
 	assert(game.item_box_collected.has(0), "Consumed pickup identity must survive the transition")
 	assert(not game.item_boxes[0].visible, "A consumed prism must stay invisible immediately")
-	game.player.position = game.item_boxes[0].position
+	_place_pickup_probe(0)
+	assert(game.item.is_empty(), "Recollection probe must have an empty item slot")
 	game._track_events()
 	assert(game.item.is_empty(), "The same lap cannot award the same prism again")
 
@@ -124,14 +153,13 @@ func _test_rebuild() -> void:
 	assert(game.result_id == result_before, "Quality change keeps the result identity")
 	_cannot_recollect()
 	game._resume()
-	game._physics_process(0.0)
+	game._physics_process(STEP)
 	_cannot_recollect()
 	# The per-lap key permits the next legitimate lap to use this pickup again.
-	game.player.position = game.world.position_at(game.item_box_distances[0] + 20.0)
-	game.distance += game.track_length
-	game._physics_process(0.0)
+	_place_pickup_probe(1, 20.0)
+	game._physics_process(STEP)
 	assert(game.item_boxes[0].visible, "A new lap releases the pickup normally")
-	game.player.position = game.item_boxes[0].position
+	_place_pickup_probe(1)
 	game._track_events()
 	assert(not game.item.is_empty() and game.item_box_collected.has(game.item_boxes.size()))
 	print("[KartContinuity] rebuild: consumed prism stays hidden; next lap releases it")
@@ -159,7 +187,7 @@ func _test_reopen() -> void:
 	assert(game.paused and game.result_id == result_before)
 	_cannot_recollect()
 	game._resume()
-	game._physics_process(0.0)
+	game._physics_process(STEP)
 	_cannot_recollect()
 	print("[KartContinuity] reopen: ConfigFile round-trip preserves prism and result ID")
 
@@ -519,7 +547,9 @@ func _test_lap_driven_reopen() -> void:
 	var gates: Array[Dictionary] = []
 	var last_gate := 0
 	var frames := 0
-	while game.checkpoint_index < 10 and not game.finished and frames < 6000:
+	# The 1.85 km circuit plus both ramps needs more than 100 simulated
+	# seconds to reach gate ten. Keep the actual driven-gate assertions.
+	while game.checkpoint_index < 10 and not game.finished and frames < 9000:
 		_lap_drive_step()
 		frames += 1
 		if game.checkpoint_index != last_gate:
@@ -737,7 +767,7 @@ func _test_lap_driven_reopen() -> void:
 		finished_payload,
 		reopened_payload
 	)
-	var stats: Label = game.modal_column.get_node("ResultStats")
+	var stats: Control = game.modal_column.get_node("ResultStats")
 	var stats_text: String = stats.text
 	var stats_visible: bool = stats.is_visible_in_tree()
 	_lap_check(

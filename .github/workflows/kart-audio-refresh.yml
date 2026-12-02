@@ -1,0 +1,56 @@
+name: Kart recorded engines and racing music
+on:
+  push:
+    branches:
+      - fix/kart-distinct-engine-audio-20261129
+      - integration/lumo-fleet-audio-20261129
+      - integration/lumo-four-chat-zero-20261129
+  pull_request:
+    paths:
+      - 'scripts/games/kart_audio.gd'
+      - 'scripts/games/kart_fx/kart_motor_voice.gd'
+      - 'assets/audio/kart/motors/**'
+      - 'assets/audio/kart/music_refresh/**'
+      - 'scripts/tests/kart_sample_motor_regression.gd'
+      - 'scripts/tests/kart_motor_loop_bounds.gd'
+      - 'scripts/tests/kart_music_refresh_regression.gd'
+      - 'tools/tests/test_kart_motor_samples.py'
+      - 'tools/run_kart_audio_checks.py'
+      - '.github/workflows/kart-audio-refresh.yml'
+permissions:
+  contents: read
+concurrency:
+  group: kart-audio-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tools
+            assets/audio/kart
+      - name: Install checksum-pinned target engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          printf '%s  %s\n' d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3 "$RUNNER_TEMP/godot.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-audio"
+      - name: Check real PCM, driving states, music and packaged audio
+        shell: bash
+        run: |
+          python3 tools/run_kart_audio_checks.py --godot "$RUNNER_TEMP/godot-audio/Godot_v4.6.3-stable_linux.x86_64" --output exports/kart-audio
+      - name: Preserve exact source and mixer evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kart-recorded-audio-${{ github.run_id }}
+          path: exports/kart-audio/
+          if-no-files-found: error
+          retention-days: 14

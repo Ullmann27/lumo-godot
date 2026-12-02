@@ -79,6 +79,44 @@ static func mountain() -> ArrayMesh:
 	], 11, 0.26)
 
 
+## A long windward cliff, a split ridgeline and a shallow lee slope. The
+## outer rows and the two headlands descend below the harbour waterline.
+static func coastal_headland() -> ArrayMesh:
+	# Columns run along the coast. A notch separates the two main outcrops.
+	var heights := PackedFloat32Array([0.0, 0.13, 0.20, 0.40, 0.54, 0.50, 0.68, 0.91, 0.78, 0.43, 0.51, 0.76, 0.64, 0.39, 0.18, 0.0])
+	var widths := PackedFloat32Array([0.03, 0.34, 0.31, 0.42, 0.62, 0.53, 0.62, 0.77, 0.68, 0.51, 0.63, 0.72, 0.55, 0.46, 0.28, 0.03])
+	# Across the ridge, first the submerged toe and wave-cut ledge, then
+	# the fractured cliff face and finally the longer inland descent.
+	var section := PackedVector2Array([
+		Vector2(-1.0, 0.0), Vector2(-0.86, 0.20), Vector2(-0.66, 0.29),
+		Vector2(-0.56, 0.87), Vector2(-0.27, 1.0), Vector2(0.15, 0.78),
+		Vector2(0.57, 0.37), Vector2(1.0, 0.0),
+	])
+	var vertices := PackedVector3Array()
+	for column in heights.size():
+		var fraction := float(column) / (heights.size() - 1)
+		var centre := 0.11 * sin(fraction * 9.1) + 0.13 * sin(fraction * 4.3)
+		for row in section.size():
+			var cross_section := section[row]
+			var erosion := sin(float(column) * 2.8 + float(row) * 1.9) * 0.055
+			vertices.append(Vector3(
+				lerpf(-1.19, 1.19, fraction),
+				-0.09 + heights[column] * cross_section.y * (1.0 + erosion),
+				centre + (cross_section.x + erosion) * widths[column]
+			))
+	var mesh := SurfaceTool.new()
+	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for column in range(heights.size() - 1):
+		for row in range(section.size() - 1):
+			var a := column * section.size() + row
+			var b := a + section.size()
+			for index in [a, b, a + 1, b, b + 1, a + 1]:
+				mesh.add_vertex(vertices[index])
+	mesh.generate_normals()
+	mesh.index()
+	return mesh.commit()
+
+
 static func sail() -> ArrayMesh:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)

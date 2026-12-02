@@ -1,0 +1,18 @@
+{
+  "yaml_valid": true,
+  "yaml_parser_version": "6.0.3",
+  "bash_exit": 0,
+  "python_syntax_valid": true,
+  "source_count": 11,
+  "source_mismatches": [],
+  "runner_sha256": "8ac95a6b48565cade469f7eed835aab98b9d660e4020c07d5f590f5ecdcfed4a",
+  "probe_sha256": "0f8d96a21b3edc4a1fc0740b5be998545f41fad08e9f00df8931beb6e0a21b9e",
+  "step_sha256": "207312a28f629c26550601f41636129baa28b9081b798214e9e9caa204abaae0",
+  "actual_final_report_accepted": true,
+  "actual_final_report_body_bindings": [
+    true,
+    true,
+    true
+  ],
+  "scope": "Final probe parsed and executed against existing genuine imports; no second local four-cell import is claimed."
+}

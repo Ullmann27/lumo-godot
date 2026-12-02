@@ -1,0 +1,174 @@
+{
+  "runner_sha256": "8ac95a6b48565cade469f7eed835aab98b9d660e4020c07d5f590f5ecdcfed4a",
+  "verifier_sha256": "e57aab8a62a952b89d95dbb5ec1875fe5b620599d1219a9b6276d65d6d559ca4",
+  "process_cases": [
+    {
+      "case": "clean",
+      "expected_accepted": true,
+      "observed": {
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.015971,
+        "log_file": "clean.log",
+        "log_sha256": "4867112910994b465efbfa535f718a5d6f121d7ea16434766583634b287a51e7",
+        "engine_errors": [],
+        "accepted": true
+      }
+    },
+    {
+      "case": "script_error",
+      "expected_accepted": false,
+      "observed": {
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.015607,
+        "log_file": "script_error.log",
+        "log_sha256": "950af9a5663b60b20951a9d20afbe40a7452725341ce55a6ba676aab03351fbf",
+        "engine_errors": [
+          "SCRIPT ERROR: bad state"
+        ],
+        "accepted": false
+      }
+    },
+    {
+      "case": "parse_error",
+      "expected_accepted": false,
+      "observed": {
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.015592,
+        "log_file": "parse_error.log",
+        "log_sha256": "0c0a1f4c46de484ff67964761a8405f2cd6a224f859a30be0af1f0f8b09deb7c",
+        "engine_errors": [
+          "Parse Error: bad code"
+        ],
+        "accepted": false
+      }
+    },
+    {
+      "case": "compile_error",
+      "expected_accepted": false,
+      "observed": {
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.007622,
+        "log_file": "compile_error.log",
+        "log_sha256": "02ddb15f961902b83ce2ad71b4005a66087b14cfd69bab0eee40011f3bd5f265",
+        "engine_errors": [
+          "Compile Error: invalid"
+        ],
+        "accepted": false
+      }
+    },
+    {
+      "case": "shader_error",
+      "expected_accepted": false,
+      "observed": {
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.015578,
+        "log_file": "shader_error.log",
+        "log_sha256": "431839ef87c48432f79063acf3cefc0c2592033b9d0c93021aa5586f9ea8e1e9",
+        "engine_errors": [
+          "Shader compilation failed"
+        ],
+        "accepted": false
+      }
+    },
+    {
+      "case": "engine_error",
+      "expected_accepted": false,
+      "observed": {
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.015676,
+        "log_file": "engine_error.log",
+        "log_sha256": "ff2495a5d7db99f2dc19b72c13785597c15ed114b73a6129297318a5403e0e87",
+        "engine_errors": [
+          "ERROR: decoder failure"
+        ],
+        "accepted": false
+      }
+    },
+    {
+      "case": "failed_assert",
+      "expected_accepted": false,
+      "observed": {
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.017044,
+        "log_file": "failed_assert.log",
+        "log_sha256": "1deb5f0bbecd2eba573f24d889b4bf4d8dfabf5d03795774ee9d5bbc1f103c91",
+        "engine_errors": [
+          "[Probe] FAIL: bad geometry"
+        ],
+        "accepted": false
+      }
+    },
+    {
+      "case": "nonzero",
+      "expected_accepted": false,
+      "observed": {
+        "exit_code": 2,
+        "timed_out": false,
+        "elapsed_seconds": 0.015753,
+        "log_file": "nonzero.log",
+        "log_sha256": "69a73f45dba93b17014ab9ced9893945592bb7372dfe589c69d2281d20d82656",
+        "engine_errors": [],
+        "accepted": false
+      }
+    },
+    {
+      "case": "timeout",
+      "expected_accepted": false,
+      "observed": {
+        "exit_code": 124,
+        "timed_out": true,
+        "elapsed_seconds": 0.05371,
+        "log_file": "timeout.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "engine_errors": [],
+        "accepted": false
+      }
+    }
+  ],
+  "report_cases": [
+    {
+      "case": "raw_mismatch_bounded_pass",
+      "expected_accepted": true,
+      "actual_accepted": true
+    },
+    {
+      "case": "bounded_false",
+      "expected_accepted": false,
+      "actual_accepted": false
+    },
+    {
+      "case": "missing_binding",
+      "expected_accepted": false,
+      "actual_accepted": false
+    },
+    {
+      "case": "truthy_non_bool",
+      "expected_accepted": false,
+      "actual_accepted": false
+    },
+    {
+      "case": "missing_lod",
+      "expected_accepted": false,
+      "actual_accepted": false
+    },
+    {
+      "case": "changed_prepared",
+      "expected_accepted": false,
+      "actual_accepted": false
+    },
+    {
+      "case": "reported_error",
+      "expected_accepted": false,
+      "actual_accepted": false
+    }
+  ],
+  "checks": 16,
+  "failures": []
+}

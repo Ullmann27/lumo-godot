@@ -1,0 +1,220 @@
+{
+  "scope": "Local actual-method regression, no provider or Android approval",
+  "source_base": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "candidate_tree": "f574f9b3967ac2a6adac3443e2af031829c7f93b",
+  "runs": [
+    {
+      "phase": "original-red",
+      "command": [
+        "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--single-threaded-scene",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/producer-work-a21a8b30/pck-export",
+        "--script",
+        "res://scripts/tests/kart_candidate_policy_regression.gd",
+        "--",
+        "--output=/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/local-validation-a21/policy-red-green-v2/original-red.json"
+      ],
+      "exit_code": 1,
+      "seconds": 0.965737,
+      "log_sha256": "70c6682afceaff5fc2ee36c2896fc6efbc7e98518598d7fab67d86822e205682",
+      "evidence": {
+        "checks": [
+          {
+            "label": "candidate policy is fixed offline",
+            "passed": true
+          },
+          {
+            "label": "disabled configuration returns false",
+            "passed": true
+          },
+          {
+            "label": "disabled configuration creates no identity file",
+            "passed": false
+          },
+          {
+            "label": "disabled configuration creates no account key",
+            "passed": false
+          },
+          {
+            "label": "old launch profile name cannot become the shared driver",
+            "passed": false
+          }
+        ],
+        "failure_count": 3,
+        "failures": [
+          "disabled configuration creates no identity file",
+          "disabled configuration creates no account key",
+          "old launch profile name cannot become the shared driver"
+        ],
+        "physical_android_test": false
+      }
+    },
+    {
+      "phase": "candidate-green",
+      "command": [
+        "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--single-threaded-scene",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/producer-work-a21a8b30/pck-export",
+        "--script",
+        "res://scripts/tests/kart_candidate_policy_regression.gd",
+        "--",
+        "--output=/workspace/library-files/lumo-build-staging-20261201-dpsfccii/native-agent/local-validation-a21/policy-red-green-v2/candidate-green.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.715312,
+      "log_sha256": "8429b65fc3ba4ef8bc7844a0db15453d1bcd53cfc4bc03b6cebfde2bb60d9799",
+      "evidence": {
+        "checks": [
+          {
+            "label": "candidate policy is fixed offline",
+            "passed": true
+          },
+          {
+            "label": "disabled configuration returns false",
+            "passed": true
+          },
+          {
+            "label": "disabled configuration creates no identity file",
+            "passed": true
+          },
+          {
+            "label": "disabled configuration creates no account key",
+            "passed": true
+          },
+          {
+            "label": "old launch profile name cannot become the shared driver",
+            "passed": true
+          },
+          {
+            "label": "synthetic old identity is stored for the migration counterexample",
+            "passed": true
+          },
+          {
+            "label": "old configured endpoint cannot enable accounts",
+            "passed": true
+          },
+          {
+            "label": "old account key is not loaded by the disabled feature",
+            "passed": true
+          },
+          {
+            "label": "existing identity bytes are retained without changes",
+            "passed": true
+          },
+          {
+            "label": "direct alias API cannot create an account",
+            "passed": true
+          },
+          {
+            "label": "direct alias API cannot rewrite the existing identity",
+            "passed": true
+          },
+          {
+            "label": "valid injected session fields cannot create a WebSocket",
+            "passed": true
+          },
+          {
+            "label": "legacy loopback switch cannot override the product policy",
+            "passed": true
+          },
+          {
+            "label": "direct send and poll remain inactive",
+            "passed": true
+          },
+          {
+            "label": "disabled LAN does not expose a device network address",
+            "passed": true
+          },
+          {
+            "label": "direct host API cannot create an ENet server",
+            "passed": true
+          },
+          {
+            "label": "direct join API cannot create an ENet client",
+            "passed": true
+          },
+          {
+            "label": "direct LAN polling retains no player identity or peer",
+            "passed": true
+          },
+          {
+            "label": "direct online race entry creates no account session or dead button",
+            "passed": true
+          },
+          {
+            "label": "direct LAN race entry creates no network session or dead button",
+            "passed": true
+          },
+          {
+            "label": "legacy enabled host and router options cannot attach transports",
+            "passed": true
+          },
+          {
+            "label": "deliberate local ghost sharing remains available",
+            "passed": true
+          },
+          {
+            "label": "launch and old settings never share a file automatically",
+            "passed": true
+          },
+          {
+            "label": "original saved best run still exports through the original codec",
+            "passed": true
+          },
+          {
+            "label": "exported payload uses the neutral driver independently of old fields",
+            "passed": true
+          },
+          {
+            "label": "sharing never rewrites the saved best-run frames",
+            "passed": true
+          },
+          {
+            "label": "preparing export does not invoke sharing",
+            "passed": true
+          },
+          {
+            "label": "only the explicit share action reaches the host chooser bridge",
+            "passed": true
+          },
+          {
+            "label": "shared filename excludes any profile name",
+            "passed": true
+          },
+          {
+            "label": "shared title uses the neutral name",
+            "passed": true
+          },
+          {
+            "label": "actual chooser payload is a valid neutral ghost",
+            "passed": true
+          },
+          {
+            "label": "explicit validated local file import remains usable",
+            "passed": true
+          },
+          {
+            "label": "local file import retains the existing permission gate",
+            "passed": true
+          },
+          {
+            "label": "disabled sharing never calls the chooser",
+            "passed": true
+          }
+        ],
+        "failure_count": 0,
+        "failures": [],
+        "physical_android_test": false
+      }
+    }
+  ],
+  "original_files_restored": true
+}

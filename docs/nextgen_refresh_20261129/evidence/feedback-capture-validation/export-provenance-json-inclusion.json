@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "scope": "Exact addition of two provenance JSON resources to three existing export include lists. Runtime code still binds imported mesh buffers; no build or exported-pack acceptance is claimed by this configuration check.",
+  "path": "export_presets.cfg",
+  "before_sha256": "e3bd8530aac77bece732c02070bbbaed776e2e93a82d4419e11aefb4aca04806",
+  "after_sha256": "a9e076028b5390e4ba720f30498dbba1d419d46cc946e262e518c180f3693e89",
+  "presets": [
+    {
+      "existing_paths": 14,
+      "added_paths": [
+        "assets/kart/production/meshy_lods/manifest.json",
+        "assets/kart/production/meshy_feedback/manifest.json"
+      ]
+    },
+    {
+      "existing_paths": 20,
+      "added_paths": [
+        "assets/kart/production/meshy_lods/manifest.json",
+        "assets/kart/production/meshy_feedback/manifest.json"
+      ]
+    },
+    {
+      "existing_paths": 14,
+      "added_paths": [
+        "assets/kart/production/meshy_lods/manifest.json",
+        "assets/kart/production/meshy_feedback/manifest.json"
+      ]
+    }
+  ],
+  "other_export_settings_unchanged": true
+}

@@ -1,0 +1,9 @@
+2026-11-29T21:17:46.2430516Z [Mobile] actual Android View insets { "view_size": (2400.0, 1080.0), "decor_size": (2400.0, 1080.0), "render_rect": [P: (0.0, 0.0), S: (2400.0, 1080.0)], "system_insets": [P: (136.0, 63.0), S: (0.0, 63.0)], "insets": [P: (136.0, 63.0), S: (0.0, 63.0)], "window_size": (2400, 1080) }
+2026-11-29T21:17:46.9602437Z [Mobile] actual Android View insets { "view_size": (2400.0, 1080.0), "decor_size": (2400.0, 1080.0), "render_rect": [P: (0.0, 0.0), S: (2400.0, 1080.0)], "system_insets": [P: (0.0, 63.0), S: (136.0, 63.0)], "insets": [P: (0.0, 63.0), S: (136.0, 63.0)], "window_size": (2400, 1080) }
+2026-11-29T21:17:47.0601455Z [Mobile] actual Android View insets { "view_size": (2400.0, 1080.0), "decor_size": (2400.0, 1080.0), "render_rect": [P: (0.0, 0.0), S: (2400.0, 1080.0)], "system_insets": [P: (136.0, 63.0), S: (0.0, 63.0)], "insets": [P: (136.0, 63.0), S: (0.0, 63.0)], "window_size": (2400, 1080) }
+2026-11-29T21:17:47.1607549Z SCRIPT ERROR: Cannot call method 'get_visible_rect' on a null value.
+2026-11-29T21:17:47.1618624Z           at: _update_director_view (res://scripts/lumo_next/learning_world_next.gd:383)
+2026-11-29T21:17:47.1619205Z           GDScript backtrace (most recent call first):
+2026-11-29T21:17:47.1619677Z               [0] _update_director_view (res://scripts/lumo_next/learning_world_next.gd:383)
+2026-11-29T21:17:47.1620199Z               [1] _layout (res://scripts/lumo_next/learning_world_next.gd:267)
+2026-11-29T21:17:47.1842625Z [ProbeRunner] FAIL: clean exit and required success marker were not both present; exit_code=-15 engine_error=True timed_out=False required_marker_seen=False

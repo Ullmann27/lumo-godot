@@ -1,0 +1,16 @@
+      - name: Compare four isolated fresh-import settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof="$GITHUB_WORKSPACE/meshy-proof/fresh-import-matrix"
+          mkdir -p "$proof"
+          probe="$RUNNER_TEMP/lumo-meshy-fresh-import.gd"
+          cp docs/nextgen_refresh_20261129/evidence/mesh-feedback-body-binding-20261129/probe_meshy_fresh_import.gd.txt "$probe"
+          timeout 1200s python3 docs/nextgen_refresh_20261129/evidence/mesh-feedback-body-binding-20261129/run_meshy_fresh_import_matrix.py \
+            --source-root "$GITHUB_WORKSPACE" \
+            --godot "$RUNNER_TEMP/godot/godot" \
+            --probe "$probe" \
+            --work-root "$RUNNER_TEMP/lumo-meshy-fresh-import-projects" \
+            --output-dir "$proof" \
+            2>&1 | tee "$proof/runner.log"
+          grep -F '[MeshyFreshImport] CAPTURED: 4 fresh-import cells' "$proof/runner.log"

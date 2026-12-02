@@ -1,0 +1,346 @@
+[
+  {
+    "path": "assets/kart/production/meshy_feedback/blitz_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ff5f44168fbade036b0a89a6df198826b4238481",
+    "size": 3576,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/ff5f44168fbade036b0a89a6df198826b4238481"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/blitz_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bd0bc8d3992fd8b32502cdbeefc4540d7a852c13",
+    "size": 3540,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/bd0bc8d3992fd8b32502cdbeefc4540d7a852c13"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/blitz_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ef3bc24c43c1879bb8848adfc208228d3ffd5205",
+    "size": 3541,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/ef3bc24c43c1879bb8848adfc208228d3ffd5205"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/boru_rally_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7c39a2db636ccfc563a2394f08b2513e8fc6c6ff",
+    "size": 14948,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/7c39a2db636ccfc563a2394f08b2513e8fc6c6ff"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/boru_rally_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d7d5900825a3bff670b29f4f0b44fe07c25a20c3",
+    "size": 14123,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/d7d5900825a3bff670b29f4f0b44fe07c25a20c3"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/boru_rally_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b646a0aa8b9bc138d1e6eb91a9385b769fa834c0",
+    "size": 14123,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/b646a0aa8b9bc138d1e6eb91a9385b769fa834c0"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/comet_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e52d6e1333ec4b496db992362d7453905e2085a3",
+    "size": 9765,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/e52d6e1333ec4b496db992362d7453905e2085a3"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/comet_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7e38f5bda849a7256870abebef291629ab31fa93",
+    "size": 8262,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/7e38f5bda849a7256870abebef291629ab31fa93"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/comet_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d92249d7235a327c25b4880dfc2b5d636f6afe9f",
+    "size": 7839,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/d92249d7235a327c25b4880dfc2b5d636f6afe9f"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/gecko_velo_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1b6a9f65683ba5667462b2e2a54690ae54607dc5",
+    "size": 6763,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/1b6a9f65683ba5667462b2e2a54690ae54607dc5"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/gecko_velo_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d08aed3a650b37fb4117362841d1d3e705243625",
+    "size": 5908,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/d08aed3a650b37fb4117362841d1d3e705243625"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/gecko_velo_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d3282965e7ae00bc97a819692b4ace49291e974f",
+    "size": 5820,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/d3282965e7ae00bc97a819692b4ace49291e974f"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/glider_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c046d350c556622dd1f6ff65c90094daab98e294",
+    "size": 4231,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/c046d350c556622dd1f6ff65c90094daab98e294"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/glider_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f6eb743d5137462f65f74dcd6708441e51864e14",
+    "size": 4219,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/f6eb743d5137462f65f74dcd6708441e51864e14"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/glider_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8563c3a68dbe2e71b0dfe4186bbd2dd33a63f847",
+    "size": 3678,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/8563c3a68dbe2e71b0dfe4186bbd2dd33a63f847"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/iva_aurora_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "eaaf3a0587911d0d30a4b9ad6af4190cfbb994c6",
+    "size": 4957,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/eaaf3a0587911d0d30a4b9ad6af4190cfbb994c6"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/iva_aurora_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0f8d25e817a7de1db51a74630f8674dc90cc03d2",
+    "size": 4383,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/0f8d25e817a7de1db51a74630f8674dc90cc03d2"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/iva_aurora_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "54477204c9e203fc8fe1e44aa1b90d24fed28d16",
+    "size": 4173,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/54477204c9e203fc8fe1e44aa1b90d24fed28d16"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/koloss_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1ff3dad0963a02b9112e2c15b4c9888f726406ed",
+    "size": 7233,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/1ff3dad0963a02b9112e2c15b4c9888f726406ed"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/koloss_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b2665a53f641d6eb5b5e1b52432aae7c59b14b9a",
+    "size": 6510,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/b2665a53f641d6eb5b5e1b52432aae7c59b14b9a"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/koloss_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7e64cb9135e08414d3008f4e5bbc00daca2cc7c4",
+    "size": 6105,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/7e64cb9135e08414d3008f4e5bbc00daca2cc7c4"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7d82fc1588652a6577d720de9a6670365632ec8a",
+    "size": 23404,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/7d82fc1588652a6577d720de9a6670365632ec8a"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/nala_comet_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5674dd0db1ab6165fc64fe378706beebd1c8d1fd",
+    "size": 14326,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/5674dd0db1ab6165fc64fe378706beebd1c8d1fd"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/nala_comet_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "063cfcaf65b9e008bdd2c4520141cb873fb893cf",
+    "size": 12303,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/063cfcaf65b9e008bdd2c4520141cb873fb893cf"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/nala_comet_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "81b620a82ed4e7258482eedb4b7f1566ad64333c",
+    "size": 12459,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/81b620a82ed4e7258482eedb4b7f1566ad64333c"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/noa_tide_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "711e2337002d1b8cc9e715e42ae344b342ee242e",
+    "size": 7439,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/711e2337002d1b8cc9e715e42ae344b342ee242e"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/noa_tide_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0d134267c02b6d44406a38578beeab991140e3ca",
+    "size": 6604,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/0d134267c02b6d44406a38578beeab991140e3ca"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/noa_tide_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6c2a3d97ac70521b744d594103bec165ebd86f58",
+    "size": 6504,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/6c2a3d97ac70521b744d594103bec165ebd86f58"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/phantom_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9d48cd3edba46ef4e41c3daecbb80bc21433d96a",
+    "size": 53355,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/9d48cd3edba46ef4e41c3daecbb80bc21433d96a"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/phantom_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9cf563d4e51ebbe5ecd4dba2050c352f308aaafe",
+    "size": 47478,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/9cf563d4e51ebbe5ecd4dba2050c352f308aaafe"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/phantom_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "57712bcc1c1350fe345662e62d456e2dd85d8984",
+    "size": 44667,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/57712bcc1c1350fe345662e62d456e2dd85d8984"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/stella_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "324c9a131252d5fc7275067abd7525d9db9633b1",
+    "size": 12157,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/324c9a131252d5fc7275067abd7525d9db9633b1"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/stella_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3b9e3bcf382238f92387d5d3d91ad8fc2a34bbd0",
+    "size": 10292,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/3b9e3bcf382238f92387d5d3d91ad8fc2a34bbd0"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/stella_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8dbe9cc9042c1f996922544fb1d2ce7168c82414",
+    "size": 9564,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/8dbe9cc9042c1f996922544fb1d2ce7168c82414"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/terra_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "67ee5ce02bc944d8ab2905a62a193aa027776f40",
+    "size": 7987,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/67ee5ce02bc944d8ab2905a62a193aa027776f40"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/terra_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6e8732d0b59cbd57e513d2931f2c710aa812e2d7",
+    "size": 6963,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/6e8732d0b59cbd57e513d2931f2c710aa812e2d7"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/terra_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a68ed90083a3b8a0947a1a2d3df894b490f886f1",
+    "size": 6735,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/a68ed90083a3b8a0947a1a2d3df894b490f886f1"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/turbo_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "24229879aee19d42a248aa918ecfd11a0a449dd0",
+    "size": 28319,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/24229879aee19d42a248aa918ecfd11a0a449dd0"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/turbo_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5eeca086870c997c2e96c200f29586145584757c",
+    "size": 23098,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/5eeca086870c997c2e96c200f29586145584757c"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/turbo_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c2cd92efe2161e28ed1402678dd5fa575c83b08b",
+    "size": 19139,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/c2cd92efe2161e28ed1402678dd5fa575c83b08b"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/zuri_volt_lod0.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "97972513a7d0717677552fa8edd247d723bd8fb3",
+    "size": 8773,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/97972513a7d0717677552fa8edd247d723bd8fb3"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/zuri_volt_lod1.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8296a5c7c4ce5b260a4d110351a14b65af16f2f4",
+    "size": 7209,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/8296a5c7c4ce5b260a4d110351a14b65af16f2f4"
+  },
+  {
+    "path": "assets/kart/production/meshy_feedback/zuri_volt_lod2.res",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "96a41f40fa39f85f6b6655579419873e1103bbab",
+    "size": 7385,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/blobs/96a41f40fa39f85f6b6655579419873e1103bbab"
+  }
+]

@@ -174,7 +174,7 @@ func _run() -> void:
 				game.opponent_distances[i], game.opponent_lanes[i]
 			)
 			game.opponent_headings[i] = game._heading(game.opponent_distances[i])
-		game._physics_process(0.0)
+		game._physics_process(1.0 / 60.0)
 		game._update_camera(1.0, true)
 		await _capture("sonnenhafen-fleet-" + str(roundi(fraction * 100)))
 	root.size = Vector2i(640, 320)

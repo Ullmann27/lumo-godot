@@ -1,0 +1,58 @@
+[
+  {
+    "script": "completeness_2094_regression",
+    "exit_code": 0,
+    "seconds": 1.018,
+    "source_commit": "b5d2bacf4550626a1a171b6d3db68779a214aae3",
+    "log": "../qa/completeness_2094_regression.log"
+  },
+  {
+    "script": "build_defense_regression",
+    "exit_code": 0,
+    "seconds": 0.64,
+    "source_commit": "b5d2bacf4550626a1a171b6d3db68779a214aae3",
+    "log": "../qa/build_defense_regression.log"
+  },
+  {
+    "script": "build_campaign_map_regression",
+    "exit_code": 0,
+    "seconds": 3.451,
+    "source_commit": "b5d2bacf4550626a1a171b6d3db68779a214aae3",
+    "log": "../qa/build_campaign_map_regression.log"
+  },
+  {
+    "script": "lumo_world_sonnenhafen_save_regression",
+    "exit_code": 0,
+    "seconds": 21.841,
+    "source_commit": "b5d2bacf4550626a1a171b6d3db68779a214aae3",
+    "log": "../qa/lumo_world_sonnenhafen_save_regression.log"
+  },
+  {
+    "script": "lumo_world_waldheim_regression",
+    "exit_code": 0,
+    "seconds": 60.092,
+    "source_commit": "b5d2bacf4550626a1a171b6d3db68779a214aae3",
+    "log": "../qa/lumo_world_waldheim_regression.log"
+  },
+  {
+    "script": "lumo_world_sternenstadt_regression",
+    "exit_code": 0,
+    "seconds": 35.645,
+    "source_commit": "b5d2bacf4550626a1a171b6d3db68779a214aae3",
+    "log": "../qa/lumo_world_sternenstadt_regression.log"
+  },
+  {
+    "script": "lumo_world_open_world_integration_regression",
+    "exit_code": 0,
+    "seconds": 12.608,
+    "source_commit": "b5d2bacf4550626a1a171b6d3db68779a214aae3",
+    "log": "../qa/lumo_world_open_world_integration_regression.log"
+  },
+  {
+    "script": "learning_world_regression",
+    "exit_code": 0,
+    "seconds": 20.866,
+    "source_commit": "b5d2bacf4550626a1a171b6d3db68779a214aae3",
+    "log": "../qa/learning_world_regression.log"
+  }
+]

@@ -1,0 +1,120 @@
+{
+  "result": "PASS",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "profiles": [
+    {
+      "path": "assets/kart/production/meshy_lods/blitz_lod1.glb.import",
+      "sha256": "438205f3d9c6a925fd582990c6722ffa88db9a51b0366f508d8d930db79abbe5"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/blitz_lod2.glb.import",
+      "sha256": "e17362e3054bb215386b2da1f362655cf5b8c20da2b0d15f4fdaca1961ded7bd"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/boru_rally_lod1.glb.import",
+      "sha256": "f866f2e80c2419c9dae5e249b48126d162f4522804a210fbc933662cd5eec0e9"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/boru_rally_lod2.glb.import",
+      "sha256": "b7a88bf5c4ddb4afc2c4016d1d629df19c6f5796608586c86239a4a7195a7a72"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/comet_lod1.glb.import",
+      "sha256": "dad41c53152da8be6bcb850b9532a4b8663bb58b1153f3452facbd78034ae88f"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/comet_lod2.glb.import",
+      "sha256": "027bca3e5abc5242993e602ee8b3fbdd57bb5ff3c6f2154972d6f5c9581df3b1"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/gecko_velo_lod1.glb.import",
+      "sha256": "978dd57f182585f4d422a0c0ab351c6684f646fbd4f40a96758fe9979894ff0a"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/gecko_velo_lod2.glb.import",
+      "sha256": "6e6867877c53d9947945d203efcd053243c7b462af73619a6008d91bf4026648"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/glider_lod1.glb.import",
+      "sha256": "17ff3c78d4e66110c459577187945a103fd9acde1c8ade9a167fc8e14cfc5865"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/glider_lod2.glb.import",
+      "sha256": "2c604bf3ff11f28bcd821dedff84698de4a4ea80103b770d859e8906952f4c92"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/iva_aurora_lod1.glb.import",
+      "sha256": "6fe0946348a03a28113c1bff136e2fa75fdaed25e42f1c7d9ba3185c19ba2d1b"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/iva_aurora_lod2.glb.import",
+      "sha256": "2272b4695069adbe7d23ee4e2bcf87ed198865c32f13cb977cc1b222ed98f0d4"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/koloss_lod1.glb.import",
+      "sha256": "f7aed49364ef424bd371badde3f8c537f6683e7a2b146009ecf6f0f105f41931"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/koloss_lod2.glb.import",
+      "sha256": "b3aae4ec49a5b180f562f5ba70c5aa891762098a18ca12e7e65b8b5636bd4dc6"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/nala_comet_lod1.glb.import",
+      "sha256": "8b1e5fa580f5d932f034a51d6bdbdee902b7fffdd137070bc1e659e755b4d554"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/nala_comet_lod2.glb.import",
+      "sha256": "22043774f72b2c23ff805b5104d0e2aa92206792e24882c96663d938fe2fa839"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/noa_tide_lod1.glb.import",
+      "sha256": "b18bdc328c61db69d537964160504d262f283bb2b92c10dc5db814ba5455d42b"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/noa_tide_lod2.glb.import",
+      "sha256": "1d1fd2a6513bff6795407cc707a2ff496129286051d6ead43a1f93ac67c1128a"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/phantom_lod1.glb.import",
+      "sha256": "ebd35da36ccce452838e29247b47a5f2fda308987c4efdd0da97e464398ba65c"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/phantom_lod2.glb.import",
+      "sha256": "94f665bfc09b685e1ab6be7db70185231cb354a73253a99d052cc4d77f5f5643"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/stella_lod1.glb.import",
+      "sha256": "893e572b56496d71fe4887e400b70df7c734c8941441830fda58091ae4615b05"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/stella_lod2.glb.import",
+      "sha256": "40f3bf3a10516b357a102c02abb84d0d72b0c6f112d65fe9c1b854948310f9ec"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/terra_lod1.glb.import",
+      "sha256": "0efd787d4db61376f3cb86c831c7677fa0cc3c127bd1e4e3594dc2b0e5ce82fd"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/terra_lod2.glb.import",
+      "sha256": "b3e660fa12321b848c7dbbc695660d9b466c0e3dc8a99470525ee880a03fa64b"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/turbo_lod1.glb.import",
+      "sha256": "dfa03fbc6ebb702cbe80ccb0d75c241056638204716897f3143b113d91ec33cb"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/turbo_lod2.glb.import",
+      "sha256": "f7b231ca2e65535bf0d52ad7e248cbc89a08bfd450ed9e6ba38818912e02f2b4"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/zuri_volt_lod1.glb.import",
+      "sha256": "fdcd41dcbcbf37295f1b596a46e70ee2965bccba36f858eef5d5d6ba16dacf50"
+    },
+    {
+      "path": "assets/kart/production/meshy_lods/zuri_volt_lod2.glb.import",
+      "sha256": "f4cefe970afc0750e17ea5522b0958916ade47ce5ce13703e759984705759009"
+    }
+  ],
+  "scope": "Fresh recovery import of 28 committed material-free GLB derivatives; independent of the full runtime and renderer CI checks.",
+  "previous_runtime_logs": "not_recovered"
+}

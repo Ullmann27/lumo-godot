@@ -1,0 +1,109 @@
+{
+  "schema": "lumo.parallel-source-selection/v1",
+  "base": "96a1a23f8668c93e38c54cfd34d831c9b3dc17f3",
+  "parallel_source": "fcf371340b027d232197c82fdc7765d93cc39575",
+  "files": [
+    {
+      "path": "scripts/games/kart_reference_runtime.gd",
+      "source_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "source_blob": "1089f4abf88a288e5f69bfa9e153e7aaea64de41",
+      "previous_sha256": "18fc7576ec36f83b676cf0df2b02f53319aaede4561a8cc32729eec1ad577d6c",
+      "sha256": "dd92aad7a92500513e14ea7f50a4cf29087fdc591088aebeba8b7eda9a6ae306"
+    },
+    {
+      "path": "scripts/tests/jump_regression.gd",
+      "source_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "source_blob": "bdc6cbc46c46b36e1d719c51a9a28eec4fcfe407",
+      "previous_sha256": "2335a274e495755f3ee861c03cb75c1ba699539a676eabb61e327500147e9046",
+      "sha256": "55291437b453128d699c1a17bdfa79d14aeb12582985c810406aeeabf956a7a8"
+    },
+    {
+      "path": "scripts/tests/kart_courses_driving_regression.gd",
+      "source_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "source_blob": "b74ef2ecf85891ea8a424a10f68c3354f0e28ea6",
+      "previous_sha256": "124529a25f39f82305b265ce94f1daef3356a800525e7cb0aecdaf4feb5c2f86",
+      "sha256": "93d8846ef4d49a23c93975b70f7aadb8d35ae59f8bc755cf880ab88ad25738e7"
+    },
+    {
+      "path": "scripts/tests/kart_meshy_assets_regression.gd",
+      "source_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "source_blob": "580af56fcb9e8c47c10cebd8da7e686a6e01257b",
+      "previous_sha256": "9a2332de366e3d2eeef1d61e141fce9f6f448778c049ed18d642399e7aa5278a",
+      "sha256": "daea625c88adf8a72ece6370faff2b52055f7216835acab7e797d8e3118ab865",
+      "source_sha256": "d219799d971ab53abbae4886b0e66ee038d0aa65428f3fa2715866160a0a5f48",
+      "normalization": "Removed one redundant trailing blank line; executable statements unchanged"
+    },
+    {
+      "path": "scripts/tests/kart_reference_input_driver.gd",
+      "source_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "source_blob": "7ba9ad9c30470f370e518bad9872e3911e4a2c2c",
+      "previous_sha256": "12fa0144637bfb065a9896e19040078ec7dea7da11ccab51da2e415e44680cb0",
+      "sha256": "d64d5fdb5a99177855a79a9ffe504a5939888afef9e5d1ad8b118aa8546b94bc"
+    },
+    {
+      "path": "scripts/tests/kart_reference_runtime_capture.gd",
+      "source_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "source_blob": "4dc9b27ffb424754a951436e38415a37d8051eba",
+      "previous_sha256": "69ffd6202a0ce3cc6a0df15ecacd71436bfc5aacd8e6d2f6530dd924a9e81966",
+      "sha256": "1a009680dff53c250c975bfb5aed5a083a906c047ad7fc69bdfb222a3e944e60"
+    },
+    {
+      "path": "scripts/tests/kart_reference_speed_measurement_regression.gd",
+      "source_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "source_blob": "59b58bec89267a64bd8b56c60c4c84b0f89617f4",
+      "previous_sha256": "bc6c44e0f62baa3d1271d49571a3df9399294b6d207f26ee96c80c471f1cc31d",
+      "sha256": "4a8eb7e04cdfa62005fca0af669daccd80ae4c7fca6893b47d1a66cac267aa84"
+    },
+    {
+      "path": "scripts/tests/native_candidate_render_smoke.gd",
+      "source_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "source_blob": "0d11f165da319701bfe4b25992d8d0b9d44abdf3",
+      "previous_sha256": null,
+      "sha256": "c9fc276fdcbd74817878cbe9a91c3351671e8e48be8b5f0f0ba5794c3e7e9e0d"
+    },
+    {
+      "path": "scripts/tests/star_collect_durchspiel_regression.gd",
+      "source_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "source_blob": "bed85c84b79abfd304cc254f751db770128a4f84",
+      "previous_sha256": "709d047ed9615e05fa006fe3c61453ac4afbd85993c7456a8fede5adec80938b",
+      "sha256": "99786cb53dce0ad2af9050baf051509c571bd3476ed1673107acaa24ac1ae6ab"
+    },
+    {
+      "path": "tools/art/refresh_current_feedback_provenance.py",
+      "source_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "source_blob": "1a031144b4a3668b4022c881df4f538056d449ed",
+      "previous_sha256": null,
+      "sha256": "9e830c8dffc668a9069f5d68dd2988aa727b319b9abae377f48d6be0b29af9c1"
+    },
+    {
+      "path": "tools/art/refresh_meshy_feedback_provenance.py",
+      "source_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "source_blob": "9cc9378baa2a9fff0c999532b9d7e3cb2323cd50",
+      "previous_sha256": "b21a60a7a1388d8f6a2e12d8f5174b0089b6b917f7347ba4bdad3f6739c19723",
+      "sha256": "393cdb2e6f1b1698595a6ef3af832d12d6340c2ef730b6581a4618c066e13715"
+    },
+    {
+      "path": "docs/quality_refresh/TRACK_CATALOG.md",
+      "source_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "source_blob": "9e260e8eca801570493da621ae227b4e1bd0ef1d",
+      "previous_sha256": "76056e62a9792851b74ef89f5c3d9a056e55435180bffcb726aea7782fb4d493",
+      "sha256": "90605a3dffa0fd537be81eb9dd4333289ca2dfc6567470ae26c67fa02d3492d6"
+    },
+    {
+      "path": ".github/workflows/lumo-sonnenhafen-stunt-integration.yml",
+      "source_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "source_blob": "70b636005d3e7621d9ae6ef41827eca2ac0b1007",
+      "previous_sha256": "986041037259bd6ca36d8395c06c4149f5cf3699dba879b63aa4c460d0872bb1",
+      "sha256": "8bd80a4c751620d984c840ccfc990ca76620707cead40d158e7872508a8c1e84"
+    }
+  ],
+  "runtime_validation": "PENDING",
+  "assets_unchanged": true,
+  "mandatory_gate_reductions": false,
+  "full_acceptance": false,
+  "selection_notes": [
+    "All parallel executable product differences are retained; trailing-only blank lines are omitted.",
+    "The48 original-cell producer and actual pack-boot probe remain authoritative. The alternative42-job producer is reviewed without creating a second acceptance system.",
+    "The full original body/skin verifier and source assets remain unchanged until a separately proved geometry replacement is ready."
+  ]
+}

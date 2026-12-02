@@ -1,0 +1,94 @@
+{
+  "commit": "30084654b195343b04e13c83da9e2666c7663c96",
+  "artifact_id": 15326396161,
+  "video_member": {
+    "path": "apex_lagune.mp4",
+    "sha256": "1c16fbe9868c25c58e8220102ad38eedd040c4db2ab96984895a6ba711164b57",
+    "bytes": 142630727
+  },
+  "video_member_sha256_and_zip_crc_verified": true,
+  "scope": "Frames decoded from the verified continuous actual-race video. Encoding is H.264, so these PNG pixels are not claimed byte-identical to the original JPEGs removed after verified encoding. No camera repositioning or image retouching.",
+  "frames": [
+    {
+      "file": "approach-31_2.png",
+      "sha256": "66248ee70613b744a72f2fca6012ff170495949a6cd401dd2f4318bbbb4910b5",
+      "mp4_presentation_seconds": 31.2,
+      "original_capture_frame": 469,
+      "original_nominal_simulation_seconds": 31.266666666666666,
+      "encoding_manifest_source_frame": {
+        "path": "frame_000469.jpg",
+        "sha256": "4f53316950abdec2adfc6fd12387fb83e9f0c0f258797ab4af6c9734f01cdfeb",
+        "bytes": 230233
+      },
+      "repository_path": "docs/quality_refresh/evidence/apex_sign_300846/approach-31_2.png",
+      "git_blob_sha": "669c736e4dcba377cd13d1fc7608f011cd892a36"
+    },
+    {
+      "file": "approach-31_4.png",
+      "sha256": "bc9753f9cbcbfcc3b43be5826d9456404199d75065f298358216b3822b60e92c",
+      "mp4_presentation_seconds": 31.4,
+      "original_capture_frame": 472,
+      "original_nominal_simulation_seconds": 31.466666666666665,
+      "encoding_manifest_source_frame": {
+        "path": "frame_000472.jpg",
+        "sha256": "0eba4139344cc19e23c7f9ee475ce30d032d9d63d62ff8cca7f592c4f84e9f34",
+        "bytes": 213879
+      },
+      "repository_path": "docs/quality_refresh/evidence/apex_sign_300846/approach-31_4.png",
+      "git_blob_sha": "f5dcb712da3a7afc751dc797d75473eda79b20a6"
+    }
+  ],
+  "kind": "actual_race_visual_review",
+  "workflow_run": 46298958863,
+  "workflow_job": 141459218879,
+  "source_commit_file": "30084654b195343b04e13c83da9e2666c7663c96",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "video_extraction": {
+    "size": 163039495,
+    "out": "/tmp/lumo-apex-new-sign-300846/verified-video",
+    "artifact_id": 15326396161,
+    "head_commit": "30084654b195343b04e13c83da9e2666c7663c96",
+    "expected_member_sha256": {
+      "apex_lagune.mp4": "1c16fbe9868c25c58e8220102ad38eedd040c4db2ab96984895a6ba711164b57"
+    },
+    "full_zip_digest_locally_verified": false,
+    "retrieval": "bounded HTTP ranges; each selected ZIP member CRC checked and SHA256 recorded",
+    "downloaded_bytes": 143640839,
+    "http_requests": 274,
+    "members": [
+      {
+        "path": "apex_lagune.mp4",
+        "bytes": 142630727,
+        "sha256": "1c16fbe9868c25c58e8220102ad38eedd040c4db2ab96984895a6ba711164b57",
+        "zip_crc32": "34fe9d81",
+        "crc32_verified": true,
+        "encoding_manifest_digest_matches": true
+      }
+    ]
+  },
+  "race_result": {
+    "checkpoints": 16,
+    "device_performance": "NOT_MEASURED",
+    "difficulty": "flott",
+    "finished": true,
+    "kart": "comet",
+    "race_seed": 20261129,
+    "resets": 0,
+    "simulated_seconds": 151.850000000013,
+    "steps": 9111,
+    "track": "apex_lagune",
+    "wall_contacts": 0
+  },
+  "visual_review": {
+    "observed": "In the actual approach frames, the small warning board stands to the right of the road. The yellow two-line warning ! HAI / BEREIT is legible; the travel lane, kart and minimap remain unobstructed. The original oversized label is absent.",
+    "reviewed_by": {
+      "tracks_audit": "31.2-second frame viewed directly; both frames have provenance verified",
+      "root": "Both 31.2- and 31.4-second frames viewed; legibility and clear road/minimap confirmed by parent agent"
+    },
+    "scope_limitations": [
+      "This is a bounded check of the approach warning in the documented Comet/flott/seed20261129 race.",
+      "No Android device FPS, other camera modes or every warning state are inferred from these frames.",
+      "The driver/body/tail clearance and the overall scenery-quality acceptance are separate unresolved work."
+    ]
+  }
+}

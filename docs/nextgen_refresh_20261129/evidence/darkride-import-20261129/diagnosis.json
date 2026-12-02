@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "repository": "Ullmann27/lumo-godot",
+  "source_commit": "1049f441efac2052da6255b62e3cc64262279a6e",
+  "baseline_workflow_git_blob": "93410ecd49468d4160068b67c8eedde764941a3d",
+  "fixed_workflow_git_blob": "af1fd409651388744bafa1314236ad8033be0aba",
+  "observed_failure": {
+    "workflow_run_id": 46292063996,
+    "job_id": 141437657593,
+    "run_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46292063996",
+    "import_started": "2026-11-29T17:57:31Z",
+    "import_stopped": "2026-11-29T18:01:31Z",
+    "exit_code": 124,
+    "phase": "Import remained active at 96%, processing curve_left_30_collision.glb.",
+    "actual_godot_error_line_count": 0,
+    "original_job_log_git_blob": "466f2485d9ee93210dc4d335fb6f26190baca7ad"
+  },
+  "original_artifact": {
+    "id": 15322123312,
+    "name": "lumo-sonnenhafen-darkride-probe-46292063996",
+    "bytes": 34052,
+    "sha256": "e02445d4b31926bc640f23d64166ddc2c0d402ee5ddcb8c5fb57a1502c616848",
+    "git_blob": "4a49f36ee552c2bea9ac1b2278b21094703f7322",
+    "downloaded_and_digest_verified": true,
+    "entries": [
+      {
+        "path": "darkride-import.log",
+        "bytes": 810793,
+        "sha256": "dc6823f6a6b8fee551450b981bf55a29eeae6c89ea291c2e1c59728c94280eee"
+      }
+    ]
+  },
+  "changes": {
+    "import_limit_seconds": {
+      "before": 240,
+      "after": 600
+    },
+    "single_threaded_scene": true,
+    "error_gate": "Explicit if grep/exit 1 includes SCRIPT ERROR, Parse Error, Compile Error, shader compilation failure and all Godot ERROR lines.",
+    "job_limit_minutes": {
+      "before": 28,
+      "after": 34,
+      "reason": "Add only the same six minutes added to the first-import allowance; existing per-probe timeouts are preserved."
+    },
+    "runtime_shader_capture_and_artifact_steps": "Unchanged; YAML structural comparison and actual Bash syntax checks verify that no other step changed."
+  },
+  "local_verification": {
+    "result_git_blob": "75c180e3858995e7d8d13a87f32cb6e945dae1fe",
+    "fixture_source_git_blob": "d7257faf9e5c730d5e4c309eb3de8ef264df6c76",
+    "bash_sections": 7,
+    "controlled_engine_cases": 12,
+    "status": "PASS",
+    "scope": "Workflow parsing and exact Bash gate behavior only. All engine output is deliberately controlled in these fixtures; this does not claim a completed Godot import or runtime/shader test."
+  },
+  "remaining": "The corrected workflow must pass in the subsequent native CI run.",
+  "reproduction": [
+    "git show 1049f441efac2052da6255b62e3cc64262279a6e:.github/workflows/lumo-sonnenhafen-darkride.yml > /tmp/lumo-darkride-workflow-baseline.yml",
+    "python3 docs/nextgen_refresh_20261129/evidence/darkride-import-20261129/check_darkride_gate.py --workflow .github/workflows/lumo-sonnenhafen-darkride.yml --baseline /tmp/lumo-darkride-workflow-baseline.yml --output /tmp/lumo-darkride-gate-result.json"
+  ]
+}

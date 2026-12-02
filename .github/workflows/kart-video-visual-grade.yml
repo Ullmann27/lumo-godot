@@ -29,7 +29,7 @@ permissions:
 jobs:
   video-grade:
     runs-on: ubuntu-latest
-    timeout-minutes: 24
+    timeout-minutes: 34
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,11 +47,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64 \
-            --headless --path . --editor --import --quit \
+          timeout 600s Godot_v4.6.3-stable_linux.x86_64 \
+            --headless --single-threaded-scene --path . --editor --import --quit \
             > "$RUNNER_TEMP/import.log" 2>&1
           cat "$RUNNER_TEMP/import.log"
-          if grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/import.log"; then
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/import.log"; then
             exit 1
           fi
       - name: Capture and validate reference-grade runtime
