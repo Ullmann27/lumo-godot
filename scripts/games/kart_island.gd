@@ -3,6 +3,7 @@ extends Node3D
 ## Free steering arcade racing, original Lumo worlds, five complete modes and host-safe saves.
 ## Product rule (Heinz, 2026-10-04): no learning questions, learning cups or answer timers in Kart.
 
+const SUMMIT_COURSE = preload("res://scripts/games/sternwarte/stern_course.gd")
 const UI = preload("res://scripts/games/kart_ui_theme.gd")
 const KART_AUDIO = preload("res://scripts/games/kart_audio.gd")
 const CATALOG = preload("res://scripts/games/kart_catalog.gd")
@@ -2436,6 +2437,8 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 	var boost_active: bool = boost_time > 0 and precision_kicker.is_empty()
 	if boost_active:
 		target *= POWERTRAIN.boost_scale(kart_factors)
+	if not airborne:
+		target = SUMMIT_COURSE.lookout_speed(track_id, previous_road_distance, lane, target)
 	# Explicit gas prevents accidental reverse; passive Auto-Gas must not block it.
 	if braking > 0.5 and not airborne and not manual_gas:
 		if speed <= 0.9:
@@ -3709,6 +3712,7 @@ func _drive_opponents(delta: float) -> void:
 		)
 		if is_finite(float(reference_plan.speed)):
 			target_speed = float(reference_plan.speed)
+		target_speed = SUMMIT_COURSE.lookout_speed(track_id, float(sampled.distance), float(sampled.lateral), target_speed)
 		target_speed = minf(target_speed, traffic_limit)
 		rival.set_meta(&"racecraft_planned_speed", target_speed)
 		opponent_stuns[i] = maxf(0, opponent_stuns[i] - delta)
@@ -3893,7 +3897,11 @@ func _reset_kart() -> void:
 	else:
 		var checkpoint_floor: float = float(checkpoint_index) * track_length / 8.0
 		var checkpoint_ceiling: float = (checkpoint_index + 1) * track_length / 8.0 - 1.0
-		var candidate: float = maxf(checkpoint_floor, distance - 6.0)
+		var retreat := 6.0
+		if fell_from_edge and track_id == SUMMIT_COURSE.ID and world.open_edge_side(previous_road_distance) != 0:
+			# Return the child to a clear approach on the protected outside lane.
+			retreat = 54.0
+		var candidate: float = maxf(checkpoint_floor, distance - retreat)
 		distance = world.safe_respawn_distance(candidate, checkpoint_floor, checkpoint_ceiling)
 		lane = 0
 		player.transform = world.reset_transform(distance)

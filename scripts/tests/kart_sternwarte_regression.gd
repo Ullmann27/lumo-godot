@@ -23,7 +23,8 @@ const STEP := 1.0 / 60.0
 const SECTION := Vector2(1190.0, 1700.0)
 const RECORDS_FILE := "user://kart_holographic_records.cfg"
 ## Die Abkürzung muss je Runde mindestens so viel bringen, der Sturz mindestens so viel kosten.
-const MIN_GAIN_S := 0.4
+const MIN_GAIN_S := 1.7
+const MAX_GAIN_S := 2.4
 const MIN_COST_S := 1.5
 ## Sichere Linie der breiten Gipfelstraße (2,1 m neben dem Felsgrat-Abstand).
 const WIDE_LANE := -1.0
@@ -130,7 +131,7 @@ func _run() -> void:
 				)
 				% [lap + 1, wide.sections[lap], grat.sections[lap], gain, wide.laps[lap], grat.laps[lap], lap_gain]
 			)
-			check(gain >= MIN_GAIN_S, "Abkürzung bringt in Runde %d nur %.2f s" % [lap + 1, gain])
+			check(gain >= MIN_GAIN_S and gain <= MAX_GAIN_S, "Zeitvorteil der Abkürzung in Runde %d: %.2f s" % [lap + 1, gain])
 			check(lap_gain >= MIN_GAIN_S * 0.75, "Rundenzeit-Vorteil Runde %d nur %.2f s" % [lap + 1, lap_gain])
 		check(float(grat.time) < float(wide.time), "Gratweg-Fahrt insgesamt schneller")
 	if results.has("wide") and results.has("fall"):

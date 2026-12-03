@@ -216,3 +216,12 @@ static func item_hazards() -> Array[Dictionary]:
 			}
 		)
 	return result
+
+## The scenic road passes the lake lookout. Ease into its posted pace on
+## approach; the separate, unguarded ridge has no lookout traffic.
+static func lookout_speed(track: String, distance: float, lateral: float, target: float) -> float:
+	if track != ID or lateral <= float(SPLITS[0].lateral):
+		return target
+	var d := fposmod(distance, LENGTH)
+	var weight := smoothstep(1225.0, 1260.0, d) * (1.0 - smoothstep(1440.0, 1470.0, d))
+	return lerpf(target, minf(target, 35.0), weight)

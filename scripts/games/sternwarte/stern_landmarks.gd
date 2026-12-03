@@ -106,7 +106,7 @@ static func gorge(env) -> void:
 		for side in [-1.0, 1.0]:
 			var post: Vector3 = world.position_at(d, side * (half + 0.3))
 			world._prop("box", post + basis.y * 0.45, Vector3(0.55, 0.9, 3.0), STONE, basis)
-			if index % 4 == 0:
+			if index % 6 == 0:
 				world._prop("box", post + basis.y * 1.5, Vector3(0.2, 1.3, 0.2), Color("4a4650"), basis)
 				world._prop("ball", post + basis.y * 2.3, Vector3.ONE * 0.2, LAMP, basis, true)
 		d += 3.0
@@ -189,7 +189,7 @@ static func gratweg(env) -> void:
 	var index: int = 0
 	while d < float(split.end) - 2.0:
 		env.place(
-			ROCK_DIR + "basalt_columns.glb", d, float(split.lateral), 0.62, d * 13.0, NAN, 0.8
+			ROCK_DIR + "basalt_columns.glb", d, float(split.lateral), 0.43 + 0.08 * sin(d * 0.7), d * 13.0, NAN, 0.8
 		)
 		if index % 4 == 0:
 			var basis: Basis = world.frame(d)
@@ -201,7 +201,7 @@ static func gratweg(env) -> void:
 				basis,
 				true
 			)
-		d += 6.0
+		d += 4.1
 		index += 1
 	# Offene Kante zum Sternenkessel: gelb-schwarze Warnstreifen und eine rote Leuchtlinie.
 	d = float(edge.start)
@@ -232,7 +232,7 @@ static func gratweg(env) -> void:
 	var at: float = float(split.start) - 44.0
 	var edge_half: float = world.road_width_at(at) * 0.5
 	signpost(env, at, -(edge_half + 3.6), "GRATWEG\nschmal · kein Geländer", Color("d9792b"))
-	signpost(env, at, edge_half + 3.6, "GIPFELSTRASSE\nbreit und sicher", Color("3f8f5a"))
+	signpost(env, at, edge_half + 3.6, "AUSSICHTSPUNKT\nTempo 126 · breite Spur", Color("3f8f5a"))
 	# Torbogen aus Laternen über der Einfahrt in den Gratweg.
 	var gate: float = float(split.start) + 6.0
 	var gate_basis: Basis = world.frame(gate)
@@ -382,8 +382,8 @@ static func observatory(env) -> void:
 ## Sternensee am Grund des Sternenkessels: dunkles Wasser, in dem die Sterne glitzern.
 static func star_lake(env) -> void:
 	var disc := CylinderMesh.new()
-	disc.top_radius = 44.0
-	disc.bottom_radius = 44.0
+	disc.top_radius = 58.0
+	disc.bottom_radius = 58.0
 	disc.height = 0.1
 	disc.radial_segments = 36
 	var lake: MeshInstance3D = env.mesh_node(
@@ -392,8 +392,8 @@ static func star_lake(env) -> void:
 		env.shader_material(
 			WATER,
 			{
-				"deep": Color("14205a"),
-				"shallow": Color("3f6fd0"),
+				"deep": Color("174e84"),
+				"shallow": Color("49c1d6"),
 				"wave_height": 0.04,
 				"glint": 1.6
 			}
@@ -402,7 +402,7 @@ static func star_lake(env) -> void:
 		false
 	)
 	lake.position = Vector3(
-		env.kettle.x, env.ground_height(env.kettle.x, env.kettle.z) + 3.0, env.kettle.z
+		env.kettle.x, env.ground_height(env.kettle.x, env.kettle.z) + 13.5, env.kettle.z
 	)
 
 
