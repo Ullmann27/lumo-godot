@@ -110,8 +110,8 @@ func _ready() -> void:
 	boost_stars.lifetime = 0.7
 	boost_stars.spread = 22.0
 	boost_stars.gravity = Vector3(0, 1.2, 0)
-	boost_stars.scale_amount_min = 0.9
-	boost_stars.scale_amount_max = 1.8
+	boost_stars.scale_amount_min = 0.55
+	boost_stars.scale_amount_max = 1.15
 	boost_stars.angular_velocity_min = -260.0
 	boost_stars.angular_velocity_max = 260.0
 	boost_stars.color_initial_ramp = _palette([
