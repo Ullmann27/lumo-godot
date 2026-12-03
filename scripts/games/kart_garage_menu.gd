@@ -1397,8 +1397,8 @@ func _refresh() -> void:
 			"KRISTALL-ARENA\n90 Sekunden · Kristalle sammeln · Rivalen überholen"
 			if setup.mode == "arena"
 			else (
-				"DER STERNEN-CUP\n%d Rennen · %d Welten · ein Sternenpokal"
-				% [CATALOG.TRACKS.size(), CATALOG.TRACKS.size()]
+				# Kurz genug für die schmale Auswahlspalte: vorher wurde „Sternenpokal“ abgeschnitten.
+				"DER STERNEN-CUP\n%d Welten · ein Sternenpokal" % CATALOG.TRACKS.size()
 			)
 		)
 		var card := _button(cup_text, func(): pass, true)
