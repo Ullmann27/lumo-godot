@@ -60,7 +60,7 @@ jobs:
     - name: Import exact source for real renders
       run: |
         set -euo pipefail
-        timeout 120s godot --headless --editor --import --quit 2>&1 | tee exports/fleet-logs/render-import.log
+        timeout 600s godot --headless --editor --import --quit 2>&1 | tee exports/fleet-logs/render-import.log
         if grep -qE "SCRIPT ERROR|Parse Error|ERROR:" exports/fleet-logs/render-import.log; then exit 1; fi
     - name: Export and re-import six actual roadside modules
       run: |

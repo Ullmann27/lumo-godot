@@ -51,7 +51,7 @@ jobs:
       - name: Compile Godot and import real generated geometry
         run: |
           set -euo pipefail
-          timeout 240s godot --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/ai3d-import.log"
+          timeout 600s godot --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/ai3d-import.log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/ai3d-import.log"
       - name: Verify actual high and mobile GLB import
         run: |

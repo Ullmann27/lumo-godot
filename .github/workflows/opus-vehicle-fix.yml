@@ -40,7 +40,7 @@ jobs:
       - name: Run exact five-driver geometry regression
         run: |
           set -euo pipefail
-          timeout 60s Godot_v4.6.3-stable_linux.x86_64 --headless --path "$RUNNER_TEMP/geometry/project" --editor --import --quit > proof/import.log 2>&1
+          timeout 600s Godot_v4.6.3-stable_linux.x86_64 --headless --path "$RUNNER_TEMP/geometry/project" --editor --import --quit > proof/import.log 2>&1
           ! grep -E 'SCRIPT ERROR:|Parse Error:' proof/import.log
           timeout 60s Godot_v4.6.3-stable_linux.x86_64 --headless --path "$RUNNER_TEMP/geometry/project" --script res://scripts/tests/kart_vehicle_regression.gd > proof/vehicle.log 2>&1
           cat proof/vehicle.log

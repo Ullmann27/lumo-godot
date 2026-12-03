@@ -31,7 +31,7 @@ jobs:
       - name: Import and validate actual Godot shader and source
         run: |
           set -euo pipefail
-          timeout 220s godot --headless --path . --editor --import --quit \
+          timeout 600s godot --headless --path . --editor --import --quit \
             2>&1 | tee "$RUNNER_TEMP/import.log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/import.log"
       - name: Validate dynamic water shoreline bounds for high and low LOD

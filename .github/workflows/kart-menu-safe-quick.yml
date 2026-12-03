@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout 180s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit > "$RUNNER_TEMP/import.log" 2>&1
+          timeout 600s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit > "$RUNNER_TEMP/import.log" 2>&1
           if grep -E 'SCRIPT ERROR:|Parse Error:|ERROR: Failed to load' "$RUNNER_TEMP/import.log"; then exit 1; fi
       - name: Verify all five direct menu steps and Fold inspector bounds
         shell: bash

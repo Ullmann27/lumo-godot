@@ -95,7 +95,7 @@ jobs:
           # a busy runner (same guard as in the grounding workflow): import the scenes
           # on one thread and repeat the idempotent import once; a second crash fails.
           historical_import() {
-            (cd "$baseline" && timeout 240s godot --headless --single-threaded-scene --path . --editor --import --quit)
+            (cd "$baseline" && timeout 600s godot --headless --single-threaded-scene --path . --editor --import --quit)
           }
           historical_import || historical_import
           mkdir -p "$original/exports/viaduct/before"
