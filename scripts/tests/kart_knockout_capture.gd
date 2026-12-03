@@ -1,7 +1,8 @@
 extends SceneTree
 ## Bildfolge der Abschüsse aus der echten Rennkamera: Raketentreffer (Rivale wirbelt hoch),
-## Meteortreffer (Lavabecken) und das Kind selbst getroffen. Kein Prüfschritt: schreibt PNGs
-## und die gemessene Hebung und Bremsung dazu.
+## Meteortreffer (Lavabecken) und das Kind selbst getroffen. Kein Prüfschritt und keine
+## Abnahmeschranke: schreibt nur PNGs und die gemessene Hebung und Bremsung dazu, prüft
+## nichts und endet immer mit 0. Geprüft wird in kart_rocket_presentation_regression.gd.
 ## Aufruf (echter Renderer): LUMO_KNOCKOUT_DIR=/abs/dir godot --path . \
 ##   --script res://scripts/tests/kart_knockout_capture.gd -- [WxH]
 const STEP: float = 1.0 / 60.0
@@ -142,5 +143,5 @@ func _run() -> void:
 		await _tick(wait, ahead)
 		clock += wait
 		await _shot("kind_%d_%.2fs" % [index, clock])
-	print("[KnockoutCapture] DONE")
+	print("[KnockoutCapture] Aufnahme fertig. Das ist kein Prüfschritt und keine Abnahme: Die Bilder muss ein Mensch ansehen.")
 	quit(0)
