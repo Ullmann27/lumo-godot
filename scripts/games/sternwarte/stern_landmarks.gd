@@ -402,7 +402,7 @@ static func star_lake(env) -> void:
 		false
 	)
 	lake.position = Vector3(
-		env.kettle.x, env.ground_height(env.kettle.x, env.kettle.z) + 13.5, env.kettle.z
+		env.kettle.x, env.lake_level, env.kettle.z
 	)
 
 
@@ -416,7 +416,7 @@ static func mist(env) -> void:
 		var at: Vector3 = origin + along * k * 14.0
 		spray.append(Vector4(at.x, at.y, at.z, 5.0))
 	env.puffs("Bachgischt", spray, 10, Color(0.95, 0.98, 1.0, 0.45), 4.5, 7.0, 0.25, false, Vector3(0.8, 0, 0.4))
-	var lake_y: float = env.ground_height(env.kettle.x, env.kettle.z) + 3.5
+	var lake_y: float = env.lake_level + 0.25
 	var dust: Array = []
 	for k in range(12):
 		var angle: float = TAU * float(k) / 12.0

@@ -255,6 +255,13 @@ func _drive(run: Dictionary) -> Dictionary:
 	check(game.track_id == COURSE.ID and game.TOTAL_LAPS == 2, "%s: Rennen gestartet" % label)
 	check(absf(length - float(COURSE.LENGTH)) < 0.5, "%s: Rundenlänge %.2f m" % [label, length])
 	check(world.has_node("SignatureEnvironment"), "%s: Welt mit Kulisse" % label)
+	var environment = world.get_node("SignatureEnvironment")
+	var lake := environment.get_node("Sternensee") as MeshInstance3D
+	var rim: float = world.position_at((COURSE.SUMMIT.x + COURSE.SUMMIT.y) * 0.5).y
+	check(lake.visible and rim - lake.position.y > 5.0 and rim - lake.position.y < 16.0,
+		"%s: Sternensee liegt unter dem Grat auf Sichthöhe der Gipfelanfahrt" % label)
+	check(lake.position.y > environment.ground_height(lake.position.x, lake.position.z),
+		"%s: Wasserfläche liegt über dem Grund des Sternenkessels" % label)
 	check(
 		game.item_boxes.size() >= 5 and game.catalog_boxes.size() >= 12,
 		"%s: Item-Ringe %d, Zufallsprismen %d" % [label, game.item_boxes.size(), game.catalog_boxes.size()]

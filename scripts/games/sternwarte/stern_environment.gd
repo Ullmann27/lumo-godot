@@ -39,6 +39,7 @@ const METEOR_SECONDS: float = 3.6
 
 var observatory: Vector3 = Vector3.ZERO
 var kettle: Vector3 = Vector3.ZERO
+var lake_level: float = 0.0
 var creek_origin: Vector2 = Vector2.ZERO
 var creek_direction: Vector2 = Vector2.RIGHT
 var creek_level: float = 0.0
@@ -81,6 +82,7 @@ func _anchors() -> void:
 	observatory = world.position_at(summit.x) + Vector3(ahead.x, 0.0, ahead.z).normalized() * 172.0
 	var middle: float = (summit.x + summit.y) * 0.5
 	kettle = world.position_at(middle) - world.frame(middle).x * 85.0
+	lake_level = world.position_at(middle).y - 12.0
 	var gorge: float = (float(course.GORGE.x) + float(course.GORGE.y)) * 0.5
 	var bridge: Vector3 = world.position_at(gorge)
 	var across: Vector3 = world.frame(gorge).x
@@ -122,7 +124,12 @@ func _natural(x: float, z: float) -> float:
 			h += float(peak[1]) * exp(-square)
 	var kx: float = x - kettle.x
 	var kz: float = z - kettle.z
-	h -= 54.0 * exp(-(kx * kx + kz * kz) / 3844.0)
+	var radius: float = sqrt(kx * kx + kz * kz)
+	h -= 54.0 * exp(-radius * radius / 3844.0)
+	# A mountain tarn has a bank at the waterline. Bury the edge of the
+	# water mesh while leaving the view into the basin open from the bend.
+	var bank: float = smoothstep(38.0, 57.0, radius) * (1.0 - smoothstep(60.0, 75.0, radius))
+	h = lerpf(h, maxf(h, lake_level + 1.4), bank)
 	var rel := Vector2(x, z) - creek_origin
 	var along: float = absf(rel.dot(creek_direction))
 	if along < 330.0:
