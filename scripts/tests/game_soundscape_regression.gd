@@ -5,12 +5,12 @@ extends SceneTree
 
 # Erwartung unabhängig von der Tabelle im System (Route -> [Musik, Atmosphäre]).
 const EXPECTED: Dictionary = {
-	"boot": ["lumo_theme", ""], "intro": ["lumo_theme", ""], "home": ["lumo_theme", ""],
-	"games": ["hub", "playroom"], "cards": ["cards", "playroom"], "memory": ["memory", "playroom"],
+	"boot": ["", ""], "intro": ["", ""], "home": ["", ""],
+	"parent": ["", ""], "games": ["", "playroom"], "jump": ["", "playroom"], "stars": ["", "playroom"], "cards": ["cards", "playroom"], "memory": ["memory", "playroom"],
 	"connect_four": ["connect_four", "playroom"], "quiz": ["quiz", "studio"],
 	"treasure": ["treasure", "island"], "rhythm": ["", "stage"], "puzzle": ["puzzle", "playroom"],
 	"build": ["build", ""], "learning": ["learning", ""], "tutor": ["learning", ""],
-	"reading_hub": ["learning", ""],
+	"reading_hub": ["", ""],
 }
 
 var checks: int = 0
@@ -92,14 +92,11 @@ func _run() -> void:
 		if deck.playing:
 			playing_keys.append(deck.key)
 	_check(playing_keys == ["memory"], "only memory plays after the crossfade: %s" % [playing_keys])
-	# Gleiche Musik in Folgerouten (Boot -> Intro -> Home) läuft durch statt neu zu starten.
-	gs.enter_route("intro")
-	_advance(2.5)
-	var theme_deck: Dictionary = (_state().music_decks as Array).filter(func(d): return d.key == "lumo_theme")[0]
-	gs.enter_route("home")
-	_advance(0.1)
-	var after: Array = (_state().music_decks as Array).filter(func(d): return d.key == "lumo_theme")
-	_check(after.size() == 1 and is_equal_approx(float(after[0].level), float(theme_deck.level)), "home continues the intro theme")
+	for menu in ["intro", "home", "games", "parent"]:
+		gs.enter_route(menu)
+		_advance(2.5)
+		for deck in _state().music_decks:
+			_check(not deck.playing, "%s has no active music player" % menu)
 
 	# 3. Szenenwechsel über EventBus wird erkannt.
 	root.get_node("EventBus").scene_changed.emit("home", "puzzle")
@@ -123,7 +120,7 @@ func _run() -> void:
 	root.get_node("SceneRouter").launch_options.erase("soundEnabled")
 	gs.enter_route("games")
 	_advance(0.2)
-	_check(not _state().silenced and float(_state().music_db) > -40.0, "sound returns with soundEnabled")
+	_check(not _state().silenced and float(_state().ambience_db) > -50.0 and _state().music == "", "hub ambience returns while menu music remains silent")
 
 	# 5. Ducking bei Sprache.
 	gs.enter_route("learning")

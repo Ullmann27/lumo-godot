@@ -38,14 +38,14 @@ const DUCK_LEVEL: float = 0.32
 const PAUSE_LEVEL: float = 0.5
 const STINGER_DIP: float = 0.55
 const LEARNING: Dictionary = {"music": "learning", "music_db": -4.0}
-const HUB: Dictionary = {"music": "hub", "ambience": "playroom", "ambience_db": -4.0}
-const THEME: Dictionary = {"music": "lumo_theme"}
+const HUB: Dictionary = {"ambience": "playroom", "ambience_db": -4.0}
+const SILENT_MENU: Dictionary = {"music": ""}
 ## Route -> Stück, Atmosphäre, synchrone Schichten, Abend-Variante.
 const ROUTES: Dictionary = {
-	"boot": THEME,
-	"intro": THEME,
-	"home": THEME,
-	"parent": {"music": "lumo_theme", "music_db": -6.0},
+	"boot": SILENT_MENU,
+	"intro": SILENT_MENU,
+	"home": SILENT_MENU,
+	"parent": SILENT_MENU,
 	"games": HUB,
 	"jump": HUB,
 	"stars": HUB,
@@ -70,7 +70,7 @@ const ROUTES: Dictionary = {
 	"tutor": LEARNING,
 	"holo": LEARNING,
 	"learn": LEARNING,
-	"reading_hub": LEARNING,
+	"reading_hub": SILENT_MENU,
 	"alphabet": LEARNING,
 	"word_picture_match": LEARNING,
 	"sound_letter_match": LEARNING,

@@ -278,7 +278,14 @@ func effect_db() -> float:
 
 func play_menu() -> void:
 	_track_id = ""
-	_play_music("garage")
+	_current = ""
+	if is_instance_valid(_fade):
+		_fade.kill()
+	_fade = null
+	_fade_paused = false
+	for player in _music:
+		player.stop()
+		player.stream = null
 
 
 func play_track(track_id: Variant) -> void:
