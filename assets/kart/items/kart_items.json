@@ -89,7 +89,7 @@
       "behaviour": "homing_projectile",
       "speed": 33.0,
       "life": 5.5,
-      "spin_seconds": 1.1,
+      "spin_seconds": 2.6,
       "range": 70.0,
       "role": "attack",
       "weights": [1.8, 8.2, 11.5, 12.4, 12.0, 9.3],
@@ -107,7 +107,7 @@
       "behaviour": "bouncing_projectile",
       "speed": 34.0,
       "life": 5.0,
-      "spin_seconds": 0.9,
+      "spin_seconds": 1.5,
       "role": "attack",
       "weights": [
         4,
@@ -128,7 +128,7 @@
       "color": "#7fd8ff",
       "behaviour": "dropped_trap",
       "life": 25.0,
-      "spin_seconds": 0.9,
+      "spin_seconds": 1.6,
       "role": "defence",
       "weights": [
         6,
@@ -167,7 +167,7 @@
       "color": "#8affd8",
       "behaviour": "aurora",
       "seconds": 4.5,
-      "spin_seconds": 1.0,
+      "spin_seconds": 1.3,
       "role": "catch_up",
       "weights": [
         0,

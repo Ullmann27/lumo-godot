@@ -4362,6 +4362,16 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 	if reference_extra > 0.0:
 		target += ahead * reference_extra * 5.0
 		desired.y += reference_extra * 0.65
+	# Abschuss: Das eigene Kart wirbelt hoch. Die Kamera weicht zurück und schaut mit,
+	# damit es im Bild bleibt (nur Darstellung; bei ruhiger Bewegung gibt es keinen Wirbel).
+	var knock_lift: float = rocket_flight.tumble_lift(-1) if is_instance_valid(rocket_flight) else 0.0
+	if knock_lift > 0.05:
+		desired -= ahead * knock_lift * 1.05
+		desired.y += knock_lift * 0.22
+		target = target.lerp(
+			player.position + ahead * 1.2 + Vector3.UP * (VISUAL_GRADE.CAMERA_TARGET_HEIGHT + knock_lift * 0.62),
+			clampf(knock_lift / 1.0, 0.0, 1.0)
+		)
 	if mode != "arena" and not airborne and is_instance_valid(world):
 		var road_ahead: Vector3 = world.forward(previous_road_distance)
 		var slope := clampf(road_ahead.y * ahead.dot(road_ahead), -0.35, 0.35)
@@ -6481,7 +6491,7 @@ func _gem_pickup_radius() -> float:
 func _gameplay_speed_factor() -> float:
 	var factor: float = 1.0
 	if player_spin_time > 0.0:
-		factor *= 0.3
+		factor *= RACE_RULES.knock_factor(1.0 - player_spin_time / maxf(0.1, player_spin_total))
 	if aurora_time > 0.0:
 		factor *= 1.22
 	elif magnet_time > 0.0:
@@ -6496,7 +6506,9 @@ func _gameplay_speed_factor() -> float:
 func _rival_gameplay_factor(index: int) -> float:
 	var factor: float = 1.0
 	if index < opponent_spin_times.size() and opponent_spin_times[index] > 0.0:
-		factor *= 0.25
+		factor *= RACE_RULES.knock_factor(
+			1.0 - opponent_spin_times[index] / maxf(0.1, opponent_spin_totals[index])
+		)
 	if index < opponent_aurora_times.size() and opponent_aurora_times[index] > 0.0:
 		factor *= 1.2
 	if mode in ["race", "cup"] and index < opponent_distances.size():
@@ -6721,7 +6733,7 @@ func _spin_player(seconds: float, rocket: bool = false) -> void:
 	player.set_meta("rocket_roll", rocket)
 	player_spin_time = seconds
 	player_spin_total = maxf(0.1, seconds)
-	speed *= 0.6
+	speed *= RACE_RULES.KNOCK_SPEED_KEEP
 	hit_timer = maxf(hit_timer, 0.3)
 	_stat("player_hits_taken")
 
@@ -6781,22 +6793,29 @@ func _apply_item_event(event: Dictionary) -> void:
 		rocket_flight.on_item_event(event, true)
 	var grace: float = float(_lock_rules().grace)
 	if target == -1:
-		_spin_player(minf(float(event.spin), 1.0) if rocket else float(event.spin), rocket)
-		player_grace_time = grace
-		# Das Kind selbst: milder Hüpfer, die Kamera bleibt ruhig (halbe Effektstärke).
+		_spin_player(
+			RACE_RULES.child_rocket_seconds(difficulty, float(event.spin)) if rocket else float(event.spin),
+			rocket
+		)
+		# Die Schonzeit zählt erst ab dem Ende des Abschusses.
+		player_grace_time = grace + player_spin_total
+		# Das Kind selbst wirbelt ebenfalls hoch; die Kamera bleibt ruhig am Boden.
 		var hit_at: Vector3 = player.global_position + Vector3.UP * 0.8
-		_fx("rocket_hit" if rocket else "hit_spin", hit_at, 0.45 if rocket else 1.0)
+		_fx("rocket_hit" if rocket else "hit_spin", hit_at, 0.7 if rocket else 1.0)
 		if is_instance_valid(rocket_flight) and rocket:
 			rocket_flight.start_tumble(-1, player_spin_total, true)
-		message.text = "Huch, gedreht! Gleich geht's weiter."
+		message.text = (
+			"Getroffen! Du wirbelst durch die Luft – gleich geht's weiter."
+			if rocket and not reduced_motion else "Huch, gedreht! Gleich geht's weiter."
+		)
 		if source >= 0 and source < opponents.size():
 			opponents[source].cheer_in_race(1.2)
 	elif target >= 0 and target < opponents.size():
-		_spin_rival(target, minf(float(event.spin), 1.1) if rocket else float(event.spin), rocket)
+		_spin_rival(target, float(event.spin), rocket)
 		if is_instance_valid(rocket_flight):
 			rocket_flight.start_tumble(target, opponent_spin_totals[target], rocket)
 		if target < opponent_grace_times.size():
-			opponent_grace_times[target] = grace
+			opponent_grace_times[target] = grace + opponent_spin_totals[target]
 		_fx("rocket_hit" if rocket else "hit_spin", opponents[target].global_position + Vector3.UP * 0.8, 0.6 if source != -1 else 1.0)
 		if source == -1:
 			_stat("player_hits_scored")

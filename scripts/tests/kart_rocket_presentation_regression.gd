@@ -91,7 +91,8 @@ func _test_tumble_shape() -> void:
 		lowest >= -0.03,
 		"Wirbel: kein Teil des Karts unter der Fahrbahn (tiefster Punkt %.3f m)" % lowest
 	)
-	_check(peak >= 1.2 and peak <= 2.4, "Wirbel: Schwerpunkt steigt sichtbar hoch (%.2f m)" % peak)
+	# Abschuss 3.12.2026: der Wirbel ist hoch (Rivale 4,4 m), bleibt aber im Bild.
+	_check(peak >= 3.5 and peak <= 5.0, "Wirbel: Schwerpunkt steigt sichtbar hoch (%.2f m)" % peak)
 	_check(not rolled_low, "Wirbel: nach dem Aufsetzer steht das Kart wieder gerade")
 	var mild_peak: float = 0.0
 	var mild_roll: bool = false

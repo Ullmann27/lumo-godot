@@ -35,6 +35,23 @@ const CATCH_UP_START_GAP: float = 18.0
 const CATCH_UP_FULL_GAP: float = 90.0
 
 
+## Abschuss (3.12.2026): Ein getroffener Fahrer steht wirklich. [param u] ist der Anteil
+## der Trefferzeit (0..1): bis 72 % Stillstand, danach rollt er weich wieder an.
+const KNOCK_HOLD: float = 0.72
+## So viel Tempo bleibt im Augenblick des Treffers übrig.
+const KNOCK_SPEED_KEEP: float = 0.3
+## Das Kind selbst bleibt kürzer liegen als ein Rivale (Sekunden je Stufe, Raketentreffer).
+const CHILD_ROCKET_SECONDS := {"gemuetlich": 1.7, "flott": 2.2, "pro": 2.6}
+
+
+static func knock_factor(u: float) -> float:
+	return smoothstep(KNOCK_HOLD, 1.0, clampf(u, 0.0, 1.0))
+
+
+static func child_rocket_seconds(difficulty: String, item_seconds: float) -> float:
+	return minf(item_seconds, float(CHILD_ROCKET_SECONDS.get(difficulty, 2.2)))
+
+
 static func drift_tier(charge: float) -> int:
 	var tier: int = -1
 	for index in range(DRIFT_TIERS.size()):
