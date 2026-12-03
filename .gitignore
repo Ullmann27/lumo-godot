@@ -66,3 +66,7 @@ art/lumo_kart/blender/drivers/*.blend
 /native-proof/
 /dual-proof/
 /.dual-native/
+
+# Lumo-Welt: Godot legt beim Import die eingebettete Textur der beiden geprüften
+# Meshy-Modelle neben die GLB-Datei. Abgeleitete Datei, keine Quelle.
+assets/creative/lumo_world/meshy/*_0.png
