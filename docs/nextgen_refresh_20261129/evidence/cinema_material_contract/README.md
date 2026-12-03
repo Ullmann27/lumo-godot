@@ -72,3 +72,15 @@ The output directory must be new or empty. The runner records the actual engine 
 **The negative logs intentionally contain expected assertion errors.** The runner's complete semantic result and exit status gate this probe. Do not treat a blanket grep over these intentional negative logs as the positive-run gate. The positive and parse logs independently require clean exits and no error markers.
 
 Until this command completes successfully against the actual intended product/import snapshot, the package remains an unexecuted validation candidate. It does not establish Fleet-renderer, Android or full-world acceptance.
+
+## Rebinding, 03.12.2026
+
+Integration commit `45f9d4c8` added two assertions to the product-test helper
+(vehicle-owned material, `_supports_finish` on the source); the test became blob
+`a8644be8d9edc4b2d38aab25dbebf42874d3cbca`, while this runner still bound
+`2d371de5…`. The runner now binds `a8644be8…`, the probe carries the identical
+helper, registers its substituted finish as vehicle-owned, and expects
+`rich_source_normal` at the `_supports_finish` assertion. The statements above
+describe the earlier blob and remain as history. Local run on Godot 4.6.3:
+legacy RED, positive on 24 vehicles, all 11 negative cases at their intended
+assertion, sources unchanged.
