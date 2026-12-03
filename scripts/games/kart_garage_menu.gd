@@ -1403,6 +1403,8 @@ func _refresh() -> void:
 		)
 		var card := _button(cup_text, func(): pass, true)
 		card.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		# Lange Zeilen (Streckenpass mit Tempostufe) umbrechen statt mit „…“ zu enden.
+		card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		card.custom_minimum_size.y = 128
 		choices.add_child(card)
 	else:
