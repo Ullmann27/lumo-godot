@@ -7,12 +7,15 @@ const GEOMETRY = preload("res://scripts/games/kart_signature/kart_signature_geom
 const VULKAN = preload("res://scripts/games/vulkanexpress/vulkan_course.gd")
 const WOLKEN = preload("res://scripts/games/wolkensturm/wolken_course.gd")
 const FLUT = preload("res://scripts/games/kristallflut/flut_course.gd")
+## Sternwarten-Gipfel (LUMO-KART-B, 03.12.2026): vierte Strecke nach demselben Muster.
+const STERN = preload("res://scripts/games/sternwarte/stern_course.gd")
 const COURSES: Dictionary = {
 	VULKAN.ID: VULKAN,
 	WOLKEN.ID: WOLKEN,
 	FLUT.ID: FLUT,
+	STERN.ID: STERN,
 }
-const IDS: Array[String] = [VULKAN.ID, WOLKEN.ID, FLUT.ID]
+const IDS: Array[String] = [VULKAN.ID, WOLKEN.ID, FLUT.ID, STERN.ID]
 const WORLD_PATH: String = "res://scripts/games/kart_signature/kart_signature_world.gd"
 ## Kinderkart: Mitte bleibt 0,9 m innerhalb der Fahrbahnkante (wie Riesengarten).
 const WALL_INSET: float = 0.9

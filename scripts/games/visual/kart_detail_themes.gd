@@ -67,6 +67,14 @@ const THEMES: Dictionary = {
 		"brands": ["milos_muscheln", "sternenbrause", "kometen_kakao"], "flock": "gull_flock",
 		"flock_height": 12.0, "lantern": "buoy", "airship_color": Color("3fd8d0"),
 	},
+	# Signatur-Strecke Sternwarten-Gipfel: Almbankett, Heuballen, Funkschüsseln, kein Luftschiff.
+	"sternwarte_2700": {
+		"ground": "road", "road_wear": ["crack", "patch"], "edge": "leaves",
+		"edge_tint": Color("cfe3a4"), "clusters": [HAY, FOREST, GALAXY, TIRES],
+		"brands": ["sternenbrause", "kometen_kakao", "mondmilch"], "lantern": "lamp_post_small",
+		"airship": false, "flock": "gull_flock", "flock_height": 16.0,
+		"string_colors": [Color("ffe7a3"), Color("ffc86b"), Color("9fb6ff")],
+	},
 	"sonnenhafen": {
 		"ground": "terrain", "min_ground": -1.5,
 		"road_wear": ["patch", "manhole", "puddle", "oil", "tar", "crack", "patch", "manhole"],

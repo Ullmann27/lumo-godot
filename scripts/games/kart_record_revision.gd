@@ -25,6 +25,7 @@ const COURSE_REVISIONS: Dictionary = {
 	"vulkanexpress_3100": "20261129-r2",
 	"wolkensturm_3300": "20261129-r2",
 	"kristallflut_2800": "20261129-r2",
+	"sternwarte_2700": "20261203-r1",
 }
 
 

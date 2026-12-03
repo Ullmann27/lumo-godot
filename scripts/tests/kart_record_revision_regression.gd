@@ -36,6 +36,9 @@ func _initialize() -> void:
 			_check(not REVISIONS.can_resume(REVISIONS.combined("20261129-r2"), definition), id + ": previous race layout is not resumed")
 			_check(not REVISIONS.can_resume(REVISIONS.combined("20261201-r1"), definition), id + ": unfinished pre-repair race is not resumed")
 			_check(REVISIONS.can_resume(REVISIONS.combined("20261201-r1"), definition, true), id + ": completed pre-repair reward is retained")
+		elif id == "sternwarte_2700":
+			# Neue Strecke vom 03.12.2026: erste eigene Revision.
+			_check(definition.course_revision == "20261203-r1", id + ": new course carries its first revision")
 		else:
 			_check(definition.course_revision == "20261129-r2", id + ": actual changed World plan is versioned")
 	var previous_reference_revision: String = REVISIONS.combined("20261129-r2")
