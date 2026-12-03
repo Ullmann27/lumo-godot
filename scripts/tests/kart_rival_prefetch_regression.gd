@@ -11,6 +11,7 @@ const FLEET = preload("res://scripts/games/kart_fleet.gd")
 const PART_CATALOG = preload("res://scripts/games/kart_part_catalog.gd")
 const OPPONENT_ROSTER = preload("res://scripts/games/lumo_opponent_roster.gd")
 const PRODUCTION = preload("res://scripts/games/kart_production_vehicle.gd")
+const PREFETCH = preload("res://scripts/games/kart_production_prefetch.gd")
 
 var track_id: String = "apex_lagune"
 var use_prefetch: bool = true
@@ -89,17 +90,19 @@ func _run() -> void:
 	var karts: Array = []
 	for entry: Dictionary in lineup:
 		karts.append(str(entry.kart))
-		for path: String in PRODUCTION.scene_paths_for(str(entry.kart)):
+		for path: String in PREFETCH.scene_paths_for(str(entry.kart)):
 			expected[path] = true
 	var started: int = Time.get_ticks_usec()
-	var requested: int = PRODUCTION.prefetch(karts) if use_prefetch else 0
+	var requested: int = PREFETCH.prefetch(karts) if use_prefetch else 0
 	var world = WORLD.new()
 	root.add_child(world)
 	world.build(false, track_id)
 	var world_usec: int = Time.get_ticks_usec() - started
 	var holder := Node3D.new()
 	root.add_child(holder)
-	var rivals_usec: int = 0
+	var rivals_started: int = Time.get_ticks_usec()
+	var taken: int = PREFETCH.finish()
+	var rivals_usec: int = Time.get_ticks_usec() - rivals_started
 	for index in range(lineup.size()):
 		rivals_usec += _build(holder, index, lineup[index])
 	var total_usec: int = Time.get_ticks_usec() - started
@@ -108,9 +111,10 @@ func _run() -> void:
 	var wanted: Array = expected.keys()
 	wanted.sort()
 	_check(loaded == wanted, "Prefetch paths equal the scenes the rivals really load")
-	_check(PRODUCTION._pending.is_empty(), "No loader request stays pending after the rivals are built")
+	_check(PREFETCH._pending.is_empty(), "No loader request stays pending after the rivals are built")
 	if use_prefetch:
 		_check(requested == wanted.size(), "Every rival scene was requested on the loader thread")
+		_check(taken == requested, "Every requested scene reached the kart cache")
 	_check(holder.get_child_count() == 5, "Five rivals are built")
 	var report: Dictionary = {"engine": Engine.get_version_info().string, "track": track_id,
 		"prefetch": use_prefetch, "requested": requested, "scenes": wanted.size(),

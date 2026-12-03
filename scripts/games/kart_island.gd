@@ -113,7 +113,7 @@ const PREFERENCES: String = "user://kart_preferences.cfg"
 const BOOST_ACCELERATION_MULTIPLIER: float = POWERTRAIN.BOOST_ACCELERATION
 const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
 const PART_CATALOG = preload("res://scripts/games/kart_part_catalog.gd")
-const PRODUCTION_VEHICLE = preload("res://scripts/games/kart_production_vehicle.gd")
+const PRODUCTION_PREFETCH = preload("res://scripts/games/kart_production_prefetch.gd")
 ## Grounded karts ride this far above the sampled road (gameplay height used by
 ## placement, landing and tests). The visible kart is lowered by the same amount
 ## so production tyres touch the asphalt instead of floating 3.5 cm above it.
@@ -592,7 +592,7 @@ func _build_world() -> void:
 		# The five rival karts read their production scenes on a loader thread
 		# while the course below is being built; the opponent loop then gets
 		# finished resources instead of loading them on the main thread.
-		PRODUCTION_VEHICLE.prefetch(_rival_karts())
+		PRODUCTION_PREFETCH.prefetch(_rival_karts())
 	if mode == "arena":
 		arena = ARENA.new()
 		race_root.add_child(arena)
@@ -724,6 +724,7 @@ func _build_world() -> void:
 			reference_rivals = false
 	var rival_count: int = 0 if mode in ["time_trial", "training"] else 5
 	var rival_karts: Array[String] = _rival_karts()
+	PRODUCTION_PREFETCH.finish()
 	for i in range(rival_count):
 		var opponent: LumoRaceKart = VEHICLE.new()
 		opponent.set_road_contact_drop(GROUND_CLEARANCE)

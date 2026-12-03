@@ -47,7 +47,6 @@ const LOD_HYSTERESIS := 2.0
 const FINISH = preload("res://scripts/games/kart_vehicle_finish.gd")
 const EVOLUTION = preload("res://scripts/games/kart_evolution_geometry.gd")
 static var _scenes: Dictionary = {}
-static var _pending: Dictionary = {}
 
 var variant := ""
 var asset_root: Node3D
@@ -141,52 +140,9 @@ static func body_of(id: String) -> String:
 	return str(BODY_OF.get(id, ""))
 
 
-## Every production GLB scene that build(id) reads, in load order; only
-## existing files. The Meshy family is read only when its close shell exists.
-static func scene_paths_for(id: String) -> Array[String]:
-	var paths: Array[String] = []
-	if not supports(id):
-		return paths
-	var body := body_of(id)
-	for level in range(3):
-		paths.append(MODEL_DIRECTORY + "aurora_" + body + ("" if level == 0 else "_lod%d" % level) + ".glb")
-	paths.append(SHELL_DIRECTORY + id + ".glb")
-	if ResourceLoader.exists(MESHY_SHELL_DIRECTORY + id + ".glb"):
-		paths.append(MESHY_SHELL_DIRECTORY + id + ".glb")
-		paths.append(MESHY_LOD_DIRECTORY + id + "_lod1.glb")
-		paths.append(MESHY_LOD_DIRECTORY + id + "_lod2.glb")
-	var existing: Array[String] = []
-	for path in paths:
-		if ResourceLoader.exists(path):
-			existing.append(path)
-	return existing
-
-
-## Starts loader-thread requests for karts that will be built soon, e.g. the
-## rivals while the course is still being built. _scene() then receives the
-## finished resource instead of loading it on the main thread. Returns the
-## number of new requests; already cached or pending scenes are skipped.
-static func prefetch(ids: Array) -> int:
-	var started: int = 0
-	for id in ids:
-		for path: String in scene_paths_for(str(id)):
-			if _scenes.has(path) or _pending.has(path) or ResourceLoader.has_cached(path):
-				continue
-			if ResourceLoader.load_threaded_request(path, "PackedScene") == OK:
-				_pending[path] = true
-				started += 1
-	return started
-
-
 static func _scene(path: String) -> PackedScene:
 	if not _scenes.has(path):
-		var loaded: PackedScene = null
-		if _pending.has(path):
-			_pending.erase(path)
-			# Blocks only if the loader thread has not finished this file yet.
-			loaded = ResourceLoader.load_threaded_get(path) as PackedScene
-		if loaded == null:
-			loaded = ResourceLoader.load(path, "PackedScene") as PackedScene
+		var loaded := ResourceLoader.load(path, "PackedScene") as PackedScene
 		if loaded == null:
 			push_error("LUMO production kart import is unavailable: " + path)
 			return null
