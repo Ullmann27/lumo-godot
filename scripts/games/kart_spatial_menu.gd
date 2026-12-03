@@ -9,6 +9,7 @@ const SHOWROOM = preload("res://scripts/games/kart_garage_showroom.gd")
 const PARTS_BAY = preload("res://scripts/games/kart_parts_bay.gd")
 ## Große Karten für „Fahrer“ und „Tempo & Gegner“ (Auftrag 18.11., Abschnitt 4).
 const SECTIONS = preload("res://scripts/games/kart_menu_sections.gd")
+const HOME_GLOW_SHADER := "res://assets/shaders/kart_menu_home_glow.gdshader"
 ## Wächter der 3D-Vorschau (siehe _watch_preview).
 const PREVIEW_WATCH_SECONDS: float = 5.0
 const PREVIEW_PIXEL_SECONDS: float = 20.0
@@ -38,6 +39,8 @@ var _home_camera_focus := Vector3.ZERO
 var _home_camera_offsets := Vector2.ZERO
 var _home_mode := ""
 var _home_environment: Environment
+var _home_atmosphere: Node3D
+var _home_glow_materials: Array[ShaderMaterial] = []
 var _studio_ambient := Color.WHITE
 var _studio_ambient_energy := 0.46
 var _studio_sky: Sky
@@ -113,6 +116,7 @@ func _ready() -> void:
 	home_promenade = HOME_PROMENADE.new()
 	preview.add_child(home_promenade)
 	home_promenade.build()
+	_install_home_atmosphere()
 	for child in preview.get_children():
 		if child is WorldEnvironment and child.environment != null:
 			_home_environment = child.environment
@@ -269,13 +273,64 @@ func _sync_home_stage() -> void:
 	var home_visible := _landing_active and step == 0
 	home_promenade.set_active(home_visible and visible and _application_active, reduced_motion)
 	garage_interior.root.visible = not home_visible and step != 3
+	if is_instance_valid(_home_atmosphere):
+		_home_atmosphere.visible = home_promenade.visible
+		for glow in _home_glow_materials:
+			glow.set_shader_parameter("motion", 0.0 if reduced_motion else 1.0)
 	if _home_environment != null:
-		_home_environment.ambient_light_color = Color("284286") if home_visible else _studio_ambient
-		_home_environment.ambient_light_energy = 0.36 if home_visible else _studio_ambient_energy
+		# Etwas mehr kühles Grundlicht: Kart und Fahrer stehen nicht mehr im Schwarzen.
+		_home_environment.ambient_light_color = Color("3554b4") if home_visible else _studio_ambient
+		_home_environment.ambient_light_energy = 0.50 if home_visible else _studio_ambient_energy
 		var workshop_visible := step == 2 and visible and _application_active and not _landing_active
 		if workshop_visible and _studio_sky == null:
 			_studio_sky = SHOWROOM.studio_sky()
 		SHOWROOM.apply_reflections(_home_environment, _studio_sky, workshop_visible)
+
+
+## Tiefe und Licht für die Startbühne: Lichtteich unter dem Kart, Horizontschein an
+## der Rückwand und ein kühles Kantenlicht. Die Halle, das Kart und der Fahrer
+## bleiben dieselben; alles hier ist nur auf dem Startbild sichtbar.
+func _install_home_atmosphere() -> void:
+	var shader := load(HOME_GLOW_SHADER) as Shader
+	if shader == null:
+		return
+	_home_atmosphere = Node3D.new()
+	_home_atmosphere.name = "HomeStageAtmosphere"
+	_home_atmosphere.visible = false
+	preview.add_child(_home_atmosphere)
+	var pool_mesh := PlaneMesh.new()
+	pool_mesh.size = Vector2(15.0, 15.0)
+	_home_glow("HomeFloorLightPool", pool_mesh, Vector3(0, -0.052, 0.6), Color("6fdcff"), Color("2a48ff"), 0.50, false)
+	var horizon_mesh := QuadMesh.new()
+	horizon_mesh.size = Vector2(35.0, 12.5)
+	_home_glow("HomeHorizonGlow", horizon_mesh, Vector3(0, 4.9, 28.7), Color("9a7dff"), Color("1f5cff"), 0.62, true)
+	var rim := OmniLight3D.new()
+	rim.name = "HomeCoolRimLight"
+	rim.position = Vector3(-1.6, 2.2, 2.6)
+	rim.light_color = Color("7fdcff")
+	rim.light_energy = 1.1
+	rim.light_specular = 0.25
+	rim.omni_range = 6.5
+	rim.shadow_enabled = false
+	_home_atmosphere.add_child(rim)
+
+
+func _home_glow(label: String, mesh: PrimitiveMesh, at: Vector3, inner: Color, outer: Color,
+		strength: float, horizon: bool) -> void:
+	var material := ShaderMaterial.new()
+	material.shader = load(HOME_GLOW_SHADER)
+	material.set_shader_parameter("inner_color", inner)
+	material.set_shader_parameter("outer_color", outer)
+	material.set_shader_parameter("strength", strength)
+	material.set_shader_parameter("horizon", 1.0 if horizon else 0.0)
+	var instance := MeshInstance3D.new()
+	instance.name = label
+	instance.mesh = mesh
+	instance.position = at
+	instance.material_override = material
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_home_atmosphere.add_child(instance)
+	_home_glow_materials.append(material)
 
 
 func _advance_home_camera(delta: float) -> void:
