@@ -530,6 +530,9 @@ func _run() -> void:
 	seed(7)
 	_test_tumble_shape()
 	DirAccess.remove_absolute("user://kart_item_hints.cfg")
+	# Gespeicherte Grafikstufe und Rennsitzung früherer Läufe färben Flugzeit und
+	# Eigenlicht: ohne sie starten, und am Ende nichts hinterlassen.
+	_forget_race_settings()
 	root.size = Vector2i(1600, 720)
 	game = load("res://scenes/games/kart_island.tscn").instantiate()
 	root.add_child(game)
@@ -574,9 +577,16 @@ func _run() -> void:
 	_finish()
 
 
+func _forget_race_settings() -> void:
+	for file: String in ["user://kart_preferences.cfg", "user://kart_sonnenhafen_session.cfg"]:
+		if FileAccess.file_exists(file):
+			DirAccess.remove_absolute(file)
+
+
 func _finish() -> void:
 	if is_instance_valid(game):
 		await TEARDOWN.release_scene(self, game, "[KartRocketPresentation]")
+	_forget_race_settings()
 	if failures.is_empty():
 		print(
 			(
