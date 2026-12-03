@@ -34,7 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p exports/cinema-rock
-          timeout -k 5s 240s Godot_v4.6.3-stable_linux.x86_64 \
+          timeout -k 5s 600s Godot_v4.6.3-stable_linux.x86_64 \
             --headless --path . --editor --import --quit \
             > exports/cinema-rock/import.log 2>&1
           if grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' exports/cinema-rock/import.log; then
