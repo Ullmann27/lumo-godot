@@ -6806,10 +6806,13 @@ func _apply_item_event(event: Dictionary) -> void:
 		_fx("rocket_hit" if rocket else "hit_spin", hit_at, 0.7 if rocket else 1.0)
 		if is_instance_valid(rocket_flight) and rocket:
 			rocket_flight.start_tumble(-1, player_spin_total, true)
-		message.text = (
-			"Getroffen! Du wirbelst durch die Luft – gleich geht's weiter."
-			if rocket and not reduced_motion else "Huch, gedreht! Gleich geht's weiter."
-		)
+		if not rocket:
+			message.text = "Huch, gedreht! Gleich geht's weiter."
+		elif reduced_motion:
+			# Ruhige Bewegung: Das Kart bleibt am Boden und dreht sich nicht.
+			message.text = "Getroffen! Gleich geht's weiter."
+		else:
+			message.text = "Getroffen! Du wirbelst durch die Luft – gleich geht's weiter."
 		if source >= 0 and source < opponents.size():
 			opponents[source].cheer_in_race(1.2)
 	elif target >= 0 and target < opponents.size():
@@ -6929,9 +6932,7 @@ func _apply_spin_visuals() -> void:
 	var spun: Basis = base
 	if player_spin_time > 0.0 and not player.get_meta("rocket_roll", false):
 		var t: float = 1.0 - player_spin_time / player_spin_total
-		var turns: float = 0.25 if reduced_motion else 2.0
-		var angle: float = TAU * turns * (1.0 - pow(1.0 - t, 2.0))
-		spun = spun.rotated(base.y.normalized(), angle)
+		spun = spun.rotated(base.y.normalized(), RACE_RULES.spin_view_angle(t, reduced_motion))
 	if spun != base:
 		_player_base_basis = base
 		player.basis = spun.orthonormalized()
@@ -6941,10 +6942,9 @@ func _apply_spin_visuals() -> void:
 		if opponent_spin_times[i] <= 0.0 or opponents[i].get_meta("rocket_roll", false):
 			continue
 		var rival_t: float = 1.0 - opponent_spin_times[i] / opponent_spin_totals[i]
-		var rival_turns: float = 0.25 if reduced_motion else 2.0
 		var rival_basis: Basis = opponents[i].basis
 		opponents[i].basis = rival_basis.rotated(
-			rival_basis.y.normalized(), TAU * rival_turns * (1.0 - pow(1.0 - rival_t, 2.0))
+			rival_basis.y.normalized(), RACE_RULES.spin_view_angle(rival_t, reduced_motion)
 		).orthonormalized()
 
 

@@ -44,6 +44,21 @@ const KNOCK_SPEED_KEEP: float = 0.3
 const CHILD_ROCKET_SECONDS := {"gemuetlich": 1.7, "flott": 2.2, "pro": 2.6}
 
 
+## Ruhige Bewegung: So weit schert ein getroffenes Kart höchstens aus (Grad).
+const CALM_SPIN_DEGREES: float = 30.0
+
+
+## Sichtbare Drehung eines getroffenen Karts um die Hochachse (rad) für den Anteil
+## [param t] der Trefferzeit (0..1). Normal: zwei volle Drehungen, die auslaufen.
+## Ruhige Bewegung: ein kurzes Ausscheren und stetig zurück. Die Fahrtrichtung bleibt
+## lesbar; am Ende steht das Kart gerade und springt nicht.
+static func spin_view_angle(t: float, reduced: bool) -> float:
+	var u: float = clampf(t, 0.0, 1.0)
+	if reduced:
+		return deg_to_rad(CALM_SPIN_DEGREES) * sin(PI * u)
+	return TAU * 2.0 * (1.0 - pow(1.0 - u, 2.0))
+
+
 static func knock_factor(u: float) -> float:
 	return smoothstep(KNOCK_HOLD, 1.0, clampf(u, 0.0, 1.0))
 

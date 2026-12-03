@@ -13,6 +13,7 @@ extends SceneTree
 const TEARDOWN = preload("res://scripts/tests/helpers/kart_scene_teardown.gd")
 const FLIGHT = preload("res://scripts/games/kart_items/kart_rocket_flight.gd")
 const RUNTIME = preload("res://scripts/games/kart_items/kart_item_runtime.gd")
+const RULES = preload("res://scripts/games/kart_items/kart_race_rules.gd")
 const STEP: float = 1.0 / 60.0
 var game
 var smoother
@@ -104,15 +105,39 @@ func _test_tumble_shape() -> void:
 		mild_peak > 0.2 and mild_peak < 0.8 and not mild_roll,
 		"Kind: milder Hüpfer ohne Rolle (%.2f m)" % mild_peak
 	)
-	var calm := true
-	for i in range(101):
-		calm = (
-			calm
-			and FLIGHT.tumble_offset(i / 100.0, "rocket", true).is_equal_approx(
-				Transform3D.IDENTITY
+	for kind: String in ["rocket", "meteor", "mild", "thunder_star", "whirlwind", "star_magnet"]:
+		var calm := true
+		for i in range(101):
+			calm = (
+				calm
+				and FLIGHT.tumble_offset(i / 100.0, kind, true).is_equal_approx(
+					Transform3D.IDENTITY
+				)
 			)
-		)
-	_check(calm, "ruhige Bewegung: kein Wirbel")
+		_check(calm, "ruhige Bewegung: kein Wirbel (%s)" % kind)
+	# Der Dreher um die Hochachse: normal zwei Drehungen, ruhig ein kurzes Ausscheren.
+	var calm_peak: float = 0.0
+	var calm_step: float = 0.0
+	var last_angle: float = 0.0
+	for i in range(1, 73):
+		var angle: float = RULES.spin_view_angle(i / 72.0, true)
+		calm_peak = maxf(calm_peak, absf(angle))
+		calm_step = maxf(calm_step, absf(angle - last_angle))
+		last_angle = angle
+	_check(
+		calm_peak <= deg_to_rad(RULES.CALM_SPIN_DEGREES) + 0.001 and calm_peak > deg_to_rad(15.0),
+		"ruhige Bewegung: das Kart schert höchstens %.0f° aus (%.1f°)"
+		% [RULES.CALM_SPIN_DEGREES, rad_to_deg(calm_peak)]
+	)
+	_check(
+		is_zero_approx(RULES.spin_view_angle(0.0, true)) and absf(RULES.spin_view_angle(1.0, true)) < 0.0001,
+		"ruhige Bewegung: der Dreher beginnt und endet gerade"
+	)
+	_check(calm_step < deg_to_rad(2.0), "ruhige Bewegung: kein Sprung im Dreher (%.2f° je Bild)" % rad_to_deg(calm_step))
+	_check(
+		is_equal_approx(RULES.spin_view_angle(1.0, false), TAU * 2.0),
+		"normale Bewegung: weiter zwei volle Drehungen"
+	)
 
 
 func _place_rival(gap: float) -> void:
@@ -226,7 +251,13 @@ func _test_flight_and_hit() -> void:
 	_check(steps.size() >= 40, "Rakete über viele Bilder verfolgbar (%d Bilder)" % steps.size())
 	_check(zero == 0, "kein Bild ohne Bewegung (%d)" % zero)
 	_check(biggest <= 2.2, "kein Sprung über 2,2 m je Bild (%.2f m)" % biggest)
-	_check(trail_seen and light_seen, "Rauchspur und Eigenlicht während des Flugs")
+	_check(trail_seen, "Rauchspur während des Flugs")
+	# Das Eigenlicht gehört zu den Stufen Mittel und Hoch; auf Niedrig entfällt es mit
+	# Absicht (kart_rocket_flight.gd). Welche Stufe läuft, hängt von den Einstellungen ab.
+	_check(
+		light_seen == (flight.quality != "low"),
+		"Eigenlicht der Rakete passt zur Grafikstufe (Stufe %s, Licht %s)" % [flight.quality, light_seen]
+	)
 	_check(int(flight.stats.muzzles) >= 2, "Mündungsblitz an beiden Halterdüsen")
 	_check(int(flight.stats.impacts) >= 1, "Einschlag mit Blitz, Rauchwolke und Funken")
 	_check_mild_impact(flight)
@@ -360,8 +391,65 @@ func _test_reduced_motion() -> void:
 	_check(max_assist < 0.001, "ruhige Bewegung: Kamera zieht nicht auf")
 	_check(not pip_seen, "ruhige Bewegung: kein Trefferbild")
 	_check(max_display < 0.01, "ruhige Bewegung: Rivale wirbelt nicht hoch (%.3f m)" % max_display)
+	# Das Kind selbst wird getroffen: erst ein gewöhnlicher Treffer, dann eine Rakete.
+	# Vergleichsfahrt ohne Treffer zuerst, damit nur die Wirkung des Treffers zählt.
+	var quiet: Dictionary = _child_hit_view("")
+	for kind: String in ["Dreher", "Rakete"]:
+		var view: Dictionary = _child_hit_view(kind)
+		print(
+			"[KartRocketPresentation] ruhige Bewegung, %s auf das Kind: Kart schert %.1f° aus, größter Bildschritt %.2f°, am Ende %.2f°; Kamera je Bild %.3f m (ohne Treffer %.3f m), Blickfeld ±%.2f°, Hebung %.3f m."
+			% [
+				kind, rad_to_deg(view.peak), rad_to_deg(view.step), rad_to_deg(view.end),
+				view.camera_step, quiet.camera_step, view.fov, view.lift
+			]
+		)
+		_check(
+			view.peak <= deg_to_rad(RULES.CALM_SPIN_DEGREES) + 0.02,
+			"ruhige Bewegung, %s: die Fahrtrichtung bleibt lesbar (%.1f°)" % [kind, rad_to_deg(view.peak)]
+		)
+		_check(view.step < deg_to_rad(3.0), "ruhige Bewegung, %s: das Kart springt nicht (%.2f° je Bild)" % [kind, rad_to_deg(view.step)])
+		_check(absf(view.end) < deg_to_rad(0.5), "ruhige Bewegung, %s: danach steht das Kart gerade" % kind)
+		_check(
+			view.camera_step <= quiet.camera_step + 0.02,
+			"ruhige Bewegung, %s: die Kamera macht keinen Satz (%.3f m je Bild)" % [kind, view.camera_step]
+		)
+		_check(view.fov < 0.05, "ruhige Bewegung, %s: kein Zoomstoß (%.2f°)" % [kind, view.fov])
+		_check(view.lift < 0.01, "ruhige Bewegung, %s: das Kart hebt nicht ab (%.3f m)" % [kind, view.lift])
 	game.reduced_motion = false
 	game.item_runtime.reduced_motion = false
+
+
+## Was das Kind bei einem Treffer auf sein eigenes Kart sieht (90 Rennbilder):
+## sichtbare Drehung gegen die Fahrtrichtung, Kameraweg je Bild, Blickfeld, Hebung.
+## [param kind] "" = Vergleichsfahrt ohne Treffer, "Dreher" oder "Rakete".
+func _child_hit_view(kind: String) -> Dictionary:
+	game.player_spin_time = 0.0
+	game.player_grace_time = 0.0
+	game.speed = 24.0
+	for _i in range(30):
+		_tick()
+	if kind != "":
+		game._spin_player(1.2, kind == "Rakete")
+		if kind == "Rakete":
+			flight.start_tumble(-1, game.player_spin_total, true)
+	var view := {"peak": 0.0, "step": 0.0, "end": 0.0, "camera_step": 0.0, "fov": 0.0, "lift": 0.0}
+	var fov_before: float = game.camera.fov
+	var previous: float = 0.0
+	var camera_before: Vector3 = game.camera.global_position - game.player.global_position
+	for _frame in range(90):
+		_tick()
+		var forward: Vector3 = -game.player.global_transform.basis.z
+		var yaw: float = wrapf(atan2(-forward.x, -forward.z) - game.player_heading, -PI, PI)
+		view.peak = maxf(view.peak, absf(yaw))
+		view.step = maxf(view.step, absf(wrapf(yaw - previous, -PI, PI)))
+		previous = yaw
+		var camera_now: Vector3 = game.camera.global_position - game.player.global_position
+		view.camera_step = maxf(view.camera_step, (camera_now - camera_before).length())
+		camera_before = camera_now
+		view.fov = maxf(view.fov, absf(game.camera.fov - fov_before))
+		view.lift = maxf(view.lift, flight.tumble_lift(-1))
+	view.end = previous
+	return view
 
 
 func _test_pip_far_target() -> void:
