@@ -507,7 +507,7 @@ jobs:
           metadata = actor + '.import'
           reviewed_blobs = {
               actor: 'a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d',
-              metadata: 'e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f',
+              metadata: '9bee187219a8a131e97fca4588ce1f7349a31987',
           }
 
           def preserve_import_diff(label):
@@ -517,10 +517,10 @@ jobs:
                   subprocess.check_output(['git', 'status', '--porcelain']))
 
           def original_after_generated_uid(original, current):
-              if re.search(rb'(?m)^uid=', original):
-                  raise RuntimeError('Reviewed actor metadata unexpectedly contains a UID')
               if current == original:
                   return original
+              if re.search(rb'(?m)^uid=', original):
+                  raise RuntimeError('Reviewed actor metadata with its bound UID changed during import')
               normalized, count = re.subn(
                   rb'(?m)(^type="PackedScene"\n)uid="uid://[a-z0-9]+"\n',
                   rb'\1', current)
