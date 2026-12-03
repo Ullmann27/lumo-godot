@@ -525,7 +525,22 @@ func _test_item_feedback() -> void:
 	_tick()
 
 
+## Der Lauf räumt Einstellungen und Rennsitzung weg. Das darf nur ein eigenes,
+## leeres Profil treffen, nie die echten Spielstände eines normalen Profils.
+func _isolated_profile() -> bool:
+	var isolated := OS.get_environment("XDG_DATA_HOME")
+	var user_path := ProjectSettings.globalize_path("user://")
+	return not isolated.is_empty() and user_path.begins_with(isolated.trim_suffix("/") + "/")
+
+
 func _run() -> void:
+	if not _isolated_profile():
+		push_error(
+			"[KartRocketPresentation] XDG_DATA_HOME muss auf ein eigenes, leeres Profil zeigen. Nichts gelöscht."
+		)
+		print("[KartRocketPresentation] FAILED: kein isoliertes Profil")
+		quit(1)
+		return
 	rng.seed = 7
 	seed(7)
 	_test_tumble_shape()
