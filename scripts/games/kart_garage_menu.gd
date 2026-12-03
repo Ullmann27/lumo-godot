@@ -184,11 +184,15 @@ void fragment() {
 	var header_shell := PanelContainer.new()
 	header_shell.name = "LumoPremiumHeader"
 	var header_style := StyleBoxFlat.new()
-	header_style.bg_color = Color("142638f2")
-	header_style.border_color = Color("536777")
+	# Königsblau wie das Startbild statt Graublau: ruhiger über der warmen Garage.
+	header_style.bg_color = Color("0a2054ee")
+	header_style.border_color = Color("4a9fe6c8")
 	header_style.set_border_width_all(1)
-	header_style.set_corner_radius_all(12)
+	header_style.set_corner_radius_all(16)
 	header_style.set_content_margin_all(2)
+	header_style.shadow_color = Color(0.0, 0.03, 0.14, 0.42)
+	header_style.shadow_size = 6
+	header_style.shadow_offset = Vector2(0, 3)
 	header_shell.add_theme_stylebox_override("panel", header_style)
 	body.add_child(header_shell)
 	var header := HBoxContainer.new()
@@ -1222,12 +1226,16 @@ func _status_glass() -> StyleBoxFlat:
 
 func _step_glass(active: bool) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("19534f") if active else Color("172738ec")
-	style.border_color = Color("61e6cd") if active else Color("56697a")
+	style.bg_color = Color("1c5fd2") if active else Color("0d2358ea")
+	style.border_color = Color("8feaff") if active else Color("3f73c4")
 	style.set_border_width_all(1)
 	style.border_width_bottom = 4 if active else 1
 	style.set_corner_radius_all(12)
 	style.set_content_margin_all(8)
+	# Der aktive Reiter leuchtet leicht; die anderen bekommen nur eine Schattenkante.
+	style.shadow_color = Color(0.18, 0.78, 1.0, 0.30) if active else Color(0.0, 0.03, 0.14, 0.36)
+	style.shadow_size = 6 if active else 3
+	style.shadow_offset = Vector2(0, 2)
 	return style
 
 
@@ -1268,19 +1276,22 @@ func _gold_glass(hovered: bool) -> StyleBoxFlat:
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(14)
 	style.set_content_margin_all(10)
-	style.shadow_color = Color("38241255")
-	style.shadow_size = 3
+	style.shadow_color = Color(1.0, 0.62, 0.10, 0.34)
+	style.shadow_size = 7
 	style.shadow_offset = Vector2(0, 2)
 	return style
 
 
 func _glass(selected: bool) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("18473f") if selected else Color("182738f4")
-	style.border_color = Color("72e5c9") if selected else Color("536272")
+	style.bg_color = Color("16519f") if selected else Color("0d2150f2")
+	style.border_color = Color("7fe3ff") if selected else Color("3a66ad")
 	style.set_border_width_all(2 if selected else 1)
 	style.set_corner_radius_all(14)
 	style.set_content_margin_all(12)
+	style.shadow_color = Color(0.16, 0.74, 1.0, 0.24) if selected else Color(0.0, 0.03, 0.14, 0.34)
+	style.shadow_size = 5 if selected else 3
+	style.shadow_offset = Vector2(0, 2)
 	return style
 
 
@@ -1386,12 +1397,14 @@ func _refresh() -> void:
 			"KRISTALL-ARENA\n90 Sekunden · Kristalle sammeln · Rivalen überholen"
 			if setup.mode == "arena"
 			else (
-				"DER STERNEN-CUP\n%d Rennen · %d Welten · ein Sternenpokal"
-				% [CATALOG.TRACKS.size(), CATALOG.TRACKS.size()]
+				# Kurz genug für die schmale Auswahlspalte: vorher wurde „Sternenpokal“ abgeschnitten.
+				"DER STERNEN-CUP\n%d Welten · ein Sternenpokal" % CATALOG.TRACKS.size()
 			)
 		)
 		var card := _button(cup_text, func(): pass, true)
 		card.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		# Lange Zeilen (Streckenpass mit Tempostufe) umbrechen statt mit „…“ zu enden.
+		card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		card.custom_minimum_size.y = 128
 		choices.add_child(card)
 	else:

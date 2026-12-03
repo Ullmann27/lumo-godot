@@ -20,6 +20,9 @@ var caption := ""
 var short_caption := ""
 ## Streckenbild ohne Namen zeichnen (Layout entscheidet für die ganze Reihe).
 var label_hidden := false
+## Freizuhaltender Rand links und rechts (dp) für Bedienpfeile auf einem flachen Bild;
+## der Name steht dann mittig dazwischen statt unter den Pfeilen.
+var label_inset := 0.0
 var icon_kind := ""
 var accent := Color("21ccff")
 var accent_dark := Color("0b2255")
@@ -462,9 +465,15 @@ func _draw_thumb(font: Font, k: float, down: bool) -> void:
 	var play_s := 40.0 * k
 	var min_px := roundi((13.0 if big else MIN_TEXT) * k)
 	var label_w := inner.size.x - ((play_s + 14 * k) if big else 10 * k)
+	var centred := label_inset > 0.0 and not big
+	if centred:
+		label_w = inner.size.x - 2.0 * label_inset * k
 	var px := _fit(font, title, roundi((24 if big else 14) * k), label_w, min_px)
 	if not label_hidden and _fits(font, title, px, label_w):
-		_label(font, Vector2(inner.position.x + (8 if big else 5) * k, inner.end.y - (10 if big else 6) * k), title, px, Color.WHITE, 0.0, 0.7)
+		var label_x := inner.position.x + (8 if big else 5) * k
+		if centred:
+			label_x = inner.position.x + label_inset * k + (label_w - font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x) * 0.5
+		_label(font, Vector2(label_x, inner.end.y - (10 if big else 6) * k), title, px, Color.WHITE, 0.0, 0.7)
 	if big:
 		ICONS.draw3d(self, "play", Vector2(inner.end.x - play_s * 0.5 - 6 * k, inner.end.y - play_s * 0.5 - 6 * k), play_s)
 	if framed:
