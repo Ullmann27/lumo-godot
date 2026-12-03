@@ -4259,7 +4259,10 @@ func _update_vehicles(_delta: float) -> void:
 	if not is_instance_valid(player):
 		return
 	var enabled: bool = racing and not paused and not finished
-	player.set_motion(speed if enabled else 0, steer_out if enabled else steering, boost_time > 0 and enabled, drifting and enabled)
+	# Direct samples between physics ticks (e.g. on resuming or rebuilding
+	# a kart) still have a real stick position before the filter first runs.
+	var wheel_steer := steer_out if steer_shaped or not is_zero_approx(steer_out) else steering
+	player.set_motion(speed if enabled else 0, wheel_steer if enabled else steering, boost_time > 0 and enabled, drifting and enabled)
 	var spark_tier := 0
 	if drifting and enabled:
 		if drift_charge >= DRIFT_TIERS[1]:

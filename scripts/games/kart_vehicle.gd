@@ -495,6 +495,13 @@ func _rebuild() -> void:
 	# but its rendered actor must not be destroyed synchronously inside Godot's
 	# dummy/headless renderer. Retire those two layers separately.
 	_release_lumo_animation()
+	# Trail emitters are sampled between physics ticks. Invalidate these small
+	# attachment nodes immediately, before making the replacement model visible.
+	for anchors in [sparks, flames]:
+		for anchor: MeshInstance3D in anchors:
+			if is_instance_valid(anchor):
+				anchor.get_parent().remove_child(anchor)
+				anchor.free()
 	# All remaining hot-swapped vehicle/driver render nodes follow the project's
 	# established detach + queue_free lifecycle.
 	for child in get_children():
