@@ -27,6 +27,10 @@ static func build(world: Node3D, course, geometry_only: bool) -> void:
 	PIECES.plan(world, world._piece_markers + SPECTACLE.markers(world))
 	_road(world, course)
 	ACTION.build(world)
+	# Offene Kanten einer Strecke (Sturz und Rücksetzer wie überall): erst nach dem Bau der
+	# Rennelemente, die Kante zeichnet die Kulisse der Strecke selbst.
+	for edge in course.get_script_constant_map().get("OPEN_EDGES", []):
+		world.action.edges.append(edge.duplicate())
 	THRILL_ART.build(world)
 	PASSAGE_ART.build(world)
 	if not geometry_only:
