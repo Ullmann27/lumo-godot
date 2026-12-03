@@ -142,6 +142,8 @@ var _body_was_airborne := false
 
 func _ready() -> void:
 	reference_rival_enabled = reference_rival_enabled or bool(get_meta("reference_rival", false))
+	if not racing_arm_joints.is_empty():
+		_solve_steering_grips(0.0)
 	_ensure_lumo_animation()
 	_ensure_rival_visual()
 
@@ -790,6 +792,10 @@ func _seat_stand_in_driver() -> void:
 	driver.position += Vector3(0.0, -0.38, 0.13)
 	driver_rest_height = driver.position.y
 	wheel_rest_grips.assign(production_vehicle.wheel_rest_grips)
+	# A parked kart is drawn before the first driving tick. Seat both hands
+	# immediately, including when a child selects another kart in the garage.
+	if is_inside_tree():
+		_solve_steering_grips(0.0)
 
 
 ## Negative values lift the drawn kart (see settle_on_deck).
