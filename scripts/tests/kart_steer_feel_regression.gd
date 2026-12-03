@@ -1,10 +1,12 @@
 extends SceneTree
-## Fahrgefühl der Lenkung (3.12.2026): Kennlinie und Lenkträgheit als reine Rechnung,
-## ohne Rennen. Der Vergleich mit der früheren Kennlinie ist nur eine Ausgabe; geprüft
-## werden die Eigenschaften der neuen. Eine Rechnung ersetzt kein Fahren am Gerät.
+## Fahrgefühl der Lenkung (3.12.2026): Kennlinie und Lenkträgheit als Rechnung, dazu
+## der echte Rennweg mit Tasten, Gamepad und Daumen je Fahrstufe. Der Vergleich mit der
+## früheren Kennlinie ist nur eine Ausgabe; geprüft werden die Eigenschaften der neuen.
+## Headless gemessen: Das ersetzt kein Fahren am Gerät.
 
 const ASSIST = preload("res://scripts/games/kart_child_assist.gd")
 const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
+const TEARDOWN = preload("res://scripts/tests/helpers/kart_scene_teardown.gd")
 const STEP: float = 1.0 / 60.0
 ## Daumenweg bis zum Vollausschlag: früher 31 %, jetzt 40 % der Stickbreite.
 const OLD_TRAVEL: float = 0.31
@@ -70,6 +72,15 @@ func _run() -> void:
 		for _frame in range(9):
 			out = ASSIST.follow(out, 0.0, top, difficulty, STEP)
 		check(absf(out) < 0.05, "%s: Loslassen stellt in 0,15 s gerade" % difficulty)
+	# 3a) Profi hat keine Lenkträgheit: jeder Wert steht im selben Bild an, egal woher
+	# er kommt und wie schnell das Kart fährt.
+	for pace: float in [0.0, 14.0, top]:
+		for wanted: float in [1.0, -1.0, 0.37, 0.0]:
+			for current: float in [-1.0, 0.0, 0.6]:
+				check(
+					is_equal_approx(ASSIST.follow(current, wanted, pace, "pro", STEP), wanted),
+					"pro: Lenkwert %.2f steht bei %.0f m/s im selben Bild an" % [wanted, pace]
+				)
 	# 4) Gegenlenken läuft durch die Mitte, ohne zu springen.
 	var swing: float = 1.0
 	var biggest_step: float = 0.0
@@ -103,8 +114,129 @@ func _run() -> void:
 				break
 		print("[KartSteerFeel] %s: Radius 52 m bei vollem Tempo braucht %.0f %% Stickweg." % [difficulty, raw_needed * 100.0])
 		check(raw_needed < 0.85, "%s: enge Kurve braucht keinen Vollausschlag" % difficulty)
+	await _real_race()
 	if failures.is_empty():
-		print("[KartSteerFeel] PASS: Kennlinie, Lenkträgheit, Loslassen, Gegenlenken, enge Kurve.")
+		print("[KartSteerFeel] PASS: Kennlinie, Lenkträgheit, Loslassen, Gegenlenken, enge Kurve, echter Rennweg je Eingabe.")
 		quit(0)
 	else:
 		quit(1)
+
+
+## Der gefahrene Lenkwert im echten Rennen, Bild für Bild: derselbe Code wie auf dem
+## Gerät (kart_island.gd), gespeist über die echten Eingabewege. Tasten und Gamepad
+## laufen über ui_left/ui_right, der Daumen über den gehaltenen Stick.
+func _real_race() -> void:
+	# Die Rennszene speichert Stufe und Grafikwahl. Vorher und nachher aufräumen, damit
+	# weder alte Einstellungen diese Messung färben noch "low"/"pro" in andere Prüfungen laufen.
+	_forget_race_settings()
+	root.get_node("SceneRouter").launch_options = {"childKey": "steer-feel-regression"}
+	var game = load("res://scenes/games/kart_island.tscn").instantiate()
+	root.add_child(game)
+	game.set_physics_process(false)
+	game.lightweight = true
+	game.graphics_profile = "low"
+	await process_frame
+	var devices: Array = [
+		{"name": "Tasten", "full": 1.0, "nudge": 1.0},
+		{"name": "Gamepad", "full": 1.0, "nudge": 0.5},
+		{"name": "Daumen", "full": 1.0, "nudge": 0.5},
+	]
+	print("[KartSteerFeel] Echter Rennweg bei vollem Tempo, 60 Bilder/s. Gezählt sind Rennbilder bis zum Zielwert; 1 = im Bild der Eingabe.")
+	print("[KartSteerFeel] Stufe      Eingabe  Impuls 0,1 s: Spitze, zurück   Halten bis voll   Gegenlenken       Loslassen")
+	for difficulty: String in ["gemuetlich", "flott", "pro"]:
+		game._start_selected_race(
+			{"mode": "training", "driver": "fox", "kart": "comet", "track": "sonnenhafen", "difficulty": difficulty}
+		)
+		game.countdown = 0.0
+		game.preview_left = 0.0
+		game.racing = true
+		game.paused = false
+		await process_frame
+		var top: float = POWERTRAIN.top_speed(game.kart_factors, POWERTRAIN.race_pace())
+		for device: Dictionary in devices:
+			var label: String = "%s/%s" % [difficulty, device.name]
+			_feed(game, device.name, 0.0)
+			game.steer_out = 0.0
+			game.steer_shaped = false
+			# Kurzer Impuls: 6 Bilder (0,1 s) halber bzw. voller Ausschlag, dann los.
+			var peak: float = 0.0
+			for _frame in range(6):
+				peak = maxf(peak, absf(_tick(game, device.name, device.nudge, top)))
+			var impulse_back: int = _frames_until(game, label, device.name, 0.0, top, 0.0)
+			# Gehaltener Vollausschlag aus der Mitte.
+			var hold: int = _frames_until(game, label, device.name, device.full, top, 1.0)
+			# Gegenlenken von ganz rechts nach ganz links.
+			var before: float = game.steer_out
+			var jump: float = absf(_tick(game, device.name, -device.full, top) - before)
+			var swing: int = 1
+			if not is_equal_approx(game.steer_out, -1.0):
+				swing += _frames_until(game, label, device.name, -device.full, top, -1.0)
+			# Loslassen aus dem Vollausschlag.
+			var release: int = _frames_until(game, label, device.name, 0.0, top, 0.0)
+			print(
+				"[KartSteerFeel] %-10s %-8s %3.0f %%, %d Bilder (%3d ms)        %2d Bilder (%3d ms)  %2d Bilder (%3d ms)  %d Bilder (%3d ms)"
+				% [
+					difficulty, device.name, peak * 100.0, impulse_back, _ms(impulse_back),
+					hold, _ms(hold), swing, _ms(swing), release, _ms(release)
+				]
+			)
+			if difficulty == "pro":
+				check(is_equal_approx(peak, device.nudge), "%s: Impuls kommt unverändert an (%.2f)" % [label, peak])
+				check(
+					impulse_back == 1 and hold == 1 and swing == 1 and release == 1,
+					"%s: Halten, Gegenlenken und Loslassen wirken im Bild der Eingabe" % label
+				)
+			else:
+				check(peak > 0.0 and peak < device.nudge, "%s: ein kurzer Impuls wird gedämpft, kommt aber an (%.2f)" % [label, peak])
+				check(hold >= 6 and hold <= 16, "%s: Vollausschlag steht nach höchstens 16 Bildern (%d)" % [label, hold])
+				check(jump < 0.2, "%s: Gegenlenken springt nicht (%.2f im ersten Bild)" % [label, jump])
+				check(swing <= 24, "%s: Gegenlenken ist nach höchstens 24 Bildern ganz drüben (%d)" % [label, swing])
+				check(release >= 2 and release <= 9, "%s: Loslassen stellt in höchstens 9 Bildern gerade (%d)" % [label, release])
+			_feed(game, device.name, 0.0)
+	Input.action_release("ui_left")
+	Input.action_release("ui_right")
+	check(await TEARDOWN.release_scene(self, game, "[KartSteerFeel]"), "Rennszene wird wieder freigegeben")
+	_forget_race_settings()
+
+
+func _forget_race_settings() -> void:
+	for file: String in ["user://kart_preferences.cfg", "user://kart_sonnenhafen_session.cfg"]:
+		if FileAccess.file_exists(file):
+			DirAccess.remove_absolute(file)
+
+
+func _ms(frames: int) -> int:
+	return roundi(float(frames) * STEP * 1000.0)
+
+
+## Legt den Eingabewert so an, wie ihn das Gerät liefert.
+func _feed(game, device: String, value: float) -> void:
+	Input.action_release("ui_left")
+	Input.action_release("ui_right")
+	game.joystick.touch_id = -1
+	game.steering = 0.0
+	if device == "Daumen":
+		game.joystick.touch_id = 0 if not is_zero_approx(value) else -1
+		game.steering = value
+	elif value > 0.0:
+		Input.action_press("ui_right", value)
+	elif value < 0.0:
+		Input.action_press("ui_left", -value)
+
+
+## Ein Rennbild bei [pace] mit [value] am Eingang; gibt den gefahrenen Lenkwert zurück.
+func _tick(game, device: String, value: float, pace: float) -> float:
+	_feed(game, device, value)
+	game.speed = pace
+	game._physics_process(STEP)
+	return game.steer_out
+
+
+## Rennbilder, bis der gefahrene Lenkwert [target] erreicht (höchstens 2 s).
+## 1 heißt: Der Wert steht schon im Bild der Eingabe an.
+func _frames_until(game, label: String, device: String, value: float, pace: float, target: float) -> int:
+	for frame in range(1, 121):
+		if is_equal_approx(_tick(game, device, value, pace), target):
+			return frame
+	check(false, "%s: Lenkwert %.2f wird nicht erreicht" % [label, target])
+	return 120

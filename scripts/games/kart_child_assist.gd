@@ -18,21 +18,23 @@ static func touch_axis(axis: float, speed: float, difficulty: String) -> float:
 
 
 ## Lenkträgheit in Stickeinheiten je Sekunde: [Einlenken, Zurücklenken].
+## Gilt für Gemütlich und Flott. Profi hat keine Lenkträgheit (siehe follow()).
 static func follow_rates(speed: float, difficulty: String) -> Vector2:
 	var pace: float = smoothstep(12.0, 35.0, absf(speed))
-	match difficulty:
-		"pro":
-			return Vector2(lerpf(12.0, 8.0, pace), 14.0)
-		"gemuetlich":
-			return Vector2(lerpf(8.0, 4.0, pace), lerpf(12.0, 8.0, pace))
+	if difficulty == "gemuetlich":
+		return Vector2(lerpf(8.0, 4.0, pace), lerpf(12.0, 8.0, pace))
 	return Vector2(lerpf(9.0, 5.0, pace), lerpf(12.0, 9.0, pace))
 
 
-## Kurze Lenkträgheit: Der gefahrene Lenkwert folgt dem Daumen mit begrenztem Tempo.
-## Ein Zucken von einer Zehntelsekunde reißt das Kart dadurch nicht mehr quer; ein
-## gehaltener Vollausschlag steht bei vollem Tempo nach rund 0,13 bis 0,25 s ganz an.
-## Zurück zur Mitte geht es schneller als hinein, ein Gegenlenken läuft durch die Mitte.
+## Kurze Lenkträgheit: Der gefahrene Lenkwert folgt der Eingabe mit begrenztem Tempo,
+## gleich ob sie vom Daumen, von Tasten oder vom Gamepad kommt. Ein Zucken von einer
+## Zehntelsekunde reißt das Kart dadurch nicht mehr quer; ein gehaltener Vollausschlag
+## steht bei vollem Tempo nach 0,20 s (Flott) bis 0,25 s (Gemütlich) ganz an. Zurück
+## zur Mitte geht es schneller als hinein, ein Gegenlenken läuft durch die Mitte.
+## Profi: Die Eingabe wirkt im selben Bild, ohne Kennlinie und ohne Trägheit.
 static func follow(current: float, wanted: float, speed: float, difficulty: String, delta: float) -> float:
+	if difficulty == "pro":
+		return wanted
 	var rates: Vector2 = follow_rates(speed, difficulty)
 	if current * wanted < 0.0:
 		return move_toward(current, 0.0, rates.y * delta)

@@ -2259,8 +2259,10 @@ func _race_physics_step(delta: float) -> void:
 			felt = joystick.is_held()
 		axis = clampf(axis, -1, 1)
 		if felt or (steer_shaped and is_zero_approx(axis) and absf(steer_out) > 0.001):
-			# Daumen, Tasten, Gamepad: weiche Kennlinie und kurze Lenkträgheit. Nach dem
-			# Loslassen läuft der Lenkwert zügig zur Mitte zurück, statt zu springen.
+			# Daumen, Tasten, Gamepad auf Gemütlich und Flott: weiche Kennlinie und kurze
+			# Lenkträgheit. Nach dem Loslassen läuft der Lenkwert zügig zur Mitte zurück,
+			# statt zu springen. Profi: Beide Funktionen geben die Eingabe unverändert und
+			# im selben Bild weiter.
 			steer_out = CHILD_ASSIST.follow(
 				steer_out, CHILD_ASSIST.touch_axis(axis, speed, difficulty) if felt else 0.0,
 				speed, difficulty, delta
