@@ -81,6 +81,7 @@ var _drawer := Rect2()
 var _angle_before := 0.0
 var _focused := false
 var _compact_portrait := false
+var _short_landscape := false
 var _lift: Node3D
 var _lift_kart: Node3D
 var _lift_rest := Vector3.ZERO
@@ -415,6 +416,7 @@ func _build_tiles() -> void:
 	for option in TUNING.options(slot):
 		var id: String = str(option.id)
 		var tile := Button.new()
+		tile.set_meta("kart_self_sized", true)
 		tile.name = "PartTile_%s_%s" % [slot, id]
 		tile.toggle_mode = true
 		tile.focus_mode = Control.FOCUS_ALL
@@ -542,12 +544,16 @@ func _enter_focus() -> void:
 	_sync_focus()
 	_focus_camera()
 	menu._apply_responsive_layout.call_deferred()
+	if _short_landscape:
+		# Keep the selected variant in view after the dyno changes height.
+		body_scroll.set_deferred("scroll_vertical", 0)
+		_reveal_current_tile.call_deferred()
 
 
 func _sync_focus() -> void:
 	var close_view := _compact_portrait and _focused
 	category.visible = not close_view
-	slot_scroll.visible = not close_view
+	slot_scroll.visible = not close_view and not _short_landscape
 	tile_scroll.visible = not close_view
 	part_title.visible = close_view
 	if close_view:
@@ -932,6 +938,7 @@ func _sync() -> void:
 ## Auf schmalen Bildschirmen sitzen sie zwischen freier Bühne und Kartauswahl.
 func relayout(ui_scale: float, stage: Rect2, drawer: Rect2, actions: Rect2) -> void:
 	_scale = ui_scale
+	_short_landscape = menu.size.x > menu.size.y and menu.size.y / ui_scale <= 480.0
 	_compact_portrait = menu.size.x < menu.size.y and menu.size.x / ui_scale < COMPACT_WIDTH_DP
 	_sync_focus()
 	var button_height: float = 52.0 * ui_scale
@@ -1029,6 +1036,11 @@ func _apply_tile_size() -> void:
 		return
 	var tile_width := clampf(_drawer.size.x / _scale * 0.29, 108.0, 152.0)
 	var tile_height := clampf(_drawer.size.y / _scale * 0.27, 84.0, 132.0)
+	if _short_landscape:
+		# The category dropdown already exposes every slot. Give the thumbnails
+		# its duplicate tab row's space on a short phone.
+		tile_width = clampf(_drawer.size.x / _scale * 0.45, 114.0, 174.0)
+		tile_height = clampf(_drawer.size.y / _scale * 0.40, 100.0, 142.0)
 	for tile in tiles.values():
 		tile.custom_minimum_size = Vector2(tile_width, tile_height) * _scale
 		for label in tile.find_children("*", "Label", true, false):
