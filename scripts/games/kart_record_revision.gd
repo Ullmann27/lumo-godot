@@ -25,7 +25,7 @@ const COURSE_REVISIONS: Dictionary = {
 	"vulkanexpress_3100": "20261129-r2",
 	"wolkensturm_3300": "20261129-r2",
 	"kristallflut_2800": "20261129-r2",
-	"sternwarte_2700": "20261203-r1",
+	"sternwarte_2700": "20261203-r2",
 }
 
 
@@ -59,4 +59,10 @@ static func course_from_saved_revision(saved_revision: String) -> String:
 
 
 static func can_resume(saved_revision: String, definition: Dictionary, completed: bool = false) -> bool:
-	return completed or course_from_saved_revision(saved_revision) == str(definition.get("course_revision", ""))
+	var saved_course := course_from_saved_revision(saved_revision)
+	var current_course := str(definition.get("course_revision", ""))
+	# The lookout pace changes best times. The road coordinates, checkpoints
+	# and lap state are still compatible with a child's unfinished r1 race.
+	if definition.get("id") == "sternwarte_2700" and saved_course == "20261203-r1" and current_course == "20261203-r2":
+		return true
+	return completed or saved_course == current_course
