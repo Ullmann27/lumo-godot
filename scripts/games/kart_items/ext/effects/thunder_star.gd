@@ -22,8 +22,8 @@ const AFTER: float = 1.1
 const CLOUD_HEIGHT: float = 10.5
 const RANGE_AHEAD: float = 48.0
 const RANGE_BEHIND: float = 22.0
-const SLOW: float = 0.68
-const SLOW_SECONDS: float = 1.15
+const SLOW: float = 0.2
+const SLOW_SECONDS: float = 1.8
 const YELLOW := Color(1.0, 0.86, 0.25)
 const CORE := Color(1.0, 0.97, 0.62)
 

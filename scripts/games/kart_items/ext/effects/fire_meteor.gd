@@ -23,8 +23,12 @@ const LOCK_RANGE: float = 32.0
 const LATERAL_SPEED: float = 5.0
 const HIT_PROGRESS: float = 1.6
 const HIT_LATERAL: float = 1.35
-const SLOW: float = 0.62
-const SLOW_SECONDS: float = 1.2
+## Abschuss 3.12.2026: Volltreffer = Stillstand im Lavabecken (gut die Hälfte der Zeit),
+## danach rollt das Kart wieder an.
+const SLOW: float = 0.0
+const SLOW_SECONDS: float = 2.3
+const SLOW_HOLD: float = 0.55
+const LAVA_RADIUS: float = 2.3
 const FIELD_SECONDS: float = 3.5
 const FIELD_RADIUS: float = 1.4
 const FIELD_SLOW: float = 0.82
@@ -195,13 +199,16 @@ func _hit(entry: Dictionary, key: int) -> void:
 	match str(entry.result):
 		"hit":
 			stats.hits += 1
-			host.add_mod(key, "meteor", SLOW_SECONDS, SLOW, 0.95, 1.0)
+			host.add_mod(key, "meteor", SLOW_SECONDS, SLOW, 0.6, 1.0, SLOW_HOLD)
+			entry.end_at = float(entry.age) + host.mod_left(key, "meteor") + 0.2
+			if is_instance_valid(host.race.rocket_flight):
+				host.race.rocket_flight.start_response(key, "meteor", host.mod_left(key, "meteor"))
 			if int(entry.owner) == -1:
 				host.say(
-					"Volltreffer! %s steckt kurz in der Rußwolke." % host.race._rival_name(key)
+					"Volltreffer! %s steht im Lavabecken." % host.race._rival_name(key)
 				)
 			elif key == -1:
-				host.say("Puff – Rußwolke! Kurz langsamer, gleich weiter.")
+				host.say("Heiß! Lavabecken – gleich rollst du wieder an.")
 		"blocked":
 			stats.blocked += 1
 		"grace":
@@ -416,13 +423,70 @@ func build_rig() -> Node3D:
 	var embers: CPUParticles3D = FX.emitter(embers_recipe)
 	embers.name = "Embers"
 	rig.add_child(embers)
+	# Lavabecken unter einem getroffenen Kart: deckende Glutscheibe (auf hellem Asphalt und
+	# Schnee sichtbar) und hochschlagende Flammen.
+	var lava_material := StandardMaterial3D.new()
+	lava_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	lava_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	lava_material.albedo_texture = _lava_texture()
+	lava_material.disable_receive_shadows = true
+	var lava: MeshInstance3D = FX.ground_disc(LAVA_RADIUS, lava_material)
+	lava.name = "Lava"
+	rig.add_child(lava)
+	var flames_recipe := {
+		"amount": host.budget(36),
+		"lifetime": 0.62,
+		"size": 0.78,
+		"direction": Vector3.UP,
+		"spread": 10.0,
+		"speed_min": 1.6,
+		"speed_max": 3.9,
+		"gravity": Vector3(0, 1.4, 0),
+		"grow": 0.3,
+		"box": Vector3(1.25, 0.04, 1.25),
+		"colors":
+		[
+			Color(1, 0.96, 0.62, 0.95),
+			Color(1, 0.62, 0.14, 0.9),
+			Color(0.92, 0.2, 0.04, 0.55),
+			Color(0.35, 0.08, 0.04, 0)
+		],
+	}
+	var flames: CPUParticles3D = FX.emitter(flames_recipe)
+	flames.name = "Flames"
+	rig.add_child(flames)
 	return rig
 
 
+static var _lava_tex: Texture2D
+
+
+## Runder Glutverlauf: heller Kern, orange Lava, dunkelroter Rand, verkohlte Kruste.
+static func _lava_texture() -> Texture2D:
+	if _lava_tex != null:
+		return _lava_tex
+	var gradient := Gradient.new()
+	gradient.set_color(0, Color(1.0, 0.95, 0.58, 1.0))
+	gradient.set_color(1, Color(0.08, 0.04, 0.03, 0.0))
+	gradient.add_point(0.32, Color(1.0, 0.66, 0.14, 1.0))
+	gradient.add_point(0.62, Color(0.95, 0.24, 0.04, 0.97))
+	gradient.add_point(0.8, Color(0.42, 0.08, 0.03, 0.92))
+	gradient.add_point(0.9, Color(0.12, 0.06, 0.05, 0.8))
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(1.0, 0.5)
+	texture.width = 128
+	texture.height = 128
+	_lava_tex = texture
+	return _lava_tex
+
+
 func reset_rig(rig: Node3D, entry: Dictionary) -> void:
-	for node_name in ["Ball", "Core", "Halo", "Flash", "FieldGlow", "Burn"]:
+	for node_name in ["Ball", "Core", "Halo", "Flash", "FieldGlow", "Burn", "Lava"]:
 		(rig.get_node(node_name) as Node3D).visible = false
-	for emitter_name in ["Fire", "Smoke", "Sparks", "Soot", "Embers"]:
+	for emitter_name in ["Fire", "Smoke", "Sparks", "Soot", "Embers", "Flames"]:
 		(rig.get_node(emitter_name) as CPUParticles3D).emitting = false
 	rig.set_meta("blasted", false)
 	rig.set_meta("smoke_on", false)
@@ -487,6 +551,7 @@ func _draw(entry: Dictionary, rig: Node3D) -> void:
 			)
 			(flash.material_override as StandardMaterial3D).albedo_color.a = 1.0 - since / 0.25
 		_soot(rig, key if str(entry.result) == "hit" else -99, since)
+		_lava(entry, rig, key, since)
 		return
 	# Glutfeld: liegt fest auf der Fahrbahn und glüht aus.
 	var life: float = float(entry.field_age) / FIELD_SECONDS
@@ -525,6 +590,7 @@ func _draw(entry: Dictionary, rig: Node3D) -> void:
 	colour.a = heat * flicker
 	(glow_disc.material_override as StandardMaterial3D).albedo_color = colour
 	glow_disc.scale = Vector3.ONE * lerpf(1.0, 0.75, life)
+	burn.scale = Vector3.ONE
 	(burn.material_override as StandardMaterial3D).albedo_color.a = (
 		0.75 * (1.0 - smoothstep(0.75, 1.0, life))
 	)
@@ -535,6 +601,47 @@ func _draw(entry: Dictionary, rig: Node3D) -> void:
 		_soot(rig, int(entry.soot_key), float(entry.field_age) - float(entry.soot_at))
 	else:
 		_soot(rig, -99, 9.0)
+
+
+## Lavabecken unter dem getroffenen Kart: glüht auf, pulsiert und kühlt mit dem Stopp ab.
+func _lava(entry: Dictionary, rig: Node3D, key: int, since: float) -> void:
+	var glow_disc: MeshInstance3D = rig.get_node("FieldGlow")
+	var lava: MeshInstance3D = rig.get_node("Lava")
+	var embers: CPUParticles3D = rig.get_node("Embers")
+	var flames: CPUParticles3D = rig.get_node("Flames")
+	var total: float = maxf(0.2, float(entry.get("end_at", 0.0)) - float(entry.get("hit_at", 0.0)) - 0.2)
+	var on: bool = str(entry.result) == "hit" and host._valid_key(key) and since < total
+	glow_disc.visible = on
+	lava.visible = on
+	(rig.get_node("Burn") as Node3D).visible = false
+	embers.emitting = on and since < total * 0.8
+	flames.emitting = on and since < total * 0.7 and host.quality != "low"
+	if not on:
+		return
+	var life: float = clampf(since / total, 0.0, 1.0)
+	var ground := Transform3D(
+		host.track_basis(host.progress(key)),
+		host.track_global(host.progress(key), host.lateral(key), 0.05)
+	)
+	lava.global_transform = ground
+	glow_disc.global_transform = ground.translated_local(Vector3.UP * 0.02)
+	embers.global_transform = ground
+	flames.global_transform = ground
+	# Schwappt auf, pulsiert und zieht sich beim Abkühlen zusammen.
+	var grow: float = smoothstep(0.0, 0.1, life)
+	var pulse: float = 1.0 if host.reduced_motion else 1.0 + 0.06 * sin(since * 11.0)
+	var size: float = grow * pulse * lerpf(1.0, 0.72, smoothstep(0.62, 1.0, life))
+	lava.scale = Vector3.ONE * size
+	var fade: float = 1.0 - smoothstep(0.78, 1.0, life)
+	# Die Lava kühlt von Gelb-Orange nach dunklem Rot ab.
+	(lava.material_override as StandardMaterial3D).albedo_color = Color(1.0, 1.0, 1.0, fade).lerp(
+		Color(0.7, 0.38, 0.32, fade), smoothstep(0.45, 1.0, life)
+	)
+	# Additiver Hitzeschein über dem Kern.
+	glow_disc.scale = Vector3.ONE * size * (LAVA_RADIUS / FIELD_RADIUS) * 0.62
+	var heat: Color = Color(1.0, 0.72, 0.24)
+	heat.a = 0.55 * fade * (1.0 - smoothstep(0.3, 0.9, life))
+	(glow_disc.material_override as StandardMaterial3D).albedo_color = heat
 
 
 func _soot(rig: Node3D, key: int, since: float) -> void:

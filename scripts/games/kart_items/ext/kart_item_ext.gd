@@ -31,6 +31,11 @@ const SAFE_STEP: float = 4.0
 ## Abstand der Kartmitte zur Planke, den ein seitlicher Stoß nie unterschreitet (m).
 const CORRIDOR_MARGIN: float = 1.15
 
+## Anteil der Bremszeit, die das Kind selbst auf „Entdecken“ abbekommt.
+const CHILD_EASY_SECONDS: float = 0.65
+## Ab dieser Bremsung gilt ein Treffer als Stopp (mit Schonzeit danach).
+const STOP_SPEED: float = 0.45
+
 var race
 var effects: Dictionary = {}
 ## key -> [{kind, left, total, speed, turn, grip}] (Tempo-/Lenk-/Haftungsfaktoren).
@@ -278,9 +283,14 @@ func clear() -> void:
 
 
 ## Eine zeitlich begrenzte, sanft ausklingende Wirkung. Gleiche Art ersetzt sich (kein Stapeln).
+## [param hold] = Anteil der Zeit mit voller Wirkung (danach weich zurück auf 1).
 func add_mod(
-	key: int, kind: String, seconds: float, speed: float = 1.0, turn: float = 1.0, grip: float = 1.0
+	key: int, kind: String, seconds: float, speed: float = 1.0, turn: float = 1.0,
+	grip: float = 1.0, hold: float = 0.33
 ) -> void:
+	# Auf „Entdecken“ bleibt das Kind selbst kürzer gebremst als ein Rivale.
+	if key == PLAYER and speed < 1.0 and str(race.difficulty) == "gemuetlich":
+		seconds *= CHILD_EASY_SECONDS
 	var list: Array = mods.get(key, [])
 	list = list.filter(func(entry: Dictionary) -> bool: return str(entry.kind) != kind)
 	list.append(
@@ -290,10 +300,15 @@ func add_mod(
 			"total": maxf(0.05, seconds),
 			"speed": speed,
 			"turn": turn,
-			"grip": grip
+			"grip": grip,
+			"hold": clampf(hold, 0.0, 0.95)
 		}
 	)
 	mods[key] = list
+	# Nach einem echten Stopp (nicht nach leichtem Bremsen in einem Feld) zählt die
+	# Schonzeit erst ab dem Ende der Bremsung; sonst wäre man sofort wieder Ziel.
+	if speed <= STOP_SPEED:
+		_grace_until(key, seconds + float(race._lock_rules().grace))
 
 
 func mod_left(key: int, kind: String) -> float:
@@ -314,8 +329,8 @@ func _factor(key: int, field: String) -> float:
 	var factor: float = 1.0
 	for entry in mods.get(key, []):
 		var t: float = 1.0 - float(entry.left) / float(entry.total)
-		# Volle Wirkung im ersten Drittel, dann weich zurück auf 1 (kein hartes Ende).
-		var weight: float = 1.0 - smoothstep(0.33, 1.0, t)
+		# Volle Wirkung im ersten Abschnitt (hold), dann weich zurück auf 1 (kein hartes Ende).
+		var weight: float = 1.0 - smoothstep(float(entry.get("hold", 0.33)), 1.0, t)
 		factor *= lerpf(1.0, float(entry.get(field, 1.0)), weight)
 	return factor
 
@@ -524,11 +539,14 @@ func in_grace(key: int) -> bool:
 
 
 func set_grace(key: int) -> void:
-	var grace: float = float(race._lock_rules().grace)
+	_grace_until(key, float(race._lock_rules().grace))
+
+
+func _grace_until(key: int, seconds: float) -> void:
 	if key == PLAYER:
-		race.player_grace_time = maxf(float(race.player_grace_time), grace)
-	elif key < race.opponent_grace_times.size():
-		race.opponent_grace_times[key] = maxf(float(race.opponent_grace_times[key]), grace)
+		race.player_grace_time = maxf(float(race.player_grace_time), seconds)
+	elif key >= 0 and key < race.opponent_grace_times.size():
+		race.opponent_grace_times[key] = maxf(float(race.opponent_grace_times[key]), seconds)
 
 
 func airborne(key: int) -> bool:
