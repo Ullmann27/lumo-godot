@@ -458,13 +458,10 @@ func build_rig() -> Node3D:
 	return rig
 
 
-static var _lava_tex: Texture2D
-
-
 ## Runder Glutverlauf: heller Kern, orange Lava, dunkelroter Rand, verkohlte Kruste.
+## Bewusst ohne statischen Zwischenspeicher: der hielt die Textur beim Beenden fest
+## („resources still in use at exit“) und ließ damit die Abnahmeläufe scheitern.
 static func _lava_texture() -> Texture2D:
-	if _lava_tex != null:
-		return _lava_tex
 	var gradient := Gradient.new()
 	gradient.set_color(0, Color(1.0, 0.95, 0.58, 1.0))
 	gradient.set_color(1, Color(0.08, 0.04, 0.03, 0.0))
@@ -479,8 +476,7 @@ static func _lava_texture() -> Texture2D:
 	texture.fill_to = Vector2(1.0, 0.5)
 	texture.width = 128
 	texture.height = 128
-	_lava_tex = texture
-	return _lava_tex
+	return texture
 
 
 func reset_rig(rig: Node3D, entry: Dictionary) -> void:
