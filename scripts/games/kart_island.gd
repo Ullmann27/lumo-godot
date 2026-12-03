@@ -47,6 +47,7 @@ const SPEED_FX = preload("res://scripts/games/kart_speed_fx.gd")
 const DRIVE_FEEDBACK = preload("res://scripts/games/kart_drive_feedback.gd")
 ## Fahrgefühl-Effekte (Funken, Spuren, Rauch, Motor, Federung): scripts/games/kart_fx/.
 const DRIVE_FX = preload("res://scripts/games/kart_fx/kart_drive_fx.gd")
+const SPECTACLE = preload("res://scripts/games/kart_fx/kart_fx_spectacle.gd")
 const RESONANCE = preload("res://scripts/games/kart_resonance_system.gd")
 const STUNT = preload("res://scripts/games/kart_sonnenhafen_stunt_sequence.gd")
 const MYSTERY_PRISM = preload("res://scripts/games/kart_mystery_prism.gd")
@@ -293,6 +294,7 @@ var camera: Camera3D
 var speed_fx: Node3D
 var drive_feedback: Node3D
 var drive_fx: Node3D
+var spectacle: Node3D
 var opponents: Array[LumoRaceKart] = []
 var opponent_distances: Array[float] = [-4, -7, -10, -13, -16]
 var opponent_lanes: Array[float] = [-3.2, -1.65, -0.1, 1.45, 3.0]
@@ -539,6 +541,7 @@ func _build_world() -> void:
 	player = null
 	camera = null
 	drive_fx = null
+	spectacle = null
 	drive_feedback = null
 	speed_fx = null
 	shield_visual = null
@@ -676,6 +679,10 @@ func _build_world() -> void:
 	drive_fx = DRIVE_FX.new()
 	race_root.add_child(drive_fx)
 	drive_fx.bind_race(self)
+	# Hook kart_fx: große, bunte Effektschicht (Sternenschweif, Driftglut, Ringe, Konfetti).
+	spectacle = SPECTACLE.new()
+	race_root.add_child(spectacle)
+	spectacle.bind_race(self)
 	shield_visual = SHIELD_DOME.new()
 	shield_visual.reduced_motion = reduced_motion
 	player.add_child(shield_visual)
@@ -3316,6 +3323,8 @@ func _collide_with_rail(road: Dictionary) -> void:
 	# Hook kart_fx: Funken, Schleifspur, Kratzgeräusch und Stoß am echten Berührungspunkt.
 	if is_instance_valid(drive_fx):
 		drive_fx.rail_contact(player, race_root.global_basis * (road_basis.x * side), into_wall, speed)
+	if is_instance_valid(spectacle):
+		spectacle.rail_contact(player, race_root.global_basis * (road_basis.x * side), into_wall, speed)
 	# Slide along the curb instead of bouncing off it and spinning out.
 	physical_velocity -= road_basis.x * side * into_wall * 1.08
 	# Entdecken: the rail guides like a soft cushion and costs only half the speed.
@@ -4267,6 +4276,8 @@ func _update_vehicles(_delta: float) -> void:
 	# Hook kart_fx: ein Takt Fahrgefühl-Effekte aus dem echten Fahrzustand.
 	if is_instance_valid(drive_fx):
 		drive_fx.advance(_delta)
+	if is_instance_valid(spectacle):
+		spectacle.advance(_delta)
 	if not enabled:
 		for kart in opponents:
 			kart.set_motion(0, 0, false, false)
@@ -5078,6 +5089,8 @@ func _finish(cinematic: bool = true) -> void:
 	# Hook kart_fx: im Ziel keine Spuren/Funken mehr aus dem Rennen.
 	if is_instance_valid(drive_fx):
 		drive_fx.reset()
+	if is_instance_valid(spectacle):
+		spectacle.reset()
 	completed_race = true
 	racing = false
 	_update_audio()
@@ -6452,6 +6465,8 @@ func _on_fx_sound(_event_id: String, fallback: String) -> void:
 
 
 func _fx(event_id: String, at: Vector3, strength: float = 1.0) -> void:
+	if is_instance_valid(spectacle):
+		spectacle.item_event(event_id, at, strength)
 	if is_instance_valid(fx):
 		if event_id == "rocket_hit" and is_instance_valid(world):
 			var road: Dictionary = world.sample_road(at)
