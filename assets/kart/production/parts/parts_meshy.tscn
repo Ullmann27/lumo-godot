@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kart/production/parts/meshy_star_wing.glb" id="1"]
+
+[node name="MeshyParts" type="Node3D"]
+
+[node name="Wing_Star" type="Node3D" parent="."]
+
+[node name="Model" parent="Wing_Star" instance=ExtResource("1")]
+transform = Transform3D(0.46, 0, 0, 0, 0.46, 0, 0, 0, 0.46, 0, 0.227, 0.04)
