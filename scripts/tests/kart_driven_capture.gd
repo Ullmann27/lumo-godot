@@ -22,7 +22,7 @@ func _steer(value: float) -> void:
 	var event := InputEventScreenDrag.new()
 	event.index = 1
 	var point: Vector2 = game.joystick.get_global_rect().get_center()
-	point.x += game.joystick.size.x * 0.31 * value
+	point.x += game.joystick.size.x * game.joystick.travel_ratio * value
 	event.position = point * Vector2(root.size) / root.get_visible_rect().size
 	Input.parse_input_event(event)
 

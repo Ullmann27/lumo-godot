@@ -41,11 +41,8 @@ func _resume_touch() -> void:
 	assert(not game.paused, "Real GUI touch resumes the paused race")
 
 
-func _touch_turn(difficulty: String, deflection: float, pace: float) -> float:
-	# Reset the car to the same point and pace, then measure real yaw from a
-	# physical screen press. The HUD and normal physics process see the touch.
+func _place_for_turn(pace: float) -> void:
 	var start := 70.0
-	game.difficulty = difficulty
 	game.speed = pace
 	game.distance = start
 	game.previous_road_distance = start
@@ -54,13 +51,31 @@ func _touch_turn(difficulty: String, deflection: float, pace: float) -> float:
 	game.physical_velocity = game.world.forward(start) * pace
 	game.boost_time = 0.0
 	game.auto_gas = true
+
+
+func _touch_turn(difficulty: String, deflection: float, pace: float, settle: int = 0) -> float:
+	# Reset the car to the same point and pace, then measure real yaw from a
+	# physical screen press. The HUD and normal physics process see the touch.
+	game.difficulty = difficulty
+	_place_for_turn(pace)
+	# Der Test tickt die Physik von Hand: ohne laufende Frames bleibt der Lenkwert
+	# der vorigen Messung stehen. Jede Messung beginnt deshalb geradeaus.
+	game.steer_out = 0.0
+	game.steer_shaped = false
 	var heading: float = game.player_heading
 	var stick: Rect2 = game.joystick.get_global_rect()
-	var aim: Vector2 = stick.get_center() + Vector2(stick.size.x * 0.31 * deflection, 0.0)
+	var aim: Vector2 = stick.get_center() + Vector2(stick.size.x * game.joystick.travel_ratio * deflection, 0.0)
 	var physical: Vector2 = aim * Vector2(root.size) / root.get_visible_rect().size
 	_touch(5, physical, true)
 	await process_frame
 	assert(is_equal_approx(game.steering, deflection), "Analog input reached the actual racing controls")
+	# Seit 3.12.2026 folgt der Lenkwert dem Daumen mit kurzer Trägheit. [settle]
+	# lässt ihn zuerst ganz anstehen und misst dann dieselben 100 ms.
+	for frame in range(settle):
+		game._physics_process(STEP)
+	if settle > 0:
+		_place_for_turn(pace)
+	heading = game.player_heading
 	for frame in range(6):
 		game._physics_process(STEP)
 	var yaw: float = absf(angle_difference(heading, game.player_heading))
@@ -92,9 +107,9 @@ func _cover_steering(display: Vector2i) -> void:
 	assert(beginner > 0.035 and beginner < expert * 0.55, "Small high-speed corrections remain useful and gentle")
 	assert(beginner < adventure and adventure < expert, "The three touch responses remain distinct")
 	assert(slower > beginner, "Slow travel keeps more steering response")
-	var full_beginner: float = await _touch_turn("gemuetlich", 1.0, 40.0)
-	var full_expert: float = await _touch_turn("pro", 1.0, 40.0)
-	assert(is_equal_approx(full_beginner, full_expert), "Full stick throw retains turning authority")
+	var full_beginner: float = await _touch_turn("gemuetlich", 1.0, 40.0, 24)
+	var full_expert: float = await _touch_turn("pro", 1.0, 40.0, 24)
+	assert(absf(full_beginner - full_expert) < 0.002, "Full stick throw retains turning authority")
 	print("[KartTouchSteering] %s @2.625 PASS. Yaw in 100 ms at high pace, 45%% throw: %.2f° / %.2f° / %.2f°." % [display, rad_to_deg(beginner), rad_to_deg(adventure), rad_to_deg(expert)])
 
 
@@ -128,7 +143,9 @@ func _run() -> void:
 		Rect2(0, 96, 0, 112), Vector2(1440, 2560), Vector2(720, 1280)
 	)
 	assert(portrait == Rect2(0, 48, 0, 56), "Portrait insets must retain their correct edges")
-	var stick_at: Vector2 = game.joystick.get_global_rect().get_center() + Vector2(40, 0)
+	var stick_at: Vector2 = game.joystick.get_global_rect().get_center() + Vector2(
+		game.joystick.size.x * game.joystick.travel_ratio * 0.65, 0
+	)
 	_touch(1, stick_at, true)
 	await process_frame
 	assert(game.steering > 0.5, "Real GUI touch must reach the analogue stick")

@@ -163,6 +163,10 @@ var distance: float = 0.0
 var lane: float = 0.0
 var lateral_velocity: float = 0.0
 var steering: float = 0.0
+## Tatsächlich gefahrener Lenkwert: bei Daumen, Tasten und Gamepad geformt und
+## geglättet (kart_child_assist.gd), bei gesetzten Werten (Tests, Geist) gleich steering.
+var steer_out: float = 0.0
+var steer_shaped: bool = false
 var brake: float = 0.0
 var speed: float = 0.0
 var countdown: float = 3.5
@@ -1164,6 +1168,8 @@ func _begin_race() -> void:
 	boost_time = 0
 	boosts = 1
 	steering = 0
+	steer_out = 0.0
+	steer_shaped = false
 	brake = 0
 	control_brake = 0
 	brake_visual_amount = 0.0
@@ -1457,6 +1463,8 @@ func _build_ui() -> void:
 	joystick.size_flags_vertical = Control.SIZE_SHRINK_END
 	# The stick only steers; braking has its own pedal on the right.
 	joystick.axis_changed.connect(func(value: Vector2): steering = value.x)
+	# Längerer Daumenweg bis zum Vollausschlag: feine Korrekturen statt Zucken.
+	joystick.travel_ratio = 0.40
 	controls_row.add_child(joystick)
 	controls_gap = Control.new()
 	controls_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -2245,11 +2253,23 @@ func _race_physics_step(delta: float) -> void:
 			axis -= 1
 		if Input.is_physical_key_pressed(KEY_D):
 			axis += 1
-		if absf(axis) < 0.01:
+		var felt: bool = absf(axis) >= 0.01
+		if not felt:
 			axis = steering
-			if joystick.touch_id >= 0:
-				axis = CHILD_ASSIST.touch_axis(axis, speed, difficulty)
+			felt = joystick.is_held()
 		axis = clampf(axis, -1, 1)
+		if felt or (steer_shaped and is_zero_approx(axis) and absf(steer_out) > 0.001):
+			# Daumen, Tasten, Gamepad: weiche Kennlinie und kurze Lenkträgheit. Nach dem
+			# Loslassen läuft der Lenkwert zügig zur Mitte zurück, statt zu springen.
+			steer_out = CHILD_ASSIST.follow(
+				steer_out, CHILD_ASSIST.touch_axis(axis, speed, difficulty) if felt else 0.0,
+				speed, difficulty, delta
+			)
+			steer_shaped = true
+			axis = steer_out
+		else:
+			steer_out = axis
+			steer_shaped = false
 		var braking: float = maxf(brake, control_brake)
 		if Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN):
 			braking = 1.0
@@ -4227,7 +4247,7 @@ func _update_vehicles(_delta: float) -> void:
 	if not is_instance_valid(player):
 		return
 	var enabled: bool = racing and not paused and not finished
-	player.set_motion(speed if enabled else 0, steering, boost_time > 0 and enabled, drifting and enabled)
+	player.set_motion(speed if enabled else 0, steer_out if enabled else steering, boost_time > 0 and enabled, drifting and enabled)
 	var spark_tier := 0
 	if drifting and enabled:
 		if drift_charge >= DRIFT_TIERS[1]:
@@ -4325,7 +4345,8 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 		reference_extra = clampf(absf(speed) / maxf(1.0, REFERENCE_RULES.reference_speed(kart_factors)) - 1.0, 0.0, 4.0)
 		chase_distance += reference_extra * 0.8
 	var air_lift: float = 0.28 if airborne and not reduced_motion else 0.0
-	var lateral_lead: float = 0.0 if reduced_motion else clampf(steering, -1.0, 1.0) * 0.24
+	var steer_view: float = steer_out if racing and not paused and not finished else steering
+	var lateral_lead: float = 0.0 if reduced_motion else clampf(steer_view, -1.0, 1.0) * 0.24
 	lateral_lead *= 1.0 - upright * 0.45
 	var desired: Vector3 = (
 		player.position
@@ -4357,7 +4378,7 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 	camera.look_at(target)
 	if not reduced_motion:
 		var roll: float = (
-			-clampf(steering, -1.0, 1.0)
+			-clampf(steer_view, -1.0, 1.0)
 			* VISUAL_GRADE.CAMERA_ROLL_MAX
 			* (0.35 + speed_ratio * 0.65)
 		)
@@ -4817,6 +4838,8 @@ func _pause() -> void:
 	if is_instance_valid(kart_audio):
 		kart_audio.set_paused(true)
 	steering = 0
+	steer_out = 0.0
+	steer_shaped = false
 	lateral_velocity = 0
 	brake = 0
 	drifting = false
