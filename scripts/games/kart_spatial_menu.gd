@@ -67,7 +67,7 @@ func _ready() -> void:
 	_selection_surface.name = "ReadableSelectionSurface"
 	_selection_surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var surface := _status_glass()
-	surface.bg_color = Color(0.018, 0.045, 0.11, 0.91)
+	surface.bg_color = Color(0.024, 0.075, 0.20, 0.93)
 	surface.set_content_margin_all(0)
 	_selection_surface.add_theme_stylebox_override("panel", surface)
 	add_child(_selection_surface)
