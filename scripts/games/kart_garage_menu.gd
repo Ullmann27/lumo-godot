@@ -1414,6 +1414,7 @@ func _refresh() -> void:
 			if step == 2:
 				var kart_card := CARD.new()
 				kart_card.item = item
+				kart_card.equipped = selected
 				kart_card.locked = not unlocked
 				kart_card.missing_stars = maxi(0, int(item.unlock) - stars)
 				kart_card.stats = FLEET.base_stats(str(item.id))

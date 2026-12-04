@@ -103,6 +103,18 @@ jobs:
             --path . --rendering-method gl_compatibility \
             --script res://scripts/tests/kart_reference_host_visual.gd
           test "$(find exports/nextgen-ui -name 'host-landing-*.png' | wc -l)" -eq 2
+      - name: Check training bonus, turbo geometry and live garage palettes
+        timeout-minutes: 12
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          engine=Godot_v4.6.3-stable_linux.x86_64
+          "$engine" --headless --path . --script scripts/tests/kart_sky_bonus_regression.gd
+          xvfb-run -a "$engine" --audio-driver Dummy --rendering-method gl_compatibility --path . --script scripts/tests/kart_speed_arch_regression.gd
+          xvfb-run -a -s '-screen 0 2500x2500x24' "$engine" --audio-driver Dummy --rendering-method gl_compatibility --path . --script scripts/tests/kart_nextgen_garage_regression.gd -- --capture 2>&1 | tee garage.log
+          test -s exports/nextgen-garage/capture.json
+          ! grep -E 'SCRIPT ERROR|SHADER ERROR' garage.log
       - name: Preserve honest screenshot evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -110,6 +122,8 @@ jobs:
           name: lumo-nextgen-kart-real-render-and-tests
           path: |
             exports/nextgen-ui/
+            exports/nextgen-garage/
+            garage.log
             nextgen-import.log
             nextgen-smoke.log
             nextgen-capture.log

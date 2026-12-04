@@ -65,6 +65,12 @@ const KICKERS: Dictionary = {
 ## Je Strecke: Wunschlage in Metern (negativ = vor dem Ziel). Die Planung rückt jedes
 ## Element auf den nächsten freien, passenden Abschnitt (± SEARCH_M).
 const SPECS: Dictionary = {
+	"zauberwald": [
+		{"kind": "lichtspur", "id": "gluehwuermchen_flight", "at": 1088.0, "name": "Glühwürmchenallee"},
+	],
+	"bergwelt": [
+		{"kind": "lichtspur", "id": "polarwind", "at": 1146.0, "name": "Polarwind"},
+	],
 	# Neue Elemente werden in den größten geometrisch geeigneten Freiraum gesetzt.
 	"holo_city": [
 		{"kind": "hoehepunkt", "id": "neon_sprung", "at": 0.0, "name": "Neon-Sprung", "refresh": true},
@@ -119,6 +125,14 @@ static func extend_action(world) -> void:
 		var wish: float = float(spec.at)
 		if wish < 0.0:
 			wish += length
+		if spec.kind == "lichtspur":
+			# No solid geometry inside the tunnel. The three light hoops sit
+			# on the existing road and leave all driving lines passable.
+			var tunnel: Dictionary = world.get_meta("adventure_tunnel_plan", {})
+			if not tunnel.is_empty() and wish > float(tunnel.start) and wish + 52.0 < float(tunnel.end):
+				placed.append({"kind": "lichtspur", "id": spec.id, "name": spec.name,
+					"start": wish, "end": wish + 52.0, "lanes": [-1.5, 0.0, 1.5]})
+			continue
 		var refresh: bool = bool(spec.get("refresh", false))
 		var entry: Dictionary = _place_refresh(world, spec, length, blocked) if refresh else _place(world, spec, wish, length, blocked)
 		if entry.is_empty():
@@ -389,10 +403,43 @@ static func _apply(world, entry: Dictionary) -> void:
 
 ## Name der Stelle auf einem Leuchttor vor dem Element; bei der Risiko-Linie zeigen zwei
 ## Tafeln die Wahl („MUTIG: TURBO“ außen, „SICHER“ innen).
+static func _light_trail(world, entry: Dictionary) -> void:
+	var forest: bool = world.track_id == "zauberwald"
+	var tint := Color("bfff61") if forest else Color("5afaff")
+	for i in range(3):
+		var at := float(entry.start) + 26.0 * i
+		var frame: Basis = world.frame(at)
+		var centre: Vector3 = world.position_at(at, float(entry.lanes[i])) + frame.y * 0.85
+		# Short luminous segments leave the middle and road surface clear.
+		for j in range(17):
+			var angle := deg_to_rad(-24.0 + 14.25 * j)
+			var turn := Basis(Vector3.BACK, angle)
+			var offset := turn.x * 1.55
+			var colour := Color("ffdf64") if j == 8 else tint
+			world._prop("box", centre + frame * offset, Vector3(0.09, 0.26, 0.10), colour, frame * turn, true)
+		for side in [-1.0, 1.0]:
+			var flank: Vector3 = centre + frame.x * side * 1.8
+			for spark in range(4):
+				var point: Vector3 = flank + frame.y * (0.35 * spark) + frame.z * (spark - 1.5)
+				world._prop("box", point, Vector3.ONE * 0.09, tint, frame, true)
+
+
+static func light_hit(entry: Dictionary, along: float, lateral: float) -> int:
+	if along < float(entry.start) - 2.1 or along > float(entry.end) + 2.1:
+		return -1
+	for i in range(3):
+		if absf(along - float(entry.start) - 26.0 * i) <= 2.1 and absf(lateral - float(entry.lanes[i])) <= 1.5:
+			return i
+	return -1
+
+
 static func build(world) -> void:
 	var accent: Color = world.definition.accent
 	for entry in of(world):
 		var kind: String = str(entry.kind)
+		if kind == "lichtspur":
+			_light_trail(world, entry)
+			continue
 		var at: float = float(entry.start) - (14.0 if kind != "turbobahn" else 8.0)
 		var basis: Basis = world.frame(at)
 		var centre: Vector3 = world.position_at(at)
