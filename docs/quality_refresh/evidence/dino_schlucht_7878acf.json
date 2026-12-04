@@ -1,0 +1,434 @@
+{
+  "source_commit": "7878acf8f4cd58956ccd478cf8409e1b2fa68e34",
+  "source_tree": "5274009687423cafa0f7ce55f206cca0e9bd61d2",
+  "base_commit": "37526589bfee5c3e6204a466e56c39e7352e194e",
+  "engine": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "opengl": "OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)",
+  "checks": {
+    "track_stage": "[TrackStage] PASS 396 Prüfungen, 0 Fehler",
+    "items": "[KartItemsAllCourses] PASS: 76 checks on 1 courses – boxes, driven pickup, rockets, shield, grace, rival AI, drive effects",
+    "music": "[KartMusicRefresh] PASS checks=286 courses=22 parcours=3 failures=0"
+  },
+  "races": [
+    {
+      "display": "headless",
+      "failures": [],
+      "runs": [
+        {
+          "camera_misses": 0,
+          "checkpoints": 16,
+          "interior_steps": 498,
+          "laps_s": [
+            19.3666666666668,
+            18.9166666666656
+          ],
+          "resets": 0,
+          "rival_main_passes": 8,
+          "rival_tunnel_passes": 2,
+          "rivals_through": 5,
+          "sector_m": [
+            230.208028256893,
+            230.548949599266
+          ],
+          "sector_s": [
+            5.26666666666667,
+            5.06666666666638
+          ],
+          "tunnel": false,
+          "wrong_side_steps": 0
+        },
+        {
+          "camera_misses": 0,
+          "checkpoints": 16,
+          "interior_steps": 439,
+          "laps_s": [
+            19.1000000000002,
+            18.099999999999
+          ],
+          "resets": 1,
+          "rival_main_passes": 8,
+          "rival_tunnel_passes": 2,
+          "rivals_through": 5,
+          "sector_m": [
+            180.814442783594,
+            210.244235838298
+          ],
+          "sector_s": [
+            4.63333333333332,
+            4.91666666666639
+          ],
+          "tunnel": true,
+          "wrong_side_steps": 0
+        }
+      ],
+      "seed": 20261129
+    },
+    {
+      "display": "X11",
+      "failures": [],
+      "runs": [
+        {
+          "camera_misses": 0,
+          "checkpoints": 16,
+          "interior_steps": 498,
+          "laps_s": [
+            19.3666666666668,
+            18.9166666666656
+          ],
+          "resets": 0,
+          "rival_main_passes": 8,
+          "rival_tunnel_passes": 2,
+          "rivals_through": 5,
+          "sector_m": [
+            230.208028256893,
+            230.548949599266
+          ],
+          "sector_s": [
+            5.26666666666667,
+            5.06666666666638
+          ],
+          "tunnel": false,
+          "wrong_side_steps": 0
+        },
+        {
+          "camera_misses": 0,
+          "checkpoints": 16,
+          "interior_steps": 439,
+          "laps_s": [
+            19.1000000000002,
+            18.099999999999
+          ],
+          "resets": 1,
+          "rival_main_passes": 8,
+          "rival_tunnel_passes": 2,
+          "rivals_through": 5,
+          "sector_m": [
+            180.814442783594,
+            210.244235838298
+          ],
+          "sector_s": [
+            4.63333333333332,
+            4.91666666666639
+          ],
+          "tunnel": true,
+          "wrong_side_steps": 0
+        }
+      ],
+      "seed": 20261129
+    }
+  ],
+  "benchmarks_in_run_order": [
+    {
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "course": "dino_schlucht",
+      "cpu_step": {
+        "max_ms": 88.181,
+        "median_ms": 4.318,
+        "over_16_7_ms": 3,
+        "p95_ms": 5.573,
+        "p99_ms": 53.432,
+        "samples": 120
+      },
+      "display": "X11",
+      "profile": "low",
+      "render_frame_wall": {
+        "max_ms": 419.792,
+        "median_ms": 120.448,
+        "over_16_7_ms": 120,
+        "p95_ms": 146.032,
+        "p99_ms": 361.369,
+        "samples": 120
+      },
+      "renderer": "gl_compatibility",
+      "scale_3d": 1.0,
+      "seed": 20261129,
+      "viewport": "(1280, 720)",
+      "windows": [
+        {
+          "fraction": 0.1,
+          "from_m": 86.8472351074219,
+          "to_m": 123.255459815264,
+          "wall": {
+            "max_ms": 419.792,
+            "median_ms": 115.408,
+            "over_16_7_ms": 40,
+            "p95_ms": 361.369,
+            "p99_ms": 419.792,
+            "samples": 40
+          }
+        },
+        {
+          "fraction": 0.22,
+          "from_m": 191.063917236328,
+          "to_m": 229.083429694176,
+          "wall": {
+            "max_ms": 150.622,
+            "median_ms": 129.03,
+            "over_16_7_ms": 40,
+            "p95_ms": 149.296,
+            "p99_ms": 150.622,
+            "samples": 40
+          }
+        },
+        {
+          "fraction": 0.43,
+          "from_m": 373.443110961914,
+          "to_m": 410.278951682325,
+          "wall": {
+            "max_ms": 139.895,
+            "median_ms": 117.174,
+            "over_16_7_ms": 40,
+            "p95_ms": 134.422,
+            "p99_ms": 139.895,
+            "samples": 40
+          }
+        }
+      ],
+      "world_low_detail": true
+    },
+    {
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "course": "apex_lagune",
+      "cpu_step": {
+        "max_ms": 7.52,
+        "median_ms": 5.082,
+        "over_16_7_ms": 0,
+        "p95_ms": 5.83,
+        "p99_ms": 6.016,
+        "samples": 120
+      },
+      "display": "X11",
+      "profile": "low",
+      "render_frame_wall": {
+        "max_ms": 130.574,
+        "median_ms": 115.282,
+        "over_16_7_ms": 120,
+        "p95_ms": 126.748,
+        "p99_ms": 129.473,
+        "samples": 120
+      },
+      "renderer": "gl_compatibility",
+      "scale_3d": 1.0,
+      "seed": 20261129,
+      "viewport": "(1280, 720)",
+      "windows": [
+        {
+          "fraction": 0.1,
+          "from_m": 356.0458984375,
+          "to_m": 392.67930829525,
+          "wall": {
+            "max_ms": 130.574,
+            "median_ms": 117.969,
+            "over_16_7_ms": 40,
+            "p95_ms": 129.473,
+            "p99_ms": 130.574,
+            "samples": 40
+          }
+        },
+        {
+          "fraction": 0.22,
+          "from_m": 783.3009765625,
+          "to_m": 822.84041942656,
+          "wall": {
+            "max_ms": 129.305,
+            "median_ms": 113.813,
+            "over_16_7_ms": 40,
+            "p95_ms": 126.748,
+            "p99_ms": 129.305,
+            "samples": 40
+          }
+        },
+        {
+          "fraction": 0.43,
+          "from_m": 1530.99736328125,
+          "to_m": 1570.39127031352,
+          "wall": {
+            "max_ms": 125.103,
+            "median_ms": 115.002,
+            "over_16_7_ms": 40,
+            "p95_ms": 124.845,
+            "p99_ms": 125.103,
+            "samples": 40
+          }
+        }
+      ],
+      "world_low_detail": true
+    },
+    {
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "course": "apex_lagune",
+      "cpu_step": {
+        "max_ms": 6.871,
+        "median_ms": 5.104,
+        "over_16_7_ms": 0,
+        "p95_ms": 5.894,
+        "p99_ms": 6.083,
+        "samples": 120
+      },
+      "display": "X11",
+      "profile": "low",
+      "render_frame_wall": {
+        "max_ms": 272.389,
+        "median_ms": 118.132,
+        "over_16_7_ms": 120,
+        "p95_ms": 156.133,
+        "p99_ms": 259.236,
+        "samples": 120
+      },
+      "renderer": "gl_compatibility",
+      "scale_3d": 1.0,
+      "seed": 20261129,
+      "viewport": "(1280, 720)",
+      "windows": [
+        {
+          "fraction": 0.1,
+          "from_m": 356.0458984375,
+          "to_m": 392.67930829525,
+          "wall": {
+            "max_ms": 133.063,
+            "median_ms": 117.474,
+            "over_16_7_ms": 40,
+            "p95_ms": 131.571,
+            "p99_ms": 133.063,
+            "samples": 40
+          }
+        },
+        {
+          "fraction": 0.22,
+          "from_m": 783.3009765625,
+          "to_m": 822.84041942656,
+          "wall": {
+            "max_ms": 272.389,
+            "median_ms": 119.195,
+            "over_16_7_ms": 40,
+            "p95_ms": 259.236,
+            "p99_ms": 272.389,
+            "samples": 40
+          }
+        },
+        {
+          "fraction": 0.43,
+          "from_m": 1530.99736328125,
+          "to_m": 1570.39127031352,
+          "wall": {
+            "max_ms": 143.07,
+            "median_ms": 118.799,
+            "over_16_7_ms": 40,
+            "p95_ms": 142.81,
+            "p99_ms": 143.07,
+            "samples": 40
+          }
+        }
+      ],
+      "world_low_detail": true
+    },
+    {
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "course": "dino_schlucht",
+      "cpu_step": {
+        "max_ms": 6.235,
+        "median_ms": 4.265,
+        "over_16_7_ms": 0,
+        "p95_ms": 5.11,
+        "p99_ms": 6.058,
+        "samples": 120
+      },
+      "display": "X11",
+      "profile": "low",
+      "render_frame_wall": {
+        "max_ms": 144.102,
+        "median_ms": 124.492,
+        "over_16_7_ms": 120,
+        "p95_ms": 139.415,
+        "p99_ms": 140.631,
+        "samples": 120
+      },
+      "renderer": "gl_compatibility",
+      "scale_3d": 1.0,
+      "seed": 20261129,
+      "viewport": "(1280, 720)",
+      "windows": [
+        {
+          "fraction": 0.1,
+          "from_m": 86.8472351074219,
+          "to_m": 123.255459815264,
+          "wall": {
+            "max_ms": 135.456,
+            "median_ms": 115.611,
+            "over_16_7_ms": 40,
+            "p95_ms": 132.892,
+            "p99_ms": 135.456,
+            "samples": 40
+          }
+        },
+        {
+          "fraction": 0.22,
+          "from_m": 191.063917236328,
+          "to_m": 229.083429694176,
+          "wall": {
+            "max_ms": 144.102,
+            "median_ms": 127.648,
+            "over_16_7_ms": 40,
+            "p95_ms": 139.44,
+            "p99_ms": 144.102,
+            "samples": 40
+          }
+        },
+        {
+          "fraction": 0.43,
+          "from_m": 373.443110961914,
+          "to_m": 410.278951682325,
+          "wall": {
+            "max_ms": 140.631,
+            "median_ms": 127.909,
+            "over_16_7_ms": 40,
+            "p95_ms": 140.034,
+            "p99_ms": 140.631,
+            "samples": 40
+          }
+        }
+      ],
+      "world_low_detail": true
+    }
+  ],
+  "item_course": {
+    "checks": 76,
+    "courses": [
+      {
+        "belag": "forest",
+        "box_einsammeln_frames": 66,
+        "drift_funken": 29,
+        "fehler": 0,
+        "item_aus_box": "shield",
+        "kleinster_plankenabstand_m": 2.9,
+        "kleinster_rampenabstand_m": -1,
+        "koennerringe": 5,
+        "laenge_m": 868,
+        "rakete_treffer_frames": 22,
+        "rivale_feuert": true,
+        "schonzeit_s": 3.5,
+        "strecke": "dino_schlucht",
+        "turboringe": 2,
+        "ueberraschungsboxen": 21
+      }
+    ],
+    "failures": []
+  },
+  "media": {
+    "drive": {
+      "url": "https://github.com/user-attachments/assets/83ed5de1-a295-47a4-8f8b-2558a09b9445",
+      "bytes": 3997598,
+      "sha256": "c671bf21cbfa6d4ede436e2cb9b2971100dfbfcf72bea3d23562e899c0bf81b2",
+      "frames": 118,
+      "fps": 12
+    },
+    "entrance": {
+      "url": "https://github.com/user-attachments/assets/0af2c08a-7844-4c43-8d9e-43605e6f4542",
+      "bytes": 679643,
+      "sha256": "f399811e211429ad5bf32222b453cdc6e9600e1131f789760af20c6bb74f5e33"
+    }
+  },
+  "android_device_test": false,
+  "apk_built": false
+}

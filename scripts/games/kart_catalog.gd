@@ -34,6 +34,7 @@ static func _all_tracks() -> Array[Dictionary]:
 	})
 	result.append_array(SIGNATURE.catalog())
 	result.append_array(REFERENCES.catalog())
+	result.append(preload("res://scripts/games/dino/kart_dino_course.gd").MENU)
 	result.make_read_only()
 	return result
 
