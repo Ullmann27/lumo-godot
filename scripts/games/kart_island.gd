@@ -788,7 +788,9 @@ func _build_world() -> void:
 			battle.start(self)
 	else:
 		player.transform = world.reset_transform(distance, lane)
-		player.position.y += 0.035
+		# Reference courses already include the race clearance in reset_transform().
+		if not WORLD.REFERENCES.has(track_id):
+			player.position.y += GROUND_CLEARANCE
 		player_heading = _heading(distance)
 		previous_road_distance = fposmod(distance, track_length)
 		for i in range(opponents.size()):
@@ -5297,7 +5299,10 @@ func _show_result() -> void:
 		# Die zwei nächsten Schritte groß (Auftrag 18.11.): gleich noch einmal oder eine
 		# andere Strecke wählen. Spielewelt und Lernen bleiben klein darunter.
 		primary = RESULT_WIDGETS.Action.new().setup("Noch einmal", _restart_setup, "primary", "replay")
-		secondary = RESULT_WIDGETS.Action.new().setup("Zur Streckenwahl", _leave_to_track_choice, "secondary", "next")
+		# Der Wechsel räumt die Rennwelt ab; erst nach der Eingabeverarbeitung.
+		secondary = RESULT_WIDGETS.Action.new().setup(
+			"Zur Streckenwahl", _leave_to_track_choice.call_deferred, "secondary", "next"
+		)
 	primary.name = "ResultPrimary"
 	secondary.name = "ResultSecondary"
 	var main_row := BoxContainer.new()

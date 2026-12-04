@@ -118,3 +118,30 @@ godot --headless --path . --script res://scripts/tests/kart_reference_environmen
 ```
 
 Diese Aufrufe erzeugen Daten-/Bautests. Normale Spielstarts und Exportanweisungen stehen im Integrationsbericht. Sie ersetzen nicht die angeforderten vollständigen Fahrvideos.
+
+Der native Touch-Rennweg wird separat mit frischen Testprofilen ausgeführt:
+
+```bash
+godot --headless --path . --editor --import
+for course in apex_lagune tiefenrausch; do
+  XDG_DATA_HOME="$(mktemp -d)" LUMO_CAPTURE_DIR="/tmp/lumo-touch-$course" \
+    python3 tools/run_godot_probe.py --timeout 360 --required '[ReferenceTouchRoute] PASS' \
+    --log "/tmp/lumo-touch-$course.log" -- godot --headless --path . --audio-driver Dummy \
+    --script res://scripts/tests/kart_reference_touch_route_regression.gd -- "--course=$course"
+done
+```
+
+Die Probe startet an der nativen Kart-Landing, nicht am Flutter-App-Start.
+Sie tippt Streckenauswahl, Start, Gas und Ergebnisaktionen an; während der Fahrt
+lenkt der vorhandene Referenz-Testfahrer. Beide Rennen verwenden Seed `20261129`.
+Geprüft werden unter anderem die zwei getrennten Streckenbilder, die Bodenfreiheit
+aller vier sichtbaren Reifen vor dem Countdown, zwei Runden mit 16 Checkpoints und
+die Rückkehr in die Kart-Landing. In Tiefenrausch wird die Position des Karts im
+Kameraausschnitt während beider Loopings erfasst.
+
+Für gerenderte Bilder den `godot`-Aufruf nach `--` mit
+`LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s '-screen 0 1600x900x24'` starten und
+`--headless` durch `--rendering-method gl_compatibility --disable-vsync` ersetzen.
+`load_ms` misst den Start getrennt von `race_step_cpu`. `opening_frame_wall`
+misst nur die ersten 180 aufeinanderfolgenden gerenderten Fahrschritte und ist
+weder GPU-Timing noch ein Android-Benchmark. Headless bleibt dieses Feld leer.
