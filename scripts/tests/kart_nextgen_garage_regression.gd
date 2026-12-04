@@ -47,6 +47,7 @@ func _touch(index: int, point: Vector2, down: bool, canceled: bool = false) -> v
 	event.pressed = down
 	event.canceled = canceled
 	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 	await process_frame
 
 
@@ -56,6 +57,7 @@ func _drag(index: int, point: Vector2, relative: Vector2) -> void:
 	event.position = point
 	event.relative = relative
 	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 	await process_frame
 
 
@@ -166,6 +168,9 @@ func _run() -> void:
 		root.size = dimensions
 		await _settle()
 		game._apply_safe_area(Rect2(12, 16, 12, 20), Vector2(dimensions))
+		# A cup has a fixed course list. Exercise individual selection in race mode.
+		game.garage.setup.mode = "race"
+		game.garage.setup.kart = "comet"
 		game._show_reference_landing(true)
 		await _settle()
 		await _tap(game.reference_landing._navigation.get_node("Open_garage"))
@@ -318,7 +323,12 @@ func _run() -> void:
 			menu.choices.get_child_count() == preload("res://scripts/games/kart_catalog.gd").TRACKS.size(),
 			"all production tracks of the catalogue remain selectable"
 		)
-		var first_world = menu.choices.get_child(0)
+		var first_world = menu.track_stage.card_for(str(menu.CATALOG.TRACKS[0].id))
+		_check(first_world != null, "first route has a production card")
+		if first_world == null:
+			game.queue_free()
+			await _settle()
+			continue
 		_check(
 			(
 				menu.choices.get_parent().scroll_vertical == 0
@@ -329,14 +339,14 @@ func _run() -> void:
 			"switching from a scrolled garage reveals the complete first track title"
 		)
 		_check(
-			first_world.caption_label.is_visible_in_tree() and first_world.caption.contains("/3"),
+			first_world.progress_label.is_visible_in_tree() and first_world.progress_label.text.contains("von 3 Zielen"),
 			"track goal remains visible in the compact native world card"
 		)
 		_check(
 			(
-				first_world.caption_label.get_line_count() <= 2
+				first_world.progress_label.get_line_count() <= 2
 				and first_world.get_global_rect().encloses(
-					first_world.caption_label.get_global_rect()
+					first_world.progress_label.get_global_rect()
 				)
 			),
 			"track goal fits its real native card without overlapping adjacent choices"

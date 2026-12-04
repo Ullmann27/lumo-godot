@@ -110,9 +110,9 @@ jobs:
         run: |
           set -euo pipefail
           engine=Godot_v4.6.3-stable_linux.x86_64
-          "$engine" --headless --path . -s scripts/tests/kart_sky_bonus_regression.gd
-          xvfb-run -a "$engine" --audio-driver Dummy --rendering-method gl_compatibility --path . -s scripts/tests/kart_speed_arch_regression.gd
-          xvfb-run -a -s '-screen 0 2500x2500x24' "$engine" --audio-driver Dummy --rendering-method gl_compatibility --path . -s scripts/tests/kart_nextgen_garage_regression.gd -- --capture 2>&1 | tee garage.log
+          "$engine" --headless --path . --script scripts/tests/kart_sky_bonus_regression.gd
+          xvfb-run -a "$engine" --audio-driver Dummy --rendering-method gl_compatibility --path . --script scripts/tests/kart_speed_arch_regression.gd
+          xvfb-run -a -s '-screen 0 2500x2500x24' "$engine" --audio-driver Dummy --rendering-method gl_compatibility --path . --script scripts/tests/kart_nextgen_garage_regression.gd -- --capture 2>&1 | tee garage.log
           test -s exports/nextgen-garage/capture.json
           ! grep -E 'SCRIPT ERROR|SHADER ERROR' garage.log
       - name: Preserve honest screenshot evidence

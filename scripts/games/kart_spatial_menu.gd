@@ -787,7 +787,7 @@ func _fit_welcome_camera() -> void:
 		# The landscape drawer offsets the optical origin to the left. A
 		# shallow view from the right keeps that origin inside the service bay
 		# instead of backing through the left wall while framing the whole kart.
-		direction = Vector3(1.6, 0.82, -4.6).normalized()
+		direction = Vector3(2.4, 0.52, -4.6).normalized() if aspect >= 1.0 else Vector3(1.6, 0.82, -4.6).normalized()
 	# Fahrer: nah an Figur und Cockpit, leicht von vorn – Gesicht und Silhouette groß.
 	var driver_stage: bool = step == 1 and inspection_view == 0
 	# Hauptmenü (offenes Fold): Kart und Lumo füllen die linke Bühne; der Lichtring darf
@@ -828,6 +828,8 @@ func _fit_welcome_camera() -> void:
 					for y in [0.95, 2.02]:
 						for z in [-0.55, 0.4]:
 							points.append(preview_kart.to_global(Vector3(x, y, z)))
+		if garage_stage:
+			points.append_array(service_station.workbench_points())
 		if garage_stage and aspect >= 1.0:
 			var plinth: MeshInstance3D = garage_interior.turntable.get_parent().get_node("GarageTurntablePlinth")
 			var base := plinth.mesh as CylinderMesh
@@ -839,6 +841,7 @@ func _fit_welcome_camera() -> void:
 			var group := AABB(points[0], Vector3.ZERO)
 			for point in points:
 				group = group.expand(point)
+			focus.y = group.get_center().y
 			focus.x = group.get_center().x * 0.6
 			focus.z = group.get_center().z * 0.6
 	var distance := 6.0 if step == 3 else (2.6 if garage_stage or driver_stage or landing_stage else 4.8)
@@ -851,6 +854,16 @@ func _fit_welcome_camera() -> void:
 		var height := 2.0 * distance * tan(deg_to_rad(preview_camera.fov * 0.5))
 		preview_camera.h_offset = -height * aspect * (region.get_center().x - 0.5)
 		preview_camera.v_offset = height * (region.get_center().y - 0.5)
+		# Centre the actual projected silhouette, including the near edge of
+		# the turntable. Its perspective bounds differ from the 3D midpoint.
+		if garage_stage and aspect >= 1.0 and not points.is_empty():
+			for correction in range(2):
+				var projected := Rect2(preview_camera.unproject_position(points[0]), Vector2.ZERO)
+				for point in points:
+					projected = projected.expand(preview_camera.unproject_position(point))
+				var shift := (projected.get_center() - target.get_center()) * height / pixels.y
+				preview_camera.h_offset += shift.x
+				preview_camera.v_offset -= shift.y
 		var fits := true
 		for point in points:
 			if preview_camera.is_position_behind(point) or not target.has_point(preview_camera.unproject_position(point)):
@@ -858,16 +871,20 @@ func _fit_welcome_camera() -> void:
 				break
 		if fits:
 			break
-		distance *= 1.08
+		distance *= 1.045 if garage_stage else 1.08
 	# User-requested inspection zoom is applied after the default complete-subject
 	# fit. Section changes restore that fit; no UI positions or hitboxes move.
 	if step != 3 and not is_equal_approx(_camera_zoom, 1.0):
+		var fitted_offset := Vector2(preview_camera.h_offset, preview_camera.v_offset)
 		distance *= _camera_zoom
 		preview_camera.position = focus + direction * distance
 		preview_camera.look_at(focus)
 		var height := 2.0 * distance * tan(deg_to_rad(preview_camera.fov * 0.5))
 		preview_camera.h_offset = -height * aspect * (region.get_center().x - 0.5)
 		preview_camera.v_offset = height * (region.get_center().y - 0.5)
+		if garage_stage and aspect >= 1.0:
+			preview_camera.h_offset = fitted_offset.x * _camera_zoom
+			preview_camera.v_offset = fitted_offset.y * _camera_zoom
 	_camera_progress = 1.0
 	_camera_ready = true
 	_camera_focus = focus
@@ -944,7 +961,7 @@ func _stage_subject_points(close_up: bool = false) -> Array[Vector3]:
 		var bounds: AABB = mesh.get_aabb()
 		for corner in range(8):
 			points.append(mesh.to_global(bounds.get_endpoint(corner)))
-	if is_instance_valid(preview_kart.lumo_animation):
+	if is_instance_valid(preview_kart.lumo_animation) and preview_kart.lumo_animation.is_visible_in_tree():
 		var skeleton: Skeleton3D = preview_kart.lumo_animation.actor.skeleton
 		var head := skeleton.find_bone("Head")
 		var head_point := skeleton.to_global(skeleton.get_bone_global_pose(head).origin)
