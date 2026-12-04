@@ -4049,6 +4049,28 @@ func _place() -> int:
 	return place
 
 
+func _collect_tunnel_lights(lap: int) -> void:
+	const LIGHTS = preload("res://scripts/games/kart_track_highlights.gd")
+	for entry in world.get_meta(LIGHTS.META, []):
+		if entry.kind != "lichtspur":
+			continue
+		var hit := LIGHTS.light_hit(entry, fposmod(distance, track_length), lane)
+		if hit < 0:
+			continue
+		var prefix := "light_%d_" % lap
+		var key := prefix + str(hit)
+		if trigger_cooldowns.has(key):
+			return
+		trigger_cooldowns[key] = elapsed
+		var count := 0
+		for i in range(3):
+			if trigger_cooldowns.has(prefix + str(i)):
+				count += 1
+		_award_boost("boost_ring", 0.85 if count == 3 else 0.28, "")
+		message.text = ("%s · Super-Turbo!" % entry.name if count == 3
+			else "%s · %d von 3" % [entry.name, count])
+
+
 func _track_events() -> void:
 	for obstacle in world.action_obstacles:
 		var separation: Vector3 = player.position - obstacle
@@ -4134,6 +4156,8 @@ func _track_events() -> void:
 			]
 			_sound_effect("item")
 	_collect_catalog_boxes(lap)
+	if track_id in ["zauberwald", "bergwelt"] and speed > 0.0 and not airborne:
+		_collect_tunnel_lights(lap)
 	if preload("res://scripts/games/kart_sky_bonus.gd").qualifies(track_id, mode, track_length, distance, lane, speed, airborne):
 		var sky_key := "sky_training_%d" % lap
 		if not trigger_cooldowns.has(sky_key):
