@@ -30,6 +30,10 @@ var name_label: Label
 var goal_label: Label
 var progress_label: Label
 var map_panel: PanelContainer
+var _route_line := PackedVector2Array()
+var _marker := 0.0
+var _manual := false
+var _clock := 0.0
 var map_view: Control
 var overview_button: Button
 var load_ms := 0.0
@@ -116,7 +120,9 @@ func _init() -> void:
 	map_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(map_panel)
 	map_view = Control.new()
-	map_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map_view.mouse_filter = Control.MOUSE_FILTER_STOP
+	map_view.tooltip_text = "Fahre die Strecke mit dem Finger nach"
+	map_view.gui_input.connect(_trace_route)
 	map_view.draw.connect(_draw_map)
 	map_panel.add_child(map_view)
 	overview_button = Button.new()
@@ -315,6 +321,9 @@ func _update_texts() -> void:
 func _refresh_map() -> void:
 	if _map_track == track_id:
 		return
+	_marker = 0.0
+	_manual = false
+	_route_line.clear()
 	var maps := _maps()
 	if maps.has(track_id):
 		_map_points = PackedVector2Array()
@@ -348,6 +357,30 @@ func _maps() -> Dictionary:
 	return _map_cache
 
 
+func _trace_route(event: InputEvent) -> void:
+	if _route_line.size() < 2:
+		return
+	if event is InputEventMouseMotion:
+		if not (event.button_mask & MOUSE_BUTTON_MASK_LEFT):
+			return
+	elif event is InputEventMouseButton or event is InputEventScreenTouch:
+		if not event.pressed:
+			_manual = false
+			return
+	elif not event is InputEventScreenDrag:
+		return
+	var best := INF
+	for i in range(_route_line.size() - 1):
+		var a := _route_line[i]
+		var segment := _route_line[i + 1] - a
+		var t := clampf((event.position - a).dot(segment) / maxf(0.001, segment.length_squared()), 0, 1)
+		var distance := (a + segment * t).distance_squared_to(event.position)
+		if distance < best:
+			best = distance
+			_marker = float(i) + t
+	_manual = true
+	map_view.queue_redraw()
+
 func _draw_map() -> void:
 	if _map_points.size() < 3:
 		return
@@ -363,9 +396,15 @@ func _draw_map() -> void:
 	for point in _map_points:
 		line.append(point * fit + offset)
 	line.append(line[0])
+	_route_line = line
 	map_view.draw_polyline(line, Color(0, 0.02, 0.08, 0.7), 8.0 * _scale, true)
 	map_view.draw_polyline(line, Color("f2fbff"), 4.0 * _scale, true)
 	map_view.draw_circle(line[0], 6.0 * _scale, UI.GOLD)
+	var slot := int(_marker) % (line.size() - 1)
+	var dot := line[slot].lerp(line[slot + 1], fposmod(_marker, 1.0))
+	map_view.draw_circle(dot, 10.0 * _scale, Color("032344"))
+	map_view.draw_circle(dot, 7.0 * _scale, Color("25f3ff"))
+	map_view.draw_circle(dot, 3.0 * _scale, Color.WHITE)
 
 
 func toggle_overview() -> void:
@@ -427,6 +466,12 @@ func _process(_delta: float) -> void:
 		_update_state()
 	elif active:
 		player.set_paused(overview or not bool(menu.get("_application_active")))
+	if active and not overview and not _manual and not menu.reduced_motion and bool(menu.get("_application_active")):
+		_clock += _delta
+		if _clock >= 0.05 and _map_points.size() > 2:
+			_marker = fposmod(_marker + _clock * _map_points.size() / 14.0, float(_map_points.size()))
+			_clock = 0.0
+			map_view.queue_redraw()
 	_sync_podium()
 
 

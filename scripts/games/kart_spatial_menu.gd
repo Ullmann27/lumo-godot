@@ -49,6 +49,35 @@ var _preview_pixel_time := 0.0
 var _preview_since_repair := PREVIEW_REPAIR_GAP
 
 
+# The same live kart stays on the turntable while the child changes the studio.
+const STUDIO_NAMES := ["Sonnenpass", "Polarlicht", "Vulkaninsel"]
+const STUDIO_COLORS := [
+	["231856", "ff7043", "42f5ff"],
+	["052b52", "20dda4", "91faff"],
+	["481635", "ff3924", "ffca38"],
+]
+var _horizon: ShaderMaterial
+var _studio_time := 0.0
+
+func _studio(index: int) -> void:
+	var colors: Array = STUDIO_COLORS[index]
+	garage_interior.materials.wall.albedo_color = Color(colors[0]).lightened(0.16)
+	garage_interior.materials.floor.albedo_color = Color("303950")
+	garage_interior.materials.podium.albedo_color = Color(colors[2]).lightened(0.38)
+	var panel := _selection_surface.get_theme_stylebox("panel") as StyleBoxFlat
+	panel.bg_color = Color("0c1435f5")
+	panel.border_color = Color(colors[2])
+	panel.set_border_width_all(2)
+	panel.border_width_top = 5
+	panel.set_corner_radius_all(18)
+	panel.shadow_color = Color(Color(colors[0]), 0.45)
+	panel.shadow_size = 8
+	if _horizon != null:
+		_horizon.set_shader_parameter("sky", Color(colors[0]))
+		_horizon.set_shader_parameter("rim", Color(colors[1]))
+		_horizon.set_shader_parameter("neon", Color(colors[2]))
+	view_choice.tooltip_text = "Kamera und Licht · " + STUDIO_NAMES[index]
+
 func _ready() -> void:
 	super._ready()
 	_stage_header = header_row.get_parent()
@@ -107,6 +136,12 @@ func _ready() -> void:
 	garage_interior.materials.podium.metallic = 0.2
 	garage_interior.materials.podium.roughness = 0.3
 	_style_view_choice()
+	var screen := garage_interior.root.find_child("SunsetLedWall", true, false) as MeshInstance3D
+	if screen != null:
+		_horizon = screen.material_override as ShaderMaterial
+	for studio in STUDIO_NAMES:
+		view_choice.add_item("Licht · " + studio)
+	_studio(0)
 	parts_bay = PARTS_BAY.new()
 	add_child(parts_bay)
 	parts_bay.setup(self)
@@ -179,7 +214,7 @@ func _refresh() -> void:
 		parts_bay._sync()
 	subtitle.hide()
 	SECTIONS.build(self, step, _select)
-	title_label.text = ["Rennen", "Dein Fahrer", "Deine Garage", "Rennwelten", "Tempo & Gegner"][step]
+	title_label.text = ["Rennen", "Dein Fahrer", "Lumos Boxengasse", "Rennwelten", "Tempo & Gegner"][step]
 	_update_track_goals()
 	track_stage.sync()
 	_apply_responsive_layout.call_deferred()
@@ -633,7 +668,7 @@ func _apply_responsive_layout() -> void:
 	view_choice.fit_to_longest_item = not side_toolbar
 	view_choice.clip_text = side_toolbar and not two_rows
 	var short_label := (side_toolbar and not two_rows) or narrow
-	view_choice.set_item_text(0, "Rundum" if short_label else "Rundum ansehen")
+	view_choice.set_item_text(0, "Ansicht ✦" if short_label else "Kamera & Licht")
 	var actions := Rect2()
 	if landscape_workshop:
 		var view_width := choices_rect.size.x
@@ -682,6 +717,10 @@ func _stage_rect(control: Control, rect: Rect2, ui_scale: float) -> void:
 
 
 func _choose_preview_view(index: int, animate: bool = true) -> void:
+	if index >= 7 and index < 10:
+		_studio(index - 7)
+		view_choice.select(inspection_view)
+		return
 	_camera_zoom = 1.0
 	if is_instance_valid(preview_camera):
 		preview_camera.h_offset = 0.0
@@ -930,6 +969,9 @@ func _process(delta: float) -> void:
 		return
 	_sync_workshop_host()
 	_sync_home_stage()
+	if step == 2 and not _landing_active and _application_active and not reduced_motion and graphics_profile != "low" and _horizon != null:
+		_studio_time += delta
+		_horizon.set_shader_parameter("drift", 0.035 * sin(_studio_time * 0.23))
 	service_station.advance(delta)
 	home_promenade.advance(delta)
 	if _landing_active and str(setup.mode) != _home_mode:

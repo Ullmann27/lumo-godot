@@ -6205,6 +6205,10 @@ func _turbo_pad(distance_on_track: float) -> void:
 		var bar := _box(race_root, bar_at, Vector3(0.18, 0.05, 2.6), Color("ff9a3c"))
 		bar.basis = basis
 		bar.material_override = orange
+	if graphics_profile == "high":
+		var halo := preload("res://scripts/games/kart_speed_arch.gd").build()
+		race_root.add_child(halo)
+		halo.transform = Transform3D(basis, centre)
 	var travel := (-basis.z).normalized()
 	for chevron in range(3):
 		var anchor: Vector3 = centre + travel * (0.85 - chevron * 0.75) + basis.y * 0.03
