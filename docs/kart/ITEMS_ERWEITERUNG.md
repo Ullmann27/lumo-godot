@@ -194,3 +194,9 @@ neue Item liegt bei rund 2,5–6 % je Ziehung; die neun alten Items behalten ihr
 ihr Verhältnis zueinander (Platz 6: Nordlicht 5 von 31 = 16 %).
 Die vorhandenen Prüfungen (Nordlicht ab Platz 6 > 15 %, keine Rakete für Platz 1) bleiben erfüllt.
 Feinabstimmung nach dem Zusammenführen mit der Ziehungs-/Zonenmessung (anderer Helfer).
+
+Nach den späteren Gewichtsänderungen lag Nordlicht auf dem sechsten Platz im
+Spielerpool nur noch bei 10,3 %. Die Gewichte auf Platz 5 und 6 stellen die
+Aufholhilfe wieder her: vor Begrenzung der Wiederholungsserie liegt Nordlicht
+auf Platz 6 bei 18,7 % für Spieler und 17,8 % für Rivalen. Die übrigen Plätze
+sowie die Sperre gegen drei gleiche Spielerziehungen in Folge bleiben unverändert.

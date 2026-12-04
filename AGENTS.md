@@ -84,3 +84,11 @@ Die technische Ergänzung steht in `docs/engineering/SOURCE_PROVENANCE_CHECKS.md
 ## Positionsgetreue Geometrieaufnahme
 
 Die quantitative Prüfung der tatsächlich sichtbaren Karosserieflächen verwendet `scripts/tests/helpers/kart_visible_mesh_probe.gd`: ursprüngliche Rendervertices und Indices jeder Oberfläche, einschließlich aller ursprünglichen Dreiecke. `Mesh.get_faces()` erzeugt in der gebundenen Godot-Version gerundete TriangleMesh-Hilfsdaten und darf diese Aufnahme nicht ersetzen. Die 16 echten Engine-Regressionsprüfungen laufen im bestehenden Fleet-Gate vor den Fahrzeugprüfungen. Der strenge BVH-/Komponentenprüfer bleibt unverändert. Ein geometrisch bestandener Modellversuch benötigt zusätzlich eine bestandene visuelle Prüfung und einen tatsächlichen Produktionsanschluss. Der bisherige V2-Kupferpfeil ist trotz 27 bestandener Geometriesamples wegen sichtbarer Sitz-/Haubenverluste nicht zur Produktion zugelassen.
+
+## APK-Produktion und Auslieferung: verbindlicher Zusatz vom 30.11.2026
+
+Vor jedem APK-, Build-, Download- oder Sicherungsauftrag den [gemeinsamen Produktions- und Auslieferungsstandard](docs/APK_PRODUCTION_AND_DELIVERY.md) und das [Projektprofil](PROJECT_APK_PROFILE.md) lesen. Den vorhandenen funktionierenden Bauweg, geprüfte Original-APKs und bestehende Signierer übernehmen. Bauanbieter und Downloadanbieter getrennt nachweisen; vor einem Downloadlink die vollständigen APK-Bytes zurücklesen und ihre SHA-256 prüfen.
+
+Historische Branch-, Versions- und Testangaben in älteren Abschnitten sind kein aktueller Produktnachweis. Aktiven Quellstand und vorhandene Kandidaten zuerst anhand des Projektprofils und der tatsächlichen Repository-Köpfe prüfen. Bestehende Qualitäts-, Zugriffs- und Branchschutzregeln bleiben erhalten. Diese Dokumentation startet keinen Build und ersetzt weder Geräteabnahme noch offene Entwicklungsaufträge.
+
+Bei einem neuen Projekt diesen Standard, ein eigenes Projektprofil und einen Verweis aus der dortigen `AGENTS.md` übernehmen. Keine Zugangstokens oder privaten Download-URLs in diese öffentlichen Projektdateien schreiben.

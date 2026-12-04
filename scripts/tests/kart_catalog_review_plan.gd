@@ -24,7 +24,8 @@ const SELECTORS: Dictionary = {
 	"windwerk_3000": {"source": "action.trials", "id": "weichen", "anchor": "start", "offset": -20.0, "focus": "Weichenwerk und erkennbare Fahrentscheidung"},
 	"vulkanexpress_3100": {"source": "passage_plan", "id": "dampfgeysire", "anchor": "plane", "offset": -24.0, "focus": "Dampfgeysire und angekündigte freie Seite"},
 	"wolkensturm_3300": {"source": "passage_plan", "id": "gabel", "anchor": "zone_start", "offset": -10.0, "focus": "Skyway-Gabel, Lobby und breite Außenbahn"},
-	"kristallflut_2800": {"source": "passage_plan", "id": "fontaenen", "anchor": "plane", "offset": -24.0, "focus": "Fontänenplatz mit Wasserwarnung"}
+	"kristallflut_2800": {"source": "passage_plan", "id": "fontaenen", "anchor": "plane", "offset": -24.0, "focus": "Fontänenplatz mit Wasserwarnung"},
+	"sternwarte_2700": {"source": "passage_plan", "id": "gratweg", "anchor": "zone_start", "offset": -10.0, "focus": "Gabelung Gratweg und breite Gipfelstraße"}
 }
 
 

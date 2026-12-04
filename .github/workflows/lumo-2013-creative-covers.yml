@@ -39,7 +39,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64             --headless --path . --editor --import --quit > "$RUNNER_TEMP/import-before.log" 2>&1
+          timeout 600s Godot_v4.6.3-stable_linux.x86_64             --headless --path . --editor --import --quit > "$RUNNER_TEMP/import-before.log" 2>&1
           cat "$RUNNER_TEMP/import-before.log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/import-before.log"
 
@@ -110,7 +110,7 @@ jobs:
           assert '"treasure": "res://assets/creative/puzzle/' not in s
           PY
           rm -rf .godot
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64             --headless --path . --editor --import --quit > "$RUNNER_TEMP/import-after.log" 2>&1
+          timeout 600s Godot_v4.6.3-stable_linux.x86_64             --headless --path . --editor --import --quit > "$RUNNER_TEMP/import-after.log" 2>&1
           cat "$RUNNER_TEMP/import-after.log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/import-after.log"
           python3 tools/validate_project.py

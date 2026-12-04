@@ -16,6 +16,7 @@ extends SceneTree
 ## `--tracks=a,b` limits the run, `--report=<file>` writes the table as JSON.
 const TRACKS = preload("res://scripts/games/kart_tracks.gd")
 const STYLES = preload("res://scripts/games/kart_fx/kart_fx_surface_styles.gd")
+const TEARDOWN = preload("res://scripts/tests/helpers/kart_scene_teardown.gd")
 const STEP := 1.0 / 60.0
 ## Courses on loose or special ground must not drive with plain asphalt effects.
 const EXPECTED_SURFACE := {
@@ -386,8 +387,7 @@ func _run() -> void:
 		await _course_run(track)
 	await process_frame
 	game.abandoned = true
-	game.queue_free()
-	await process_frame
+	_check(await TEARDOWN.release_scene(self, game, "[KartItemsAllCourses]"), "Rennszene und Audio freigegeben")
 	if not report.is_empty():
 		var file := FileAccess.open(report, FileAccess.WRITE)
 		if file != null:
@@ -401,5 +401,4 @@ func _run() -> void:
 		for text in failures:
 			print("[KartItemsAllCourses]   - ", text)
 		print("[KartItemsAllCourses] FAILED: %d of %d checks" % [failures.size(), checks])
-	await create_timer(0.12).timeout
 	quit(0 if failures.is_empty() else 1)

@@ -160,11 +160,14 @@ static func _highlight(hub: Control, r: Rect2, k: float, strip: bool) -> void:
 	if strip:
 		hub._highlight_title.visible = false
 		hub._dots.visible = false
-		var big_w := inner.size.x * 0.36
+		# Breit genug, dass der Streckenname zwischen den beiden 48-dp-Pfeilen steht.
+		var big_w := inner.size.x * (0.42 if inner.size.x >= 420.0 else 0.36)
+		hub._highlight_pick.label_inset = MIN_TOUCH + 6.0
 		_place(hub._highlight_pick, Rect2(inner.position, Vector2(big_w, inner.size.y)), k)
 		_track_arrows(hub, Rect2(inner.position, Vector2(big_w, inner.size.y)), k)
 		_thumb_row(hub, others, Rect2(inner.position.x + big_w + 6, inner.position.y, inner.size.x - big_w - 6, inner.size.y), 6.0, k)
 		return
+	hub._highlight_pick.label_inset = 0.0
 	hub._highlight_title.visible = true
 	hub._dots.visible = true
 	var title_h := 28.0

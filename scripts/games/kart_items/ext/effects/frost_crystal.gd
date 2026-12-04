@@ -20,7 +20,7 @@ const MELT: float = 0.6
 const RANGE: float = 50.0
 const TURN: float = 0.58
 const GRIP: float = 0.55
-const PACE: float = 0.9
+const PACE: float = 0.6
 const ICE := Color(0.72, 0.93, 1.0)
 
 

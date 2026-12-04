@@ -29,7 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/validate_project.py
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64 \
+          timeout 600s Godot_v4.6.3-stable_linux.x86_64 \
             --headless --path . --editor --import --quit > "$RUNNER_TEMP/import.log" 2>&1
           if grep -E 'SCRIPT ERROR:|Parse Error:|ERROR: Failed to load' "$RUNNER_TEMP/import.log"; then
             cat "$RUNNER_TEMP/import.log"

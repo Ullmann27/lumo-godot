@@ -35,6 +35,38 @@ const CATCH_UP_START_GAP: float = 18.0
 const CATCH_UP_FULL_GAP: float = 90.0
 
 
+## Abschuss (3.12.2026): Ein getroffener Fahrer steht wirklich. [param u] ist der Anteil
+## der Trefferzeit (0..1): bis 72 % Stillstand, danach rollt er weich wieder an.
+const KNOCK_HOLD: float = 0.72
+## So viel Tempo bleibt im Augenblick des Treffers übrig.
+const KNOCK_SPEED_KEEP: float = 0.3
+## Das Kind selbst bleibt kürzer liegen als ein Rivale (Sekunden je Stufe, Raketentreffer).
+const CHILD_ROCKET_SECONDS := {"gemuetlich": 1.7, "flott": 2.2, "pro": 2.6}
+
+
+## Ruhige Bewegung: So weit schert ein getroffenes Kart höchstens aus (Grad).
+const CALM_SPIN_DEGREES: float = 30.0
+
+
+## Sichtbare Drehung eines getroffenen Karts um die Hochachse (rad) für den Anteil
+## [param t] der Trefferzeit (0..1). Normal: zwei volle Drehungen, die auslaufen.
+## Ruhige Bewegung: ein kurzes Ausscheren und stetig zurück. Die Fahrtrichtung bleibt
+## lesbar; am Ende steht das Kart gerade und springt nicht.
+static func spin_view_angle(t: float, reduced: bool) -> float:
+	var u: float = clampf(t, 0.0, 1.0)
+	if reduced:
+		return deg_to_rad(CALM_SPIN_DEGREES) * sin(PI * u)
+	return TAU * 2.0 * (1.0 - pow(1.0 - u, 2.0))
+
+
+static func knock_factor(u: float) -> float:
+	return smoothstep(KNOCK_HOLD, 1.0, clampf(u, 0.0, 1.0))
+
+
+static func child_rocket_seconds(difficulty: String, item_seconds: float) -> float:
+	return minf(item_seconds, float(CHILD_ROCKET_SECONDS.get(difficulty, 2.2)))
+
+
 static func drift_tier(charge: float) -> int:
 	var tier: int = -1
 	for index in range(DRIFT_TIERS.size()):

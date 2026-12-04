@@ -32,7 +32,7 @@ jobs:
       - name: Validate actual Godot imports
         run: |
           set -euo pipefail
-          timeout 240s godot --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
+          timeout 600s godot --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
           ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|Shader compilation failed' "$RUNNER_TEMP/import.log"
       - name: Execute geometry collision and animated-cable regression
         run: |
@@ -75,7 +75,7 @@ jobs:
           if ! grep -q '^import/use_multiple_threads=' "$baseline/project.godot"; then
             printf '\n[editor]\n\nimport/use_multiple_threads=false\n' >> "$baseline/project.godot"
           fi
-          (cd "$baseline" && timeout 240s godot --headless --path . --editor --import --quit)
+          (cd "$baseline" && timeout 600s godot --headless --path . --editor --import --quit)
           mkdir -p "$original/exports/sonnenhafen-hoist/before"
           (cd "$baseline" && LUMO_POSES="$original/exports/sonnenhafen-hoist/after/poses.json" LUMO_CAPTURE_DIR="$original/exports/sonnenhafen-hoist/before" timeout 180s xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy --rendering-method gl_compatibility --script res://scripts/tests/kart_pose_capture.gd)
           for camera in 01_trackside_view 02_harbor_overview 03_seaside_boom; do

@@ -53,6 +53,12 @@ func _run() -> void:
 	game._update_vehicles(0.0)
 	game._update_hud()
 	await _shot("00_baseline")
+	game.brake_visual_amount = 1.0
+	_drive_path(18)
+	game.message.text = "Bremsspur"
+	await _shot("00b_brake_marks")
+	game.brake_visual_amount = 0.0
+	game.drive_feedback.reset()
 	game.drifting = true
 	game.steering = 0.7
 	game.drift_charge = game.DRIFT_TIERS[0] + 0.1
@@ -97,7 +103,7 @@ func _run() -> void:
 	game.queue_free()
 	await process_frame
 	await create_timer(0.1).timeout
-	print("[KartDriveFeedbackCapture] PASS six production-scene frames at 1280x720")
+	print("[KartDriveFeedbackCapture] PASS seven production-scene frames at 1280x720")
 	quit(0)
 
 

@@ -28,6 +28,7 @@ func _run() -> void:
 		quit(1)
 		return
 	await _geometry_and_lifetime()
+	await _skid_marks()
 	await _variant_rebuild()
 	await _production_events()
 	await create_timer(0.1).timeout
@@ -47,6 +48,52 @@ func _run() -> void:
 		quit(1)
 
 
+func _skid_marks() -> void:
+	var world := Node3D.new()
+	root.add_child(world)
+	var kart := VEHICLE.new()
+	kart.configure("fox", Color("357cba"), "comet")
+	world.add_child(kart)
+	var fx := FX.new()
+	world.add_child(fx)
+	fx.bind_vehicle(kart)
+	kart.set_motion(14.0, 0.0, false, false)
+	for _i in range(10):
+		kart.position.z -= 0.25
+		fx.advance(1.0 / 60.0, true, false, false, false)
+	_check(fx.visual_state().skid_marks == 0, "rolling without brake or drift leaves no marks")
+	kart.set_braking(1.0)
+	for _i in range(10):
+		kart.position.z -= 0.25
+		fx.advance(1.0 / 60.0, true, false, true, false)
+	_check(fx.visual_state().skid_marks == 0, "braking in the air leaves no marks")
+	for _i in range(10):
+		kart.position.z -= 0.25
+		fx.advance(1.0 / 60.0, true, false, false, true)
+	var braked: int = fx.visual_state().skid_marks
+	_check(braked > 0, "hard braking at speed leaves marks, also with reduced motion")
+	kart.set_motion(3.0, 0.0, false, false)
+	for _i in range(10):
+		kart.position.z -= 0.25
+		fx.advance(1.0 / 60.0, true, false, false, true)
+	_check(fx.visual_state().skid_marks == braked, "slow braking adds no marks")
+	kart.set_motion(14.0, 0.0, false, false)
+	for _i in range(FX.MARK_CAPACITY * 2):
+		kart.position.z -= 0.25
+		fx.advance(1.0 / 60.0, true, false, false, false)
+	_check(
+		fx.visual_state().skid_marks <= FX.MARK_CAPACITY and fx.get_child_count() == 4,
+		"skid marks stay inside one fixed pool"
+	)
+	kart.set_braking(0.0)
+	var steps := int(ceil(FX.MARK_LIFETIME / 0.1)) + 2
+	for _i in range(steps):
+		fx.advance(0.1, true, false, false, false)
+	_check(fx.visual_state().skid_marks == 0, "skid marks fade out completely")
+	world.queue_free()
+	await process_frame
+
+
 func _geometry_and_lifetime() -> void:
 	var world := Node3D.new()
 	root.add_child(world)
@@ -62,7 +109,7 @@ func _geometry_and_lifetime() -> void:
 	var fx := FX.new()
 	world.add_child(fx)
 	fx.bind_vehicle(kart)
-	_check(fx.get_child_count() == 3, "three fixed batches are allocated once")
+	_check(fx.get_child_count() == 4, "four fixed batches are allocated once")
 	_check(not fx.is_processing(), "race owns effect time; no independent process")
 	_check(fx.visual_state().trail_segments == 0, "idle kart has no ribbons")
 	kart.set_motion(18.0, 0.7, false, true)
@@ -74,6 +121,7 @@ func _geometry_and_lifetime() -> void:
 		fx.visual_state().trail_segments > 0, "actual wheel movement draws a continuous drift path"
 	)
 	_check(fx.visual_state().contacts == 2, "both rear contact points show drift readiness")
+	_check(fx.visual_state().skid_marks > 0, "drifting leaves dark skid marks on the road")
 	var batch: MultiMeshInstance3D = fx.get_node("TyreAndExhaustRibbons")
 	var fixed_mark: Transform3D = batch.multimesh.get_instance_transform(0)
 	var center: Vector3 = world.to_global(fixed_mark.origin)
@@ -155,7 +203,7 @@ func _geometry_and_lifetime() -> void:
 		fx.landed(10.0, true, world.global_basis)
 		fx.boost_release(2)
 	_check(fx.visual_state().events <= FX.EVENT_CAPACITY, "repeated events use a fixed pool")
-	_check(fx.get_child_count() == 3, "repeated events allocate no additional scene nodes")
+	_check(fx.get_child_count() == 4, "repeated events allocate no additional scene nodes")
 	kart.set_motion(0, 0, false, false)
 	for _i in range(60):
 		fx.advance(1.0 / 60.0, true, false, false, false)
@@ -267,7 +315,7 @@ func _variant_rebuild() -> void:
 			"variant replacement clears trails and frozen events from the released geometry"
 		)
 		_check(
-			fx.get_child_count() == 3 and fx.get_node("TyreAndExhaustRibbons") == batch,
+			fx.get_child_count() == 4 and fx.get_node("TyreAndExhaustRibbons") == batch,
 			"rebind preserves the three existing bounded rendering batches"
 		)
 		kart.set_motion(18.0, 0.7, true, true)
@@ -299,7 +347,7 @@ func _variant_rebuild() -> void:
 					fresh_origins and emitted.distance_to(kart.flames[index].global_position) < 0.001
 				)
 			_check(
-				fresh_origins and fx.get_child_count() == 3,
+				fresh_origins and fx.get_child_count() == 4,
 				"direct boost stores both real new exhaust origins in the existing bounded pool"
 			)
 	world.queue_free()
@@ -541,7 +589,7 @@ func _production_rebuild_lifetime(race, feedback: Node3D) -> void:
 		(
 			feedback.visual_state().trail_segments > 0
 			and feedback.get_instance_id() == original_feedback_id
-			and feedback.get_child_count() == 3
+			and feedback.get_child_count() == 4
 		),
 		"rebuilt kart resumes real trails using the same fixed effect pool"
 	)

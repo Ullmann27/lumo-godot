@@ -16,7 +16,7 @@ import subprocess
 import sys
 import tempfile
 
-CANDIDATE_GIT_BLOB = "2d371de58b56eda589d9f3bce5dde7d8d11c505f"
+CANDIDATE_GIT_BLOB = "a8644be8d9edc4b2d38aab25dbebf42874d3cbca"
 BASELINE_GIT_BLOB = "f63a2ebf9094925af36b9ee544ce198efa7fed64"
 EXPECTED_ENGINE_VERSION = "4.6.3.stable.official.7d41c59c4"
 HELPER_NAME = "_check_imported_material_binding"
@@ -37,7 +37,7 @@ CASES = {
     "wrong_roughness": (HELPER_NAME, 'assert(is_equal_approx(float(finish.get_shader_parameter("factory_roughness"))'),
     "wrong_metallic": (HELPER_NAME, 'assert(is_equal_approx(float(finish.get_shader_parameter("factory_metallic"))'),
     "wrong_specular": (HELPER_NAME, 'assert(is_equal_approx(float(finish.get_shader_parameter("factory_specular"))'),
-    "rich_source_normal": (HELPER_NAME, 'assert(not bool(source.get(feature)),'),
+    "rich_source_normal": (HELPER_NAME, 'assert(MESHY_FINISH._supports_finish(source),'),
     "missing_meshy_meta": (HELPER_NAME, 'assert(bool(mesh.get_meta("meshy_visual_only", false)),'),
     "authored_shader": (
         HELPER_NAME,

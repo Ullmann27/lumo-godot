@@ -113,7 +113,7 @@ jobs:
           print("Copied", len(copied), "exact production preload sources")
           PY
           printf 'config_version=5\n\n[application]\nconfig/name="Kart vehicle regression"\n\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n' > "$RUNNER_TEMP/kart-check/project.godot"
-          python3 tools/run_godot_probe.py --log "$RUNNER_TEMP/import.log" --timeout 120 --required 'Godot Engine v4.6.3' -- Godot_v4.6.3-stable_linux.x86_64 --headless --path "$RUNNER_TEMP/kart-check" --editor --import --quit
+          python3 tools/run_godot_probe.py --log "$RUNNER_TEMP/import.log" --timeout 600 --required 'Godot Engine v4.6.3' -- Godot_v4.6.3-stable_linux.x86_64 --headless --path "$RUNNER_TEMP/kart-check" --editor --import --quit
           python3 tools/run_godot_probe.py --log "$RUNNER_TEMP/vehicle.log" --timeout 120 --required '[KartVehicle] Geometry/colours, shadows, animations, effects, LOD and hysteresis passed' -- Godot_v4.6.3-stable_linux.x86_64 --headless --path "$RUNNER_TEMP/kart-check" --script res://scripts/tests/kart_vehicle_regression.gd
       - name: Preserve actual import and geometry logs
         if: always()

@@ -109,6 +109,12 @@ func _draw() -> void:
 	if compact:
 		bar_height = clampf(row_dp * 0.52, 4.0, 12.0) * scale
 		font_size = roundi(clampf(row_dp * 1.05, 10.0, 16.0) * scale)
+		# Das längste Wort („Lenkung“) muss ganz in die Spalte passen, mindestens 10 dp groß.
+		var dot_space: float = maxf(2.0 * scale, row * 0.26) * 2.0 + 5.0 * scale
+		for word_key in keys:
+			while (font_size > roundi(10.0 * scale) and UI.HEADING.get_string_size(str(SHORT_NAMES[word_key]),
+					HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > label_width - dot_space):
+				font_size -= 1
 	for index in range(rows):
 		var key: String = keys[index]
 		var top: float = float(index) * row

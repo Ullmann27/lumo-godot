@@ -38,14 +38,14 @@ const DUCK_LEVEL: float = 0.32
 const PAUSE_LEVEL: float = 0.5
 const STINGER_DIP: float = 0.55
 const LEARNING: Dictionary = {"music": "learning", "music_db": -4.0}
-const HUB: Dictionary = {"music": "hub", "ambience": "playroom", "ambience_db": -4.0}
-const THEME: Dictionary = {"music": "lumo_theme"}
+const HUB: Dictionary = {"ambience": "playroom", "ambience_db": -4.0}
+const SILENT_MENU: Dictionary = {"music": ""}
 ## Route -> Stück, Atmosphäre, synchrone Schichten, Abend-Variante.
 const ROUTES: Dictionary = {
-	"boot": THEME,
-	"intro": THEME,
-	"home": THEME,
-	"parent": {"music": "lumo_theme", "music_db": -6.0},
+	"boot": SILENT_MENU,
+	"intro": SILENT_MENU,
+	"home": SILENT_MENU,
+	"parent": SILENT_MENU,
 	"games": HUB,
 	"jump": HUB,
 	"stars": HUB,
@@ -61,6 +61,9 @@ const ROUTES: Dictionary = {
 	"world": {"music": "treasure", "ambience": "village_day", "layers": ["discovery"]},
 	"rhythm": {"music": "", "ambience": "stage", "ambience_db": 2.0},
 	"puzzle": {"music": "puzzle", "ambience": "playroom", "ambience_db": -3.0},
+	"escape": {"music": "puzzle", "ambience": "playroom", "ambience_db": -4.0, "music_db": -2.0},
+	"escape_lab": {"music": "puzzle", "ambience": "playroom", "ambience_db": -4.0, "music_db": -2.0},
+	"escape_tower": {"music": "puzzle", "ambience": "playroom", "ambience_db": -5.0, "music_db": -2.0},
 	"build": {"music": "build"},
 	"settlement": {
 		"music": "settlement_day", "ambience": "village_day",
@@ -70,7 +73,7 @@ const ROUTES: Dictionary = {
 	"tutor": LEARNING,
 	"holo": LEARNING,
 	"learn": LEARNING,
-	"reading_hub": LEARNING,
+	"reading_hub": SILENT_MENU,
 	"alphabet": LEARNING,
 	"word_picture_match": LEARNING,
 	"sound_letter_match": LEARNING,

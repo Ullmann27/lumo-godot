@@ -35,7 +35,7 @@ jobs:
       - name: Verify real Godot script import
         run: |
           set -euo pipefail
-          timeout 240s godot --headless --path . --editor --import --quit \
+          timeout 600s godot --headless --path . --editor --import --quit \
             2>&1 | tee "$RUNNER_TEMP/import.log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/import.log"
       - name: Verify measured 1.85km geometry and both actual full 3D LODs

@@ -22,8 +22,8 @@ const AFTER: float = 1.1
 const CLOUD_HEIGHT: float = 10.5
 const RANGE_AHEAD: float = 48.0
 const RANGE_BEHIND: float = 22.0
-const SLOW: float = 0.68
-const SLOW_SECONDS: float = 1.15
+const SLOW: float = 0.2
+const SLOW_SECONDS: float = 1.8
 const YELLOW := Color(1.0, 0.86, 0.25)
 const CORE := Color(1.0, 0.97, 0.62)
 
@@ -279,8 +279,7 @@ func _draw(entry: Dictionary, rig: Node3D, _delta: float) -> void:
 	var arc_mesh: ImmediateMesh = (rig.get_node("Arcs") as MeshInstance3D).mesh
 	var own_top: Vector3 = host.kart_top(owner)
 	var target_top: Vector3 = host.kart_top(target)
-	var sky_side := (host.track_basis(host.progress(target)) as Basis).x
-	var cloud_at: Vector3 = target_top + Vector3.UP * CLOUD_HEIGHT + sky_side * 2.3
+	var cloud_at: Vector3 = target_top + Vector3.UP * CLOUD_HEIGHT
 	var eye: Vector3 = host.eye()
 	var identity := Transform3D.IDENTITY
 	# 1) Laden + 2) Weg: der Stern.

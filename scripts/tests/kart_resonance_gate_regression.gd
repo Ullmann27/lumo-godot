@@ -89,7 +89,8 @@ func _run() -> void:
 	game._track_events()
 	assert(game.item == "pulse", "Precise fast drift gets the measured high-tier pulse.")
 	assert(game.item_box_collected.has(0), "First gate consumed for this lap.")
-	assert(game.item_boxes[0].visible, "The geometry remains until visibility sync.")
+	# Since 0eb7ebda the ring disappears in the same frame as the pickup.
+	assert(not game.item_boxes[0].visible, "The collected ring disappears with the pickup.")
 	game._sync_item_box_visibility()
 	assert(not game.item_boxes[0].visible, "Pickup visually disappears after earning the item.")
 	game._use_item()

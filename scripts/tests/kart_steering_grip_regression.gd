@@ -10,8 +10,24 @@ var measurements: int = 0
 var worst_error: float = 0.0
 
 
-class AuthoredKart:
+# The original glove/anchor measurements exercise the cloth fallback rig.
+# Imported drivers have a skeleton instead and use the production seat tests.
+class FallbackDriverKart:
 	extends LumoRaceKart
+
+	func _build_production_driver() -> bool:
+		return false
+
+
+class LegacyWheelKart:
+	extends FallbackDriverKart
+
+	func _build_production_vehicle() -> bool:
+		return false
+
+
+class AuthoredKart:
+	extends FallbackDriverKart
 
 	func _make_far_mesh() -> void:
 		pass
@@ -99,7 +115,7 @@ func _run() -> void:
 			_exercise(kind, "comet", reduced)
 	# Reconfiguration retains no stale arm references and the batched live rig
 	# solves its contact again on the first frame after a LOD return/rebuild.
-	var kart: LumoRaceKart = VEHICLE.new()
+	var kart: LumoRaceKart = LegacyWheelKart.new()
 	root.add_child(kart)
 	kart.set_process(false)
 	for kind in ["fox", "rabbit", "fox"]:
@@ -128,6 +144,21 @@ func _run() -> void:
 				)
 			)
 	kart.free()
+	var current := FallbackDriverKart.new()
+	root.add_child(current)
+	current.set_process(false)
+	for kind in ["fox", "rabbit", "fox"]:
+		current.configure(kind, Color("76d9ff"), "comet")
+		var anchors := current.driver.find_children("SteeringGripAnchor", "Node3D", true, false)
+		assert(anchors.size() == 2 and is_instance_valid(current.production_vehicle))
+		for frame in range(2):
+			for i in range(2):
+				var contact: Vector3 = current.steering_wheel.to_global(current.production_vehicle.wheel_rest_grips[i])
+				assert(anchors[i].global_position.distance_to(contact) <= CONTACT_TOLERANCE,
+					"Parked and moving hands meet the authored production rim")
+			current.set_motion(18.0, 1.0, true, true)
+			current._process(1.0 / 60.0)
+	current.free()
 	print(
 		(
 			"[KartSteeringGrip] measurements=%d max_error_mm=%.4f failures=%d"

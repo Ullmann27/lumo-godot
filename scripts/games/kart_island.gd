@@ -3,6 +3,7 @@ extends Node3D
 ## Free steering arcade racing, original Lumo worlds, five complete modes and host-safe saves.
 ## Product rule (Heinz, 2026-10-04): no learning questions, learning cups or answer timers in Kart.
 
+const SUMMIT_COURSE = preload("res://scripts/games/sternwarte/stern_course.gd")
 const UI = preload("res://scripts/games/kart_ui_theme.gd")
 const KART_AUDIO = preload("res://scripts/games/kart_audio.gd")
 const CATALOG = preload("res://scripts/games/kart_catalog.gd")
@@ -47,6 +48,7 @@ const SPEED_FX = preload("res://scripts/games/kart_speed_fx.gd")
 const DRIVE_FEEDBACK = preload("res://scripts/games/kart_drive_feedback.gd")
 ## Fahrgefühl-Effekte (Funken, Spuren, Rauch, Motor, Federung): scripts/games/kart_fx/.
 const DRIVE_FX = preload("res://scripts/games/kart_fx/kart_drive_fx.gd")
+const SPECTACLE = preload("res://scripts/games/kart_fx/kart_fx_spectacle.gd")
 const RESONANCE = preload("res://scripts/games/kart_resonance_system.gd")
 const STUNT = preload("res://scripts/games/kart_sonnenhafen_stunt_sequence.gd")
 const MYSTERY_PRISM = preload("res://scripts/games/kart_mystery_prism.gd")
@@ -113,6 +115,11 @@ const PREFERENCES: String = "user://kart_preferences.cfg"
 const BOOST_ACCELERATION_MULTIPLIER: float = POWERTRAIN.BOOST_ACCELERATION
 const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
 const PART_CATALOG = preload("res://scripts/games/kart_part_catalog.gd")
+const PRODUCTION_PREFETCH = preload("res://scripts/games/kart_production_prefetch.gd")
+## Grounded karts ride this far above the sampled road (gameplay height used by
+## placement, landing and tests). The visible kart is lowered by the same amount
+## so production tyres touch the asphalt instead of floating 3.5 cm above it.
+const GROUND_CLEARANCE: float = 0.035
 const RESULT_KIT = preload("res://scripts/games/kart_result_kit.gd")
 const RESULT_BADGE = preload("res://scripts/games/kart_result_badge.gd")
 const RESULT_WIDGETS = preload("res://scripts/games/kart_result_widgets.gd")
@@ -158,6 +165,10 @@ var distance: float = 0.0
 var lane: float = 0.0
 var lateral_velocity: float = 0.0
 var steering: float = 0.0
+## Tatsächlich gefahrener Lenkwert: bei Daumen, Tasten und Gamepad geformt und
+## geglättet (kart_child_assist.gd), bei gesetzten Werten (Tests, Geist) gleich steering.
+var steer_out: float = 0.0
+var steer_shaped: bool = false
 var brake: float = 0.0
 var speed: float = 0.0
 var countdown: float = 3.5
@@ -284,6 +295,7 @@ var camera: Camera3D
 var speed_fx: Node3D
 var drive_feedback: Node3D
 var drive_fx: Node3D
+var spectacle: Node3D
 var opponents: Array[LumoRaceKart] = []
 var opponent_distances: Array[float] = [-4, -7, -10, -13, -16]
 var opponent_lanes: Array[float] = [-3.2, -1.65, -0.1, 1.45, 3.0]
@@ -407,6 +419,7 @@ var friend_duel = FRIEND_DUEL.new()
 var track_pass
 var _track_pass_owner := ""
 var ghost: LumoRaceKart
+var ghost_road_hint: float = -1.0
 var ghost_valid: bool = true
 var best_record: bool = false
 var setup_snapshot: Dictionary = {}
@@ -529,6 +542,7 @@ func _build_world() -> void:
 	player = null
 	camera = null
 	drive_fx = null
+	spectacle = null
 	drive_feedback = null
 	speed_fx = null
 	shield_visual = null
@@ -569,6 +583,7 @@ func _build_world() -> void:
 	track_triggers.clear()
 	trigger_cooldowns.clear()
 	ghost = null
+	ghost_road_hint = -1.0
 	windwerk_trials = null
 	roadside_lasso = null
 	world = null
@@ -577,6 +592,11 @@ func _build_world() -> void:
 	battle = null
 	crystal_mesh = _gem_mesh()
 	star_mesh = SHAPES.star()
+	if mode not in ["time_trial", "training"]:
+		# The five rival karts read their production scenes on a loader thread
+		# while the course below is being built; the opponent loop then gets
+		# finished resources instead of loading them on the main thread.
+		PRODUCTION_PREFETCH.prefetch(_rival_karts())
 	if mode == "arena":
 		arena = ARENA.new()
 		race_root.add_child(arena)
@@ -647,6 +667,7 @@ func _build_world() -> void:
 	var driver: Dictionary = CATALOG.entry(CATALOG.DRIVERS, selected_driver)
 	player.set_look(_ensure_workshop().look(selected_kart))
 	player.configure(selected_driver, driver.color, selected_kart)
+	player.set_road_contact_drop(GROUND_CLEARANCE)
 	player.set_animated_lumo_enabled(true)
 	player.reduced_motion = reduced_motion
 	player.set_graphics_quality(graphics_profile)
@@ -659,6 +680,10 @@ func _build_world() -> void:
 	drive_fx = DRIVE_FX.new()
 	race_root.add_child(drive_fx)
 	drive_fx.bind_race(self)
+	# Hook kart_fx: große, bunte Effektschicht (Sternenschweif, Driftglut, Ringe, Konfetti).
+	spectacle = SPECTACLE.new()
+	race_root.add_child(spectacle)
+	spectacle.bind_race(self)
 	shield_visual = SHIELD_DOME.new()
 	shield_visual.reduced_motion = reduced_motion
 	player.add_child(shield_visual)
@@ -707,8 +732,10 @@ func _build_world() -> void:
 			reference_rivals = false
 	var rival_count: int = 0 if mode in ["time_trial", "training"] else 5
 	var rival_karts: Array[String] = _rival_karts()
+	PRODUCTION_PREFETCH.finish()
 	for i in range(rival_count):
 		var opponent: LumoRaceKart = VEHICLE.new()
+		opponent.set_road_contact_drop(GROUND_CLEARANCE)
 		opponent.set_meta("roadside_speed_factor", 1.0)
 		opponent.set_meta("reference_rival", reference_rivals)
 		# Without the authored roster a fox can race as a rival: then it is
@@ -761,7 +788,9 @@ func _build_world() -> void:
 			battle.start(self)
 	else:
 		player.transform = world.reset_transform(distance, lane)
-		player.position.y += 0.035
+		# Reference courses already include the race clearance in reset_transform().
+		if not WORLD.REFERENCES.has(track_id):
+			player.position.y += GROUND_CLEARANCE
 		player_heading = _heading(distance)
 		previous_road_distance = fposmod(distance, track_length)
 		for i in range(opponents.size()):
@@ -773,6 +802,7 @@ func _build_world() -> void:
 			ghost = friend_duel.build_ghost(self)
 			if ghost == null and not records.replay.is_empty():
 				ghost = VEHICLE.new()
+				ghost.set_road_contact_drop(GROUND_CLEARANCE)
 				# Lumo's ghost is the real Lumo as well, not the stand-in figure.
 				ghost.set_animated_lumo_enabled(selected_driver == "fox")
 				ghost.configure(selected_driver, Color("d3faff"), selected_kart)
@@ -1149,6 +1179,8 @@ func _begin_race() -> void:
 	boost_time = 0
 	boosts = 1
 	steering = 0
+	steer_out = 0.0
+	steer_shaped = false
 	brake = 0
 	control_brake = 0
 	brake_visual_amount = 0.0
@@ -1442,6 +1474,8 @@ func _build_ui() -> void:
 	joystick.size_flags_vertical = Control.SIZE_SHRINK_END
 	# The stick only steers; braking has its own pedal on the right.
 	joystick.axis_changed.connect(func(value: Vector2): steering = value.x)
+	# Längerer Daumenweg bis zum Vollausschlag: feine Korrekturen statt Zucken.
+	joystick.travel_ratio = 0.40
 	controls_row.add_child(joystick)
 	controls_gap = Control.new()
 	controls_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -2230,11 +2264,25 @@ func _race_physics_step(delta: float) -> void:
 			axis -= 1
 		if Input.is_physical_key_pressed(KEY_D):
 			axis += 1
-		if absf(axis) < 0.01:
+		var felt: bool = absf(axis) >= 0.01
+		if not felt:
 			axis = steering
-			if joystick.touch_id >= 0:
-				axis = CHILD_ASSIST.touch_axis(axis, speed, difficulty)
+			felt = joystick.is_held()
 		axis = clampf(axis, -1, 1)
+		if felt or (steer_shaped and is_zero_approx(axis) and absf(steer_out) > 0.001):
+			# Daumen, Tasten, Gamepad auf Gemütlich und Flott: weiche Kennlinie und kurze
+			# Lenkträgheit. Nach dem Loslassen läuft der Lenkwert zügig zur Mitte zurück,
+			# statt zu springen. Profi: Beide Funktionen geben die Eingabe unverändert und
+			# im selben Bild weiter.
+			steer_out = CHILD_ASSIST.follow(
+				steer_out, CHILD_ASSIST.touch_axis(axis, speed, difficulty) if felt else 0.0,
+				speed, difficulty, delta
+			)
+			steer_shaped = true
+			axis = steer_out
+		else:
+			steer_out = axis
+			steer_shaped = false
 		var braking: float = maxf(brake, control_brake)
 		if Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN):
 			braking = 1.0
@@ -2309,6 +2357,7 @@ func _race_physics_step(delta: float) -> void:
 	if is_instance_valid(world) and mode != "arena":
 		PASSAGE_ART.update_visuals(world, elapsed)
 	_update_vehicles(delta)
+	_settle_drawn_contact()
 	_update_camera(delta)
 	_update_hud()
 	_update_start_lights(delta)
@@ -2390,6 +2439,8 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 	var boost_active: bool = boost_time > 0 and precision_kicker.is_empty()
 	if boost_active:
 		target *= POWERTRAIN.boost_scale(kart_factors)
+	if not airborne:
+		target = SUMMIT_COURSE.lookout_speed(track_id, previous_road_distance, lane, target)
 	# Explicit gas prevents accidental reverse; passive Auto-Gas must not block it.
 	if braking > 0.5 and not airborne and not manual_gas:
 		if speed <= 0.9:
@@ -3277,6 +3328,8 @@ func _collide_with_rail(road: Dictionary) -> void:
 	# Hook kart_fx: Funken, Schleifspur, Kratzgeräusch und Stoß am echten Berührungspunkt.
 	if is_instance_valid(drive_fx):
 		drive_fx.rail_contact(player, race_root.global_basis * (road_basis.x * side), into_wall, speed)
+	if is_instance_valid(spectacle):
+		spectacle.rail_contact(player, race_root.global_basis * (road_basis.x * side), into_wall, speed)
 	# Slide along the curb instead of bouncing off it and spinning out.
 	physical_velocity -= road_basis.x * side * into_wall * 1.08
 	# Entdecken: the rail guides like a soft cushion and costs only half the speed.
@@ -3661,6 +3714,7 @@ func _drive_opponents(delta: float) -> void:
 		)
 		if is_finite(float(reference_plan.speed)):
 			target_speed = float(reference_plan.speed)
+		target_speed = SUMMIT_COURSE.lookout_speed(track_id, float(sampled.distance), float(sampled.lateral), target_speed)
 		target_speed = minf(target_speed, traffic_limit)
 		rival.set_meta(&"racecraft_planned_speed", target_speed)
 		opponent_stuns[i] = maxf(0, opponent_stuns[i] - delta)
@@ -3845,7 +3899,11 @@ func _reset_kart() -> void:
 	else:
 		var checkpoint_floor: float = float(checkpoint_index) * track_length / 8.0
 		var checkpoint_ceiling: float = (checkpoint_index + 1) * track_length / 8.0 - 1.0
-		var candidate: float = maxf(checkpoint_floor, distance - 6.0)
+		var retreat := 6.0
+		if fell_from_edge and track_id == SUMMIT_COURSE.ID and world.open_edge_side(previous_road_distance) != 0:
+			# Return the child to a clear approach on the protected outside lane.
+			retreat = 54.0
+		var candidate: float = maxf(checkpoint_floor, distance - retreat)
 		distance = world.safe_respawn_distance(candidate, checkpoint_floor, checkpoint_ceiling)
 		lane = 0
 		player.transform = world.reset_transform(distance)
@@ -3877,6 +3935,31 @@ func _reset_kart() -> void:
 			passage_falls += 1
 		message.text = "Die Lumo-Wolke bringt dich zurück. Ausrichten und langsam hinüber!"
 		_sound_effect("whoosh")
+
+
+## Drawn tyre contact of the race karts against the drawn deck (see
+## LumoRaceKart.settle_on_deck). Karts in the air, in a loop or past an edge
+## and distant rivals keep the plain GROUND_CLEARANCE drop or their last one.
+func _settle_drawn_contact() -> void:
+	if mode == "arena" or not is_instance_valid(world) or track_length <= 0.0:
+		return
+	if airborne or open_edge_fall or loop_state.active or not spatial_flight.is_empty():
+		player.set_road_contact_drop(GROUND_CLEARANCE)
+	else:
+		player.settle_on_deck(world, previous_road_distance, GROUND_CLEARANCE)
+	for i in range(mini(opponents.size(), opponent_distances.size())):
+		var kart: LumoRaceKart = opponents[i]
+		if kart.far_detail:
+			continue
+		var flight: Variant = kart.get_meta(RIVAL_FLIGHT.STATE_KEY) if kart.has_meta(RIVAL_FLIGHT.STATE_KEY) else null
+		if flight != null and bool(flight.active):
+			kart.set_road_contact_drop(GROUND_CLEARANCE)
+		else:
+			kart.settle_on_deck(world, opponent_distances[i], GROUND_CLEARANCE)
+	if is_instance_valid(ghost) and ghost.visible and not ghost.far_detail:
+		var road: Dictionary = world.sample_road(ghost.position, ghost_road_hint)
+		ghost_road_hint = float(road.distance)
+		ghost.settle_on_deck(world, ghost_road_hint, GROUND_CLEARANCE)
 
 
 func _update_ghost() -> void:
@@ -4186,7 +4269,10 @@ func _update_vehicles(_delta: float) -> void:
 	if not is_instance_valid(player):
 		return
 	var enabled: bool = racing and not paused and not finished
-	player.set_motion(speed if enabled else 0, steering, boost_time > 0 and enabled, drifting and enabled)
+	# Direct samples between physics ticks (e.g. on resuming or rebuilding
+	# a kart) still have a real stick position before the filter first runs.
+	var wheel_steer := steer_out if steer_shaped or not is_zero_approx(steer_out) else steering
+	player.set_motion(speed if enabled else 0, wheel_steer if enabled else steering, boost_time > 0 and enabled, drifting and enabled)
 	var spark_tier := 0
 	if drifting and enabled:
 		if drift_charge >= DRIFT_TIERS[1]:
@@ -4203,6 +4289,8 @@ func _update_vehicles(_delta: float) -> void:
 	# Hook kart_fx: ein Takt Fahrgefühl-Effekte aus dem echten Fahrzustand.
 	if is_instance_valid(drive_fx):
 		drive_fx.advance(_delta)
+	if is_instance_valid(spectacle):
+		spectacle.advance(_delta)
 	if not enabled:
 		for kart in opponents:
 			kart.set_motion(0, 0, false, false)
@@ -4284,7 +4372,8 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 		reference_extra = clampf(absf(speed) / maxf(1.0, REFERENCE_RULES.reference_speed(kart_factors)) - 1.0, 0.0, 4.0)
 		chase_distance += reference_extra * 0.8
 	var air_lift: float = 0.28 if airborne and not reduced_motion else 0.0
-	var lateral_lead: float = 0.0 if reduced_motion else clampf(steering, -1.0, 1.0) * 0.24
+	var steer_view: float = steer_out if racing and not paused and not finished else steering
+	var lateral_lead: float = 0.0 if reduced_motion else clampf(steer_view, -1.0, 1.0) * 0.24
 	lateral_lead *= 1.0 - upright * 0.45
 	var desired: Vector3 = (
 		player.position
@@ -4300,6 +4389,16 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 	if reference_extra > 0.0:
 		target += ahead * reference_extra * 5.0
 		desired.y += reference_extra * 0.65
+	# Abschuss: Das eigene Kart wirbelt hoch. Die Kamera weicht zurück und schaut mit,
+	# damit es im Bild bleibt (nur Darstellung; bei ruhiger Bewegung gibt es keinen Wirbel).
+	var knock_lift: float = rocket_flight.tumble_lift(-1) if is_instance_valid(rocket_flight) else 0.0
+	if knock_lift > 0.05:
+		desired -= ahead * knock_lift * 1.05
+		desired.y += knock_lift * 0.22
+		target = target.lerp(
+			player.position + ahead * 1.2 + Vector3.UP * (VISUAL_GRADE.CAMERA_TARGET_HEIGHT + knock_lift * 0.62),
+			clampf(knock_lift / 1.0, 0.0, 1.0)
+		)
 	if mode != "arena" and not airborne and is_instance_valid(world):
 		var road_ahead: Vector3 = world.forward(previous_road_distance)
 		var slope := clampf(road_ahead.y * ahead.dot(road_ahead), -0.35, 0.35)
@@ -4316,7 +4415,7 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 	camera.look_at(target)
 	if not reduced_motion:
 		var roll: float = (
-			-clampf(steering, -1.0, 1.0)
+			-clampf(steer_view, -1.0, 1.0)
 			* VISUAL_GRADE.CAMERA_ROLL_MAX
 			* (0.35 + speed_ratio * 0.65)
 		)
@@ -4776,6 +4875,8 @@ func _pause() -> void:
 	if is_instance_valid(kart_audio):
 		kart_audio.set_paused(true)
 	steering = 0
+	steer_out = 0.0
+	steer_shaped = false
 	lateral_velocity = 0
 	brake = 0
 	drifting = false
@@ -5001,6 +5102,8 @@ func _finish(cinematic: bool = true) -> void:
 	# Hook kart_fx: im Ziel keine Spuren/Funken mehr aus dem Rennen.
 	if is_instance_valid(drive_fx):
 		drive_fx.reset()
+	if is_instance_valid(spectacle):
+		spectacle.reset()
 	completed_race = true
 	racing = false
 	_update_audio()
@@ -5196,7 +5299,10 @@ func _show_result() -> void:
 		# Die zwei nächsten Schritte groß (Auftrag 18.11.): gleich noch einmal oder eine
 		# andere Strecke wählen. Spielewelt und Lernen bleiben klein darunter.
 		primary = RESULT_WIDGETS.Action.new().setup("Noch einmal", _restart_setup, "primary", "replay")
-		secondary = RESULT_WIDGETS.Action.new().setup("Zur Streckenwahl", _leave_to_track_choice, "secondary", "next")
+		# Der Wechsel räumt die Rennwelt ab; erst nach der Eingabeverarbeitung.
+		secondary = RESULT_WIDGETS.Action.new().setup(
+			"Zur Streckenwahl", _leave_to_track_choice.call_deferred, "secondary", "next"
+		)
 	primary.name = "ResultPrimary"
 	secondary.name = "ResultSecondary"
 	var main_row := BoxContainer.new()
@@ -6375,6 +6481,8 @@ func _on_fx_sound(_event_id: String, fallback: String) -> void:
 
 
 func _fx(event_id: String, at: Vector3, strength: float = 1.0) -> void:
+	if is_instance_valid(spectacle):
+		spectacle.item_event(event_id, at, strength)
 	if is_instance_valid(fx):
 		if event_id == "rocket_hit" and is_instance_valid(world):
 			var road: Dictionary = world.sample_road(at)
@@ -6417,7 +6525,7 @@ func _gem_pickup_radius() -> float:
 func _gameplay_speed_factor() -> float:
 	var factor: float = 1.0
 	if player_spin_time > 0.0:
-		factor *= 0.3
+		factor *= RACE_RULES.knock_factor(1.0 - player_spin_time / maxf(0.1, player_spin_total))
 	if aurora_time > 0.0:
 		factor *= 1.22
 	elif magnet_time > 0.0:
@@ -6432,7 +6540,9 @@ func _gameplay_speed_factor() -> float:
 func _rival_gameplay_factor(index: int) -> float:
 	var factor: float = 1.0
 	if index < opponent_spin_times.size() and opponent_spin_times[index] > 0.0:
-		factor *= 0.25
+		factor *= RACE_RULES.knock_factor(
+			1.0 - opponent_spin_times[index] / maxf(0.1, opponent_spin_totals[index])
+		)
 	if index < opponent_aurora_times.size() and opponent_aurora_times[index] > 0.0:
 		factor *= 1.2
 	if mode in ["race", "cup"] and index < opponent_distances.size():
@@ -6657,7 +6767,7 @@ func _spin_player(seconds: float, rocket: bool = false) -> void:
 	player.set_meta("rocket_roll", rocket)
 	player_spin_time = seconds
 	player_spin_total = maxf(0.1, seconds)
-	speed *= 0.6
+	speed *= RACE_RULES.KNOCK_SPEED_KEEP
 	hit_timer = maxf(hit_timer, 0.3)
 	_stat("player_hits_taken")
 
@@ -6717,22 +6827,32 @@ func _apply_item_event(event: Dictionary) -> void:
 		rocket_flight.on_item_event(event, true)
 	var grace: float = float(_lock_rules().grace)
 	if target == -1:
-		_spin_player(minf(float(event.spin), 1.0) if rocket else float(event.spin), rocket)
-		player_grace_time = grace
-		# Das Kind selbst: milder Hüpfer, die Kamera bleibt ruhig (halbe Effektstärke).
+		_spin_player(
+			RACE_RULES.child_rocket_seconds(difficulty, float(event.spin)) if rocket else float(event.spin),
+			rocket
+		)
+		# Die Schonzeit zählt erst ab dem Ende des Abschusses.
+		player_grace_time = grace + player_spin_total
+		# Das Kind selbst wirbelt ebenfalls hoch; die Kamera bleibt ruhig am Boden.
 		var hit_at: Vector3 = player.global_position + Vector3.UP * 0.8
-		_fx("rocket_hit" if rocket else "hit_spin", hit_at, 0.45 if rocket else 1.0)
+		_fx("rocket_hit" if rocket else "hit_spin", hit_at, 0.7 if rocket else 1.0)
 		if is_instance_valid(rocket_flight) and rocket:
 			rocket_flight.start_tumble(-1, player_spin_total, true)
-		message.text = "Huch, gedreht! Gleich geht's weiter."
+		if not rocket:
+			message.text = "Huch, gedreht! Gleich geht's weiter."
+		elif reduced_motion:
+			# Ruhige Bewegung: Das Kart bleibt am Boden und dreht sich nicht.
+			message.text = "Getroffen! Gleich geht's weiter."
+		else:
+			message.text = "Getroffen! Du wirbelst durch die Luft – gleich geht's weiter."
 		if source >= 0 and source < opponents.size():
 			opponents[source].cheer_in_race(1.2)
 	elif target >= 0 and target < opponents.size():
-		_spin_rival(target, minf(float(event.spin), 1.1) if rocket else float(event.spin), rocket)
+		_spin_rival(target, float(event.spin), rocket)
 		if is_instance_valid(rocket_flight):
 			rocket_flight.start_tumble(target, opponent_spin_totals[target], rocket)
 		if target < opponent_grace_times.size():
-			opponent_grace_times[target] = grace
+			opponent_grace_times[target] = grace + opponent_spin_totals[target]
 		_fx("rocket_hit" if rocket else "hit_spin", opponents[target].global_position + Vector3.UP * 0.8, 0.6 if source != -1 else 1.0)
 		if source == -1:
 			_stat("player_hits_scored")
@@ -6844,9 +6964,7 @@ func _apply_spin_visuals() -> void:
 	var spun: Basis = base
 	if player_spin_time > 0.0 and not player.get_meta("rocket_roll", false):
 		var t: float = 1.0 - player_spin_time / player_spin_total
-		var turns: float = 0.25 if reduced_motion else 2.0
-		var angle: float = TAU * turns * (1.0 - pow(1.0 - t, 2.0))
-		spun = spun.rotated(base.y.normalized(), angle)
+		spun = spun.rotated(base.y.normalized(), RACE_RULES.spin_view_angle(t, reduced_motion))
 	if spun != base:
 		_player_base_basis = base
 		player.basis = spun.orthonormalized()
@@ -6856,10 +6974,9 @@ func _apply_spin_visuals() -> void:
 		if opponent_spin_times[i] <= 0.0 or opponents[i].get_meta("rocket_roll", false):
 			continue
 		var rival_t: float = 1.0 - opponent_spin_times[i] / opponent_spin_totals[i]
-		var rival_turns: float = 0.25 if reduced_motion else 2.0
 		var rival_basis: Basis = opponents[i].basis
 		opponents[i].basis = rival_basis.rotated(
-			rival_basis.y.normalized(), TAU * rival_turns * (1.0 - pow(1.0 - rival_t, 2.0))
+			rival_basis.y.normalized(), RACE_RULES.spin_view_angle(rival_t, reduced_motion)
 		).orthonormalized()
 
 

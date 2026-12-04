@@ -275,7 +275,8 @@ func _draw_dots() -> void:
 	if count == 0:
 		return
 	var r := _dots.size.y * 0.32
-	var step := r * 3.2
+	# 20 Strecken passen nicht mit vollem Abstand in das schmale Hochformat-Feld.
+	var step := minf(r * 3.2, (_dots.size.x - 2.0 * r) / maxf(count - 1, 1))
 	var x0 := (_dots.size.x - step * (count - 1)) * 0.5
 	var index := 0
 	for id in _track_buttons:

@@ -82,6 +82,7 @@ static func validated_options(raw: Dictionary) -> Dictionary:
 			"chess",
 			"quiz",
 			"stars",
+			"escape",
 			"games",
 			"home"
 		]

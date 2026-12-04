@@ -5,6 +5,7 @@ extends RefCounted
 const VULKAN_PASSAGES = preload("res://scripts/games/vulkanexpress/vulkan_passages.gd")
 const WOLKEN_PASSAGES = preload("res://scripts/games/wolkensturm/wolken_passages.gd")
 const FLUT_PASSAGES = preload("res://scripts/games/kristallflut/flut_passages.gd")
+const STERN_PASSAGES = preload("res://scripts/games/sternwarte/stern_passages.gd")
 
 ## Entwurf je Strecke. "bridge": schmales Deck ohne Planke über einer Lücke, davor ebener,
 ## griffiger Vorplatz voller Breite. "swing": bewegtes Hindernis mit Wartelinie.
@@ -362,4 +363,5 @@ const SPECS: Dictionary = {
 	"vulkanexpress_3100": VULKAN_PASSAGES.SPECS,
 	"wolkensturm_3300": WOLKEN_PASSAGES.SPECS,
 	"kristallflut_2800": FLUT_PASSAGES.SPECS,
+	"sternwarte_2700": STERN_PASSAGES.SPECS,
 }

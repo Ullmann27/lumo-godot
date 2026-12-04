@@ -114,7 +114,7 @@ func _tier(track: String, tier: String) -> int:
 	scenery.celebrate_finish()
 	scenery.advance_race(race, step)
 	var events: Dictionary = {}
-	for key in ["eruptions", "lightning", "fountain_bursts", "tide"]:
+	for key in ["eruptions", "lightning", "fountain_bursts", "tide", "meteors"]:
 		if scenery.parts.has(key):
 			events[key] = scenery.parts[key]
 	check(

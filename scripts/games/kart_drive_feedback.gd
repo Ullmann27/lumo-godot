@@ -6,6 +6,14 @@ enum Event { BOOST, LANDING, PICKUP }
 
 const SHAPES = preload("res://scripts/games/kart_world_meshes.gd")
 const TRAIL_CAPACITY := 128
+## Dunkle Bremsspuren: liegen flach auf der Fahrbahn und verblassen langsam.
+const MARK_CAPACITY := 96
+const MARK_LIFETIME := 5.0
+const MARK_COLOR := Color(0.05, 0.05, 0.06)
+const MARK_BRAKE := 0.45
+const MARK_SPEED := 6.0
+const MARK_WIDTH := 0.21
+const MARK_ALPHA := 0.86
 const EVENT_CAPACITY := 6
 const STARS_PER_EVENT := 8
 const CONTACT_START := EVENT_CAPACITY * STARS_PER_EVENT
@@ -35,6 +43,11 @@ var _event_colors := PackedColorArray()
 var _event_power := PackedFloat32Array()
 var _event_bases: Array[Basis] = []
 var _trail_cursor: int = 0
+var _marks: MultiMeshInstance3D
+var _mark_ages := PackedFloat32Array()
+var _mark_previous := PackedVector3Array()
+var _mark_connected := PackedByteArray()
+var _mark_cursor: int = 0
 var _event_cursor: int = 0
 var _boost_seen: bool = false
 var _last_position := Vector3.ZERO
@@ -59,6 +72,10 @@ func _ready() -> void:
 	_event_power.resize(EVENT_CAPACITY)
 	_event_bases.resize(EVENT_CAPACITY)
 	_trails = _batch("TyreAndExhaustRibbons", _ribbon_mesh(), TRAIL_CAPACITY)
+	_mark_ages.resize(MARK_CAPACITY)
+	_mark_previous.resize(2)
+	_mark_connected.resize(2)
+	_marks = _batch("TyreSkidMarks", _ribbon_mesh(), MARK_CAPACITY)
 	var ring := TorusMesh.new()
 	ring.inner_radius = 0.94
 	ring.outer_radius = 1.0
@@ -142,6 +159,7 @@ func advance(
 	var step := maxf(0.0, delta)
 	_clock += step
 	_advance_trails(step)
+	_advance_marks(step)
 	_advance_events(step)
 	var position := _vehicle.global_position
 	var speed: float = absf(_vehicle.motion_speed)
@@ -169,6 +187,11 @@ func advance(
 	for index in range(2):
 		_sample_anchor(index, _tyres, drifting, up, drift_color, 0.11 + tier * 0.045, 0.28)
 		_sample_anchor(index + 2, _exhausts, boosting, up, GOLD, 0.25, 0.38)
+	var marking: bool = not airborne and (
+		drifting or (float(_vehicle.motion_brake) > MARK_BRAKE and speed > MARK_SPEED)
+	)
+	for index in range(2):
+		_sample_mark(index, marking, up)
 	_update_contacts(drifting, tier, drift_color)
 	_update_bounds()
 	_update_visibility()
@@ -258,7 +281,60 @@ func _sample_anchor(
 	_connected[index] = 1
 
 
+func _sample_mark(index: int, emitting: bool, up: Vector3) -> void:
+	if not emitting or index >= _tyres.size():
+		_mark_connected[index] = 0
+		return
+	var point := to_local(_tyres[index].global_position + up * 0.012)
+	if _mark_connected[index] == 1:
+		var direction := point - _mark_previous[index]
+		var length := direction.length()
+		if length < 0.12:
+			return
+		if length < 8.0:
+			var z := direction / length
+			var x := (global_basis.inverse() * up).cross(z).normalized()
+			if x.length_squared() > 0.5:
+				var basis := Basis(x * MARK_WIDTH, z.cross(x).normalized(), z * length)
+				_marks.multimesh.set_instance_transform(
+					_mark_cursor, Transform3D(basis, (point + _mark_previous[index]) * 0.5)
+				)
+				var color := MARK_COLOR
+				color.a = MARK_ALPHA
+				_marks.multimesh.set_instance_color(_mark_cursor, color)
+				_mark_ages[_mark_cursor] = MARK_LIFETIME
+				_mark_cursor = (_mark_cursor + 1) % MARK_CAPACITY
+	_mark_previous[index] = point
+	_mark_connected[index] = 1
+
+
+func _advance_marks(delta: float) -> void:
+	for index in range(MARK_CAPACITY):
+		if _mark_ages[index] <= 0.0:
+			continue
+		_mark_ages[index] -= delta
+		if _mark_ages[index] <= 0.0:
+			_marks.multimesh.set_instance_transform(index, HIDDEN)
+		else:
+			var color := MARK_COLOR
+			color.a = MARK_ALPHA * minf(1.0, _mark_ages[index] / (MARK_LIFETIME * 0.4))
+			_marks.multimesh.set_instance_color(index, color)
+
+
+func _mark_count() -> int:
+	var count := 0
+	for age in _mark_ages:
+		if age > 0.0:
+			count += 1
+	return count
+
+
 func _clear_trails() -> void:
+	_mark_connected.fill(0)
+	_mark_cursor = 0
+	_mark_ages.fill(0.0)
+	for index in range(MARK_CAPACITY):
+		_marks.multimesh.set_instance_transform(index, HIDDEN)
 	_connected.fill(0)
 	_trail_cursor = 0
 	_trail_lives.fill(0.0)
@@ -419,6 +495,7 @@ func _update_visibility() -> void:
 		if life > 0.0:
 			trails += 1
 	_trails.visible = trails > 0
+	_marks.visible = _mark_count() > 0
 	_rings.visible = _event_count(Event.BOOST) + _event_count(Event.LANDING) > 0
 	_stars.visible = _contacts_visible > 0 or _event_count(Event.PICKUP) > 0
 
@@ -428,6 +505,7 @@ func _update_bounds() -> void:
 		return
 	var bounds := AABB(to_local(_vehicle.global_position) - Vector3.ONE * 80.0, Vector3.ONE * 160.0)
 	_trails.multimesh.custom_aabb = bounds
+	_marks.multimesh.custom_aabb = bounds
 	_rings.multimesh.custom_aabb = bounds
 	_stars.multimesh.custom_aabb = bounds
 
@@ -480,6 +558,8 @@ func visual_state() -> Dictionary:
 	return {
 		"trail_segments": trails,
 		"trail_capacity": TRAIL_CAPACITY,
+		"skid_marks": _mark_count(),
+		"skid_mark_capacity": MARK_CAPACITY,
 		"events": _event_count(),
 		"event_capacity": EVENT_CAPACITY,
 		"boost_events": _event_count(Event.BOOST),
