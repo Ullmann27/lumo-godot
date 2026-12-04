@@ -117,6 +117,8 @@ func _run() -> void:
 	await create_timer(2.2).timeout
 	await _frames(60)
 	_check(room.door_root.rotation_degrees.y < -40.0, "door swings open")
+	_check(room._next_scene() == "escape_lab", "open door leads to the lab")
+	_check(ResourceLoader.exists(str(router.SCENES.get(room._next_scene(), ""))), "lab scene behind the door exists")
 	await _shot("08_tuer_offen")
 	# Hinweis-Knopf antwortet, auch wenn alles gelöst ist.
 	room._ask_hint()
