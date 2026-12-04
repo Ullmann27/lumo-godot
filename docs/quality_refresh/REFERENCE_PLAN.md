@@ -118,3 +118,69 @@ godot --headless --path . --script res://scripts/tests/kart_reference_environmen
 ```
 
 Diese Aufrufe erzeugen Daten-/Bautests. Normale Spielstarts und Exportanweisungen stehen im Integrationsbericht. Sie ersetzen nicht die angeforderten vollständigen Fahrvideos.
+
+Der native Touch-Rennweg wird separat mit frischen Testprofilen ausgeführt:
+
+```bash
+godot --headless --path . --editor --import
+for course in apex_lagune tiefenrausch; do
+  XDG_DATA_HOME="$(mktemp -d)" LUMO_CAPTURE_DIR="/tmp/lumo-touch-$course" \
+    python3 tools/run_godot_probe.py --timeout 360 --required '[ReferenceTouchRoute] PASS' \
+    --log "/tmp/lumo-touch-$course.log" -- godot --headless --path . --audio-driver Dummy \
+    --script res://scripts/tests/kart_reference_touch_route_regression.gd -- "--course=$course"
+done
+```
+
+Die Probe startet an der nativen Kart-Landing, nicht am Flutter-App-Start.
+Sie tippt Streckenauswahl, Start, Gas und Ergebnisaktionen an; während der Fahrt
+lenkt der vorhandene Referenz-Testfahrer. Beide Rennen verwenden Seed `20261129`.
+Geprüft werden unter anderem die zwei getrennten Streckenbilder, die Bodenfreiheit
+aller vier sichtbaren Reifen vor dem Countdown, zwei Runden mit 16 Checkpoints und
+die Rückkehr in die Kart-Landing. In Tiefenrausch wird die Position des Karts im
+Kameraausschnitt während beider Loopings erfasst. Der Bericht `prisms` enthält
+die Zahl der chronologisch geprüften Ziehungen aller Fahrer sowie die
+Spielerziehungen und ihre Auflösung im Renn-HUD.
+
+Mit `--use-first-item` zusätzlich hinter `--course=…` tippt der Test mit einem
+zweiten Finger auf das erste fertige Item, hält dabei weiter Gas und erwartet
+eine weitere normale Prisma-Auflösung. Für vergleichbare Runden- und Ladezeiten
+den Aufruf ohne diese Option verwenden.
+Der Lauf ohne Rettung bleibt auch im Zweifinger-Szenario Pflicht: In Apex wurden
+bei diesem Seed beide Items angezeigt, das Kart brauchte aber eine Rettung.
+Tiefenrausch absolvierte dasselbe Szenario ohne Rettung.
+
+Für gerenderte Bilder den `godot`-Aufruf nach `--` mit
+`LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s '-screen 0 1600x900x24'` starten und
+`--headless` durch `--rendering-method gl_compatibility --disable-vsync` ersetzen.
+`load_ms` misst den Start getrennt von `race_step_cpu`. `opening_frame_wall`
+misst nur die ersten 180 aufeinanderfolgenden gerenderten Fahrschritte und ist
+weder GPU-Timing noch ein Android-Benchmark. Headless bleibt dieses Feld leer.
+
+Der Donnerstern-Zieltest läuft mit den vorhandenen Effektprüfungen auf beiden
+Referenzstrecken, ohne ein normales Profil zu öffnen:
+
+```bash
+XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . --audio-driver Dummy \
+  --script res://scripts/tests/kart_item_ext_regression.gd -- \
+  tracks=apex_lagune,tiefenrausch items=thunder_star
+```
+
+Die beiden Vorschaubilder für Bühne und Karten stammen aus derselben
+Streckengeometrie. Apex zeigt den Feuerring vor der Haibucht, Tiefenrausch den
+Anlauf zum Bergwerks-Looping. Die separaten Minikarten werden aus den
+Referenz-Mittellinien aufgebaut, ohne die 3D-Rennwelt im Menü zu laden.
+Erzeugung der WebP-Dateien (640 × 360, Godot 4.6.3, Software-GL):
+
+```bash
+out="$(mktemp -d)"
+for spec in apex_lagune:0.386 tiefenrausch:0.388; do
+  XDG_DATA_HOME="$(mktemp -d)" LIBGL_ALWAYS_SOFTWARE=1 \
+    xvfb-run -a -s '-screen 0 1600x900x24' \
+    godot --path . --rendering-method gl_compatibility --audio-driver Dummy \
+    --script res://scripts/tests/kart_track_preview_capture.gd -- \
+    "--out=$out" "--track=${spec%:*}" "--spots=${spec#*:}" --webp
+done
+```
+
+Die ausgewählten `<id>_0.webp` sind als `assets/kart/neon_previews/<id>.webp`
+eingebunden; die Aufnahmen sind keine neuen Strecken.
