@@ -145,11 +145,15 @@ func build(
 	_rng.seed = definition.seed
 	# Deferred details must see the finished scenery, including on a staged build.
 	var staged_classic := spread_frames and track_id in ["zauberwald", "sonnenhafen"]
-	if not staged_classic and not REFERENCES.has(track_id):
+	if not staged_classic and not REFERENCES.has(track_id) and track_id != TRACKS.DINO.ID:
 		DETAIL_LAYER.schedule(self)
 	_make_curve()
 	jump={}
 	loop_layout={}
+	if track_id == TRACKS.DINO.ID:
+		action = ACTION.plan(self)
+		load("res://scripts/games/dino/kart_dino_world.gd").build(self, geometry_only)
+		return
 	if REFERENCES.has(track_id):
 		REFERENCES.build(self, geometry_only)
 		var reference_runtime: Node3D = REFERENCE_RUNTIME.new()
@@ -291,7 +295,9 @@ func build(
 		DETAIL_LAYER.schedule(self)
 
 func _make_curve() -> void:
-	if REFERENCES.has(track_id):
+	if track_id == TRACKS.DINO.ID:
+		curve = TRACKS.DINO.make_curve()
+	elif REFERENCES.has(track_id):
 		curve = REFERENCES.make_curve(track_id)
 	elif track_id == JUNGLE.ID:
 		curve = JUNGLE.make_curve()
@@ -305,7 +311,7 @@ func _make_curve() -> void:
 		_make_legacy_curve()
 	length = curve.get_baked_length()
 	PASSAGES.plan(self)
-	adventure_tunnel = {} if track_id in [JUNGLE.ID, GARDEN.ID, TRACKS.WINDWERK.ID] or SIGNATURE.has(track_id) or REFERENCES.has(track_id) else ADVENTURE_TUNNELS.layout(self)
+	adventure_tunnel = {} if track_id in [JUNGLE.ID, GARDEN.ID, TRACKS.WINDWERK.ID, TRACKS.DINO.ID] or SIGNATURE.has(track_id) or REFERENCES.has(track_id) else ADVENTURE_TUNNELS.layout(self)
 	set_meta("adventure_tunnel_plan", adventure_tunnel.duplicate())
 	_road_samples.clear()
 	_road_distances.clear()
@@ -352,6 +358,8 @@ func _make_legacy_curve() -> void:
 		curve.add_point(points[index], -tangent, tangent)
 
 func road_width_at(distance: float) -> float:
+	if track_id == TRACKS.DINO.ID:
+		return 2.0 * TRACKS.DINO.half_width(fposmod(distance, length))
 	if REFERENCES.has(track_id):
 		return REFERENCES.width_at(track_id, distance, length)
 	if track_id == TRACKS.WINDWERK.ID:
@@ -366,7 +374,7 @@ func road_width_at(distance: float) -> float:
 	return JUNGLE.width_at(distance) if track_id == JUNGLE.ID else WIDTH
 
 func wall_lateral_at(distance: float) -> float:
-	if REFERENCES.has(track_id):
+	if REFERENCES.has(track_id) or track_id == TRACKS.DINO.ID:
 		return road_width_at(distance) * 0.5 - 0.9
 	var base_wall: float = WALL_LATERAL
 	if track_id == TRACKS.WINDWERK.ID:
@@ -691,6 +699,8 @@ func safe_respawn_distance(candidate: float, floor_distance: float, ceiling_dist
 
 func reset_transform(distance: float, lateral: float = 0.0) -> Transform3D:
 	var basis: Basis = frame(distance)
+	if track_id == TRACKS.DINO.ID:
+		return Transform3D(basis, position_at(distance, clampf(lateral, -3.5, 3.5)) + basis.y * 0.035)
 	if REFERENCES.has(track_id):
 		var d: float = fposmod(distance, length)
 		var reference_rules = preload("res://scripts/games/kart_reference_rules.gd")
@@ -704,6 +714,8 @@ func reset_transform(distance: float, lateral: float = 0.0) -> Transform3D:
 ## Query the real hollow tunnel proxy using the race's existing road coordinate space.
 ## Player origin is at the feet: radius 0.85 m, total capsule height 2.0 m, centre +1 m.
 func resolve_tunnel_motion(from: Vector3, desired: Vector3, hint: float = -1.0) -> Dictionary:
+	if track_id == TRACKS.DINO.ID:
+		return TRACKS.DINO.contact(self, from, desired, hint)
 	if REFERENCES.has(track_id):
 		return preload("res://scripts/games/kart_reference_rules.gd").constrain_motion(self, from, desired, 0.85, 2.0, true, hint)
 	if track_id == GARDEN.ID:
@@ -716,6 +728,8 @@ func resolve_tunnel_motion(from: Vector3, desired: Vector3, hint: float = -1.0) 
 
 
 func clip_tunnel_camera(anchor: Vector3, desired: Vector3, hint: float = -1.0) -> Vector3:
+	if track_id == TRACKS.DINO.ID:
+		return TRACKS.DINO.camera_position(self, anchor, desired, hint)
 	if REFERENCES.has(track_id):
 		return preload("res://scripts/games/kart_reference_rules.gd").camera_position(self, anchor, desired, hint)
 	if track_id == JUNGLE.ID:
