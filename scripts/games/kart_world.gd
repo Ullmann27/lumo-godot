@@ -1423,7 +1423,10 @@ func _beam(a: Vector3, b: Vector3, width: float, color: Color, glow: bool=false)
 	var basis: Basis=Basis.looking_at(delta.normalized(),up)
 	_prop("box",(a+b)*0.5,Vector3(width,width,delta.length()),color,basis,glow)
 
-func _suspension_bridge(distance: float, span: float, palette: Dictionary={}) -> void:
+func _bridge_lateral(distance: float, follow_edge: bool) -> float:
+	return road_width_at(distance) * 0.5 + 1.3 if follow_edge else 6.55
+
+func _suspension_bridge(distance: float, span: float, palette: Dictionary={}, follow_edge: bool=false) -> void:
 	# The authoritative road already supplies the deck. A covered gallery replaces
 	# the otherwise overlapping outdoor pylons and cables on this part of the route.
 	if ADVENTURE_TUNNELS.contains(self, distance, span * 0.5 + 8.0):
@@ -1436,21 +1439,24 @@ func _suspension_bridge(distance: float, span: float, palette: Dictionary={}) ->
 	for end in [-1.0,1.0]:
 		var d: float=distance+end*span*0.5
 		var basis: Basis=frame(d)
+		var lateral := _bridge_lateral(d, follow_edge)
 		for side in [-1.0,1.0]:
-			var foot: Vector3=position_at(d,side*6.55)
+			var foot: Vector3=position_at(d,side*lateral)
 			_prop("box",foot+Vector3.UP*5.4,Vector3(1.05,12.0,1.0),tower,basis)
 			_prop("box",foot+Vector3.UP*11.6,Vector3(1.5,0.35,1.3),cap,basis)
-		_prop("box",position_at(d)+Vector3.UP*10.6,Vector3(14.0,0.75,1.0),crossbeam,basis)
+		_prop("box",position_at(d)+Vector3.UP*10.6,Vector3(2.0*lateral+0.9,0.75,1.0),crossbeam,basis)
 	for side in [-1.0,1.0]:
 		for i in range(19):
 			var t: float=float(i)/19.0
 			var next_t: float=float(i+1)/19.0
 			var d: float=distance-span*0.5+t*span
 			var next_d: float=distance-span*0.5+next_t*span
-			var p: Vector3=position_at(d,side*6.55)+Vector3.UP*(3.0+pow(t*2.0-1.0,2.0)*8.0)
-			var q: Vector3=position_at(next_d,side*6.55)+Vector3.UP*(3.0+pow(next_t*2.0-1.0,2.0)*8.0)
+			var foot := position_at(d, side*_bridge_lateral(d, follow_edge))
+			var next_foot := position_at(next_d, side*_bridge_lateral(next_d, follow_edge))
+			var p: Vector3=foot+Vector3.UP*(3.0+pow(t*2.0-1.0,2.0)*8.0)
+			var q: Vector3=next_foot+Vector3.UP*(3.0+pow(next_t*2.0-1.0,2.0)*8.0)
 			_beam(p,q,0.14,cable)
-			_beam(position_at(d,side*6.55)+Vector3.UP*1.05,p,0.055,hanger)
+			_beam(foot+Vector3.UP*1.05,p,0.055,hanger)
 
 func _navigation() -> void:
 	for gate in range(1,8):

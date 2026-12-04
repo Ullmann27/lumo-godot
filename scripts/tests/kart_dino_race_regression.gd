@@ -2,8 +2,10 @@ extends "res://scripts/tests/kart_reference_touch_route_regression.gd"
 ## Native Menüauswahl → zwei Rennen auf identischer Startaufstellung. Keine
 ## Positionsvorgabe: Gas per Touch, Lenken/Bremsen über den vorhandenen Testfahrer.
 const DINO = preload("res://scripts/games/dino/kart_dino_course.gd")
-const BENCH_FRAMES := 120
-const SHOTS := {"anfahrt": 84.0, "eingang": 128.0, "fossilien": 179.0, "bruecke": 371.0}
+const BENCH_FRACTIONS := [0.10, 0.22, 0.43]
+const BENCH_FRAMES := 40
+const VIEWPORT := Vector2i(1280, 720)
+const SHOTS := {"herde": 25.0, "anfahrt": 84.0, "eingang": 128.0, "fossilien": 179.0, "bruecke": 371.0}
 var bench := false
 var film := false
 var inner := false
@@ -76,25 +78,78 @@ func _boundaries() -> void:
 	for open in [DINO.ENTRY - 2.0, DINO.JOIN + 2.0]:
 		var hit: Dictionary = w.resolve_tunnel_motion(w.position_at(open, 3.0), w.position_at(open, 12.0), open)
 		_require(not hit.collided, "Abzweig und Einmündung sind wirklich offen")
+	var tip := DINO.ENTRY + 8.0
+	var above := Vector3.UP * (DINO.SPLITTER_HEIGHT + 0.25)
+	var air: Dictionary = w.resolve_tunnel_motion(w.position_at(tip, 2.0) + above, w.position_at(tip, 12.0) + above, tip)
+	_require(not air.collided, "Keine unsichtbare Wand über der niedrigen Trennspitze")
+	var centre: Vector3 = w.position_at(d, DINO.TUNNEL_LANE)
+	var roof: Dictionary = w.resolve_tunnel_motion(centre, centre + Vector3.UP * DINO.ROOF, d)
+	_require(roof.collided and absf(roof.position.y + 2.0 - centre.y - DINO.ROOF) < 0.02,
+		"Die Kartkapsel berührt die sichtbare Tunneldecke")
+
+
+func _bridge_clearance() -> void:
+	# Der Dummy-Renderer behält die MultiMesh-Puffer nicht; hier werden die
+	# tatsächlich hochgeladenen Pfeilerecken gegen das befahrbare Deck geprüft.
+	var w = game.world
+	var posts := 0
+	for node in w.get_children():
+		if not node is MultiMeshInstance3D or not node.name.begins_with("Decor_box_"):
+			continue
+		var mm: MultiMesh = node.multimesh
+		var bounds := mm.mesh.get_aabb()
+		for i in mm.instance_count:
+			var xf: Transform3D = node.transform * mm.get_instance_transform(i)
+			var size := xf.basis.get_scale().abs()
+			if size.y < 10.0 or size.x > 2.0 or size.z > 2.0:
+				continue
+			var s: Dictionary = w.sample_road(xf.origin)
+			if absf(absf(float(s.distance) - DINO.BRIDGE) - DINO.SPAN * 0.5) > 2.0:
+				continue
+			posts += 1
+			for j in 8:
+				var edge: Dictionary = w.sample_road(xf * bounds.get_endpoint(j), s.distance)
+				_require(absf(edge.lateral) > w.road_width_at(edge.distance) * 0.5,
+					"Brückenpfeiler ragt bei %.1f m in die Fahrbahn" % edge.distance)
+	_require(posts == 4, "Vier gerenderte Brückenpfeiler erfasst")
 
 
 func _benchmark() -> void:
 	var cpu: Array[float] = []
 	var wall: Array[float] = []
-	for i in range(BENCH_FRAMES + 20):
-		var before := Time.get_ticks_usec()
-		var step := _advance()
-		if rendered:
-			await process_frame
-			await RenderingServer.frame_post_draw
-		if i >= 20:
-			cpu.append(step)
+	var windows: Array[Dictionary] = []
+	inner = course == DINO.ID
+	for fraction: float in BENCH_FRACTIONS:
+		var target: float = game.track_length * fraction
+		var reached := false
+		for i in range(MAX_STEPS):
+			if float(game.distance) >= target:
+				reached = true
+				break
+			_advance()
+			if i % 60 == 0:
+				await process_frame
+		_require(reached, "Messfenster auf der gefahrenen Runde erreicht: %.0f %%" % (fraction * 100.0))
+		if not reached:
+			return
+		var section: Array[float] = []
+		for i in range(BENCH_FRAMES + 6):
+			var before := Time.get_ticks_usec()
+			var step := _advance()
 			if rendered:
-				wall.append((Time.get_ticks_usec() - before) / 1000.0)
+				await process_frame
+				await RenderingServer.frame_post_draw
+			if i >= 6:
+				cpu.append(step)
+				if rendered:
+					section.append((Time.get_ticks_usec() - before) / 1000.0)
+		wall.append_array(section)
+		windows.append({"fraction": fraction, "from_m": target, "to_m": game.distance, "wall": _summary(section)})
 	results.append({"course": course, "seed": SEED, "display": DisplayServer.get_name(),
 		"adapter": RenderingServer.get_video_adapter_name(), "renderer": RenderingServer.get_current_rendering_method(),
-		"viewport": str(root.size), "profile": game.graphics_profile, "cpu_step": _summary(cpu),
-		"render_frame_wall": _summary(wall)})
+		"viewport": str(root.size), "scale_3d": root.scaling_3d_scale, "profile": game.graphics_profile,
+		"world_low_detail": game.world.low_detail,
+		"cpu_step": _summary(cpu), "render_frame_wall": _summary(wall), "windows": windows})
 
 
 func _drive_race(tunnel: bool) -> void:
@@ -109,6 +164,7 @@ func _drive_race(tunnel: bool) -> void:
 	var interior_steps := 0
 	var rivals_in: Dictionary = {}
 	var rivals_out: Dictionary = {}
+	var rivals_joined: Dictionary = {}
 	var reset_checked := false
 	var camera_misses := 0
 	var screen := root.get_visible_rect()
@@ -150,6 +206,8 @@ func _drive_race(tunnel: bool) -> void:
 				var inside: bool = game.opponent_lanes[i] > DINO.RIDGE
 				_require(rivals_in[key] == inside, "KI kreuzt keine Tunnelwand")
 				rivals_out[key] = inside
+			if rd >= DINO.JOIN and rd <= DINO.JOIN + 6.0 and rivals_out.has(key):
+				rivals_joined[key] = rivals_out[key]
 		if tunnel and not reset_checked and game.checkpoint_index >= 10 and d >= 242.0 and d < DINO.EXIT:
 			var gate: int = game.checkpoint_index
 			var lap_count: int = game.lap_times.size()
@@ -170,7 +228,7 @@ func _drive_race(tunnel: bool) -> void:
 				if d >= at and not captured.has(shot):
 					captured[shot] = true
 					await _capture(shot)
-			if film and d >= 79.0 and d <= 202.0 and step % 5 == 0:
+			if film and d <= DINO.BRIDGE + DINO.SPAN * 0.5 + 8.0 and step % 5 == 0:
 				await _capture("fahrt_%05d" % step)
 		if game.finished:
 			break
@@ -181,14 +239,15 @@ func _drive_race(tunnel: bool) -> void:
 	_require(interior_steps > 0 and wrong_side == 0 and camera_misses == 0, "Gewählte Linie und Kamerasicht über die ganze Kurve")
 	_require(game.reset_count == int(tunnel) and reset_checked == tunnel, "Keine ungewollte Rettung")
 	var joined: Dictionary = {}
-	for key: Vector2i in rivals_out:
+	for key: Vector2i in rivals_joined:
 		joined[key.x] = true
-	_require(joined.size() == 5 and rivals_out.values().has(true) and rivals_out.values().has(false),
+	_require(joined.size() == 5 and rivals_joined.values().has(true) and rivals_joined.values().has(false),
 		"Alle fünf KI-Fahrer passieren die Gabelung; Innen- und Außenlinie werden gefahren")
 	results.append({"tunnel": tunnel, "laps_s": game.lap_times.duplicate(), "sector_s": sector_times,
 		"sector_m": sector_paths, "checkpoints": last_gate, "resets": game.reset_count,
 		"interior_steps": interior_steps, "wrong_side_steps": wrong_side, "camera_misses": camera_misses,
-		"rivals_through": joined.size()})
+		"rivals_through": joined.size(), "rival_tunnel_passes": rivals_joined.values().count(true),
+		"rival_main_passes": rivals_joined.values().count(false)})
 	for i in range(600):
 		if game.finish_cine_left <= 0.0:
 			break
@@ -203,7 +262,7 @@ func _run() -> void:
 	rendered = DisplayServer.get_name() != "headless"
 	if not output.is_empty():
 		DirAccess.make_dir_recursive_absolute(output)
-	root.size = Vector2i(854, 480) if bench else Vector2i(1280, 720)
+	root.size = VIEWPORT
 	root.get_node("HostBridge")._options["childKey"] = "kart_dino_probe"
 	game = load("res://scenes/games/kart_island.tscn").instantiate()
 	root.add_child(game)
@@ -213,6 +272,8 @@ func _run() -> void:
 	game.race_seed = SEED
 	game.auto_gas = false
 	game.graphics_profile = "low" if bench else "high"
+	game.lightweight = bench
+	LumoQuality.set_graphics_choice(game.graphics_profile, false)
 	game.garage.setup.driver = "fox"
 	game.garage.setup.kart = "comet"
 	game.garage.setup.difficulty = "flott"
@@ -227,9 +288,13 @@ func _run() -> void:
 		quit(1)
 		return
 	if bench:
+		_require(root.size == VIEWPORT and game.world.low_detail and game.graphics_profile == "low",
+			"Beide Messstrecken in 1280×720 im niedrigen Profil")
 		await _benchmark()
 	else:
 		_boundaries()
+		if rendered:
+			_bridge_clearance()
 		await _drive_race(false)
 		if await _result_action("ResultPrimary") and _grid():
 			_require(game.checkpoint_index == 0 and game.lap_times.is_empty(), "Neustart ohne alte Zählstände")

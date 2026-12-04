@@ -40,7 +40,7 @@ static func build(w, geometry_only: bool) -> void:
 	_tunnel(w)
 	w._suspension_bridge(COURSE.BRIDGE, COURSE.SPAN,
 		{"tower": Color("754b32"), "cap": AMBER, "crossbeam": Color("996743"),
-		"cable": Color("5b4730"), "hanger": Color("a69763")})
+		"cable": Color("5b4730"), "hanger": Color("a69763")}, true)
 	w._arch(0.0, "DINO-SCHLUCHT", AMBER)
 	_board(w, 68.0, -12.0, "TALWEG  ↑\nFOSSILIENTUNNEL  ↗", AMBER)
 	_board(w, 108.0, 21.6, "ENG  •  RECHTSKURVE", QUARTZ)
@@ -99,7 +99,8 @@ static func _tunnel(w) -> void:
 		var b := a + 1.0
 		var ha := COURSE.ridge_half(a)
 		var hb := COURSE.ridge_half(b)
-		var cap := COURSE.ROOF if a >= COURSE.PORTAL and b <= COURSE.EXIT else 1.1
+		var roofed := COURSE.covered(a + 0.5)
+		var cap := COURSE.ROOF if roofed else COURSE.SPLITTER_HEIGHT
 		for side: float in [-1.0, 1.0]:
 			var x := COURSE.RIDGE + side * ha
 			var y := COURSE.RIDGE + side * hb
@@ -107,7 +108,7 @@ static func _tunnel(w) -> void:
 				BASALT if side < 0 else SHALE)
 		_strip(shell, w, a, b, Vector2(COURSE.RIDGE - ha, cap), Vector2(COURSE.RIDGE + ha, cap),
 			Vector2(COURSE.RIDGE - hb, cap), Vector2(COURSE.RIDGE + hb, cap), Color("758258"))
-		if a < COURSE.PORTAL or b > COURSE.EXIT:
+		if not roofed:
 			continue
 		var left := COURSE.RIDGE + ha
 		var right := COURSE.half_width(a)
@@ -125,11 +126,7 @@ static func _tunnel(w) -> void:
 					QUARTZ, w.frame(a), true)
 				w._prop("box", _xyz(w, a, Vector2(x, 0.3)), Vector3(0.15, 0.12, 2.0), BONE, w.frame(a), true)
 		if i % 19 == 0:
-			# Wirbel und zwei Rippen im Felsrelief, außerhalb des Fahrprofils.
-			var spine := Vector2(left + 0.09, 3.9)
-			w._prop("ball", _xyz(w, a, spine), Vector3(0.16, 0.28, 1.9), BONE, w.frame(a))
-			for dz: float in [-0.8, 0.8]:
-				w._beam(_xyz(w, a + dz, spine), _xyz(w, a + dz + 0.6, Vector2(left + 0.18, 2.6)), 0.15, BONE)
+			_fossil(w, a, left)
 		if i % 6 == 0:
 			w._prop("rock", _xyz(w, a, Vector2(COURSE.RIDGE, 4.7)), Vector3(3.1, 4.6, 4.0),
 				Color("786f56"), w.frame(a))
@@ -146,6 +143,20 @@ static func _tunnel(w) -> void:
 			Vector3(8.7, 1.1, 1.4), BASALT, b)
 		w._sign(_xyz(w, d - 0.82, Vector2(COURSE.TUNNEL_LANE, COURSE.ROOF + 0.55)),
 			b, "FOSSILIENTUNNEL", 0.025, Vector2(7.7, 0.8))
+
+
+static func _fossil(w, d: float, wall: float) -> void:
+	var x := wall + 0.13
+	for i in range(6):
+		var t := float(i) / 5.0
+		var z := d + t * 5.5
+		var h := 3.4 + sin(t * PI) * 0.6
+		var reach := 0.48 + sin(t * PI) * 0.82
+		var spine: Vector3 = _xyz(w, z, Vector2(x, h))
+		var elbow: Vector3 = _xyz(w, z - 0.32, Vector2(x, h - reach * 0.55))
+		w._prop("ball", spine, Vector3(0.16, 0.20, 0.60), BONE, w.frame(z))
+		w._beam(spine, elbow, 0.15, BONE)
+		w._beam(elbow, _xyz(w, z + 0.18, Vector2(x, h - reach)), 0.13, BONE)
 
 
 static func _board(w, d: float, lane: float, text: String, trim: Color) -> void:

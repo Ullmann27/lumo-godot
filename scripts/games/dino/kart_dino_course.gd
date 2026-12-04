@@ -7,6 +7,7 @@ const JOIN := 339.0
 const PORTAL := 136.0
 const EXIT := 310.0
 const ROOF := 5.4
+const SPLITTER_HEIGHT := 1.1
 const RIDGE := 7.0
 const TUNNEL_LANE := 14.3
 const BRIDGE := 397.0
@@ -51,6 +52,10 @@ static func ridge_half(d: float) -> float:
 	return 3.5 * smoothstep(0.0, 16.0, minf(d - ENTRY, JOIN - d))
 
 
+static func covered(d: float) -> bool:
+	return d >= PORTAL and d <= EXIT
+
+
 static func racing_lane(d: float, tunnel: bool) -> float:
 	var blend := smoothstep(56.0, ENTRY - 3.0, d) * (1.0 - smoothstep(JOIN + 2.0, JOIN + 52.0, d))
 	return (TUNNEL_LANE if tunnel else -2.0) * blend
@@ -75,20 +80,25 @@ static func contact(world, from: Vector3, to: Vector3, hint: float,
 	if half <= 0.0:
 		return result
 	var start: Dictionary = world.sample_road(from, hint)
+	var up: Vector3 = end.basis.y
+	var feet: float = (to - (end.position as Vector3)).dot(up)
+	var from_feet: float = (from - (start.position as Vector3)).dot(start.basis.y)
+	var roofed := covered(end.distance)
+	if minf(feet, from_feet) > (ROOF if roofed else SPLITTER_HEIGHT) or maxf(feet, from_feet) + height < 0.0:
+		return result
 	var inner: bool = float(start.lateral) > RIDGE
 	var edge := RIDGE + (half + radius) * (1.0 if inner else -1.0)
 	var side: Vector3 = end.basis.x
-	var up: Vector3 = end.basis.y
 	var lane: float = end.lateral
 	if (inner and lane < edge) or (not inner and lane > edge):
 		result.position += side * (edge - lane)
 		result.normal = side if inner else -side
-	if inner and float(end.distance) >= PORTAL and float(end.distance) <= EXIT:
+	if inner and roofed:
 		var outside := half_width(end.distance) - radius
 		if lane > outside:
 			result.position -= side * (lane - outside)
 			result.normal = -side
-		var clearance: float = (to - (end.position as Vector3)).dot(up) + height - ROOF
+		var clearance := feet + height - ROOF
 		if clearance > 0.0:
 			result.position -= up * clearance
 			result.normal = -up
