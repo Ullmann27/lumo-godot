@@ -63,6 +63,7 @@ const ROUTES: Dictionary = {
 	"puzzle": {"music": "puzzle", "ambience": "playroom", "ambience_db": -3.0},
 	"escape": {"music": "puzzle", "ambience": "playroom", "ambience_db": -4.0, "music_db": -2.0},
 	"escape_lab": {"music": "puzzle", "ambience": "playroom", "ambience_db": -4.0, "music_db": -2.0},
+	"escape_tower": {"music": "puzzle", "ambience": "playroom", "ambience_db": -5.0, "music_db": -2.0},
 	"build": {"music": "build"},
 	"settlement": {
 		"music": "settlement_day", "ambience": "village_day",

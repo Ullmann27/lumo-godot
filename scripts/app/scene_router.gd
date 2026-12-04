@@ -29,6 +29,7 @@ const SCENES: Dictionary = {
 	"treasure": "res://scenes/creative/treasure_world.tscn",
 	"escape": "res://scenes/creative/escape_room_world.tscn",
 	"escape_lab": "res://scenes/creative/escape_lab_world.tscn",
+	"escape_tower": "res://scenes/creative/escape_tower_world.tscn",
 	"world": "res://scenes/creative/lumo_world.tscn",
 	"kart": "res://scenes/games/kart_island.tscn",
 	"kart_parcours": "res://scenes/games/kart_parcours.tscn",

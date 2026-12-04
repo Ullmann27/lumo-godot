@@ -29,8 +29,19 @@ const SHAPES_ONE := {
 const SHAPES_TWO := {
 	"Krone": [Vector2i(0, 0), Vector2i(1, 1), Vector2i(2, 0), Vector2i(3, 1), Vector2i(4, 0)],
 	"Haus": [Vector2i(1, 0), Vector2i(0, 1), Vector2i(2, 1), Vector2i(0, 2), Vector2i(2, 2)],
-	"Pfeil": [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 0), Vector2i(3, 2)],
+	"Zweig": [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 0), Vector2i(3, 2)],
 	"Schlange": [Vector2i(0, 2), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 0), Vector2i(4, 0)],
+}
+## Verbindungslinien je Sternbild (Indizes in die Punktliste), für Karte und Himmel.
+const SHAPE_LINES := {
+	"Drachen": [[0, 1], [1, 3], [3, 2], [2, 0]],
+	"Wagen": [[0, 1], [1, 2], [2, 3]],
+	"Zickzack": [[0, 1], [1, 2], [2, 3]],
+	"Haken": [[0, 1], [1, 2], [2, 3]],
+	"Krone": [[0, 1], [1, 2], [2, 3], [3, 4]],
+	"Haus": [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [3, 4]],
+	"Zweig": [[0, 1], [1, 2], [2, 3], [2, 4]],
+	"Schlange": [[0, 1], [1, 2], [2, 3], [3, 4]],
 }
 
 ## Planetenuhr: Bahnen mit 8 Plätzen; Platz 0 oben, im Uhrzeigersinn.
@@ -273,6 +284,12 @@ func _make_rings() -> void:
 		pegs[0].append(size)
 	moves = 0
 	lifted = -1
+
+
+## Den Turm wieder links aufbauen (Knopf „Von vorne“).
+func reset_rings() -> void:
+	if not is_solved("ringe"):
+		_make_rings()
 
 
 func top(peg: int) -> int:

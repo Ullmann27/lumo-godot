@@ -50,6 +50,8 @@ var hint_button: Button
 var baby: Node3D
 var baby_player: AnimationPlayer
 var cage_root: Node3D
+var cage_float: Tween
+var child_key := "standalone"
 var hotspots: Dictionary = {}  # StaticBody3D -> {"kind", ...}
 var door_root: Node3D
 var door_glow: MeshInstance3D
@@ -155,12 +157,12 @@ func _tick(_delta: float, _t: float) -> void:
 func _ready() -> void:
 	previous = RUNTIME.enter(self, true)
 	SceneRouter.current_scene_id = _scene_id()
-	var child := (
+	child_key = (
 		str(SceneRouter.launch_options.get("childKey", "standalone"))
 		. validate_filename()
 		. substr(0, 80)
 	)
-	save_path = "user://" + _save_prefix() + child + ".json"
+	save_path = "user://" + _save_prefix() + child_key + ".json"
 	if not _load():
 		_new_game(int(SceneRouter.launch_options.get("grade", 1)))
 		_save()
@@ -370,9 +372,9 @@ func _cage_and_baby(at: Vector3, yaw: float) -> void:
 			baby_player.play(BABY_IDLE)
 	# Nur so groß wie die Blase: Dinge dahinter bleiben antippbar.
 	_hotspot(cage_root, Vector3(0, 0.62, 0), Vector3(1.1, 1.3, 1.1), {"kind": "baby"})
-	var float_tween := create_tween().set_loops()
-	float_tween.tween_property(cage_root, "position:y", at.y + 0.15, 2.2).set_trans(Tween.TRANS_SINE)
-	float_tween.tween_property(cage_root, "position:y", at.y + 0.05, 2.2).set_trans(Tween.TRANS_SINE)
+	cage_float = create_tween().set_loops()
+	cage_float.tween_property(cage_root, "position:y", at.y + 0.15, 2.2).set_trans(Tween.TRANS_SINE)
+	cage_float.tween_property(cage_root, "position:y", at.y + 0.05, 2.2).set_trans(Tween.TRANS_SINE)
 
 
 ## Die Zauberblase hält Baby-Lumo fest: durchsichtige Kugel mit Leuchtrand auf
@@ -448,6 +450,36 @@ func _fitted(path: String, parent: Node3D, at: Vector3, height: float) -> Node3D
 	var center := box.get_center()
 	node.position = Vector3(-center.x * factor, -box.position.y * factor, -center.z * factor)
 	return holder
+
+
+func _mesh(parent: Node3D, mesh: Mesh, at: Vector3, material: Material) -> MeshInstance3D:
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.position = at
+	node.material_override = material
+	parent.add_child(node)
+	return node
+
+
+## Messing ohne Metall-Spiegelung: im Raum gibt es keine Umgebung, die ein
+## Metall spiegeln könnte, ROOM-Messing sähe dort fast schwarz aus.
+func _soft_brass(tone: Color = Color("d9aa55"), glow: float = 0.12) -> StandardMaterial3D:
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = tone
+	brass.metallic = 0.25
+	brass.roughness = 0.38
+	brass.emission_enabled = true
+	brass.emission = tone
+	brass.emission_energy_multiplier = glow
+	return brass
+
+
+## Dreimal kurz größer werden: zeigt beim dritten Hinweis, wo es weitergeht.
+func _pulse(node: Node3D) -> void:
+	var base := node.scale
+	var tween := create_tween().set_loops(3)
+	tween.tween_property(node, "scale", base * 1.35, 0.25)
+	tween.tween_property(node, "scale", base, 0.25)
 
 
 func _tint(node: Node, color: Color) -> void:

@@ -298,15 +298,6 @@ func _liquid_material(color: Color) -> StandardMaterial3D:
 	return mat
 
 
-func _mesh(parent: Node3D, mesh: Mesh, at: Vector3, material: Material) -> MeshInstance3D:
-	var node := MeshInstance3D.new()
-	node.mesh = mesh
-	node.position = at
-	node.material_override = material
-	parent.add_child(node)
-	return node
-
-
 ## Der Zauberkessel aus Gusseisen auf drei Füßen über einem kleinen Feuer.
 func _cauldron() -> void:
 	cauldron_root = Node3D.new()
@@ -701,13 +692,6 @@ func _door_rod() -> void:
 	rod.material_override = ROOM.material("brass")
 	var lock: MeshInstance3D = kit.box(self, to + Vector3(0.05, 0, 0), Vector3(0.12, 0.16, 0.08), Color.WHITE)
 	lock.material_override = ROOM.material("iron")
-
-
-func _pulse(node: Node3D) -> void:
-	var base := node.scale
-	var tween := create_tween().set_loops(3)
-	tween.tween_property(node, "scale", base * 1.35, 0.25)
-	tween.tween_property(node, "scale", base, 0.25)
 
 
 # ------------------------------------------------------------- Tafeln ---

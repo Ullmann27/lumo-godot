@@ -128,6 +128,8 @@ func _run() -> void:
 	await create_timer(2.2).timeout
 	await _frames(60)
 	_check(room.door_root.rotation_degrees.y < -40.0, "door to the observatory swings open")
+	_check(room._next_scene() == "escape_tower" and ResourceLoader.exists(str(router.SCENES.get("escape_tower", ""))),
+		"the lab door leads to the observatory")
 	await _shot("08_tuer_offen")
 	room._ask_hint()
 	_check(room.bubble.visible, "hint button always answers")

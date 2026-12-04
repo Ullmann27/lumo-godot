@@ -23,6 +23,7 @@ func _run() -> void:
 	for level in [1, 2]:
 		for seed_value in range(1, 161):
 			_check_round(seed_value, level)
+	_check_shape_lines()
 	_check_rings_from_any_state()
 	_check_save()
 	if failures.is_empty():
@@ -114,6 +115,28 @@ func _check_round(seed_value: int, level: int) -> void:
 	for puzzle in TOWER.PUZZLES:
 		for stage in [1, 2, 3]:
 			_check(not tower.hint_text(puzzle, stage).is_empty(), tag + "hint %s %d" % [puzzle, stage])
+
+
+## Jedes Sternbild hat Linien, die alle Sterne zu einer Figur verbinden.
+func _check_shape_lines() -> void:
+	for pool in [TOWER.SHAPES_ONE, TOWER.SHAPES_TWO]:
+		for name in pool:
+			var points: Array = pool[name]
+			_check(TOWER.SHAPE_LINES.has(name), "lines for " + name)
+			var reached := {0: true}
+			var lines: Array = TOWER.SHAPE_LINES.get(name, [])
+			for i in range(points.size()):
+				for line in lines:
+					_check(int(line[0]) < points.size() and int(line[1]) < points.size(), "line inside " + name)
+					if reached.has(int(line[0])) or reached.has(int(line[1])):
+						reached[int(line[0])] = true
+						reached[int(line[1])] = true
+			_check(reached.size() == points.size(), "lines join all stars of " + name)
+	var tower = TOWER.new()
+	tower.setup(9, 2)
+	tower.move_ring(0, 1)
+	tower.reset_rings()
+	_check(tower.pegs == [[4, 3, 2, 1], [], []] and tower.moves == 0, "rings can start over")
 
 
 ## Von zufälligen erlaubten Ständen aus führen die Hinweise immer ans Ziel.
