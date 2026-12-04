@@ -55,6 +55,8 @@ func _test_catalog() -> void:
 	_check(leader_rockets > 0.0 and leader_rockets < 0.08, "the leader rarely draws homing rockets")
 	_check(CATALOG.odds(4)["star_rocket"] > leader_rockets * 3.0, "chasers draw rockets far more often")
 	_check(CATALOG.odds(1)["aurora"] == 0.0 and CATALOG.odds(6)["aurora"] > 0.15, "Nordlicht is a comeback item")
+	_check(CATALOG.odds(1, true)["aurora"] == 0.0 and CATALOG.odds(6, true)["aurora"] > 0.15,
+		"the player pool also reserves Nordlicht for a comeback")
 	_check(CATALOG.odds(6)["shield"] < CATALOG.odds(1)["shield"], "leaders defend, chasers attack")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2026

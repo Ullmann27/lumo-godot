@@ -9,6 +9,7 @@ const UI = preload("res://scripts/games/kart_ui_theme.gd")
 const CARD = preload("res://scripts/games/kart_track_card.gd")
 const CHOICE = preload("res://scripts/games/kart_menu_choice.gd")
 const PLAYER = preload("res://scripts/games/kart_track_preview_player.gd")
+const REFERENCES = preload("res://scripts/games/kart_reference_courses.gd")
 const STAGE_DIR := "res://assets/kart/track_stage/"
 const FALLBACK_DIR := "res://assets/kart/neon_previews/"
 const ACCENT := Color("4fe3d2")
@@ -284,6 +285,8 @@ func _show_track(id: String) -> void:
 	player.set_paused(false)
 	player.show_track(id)
 	_map_track = ""
+	_map_points.clear()
+	map_view.queue_redraw()
 	load_ms = (Time.get_ticks_usec() - started) / 1000.0
 
 
@@ -320,14 +323,14 @@ func _refresh_map() -> void:
 		_map_track = track_id
 		map_view.queue_redraw()
 		return
-	var world = menu.get("preview_world")
-	if (
-		_map_track == track_id
-		or not is_instance_valid(world)
-		or str(world.get("track_id")) != track_id
-	):
-		return
-	var route: Curve3D = world.get("curve")
+	var route: Curve3D
+	if REFERENCES.has(track_id):
+		route = REFERENCES.make_curve(track_id)
+	else:
+		var world = menu.get("preview_world")
+		if not is_instance_valid(world) or str(world.get("track_id")) != track_id:
+			return
+		route = world.get("curve")
 	if route == null or route.get_baked_length() <= 0.0:
 		return
 	_map_points = PackedVector2Array()

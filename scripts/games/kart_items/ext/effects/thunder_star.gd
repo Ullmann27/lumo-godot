@@ -279,8 +279,7 @@ func _draw(entry: Dictionary, rig: Node3D, _delta: float) -> void:
 	var arc_mesh: ImmediateMesh = (rig.get_node("Arcs") as MeshInstance3D).mesh
 	var own_top: Vector3 = host.kart_top(owner)
 	var target_top: Vector3 = host.kart_top(target)
-	var sky_side := (host.track_basis(host.progress(target)) as Basis).x
-	var cloud_at: Vector3 = target_top + Vector3.UP * CLOUD_HEIGHT + sky_side * 2.3
+	var cloud_at: Vector3 = target_top + Vector3.UP * CLOUD_HEIGHT
 	var eye: Vector3 = host.eye()
 	var identity := Transform3D.IDENTITY
 	# 1) Laden + 2) Weg: der Stern.
