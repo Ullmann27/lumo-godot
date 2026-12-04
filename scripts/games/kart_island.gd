@@ -4134,6 +4134,12 @@ func _track_events() -> void:
 			]
 			_sound_effect("item")
 	_collect_catalog_boxes(lap)
+	if preload("res://scripts/games/kart_sky_bonus.gd").qualifies(track_id, mode, track_length, distance, lane, speed, airborne):
+		var sky_key := "sky_training_%d" % lap
+		if not trigger_cooldowns.has(sky_key):
+			trigger_cooldowns[sky_key] = elapsed
+			_award_boost("boost_pad", 0.85, "Wolkenweg entdeckt! Turbo!")
+			message.text = "Wolkenweg entdeckt! Turbo!"
 	for fraction in ADVENTURE_DRAMA.turbo_fractions(track_id):
 		var pad_at: float = _clear_at(float(fraction) * track_length)
 		if absf(fposmod(distance, track_length) - pad_at - 1.1) < 1.2 and absf(lane) < 2.1:

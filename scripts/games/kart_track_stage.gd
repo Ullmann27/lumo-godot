@@ -301,6 +301,8 @@ func _update_texts() -> void:
 	name_label.text = str(entry.get("name", track_id))
 	var tag := str(entry.get("tag", "")).split(" · ")[0]
 	world_label.text = tag if not tag.is_empty() else "RENNWELT"
+	if track_id == "bergwelt" and str(menu.setup.mode) == "training":
+		world_label.text = "Wolkenturbo · oben links fahren"
 	var achieved := 0
 	if menu.track_pass != null:
 		achieved = menu.track_pass.stage(track_id, str(menu.setup.difficulty))
@@ -400,6 +402,10 @@ func _draw_map() -> void:
 	map_view.draw_polyline(line, Color(0, 0.02, 0.08, 0.7), 8.0 * _scale, true)
 	map_view.draw_polyline(line, Color("f2fbff"), 4.0 * _scale, true)
 	map_view.draw_circle(line[0], 6.0 * _scale, UI.GOLD)
+	if track_id == "bergwelt" and str(menu.setup.mode) == "training":
+		var target := line[roundi((line.size() - 1) * preload("res://scripts/games/kart_sky_bonus.gd").FRACTION)]
+		map_view.draw_circle(target, 9.0 * _scale, Color("542488"))
+		map_view.draw_circle(target, 5.0 * _scale, Color("ffabff"))
 	var slot := int(_marker) % (line.size() - 1)
 	var dot := line[slot].lerp(line[slot + 1], fposmod(_marker, 1.0))
 	map_view.draw_circle(dot, 10.0 * _scale, Color("032344"))

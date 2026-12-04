@@ -195,6 +195,16 @@ func _run() -> void:
 			"workshop decoration adds no gameplay collider"
 		)
 		_host_visible_in_region(menu)
+		_check(menu._horizon != null, "live LED wall is connected")
+		for studio in range(3):
+			menu.view_choice.item_selected.emit(7 + studio)
+			await _settle()
+			if menu._horizon != null:
+				var expected := Color(menu.STUDIO_COLORS[studio][1])
+				_check(menu._horizon.get_shader_parameter("rim") == expected, "studio palette reaches shader")
+			await _shot("studio-%d-%dx%d" % [studio, dimensions.x, dimensions.y], menu)
+		menu.view_choice.item_selected.emit(7)
+		await _settle()
 		await _shot("garage-%dx%d" % [dimensions.x, dimensions.y], menu)
 		var original_host_id: int = station.host.get_instance_id()
 		var previous_selection_count: int = station.selection_count

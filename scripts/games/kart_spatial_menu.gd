@@ -58,9 +58,19 @@ const STUDIO_COLORS := [
 ]
 var _horizon: ShaderMaterial
 var _studio_time := 0.0
+var _studio_index := 0
+
+func _select(key: String, value: String) -> void:
+	if step == 2 and key == "kart" and value == str(setup.kart) and _spatial_ready:
+		_studio((_studio_index + 1) % STUDIO_NAMES.size())
+		return
+	super._select(key, value)
 
 func _studio(index: int) -> void:
+	_studio_index = index
 	var colors: Array = STUDIO_COLORS[index]
+	for i in range(STUDIO_NAMES.size()):
+		view_choice.set_item_text(7 + i, ("✓ " if i == index else "") + "Licht · " + STUDIO_NAMES[i])
 	garage_interior.materials.wall.albedo_color = Color(colors[0]).lightened(0.16)
 	garage_interior.materials.floor.albedo_color = Color("303950")
 	garage_interior.materials.podium.albedo_color = Color(colors[2]).lightened(0.38)
@@ -668,7 +678,7 @@ func _apply_responsive_layout() -> void:
 	view_choice.fit_to_longest_item = not side_toolbar
 	view_choice.clip_text = side_toolbar and not two_rows
 	var short_label := (side_toolbar and not two_rows) or narrow
-	view_choice.set_item_text(0, "Ansicht ✦" if short_label else "Kamera & Licht")
+	view_choice.set_item_text(0, "Licht & Blick" if short_label else "Licht & Kamera")
 	var actions := Rect2()
 	if landscape_workshop:
 		var view_width := choices_rect.size.x
