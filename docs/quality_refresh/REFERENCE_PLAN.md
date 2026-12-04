@@ -145,3 +145,12 @@ Für gerenderte Bilder den `godot`-Aufruf nach `--` mit
 `load_ms` misst den Start getrennt von `race_step_cpu`. `opening_frame_wall`
 misst nur die ersten 180 aufeinanderfolgenden gerenderten Fahrschritte und ist
 weder GPU-Timing noch ein Android-Benchmark. Headless bleibt dieses Feld leer.
+
+Der Donnerstern-Zieltest läuft mit den vorhandenen Effektprüfungen auf beiden
+Referenzstrecken, ohne ein normales Profil zu öffnen:
+
+```bash
+XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . --audio-driver Dummy \
+  --script res://scripts/tests/kart_item_ext_regression.gd -- \
+  tracks=apex_lagune,tiefenrausch items=thunder_star
+```
