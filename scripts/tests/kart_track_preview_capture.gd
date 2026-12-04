@@ -2,9 +2,9 @@ extends SceneTree
 ## Renders the small course pictures of the Kart menu from the real courses.
 ##
 ##   xvfb-run -a godot --path . --rendering-method gl_compatibility --audio-driver Dummy \
-##     --script res://scripts/tests/kart_track_preview_capture.gd -- --out=<dir> [--all | --track=<id>] [--spots=0.03,0.35]
+##     --script res://scripts/tests/kart_track_preview_capture.gd -- --out=<dir> [--all | --track=<id>] [--spots=0.03,0.35] [--webp]
 ##
-## Writes <id>_<n>.png (640x360) per course and spot; the chosen picture is saved as
+## Writes <id>_<n>.png or .webp (640x360) per course and spot; copy the chosen picture to
 ## assets/kart/neon_previews/<id>.webp. Without --all only courses without a picture.
 const CATALOG = preload("res://scripts/games/kart_catalog.gd")
 const WORLD = preload("res://scripts/games/kart_world.gd")
@@ -17,6 +17,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var out := ""
 	var all := false
+	var webp := false
 	var track := ""
 	var spots: Array[float] = [0.03, 0.35]
 	for argument in OS.get_cmdline_user_args():
@@ -27,6 +28,8 @@ func _run() -> void:
 			track = text.trim_prefix("--track=")
 		elif text == "--all":
 			all = true
+		elif text == "--webp":
+			webp = true
 		elif text.begins_with("--spots="):
 			spots.clear()
 			for part in text.trim_prefix("--spots=").split(","):
@@ -64,7 +67,10 @@ func _run() -> void:
 			await RenderingServer.frame_post_draw
 			var image := root.get_texture().get_image()
 			image.resize(640, 360, Image.INTERPOLATE_LANCZOS)
-			if image.save_png(out.path_join("%s_%d.png" % [id, index])) != OK:
+			var path := out.path_join("%s_%d.%s" % [id, index, "webp" if webp else "png"])
+			var error := image.save_webp(path, true, 0.9) if webp else image.save_png(path)
+			if error != OK:
+				push_error("[TrackPreview] Bild konnte nicht gespeichert werden: %s (%s)" % [path, error_string(error)])
 				quit(1)
 				return
 		print("[TrackPreview] %s (%.0f m)" % [id, float(world.length)])

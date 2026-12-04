@@ -154,3 +154,23 @@ XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . --audio-driver Dummy \
   --script res://scripts/tests/kart_item_ext_regression.gd -- \
   tracks=apex_lagune,tiefenrausch items=thunder_star
 ```
+
+Die beiden Vorschaubilder für Bühne und Karten stammen aus derselben
+Streckengeometrie. Apex zeigt den Feuerring vor der Haibucht, Tiefenrausch den
+Anlauf zum Bergwerks-Looping. Die separaten Minikarten werden aus den
+Referenz-Mittellinien aufgebaut, ohne die 3D-Rennwelt im Menü zu laden.
+Erzeugung der WebP-Dateien (640 × 360, Godot 4.6.3, Software-GL):
+
+```bash
+out="$(mktemp -d)"
+for spec in apex_lagune:0.386 tiefenrausch:0.388; do
+  XDG_DATA_HOME="$(mktemp -d)" LIBGL_ALWAYS_SOFTWARE=1 \
+    xvfb-run -a -s '-screen 0 1600x900x24' \
+    godot --path . --rendering-method gl_compatibility --audio-driver Dummy \
+    --script res://scripts/tests/kart_track_preview_capture.gd -- \
+    "--out=$out" "--track=${spec%:*}" "--spots=${spec#*:}" --webp
+done
+```
+
+Die ausgewählten `<id>_0.webp` sind als `assets/kart/neon_previews/<id>.webp`
+eingebunden; die Aufnahmen sind keine neuen Strecken.
