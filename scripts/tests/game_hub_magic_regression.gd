@@ -2,7 +2,7 @@ extends SceneTree
 ## Native user-visible navigation contract. The baseline with three routes fails.
 const REQUIRED := [
 	"kart", "settlement", "jump", "run", "skypost", "puzzle", "treasure", "world",
-	"rhythm", "build", "stars"
+	"rhythm", "build", "stars", "escape"
 ]
 const IDENTITY = preload("res://scripts/tests/helpers/game_hub_original_identity.gd")
 const TEARDOWN = preload("res://scripts/tests/helpers/kart_scene_teardown.gd")

@@ -43,9 +43,30 @@ func _shot(name: String) -> void:
 		image.save_png(path)
 
 
+## Einstieg: Startbild, Host-Freigabe und Kachel in der Godot-Spielewelt.
+func _check_registration(router: Node) -> void:
+	_check(router.SCENES.has("escape"), "router has the escape route")
+	var bridge: Script = load("res://scripts/systems/host_bridge.gd")
+	_check(bridge.validated_options({"game": "escape"}).scene == "escape", "host may start game=escape")
+	var boot: Script = load("res://scripts/app/app_boot.gd")
+	_check(boot.TITLE_BY_SCENE.get("escape", "") == "LUMOS ESCAPE ROOM", "boot screen names the escape room")
+	_check(ResourceLoader.exists(str(boot.COVER_BY_SCENE.get("escape", ""))), "boot cover from a real room capture")
+	var source: String = FileAccess.get_file_as_string("res://scripts/app/app_boot.gd")
+	_check(source.contains('"stars", "escape"'), "app_boot accepts --scene=escape")
+	var routes = load("res://scripts/games/game_hub_routes.gd")
+	var listed := false
+	for entry in routes.ENTRIES:
+		listed = listed or str(entry.destination) == "escape"
+	_check(listed, "game hub lists the escape room")
+	_check(ResourceLoader.exists("res://assets/games/hub/escape.webp"), "hub tile picture exists")
+	var options: Dictionary = routes.launch_options_for("escape", {"childKey": "kind_a"}, 3, "Deutsch")
+	_check(int(options.get("grade", 0)) == 3 and str(options.get("childKey", "")) == "kind_a", "hub keeps grade and child for the room")
+
+
 func _run() -> void:
 	root.size = Vector2i(1280, 720)
 	var router := root.get_node("/root/SceneRouter")
+	_check_registration(router)
 	router.launch_options = {"grade": 1, "childKey": "escape_probe"}
 	var save := "user://lumo_escape_escape_probe.json"
 	if FileAccess.file_exists(save):
