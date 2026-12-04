@@ -137,7 +137,17 @@ lenkt der vorhandene Referenz-Testfahrer. Beide Rennen verwenden Seed `20261129`
 Geprüft werden unter anderem die zwei getrennten Streckenbilder, die Bodenfreiheit
 aller vier sichtbaren Reifen vor dem Countdown, zwei Runden mit 16 Checkpoints und
 die Rückkehr in die Kart-Landing. In Tiefenrausch wird die Position des Karts im
-Kameraausschnitt während beider Loopings erfasst.
+Kameraausschnitt während beider Loopings erfasst. Der Bericht `prisms` enthält
+die Zahl der chronologisch geprüften Ziehungen aller Fahrer sowie die
+Spielerziehungen und ihre Auflösung im Renn-HUD.
+
+Mit `--use-first-item` zusätzlich hinter `--course=…` tippt der Test mit einem
+zweiten Finger auf das erste fertige Item, hält dabei weiter Gas und erwartet
+eine weitere normale Prisma-Auflösung. Für vergleichbare Runden- und Ladezeiten
+den Aufruf ohne diese Option verwenden.
+Der Lauf ohne Rettung bleibt auch im Zweifinger-Szenario Pflicht: In Apex wurden
+bei diesem Seed beide Items angezeigt, das Kart brauchte aber eine Rettung.
+Tiefenrausch absolvierte dasselbe Szenario ohne Rettung.
 
 Für gerenderte Bilder den `godot`-Aufruf nach `--` mit
 `LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s '-screen 0 1600x900x24'` starten und

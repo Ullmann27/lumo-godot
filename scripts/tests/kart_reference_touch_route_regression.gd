@@ -22,6 +22,13 @@ var failures: Array[String] = []
 var game: Variant
 var driver: Variant
 var rendered: bool = false
+var player_draws: Array[Dictionary] = []
+var draw_cursor: int = 0
+var last_draw_time: float = -1.0
+var waiting_for_reveal: String = ""
+var revealed_draws: int = 0
+var use_first_item: bool = false
+var first_item_used: bool = false
 
 
 func _initialize() -> void:
@@ -29,6 +36,8 @@ func _initialize() -> void:
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--course="):
 			course = argument.trim_prefix("--course=")
+		elif argument == "--use-first-item":
+			use_first_item = true
 	call_deferred("_run")
 
 
@@ -138,6 +147,35 @@ func _step() -> float:
 	return float(Time.get_ticks_usec() - began) / 1000.0
 
 
+func _observe_prisms() -> void:
+	var draws: Array[Dictionary] = game.item_telemetry.draws
+	while draw_cursor < draws.size():
+		var draw: Dictionary = draws[draw_cursor]
+		_require(float(draw.t) >= last_draw_time, "Prismen-Ziehungen folgen der Rennzeit")
+		last_draw_time = float(draw.t)
+		draw_cursor += 1
+		if int(draw.who) != -1:
+			continue
+		player_draws.append(draw.duplicate())
+		waiting_for_reveal = str(draw.item)
+		_require(not waiting_for_reveal.is_empty() and game.item == waiting_for_reveal
+			and game.item_hud.visible and float(game.item_hud.state.get("roulette", 0.0)) > 0.0,
+			"Gefahrenes Prisma startet die sichtbare Lotterie: " + waiting_for_reveal)
+	if not waiting_for_reveal.is_empty() and game.item_roulette_time <= 0.0:
+		_require(game.item_button.is_visible_in_tree() and not game.item_button.disabled
+			and game.item_button.item_kind == waiting_for_reveal
+			and str(game.item_hud.state.get("item", "")) == waiting_for_reveal,
+			"Lotterie zeigt danach genau das gezogene Item: " + waiting_for_reveal)
+		waiting_for_reveal = ""
+		revealed_draws += 1
+		if use_first_item and revealed_draws == 1 and not game.item_button.disabled:
+			_touch(game.item_button, true, 3)
+			_touch(game.item_button, false, 3)
+			first_item_used = game.item.is_empty()
+			_require(first_item_used and game.gas_held,
+				"Erstes Item per zweitem Finger benutzt, Gaspedal bleibt gehalten")
+
+
 func _run() -> void:
 	root.size = Vector2i(1280, 720)
 	rendered = DisplayServer.get_name() != "headless"
@@ -221,10 +259,17 @@ func _run() -> void:
 	var loop_captured: bool = false
 	var loop_frames: int = 0
 	var kart_outside_loop_camera: int = 0
+	var rescues: Array[Dictionary] = []
 	while not game.finished and steps.size() < MAX_STEPS:
 		var sample_frame := rendered and steps.size() < FRAME_SAMPLE_STEPS
 		var began := Time.get_ticks_usec()
+		var before: float = game.previous_road_distance
 		steps.append(_step())
+		if int(game.reset_count) > rescues.size():
+			rescues.append({"t": game.elapsed, "from_m": before,
+				"to_m": game.previous_road_distance, "message": game.message.text})
+		if not game.finished:
+			_observe_prisms()
 		if game.loop_state.active:
 			loop_frames += 1
 			var camera: Camera3D = game.camera
@@ -247,6 +292,10 @@ func _run() -> void:
 	_require(int(game.checkpoint_index) == 16, "all sixteen gates")
 	_require(int(game.reset_count) == 0, "no rescue reset")
 	_require(game.lap_times.size() == game.TOTAL_LAPS, "Zwei echte Rundenzeiten")
+	_require(revealed_draws > 0, "Mindestens ein gefahrenes Prisma wurde im HUD aufgelöst")
+	if use_first_item:
+		_require(first_item_used and revealed_draws >= 2,
+			"Nächstes gefahrenes Prisma nach Itemeinsatz im HUD aufgelöst")
 	if course == "tiefenrausch":
 		_require(int(game.loop_count) == game.TOTAL_LAPS, "Looping auf beiden Runden gefahren")
 		_require(loop_frames > 0 and kart_outside_loop_camera == 0,
@@ -261,7 +310,8 @@ func _run() -> void:
 	var race: Dictionary = {"finished": game.finished, "simulated_seconds": snappedf(game.elapsed, 0.01),
 		"checkpoints": game.checkpoint_index, "laps": game.lap_times.size(),
 		"loops": game.loop_count, "loop_steps": loop_frames,
-		"kart_outside_loop_camera": kart_outside_loop_camera, "resets": game.reset_count}
+		"kart_outside_loop_camera": kart_outside_loop_camera, "resets": game.reset_count,
+		"rescue_details": rescues}
 
 	var result: Control = game.modal_column.find_child("ResultSecondary", true, false)
 	if is_instance_valid(result):
@@ -281,6 +331,8 @@ func _run() -> void:
 	var report: Dictionary = {"course": course, "seed": SEED,
 		"load_ms": {"scene_to_menu": snappedf(scene_ms, 0.1), "touch_to_race": snappedf(cold_ms, 0.1)},
 		"start_tyres_mm": gaps, "race": race, "race_step_cpu": _summary(steps),
+		"prisms": {"draws": draw_cursor, "player_draws": player_draws, "hud_reveals": revealed_draws,
+			"first_item_used": first_item_used},
 		"opening_frame_wall": _summary(frames),
 		"renderer": RenderingServer.get_current_rendering_method(),
 		"display": DisplayServer.get_name(),
