@@ -55,9 +55,8 @@ const STYLES := {
 }
 
 
-## Dschungelherz baut seine Fahrbahn selbst (Erdweg im Regenwald) und steht deshalb
-## nicht in der Belagtabelle; ohne diesen Eintrag fuhr es mit Asphalt-Effekten.
-const TRACK_OVERRIDES := {"jungle_emerald_3600": SURFACES.FOREST_PATH}
+## Die selbst gebauten Erdwege stehen nicht in der Belagtabelle.
+const TRACK_OVERRIDES := {"jungle_emerald_3600": SURFACES.FOREST_PATH, "dino_schlucht": SURFACES.FOREST_PATH}
 
 
 static func for_track(track_id: String) -> Dictionary:

@@ -20,7 +20,7 @@ const TEARDOWN = preload("res://scripts/tests/helpers/kart_scene_teardown.gd")
 const STEP := 1.0 / 60.0
 ## Courses on loose or special ground must not drive with plain asphalt effects.
 const EXPECTED_SURFACE := {
-	"zauberwald": "forest", "jungle_emerald_3600": "forest", "desert_drift": "sand",
+	"zauberwald": "forest", "jungle_emerald_3600": "forest", "dino_schlucht": "forest", "desert_drift": "sand",
 	"winter_sprint": "snow", "volcano_night": "lava", "galaxy_ringway": "starglass",
 }
 
