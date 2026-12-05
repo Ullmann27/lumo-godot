@@ -86,6 +86,17 @@ func _continuous_rival_loops() -> void:
 		game.racing = true
 		assert(game.opponents.size() == 5, "Scenario contains five real rivals")
 		var start: float = float(game.world.loop_layout.start) - 52.0
+		# The ring stands on its own branch road since the branch layout: 26 m
+		# further along and beside the main lane, where Sonnenhafen has already
+		# dropped about a metre. Height is therefore measured from the foot of
+		# the ring itself, not from the main road at the branch entry.
+		var loop_layout: Dictionary = game.world.loop_layout
+		var loop = game.world.STUNT.LOOP
+		var ring_foot_u: float = 0.25 if bool(loop_layout.get("branch", false)) else 0.0
+		var ring_foot: float = loop.point(game.world, loop_layout, ring_foot_u).y
+		var ring_top: float = ring_foot
+		for sample in range(1001):
+			ring_top = maxf(ring_top, loop.point(game.world, loop_layout, sample / 1000.0).y)
 		var highest: Dictionary = {1: 0.0, 3: 0.0}
 		var inverted: Dictionary = {1: false, 3: false}
 		for index in range(game.opponents.size()):
@@ -102,10 +113,7 @@ func _continuous_rival_loops() -> void:
 			completed = 0
 			for index in [1, 3]:
 				var rival = game.opponents[index]
-				highest[index] = maxf(
-					highest[index],
-					rival.position.y - game.world.position_at(float(game.world.loop_layout.start)).y
-				)
+				highest[index] = maxf(highest[index], rival.position.y - ring_foot)
 				inverted[index] = inverted[index] or rival.basis.y.dot(Vector3.UP) < -0.98
 				if inverted[index] and not saved_at_apex:
 					var at_save: Vector3 = rival.position
@@ -139,6 +147,10 @@ func _continuous_rival_loops() -> void:
 		for index in [1, 3]:
 			assert(
 				highest[index] > 15.0 and inverted[index], "AI physically reaches apex upside down"
+			)
+			assert(
+				highest[index] > ring_top - ring_foot - 0.25,
+				"AI passes the actual top of the built ring, not a lower shortcut"
 			)
 		print(
 			(

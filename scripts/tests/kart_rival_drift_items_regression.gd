@@ -2,6 +2,9 @@ extends SceneTree
 ## Production driving earns the drift charge used by resonance, then item
 ## tactics affect nearby rivals as well as the player with the same warning.
 const STEP: float = 1.0 / 60.0
+const RESONANCE = preload("res://scripts/games/kart_resonance_system.gd")
+const RACECRAFT = preload("res://scripts/games/kart_rival_racecraft.gd")
+const CATALOG = preload("res://scripts/games/kart_catalog.gd")
 var game
 var failed: bool = false
 
@@ -39,22 +42,42 @@ func _run() -> void:
 	game.distance = 1200.0
 	game.player.transform = game.world.reset_transform(game.distance, 0.0)
 	game.speed = 0.0
+	# Rivals follow their own drivetrain since the driving rework: they leave
+	# the grid from a standstill instead of jumping to their target speed. The
+	# ring is graded against the kart's own top speed for rivals and the child
+	# alike, so a pickup during the launch is honestly worth less than gold.
+	# Production driving therefore continues until the rival holds a drift
+	# that this same rule grades as gold; nothing is injected or lowered.
+	var cruise: float = RACECRAFT.cruise_speed(
+		game.opponents[0].kart_style, CATALOG.entry(CATALOG.DIFFICULTIES, game.difficulty), 0
+	)
 	var maximum_charge: float = 0.0
 	var frames: int = 0
+	var first_charge_frames: int = 0
+	var launch_tier: int = -1
+	var gold_grade: bool = false
 	for frame in range(2400):
 		game.elapsed += STEP
 		game._drive_opponents(STEP)
 		frames = frame + 1
-		maximum_charge = maxf(
-			maximum_charge, float(game.opponents[0].get_meta("racecraft_drift_charge", 0.0))
-		)
-		if maximum_charge >= 1.0:
+		var charge: float = float(game.opponents[0].get_meta("racecraft_drift_charge", 0.0))
+		var pace: float = absf(game.opponents[0].motion_speed)
+		maximum_charge = maxf(maximum_charge, charge)
+		if charge >= 1.0 and first_charge_frames == 0:
+			first_charge_frames = frames
+			launch_tier = int(RESONANCE.award(pace, cruise, 0.0, charge, false).tier)
+		if charge >= 1.0 and int(RESONANCE.award(pace, cruise, 0.0, charge, false).tier) == 2:
+			gold_grade = true
 			break
 	_check(maximum_charge >= 1.0, "Actual road driving must earn a sustained drift charge")
+	_check(first_charge_frames > 0 and launch_tier < 2,
+		"A drift charged while still accelerating off the grid must not be graded as gold")
+	_check(gold_grade, "Production driving must reach a charged drift that the ring grades as gold")
 	print(
 		(
-			"[KartRivalDrift] charge %.3f earned after %.2fs of production driving"
-			% [maximum_charge, frames * STEP]
+			"[KartRivalDrift] charge %.3f first earned after %.2fs (launch tier %d); gold-grade drift after %.2fs, %.1f of %.1f m/s"
+			% [maximum_charge, first_charge_frames * STEP, launch_tier, frames * STEP,
+				absf(game.opponents[0].motion_speed), cruise]
 		)
 	)
 	# A resonance gate is placed on the observed driven line. It is crossed
