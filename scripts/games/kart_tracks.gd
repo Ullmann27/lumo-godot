@@ -8,6 +8,7 @@ const HARBOR_LONG = preload("res://scripts/games/kart_sonnenhafen_long_course.gd
 const JUNGLE = preload("res://scripts/games/kart_jungle_course.gd")
 const GARDEN = preload("res://scripts/games/garden/kart_garden_course.gd")
 const WINDWERK = preload("res://scripts/games/windwerk/kart_windwerk_course.gd")
+const DINO = preload("res://scripts/games/dino/kart_dino_course.gd")
 ## Signatur-Strecken mit eigener Welt (scripts/games/kart_signature/, Team B1).
 const SIGNATURE = preload("res://scripts/games/kart_signature/kart_signature_tracks.gd")
 const REFERENCES = preload("res://scripts/games/kart_reference_courses.gd")
@@ -22,6 +23,7 @@ static func _all_ids() -> Array[String]:
 	result.append(WINDWERK.ID)
 	result.append_array(SIGNATURE.IDS)
 	result.append_array(REFERENCES.IDS)
+	result.append(DINO.ID)
 	result.make_read_only()
 	return result
 
@@ -31,6 +33,8 @@ static func definition(id: String) -> Dictionary:
 
 
 static func _unversioned_definition(id: String) -> Dictionary:
+	if id == DINO.ID:
+		return DINO.definition()
 	if REFERENCES.has(id):
 		return REFERENCES.definition(id)
 	if SIGNATURE.has(id):

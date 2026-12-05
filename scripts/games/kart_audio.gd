@@ -18,7 +18,7 @@ const MUSIC_THEMES := {
 	"windwerk_3000": "coast", "vulkanexpress_3100": "mountain", "wolkensturm_3300": "coast",
 	"kristallflut_2800": "neon", "jungle_emerald_3600": "forest",
 	"sternwarte_2700": "mountain",
-	"apex_lagune": "coast", "tiefenrausch": "mountain",
+	"apex_lagune": "coast", "tiefenrausch": "mountain", "dino_schlucht": "forest",
 	# The cavern uses a different licensed master, not a second alias of mountain.
 	"tiefenrausch/cavern": "neon",
 	"jungle_emerald_3600/main": "forest", "jungle_emerald_3600/calm": "forest",
