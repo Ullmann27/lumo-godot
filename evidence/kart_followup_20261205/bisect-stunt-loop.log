@@ -1,0 +1,86 @@
+running '/tmp/lumo-fu/bisect_stunt.sh'
+Bisecting: 321 revisions left to test after this (roughly 8 steps)
+[e0f70a3afa134df895989fbab132470419f70341] fix(world): preserve quest and card integrity and verify grade-specific dialogues
+running '/tmp/lumo-fu/bisect_stunt.sh'
+Bisecting: 159 revisions left to test after this (roughly 7 steps)
+[72663bd9edecdb5b4b052b950c0b220708eab8a8] Werkstattteile frei zeigen und Höhenprofil sowie Sternenpost-Beleg prüfen
+running '/tmp/lumo-fu/bisect_stunt.sh'
+Bisecting: 79 revisions left to test after this (roughly 6 steps)
+[096866a09c9d8579132cdc8b7da197aca1c8a3f3] fix(kart): honor swept ramp launch and clear complete planet and water views
+running '/tmp/lumo-fu/bisect_stunt.sh'
+Bisecting: 39 revisions left to test after this (roughly 5 steps)
+[f41a9975e6c641ddbbd2922b7313a9e88bcc2da5] Expand safe surprise pickup rows and stage four physical kart item effects
+running '/tmp/lumo-fu/bisect_stunt.sh'
+SCRIPT ERROR: Parse Error: Expected indented block after "for" block.
+ERROR: Failed to load script "res://scripts/games/kart_island.gd" with error "Parse error".
+SCRIPT ERROR: Invalid assignment of property or key 'lightweight' with value of type 'bool' on a base object of type 'Node3D'.
+Bisecting: 39 revisions left to test after this (roughly 5 steps)
+[208f644e31c1c7897933efcf16e4a90ca6f0d46d] Build Lumos Windwerk as a calibrated three-kilometre two-lap kart course
+running '/tmp/lumo-fu/bisect_stunt.sh'
+Bisecting: 29 revisions left to test after this (roughly 5 steps)
+[bfe1a90e54d3c990873358691b7a14baae1da67b] Offer a 60-second free-for-all in the crystal arena
+running '/tmp/lumo-fu/bisect_stunt.sh'
+Bisecting: 14 revisions left to test after this (roughly 4 steps)
+[29ac19f8984b510e5add531f15e555a98c72bed4] fix(export): pin Windwerk film UID for clean Godot 4.6.3 packaging [skip ci]
+running '/tmp/lumo-fu/bisect_stunt.sh'
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[7918521a3dfe2724aeaf7ded8c33003feaf3c040] feat(kart): persist chosen player names and friendships with separate live race invitations
+running '/tmp/lumo-fu/bisect_stunt.sh'
+SCRIPT ERROR: Assertion failed: Exit preserves steering position on the exit lane
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[d169e1555d8f5ee39e0b06153927f518df4cdb0e] test(kart): verify all-course action, exact loop seams and actual rendered vehicle combinations
+running '/tmp/lumo-fu/bisect_stunt.sh'
+SCRIPT ERROR: Assertion failed: Exit preserves steering position on the exit lane
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[72571c17d24eb27846e7b24d4bdacc916cc41158] checkpoint(kart): preserve all-track spectacle and live race transport [skip ci]
+running '/tmp/lumo-fu/bisect_stunt.sh'
+SCRIPT ERROR: Assertion failed: Exit preserves steering position on the exit lane
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[587bf3e5ad2bf7f7acfcfe367694e978dcce3942] checkpoint(kart): complete route seam coverage and all-course render probes [skip ci]
+running '/tmp/lumo-fu/bisect_stunt.sh'
+SCRIPT ERROR: Assertion failed: Exit preserves steering position on the exit lane
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[c0b781ee95efa2feaf57642f673d3c0726fb1e30] checkpoint(kart): preserve maximum-boost driving cases and correct real-renderer verification [skip ci]
+running '/tmp/lumo-fu/bisect_stunt.sh'
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[a5b0db7fbb3b486b9e1b05c29a718b67586a8096] checkpoint(kart): add hardware combination and actual rendered garage probes [skip ci]
+running '/tmp/lumo-fu/bisect_stunt.sh'
+SCRIPT ERROR: Assertion failed: Exit preserves steering position on the exit lane
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[447ff8956a2942bafae775a9be62edb339f64cca] feat(kart): connect persistent friend presence, actual loadouts and loop tuning; verify rendered courses
+running '/tmp/lumo-fu/bisect_stunt.sh'
+SCRIPT ERROR: Assertion failed: Exit preserves steering position on the exit lane
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[c9205ead757d04e362ff946c3121891e99830f7f] test(kart): execute pinned engine and real WebSocket checks after runtime outage
+running '/tmp/lumo-fu/bisect_stunt.sh'
+SCRIPT ERROR: Assertion failed: Exit preserves steering position on the exit lane
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[30571b66f1a647170227fedc586d747d49eb52b2] checkpoint(kart): add nine physical hardware choices and modern vehicle detail [skip ci]
+running '/tmp/lumo-fu/bisect_stunt.sh'
+SCRIPT ERROR: Assertion failed: Exit preserves steering position on the exit lane
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[8ff0b372c661cd0056b01b25a2f3197824635d36] checkpoint(kart): align real ramp mesh and add live friend race scene verification [skip ci]
+running '/tmp/lumo-fu/bisect_stunt.sh'
+SCRIPT ERROR: Assertion failed: Exit preserves steering position on the exit lane
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[72fcabd8fdd8090d9b7126c608c7059c6ead869a] checkpoint(kart): bound precision-jump approach with visible physical braking zone and hardware extrema [skip ci]
+running '/tmp/lumo-fu/bisect_stunt.sh'
+Bisecting: 4 revisions left to test after this (roughly 3 steps)
+[dbe26042b67ff87ea822146fc1f63c830740f504] checkpoint(kart): preserve physical loop branch work after runtime outage [skip ci]
+running '/tmp/lumo-fu/bisect_stunt.sh'
+SCRIPT ERROR: Assertion failed: Exit preserves steering position on the exit lane
+There are only 'skip'ped commits left to test.
+The first 'bad' commit could be any of:
+587bf3e5ad2bf7f7acfcfe367694e978dcce3942
+a5b0db7fbb3b486b9e1b05c29a718b67586a8096
+c9205ead757d04e362ff946c3121891e99830f7f
+d169e1555d8f5ee39e0b06153927f518df4cdb0e
+72571c17d24eb27846e7b24d4bdacc916cc41158
+7918521a3dfe2724aeaf7ded8c33003feaf3c040
+30571b66f1a647170227fedc586d747d49eb52b2
+8ff0b372c661cd0056b01b25a2f3197824635d36
+447ff8956a2942bafae775a9be62edb339f64cca
+dbe26042b67ff87ea822146fc1f63c830740f504
+72fcabd8fdd8090d9b7126c608c7059c6ead869a
+We cannot bisect more!
+error: bisect run cannot continue any more

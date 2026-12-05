@@ -1,0 +1,71 @@
+running '/tmp/lumo-fu/bisect_rival.sh'
+Bisecting: 321 revisions left to test after this (roughly 8 steps)
+[e0f70a3afa134df895989fbab132470419f70341] fix(world): preserve quest and card integrity and verify grade-specific dialogues
+running '/tmp/lumo-fu/bisect_rival.sh'
+Bisecting: 159 revisions left to test after this (roughly 7 steps)
+[30084654b195343b04e13c83da9e2666c7663c96] fix(kart): integrate audio safety and readable reference-course cues
+running '/tmp/lumo-fu/bisect_rival.sh'
+Bisecting: 80 revisions left to test after this (roughly 6 steps)
+[96ad52c432bb6b963aef684813e7276750535283] Sonnenhafen mit gestaffelter Felsküste und eigener Farbregie inszenieren
+running '/tmp/lumo-fu/bisect_rival.sh'
+Bisecting: 40 revisions left to test after this (roughly 5 steps)
+[c805f1223077341319d03691461aaa238d833a9e] Merge branch 'opus/agent-b3-fahrspass' into tmp/godot-int
+running '/tmp/lumo-fu/bisect_rival.sh'
+Bisecting: 19 revisions left to test after this (roughly 4 steps)
+[cfdde84fcb4df1afdcf5f9a4308ca33b33392be4] docs(qa): inventory of figures, rigs, clips and karts; clip sheet capture tool
+running '/tmp/lumo-fu/bisect_rival.sh'
+Bisecting: 11 revisions left to test after this (roughly 3 steps)
+[6317df1beaeace8cb6189dbdf5383763c86e7292] Merge branch 'opus/agent-b3-spiele' into tmp/godot-int
+running '/tmp/lumo-fu/bisect_rival.sh'
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[fcccff29b728f717b0dc0e533da93dafb9831f8d] Merge branch 'opus/agent-c12-welt' into tmp/godot-int
+running '/tmp/lumo-fu/bisect_rival.sh'
+Bisecting: 2 revisions left to test after this (roughly 2 steps)
+[3e35c9a440bb9fbb4f43fc550c5ab20e0fe1285e] Merge branch 'opus/agent-b2-figuren' into tmp/godot-int
+running '/tmp/lumo-fu/bisect_rival.sh'
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[53f89a2f01d5f9bb0239e2d34ed9545b895a29f8] Kart-Gegner: vorausschauend bremsen, Antriebsgrenze, Windschatten, kleine Fehler, Platz machen
+running '/tmp/lumo-fu/bisect_rival.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[0d51562e35035ed36a3524514730eb6cb27e5dd8] Kart Fahrgefühl: Untergrund, Kamera-Körpersprache, Gangwechsel, Rempler, vier Grafikstufen
+running '/tmp/lumo-fu/bisect_rival.sh'
+53f89a2f01d5f9bb0239e2d34ed9545b895a29f8 is the first 'bad' commit
+commit 53f89a2f01d5f9bb0239e2d34ed9545b895a29f8
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Nov 26 06:39:53 2026 +0000
+
+    Kart-Gegner: vorausschauend bremsen, Antriebsgrenze, Windschatten, kleine Fehler, Platz machen
+    
+    - kart_rival_driving: Kurven über die echte Strecke voraus lesen (v² = v_Kurve² +
+      2·a·d, Horizont/Planbremsung je Stufe), Tempo folgt dem eigenen Antrieb
+      (bisher sprang es bis 3000 m/s² je Takt), Bremslichter zeigen den Bremspunkt.
+    - Abenteuer/Extrem: Windschatten mit denselben Regeln wie beim Kind.
+    - Geplante kleine Fehler an Kurven (zu weit hinaus / Gas weg), je Rennen
+      deterministisch, nie neben einem anderen Kart, nie über die Planke hinaus;
+      Entdecken häufig, Extrem selten.
+    - Entdecken: Rivale macht Platz, wenn das Kind von hinten schneller kommt.
+    - Extrem: Kurvenhaftung 17 -> 19,5 (klar schneller als Abenteuer bei echter
+      Beschleunigung).
+    - Kind-Kart, Entdecken: Lenkhilfe 2.0 am Fahrbahnrand (weich ansteigend, gegen
+      Driften zur Planke) und Planke kostet nur halb so viel Tempo.
+    - Tests: kart_rival_ai_regression (alle Strecken, Stufen, Hängenbleiben,
+      Überholen, Items, Fehler, Windschatten, Antriebsgrenze); tools/kart_fairness_report.py.
+    - kart_ai_behavior_regression: Linientreue ohne Sammelzonen-Prismen gemessen
+      (Prismen werden absichtlich angefahren, wie Ringe; Begründung im Test).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_016mth9YyHyTUiPSRD8TE3gv
+
+ scripts/games/kart_child_assist.gd           |  26 +++
+ scripts/games/kart_island.gd                 |  42 +++-
+ scripts/games/kart_rival_driving.gd          | 306 +++++++++++++++++++++++++
+ scripts/games/kart_rival_racecraft.gd        |   2 +-
+ scripts/tests/kart_ai_behavior_regression.gd |   4 +
+ scripts/tests/kart_rival_ai_regression.gd    | 320 +++++++++++++++++++++++++++
+ tools/kart_fairness_report.py                |  84 +++++++
+ 7 files changed, 778 insertions(+), 6 deletions(-)
+ create mode 100644 scripts/games/kart_child_assist.gd
+ create mode 100644 scripts/games/kart_rival_driving.gd
+ create mode 100644 scripts/tests/kart_rival_ai_regression.gd
+ create mode 100755 tools/kart_fairness_report.py
+bisect found first 'bad' commit

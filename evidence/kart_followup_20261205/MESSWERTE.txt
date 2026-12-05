@@ -1,0 +1,27 @@
+LUMO Kart – Messwerte zu den zwei Regressionen (Godot 4.6.3, lumo-godot)
+Folge-Zweig followup/lumo-nach-2126-20261205, Commit 7d165726605f68e0e5ffa8a83d3a2728caf67201 (Basis 7d6be253)
+
+1) kart_rival_drift_items_regression
+ Bisect cf039ad8 (gut) .. 7d6be253 (schlecht): erster roter Commit 53f89a2f01d5f9bb0239e2d34ed9545b895a29f8 (26.11.2026)
+ Vorher am Tor: Tempo 18,16 von 48,32 m/s (Anteil 0,376), Linie 0,000 m, Ladung 1,025 -> Wert 0,715 = Silber (shield)
+ Nachher: Ladung erstmals nach 0,67 s (Stufe 1); Gold-Drift nach 1,17 s bei 35,7 von 48,3 m/s -> PASS
+ 120 s echte Fahrt, 5 Rivalen (measure_items.gd): geladene Drift-Takte / davon Gold erreichbar
+  sonnenhafen flott 11334 / 11068   pro 12654 / 12351
+  bergwelt    flott 15495 / 15448   pro 14984 / 14955
+  apex_lagune flott 12330 / 11273   pro 11175 / 10893
+
+2) kart_stunt_continuity_regression
+ Bisect: rot innerhalb dbe26042..72fcabd8 (23.11.2026, Abzweig-Bauweise des Loopings; 11 Commits nicht einzeln trennbar)
+ Geometrie Sonnenhafen (loop_geom.gd): Strasse am Abzweig 13,724 m; Ringfuss 12,702 m; Scheitel 28,615 m; Radius 8,00 m
+  Scheitel ueber Abzweig 14,891 m; Scheitel ueber Ringfuss 15,913 m
+ Rivalen: vorher gemessen 14,84 m (alter Bezug); jetzt 15,86 / 15,86 m (flott) und 15,87 / 15,87 m (pro) -> PASS
+
+3) tools/validate_2014.sh, unveraendertes Skript, auf 7d165726
+ PASS: LoopContact, KartRacecraft, KartRivalDrift, KartFullField, SonnenhafenGeneration, StuntContinuity
+ FAIL: PlayerFullRoute -> Skript endet dort; die uebrigen 11 Proben liefen in diesem Lauf nicht.
+
+KORREKTUR zu frueherer Angabe ("16 von 18 bestanden" auf 7d6be253):
+ Der damalige Einzelproben-Lauf wertete eine Probe ohne PASS-Zeile faelschlich als bestanden.
+ Tatsaechlich hatten auf 7d6be253 vier Proben keine PASS-Zeile: KartRivalDrift, StuntContinuity,
+ PlayerFullRoute und MenuDepth ("high-tier draw calls stay in the mobile preview budget", 234 Draw Calls). 14 von 18 bestanden.
+ Ob PlayerFullRoute und MenuDepth schon auf dem 2125-Pin 8b761dc9 rot sind, ist NICHT geprueft.
