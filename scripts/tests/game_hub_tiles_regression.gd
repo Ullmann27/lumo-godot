@@ -6,7 +6,7 @@ extends SceneTree
 
 const ROUTES := [
 	"kart", "settlement", "jump", "run", "skypost", "puzzle", "treasure", "world",
-	"rhythm", "build", "stars"
+	"rhythm", "build", "stars", "escape"
 ]
 const DENSITY: float = 2.625
 

@@ -12,6 +12,14 @@ const MESHY_DESIGNS: Array[String] = [
 	"turbo", "zuri_volt", "blitz", "terra", "koloss", "phantom", "stella",
 ]
 
+# Exact carry-forward of the last signed 2127 fleet, not the legacy 14-mesh subset.
+const PREVIOUS_SIGNED_IDS: Array[String] = [
+	"comet", "gecko_velo", "boru_rally", "glider", "nala_comet", "noa_tide", "iva_aurora",
+	"turbo", "zuri_volt", "blitz", "terra", "koloss", "phantom", "stella", "kupferpfeil",
+	"duenenspur", "schneewacht", "kristallfalter", "hafenflitzer", "glutstrom",
+	"wolkenkurier", "mooslaeufer", "mondsprint", "werkmeister",
+]
+
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -41,6 +49,8 @@ func _geometry(node: Node3D, kart, result: Dictionary) -> void:
 func _run() -> void:
 	root.size = Vector2i(1280, 720)
 	assert(CATALOG.KARTS.size() == 24)
+	for id in PREVIOUS_SIGNED_IDS:
+		assert(FLEET.ids().has(id), "Previously signed vehicle missing: " + id)
 	var seen: Dictionary = {}
 	var signatures: Dictionary = {}
 	var shell_geometry: Dictionary = {}
@@ -202,15 +212,22 @@ func _run() -> void:
 	game.set_physics_process(false)
 	game.lightweight = true
 	for id in FLEET.ids():
-		game._start_selected_race(
-			{
-				"mode": "training",
-				"driver": "fox",
-				"kart": id,
-				"track": "sonnenhafen",
-				"difficulty": "flott"
-			}
-		)
+		var live_garage = game.garage
+		assert(is_instance_valid(live_garage) and game.menu_active, id + ": opens from the live garage")
+		# Test profile only. Never grant or persist progress stars.
+		live_garage.stars = 1000
+		live_garage.unlocked_ids = PREVIOUS_SIGNED_IDS.duplicate()
+		live_garage.setup.merge({"mode": "training", "track": "sonnenhafen", "difficulty": "flott"}, true)
+		live_garage.step = 2
+		live_garage._refresh()
+		live_garage._select("kart", id)
+		await _settle()
+		assert(live_garage.setup.kart == id and live_garage.preview_kart.kart_style == id,
+			id + ": actual selected and pictured garage vehicle")
+		assert(live_garage.preview_kart.production_vehicle.shell_path.ends_with("/%s.glb" % id),
+			id + ": garage shows the expected authored shell")
+		live_garage.step = 4
+		live_garage._next()
 		game._end_preview()
 		await _settle()
 		game.countdown = 0
@@ -224,11 +241,28 @@ func _run() -> void:
 		for factor in ["speed", "accel", "brake", "grip", "turn", "boost_power", "boost_time", "offroad", "stability"]:
 			assert(is_equal_approx(float(game.kart_factors[factor]), float(configured[factor])),
 				"%s uses its own %s factor in the production race" % [id, factor])
-		print("[KartFleet] road test %s: %.2f m/s after %.2f m" % [id, game.speed, game.distance])
+		assert(game.player.production_vehicle.shell_path.ends_with("/%s.glb" % id), id + ": race shell must match")
+		var original_lane: float = game.lane
+		game.steering = 0.32
+		for frame in range(12):
+			game._physics_process(1.0 / 60.0)
+		assert(absf(game.lane - original_lane) > 0.10, id + ": steering moves the kart")
+		game.steering = 0.0
+		var unbraked: float = game.speed
+		game.brake_button.button_down.emit()
+		for frame in range(24):
+			game._physics_process(1.0 / 60.0)
+		game.brake_button.button_up.emit()
+		assert(unbraked - game.speed > 2.0, id + ": working brake pedal")
+		print("[KartFleet] road test %s: %.2f m/s to %.2f m/s after brake" % [id, unbraked, game.speed])
 		game._save_session()
 		var saved := ConfigFile.new()
 		assert(saved.load(game.SESSION) == OK)
 		assert(str(saved.get_value("race", "selected_kart", "")) == id)
+		game._show_garage()
+		await _settle()
+		assert(game.menu_active and game.player == null and game.garage.setup.kart == id,
+			id + ": returns to the garage with the correct selection")
 	game.abandoned = true
 	game.queue_free()
 	await _settle()

@@ -214,9 +214,17 @@ func _check_gates() -> void:
 	audio.play_track("bergwelt")
 	audio.play_track("holo_city")
 	audio.play_menu()
+	var menu := _active_music()
 	audio.play_menu()
-	check(_playing_music_count() == 0, "return to garage retires both crossfade voices")
-	check((await _sample("garage_silent")).peak < 0.0001, "garage remains silent at the mixer")
+	_assert_song("menu", "garage soundtrack")
+	await _wall_wait(550)
+	check(_playing_music_count() == 1 and _active_music() == menu,
+		"return to garage leaves only one menu loop, without a restart")
+	check((await _sample("garage_audible")).rms > 0.001, "garage reaches the native mixer")
+	audio.set_volumes(0.0, 1.0)
+	check((await _sample("garage_music_zero")).peak < 0.0001, "garage respects the music slider")
+	audio.set_volumes(1.0, 1.0)
+	check((await _sample("garage_music_restored")).rms > 0.001, "garage music resumes")
 	audio.play_track("sonnenhafen")
 	await _wall_wait(550)
 	for gate: String in ["mute", "pause", "focus", "background"]:
@@ -254,6 +262,19 @@ func _check_gates() -> void:
 		"restored half-volume is applied to the live music player")
 
 
+func _check_selected_track_recovery() -> void:
+	audio.play_track("dino_schlucht")
+	await _wall_wait(550)
+	audio.set_muted(true)
+	_active_music().stop()
+	audio.play_track("dino_schlucht")
+	check(_playing_music_count() == 0, "a stopped deck never restarts while muted")
+	audio.set_muted(false)
+	_assert_song("forest", "recovered dinosaur race soundtrack")
+	check(_playing_music_count() == 1, "released gate restarts exactly one stopped deck")
+	check((await _sample("stopped_score_recovered")).rms > 0.001, "recovered race music reaches mixer")
+
+
 func _check_preferences_and_reentry() -> void:
 	restored_preferences_path = "user://kart_music_refresh_%d.cfg" % OS.get_process_id()
 	var saved: ConfigFile = ConfigFile.new()
@@ -276,9 +297,12 @@ func _check_preferences_and_reentry() -> void:
 	check((await _sample("detached")).peak < 0.0001, "detached audio node leaves the native mixer silent")
 	root.add_child(audio)
 	audio.play_menu()
-	check(_playing_music_count() == 0, "re-entered menu stays silent")
+	_assert_song("menu", "re-entered menu soundtrack")
+	check(_playing_music_count() == 1, "re-entered menu starts one loop")
+	check((await _sample("reentered_menu")).rms > 0.001, "re-entered menu reaches the mixer")
 	audio.play_track("bergwelt")
 	_assert_song("mountain", "same instance re-entered race")
+	await _wall_wait(550)
 	check(_playing_music_count() == 1, "same audio instance restarts one music voice after re-entry")
 	check(is_equal_approx(_active_music().volume_db, AUDIO.MUSIC_DB + linear_to_db(0.35)),
 		"scene re-entry preserves owner-restored volume")
@@ -304,6 +328,7 @@ func _run() -> void:
 	await _check_jungle_sections()
 	await _check_reference_sections()
 	await _check_gates()
+	await _check_selected_track_recovery()
 	await _check_preferences_and_reentry()
 	audio.queue_free()
 	audio = null

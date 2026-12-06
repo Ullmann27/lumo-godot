@@ -25,6 +25,12 @@ const SHOTS := {
 	"kristallflut_2800": {"f": 0.35, "back": 30.0, "h": 3.6, "off": -3.0, "abs": 1.0, "ahead": 60.0, "look_lat": 0.0, "lh": 3.0, "fov": 64.0},
 	# Sternwarten-Gipfel: Anfahrt auf die Gipfelkurve, die Sternwarte voraus.
 	"sternwarte_2700": {"f": 0.435, "back": 34.0, "h": 4.6, "off": -4.0, "abs": 1.0, "ahead": 70.0, "look_lat": 0.0, "lh": 12.0, "fov": 64.0},
+	# Dino-Schlucht: Einfahrt in den Fossilientunnel mit Schild und Kristallen.
+	"dino_schlucht": {"f": 0.175, "side": -1.0},
+	# Apex-Lagune: Küstenkurve mit Palme, Leuchtturm und Stufentempel.
+	"apex_lagune": {"f": 0.044, "side": -1.0},
+	# Tiefenrausch: Kristallkurve in der Mine mit Laternen und Stollenhütte.
+	"tiefenrausch": {"f": 0.169, "side": 1.0},
 	"sonnenhafen": {"f": 0.988, "side": 1.0},
 	"zauberwald": {"f": 0.562, "side": 1.0},
 	"bergwelt": {"f": 0.156, "side": -1.0},
