@@ -1,0 +1,31 @@
+{
+  "scope": "Lumos Escape Room, Raum 1 (Zauberbibliothek). Nur Meshy-Modelle aus Heinz' bestehendem Meshy-Abo; keine selbst gebauten Figuren oder Skelette. Ergebnis-URLs von Meshy stehen absichtlich nicht im Repository.",
+  "backup": "Originale ungekürzt in Heinz' Google Drive, Ordner Meshy_LUMO_20261204 (Freigabe eingeschränkt), mit Prüfsummenliste PRUEFSUMMEN_Meshy_LUMO_20261204.txt",
+  "models": [
+    {
+      "kind": "baby_lumo",
+      "path": "assets/creative/escape/baby_lumo_escape.glb",
+      "bytes": 2132420,
+      "sha256": "da651581fc626f83f64a8c8225c3fc79a0aaab619c753de029b76193e54f69ea",
+      "made_by": "Meshy-Rig des bestehenden Baby-Lumo mit Meshy-Animationen; zusammengeführt mit merge_baby.py: Gitter, Skin und Schlüsselbilder unverändert, Texturen auf 1024 px verkleinert",
+      "sources_sha256": {
+        "Baby-LUMO_Meshy_Rig.glb": "2ea24dd846d655352752cf047fe01cf44e426d2db10b177b1998a32bb333c4c8",
+        "Baby-LUMO_Bibliothek_10_Animationen.glb": "07917f217dd1739acb3b1aeed253c61ca8e1f369d8372bd5f878d801d335db1b",
+        "Baby-LUMO_Idle3.glb": "cbd42960914f102309e5250aa99e1a9d00d8157c79fa5287665837aa3b40c2f0",
+        "Baby-LUMO_Walking.glb": "d0e4ff787381efe5957852e0e93cd94d7f4ab872a6d3e4642eea945cfd3ce396"
+      },
+      "animations": ["Big_Wave_Hello", "Talk_with_Right_Hand_Open", "Talk_with_Hands_Open", "Talk_with_Left_Hand_Raised", "Agree_Gesture", "Confused_Scratch", "Motivational_Cheer", "Victory_Cheer", "Hop_with_Arms_Raised", "Happy_Sway_Standing", "Idle", "Walking", "Running"],
+      "not_used": "Victory_Cheer, Big_Wave_Hello und Hop_with_Arms_Raised verziehen bei hochgestreckten Armen den Ärmel (gerendert geprüft) und werden im Spiel nicht abgespielt."
+    },
+    {
+      "kind": "chest",
+      "path": "assets/creative/escape/chest.glb",
+      "bytes": 980388,
+      "sha256": "5138854407cba06140a3c221f8d2b8a5f4ad460c831cd327d8e5817eba347396",
+      "made_by": "Meshy 7.1 Text-zu-3D (Textur Meshy 7), mit reduce_prop.py (meshoptimizer 0.25) auf 20 000 Dreiecke und 1024-px-Textur verkleinert; Vergleichsbild Original/verkleinert geprüft",
+      "sources_sha256": {
+        "EscapeRoom_Truhe_Meshy71_Original.glb (aus teil000-002)": "957b98413a520624e929de51b1a5746224f34d5be94694fe1f17efb4f685f48a"
+      }
+    }
+  ]
+}
