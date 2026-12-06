@@ -592,10 +592,10 @@ func _build_world() -> void:
 	battle = null
 	crystal_mesh = _gem_mesh()
 	star_mesh = SHAPES.star()
-	if mode not in ["time_trial", "training"]:
-		# The five rival karts read their production scenes on a loader thread
-		# while the course below is being built; the opponent loop then gets
-		# finished resources instead of loading them on the main thread.
+	# Godot 4.6.3's headless Dummy renderer cannot allocate mesh RIDs on
+	# both threads (godotengine/godot#121949). Its rivals use the existing
+	# synchronous production loader in _kart_nodes. Keep prefetch on Android.
+	if mode not in ["time_trial", "training"] and DisplayServer.get_name() != "headless":
 		PRODUCTION_PREFETCH.prefetch(_rival_karts())
 	if mode == "arena":
 		arena = ARENA.new()
