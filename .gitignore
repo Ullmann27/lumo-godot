@@ -70,3 +70,8 @@ art/lumo_kart/blender/drivers/*.blend
 # Lumo-Welt: Godot legt beim Import die eingebettete Textur der beiden geprüften
 # Meshy-Modelle neben die GLB-Datei. Abgeleitete Datei, keine Quelle.
 assets/creative/lumo_world/meshy/*_0.png
+
+# Godot legt beim Import der Escape-Room-GLBs deren eingebettete Texturen als
+# Dateien ab. Quelle bleiben die eingecheckten .glb-Dateien.
+assets/creative/escape/baby_lumo_escape_tripo_material_*.jpg
+assets/creative/escape/chest_[0-9]*.jpg

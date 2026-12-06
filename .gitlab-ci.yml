@@ -1,41 +1,4 @@
-# Own-project GitLab/LFS check only; no mobile build.
-workflow:
-  auto_cancel:
-    on_new_commit: none
-  rules:
-    - if: '$CI_PROJECT_ID == "88341388" && $CI_COMMIT_BRANCH == "ci/lumo-godot-gitlab-pin-preflight-20261204" && $CI_PIPELINE_SOURCE =~ /^(web|api)$/'
-    - when: never
-stages: [preflight]
-variables:
-  GIT_DEPTH: "2"
-  GIT_LFS_SKIP_SMUDGE: "1"
-  GIT_SUBMODULE_STRATEGY: none
-native-source-preflight:
-  stage: preflight
-  image: eclipse-temurin:17-jdk-noble
-  tags: [saas-linux-medium-amd64]
-  resource_group: lumo-godot-native-source-preflight
-  timeout: 15m
-  interruptible: false
-  before_script:
-    - apt-get -o Acquire::Retries=2 update -qq
-    - apt-get -o Acquire::Retries=2 install -y --no-install-recommends git git-lfs ca-certificates
-  script:
-    - |
-      set -eu
-      expected_url=https://gitlab.com/continuum-devicce-ai-group1/lumo-godot.git
-      pin=4bdc2b17faec435106006ed1a1c914d7ec27119a
-      test "$CI_SERVER_HOST" = gitlab.com
-      test "$CI_PROJECT_ID" = 88341388
-      test "$(git rev-parse HEAD^)" = "$pin"
-      test -n "$CI_JOB_TOKEN"
-      test "$(git rev-parse --verify "$pin^{commit}")" = "$pin"
-      tree=$(git rev-parse "$pin^{tree}")
-      git lfs install --local --skip-smudge >/dev/null
-      git -c "lfs.url=$expected_url/info/lfs" lfs fetch origin "$pin"
-      git lfs fsck --objects "$pin"
-      printf '{"provider":"gitlab","project":88341388,"commit":"%s","tree":"%s","lfs_ok":true,"apk_built":false,"pipeline_id":"%s"}\n' "$pin" "$tree" "$CI_PIPELINE_ID" > gitlab-native-preflight.json
-  artifacts:
-    access: developer
-    expire_in: 3 days
-    paths: [gitlab-native-preflight.json]
+# Canonical product is freshly fetched after completed first GitHub acceptance.
+# Historical migration branches retain their original CI and evidence.
+include:
+  - local: /.gitlab/ci/dual-native.yml
