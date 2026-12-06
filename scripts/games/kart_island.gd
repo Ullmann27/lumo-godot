@@ -3741,9 +3741,11 @@ func _drive_opponents(delta: float) -> void:
 			target_speed = minf(target_speed, absf(rival.motion_speed) + 30.0 * delta)
 		var precision_factors: Dictionary = RIVAL_RACECRAFT.factors(rival.kart_style, i, difficulty)
 		var contact_state: Dictionary = rival.get_meta(&"surface_contact_velocity", {})
+		var contact_speed: float = absf(rival.motion_speed)
 		var has_contact_state: bool = int(contact_state.get("world", -1)) == world.get_instance_id() \
 			and elapsed - float(contact_state.get("time", -1.0)) <= delta * 2.1 \
-			and rival.position.distance_squared_to(contact_state.get("position", rival.position)) < 9.0
+			and rival.position.distance_squared_to(contact_state.get("position", rival.position)) < 9.0 \
+			and is_equal_approx(contact_speed, float(contact_state.get("committed_speed", -1.0)))
 		# Keep the drivetrain's scalar speed and the tyre-contact velocity apart,
 		# exactly as `speed` and `physical_velocity` are kept for the player.
 		# Feeding the grip-filtered vector back into the acceleration envelope
@@ -3776,6 +3778,10 @@ func _drive_opponents(delta: float) -> void:
 		# The AI keeps its actual lateral inertia on ice and wet asphalt. The
 		# same rate and exponential integrator also govern the human vehicle.
 		drive_velocity = ROAD_SURFACES.blend_velocity(prior_velocity, drive_velocity, grip, surface_grip, delta)
+		# Banking and tyre recovery may change direction, but cannot restore
+		# lost speed faster than this vehicle's own drivetrain.
+		var speed_ceiling: float = contact_speed + POWERTRAIN.acceleration(precision_factors, false) * delta
+		drive_velocity = drive_velocity.limit_length(speed_ceiling)
 		target_speed = drive_velocity.length()
 		var rival_before: Vector3 = rival.position
 		rival.position += drive_velocity * delta
@@ -3870,7 +3876,7 @@ func _drive_opponents(delta: float) -> void:
 		)
 		rival.set_meta(&"surface_contact_velocity", {"world": world.get_instance_id(),
 			"time": elapsed, "velocity": drive_velocity, "drive_speed": drive_speed_after,
-			"position": rival.position})
+			"position": rival.position, "committed_speed": absf(rival.motion_speed)})
 
 
 func _reset_kart() -> void:
