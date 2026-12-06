@@ -33,6 +33,7 @@ const VULKAN = preload("res://scripts/games/vulkanexpress/vulkan_course.gd")
 const WOLKEN = preload("res://scripts/games/wolkensturm/wolken_course.gd")
 const FLUT = preload("res://scripts/games/kristallflut/flut_course.gd")
 const STERN = preload("res://scripts/games/sternwarte/stern_course.gd")
+const DINO = preload("res://scripts/games/dino/kart_dino_course.gd")
 const META: String = "thrill_plan"
 const OFF_META: String = "thrills_off"
 const ROAD_HALF: float = 5.4
@@ -465,6 +466,7 @@ const SPECS: Dictionary = {
 	WOLKEN.ID: WOLKEN.THRILL_SPECS,
 	FLUT.ID: FLUT.THRILL_SPECS,
 	STERN.ID: STERN.THRILL_SPECS,
+	DINO.ID: DINO.THRILL_SPECS,
 }
 
 

@@ -45,6 +45,8 @@ static func build(w, geometry_only: bool) -> void:
 	_board(w, 68.0, -12.0, "TALWEG  ↑\nFOSSILIENTUNNEL  ↗", AMBER)
 	_board(w, 108.0, 21.6, "ENG  •  RECHTSKURVE", QUARTZ)
 	_board(w, 315.0, -21.6, "SCHLUCHTBRÜCKE  ↑", AMBER)
+	for bank: Dictionary in w.THRILLS.of(w):
+		_board(w, float(bank.start) - 25.0, 9.0, str(bank.name).to_upper(), AMBER)
 	for n in range(1, 8):
 		var d: float = w.length * n / 8.0
 		for side: float in [-1.0, 1.0]:
