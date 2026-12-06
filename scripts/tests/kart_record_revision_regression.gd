@@ -43,10 +43,12 @@ func _initialize() -> void:
 			_check(REVISIONS.can_resume(original, definition, true), id + ": completed r1 reward remains available")
 			_check_records(id, original)
 		elif id == "dino_schlucht":
-			# A new course starts its own record epoch; it never inherits the
-			# World-plan revision of the legacy courses.
-			_check(definition.course_revision == "20261204-r1", id + ": new course has its own record key")
+			var original := REVISIONS.combined("20261204-r1")
+			_check(definition.course_revision == "20261206-r2", id + ": changed road profile has its own record key")
 			_check(not REVISIONS.can_resume(REVISIONS.combined("20261129-r2"), definition), id + ": a World-plan position is not resumed on the new course")
+			_check(not REVISIONS.can_resume(original, definition), id + ": pre-repair active race is not resumed")
+			_check(REVISIONS.can_resume(original, definition, true), id + ": completed pre-repair reward stays available")
+			_check_records(id, original)
 		else:
 			_check(definition.course_revision == "20261129-r2", id + ": actual changed World plan is versioned")
 	var previous_reference_revision: String = REVISIONS.combined("20261129-r2")

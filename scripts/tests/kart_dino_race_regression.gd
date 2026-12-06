@@ -169,6 +169,14 @@ func _drive_race(tunnel: bool) -> void:
 	var camera_misses := 0
 	var screen := root.get_visible_rect()
 	var captured: Dictionary = {}
+	var shots := SHOTS.duplicate()
+	var banks: Array = game.world.THRILLS.of(game.world).filter(func(entry): return entry.kind == "bank")
+	_require(banks.size() == 1, "Eine ausgewiesene Schlucht-Steilkurve im Rennaufbau")
+	if banks.size() == 1:
+		var bank: Dictionary = banks[0]
+		_require(float(bank.start) > maxf(DINO.BRIDGE + DINO.SPAN * 0.5, DINO.JOIN + 52.0),
+			"Steilkurve beginnt erst hinter Brücke und Einmündung")
+		shots["steilkurve"] = (float(bank.start) + float(bank.end)) * 0.5
 	for step in range(18000):
 		var p: Vector3 = game.player.position
 		var prior: float = game.previous_road_distance
@@ -223,8 +231,8 @@ func _drive_race(tunnel: bool) -> void:
 			after_reset = true
 			reset_checked = true
 		if rendered and inner and game.lap_times.is_empty():
-			for shot in SHOTS:
-				var at: float = SHOTS[shot]
+			for shot in shots:
+				var at: float = shots[shot]
 				if d >= at and not captured.has(shot):
 					captured[shot] = true
 					await _capture(shot)

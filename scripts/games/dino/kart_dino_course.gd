@@ -12,6 +12,9 @@ const RIDGE := 7.0
 const TUNNEL_LANE := 14.3
 const BRIDGE := 397.0
 const SPAN := 58.0
+# Offener Linksbogen hinter der Brücke; Gabelung und Tunnel bleiben unüberhöht.
+const THRILL_SPECS := [{"kind": "bank", "id": "schluchtkurve", "name": "Schlucht-Steilkurve",
+	"at": 564.0, "length": 92.0, "window": 12.0}]
 const MENU := {"id": ID, "name": "Dino-Schlucht", "tag": "URWALD · FOSSILIENTUNNEL",
 	"color": Color("a8dc78"),
 	"description": "Unter Langhälsen zur Schluchtbrücke. Innen führt eine schmale Kristallspur durch den Fossilienfels."}
@@ -22,7 +25,7 @@ static func definition() -> Dictionary:
 		"accent": MENU.color, "asphalt": Color("80664c"), "sky": Color("4697bd"),
 		"horizon": Color("d8e8bc"), "fog": Color("9cbda9"), "sun": Color("ffe6ac"),
 		"ground": Color("496c43"), "seed": 4122603, "road_width_m": 14.0,
-		"course_revision": "20261204-r1", "points": PackedVector3Array()}
+		"course_revision": "20261206-r2", "points": PackedVector3Array()}
 
 
 static func make_curve() -> Curve3D:
@@ -35,8 +38,9 @@ static func make_curve() -> Curve3D:
 	curve.add_point(Vector3(56, 8, -129), Vector3.LEFT * quarter, Vector3.RIGHT * quarter)
 	curve.add_point(Vector3(112, 8, -73), Vector3.FORWARD * quarter, Vector3.BACK * 29)
 	curve.add_point(Vector3(112, 10, 10), Vector3(0, -0.5, -28), Vector3(0, 0.5, 28))
-	curve.add_point(Vector3(136, 12, 103), Vector3(-12, 0, -28), Vector3(12, 0, 28))
-	curve.add_point(Vector3(156, 11, 165), Vector3(0, 1, -22), Vector3(0, -1, 25))
+	# Gemeinsame Kuppe hinter der Brücke, mit waagerechter Tangente am Scheitel.
+	curve.add_point(Vector3(136, 16, 103), Vector3(-12, 0, -28), Vector3(12, 0, 28))
+	curve.add_point(Vector3(156, 14, 165), Vector3(0, 1.4, -22), Vector3(0, -1.6, 25))
 	curve.add_point(Vector3(102, 9, 222), Vector3(30, 0, 0), Vector3(-23, 0, 0))
 	curve.add_point(Vector3(40, 8, 208), Vector3(18, 0, 10), Vector3(-20, 0, -11))
 	curve.add_point(Vector3(0, 8, 152), Vector3.BACK * 23, Vector3.FORWARD * 24)

@@ -151,6 +151,7 @@ func build(
 	jump={}
 	loop_layout={}
 	if track_id == TRACKS.DINO.ID:
+		THRILLS.plan(self)
 		action = ACTION.plan(self)
 		load("res://scripts/games/dino/kart_dino_world.gd").build(self, geometry_only)
 		return
