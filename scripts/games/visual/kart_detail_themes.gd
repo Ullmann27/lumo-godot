@@ -28,6 +28,14 @@ const WIND_STATION: Array = [
 ]
 
 const THEMES: Dictionary = {
+	"tiefenrausch": {
+		"ground": "road", "road_wear": ["crack", "patch", "rubber"],
+		"clusters": [CANYON, PIT], "cluster_spacing": 1.55, "railside_spacing": 1.55,
+		"search_both_shoulders": true, "brands": ["lumo_kart"],
+		"pad_color": Color("4b4041"), "pad_trim": Color("d8a45d"), "plane_y": -128.0,
+		"lantern": "lamp_post_small", "airship": false,
+		"string_colors": [Color("ffd98a"), Color("d8a45d")],
+	},
 	"windwerk_3000": {
 		"ground": "road", "road_wear": ["patch", "tar", "crack"],
 		"cluster_spacing": 1.85, "railside_spacing": 2.0, "reflectors": false,

@@ -49,6 +49,45 @@ var _preview_pixel_time := 0.0
 var _preview_since_repair := PREVIEW_REPAIR_GAP
 
 
+# The same live kart stays on the turntable while the child changes the studio.
+const STUDIO_NAMES := ["Sonnenpass", "Polarlicht", "Vulkaninsel"]
+const STUDIO_COLORS := [
+	["231856", "ff7043", "42f5ff"],
+	["052b52", "20dda4", "91faff"],
+	["481635", "ff3924", "ffca38"],
+]
+var _horizon: ShaderMaterial
+var _studio_time := 0.0
+var _studio_index := 0
+
+func _select(key: String, value: String) -> void:
+	if step == 2 and key == "kart" and value == str(setup.kart) and _spatial_ready:
+		_studio((_studio_index + 1) % STUDIO_NAMES.size())
+		return
+	super._select(key, value)
+
+func _studio(index: int) -> void:
+	_studio_index = index
+	var colors: Array = STUDIO_COLORS[index]
+	for i in range(STUDIO_NAMES.size()):
+		view_choice.set_item_text(7 + i, ("✓ " if i == index else "") + "Licht · " + STUDIO_NAMES[i])
+	garage_interior.materials.wall.albedo_color = Color(colors[0]).lightened(0.16)
+	garage_interior.materials.floor.albedo_color = Color("303950")
+	garage_interior.materials.podium.albedo_color = Color(colors[2]).lightened(0.38)
+	var panel := _selection_surface.get_theme_stylebox("panel") as StyleBoxFlat
+	panel.bg_color = Color("0c1435f5")
+	panel.border_color = Color(colors[2])
+	panel.set_border_width_all(2)
+	panel.border_width_top = 5
+	panel.set_corner_radius_all(18)
+	panel.shadow_color = Color(Color(colors[0]), 0.45)
+	panel.shadow_size = 8
+	if _horizon != null:
+		_horizon.set_shader_parameter("sky", Color(colors[0]))
+		_horizon.set_shader_parameter("rim", Color(colors[1]))
+		_horizon.set_shader_parameter("neon", Color(colors[2]))
+	view_choice.tooltip_text = "Kamera und Licht · " + STUDIO_NAMES[index]
+
 func _ready() -> void:
 	super._ready()
 	_stage_header = header_row.get_parent()
@@ -107,6 +146,12 @@ func _ready() -> void:
 	garage_interior.materials.podium.metallic = 0.2
 	garage_interior.materials.podium.roughness = 0.3
 	_style_view_choice()
+	var screen := garage_interior.root.find_child("SunsetLedWall", true, false) as MeshInstance3D
+	if screen != null:
+		_horizon = screen.material_override as ShaderMaterial
+	for studio in STUDIO_NAMES:
+		view_choice.add_item("Licht · " + studio)
+	_studio(0)
 	parts_bay = PARTS_BAY.new()
 	add_child(parts_bay)
 	parts_bay.setup(self)
@@ -179,7 +224,7 @@ func _refresh() -> void:
 		parts_bay._sync()
 	subtitle.hide()
 	SECTIONS.build(self, step, _select)
-	title_label.text = ["Rennen", "Dein Fahrer", "Deine Garage", "Rennwelten", "Tempo & Gegner"][step]
+	title_label.text = ["Rennen", "Dein Fahrer", "Lumos Boxengasse", "Rennwelten", "Tempo & Gegner"][step]
 	_update_track_goals()
 	track_stage.sync()
 	_apply_responsive_layout.call_deferred()
@@ -633,7 +678,7 @@ func _apply_responsive_layout() -> void:
 	view_choice.fit_to_longest_item = not side_toolbar
 	view_choice.clip_text = side_toolbar and not two_rows
 	var short_label := (side_toolbar and not two_rows) or narrow
-	view_choice.set_item_text(0, "Rundum" if short_label else "Rundum ansehen")
+	view_choice.set_item_text(0, "Licht & Blick" if short_label else "Licht & Kamera")
 	var actions := Rect2()
 	if landscape_workshop:
 		var view_width := choices_rect.size.x
@@ -682,6 +727,10 @@ func _stage_rect(control: Control, rect: Rect2, ui_scale: float) -> void:
 
 
 func _choose_preview_view(index: int, animate: bool = true) -> void:
+	if index >= 7 and index < 10:
+		_studio(index - 7)
+		view_choice.select(inspection_view)
+		return
 	_camera_zoom = 1.0
 	if is_instance_valid(preview_camera):
 		preview_camera.h_offset = 0.0
@@ -738,7 +787,7 @@ func _fit_welcome_camera() -> void:
 		# The landscape drawer offsets the optical origin to the left. A
 		# shallow view from the right keeps that origin inside the service bay
 		# instead of backing through the left wall while framing the whole kart.
-		direction = Vector3(1.6, 0.82, -4.6).normalized()
+		direction = Vector3(2.4, 0.52, -4.6).normalized() if aspect >= 1.0 else Vector3(1.6, 0.82, -4.6).normalized()
 	# Fahrer: nah an Figur und Cockpit, leicht von vorn – Gesicht und Silhouette groß.
 	var driver_stage: bool = step == 1 and inspection_view == 0
 	# Hauptmenü (offenes Fold): Kart und Lumo füllen die linke Bühne; der Lichtring darf
@@ -779,6 +828,8 @@ func _fit_welcome_camera() -> void:
 					for y in [0.95, 2.02]:
 						for z in [-0.55, 0.4]:
 							points.append(preview_kart.to_global(Vector3(x, y, z)))
+		if garage_stage:
+			points.append_array(service_station.workbench_points())
 		if garage_stage and aspect >= 1.0:
 			var plinth: MeshInstance3D = garage_interior.turntable.get_parent().get_node("GarageTurntablePlinth")
 			var base := plinth.mesh as CylinderMesh
@@ -790,6 +841,7 @@ func _fit_welcome_camera() -> void:
 			var group := AABB(points[0], Vector3.ZERO)
 			for point in points:
 				group = group.expand(point)
+			focus.y = group.get_center().y
 			focus.x = group.get_center().x * 0.6
 			focus.z = group.get_center().z * 0.6
 	var distance := 6.0 if step == 3 else (2.6 if garage_stage or driver_stage or landing_stage else 4.8)
@@ -802,6 +854,16 @@ func _fit_welcome_camera() -> void:
 		var height := 2.0 * distance * tan(deg_to_rad(preview_camera.fov * 0.5))
 		preview_camera.h_offset = -height * aspect * (region.get_center().x - 0.5)
 		preview_camera.v_offset = height * (region.get_center().y - 0.5)
+		# Centre the actual projected silhouette, including the near edge of
+		# the turntable. Its perspective bounds differ from the 3D midpoint.
+		if garage_stage and aspect >= 1.0 and not points.is_empty():
+			for correction in range(2):
+				var projected := Rect2(preview_camera.unproject_position(points[0]), Vector2.ZERO)
+				for point in points:
+					projected = projected.expand(preview_camera.unproject_position(point))
+				var shift := (projected.get_center() - target.get_center()) * height / pixels.y
+				preview_camera.h_offset += shift.x
+				preview_camera.v_offset -= shift.y
 		var fits := true
 		for point in points:
 			if preview_camera.is_position_behind(point) or not target.has_point(preview_camera.unproject_position(point)):
@@ -809,16 +871,20 @@ func _fit_welcome_camera() -> void:
 				break
 		if fits:
 			break
-		distance *= 1.08
+		distance *= 1.045 if garage_stage else 1.08
 	# User-requested inspection zoom is applied after the default complete-subject
 	# fit. Section changes restore that fit; no UI positions or hitboxes move.
 	if step != 3 and not is_equal_approx(_camera_zoom, 1.0):
+		var fitted_offset := Vector2(preview_camera.h_offset, preview_camera.v_offset)
 		distance *= _camera_zoom
 		preview_camera.position = focus + direction * distance
 		preview_camera.look_at(focus)
 		var height := 2.0 * distance * tan(deg_to_rad(preview_camera.fov * 0.5))
 		preview_camera.h_offset = -height * aspect * (region.get_center().x - 0.5)
 		preview_camera.v_offset = height * (region.get_center().y - 0.5)
+		if garage_stage and aspect >= 1.0:
+			preview_camera.h_offset = fitted_offset.x * _camera_zoom
+			preview_camera.v_offset = fitted_offset.y * _camera_zoom
 	_camera_progress = 1.0
 	_camera_ready = true
 	_camera_focus = focus
@@ -895,7 +961,7 @@ func _stage_subject_points(close_up: bool = false) -> Array[Vector3]:
 		var bounds: AABB = mesh.get_aabb()
 		for corner in range(8):
 			points.append(mesh.to_global(bounds.get_endpoint(corner)))
-	if is_instance_valid(preview_kart.lumo_animation):
+	if is_instance_valid(preview_kart.lumo_animation) and preview_kart.lumo_animation.is_visible_in_tree():
 		var skeleton: Skeleton3D = preview_kart.lumo_animation.actor.skeleton
 		var head := skeleton.find_bone("Head")
 		var head_point := skeleton.to_global(skeleton.get_bone_global_pose(head).origin)
@@ -930,6 +996,9 @@ func _process(delta: float) -> void:
 		return
 	_sync_workshop_host()
 	_sync_home_stage()
+	if step == 2 and not _landing_active and _application_active and not reduced_motion and graphics_profile != "low" and _horizon != null:
+		_studio_time += delta
+		_horizon.set_shader_parameter("drift", 0.035 * sin(_studio_time * 0.23))
 	service_station.advance(delta)
 	home_promenade.advance(delta)
 	if _landing_active and str(setup.mode) != _home_mode:

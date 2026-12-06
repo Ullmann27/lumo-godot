@@ -140,6 +140,8 @@ static func merge_static(root: Node3D, exclude: Array) -> int:
 
 
 static func _mergeable(node: Node, root: Node3D, exclude: Array) -> bool:
+	if node.name == "SunsetLedWall":
+		return false
 	if not node is GeometryInstance3D or node.material_override == null or node.get_child_count() > 0:
 		return false
 	if node is MeshInstance3D:
@@ -291,19 +293,8 @@ static func _tube(parent: Node3D, mesh_name: String, from: Vector3, to: Vector3,
 ## LED-Wand im Sonnenuntergangs-Verlauf der Lumo-App: Orange unten, Magenta, Violett oben.
 ## Selbstleuchtend und unbeleuchtet – ein einziger Draw-Call, keine Textur-Datei.
 static func _led_backdrop(parent: Node3D) -> void:
-	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0.0, 0.45, 0.78, 1.0])
-	gradient.colors = PackedColorArray([Color("16242f"), Color("37303d"), Color("855a4c"), Color("c28d62")])
-	var texture := GradientTexture2D.new()
-	texture.gradient = gradient
-	texture.width = 8
-	texture.height = 128
-	texture.fill_from = Vector2(0.5, 0.0)
-	texture.fill_to = Vector2(0.5, 1.0)
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_texture = texture
-	material.albedo_color = Color(0.88, 0.88, 0.88)
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://assets/shaders/kart_horizon.gdshader")
 	var wall := MeshInstance3D.new()
 	wall.name = "SunsetLedWall"
 	var quad := QuadMesh.new()

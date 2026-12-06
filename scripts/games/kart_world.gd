@@ -145,11 +145,16 @@ func build(
 	_rng.seed = definition.seed
 	# Deferred details must see the finished scenery, including on a staged build.
 	var staged_classic := spread_frames and track_id in ["zauberwald", "sonnenhafen"]
-	if not staged_classic and not REFERENCES.has(track_id):
+	if not staged_classic:
 		DETAIL_LAYER.schedule(self)
 	_make_curve()
 	jump={}
 	loop_layout={}
+	if track_id == TRACKS.DINO.ID:
+		THRILLS.plan(self)
+		action = ACTION.plan(self)
+		load("res://scripts/games/dino/kart_dino_world.gd").build(self, geometry_only)
+		return
 	if REFERENCES.has(track_id):
 		REFERENCES.build(self, geometry_only)
 		var reference_runtime: Node3D = REFERENCE_RUNTIME.new()
@@ -291,7 +296,9 @@ func build(
 		DETAIL_LAYER.schedule(self)
 
 func _make_curve() -> void:
-	if REFERENCES.has(track_id):
+	if track_id == TRACKS.DINO.ID:
+		curve = TRACKS.DINO.make_curve()
+	elif REFERENCES.has(track_id):
 		curve = REFERENCES.make_curve(track_id)
 	elif track_id == JUNGLE.ID:
 		curve = JUNGLE.make_curve()
@@ -305,7 +312,7 @@ func _make_curve() -> void:
 		_make_legacy_curve()
 	length = curve.get_baked_length()
 	PASSAGES.plan(self)
-	adventure_tunnel = {} if track_id in [JUNGLE.ID, GARDEN.ID, TRACKS.WINDWERK.ID] or SIGNATURE.has(track_id) or REFERENCES.has(track_id) else ADVENTURE_TUNNELS.layout(self)
+	adventure_tunnel = {} if track_id in [JUNGLE.ID, GARDEN.ID, TRACKS.WINDWERK.ID, TRACKS.DINO.ID] or SIGNATURE.has(track_id) or REFERENCES.has(track_id) else ADVENTURE_TUNNELS.layout(self)
 	set_meta("adventure_tunnel_plan", adventure_tunnel.duplicate())
 	_road_samples.clear()
 	_road_distances.clear()
@@ -352,6 +359,8 @@ func _make_legacy_curve() -> void:
 		curve.add_point(points[index], -tangent, tangent)
 
 func road_width_at(distance: float) -> float:
+	if track_id == TRACKS.DINO.ID:
+		return 2.0 * TRACKS.DINO.half_width(fposmod(distance, length))
 	if REFERENCES.has(track_id):
 		return REFERENCES.width_at(track_id, distance, length)
 	if track_id == TRACKS.WINDWERK.ID:
@@ -366,7 +375,7 @@ func road_width_at(distance: float) -> float:
 	return JUNGLE.width_at(distance) if track_id == JUNGLE.ID else WIDTH
 
 func wall_lateral_at(distance: float) -> float:
-	if REFERENCES.has(track_id):
+	if REFERENCES.has(track_id) or track_id == TRACKS.DINO.ID:
 		return road_width_at(distance) * 0.5 - 0.9
 	var base_wall: float = WALL_LATERAL
 	if track_id == TRACKS.WINDWERK.ID:
@@ -691,6 +700,8 @@ func safe_respawn_distance(candidate: float, floor_distance: float, ceiling_dist
 
 func reset_transform(distance: float, lateral: float = 0.0) -> Transform3D:
 	var basis: Basis = frame(distance)
+	if track_id == TRACKS.DINO.ID:
+		return Transform3D(basis, position_at(distance, clampf(lateral, -3.5, 3.5)) + basis.y * 0.035)
 	if REFERENCES.has(track_id):
 		var d: float = fposmod(distance, length)
 		var reference_rules = preload("res://scripts/games/kart_reference_rules.gd")
@@ -704,6 +715,8 @@ func reset_transform(distance: float, lateral: float = 0.0) -> Transform3D:
 ## Query the real hollow tunnel proxy using the race's existing road coordinate space.
 ## Player origin is at the feet: radius 0.85 m, total capsule height 2.0 m, centre +1 m.
 func resolve_tunnel_motion(from: Vector3, desired: Vector3, hint: float = -1.0) -> Dictionary:
+	if track_id == TRACKS.DINO.ID:
+		return TRACKS.DINO.contact(self, from, desired, hint)
 	if REFERENCES.has(track_id):
 		return preload("res://scripts/games/kart_reference_rules.gd").constrain_motion(self, from, desired, 0.85, 2.0, true, hint)
 	if track_id == GARDEN.ID:
@@ -716,6 +729,8 @@ func resolve_tunnel_motion(from: Vector3, desired: Vector3, hint: float = -1.0) 
 
 
 func clip_tunnel_camera(anchor: Vector3, desired: Vector3, hint: float = -1.0) -> Vector3:
+	if track_id == TRACKS.DINO.ID:
+		return TRACKS.DINO.camera_position(self, anchor, desired, hint)
 	if REFERENCES.has(track_id):
 		return preload("res://scripts/games/kart_reference_rules.gd").camera_position(self, anchor, desired, hint)
 	if track_id == JUNGLE.ID:
@@ -1409,7 +1424,10 @@ func _beam(a: Vector3, b: Vector3, width: float, color: Color, glow: bool=false)
 	var basis: Basis=Basis.looking_at(delta.normalized(),up)
 	_prop("box",(a+b)*0.5,Vector3(width,width,delta.length()),color,basis,glow)
 
-func _suspension_bridge(distance: float, span: float, palette: Dictionary={}) -> void:
+func _bridge_lateral(distance: float, follow_edge: bool) -> float:
+	return road_width_at(distance) * 0.5 + 1.3 if follow_edge else 6.55
+
+func _suspension_bridge(distance: float, span: float, palette: Dictionary={}, follow_edge: bool=false) -> void:
 	# The authoritative road already supplies the deck. A covered gallery replaces
 	# the otherwise overlapping outdoor pylons and cables on this part of the route.
 	if ADVENTURE_TUNNELS.contains(self, distance, span * 0.5 + 8.0):
@@ -1422,21 +1440,24 @@ func _suspension_bridge(distance: float, span: float, palette: Dictionary={}) ->
 	for end in [-1.0,1.0]:
 		var d: float=distance+end*span*0.5
 		var basis: Basis=frame(d)
+		var lateral := _bridge_lateral(d, follow_edge)
 		for side in [-1.0,1.0]:
-			var foot: Vector3=position_at(d,side*6.55)
+			var foot: Vector3=position_at(d,side*lateral)
 			_prop("box",foot+Vector3.UP*5.4,Vector3(1.05,12.0,1.0),tower,basis)
 			_prop("box",foot+Vector3.UP*11.6,Vector3(1.5,0.35,1.3),cap,basis)
-		_prop("box",position_at(d)+Vector3.UP*10.6,Vector3(14.0,0.75,1.0),crossbeam,basis)
+		_prop("box",position_at(d)+Vector3.UP*10.6,Vector3(2.0*lateral+0.9,0.75,1.0),crossbeam,basis)
 	for side in [-1.0,1.0]:
 		for i in range(19):
 			var t: float=float(i)/19.0
 			var next_t: float=float(i+1)/19.0
 			var d: float=distance-span*0.5+t*span
 			var next_d: float=distance-span*0.5+next_t*span
-			var p: Vector3=position_at(d,side*6.55)+Vector3.UP*(3.0+pow(t*2.0-1.0,2.0)*8.0)
-			var q: Vector3=position_at(next_d,side*6.55)+Vector3.UP*(3.0+pow(next_t*2.0-1.0,2.0)*8.0)
+			var foot := position_at(d, side*_bridge_lateral(d, follow_edge))
+			var next_foot := position_at(next_d, side*_bridge_lateral(next_d, follow_edge))
+			var p: Vector3=foot+Vector3.UP*(3.0+pow(t*2.0-1.0,2.0)*8.0)
+			var q: Vector3=next_foot+Vector3.UP*(3.0+pow(next_t*2.0-1.0,2.0)*8.0)
 			_beam(p,q,0.14,cable)
-			_beam(position_at(d,side*6.55)+Vector3.UP*1.05,p,0.055,hanger)
+			_beam(foot+Vector3.UP*1.05,p,0.055,hanger)
 
 func _navigation() -> void:
 	for gate in range(1,8):

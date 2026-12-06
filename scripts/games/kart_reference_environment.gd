@@ -560,6 +560,55 @@ static func _coast_placement(world, data: Dictionary, d: float, lateral: float) 
 	return at
 
 
+static func _coast_key(d: float) -> int:
+	return floori(d / CHUNK) * ceili(CHUNK / 6.0) + floori(fmod(d, CHUNK) / 6.0)
+
+
+static func _projected_height(at: Vector3, a: Vector3, b: Vector3, c: Vector3) -> float:
+	if at.x < minf(a.x, minf(b.x, c.x)) or at.x > maxf(a.x, maxf(b.x, c.x)) \
+		or at.z < minf(a.z, minf(b.z, c.z)) or at.z > maxf(a.z, maxf(b.z, c.z)):
+		return NAN
+	var ab := Vector2(b.x - a.x, b.z - a.z)
+	var ac := Vector2(c.x - a.x, c.z - a.z)
+	var point := Vector2(at.x - a.x, at.z - a.z)
+	var area := ab.cross(ac)
+	if absf(area) < 0.00001:
+		return NAN
+	var u := point.cross(ac) / area
+	var v := ab.cross(point) / area
+	if u < -0.00001 or v < -0.00001 or u + v > 1.00001:
+		return NAN
+	return a.y + (b.y - a.y) * u + (c.y - a.y) * v
+
+
+## The cached vertices are the ones passed to the rendered quad at build time.
+## Adjacent strips are searched because bank and curvature displace the
+## horizontal projection of a shoulder. No match means no authored surface.
+static func detail_coast_height(world, d: float, side: float, at: Vector3, road_y: float) -> float:
+	var terrain: Node3D = world.get_node_or_null("ConnectedLagoonHeadlands")
+	if terrain == null:
+		return NAN
+	var strips: Dictionary = terrain.get_meta("detail_support_strips", {})
+	var checked: Dictionary = {}
+	var best := -INF
+	var slot := 0 if side < 0.0 else 1
+	for offset: int in [0, -6, 6, -12, 12, -18, 18, -24, 24]:
+		var key := _coast_key(fposmod(d + float(offset), world.length))
+		if checked.has(key) or not strips.has(key):
+			continue
+		checked[key] = true
+		var pair: Array = strips[key][slot]
+		var a: Array = pair[0]
+		var b: Array = pair[1]
+		for layer in range(a.size() - 1):
+			var height := _projected_height(at, a[layer], a[layer + 1], b[layer + 1])
+			if is_nan(height):
+				height = _projected_height(at, a[layer], b[layer + 1], b[layer])
+			if not is_nan(height) and height >= road_y - 2.6 and height <= road_y + 1.2:
+				best = maxf(best, height)
+	return NAN if best == -INF else best
+
+
 static func _coastal_ground(world, data: Dictionary) -> void:
 	var stone: ShaderMaterial = _stone_material(Color("c18c60"))
 	stone.set_shader_parameter("vegetation_cover", 0.10)
@@ -568,6 +617,7 @@ static func _coastal_ground(world, data: Dictionary) -> void:
 	var terrain := Node3D.new()
 	terrain.name = "ConnectedLagoonHeadlands"
 	world.add_child(terrain)
+	var support_strips: Dictionary = {}
 	var built: int = 0
 	# Adjacent 6 m strips share their border section exactly: the end distance
 	# of one strip is the start distance of the next, chunk borders included.
@@ -587,6 +637,7 @@ static func _coastal_ground(world, data: Dictionary) -> void:
 			var b: float = minf(a + 6.0, finish)
 			if not _ground_at(data, a + 0.01) or not _ground_at(data, b - 0.01):
 				continue
+			var support_pair: Array = []
 			for side in [-1.0, 1.0]:
 				var slot: int = 0 if side < 0.0 else 1
 				var left: Array[Vector3]
@@ -597,6 +648,7 @@ static func _coastal_ground(world, data: Dictionary) -> void:
 				var right: Array[Vector3] = _coast_section(world, data, b, side)
 				carried_at[slot] = b
 				carried[slot] = right
+				support_pair.append([left, right])
 				for layer in range(left.size() - 1):
 					var a0: Vector3 = left[layer]
 					var a1: Vector3 = left[layer + 1]
@@ -610,10 +662,12 @@ static func _coastal_ground(world, data: Dictionary) -> void:
 					var grass_bench: bool = layer in [0, 3, 5, 7, 10] and normal.y > 0.64 and minf(a0.y, a1.y) > float(data.sea_level) + 1.1
 					_quad(turf if grass_bench else rock, a0, a1, b1, right[layer], normal)
 				wrote = true
+			support_strips[chunk * ceili(CHUNK / 6.0) + index] = support_pair
 		if wrote:
 			_mesh(terrain, "Cliff_%03d" % chunk, rock, stone)
 			_mesh(terrain, "Terrace_%03d" % chunk, turf, grass)
 			built += 1
+	terrain.set_meta("detail_support_strips", support_strips)
 	world.set_meta("reference_connected_coast_chunks", built)
 
 

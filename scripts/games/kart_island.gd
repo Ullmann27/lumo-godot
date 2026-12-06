@@ -789,7 +789,7 @@ func _build_world() -> void:
 	else:
 		player.transform = world.reset_transform(distance, lane)
 		# Reference courses already include the race clearance in reset_transform().
-		if not WORLD.REFERENCES.has(track_id):
+		if not WORLD.REFERENCES.has(track_id) and track_id != WORLD.TRACKS.DINO.ID:
 			player.position.y += GROUND_CLEARANCE
 		player_heading = _heading(distance)
 		previous_road_distance = fposmod(distance, track_length)
@@ -3680,6 +3680,8 @@ func _drive_opponents(delta: float) -> void:
 			look_ahead = 1.5
 			if traffic_limit < 0.1 and float(passage_rule.lane) == INF and float(passage_rule.speed) > 0.0:
 				look_ahead = 0.0  # Steer laterally out of the blocked lane before moving forward.
+		if track_id == WORLD.TRACKS.DINO.ID:
+			target_lane = WORLD.TRACKS.DINO.rival_lane(sampled.distance, sampled.lateral, target_lane, i, look_ahead)
 		var aim: Vector3 = world.position_at(float(sampled.distance) + look_ahead, target_lane)
 		var desired_heading: float = atan2(-(aim.x - rival.position.x), -(aim.z - rival.position.z))
 		var angle: float = angle_difference(opponent_headings[i], desired_heading)
@@ -3778,7 +3780,7 @@ func _drive_opponents(delta: float) -> void:
 		var rival_before: Vector3 = rival.position
 		rival.position += drive_velocity * delta
 		RIVAL_RACECRAFT.apply_contact_push(rival, delta)
-		if is_instance_valid(reference_runtime):
+		if is_instance_valid(reference_runtime) or track_id == WORLD.TRACKS.DINO.ID:
 			var contact: Dictionary = world.resolve_tunnel_motion(rival_before, rival.position, float(sampled.distance))
 			rival.position = contact.position
 			if bool(contact.collided):
@@ -4049,6 +4051,28 @@ func _place() -> int:
 	return place
 
 
+func _collect_tunnel_lights(lap: int) -> void:
+	const LIGHTS = preload("res://scripts/games/kart_track_highlights.gd")
+	for entry in world.get_meta(LIGHTS.META, []):
+		if entry.kind != "lichtspur":
+			continue
+		var hit := LIGHTS.light_hit(entry, fposmod(distance, track_length), lane)
+		if hit < 0:
+			continue
+		var prefix := "light_%d_" % lap
+		var key := prefix + str(hit)
+		if trigger_cooldowns.has(key):
+			return
+		trigger_cooldowns[key] = elapsed
+		var count := 0
+		for i in range(3):
+			if trigger_cooldowns.has(prefix + str(i)):
+				count += 1
+		_award_boost("boost_ring", 0.85 if count == 3 else 0.28, "")
+		message.text = ("%s · Super-Turbo!" % entry.name if count == 3
+			else "%s · %d von 3" % [entry.name, count])
+
+
 func _track_events() -> void:
 	for obstacle in world.action_obstacles:
 		var separation: Vector3 = player.position - obstacle
@@ -4134,6 +4158,14 @@ func _track_events() -> void:
 			]
 			_sound_effect("item")
 	_collect_catalog_boxes(lap)
+	if track_id in ["zauberwald", "bergwelt"] and speed > 0.0 and not airborne:
+		_collect_tunnel_lights(lap)
+	if preload("res://scripts/games/kart_sky_bonus.gd").qualifies(track_id, mode, track_length, distance, lane, speed, airborne):
+		var sky_key := "sky_training_%d" % lap
+		if not trigger_cooldowns.has(sky_key):
+			trigger_cooldowns[sky_key] = elapsed
+			_award_boost("boost_pad", 0.85, "Wolkenweg entdeckt! Turbo!")
+			message.text = "Wolkenweg entdeckt! Turbo!"
 	for fraction in ADVENTURE_DRAMA.turbo_fractions(track_id):
 		var pad_at: float = _clear_at(float(fraction) * track_length)
 		if absf(fposmod(distance, track_length) - pad_at - 1.1) < 1.2 and absf(lane) < 2.1:
@@ -5298,8 +5330,8 @@ func _show_result() -> void:
 	else:
 		# Die zwei nächsten Schritte groß (Auftrag 18.11.): gleich noch einmal oder eine
 		# andere Strecke wählen. Spielewelt und Lernen bleiben klein darunter.
-		primary = RESULT_WIDGETS.Action.new().setup("Noch einmal", _restart_setup, "primary", "replay")
-		# Der Wechsel räumt die Rennwelt ab; erst nach der Eingabeverarbeitung.
+		# Beide Aktionen räumen die Rennwelt ab; erst nach der Eingabeverarbeitung.
+		primary = RESULT_WIDGETS.Action.new().setup("Noch einmal", _restart_setup.call_deferred, "primary", "replay")
 		secondary = RESULT_WIDGETS.Action.new().setup(
 			"Zur Streckenwahl", _leave_to_track_choice.call_deferred, "secondary", "next"
 		)
@@ -6205,6 +6237,10 @@ func _turbo_pad(distance_on_track: float) -> void:
 		var bar := _box(race_root, bar_at, Vector3(0.18, 0.05, 2.6), Color("ff9a3c"))
 		bar.basis = basis
 		bar.material_override = orange
+	if graphics_profile == "high":
+		var halo := preload("res://scripts/games/kart_speed_arch.gd").build()
+		race_root.add_child(halo)
+		halo.transform = Transform3D(basis, centre)
 	var travel := (-basis.z).normalized()
 	for chevron in range(3):
 		var anchor: Vector3 = centre + travel * (0.85 - chevron * 0.75) + basis.y * 0.03

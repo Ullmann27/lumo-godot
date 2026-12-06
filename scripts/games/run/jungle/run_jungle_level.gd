@@ -13,8 +13,7 @@ const TUNING = preload("res://scripts/games/run/run_tuning.gd")
 
 ## Where the bonus room lies in road space: before the start, never on the way.
 const BONUS_S0: float = -300.0
-## Metres of temple stones from the mine exit (ENDSPURT) to the golden
-## mushrooms of the finale: at full flow about 2.5 s, time to read the call.
+## Metres of temple stones from the mine exit to the golden mushrooms.
 const FINALE_SPRINT: float = 52.0
 ## Metres from the golden mushrooms of the finale to the landing target: a
 ## child at full flow comes down about 20 m behind them, a slow runner (carried
@@ -639,7 +638,9 @@ func _finale() -> void:
 	_line(land + 3.0, finish_s - 3.0, 0.0, 0.0)
 	moments.append({
 		"id": "tempeltor", "name": "Tempeltor", "finale": true, "need": "clear", "look": "",
-		"cue": sprint + 1.0, "go": launch - 10.0, "s0": launch - 1.0, "s1": gorge + 6.0,
+		# Announce on the safe final rail after the last gap. This gives fast
+		# runners time to read without moving the launch, finish or ghost path.
+		"cue": float(cart.s1) - 8.0, "go": launch - 10.0, "s0": launch - 1.0, "s1": gorge + 6.0,
 		"lat": 0.0, "arch_s": launch - 3.0, "colour": "ffd75e", "coach": "",
 		"land_s": land, "land_lat": 0.0, "boost": 0.8, "lane_to": finish_s,
 		"say": "Über die Goldpilze zum Tempeltor!",
