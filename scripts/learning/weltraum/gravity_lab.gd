@@ -19,6 +19,7 @@ var elapsed := 0.0
 var cursor := 0
 var reduce_motion := false
 var caption: Label
+var comparison: Label
 var graph: Control
 var start_buttons: Dictionary = {}
 var back_button: Button
@@ -28,6 +29,11 @@ var tested: Dictionary = {}
 var status_label: Label
 var selection := ""
 var current_finished := false
+var finale: PanelContainer
+var finale_feedback: Label
+var finale_done := false
+var finale_return: Button
+var finale_answers: Array[Button] = []
 
 func _ready() -> void:
 	var background := ColorRect.new()
@@ -110,6 +116,29 @@ func _ready() -> void:
 	caption = UI.label("Tipp: Vergleiche die beiden Vorbeiflüge. Die Sonden starten gleich schnell.", 16, UI.INK)
 	caption.custom_minimum_size.y = 52
 	controls.add_child(caption)
+	comparison = UI.label("Vergleich: Bei gleicher Startgeschwindigkeit kann der seitliche Abstand die Bahn entscheiden.", 15, UI.CYAN)
+	comparison.hide()
+	controls.add_child(comparison)
+	finale = PanelContainer.new()
+	finale.add_theme_stylebox_override("panel", UI.surface(Color("#142a3e"), UI.CYAN))
+	finale.hide()
+	layout.add_child(finale)
+	var final_content := VBoxContainer.new()
+	final_content.add_theme_constant_override("separation", 8)
+	finale.add_child(final_content)
+	final_content.add_child(UI.label("FINALE  /  LUMOS FORSCHUNGSBERICHT", 13, UI.CYAN))
+	final_content.add_child(UI.label("Beide Sonden starten gleich schnell. Was hat ihre Bahnen verändert?", 18))
+	var answers := UI.flow()
+	final_content.add_child(answers)
+	for answer in ["Der seitliche Abstand", "Die Farbe der Sonde"]:
+		var button := UI.button(answer, _answer_finale.bind(answer == "Der seitliche Abstand"))
+		answers.add_child(button)
+		finale_answers.append(button)
+	finale_feedback = UI.label("Vergleiche die Linien der beiden Vorbeiflüge auf der Flugkarte.", 16, UI.INK)
+	final_content.add_child(finale_feedback)
+	finale_return = UI.button("Forschungsbericht abschließen", func(): back_requested.emit(), true)
+	finale_return.hide()
+	final_content.add_child(finale_return)
 	layout.add_child(UI.label("Vereinfachtes Schwerkraftmodell. Größen und Entfernungen sind nicht maßstabsgetreu.", 13, UI.MUTED))
 
 func _predict(key: String) -> void:
@@ -155,8 +184,21 @@ func _finish() -> void:
 	for key: String in prediction_buttons:
 		prediction_buttons[key].disabled = false
 	caption.text = feedback + INFO[result]
-	if tested.has("flyby") and tested.has("capture"):
-		caption.text += "\nVergleich: Bei gleicher Startgeschwindigkeit kann der seitliche Abstand die Bahn entscheiden."
+	comparison.visible = tested.has("flyby") and tested.has("capture")
+	if tested.size() == PRESET_LABELS.size():
+		finale.show()
+
+func _answer_finale(correct: bool) -> void:
+	if not finale.visible or finale_done:
+		return
+	if not correct:
+		finale_feedback.text = "Die Farbe spielt keine Rolle. Schau auf die Bahnen: Welche Sonde kam näher an die goldene Linie?"
+		return
+	finale_done = true
+	finale_feedback.text = "Mission abgeschlossen! Bei gleicher Geschwindigkeit hat der seitliche Abstand entschieden, ob die Sonde vorbeiflog oder eingefangen wurde."
+	for button in finale_answers:
+		button.disabled = true
+	finale_return.show()
 
 func _set_reduced_motion(value: bool) -> void:
 	reduce_motion = value
