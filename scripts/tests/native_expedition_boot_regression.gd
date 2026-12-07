@@ -32,7 +32,7 @@ func _check(condition: bool, message: String) -> bool:
 
 
 func _button(node: Node, text: String) -> Button:
-	if node is Button and node.text == text:
+	if node is Button and node.text == text and node.is_visible_in_tree() and not node.disabled:
 		return node
 	for child in node.get_children():
 		var found := _button(child, text)
@@ -92,14 +92,28 @@ func _run() -> void:
 	await process_frame
 	if not _check(expedition.get("planet") == 2, "expedition does not start at Earth"):
 		return
-	var when_earth := _button(expedition, "Erde")
+	var atlas_toggle := _button(expedition, "Atlas")
+	if not _check(atlas_toggle != null and _button(expedition, "Saturn") == null,
+		"Atlas control missing or hidden Saturn control is reachable"):
+		return
+	atlas_toggle.pressed.emit()
+	await process_frame
 	var saturn := _button(expedition, "Saturn")
-	if not _check(when_earth != null and saturn != null, "real planet controls missing"):
+	if not _check(saturn != null, "opened Atlas does not show an enabled Saturn button"):
 		return
 	saturn.pressed.emit()
-	var film := _button(expedition, "Film ansehen")
-	if not _check(expedition.get("planet") == 5 and film != null and film.is_visible_in_tree(),
-		"Saturn not selected or film button missing on Saturn"):
+	await process_frame
+	var atlas_panel := expedition.get("atlas") as Control
+	if not _check(atlas_panel != null and not atlas_panel.is_visible_in_tree()
+		and _button(expedition, "Saturn") == null, "Atlas did not close when selecting Saturn"):
+		return
+	var film := _button(expedition, "Film")
+	var film_deadline := Time.get_ticks_msec() + 12000
+	while (expedition.get("planet") != 5 or film == null) and Time.get_ticks_msec() < film_deadline:
+		await create_timer(0.02).timeout
+		film = _button(expedition, "Film")
+	if not _check(expedition.get("planet") == 5 and film != null,
+		"Saturn not selected or visible enabled Film button missing"):
 		return
 	film.pressed.emit()
 	await process_frame
