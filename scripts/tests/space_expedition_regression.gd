@@ -147,6 +147,23 @@ func _run() -> void:
 		_check(expedition.film_time >= 0.0 and expedition.tour_caption.visible, "3D learning clip starts %d" % id)
 		expedition.return_to_menu()
 		_check(expedition.film_time < 0.0 and expedition.camera.transform.is_equal_approx(clip_pose), "clip returns to exact flight position %d" % id)
+
+	expedition.select_planet(7)
+	var neptune_pose: Transform3D = expedition.camera.transform
+	expedition.scale_button.pressed.emit()
+	_check(expedition.cosmic.sector == 1 and not expedition.bodies[0].visible, "Milky Way mode swaps the visible 3D scale")
+	_check(expedition.cosmic.clouds[0].visible and expedition.cosmic.clouds[0].get_child_count() == 3, "three local galaxy batches are available")
+	_check(expedition.cosmic.scan(expedition.COSMIC.LOCAL_AT[1]).begins_with("Andromeda"), "scan of the neighbor is individual")
+	var galactic_pose: Transform3D = expedition.camera.transform
+	expedition.throttle.button_down.emit()
+	expedition._step_cosmic(0.5)
+	expedition.throttle.button_up.emit()
+	_check(expedition.camera.position.distance_to(galactic_pose.origin) > 1.0, "the same controls actually move across the galaxy scale")
+	expedition.scale_button.pressed.emit()
+	_check(expedition.cosmic.sector == 2 and expedition.cosmic.clouds[1].visible and not expedition.cosmic.clouds[0].visible, "deep view loads the spatial cosmic web")
+	_check(expedition.galactic_facts.text.contains("wissen wir nicht"), "the horizon does not claim an edge or a count of universes")
+	expedition.return_to_menu()
+	_check(expedition.cosmic.sector == 0 and expedition.bodies[0].visible and expedition.camera.transform.is_equal_approx(neptune_pose), "Back returns exactly to the last solar position")
 	var model = preload("res://scripts/learning/weltraum/gravity_model.gd")
 	var orbit: Dictionary = model.simulate("orbit")
 	var flyby: Dictionary = model.simulate("flyby")

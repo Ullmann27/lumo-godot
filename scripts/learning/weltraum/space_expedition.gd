@@ -13,6 +13,7 @@ const FILMS := {
 }
 const FLIGHT := preload("res://scripts/learning/weltraum/space_flight.gd")
 const RADII := FLIGHT.RADII
+const COSMIC := preload("res://scripts/learning/weltraum/cosmic_flight.gd")
 var flight := FLIGHT.new()
 var atlas: PanelContainer
 var hint: Label
@@ -64,6 +65,12 @@ var earth_seen_day := false
 var earth_seen_night := false
 var stage_tag: Label
 var atlas_before_lab := false
+var cosmic
+var solar_nodes: Array[Node3D] = []
+var solar_pose := Transform3D.IDENTITY
+var scale_button: Button
+var galactic_facts: Label
+var saved_solar_mode := FLIGHT.Mode.ORBIT
 
 func _ready() -> void:
 	var hud := CanvasLayer.new()
@@ -127,6 +134,11 @@ func _ready() -> void:
 	hint = UI.label("Wischen: umsehen · Schub halten: fliegen · Planet antippen: anfliegen", 15)
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	map_page.add_child(hint)
+	galactic_facts = UI.label("", 16)
+	galactic_facts.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	galactic_facts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	galactic_facts.hide()
+	map_page.add_child(galactic_facts)
 	var deck := HFlowContainer.new()
 	deck.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	map_page.add_child(deck)
@@ -138,6 +150,8 @@ func _ready() -> void:
 	deck.add_child(guided)
 	spotlight_button = _button("Film", _open_planet_film)
 	deck.add_child(spotlight_button)
+	scale_button = _button("Weiter ins All", _next_scale)
+	deck.add_child(scale_button)
 	atlas = PanelContainer.new()
 	atlas.add_theme_stylebox_override("panel", UI.surface(Color("#0d192c"), Color("#344e65")))
 	atlas.hide()
@@ -202,6 +216,8 @@ func _ready() -> void:
 func _toggle_atlas() -> void:
 	if book_visible or is_instance_valid(gravity_lab) or film_time >= 0.0:
 		return
+	if cosmic.sector > 0:
+		_set_scale(0)
 	flight.thrust = false
 	touches.clear()
 	atlas.visible = not atlas.visible
@@ -325,6 +341,7 @@ void fragment() {
 			sphere.material = material
 		body.mesh = sphere
 		bodies.append(body)
+		solar_nodes.append(body)
 		viewport.add_child(body)
 		if i == 5:
 			var rings := MeshInstance3D.new()
@@ -351,12 +368,15 @@ void fragment() {
 	solar_mesh.material = solar_material
 	sun.mesh = solar_mesh
 	viewport.add_child(sun)
+	solar_nodes.append(sun)
 	for i in bodies.size():
 		bodies[i].name = PLANETS.NAMES[i]
 		if i != EARTH:
 			var surface := bodies[i].mesh.surface_get_material(0) as ShaderMaterial
 			surface.set_shader_parameter("solar_direction", (FLIGHT.SUN - _center(i)).normalized())
 	_add_orbits()
+	cosmic = COSMIC.new()
+	viewport.add_child(cosmic)
 	camera = Camera3D.new()
 	camera.fov = 43.0
 	camera.far = 620.0
@@ -378,6 +398,7 @@ func _add_orbits() -> void:
 	tracks.surface_end()
 	var paths := MeshInstance3D.new()
 	paths.mesh = tracks
+	solar_nodes.append(paths)
 	viewport.add_child(paths)
 
 func select_planet(index: int) -> void:
@@ -508,6 +529,9 @@ func _orbit_input(event: InputEvent) -> void:
 			set_zoom(0.12 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -0.12)
 
 func _pick_body(pixel: Vector2) -> void:
+	if cosmic.sector > 0:
+		galactic_facts.text = cosmic.scan(camera.position)
+		return
 	var ray := camera.project_ray_normal(pixel)
 	var nearest := INF
 	var selected := -1
@@ -536,6 +560,9 @@ func _drag(relative: Vector2) -> void:
 	_aim_camera()
 
 func _open_planet_film() -> void:
+	if cosmic.sector > 0:
+		galactic_facts.text = cosmic.scan(camera.position)
+		return
 	if is_instance_valid(gravity_lab):
 		return
 	if planet == EARTH:
@@ -629,6 +656,48 @@ func _captions_for(id: String) -> Array:
 		return [[0.0, "Warum wird es nachts dunkel?"], [3.0, "Die Erde dreht sich."], [5.1, "Auf der Seite zur Sonne ist Tag."], [8.6, "Auf der anderen Seite ist Nacht."], [12.0, "Wenn sich dein Ort wieder zur Sonne dreht, geht die Sonne auf."]]
 	return [[0.0, "Wie kommt Meerwasser in die Wolken?"], [3.0, "Die Sonne wärmt das Meer. Wasser verdunstet."], [7.6, "In kühler Luft entstehen winzige Tröpfchen."], [11.8, "Es regnet. Ein Teil des Wassers fließt zurück ins Meer."]]
 
+func _next_scale() -> void:
+	if _flight_open():
+		_set_scale((cosmic.sector + 1) % COSMIC.TITLES.size())
+
+func _set_scale(next: int) -> void:
+	if next == cosmic.sector:
+		return
+	if cosmic.sector == 0:
+		solar_pose = camera.transform
+		saved_solar_mode = FLIGHT.Mode.ORBIT if flight.mode == FLIGHT.Mode.ORBIT else FLIGHT.Mode.FREE
+	cosmic.set_sector(next)
+	flight.thrust = false
+	flight.speed = 0.0
+	touches.clear()
+	for node in solar_nodes:
+		node.visible = next == 0
+	guided.visible = next == 0
+	galactic_facts.visible = next > 0
+	if next == 0:
+		camera.transform = solar_pose
+		flight.mode = saved_solar_mode
+		title_label.text = _name_for(planet)
+		scale_button.text = "Weiter ins All"
+		spotlight_button.text = "Film" if planet in [EARTH, SATURN] else "3D-Clip"
+		hint.text = "Wischen: umsehen · Schub halten: fliegen · Planet antippen: anfliegen"
+	else:
+		camera.position = Vector3(0, 22, 38)
+		camera.look_at(Vector3(0, -3, -28))
+		flight.mode = FLIGHT.Mode.ORBIT
+		flight.steer(camera, Vector2.ZERO)
+		title_label.text = COSMIC.TITLES[next]
+		scale_button.text = "Ins tiefe All" if next == 1 else "Zum Sonnensystem"
+		spotlight_button.text = "Scannen"
+		spotlight_button.disabled = false
+		galactic_facts.text = cosmic.scan(camera.position)
+		hint.text = "Wischen und Schub halten · Maßstab gewechselt · Modell, keine Sternkarte"
+
+func _step_cosmic(delta: float) -> void:
+	flight.speed = move_toward(flight.speed, (18.0 if reduced else 48.0) if flight.thrust else 0.0, delta * (24.0 if flight.thrust else 36.0))
+	camera.position = (camera.position - camera.basis.z * flight.speed * delta).limit_length(225.0)
+	navigation.text = "%s  ·  %d %% Schub" % [COSMIC.TITLES[cosmic.sector], roundi(flight.speed / (18.0 if reduced else 48.0) * 100.0)]
+
 func _update_navigation() -> void:
 	var distance := camera.position.distance_to(_center(planet))
 	if flight.mode == FLIGHT.Mode.FREE:
@@ -697,8 +766,14 @@ func _process(delta: float) -> void:
 			else:
 				_play_tour_frame()
 		else:
-			flight.step(camera, minf(delta, 0.05), reduced)
-			_update_navigation()
+			if cosmic.sector > 0:
+				_step_cosmic(minf(delta, 0.05))
+			else:
+				flight.step(camera, minf(delta, 0.05), reduced)
+				if flight.mode == FLIGHT.Mode.FREE and camera.position.length() >= 208.0 and flight.thrust:
+					_set_scale(1)
+				else:
+					_update_navigation()
 		return
 	if not book_visible or not video.is_playing():
 		return
@@ -769,6 +844,8 @@ func return_to_menu() -> void:
 		_end_tour()
 	elif atlas.visible:
 		_toggle_atlas()
+	elif cosmic.sector > 0:
+		_set_scale(0)
 	else:
 		get_node("/root/SceneRouter").goto("home")
 

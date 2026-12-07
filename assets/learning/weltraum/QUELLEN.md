@@ -14,3 +14,11 @@ Die Textur zeigt eine globale Kompositkarte. Sie besitzt keine Straßen- oder Ge
 Das Schwarze-Loch-Labor ist eine vereinfachte Schwerkraftsimulation.
 Hintergrund zu Ereignishorizont und Akkretionsscheibe:
 https://science.nasa.gov/universe/black-holes/anatomy/
+
+## Galaxien und beobachtbares Universum
+
+Die räumlichen Sternspiralen und das Netz sind erklärende Modelle, keine Karte
+gemessener Positionen. Die äußerste Ansicht bezeichnet die Beobachtungsgrenze,
+keinen physischen Rand. Aussagen über mehrere Universen bleiben offen.
+- NASA, Galaxien und Lokale Gruppe: https://science.nasa.gov/universe/galaxies/
+- NASA, beobachtbares Universum und kosmische Hintergrundstrahlung: https://science.nasa.gov/image-article/apod-2025-november-23-the-observable-universe/
