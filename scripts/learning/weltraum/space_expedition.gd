@@ -121,8 +121,11 @@ func _ready() -> void:
 	safe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for edge in ["top", "bottom", "left", "right"]:
 		safe.add_theme_constant_override("margin_" + edge, 12)
-	MobileSafeArea.apply_safe_margins(safe)
 	safe_area = safe
+	# Physical insets must be converted again when the Fold changes viewport.
+	# Do not multiply fallback insets against a tiny bootstrap window.
+	get_viewport().size_changed.connect(_refresh_expedition_safe_area, CONNECT_DEFERRED)
+	_refresh_expedition_safe_area()
 	reduced = bool(_launch_options().get("reduceAnimations", false))
 	system_quit_before = get_tree().quit_on_go_back
 	get_tree().quit_on_go_back = false
@@ -214,7 +217,8 @@ func _ready() -> void:
 	beacon_label = UI.label("", 16, UI.CYAN)
 	beacon_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	beacon_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	beacon_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	beacon_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	beacon_label.custom_minimum_size.y = ceilf(beacon_label.get_theme_font("font").get_height(16))
 	beacon_row.add_child(beacon_label)
 	beacon_row.hide()
 	hint = UI.label(FLIGHT_HINT, 15)
@@ -418,6 +422,11 @@ func _thrust_on() -> void:
 
 func _flight_open() -> bool:
 	return not book_visible and not atlas.visible and not is_instance_valid(gravity_lab) and film_time < 0.0 and not launch.visible and arrival_clock < 0.0
+
+func _refresh_expedition_safe_area() -> void:
+	var physical := get_window().size
+	if physical.x >= 160 and physical.y >= 120:
+		MobileSafeArea.apply_safe_margins(safe_area)
 
 func _resize_camera() -> void:
 	if is_instance_valid(camera) and flight.mode == FLIGHT.Mode.ORBIT:

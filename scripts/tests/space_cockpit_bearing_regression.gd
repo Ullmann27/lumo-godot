@@ -68,15 +68,17 @@ func _run() -> void:
 	scene.flight.pitch = 0.0
 	scene.camera.position = target + Vector3(0, 0, -18)
 	scene._update_beacon()
-	for dims in [Vector2i(960, 540), Vector2i(1200, 540), Vector2i(540, 420)]:
+	for dims in [Vector2i(960, 540), Vector2i(1200, 540), Vector2i(960, 432), Vector2i(540, 420)]:
 		root.content_scale_size = dims
 		root.size = dims
 		await process_frame
 		await process_frame
 		_check(scene.safe_area.get_global_rect().encloses(scene.beacon_row.get_global_rect()) and scene.beacon_button.size.x > 0 and scene.beacon_label.size.x > 140.0, "direction panel stays inside safe bounds at %s" % dims)
+		_check(root.get_visible_rect().encloses(scene.safe_area.get_global_rect()), "resized safe area is inside the real viewport at %s" % dims)
 		var font: Font = scene.beacon_label.get_theme_font("font")
 		var font_size: int = scene.beacon_label.get_theme_font_size("font_size")
-		_check(font.get_string_size(scene.beacon_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x <= scene.beacon_label.size.x, "longest standard instruction fits at %s" % dims)
+		var full_line: Vector2 = font.get_string_size(scene.beacon_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+		_check(full_line.x <= scene.beacon_label.size.x and full_line.y <= scene.beacon_label.size.y, "full standard instruction fits horizontally and vertically at %s" % dims)
 	for _i in 3:
 		scene.beacon_button.pressed.emit()
 	_check(scene.beacon_target == 8 and scene.beacon_button.text == "Ziel: Sonne", "all solar destinations include the Sun")
