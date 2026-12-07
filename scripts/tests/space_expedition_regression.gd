@@ -22,6 +22,31 @@ func _run() -> void:
 	root.add_child(expedition)
 	await process_frame
 	_check(expedition.planet == 2, "starts at Earth")
+	_check(not expedition.atlas.visible and expedition.stage.visible, "3D flight, not the atlas, fills the opening")
+	var initial_pose: Transform3D = expedition.camera.transform
+	expedition.throttle.button_down.emit()
+	expedition.flight.step(expedition.camera, 0.3, true)
+	_check(expedition.flight.mode == expedition.FLIGHT.Mode.FREE and expedition.camera.position.distance_to(initial_pose.origin) > 0.25, "holding thrust moves the actual 3D camera")
+	expedition.throttle.button_up.emit()
+	expedition.flight.step(expedition.camera, 0.5, true)
+	_check(is_zero_approx(expedition.flight.speed), "releasing thrust brakes")
+	var pre_swipe: Basis = expedition.camera.basis
+	var touch := InputEventScreenTouch.new()
+	touch.pressed = true
+	touch.position = Vector2(280, 210)
+	expedition.stage.gui_input.emit(touch)
+	var swipe := InputEventScreenDrag.new()
+	swipe.position = Vector2(315, 214)
+	swipe.relative = Vector2(35, 4)
+	expedition.stage.gui_input.emit(swipe)
+	_check(not expedition.camera.basis.is_equal_approx(pre_swipe), "a swipe while flying steers the camera")
+	touch.pressed = false
+	expedition.stage.gui_input.emit(touch)
+	_check(expedition.touches.is_empty(), "release clears the touch")
+	var ring_pos: Vector3 = expedition.flight.center(5) + Vector3.RIGHT * expedition.flight.radius(5) * 1.65
+	_check(expedition.flight._clearance(ring_pos).is_equal_approx(ring_pos), "flight can cross Saturn's ring plane without an invisible outer wall")
+	expedition.select_planet(2)
+
 	_check(expedition.planet_buttons.size() == 8, "eight ordered planet controls")
 	for i in range(8):
 		expedition.planet_buttons[i].pressed.emit()
@@ -56,6 +81,7 @@ func _run() -> void:
 	var home_text: String = expedition.home_button.text
 	var quit_before: bool = quit_on_go_back
 	var last_update: int = expedition.viewport.render_target_update_mode
+	expedition._toggle_atlas()
 	expedition.mission_button.pressed.emit()
 	var lab: Control = expedition.gravity_lab
 	if not is_instance_valid(lab):
@@ -88,7 +114,7 @@ func _run() -> void:
 	_check(expedition.planet == 5 and expedition.looking_home and not expedition.book_visible, "lab blocks map edits and films")
 	lab.back_button.pressed.emit()
 	_check(expedition.camera.transform.is_equal_approx(home_view) and expedition.home_button.text == home_text, "return preserves exact lookback view and controls")
-	_check(expedition.map_page.visible and expedition.mission_button.has_focus() and expedition.viewport.render_target_update_mode == last_update and quit_on_go_back == quit_before, "map visibility, render state and focus restored")
+	_check(expedition.atlas.visible and not expedition.map_page.visible and expedition.mission_button.has_focus() and expedition.viewport.render_target_update_mode == last_update and quit_on_go_back == quit_before, "map visibility, render state and focus restored")
 
 	router.launch_options["reduceAnimations"] = false
 	expedition.mission_button.pressed.emit()
@@ -109,6 +135,18 @@ func _run() -> void:
 	expedition.mission_button.pressed.emit()
 	expedition.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 	_check(not is_instance_valid(expedition.gravity_lab) and quit_on_go_back == quit_before, "Android Back notification returns to expedition and restores the system setting")
+
+	expedition._toggle_atlas()
+	for id in [0, 1, 3, 4, 6, 7, 8]:
+		expedition.select_planet(id)
+		for _step in 400:
+			expedition.flight.step(expedition.camera, 0.025, false)
+		_check(expedition.flight.mode == expedition.FLIGHT.Mode.ORBIT, "guided arrival reaches orbit %d" % id)
+		var clip_pose: Transform3D = expedition.camera.transform
+		expedition.spotlight_button.pressed.emit()
+		_check(expedition.film_time >= 0.0 and expedition.tour_caption.visible, "3D learning clip starts %d" % id)
+		expedition.return_to_menu()
+		_check(expedition.film_time < 0.0 and expedition.camera.transform.is_equal_approx(clip_pose), "clip returns to exact flight position %d" % id)
 	var model = preload("res://scripts/learning/weltraum/gravity_model.gd")
 	var orbit: Dictionary = model.simulate("orbit")
 	var flyby: Dictionary = model.simulate("flyby")
