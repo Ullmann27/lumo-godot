@@ -14,7 +14,43 @@ const FILMS := {
 const FLIGHT := preload("res://scripts/learning/weltraum/space_flight.gd")
 const RADII := FLIGHT.RADII
 const COSMIC := preload("res://scripts/learning/weltraum/cosmic_flight.gd")
+const FRAME := preload("res://scripts/learning/weltraum/cockpit_frame.gd")
+const BEACON_DEAD_ZONE := deg_to_rad(7.0)
+const BEACON_REVERSE_ANGLE := deg_to_rad(155.0)
+const FLIGHT_HINT := "Pfeile: Kurs · Wischen: Blick · Schub und Bremse"
 var flight := FLIGHT.new()
+var cockpit
+var launch := VideoStreamPlayer.new()
+var launch_last_frame := TextureRect.new()
+var launch_blend: Tween
+const COCKPIT_BLEND_SECONDS := 0.5
+const WINDOW_POSE := Transform3D(Basis.IDENTITY, Vector3(0, 0.57, 6.27))
+const WINDOW_VERTICAL_FOV := 43.0
+const ARRIVAL_SECONDS := 5.7
+const ARRIVAL_FROM := Transform3D(Basis.IDENTITY, Vector3(-0.23, 0.57, 6.45))
+var arrival_clock := -1.0
+var arrival_overlay: VBoxContainer
+var arrival_text: Label
+var arrival_progress: ProgressBar
+var arrival_skip: Button
+const ASCENT_STREAM_PATH := "res://assets/learning/weltraum/startfilm.ogv"
+const ASCENT_LAST_FRAME_PATH := "res://assets/learning/weltraum/startfilm_end.webp"
+var orbit_paths: MeshInstance3D
+var flight_meter: ProgressBar
+var launch_completed := false
+var launch_pose := Transform3D.IDENTITY
+var heading_controls := {}
+var held_directions := {}
+var fingers := {}
+var brake: Button
+var steering_pad: HBoxContainer
+var flight_controls: HFlowContainer
+var cockpit_deck: PanelContainer
+var beacon_row: HBoxContainer
+var beacon_button: Button
+var beacon_label: Label
+var beacon_target := EARTH
+var solar_flight_attitude := Vector4.ZERO
 var atlas: PanelContainer
 var hint: Label
 var navigation: Label
@@ -102,6 +138,26 @@ func _ready() -> void:
 	viewport.own_world_3d = true
 	viewport.msaa_3d = Viewport.MSAA_DISABLED
 	stage.add_child(viewport)
+	cockpit = FRAME.new()
+	cockpit.calm = reduced
+	screen.add_child(cockpit)
+	screen.move_child(cockpit, 1)
+	cockpit.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	cockpit.hide()
+	screen.add_child(launch)
+	screen.move_child(launch, 1)
+	launch.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	launch.expand = true
+	launch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(launch_last_frame)
+	screen.move_child(launch_last_frame, 2)
+	launch_last_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	launch_last_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	launch_last_frame.stretch_mode = TextureRect.STRETCH_SCALE
+	launch_last_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	launch_last_frame.hide()
+	launch.finished.connect(_complete_launch)
+	launch.hide()
 	safe.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	map_page = VBoxContainer.new()
 	map_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -128,10 +184,40 @@ func _ready() -> void:
 	close_tour = _button("Zurück zum Flug", _end_tour)
 	close_tour.hide()
 	map_page.add_child(close_tour)
+	var instruments := HBoxContainer.new()
+	instruments.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map_page.add_child(instruments)
 	navigation = UI.label("", 18, UI.CYAN)
 	navigation.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	map_page.add_child(navigation)
-	hint = UI.label("Wischen: umsehen · Schub halten: fliegen · Planet antippen: anfliegen", 15)
+	navigation.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	navigation.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	instruments.add_child(navigation)
+	flight_meter = ProgressBar.new()
+	flight_meter.name = "CockpitSpeedMeter"
+	flight_meter.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	flight_meter.tooltip_text = "Tempo im Modell; keine echte Fluggeschwindigkeit"
+	flight_meter.custom_minimum_size = Vector2(90, 12)
+	flight_meter.max_value = 100.0
+	flight_meter.show_percentage = false
+	flight_meter.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	flight_meter.add_theme_stylebox_override("background", UI.surface(Color("#101e30"), Color("#335568"), 5, 0))
+	flight_meter.add_theme_stylebox_override("fill", UI.surface(Color("#83eaea"), Color("#b5faff"), 5, 0))
+	instruments.add_child(flight_meter)
+	beacon_row = HBoxContainer.new()
+	beacon_row.name = "CockpitBearing"
+	beacon_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	beacon_row.add_theme_constant_override("separation", 10)
+	map_page.add_child(beacon_row)
+	beacon_button = _button("Peilziel", _cycle_beacon)
+	beacon_button.tooltip_text = "Nächstes Peilziel wählen. Das Schiff bleibt auf seinem Kurs."
+	beacon_row.add_child(beacon_button)
+	beacon_label = UI.label("", 16, UI.CYAN)
+	beacon_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	beacon_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	beacon_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	beacon_row.add_child(beacon_label)
+	beacon_row.hide()
+	hint = UI.label(FLIGHT_HINT, 15)
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	map_page.add_child(hint)
 	galactic_facts = UI.label("", 16)
@@ -139,14 +225,31 @@ func _ready() -> void:
 	galactic_facts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	galactic_facts.hide()
 	map_page.add_child(galactic_facts)
+	cockpit_deck = PanelContainer.new()
+	cockpit_deck.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cockpit_deck.add_theme_stylebox_override("panel", UI.surface(Color("#ec102234"), Color("#456c7e"), 12, 8))
+	map_page.add_child(cockpit_deck)
 	var deck := HFlowContainer.new()
 	deck.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	map_page.add_child(deck)
+	cockpit_deck.add_child(deck)
+	flight_controls = deck
+	steering_pad = HBoxContainer.new()
+	steering_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	deck.add_child(steering_pad)
+	_add_steer_button("←", "Kurs links", Vector2(-1, 0))
+	_add_steer_button("↑", "Kurs hoch", Vector2(0, -1))
+	_add_steer_button("↓", "Kurs runter", Vector2(0, 1))
+	_add_steer_button("→", "Kurs rechts", Vector2(1, 0))
 	throttle = _button("Schub", Callable())
 	throttle.button_down.connect(_thrust_on)
 	throttle.button_up.connect(func(): flight.thrust = false)
 	deck.add_child(throttle)
-	guided = _button("Kurs", _next_target)
+	brake = _button("Bremse", Callable())
+	brake.button_down.connect(_brake_on)
+	brake.button_up.connect(func(): flight.braking = false)
+	deck.add_child(brake)
+	deck.add_child(_button("Blick zentrieren", _center_cockpit_look))
+	guided = _button("Ziel", _next_target)
 	deck.add_child(guided)
 	spotlight_button = _button("Film", _open_planet_film)
 	deck.add_child(spotlight_button)
@@ -209,19 +312,94 @@ func _ready() -> void:
 	row.add_child(_button("Sonne", _atlas_destination.bind(FLIGHT.SUN_ID)))
 	page.add_child(_button("Forschungsfilme", _show_films))
 	_build_drawer(safe)
+	_build_arrival(safe)
 	select_planet(EARTH)
-	_aim_camera()
+	_start_in_cockpit()
+
+func _start_in_cockpit() -> void:
+	# A final matched film may replace the entrance, never the interactive scene.
+	if not reduced and ResourceLoader.exists(ASCENT_STREAM_PATH, "VideoStream") and ResourceLoader.exists(ASCENT_LAST_FRAME_PATH, "Texture2D"):
+		var clip := load(ASCENT_STREAM_PATH) as VideoStream
+		var ending := load(ASCENT_LAST_FRAME_PATH) as Texture2D
+		if clip != null and ending != null and begin_launch_preview(clip, WINDOW_POSE, ending):
+			return
+	if reduced:
+		_prepare_window_view(WINDOW_POSE)
+		_update_navigation()
+		return
+	_prepare_window_view(ARRIVAL_FROM)
+	arrival_clock = 0.0
+	map_page.hide()
+	arrival_overlay.show()
+	arrival_skip.grab_focus()
+	_step_arrival(0.0)
+
+func _build_arrival(parent: Control) -> void:
+	arrival_overlay = VBoxContainer.new()
+	arrival_overlay.name = "CockpitArrival"
+	arrival_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(arrival_overlay)
+	var pad := Control.new()
+	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pad.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	arrival_overlay.add_child(pad)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UI.surface(Color("#ec102234"), Color("#456c7e"), 12, 12))
+	arrival_overlay.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 6)
+	panel.add_child(content)
+	arrival_text = UI.label("", 18, UI.CYAN)
+	content.add_child(arrival_text)
+	arrival_progress = ProgressBar.new()
+	arrival_progress.custom_minimum_size.y = 8.0
+	arrival_progress.show_percentage = false
+	arrival_progress.max_value = ARRIVAL_SECONDS
+	content.add_child(arrival_progress)
+	arrival_skip = UI.button("Direkt losfliegen", _finish_arrival)
+	content.add_child(arrival_skip)
+	arrival_overlay.hide()
+
+func _step_arrival(delta: float) -> void:
+	arrival_clock = minf(arrival_clock + delta, ARRIVAL_SECONDS)
+	var eased := smoothstep(0.0, ARRIVAL_SECONDS, arrival_clock)
+	camera.position = ARRIVAL_FROM.origin.lerp(WINDOW_POSE.origin, eased)
+	arrival_progress.value = arrival_clock
+	arrival_text.text = "ERDE · Du übernimmst gleich (%d)" % maxi(1, ceili(ARRIVAL_SECONDS - arrival_clock))
+	if arrival_clock >= ARRIVAL_SECONDS:
+		_finish_arrival()
+
+func _finish_arrival() -> void:
+	if arrival_clock < 0.0:
+		return
+	arrival_clock = -1.0
+	arrival_overlay.hide()
+	camera.transform = WINDOW_POSE
+	map_page.show()
+	throttle.grab_focus()
+	cockpit.active = true
+	cockpit.queue_redraw()
+	_update_navigation()
+
+func _prepare_window_view(pose: Transform3D) -> void:
+	_release_flight_inputs()
+	camera.transform = pose
 	flight.mode = FLIGHT.Mode.ORBIT
+	flight.enter_free(camera)
+	flight.speed = 0.0
+	cockpit.show()
+	orbit_paths.hide()
 
 func _toggle_atlas() -> void:
 	if book_visible or is_instance_valid(gravity_lab) or film_time >= 0.0:
 		return
 	if cosmic.sector > 0:
 		_set_scale(0)
-	flight.thrust = false
-	touches.clear()
+	_release_flight_inputs()
 	atlas.visible = not atlas.visible
 	map_page.visible = not atlas.visible
+	orbit_paths.visible = atlas.visible
+	_update_beacon()
 
 func _atlas_destination(i: int) -> void:
 	if atlas.visible:
@@ -234,11 +412,12 @@ func _next_target() -> void:
 func _thrust_on() -> void:
 	if not _flight_open():
 		return
-	flight.steer(camera, Vector2.ZERO)
+	flight.enter_free(camera)
 	flight.thrust = true
+	cockpit.show()
 
 func _flight_open() -> bool:
-	return not book_visible and not atlas.visible and not is_instance_valid(gravity_lab) and film_time < 0.0
+	return not book_visible and not atlas.visible and not is_instance_valid(gravity_lab) and film_time < 0.0 and not launch.visible and arrival_clock < 0.0
 
 func _resize_camera() -> void:
 	if is_instance_valid(camera) and flight.mode == FLIGHT.Mode.ORBIT:
@@ -378,7 +557,8 @@ void fragment() {
 	cosmic = COSMIC.new()
 	viewport.add_child(cosmic)
 	camera = Camera3D.new()
-	camera.fov = 43.0
+	camera.keep_aspect = Camera3D.KEEP_HEIGHT
+	camera.fov = WINDOW_VERTICAL_FOV
 	camera.far = 620.0
 	viewport.add_child(camera)
 	camera.current = true
@@ -396,24 +576,32 @@ func _add_orbits() -> void:
 				var angle: float = TAU * k / 112.0
 				tracks.surface_add_vertex(FLIGHT.SUN + radial.rotated(Vector3.UP, angle))
 	tracks.surface_end()
-	var paths := MeshInstance3D.new()
-	paths.mesh = tracks
-	solar_nodes.append(paths)
-	viewport.add_child(paths)
+	orbit_paths = MeshInstance3D.new()
+	orbit_paths.mesh = tracks
+	orbit_paths.hide()
+	solar_nodes.append(orbit_paths)
+	viewport.add_child(orbit_paths)
 
 func select_planet(index: int) -> void:
 	if index < 0 or index > FLIGHT.SUN_ID or book_visible or is_instance_valid(gravity_lab):
 		return
-	planet = index
-	var world_name := _name_for(index)
 	looking_home = false
 	zoom = 1.0
 	azimuth = 0.28
 	elevation = 0.2
-	earth_lesson.visible = planet == EARTH
-	stage_tag.text = "MISSION 01  /  ERDE · TAG UND NACHT" if planet == EARTH else "PLANETENREISE  /  " + world_name.to_upper()
 	_refresh_bodies()
+	_set_planet_context(index)
+	flight.begin(camera, index, _orbit_offset(index), reduced)
+	_update_navigation()
+
+func _set_planet_context(index: int) -> void:
+	# The Atlas and cockpit share a destination, including discoveries made by hand.
+	# Updating this context must not move the physical camera or interrupt thrust.
+	planet = index
+	var world_name := _name_for(index)
+	earth_lesson.visible = index == EARTH
 	_refresh_earth_explanation()
+	stage_tag.text = "MISSION 01  /  ERDE · TAG UND NACHT" if index == EARTH else "PLANETENREISE  /  " + world_name.to_upper()
 	title_label.text = world_name
 	if index == FLIGHT.SUN_ID:
 		fact_label.text = "Die Sonne ist unser Stern. Größen vergrößert, Abstände verkürzt."
@@ -422,14 +610,12 @@ func select_planet(index: int) -> void:
 			str(PLANETS.DISTANCES[index]).replace(".", ","), PLANETS.FACTS[index]]
 	if index == EARTH:
 		fact_label.text += "\nErdkarte: NASA / Reto Stöckli und Robert Simmon"
-	spotlight_button.text = "Film" if planet in [EARTH, SATURN] else "3D-Clip"
-	home_button.disabled = planet == EARTH
+	spotlight_button.text = "Film" if index in [EARTH, SATURN] else "3D-Clip"
+	home_button.disabled = index == EARTH
 	home_button.text = "Zur Erde schauen"
 	for i in planet_buttons.size():
 		planet_buttons[i].set_pressed_no_signal(i == index)
-	flight.begin(camera, index, _orbit_offset(index), reduced)
-	guided.text = "Kurs · " + _name_for((index + 1) % 9)
-	_update_navigation()
+	guided.text = "Kurs · " + _name_for((index + 1) % (FLIGHT.SUN_ID + 1))
 
 func _name_for(index: int) -> String:
 	return "Sonne" if index == FLIGHT.SUN_ID else PLANETS.NAMES[index]
@@ -487,7 +673,7 @@ func toggle_earth_view() -> void:
 		return
 	looking_home = not looking_home
 	_refresh_bodies()
-	home_button.text = "Zurück zu " + PLANETS.NAMES[planet] if looking_home else "Zur Erde schauen"
+	home_button.text = "Zurück zu " + _name_for(planet) if looking_home else "Zur Erde schauen"
 	_aim_camera()
 
 func _orbit_input(event: InputEvent) -> void:
@@ -525,7 +711,7 @@ func _orbit_input(event: InputEvent) -> void:
 				moved = false
 			elif not moved:
 				_pick_body(event.position)
-		elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		elif flight.mode == FLIGHT.Mode.ORBIT and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			set_zoom(0.12 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -0.12)
 
 func _pick_body(pixel: Vector2) -> void:
@@ -553,7 +739,7 @@ func _drag(relative: Vector2) -> void:
 	if intro and intro.is_running():
 		intro.kill()
 	if flight.mode != FLIGHT.Mode.ORBIT:
-		flight.steer(camera, relative)
+		flight.look(camera, relative)
 		return
 	azimuth = fposmod(azimuth - relative.x * 0.008, TAU)
 	elevation = clampf(elevation + relative.y * 0.01, -1.25, 1.25)
@@ -624,8 +810,7 @@ func _restart_film() -> void:
 
 func _show_films() -> void:
 	book_visible = true
-	flight.thrust = false
-	touches.clear()
+	_release_flight_inputs()
 	drag_index = -1
 	film_title.text = "Forschungsfilme"
 	subtitle.text = "Wähle einen Film. Alle drei funktionieren ohne Internet."
@@ -665,72 +850,110 @@ func _set_scale(next: int) -> void:
 		return
 	if cosmic.sector == 0:
 		solar_pose = camera.transform
+		solar_flight_attitude = Vector4(flight.yaw, flight.pitch, flight.look_yaw, flight.look_pitch)
 		saved_solar_mode = FLIGHT.Mode.ORBIT if flight.mode == FLIGHT.Mode.ORBIT else FLIGHT.Mode.FREE
 	cosmic.set_sector(next)
-	flight.thrust = false
+	_release_flight_inputs()
 	flight.speed = 0.0
-	touches.clear()
 	for node in solar_nodes:
 		node.visible = next == 0
+	orbit_paths.visible = next == 0 and atlas.visible
 	guided.visible = next == 0
 	galactic_facts.visible = next > 0
 	if next == 0:
 		camera.transform = solar_pose
 		flight.mode = saved_solar_mode
+		flight.yaw = solar_flight_attitude.x
+		flight.pitch = solar_flight_attitude.y
+		flight.look_yaw = solar_flight_attitude.z
+		flight.look_pitch = solar_flight_attitude.w
 		title_label.text = _name_for(planet)
 		scale_button.text = "Weiter ins All"
 		spotlight_button.text = "Film" if planet in [EARTH, SATURN] else "3D-Clip"
-		hint.text = "Wischen: umsehen · Schub halten: fliegen · Planet antippen: anfliegen"
+		hint.text = FLIGHT_HINT
 	else:
 		camera.position = Vector3(0, 22, 38)
 		camera.look_at(Vector3(0, -3, -28))
 		flight.mode = FLIGHT.Mode.ORBIT
-		flight.steer(camera, Vector2.ZERO)
+		flight.enter_free(camera)
 		title_label.text = COSMIC.TITLES[next]
 		scale_button.text = "Ins tiefe All" if next == 1 else "Zum Sonnensystem"
 		spotlight_button.text = "Scannen"
 		spotlight_button.disabled = false
 		galactic_facts.text = cosmic.scan(camera.position)
-		hint.text = "Wischen und Schub halten · Maßstab gewechselt · Modell, keine Sternkarte"
+		hint.text = FLIGHT_HINT + " · Modellmaßstab"
+	_update_beacon()
 
 func _step_cosmic(delta: float) -> void:
-	flight.speed = move_toward(flight.speed, (18.0 if reduced else 48.0) if flight.thrust else 0.0, delta * (24.0 if flight.thrust else 36.0))
-	camera.position = (camera.position - camera.basis.z * flight.speed * delta).limit_length(225.0)
-	navigation.text = "%s  ·  %d %% Schub" % [COSMIC.TITLES[cosmic.sector], roundi(flight.speed / (18.0 if reduced else 48.0) * 100.0)]
+	var accelerating: bool = flight.thrust and not flight.braking
+	flight.speed = move_toward(flight.speed, (18.0 if reduced else 48.0) if accelerating else 0.0, delta * (24.0 if accelerating else (90.0 if flight.braking else 36.0)))
+	camera.position = (camera.position + flight.forward() * flight.speed * delta).limit_length(225.0)
+	navigation.text = "%s  ·  Tempo %d %%  ·  Kurs %03d°" % [COSMIC.TITLES[cosmic.sector], roundi(flight.speed / (18.0 if reduced else 48.0) * 100.0), _heading_degrees()]
+
+func _heading_degrees() -> int:
+	return posmod(roundi(rad_to_deg(-flight.yaw)), 360)
 
 func _update_navigation() -> void:
-	var distance := camera.position.distance_to(_center(planet))
-	if flight.mode == FLIGHT.Mode.FREE:
-		navigation.text = "Freiflug   ·   %d %% Schub   ·   %s" % [roundi(flight.speed / (10.0 if reduced else 27.0) * 100.0), _name_for(planet)]
-	elif flight.mode == FLIGHT.Mode.APPROACH:
-		navigation.text = "Anflug auf " + _name_for(planet)
-	else:
-		navigation.text = "Umlaufbahn   ·   " + _name_for(planet)
-	spotlight_button.disabled = flight.mode == FLIGHT.Mode.APPROACH or distance > flight.radius(planet) * 8.0
 	if flight.mode == FLIGHT.Mode.FREE:
 		var nearest := -1
 		var best := INF
-		for i in 9:
+		for i in FLIGHT.SUN_ID + 1:
 			var d := camera.position.distance_to(_center(i)) / flight.radius(i)
 			if d < 6.0 and d < best:
 				nearest = i
 				best = d
 		if nearest >= 0 and nearest != planet:
-			planet = nearest
+			looking_home = false
+			_set_planet_context(nearest)
 			flight.target = nearest
-			title_label.text = _name_for(nearest)
-			guided.text = "Kurs · " + _name_for((nearest + 1) % 9)
-			spotlight_button.text = "Film" if nearest in [EARTH, SATURN] else "3D-Clip"
-			spotlight_button.disabled = false
+		navigation.text = "NAV · %s    Tempo %d %%    Kurs %03d°" % [_name_for(planet), roundi(flight.speed / (10.0 if reduced else 27.0) * 100.0), _heading_degrees()]
+	elif flight.mode == FLIGHT.Mode.APPROACH:
+		navigation.text = "Anflug auf " + _name_for(planet)
+	else:
+		navigation.text = "Umlaufbahn   ·   " + _name_for(planet)
+	var distance := camera.position.distance_to(_center(planet))
+	spotlight_button.disabled = flight.mode == FLIGHT.Mode.APPROACH or distance > flight.radius(planet) * 8.0
+	_update_beacon()
+
+func _cycle_beacon() -> void:
+	if not beacon_row.is_visible_in_tree() or not _flight_open():
+		return
+	# All nine solar destinations plus off. Never set flight.target here.
+	beacon_target = (beacon_target + 2) % (FLIGHT.SUN_ID + 2) - 1
+	_update_beacon()
+
+func _update_beacon() -> void:
+	beacon_row.visible = _flight_open() and cosmic.sector == 0 and flight.mode == FLIGHT.Mode.FREE
+	if not beacon_row.visible:
+		return
+	beacon_button.text = "Ziel: Aus" if beacon_target < 0 else "Ziel: " + _name_for(beacon_target)
+	if beacon_target < 0:
+		beacon_label.text = "Peilung aus"
+		return
+	var destination := _center(beacon_target)
+	var bearing: Vector2 = flight.bearing_to(camera.position, destination)
+	var instruction := "Kurs halten"
+	if camera.position.distance_to(destination) <= flight.radius(beacon_target) * 2.5:
+		instruction = "Ziel ganz nah"
+	elif absf(bearing.x) > BEACON_REVERSE_ANGLE:
+		instruction = "Ziel hinter dir · umdrehen"
+	else:
+		var horizontal := "" if absf(bearing.x) <= BEACON_DEAD_ZONE else ("rechts" if bearing.x > 0.0 else "links")
+		var vertical := "" if absf(bearing.y) <= BEACON_DEAD_ZONE else ("hoch" if bearing.y > 0.0 else "runter")
+		if not horizontal.is_empty() or not vertical.is_empty():
+			instruction = (horizontal + " " + vertical).strip_edges()
+	beacon_label.text = "Peilung: " + instruction
 
 func _start_tour() -> void:
 	# Authored in-engine shorts use the actual planet mesh. No provider or recorded voice.
 	film_pose = camera.transform
 	film_time = 0.0
-	flight.thrust = false
+	_update_beacon()
+	_release_flight_inputs()
+	cockpit.hide()
 	tour_caption.show()
 	close_tour.show()
-	for control in [navigation, hint, throttle, guided, spotlight_button]:
+	for control in [navigation, hint, cockpit_deck, flight_meter]:
 		control.hide()
 	_play_tour_frame()
 
@@ -747,13 +970,18 @@ func _play_tour_frame() -> void:
 func _end_tour() -> void:
 	film_time = -1.0
 	camera.transform = film_pose
+	cockpit.visible = launch_completed or flight.mode == FLIGHT.Mode.FREE
 	tour_caption.hide()
 	close_tour.hide()
-	for control in [navigation, hint, throttle, guided, spotlight_button]:
+	for control in [navigation, hint, cockpit_deck, flight_meter]:
 		control.show()
+	_update_beacon()
 
 func _process(delta: float) -> void:
-	if not is_instance_valid(camera) or is_instance_valid(gravity_lab) or atlas.visible and not book_visible:
+	if arrival_clock >= 0.0:
+		_step_arrival(delta)
+		return
+	if not is_instance_valid(camera) or launch.visible or is_instance_valid(gravity_lab) or atlas.visible and not book_visible:
 		return
 	if not book_visible:
 		if not reduced:
@@ -766,6 +994,12 @@ func _process(delta: float) -> void:
 			else:
 				_play_tour_frame()
 		else:
+			var steering := Vector2.ZERO
+			for dir: Vector2 in held_directions.values():
+				steering += dir
+			if not steering.is_zero_approx():
+				flight.steer(camera, steering.normalized() * minf(delta, 0.05) * 250.0)
+				cockpit.show()
 			if cosmic.sector > 0:
 				_step_cosmic(minf(delta, 0.05))
 			else:
@@ -774,6 +1008,13 @@ func _process(delta: float) -> void:
 					_set_scale(1)
 				else:
 					_update_navigation()
+			var max_speed := (18.0 if reduced else 48.0) if cosmic.sector > 0 else (10.0 if reduced else 27.0)
+			cockpit.command = clampf(flight.speed / max_speed, 0.0, 1.0)
+			flight_meter.value = cockpit.command * 100.0
+			var show_reticle: bool = flight.mode == FLIGHT.Mode.FREE and Vector2(flight.look_yaw, flight.look_pitch).length() < 0.05
+			if cockpit.active != show_reticle:
+				cockpit.active = show_reticle
+				cockpit.queue_redraw()
 		return
 	if not book_visible or not video.is_playing():
 		return
@@ -836,7 +1077,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return_to_menu()
 
 func return_to_menu() -> void:
-	if is_instance_valid(gravity_lab):
+	if arrival_clock >= 0.0:
+		_finish_arrival()
+	elif launch.visible:
+		_complete_launch()
+	elif is_instance_valid(gravity_lab):
 		close_gravity_lab()
 	elif book_visible:
 		close_films()
@@ -856,8 +1101,105 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_node_ready():
 		return_to_menu()
 	elif what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT] and is_node_ready():
-		flight.thrust = false
+		_release_flight_inputs()
 		flight.speed = 0.0
-		touches.clear()
+		if launch.is_playing():
+			launch.paused = true
 		if video.is_playing():
 			video.paused = true
+
+
+func _add_steer_button(glyph: String, help: String, dir: Vector2) -> void:
+	var button := _button(glyph, Callable())
+	button.tooltip_text = help
+	steering_pad.add_child(button)
+	heading_controls[button] = dir
+	button.button_down.connect(func(): _hold_direction(button, dir))
+	button.button_up.connect(func(): held_directions.erase(button))
+
+func _hold_direction(button: Button, dir: Vector2) -> void:
+	if _flight_open():
+		held_directions[button] = dir
+
+func _center_cockpit_look() -> void:
+	if _flight_open() and flight.mode == FLIGHT.Mode.FREE:
+		flight.center_look(camera)
+
+func _brake_on() -> void:
+	if _flight_open():
+		flight.braking = true
+
+func _release_flight_inputs() -> void:
+	flight.thrust = false
+	flight.braking = false
+	held_directions.clear()
+	for button: Button in fingers.values():
+		button.set_pressed_no_signal(false)
+	fingers.clear()
+	touches.clear()
+
+func _input(event: InputEvent) -> void:
+	if not event is InputEventScreenTouch or not is_node_ready():
+		return
+	if fingers.has(event.index):
+		if not event.pressed or event.canceled:
+			var released: Button = fingers[event.index]
+			fingers.erase(event.index)
+			if not released in fingers.values():
+				released.set_pressed_no_signal(false)
+				released.button_up.emit()
+		get_viewport().set_input_as_handled()
+		return
+	if not event.pressed or not _flight_open():
+		return
+	var targets: Array = heading_controls.keys() + [throttle, brake]
+	for button: Button in targets:
+		if button.is_visible_in_tree() and button.get_global_rect().has_point(event.position):
+			fingers[event.index] = button
+			button.set_pressed_no_signal(true)
+			button.button_down.emit()
+			get_viewport().set_input_as_handled()
+			return
+
+# Optional single, offline ascent clip. Production media must end on this same
+# camera pose; the scene behind it is prewarmed and is never remounted.
+func begin_launch_preview(stream: VideoStream, exact_end_pose: Transform3D, held_frame: Texture2D = null) -> bool:
+	if launch_completed or launch.visible or stream == null or not _flight_open():
+		return false
+	launch_pose = exact_end_pose
+	_prepare_window_view(exact_end_pose)
+	map_page.hide()
+	launch.stream = stream
+	launch_last_frame.texture = held_frame
+	launch_last_frame.modulate.a = 1.0
+	launch.paused = false
+	launch.volume_db = 0.0 if bool(_launch_options().get("soundEnabled", true)) else -80.0
+	launch.show()
+	launch.play()
+	return true
+
+func _complete_launch() -> void:
+	if launch_completed or not launch.visible:
+		return
+	launch_completed = true
+	camera.transform = launch_pose
+	# Hold one decoded film frame above the moving world, but below the cockpit.
+	# Show it before releasing the player so the blend never starts on black.
+	if launch_last_frame.texture != null and not reduced:
+		launch_last_frame.show()
+	launch.stop()
+	launch.stream = null
+	launch.hide()
+	map_page.show()
+	cockpit.show()
+	_update_navigation()
+	if launch_last_frame.visible:
+		launch_blend = create_tween()
+		launch_blend.tween_property(launch_last_frame, "modulate:a", 0.0, COCKPIT_BLEND_SECONDS)
+		launch_blend.finished.connect(_release_launch_frame)
+	else:
+		_release_launch_frame()
+
+func _release_launch_frame() -> void:
+	launch_last_frame.hide()
+	launch_last_frame.texture = null

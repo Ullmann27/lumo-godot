@@ -12,8 +12,11 @@ var mode := Mode.ORBIT
 var target := 2
 var speed := 0.0
 var thrust := false
+var braking := false
 var yaw := 0.0
 var pitch := 0.0
+var look_yaw := 0.0
+var look_pitch := 0.0
 var start := Vector3.ZERO
 var start_basis := Basis.IDENTITY
 var arrival := Vector3.ZERO
@@ -30,6 +33,7 @@ func radius(id: int) -> float:
 func begin(camera: Camera3D, id: int, orbit_offset: Vector3, reduced: bool) -> void:
 	target = id
 	thrust = false
+	braking = false
 	speed = 0.0
 	start = camera.position
 	start_basis = camera.basis
@@ -42,15 +46,52 @@ func begin(camera: Camera3D, id: int, orbit_offset: Vector3, reduced: bool) -> v
 		elapsed = duration
 		step(camera, 0.0, reduced)
 
-func steer(camera: Camera3D, delta: Vector2) -> void:
-	if mode != Mode.FREE:
-		var angles := camera.basis.get_euler()
-		yaw = angles.y
-		pitch = angles.x
+func enter_free(camera: Camera3D) -> void:
+	if mode == Mode.FREE:
+		return
+	var angles := camera.basis.get_euler()
+	yaw = angles.y
+	pitch = angles.x
+	look_yaw = 0.0
+	look_pitch = 0.0
 	mode = Mode.FREE
-	yaw -= delta.x * 0.005
+
+func steer(camera: Camera3D, delta: Vector2) -> void:
+	enter_free(camera)
+	yaw = wrapf(yaw - delta.x * 0.005, -PI, PI)
 	pitch = clampf(pitch - delta.y * 0.005, -1.4, 1.4)
-	camera.rotation = Vector3(pitch, yaw, 0.0)
+	_apply_look(camera)
+
+func look(camera: Camera3D, delta: Vector2) -> void:
+	if mode != Mode.FREE:
+		return
+	look_yaw = clampf(look_yaw - delta.x * 0.005, -1.1, 1.1)
+	look_pitch = clampf(look_pitch - delta.y * 0.005, -0.75, 0.75)
+	_apply_look(camera)
+
+func center_look(camera: Camera3D) -> void:
+	look_yaw = 0.0
+	look_pitch = 0.0
+	_apply_look(camera)
+
+func heading_basis() -> Basis:
+	return Basis.from_euler(Vector3(pitch, yaw, 0.0))
+
+func forward() -> Vector3:
+	return -heading_basis().z
+
+func bearing_to(origin: Vector3, destination: Vector3) -> Vector2:
+	# Positive yaw means right; positive elevation means up, in ship coordinates.
+	# Camera look offsets are deliberately not part of this transform.
+	var local := heading_basis().transposed() * (destination - origin)
+	if local.is_zero_approx():
+		return Vector2.ZERO
+	var horizontal := Vector2(local.x, local.z).length()
+	var angle := atan2(local.x, -local.z) if horizontal > 0.00001 else 0.0
+	return Vector2(angle, atan2(local.y, horizontal))
+
+func _apply_look(camera: Camera3D) -> void:
+	camera.basis = heading_basis() * Basis.from_euler(Vector3(look_pitch, look_yaw, 0.0))
 
 func step(camera: Camera3D, dt: float, reduced: bool) -> void:
 	if mode == Mode.APPROACH:
@@ -64,8 +105,9 @@ func step(camera: Camera3D, dt: float, reduced: bool) -> void:
 		if elapsed >= duration:
 			mode = Mode.ORBIT
 	elif mode == Mode.FREE:
-		speed = move_toward(speed, (10.0 if reduced else 27.0) if thrust else 0.0, dt * (11.0 if thrust else 22.0))
-		camera.position = _clearance((camera.position - camera.basis.z * speed * dt).limit_length(210.0))
+		var accelerating := thrust and not braking
+		speed = move_toward(speed, (10.0 if reduced else 27.0) if accelerating else 0.0, dt * (11.0 if accelerating else (55.0 if braking else 22.0)))
+		camera.position = _clearance((camera.position + forward() * speed * dt).limit_length(210.0))
 
 func _clearance(p: Vector3) -> Vector3:
 	for i in range(9):

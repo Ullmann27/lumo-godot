@@ -23,14 +23,41 @@ func _run() -> void:
 	await process_frame
 	_check(expedition.planet == 2, "starts at Earth")
 	_check(not expedition.atlas.visible and expedition.stage.visible, "3D flight, not the atlas, fills the opening")
+	await process_frame
+	_check(expedition.flight.mode == expedition.FLIGHT.Mode.FREE and expedition.cockpit.visible and expedition.map_page.visible, "actual expedition scene opens directly in a playable cockpit without draft media")
+	_check(expedition.camera.transform.is_equal_approx(expedition.WINDOW_POSE) and is_equal_approx(expedition.camera.fov, 43.0), "production startup uses the same fixed pose and fov as the transition design")
+	_check(not expedition.orbit_paths.visible, "first-person glass stays clear of map lines")
+	var rect: Rect2 = expedition.viewport.get_visible_rect()
+	var earth_projection: Vector2 = expedition.camera.unproject_position(Vector3.ZERO) / rect.size
+	_check(earth_projection.distance_to(Vector2(0.5, 0.6154)) < 0.013, "real Camera3D positions the globe at the registered spot without using a video or image")
+	var radius: float = expedition.FLIGHT.RADII[2]
+	var toward_camera: Vector3 = expedition.WINDOW_POSE.origin.normalized()
+	var axis := Vector3.RIGHT
+	var limb: Vector3 = toward_camera * radius * (radius / expedition.WINDOW_POSE.origin.length()) + axis * radius * sqrt(1.0 - pow(radius / expedition.WINDOW_POSE.origin.length(), 2.0))
+	var limb_projection: Vector2 = expedition.camera.unproject_position(limb)
+	_check(absf((limb_projection.x / rect.size.x - earth_projection.x) * rect.size.x / rect.size.y - 0.312) < 0.018, "the vertical field of view preserves apparent Earth limb radius")
+	root.content_scale_size = Vector2i(1200, 540)
+	root.size = Vector2i(1200, 540)
+	await process_frame
+	await process_frame
+	rect = expedition.viewport.get_visible_rect()
+	earth_projection = expedition.camera.unproject_position(Vector3.ZERO) / rect.size
+	_check(earth_projection.distance_to(Vector2(0.5, 0.6154)) < 0.013, "normalized anchor survives the wider viewing layout")
+	root.content_scale_size = Vector2i(960, 540)
+	root.size = Vector2i(960, 540)
+	await process_frame
 	var initial_pose: Transform3D = expedition.camera.transform
 	expedition.throttle.button_down.emit()
 	expedition.flight.step(expedition.camera, 0.3, true)
 	_check(expedition.flight.mode == expedition.FLIGHT.Mode.FREE and expedition.camera.position.distance_to(initial_pose.origin) > 0.25, "holding thrust moves the actual 3D camera")
+	expedition._process(0.05)
+	_check(expedition.flight_meter.value >= 25.0 and expedition.navigation.text.contains("Kurs"), "actual flight speed updates the cockpit gauge and heading")
 	expedition.throttle.button_up.emit()
 	expedition.flight.step(expedition.camera, 0.5, true)
-	_check(is_zero_approx(expedition.flight.speed), "releasing thrust brakes")
+	expedition._process(0.0)
+	_check(is_zero_approx(expedition.flight.speed) and is_zero_approx(expedition.flight_meter.value), "releasing thrust brakes and updates the gauge")
 	var pre_swipe: Basis = expedition.camera.basis
+	var pre_swipe_heading: Vector3 = expedition.flight.forward()
 	var touch := InputEventScreenTouch.new()
 	touch.pressed = true
 	touch.position = Vector2(280, 210)
@@ -39,12 +66,37 @@ func _run() -> void:
 	swipe.position = Vector2(315, 214)
 	swipe.relative = Vector2(35, 4)
 	expedition.stage.gui_input.emit(swipe)
-	_check(not expedition.camera.basis.is_equal_approx(pre_swipe), "a swipe while flying steers the camera")
+	_check(not expedition.camera.basis.is_equal_approx(pre_swipe), "a swipe while flying moves the cockpit view")
+	_check(expedition.flight.forward().is_equal_approx(pre_swipe_heading), "swiping never changes the flight course")
 	touch.pressed = false
 	expedition.stage.gui_input.emit(touch)
 	_check(expedition.touches.is_empty(), "release clears the touch")
 	var ring_pos: Vector3 = expedition.flight.center(5) + Vector3.RIGHT * expedition.flight.radius(5) * 1.65
 	_check(expedition.flight._clearance(ring_pos).is_equal_approx(ring_pos), "flight can cross Saturn's ring plane without an invisible outer wall")
+	expedition.select_planet(2)
+
+	# Fly into range without selecting a planet via the Atlas.
+	expedition.flight.enter_free(expedition.camera)
+	var saturn_center: Vector3 = expedition.flight.center(5)
+	expedition.camera.position = saturn_center + Vector3.BACK * expedition.flight.radius(5) * 4.0
+	var free_pose: Transform3D = expedition.camera.transform
+	expedition._update_navigation()
+	_check(expedition.planet == 5 and expedition.flight.target == 5 and expedition.navigation.text.contains("Saturn"), "free-flight arrival updates destination and instruments on the same frame")
+	_check(expedition.title_label.text == "Saturn" and expedition.planet_buttons[5].button_pressed and not expedition.planet_buttons[2].button_pressed, "the Atlas selection follows manual arrival")
+	_check(expedition.fact_label.text.contains(expedition.PLANETS.FACTS[5]) and not expedition.earth_lesson.visible and not expedition.home_button.disabled, "manual arrival replaces Earth facts and controls")
+	_check(not expedition.spotlight_button.disabled and expedition.camera.transform.is_equal_approx(free_pose), "arrival unlocks the correct film without taking over the shuttle")
+	var wheel := InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	wheel.pressed = true
+	expedition.stage.gui_input.emit(wheel)
+	_check(expedition.flight.mode == expedition.FLIGHT.Mode.FREE and expedition.camera.transform.is_equal_approx(free_pose), "mouse wheel in free flight never snaps the ship to orbit")
+	expedition.select_planet(expedition.FLIGHT.SUN_ID)
+	expedition.toggle_earth_view()
+	_check(expedition.looking_home and expedition.home_button.text == "Zurück zu Sonne", "Earth lookback remains available from the Sun")
+	expedition.toggle_earth_view()
+	_check(not expedition.looking_home and expedition.planet == expedition.FLIGHT.SUN_ID, "return from Earth lookback keeps the Sun selected")
+	expedition.stage.gui_input.emit(wheel)
+	_check(expedition.camera.position.distance_to(expedition.flight.center(expedition.FLIGHT.SUN_ID)) < expedition.flight.radius(expedition.FLIGHT.SUN_ID) * 4.0, "mouse wheel still zooms a planet in orbit")
 	expedition.select_planet(2)
 
 	_check(expedition.planet_buttons.size() == 8, "eight ordered planet controls")
@@ -82,6 +134,7 @@ func _run() -> void:
 	var quit_before: bool = quit_on_go_back
 	var last_update: int = expedition.viewport.render_target_update_mode
 	expedition._toggle_atlas()
+	_check(expedition.orbit_paths.visible, "orbit lines remain available with the atlas")
 	expedition.mission_button.pressed.emit()
 	var lab: Control = expedition.gravity_lab
 	if not is_instance_valid(lab):
@@ -164,6 +217,63 @@ func _run() -> void:
 	_check(expedition.galactic_facts.text.contains("wissen wir nicht"), "the horizon does not claim an edge or a count of universes")
 	expedition.return_to_menu()
 	_check(expedition.cosmic.sector == 0 and expedition.bodies[0].visible and expedition.camera.transform.is_equal_approx(neptune_pose), "Back returns exactly to the last solar position")
+	var exact_end_pose: Transform3D = expedition.camera.transform
+	var ascent_fixture := load("res://assets/learning/research_films/erde.ogv") as VideoStream
+	_check(expedition.begin_launch_preview(ascent_fixture, exact_end_pose), "an offline stream can cover a prewarmed 3D cockpit")
+	_check(expedition.launch.is_playing() and not expedition.map_page.visible and expedition.cockpit.visible, "film locks controls; cockpit is ready below")
+	expedition.throttle.button_down.emit()
+	_check(not expedition.flight.thrust, "controls cannot move the ship during the film")
+	var same_camera: int = expedition.camera.get_instance_id()
+	expedition.launch.finished.emit()
+	_check(expedition.launch_completed and not expedition.launch.visible and expedition.map_page.visible, "finished signal hands over to live navigation")
+	_check(expedition.camera.get_instance_id() == same_camera and expedition.camera.transform.is_equal_approx(exact_end_pose), "first interactive 3D pose matches the handoff contract without a reload")
+	_check(expedition.navigation.text.contains("Kurs") and expedition.navigation.text.contains("Tempo"), "navigation shows the actual heading and speed")
+	_check(not expedition.begin_launch_preview(ascent_fixture, exact_end_pose), "one ascent per scene; duplicate finish or play cannot reset the ship")
+	var final_solar_course: Vector3 = expedition.flight.forward()
+	var fwd_touch := InputEventScreenTouch.new()
+	fwd_touch.index = 1
+	fwd_touch.pressed = true
+	await process_frame
+	await process_frame
+	fwd_touch.position = expedition.throttle.get_global_rect().get_center()
+	expedition._input(fwd_touch)
+	var left: Button = expedition.steering_pad.get_child(0)
+	var course_touch := InputEventScreenTouch.new()
+	course_touch.index = 2
+	course_touch.pressed = true
+	course_touch.position = left.get_global_rect().get_center()
+	expedition._input(course_touch)
+	expedition._process(0.05)
+	_check(expedition.flight.thrust and expedition.held_directions.has(left), "two fingers provide simultaneous thrust and steering")
+	_check(not expedition.flight.forward().is_equal_approx(final_solar_course), "the course arrow turns the actual ship")
+	course_touch.pressed = false
+	expedition._input(course_touch)
+	_check(expedition.held_directions.is_empty() and expedition.flight.thrust, "releasing the arrow does not release the second finger on thrust")
+	var expected_course: Vector3 = expedition.flight.forward()
+	expedition._drag(Vector2(90, -50))
+	_check(expedition.flight.forward().is_equal_approx(expected_course), "looking sideways keeps the changed heading")
+	var before_thrust: Vector3 = expedition.camera.position
+	expedition.flight.step(expedition.camera, 0.05, true)
+	var moved_by: Vector3 = expedition.camera.position - before_thrust
+	_check(moved_by.normalized().dot(expected_course) > 0.999 and moved_by.normalized().dot(-expedition.camera.basis.z) < 0.98, "actual displacement follows the ship, not the looking direction")
+	fwd_touch.pressed = false
+	expedition._input(fwd_touch)
+	expedition.throttle.button_down.emit()
+	expedition.brake.button_down.emit()
+	expedition.flight.step(expedition.camera, 0.3, true)
+	_check(is_zero_approx(expedition.flight.speed) and expedition.flight.braking, "active brake overrides simultaneous thrust")
+	expedition.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	_check(not expedition.flight.thrust and not expedition.flight.braking and expedition.fingers.is_empty(), "focus loss releases all controls")
+	expedition._center_cockpit_look()
+	_check(expedition.flight.forward().is_equal_approx(-expedition.camera.basis.z), "centering the view does not change direction")
+	expedition._drag(Vector2(88, 52))
+	var before_scale: Transform3D = expedition.camera.transform
+	expedition._set_scale(1)
+	var cosmic_course: Vector3 = expedition.flight.forward()
+	expedition._drag(Vector2(-73, 21))
+	_check(expedition.flight.forward().is_equal_approx(cosmic_course), "galaxy scale obeys the same separated camera contract")
+	expedition._set_scale(0)
+	_check(expedition.camera.transform.is_equal_approx(before_scale) and expedition.flight.forward().is_equal_approx(expected_course), "scale return restores both solar view and independent heading")
 	var model = preload("res://scripts/learning/weltraum/gravity_model.gd")
 	var orbit: Dictionary = model.simulate("orbit")
 	var flyby: Dictionary = model.simulate("flyby")
