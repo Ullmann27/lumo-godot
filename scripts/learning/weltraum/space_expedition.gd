@@ -1,6 +1,9 @@
 extends Node3D
 ## Separate, offline science activity. No save writes or external media at runtime.
 const PLANETS = preload("res://scripts/learning/weltraum/planets.gd")
+const UI := preload("res://scripts/learning/weltraum/mission_theme.gd")
+const EARTH_IMAGE := preload("res://assets/learning/weltraum/earth_blue_marble.jpg")
+const EARTH_SHADER := preload("res://scripts/learning/weltraum/earth_globe.gdshader")
 const EARTH := 2
 const SATURN := 5
 const FILMS := {
@@ -39,12 +42,18 @@ var gravity_lab: Control
 var intro: Tween
 var viewport_update_mode: SubViewport.UpdateMode
 var prior_quit_on_back := true
+var bodies: Array[MeshInstance3D] = []
+var earth_lesson: PanelContainer
+var earth_explanation: Label
+var earth_seen_day := false
+var earth_seen_night := false
+var stage_tag: Label
 
 func _ready() -> void:
 	var hud := CanvasLayer.new()
 	add_child(hud)
 	var screen := ColorRect.new()
-	screen.color = Color("101b37")
+	screen.color = UI.BACKGROUND
 	hud.add_child(screen)
 	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var safe := MarginContainer.new()
@@ -55,42 +64,74 @@ func _ready() -> void:
 		safe.add_theme_constant_override("margin_" + edge, 12)
 	MobileSafeArea.apply_safe_margins(safe)
 	safe_area = safe
+	var page_scroll := ScrollContainer.new()
+	page_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	safe.add_child(page_scroll)
 	var page := VBoxContainer.new()
+	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_theme_constant_override("separation", 8)
 	map_page = page
-	safe.add_child(page)
+	page_scroll.add_child(page)
 	var header := HBoxContainer.new()
 	page.add_child(header)
 	header.add_child(_button("Zurück", return_to_menu))
-	title_label = Label.new()
+	title_label = UI.label("Weltall", 23)
 	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_label.add_theme_font_size_override("font_size", 23)
+	title_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	header.add_child(title_label)
 	spotlight_button = _button("Filme", _open_planet_film)
 	header.add_child(spotlight_button)
+	var stage_card := PanelContainer.new()
+	stage_card.add_theme_stylebox_override("panel", UI.surface(Color("#0c1731"), Color("#354c70"), 18, 8))
+	stage_card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(stage_card)
+	var stage_content := VBoxContainer.new()
+	stage_card.add_child(stage_content)
+	stage_tag = UI.label("LUMO FORSCHERLABOR  /  MISSION 01", 13, UI.CYAN)
+	stage_content.add_child(stage_tag)
 	stage = SubViewportContainer.new()
 	stage.name = "SpaceTouchView"
 	stage.stretch = true
 	stage.stretch_shrink = 1
 	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	stage.custom_minimum_size.y = 95
-	page.add_child(stage)
+	stage.custom_minimum_size.y = 115
+	stage_content.add_child(stage)
 	stage.gui_input.connect(_orbit_input)
 	viewport = SubViewport.new()
 	viewport.handle_input_locally = false
+	viewport.own_world_3d = true
+	viewport.transparent_bg = false
+	viewport.msaa_3d = Viewport.MSAA_2X
 	stage.add_child(viewport)
 	_build_space()
+	stage.resized.connect(_aim_camera)
 	var controls := HBoxContainer.new()
+	controls.add_theme_constant_override("separation", 8)
 	controls.alignment = BoxContainer.ALIGNMENT_CENTER
 	page.add_child(controls)
 	controls.add_child(_button("−", set_zoom.bind(-0.15)))
 	home_button = _button("Zur Erde schauen", toggle_earth_view)
 	controls.add_child(home_button)
 	controls.add_child(_button("+", set_zoom.bind(0.15)))
-	mission_button = _button("Schwarzes Loch", open_gravity_lab)
+	earth_lesson = PanelContainer.new()
+	earth_lesson.add_theme_stylebox_override("panel", UI.surface(Color("#101e37"), Color("#334c70"), 14, 10))
+	page.add_child(earth_lesson)
+	var lesson := VBoxContainer.new()
+	lesson.add_theme_constant_override("separation", 4)
+	earth_lesson.add_child(lesson)
+	earth_explanation = UI.label("Tag und Nacht", 15)
+	lesson.add_child(earth_explanation)
+	var experiments := UI.flow()
+	lesson.add_child(experiments)
+	experiments.add_child(UI.button("Tagseite", _show_earth_side.bind(true)))
+	experiments.add_child(UI.button("Nachtseite", _show_earth_side.bind(false)))
+	mission_button = UI.button("Mission 02: Schwarzes Loch  ›", open_gravity_lab, true)
 	mission_button.name = "BlackHoleMission"
 	page.add_child(mission_button)
-	fact_label = Label.new()
+	fact_label = UI.label("", 14, UI.MUTED)
 	fact_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	fact_label.add_theme_font_size_override("font_size", 15)
 	page.add_child(fact_label)
@@ -98,6 +139,7 @@ func _ready() -> void:
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	page.add_child(scroll)
 	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
 	scroll.add_child(row)
 	for i in PLANETS.NAMES.size():
 		var choice := _button(PLANETS.NAMES[i], select_planet.bind(i))
@@ -114,10 +156,8 @@ func _ready() -> void:
 		intro.tween_property(camera, "position", target, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 func _button(label: String, action: Callable) -> Button:
-	var button := Button.new()
-	button.text = label
-	button.custom_minimum_size = Vector2(48, 48)
-	button.pressed.connect(action)
+	var button := UI.button(label, action)
+	button.custom_minimum_size.x = 48
 	return button
 
 func _center(i: int) -> Vector3:
@@ -125,9 +165,10 @@ func _center(i: int) -> Vector3:
 
 func _build_space() -> void:
 	var environment_node := WorldEnvironment.new()
+	var dark_space := Color("#071128")
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("070b21")
+	env.background_color = dark_space
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("899bd2")
 	env.ambient_light_energy = 0.36
@@ -139,8 +180,8 @@ func _build_space() -> void:
 	key.light_energy = 1.2
 	viewport.add_child(key)
 	var star := SphereMesh.new()
-	star.radius = 0.105
-	star.height = 0.21
+	star.radius = 0.19
+	star.height = 0.38
 	star.radial_segments = 6
 	star.rings = 3
 	var star_mat := StandardMaterial3D.new()
@@ -150,14 +191,15 @@ func _build_space() -> void:
 	var batch := MultiMesh.new()
 	batch.transform_format = MultiMesh.TRANSFORM_3D
 	batch.mesh = star
-	batch.instance_count = 240
+	batch.instance_count = 480
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7412
 	for i in batch.instance_count:
 		var az := rng.randf_range(0, TAU)
 		var y := rng.randf_range(-1, 1)
 		var p := Vector3(cos(az) * sqrt(1 - y * y), y, sin(az) * sqrt(1 - y * y))
-		batch.set_instance_transform(i, Transform3D(Basis.IDENTITY, p * 105.0))
+		var scale := rng.randf_range(0.28, 1.0)
+		batch.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * scale), p * 105.0))
 	var stars := MultiMeshInstance3D.new()
 	stars.multimesh = batch
 	viewport.add_child(stars)
@@ -188,8 +230,19 @@ void fragment() {
 		material.shader = shader
 		material.set_shader_parameter("base_color", Color(PLANETS.COLORS[i]))
 		material.set_shader_parameter("planet_index", i)
-		sphere.material = material
+		if i == EARTH:
+			sphere.radial_segments = 96
+			sphere.rings = 48
+			var globe := ShaderMaterial.new()
+			globe.shader = EARTH_SHADER
+			globe.set_shader_parameter("earth_map", EARTH_IMAGE)
+			sphere.material = globe
+			# Put Africa and Europe in the opening view with the sun at left.
+			body.rotation.y = -PI * 1.10
+		else:
+			sphere.material = material
 		body.mesh = sphere
+		bodies.append(body)
 		viewport.add_child(body)
 		if i == 5:
 			var rings := MeshInstance3D.new()
@@ -205,6 +258,7 @@ void fragment() {
 			rings.rotation.z = deg_to_rad(20)
 			body.add_child(rings)
 	camera = Camera3D.new()
+	camera.fov = 43.0
 	camera.far = 230.0
 	viewport.add_child(camera)
 	camera.current = true
@@ -214,9 +268,18 @@ func select_planet(index: int) -> void:
 		return
 	planet = index
 	looking_home = false
+	zoom = 1.0
+	azimuth = 0.28
+	elevation = 0.2
+	earth_lesson.visible = planet == EARTH
+	stage_tag.text = "MISSION 01  /  ERDE · TAG UND NACHT" if planet == EARTH else "PLANETENREISE  /  " + PLANETS.NAMES[index].to_upper()
+	_refresh_bodies()
+	_refresh_earth_explanation()
 	title_label.text = "Weltall · " + PLANETS.NAMES[index]
 	fact_label.text = "%s Mio. km von der Sonne · Darstellung nicht maßstabsgetreu\n%s" % [
 		str(PLANETS.DISTANCES[index]).replace(".", ","), PLANETS.FACTS[index]]
+	if index == EARTH:
+		fact_label.text += "\nErdkarte: NASA / Reto Stöckli und Robert Simmon"
 	spotlight_button.text = "Film ansehen" if planet in [EARTH, SATURN] else "Filme"
 	home_button.disabled = planet == EARTH
 	home_button.text = "Zur Erde schauen"
@@ -224,23 +287,56 @@ func select_planet(index: int) -> void:
 		planet_buttons[i].set_pressed_no_signal(i == index)
 	_aim_camera()
 
+func _refresh_bodies() -> void:
+	for i in bodies.size():
+		bodies[i].visible = (i == EARTH) if planet == EARTH or looking_home else (i == planet)
+
+func _refresh_earth_explanation() -> void:
+	var count := int(earth_seen_day) + int(earth_seen_night)
+	if count == 2:
+		earth_explanation.text = "2/2 · Die Erde dreht sich. Ein Ort wandert dabei von der Tagseite zur Nachtseite und wieder zurück."
+	else:
+		earth_explanation.text = "%d/2 · Vergleiche beide Seiten. Dort, wo die Sonne hinscheint, ist Tag." % count
+
+func _show_earth_side(day: bool) -> void:
+	if planet != EARTH or book_visible or is_instance_valid(gravity_lab):
+		return
+	if intro and intro.is_running():
+		intro.kill()
+	azimuth = atan2(-0.49, 0.82) + (0.0 if day else PI)
+	elevation = 0.22 if day else -0.22
+	if day:
+		earth_seen_day = true
+	else:
+		earth_seen_night = true
+	_refresh_earth_explanation()
+	_aim_camera()
+
 func _aim_camera() -> void:
-	var distance: float = float(RADII[planet]) * 3.65 / zoom + 1.1
+	if not is_instance_valid(camera):
+		return
+	var focus := EARTH if looking_home else planet
+	var aspect := stage.size.x / maxf(stage.size.y, 1.0)
+	var fit := 1.0 / clampf(aspect, 0.64, 1.0)
+	var distance := float(RADII[focus]) * maxf(2.9, 3.95 * fit / zoom)
 	var offset := Vector3(sin(azimuth) * cos(elevation), sin(elevation), cos(azimuth) * cos(elevation))
-	var center := _center(planet)
+	var center := _center(focus)
 	camera.position = center + offset * distance
-	camera.look_at(_center(EARTH) if looking_home else center)
+	camera.look_at(center)
 
 func set_zoom(delta: float) -> void:
 	if book_visible or is_instance_valid(gravity_lab):
 		return
-	zoom = clampf(zoom + delta, 0.65, 1.65)
+	if intro and intro.is_running():
+		intro.kill()
+	zoom = clampf(zoom + delta, 0.68, 1.55)
 	_aim_camera()
 
 func toggle_earth_view() -> void:
 	if planet == EARTH or book_visible or is_instance_valid(gravity_lab):
 		return
 	looking_home = not looking_home
+	_refresh_bodies()
 	home_button.text = "Zurück zu " + PLANETS.NAMES[planet] if looking_home else "Zur Erde schauen"
 	_aim_camera()
 
@@ -262,7 +358,9 @@ func _orbit_input(event: InputEvent) -> void:
 func _drag(relative: Vector2) -> void:
 	if book_visible or is_instance_valid(gravity_lab):
 		return
-	azimuth = fposmod(azimuth - relative.x * 0.012, TAU)
+	if intro and intro.is_running():
+		intro.kill()
+	azimuth = fposmod(azimuth - relative.x * 0.008, TAU)
 	elevation = clampf(elevation + relative.y * 0.01, -1.25, 1.25)
 	_aim_camera()
 
@@ -330,7 +428,7 @@ func _show_films() -> void:
 	book_visible = true
 	drag_index = -1
 	film_title.text = "Forschungsfilme"
-	subtitle.text = "Wähle einen Film. Beide funktionieren ohne Internet."
+	subtitle.text = "Wähle einen Film. Alle drei funktionieren ohne Internet."
 	drawer.show()
 
 func play_film(id: String) -> void:
