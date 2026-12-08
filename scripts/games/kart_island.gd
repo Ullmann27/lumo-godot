@@ -30,6 +30,8 @@ const ACTION = preload("res://scripts/games/kart_action_course.gd")
 const ADVENTURE_DRAMA = preload("res://scripts/games/kart_adventure_drama.gd")
 const WINDWERK_TRIALS = preload("res://scripts/games/kart_windwerk_trials.gd")
 const ROADSIDE_LASSO = preload("res://scripts/games/kart_roadside_lasso.gd")
+## Bot 2 (8.12.2026): je bestehender Strecke eine eigene Spielidee (kart_strecken/).
+const TRACK_IDEAS = preload("res://scripts/games/kart_strecken/kart_track_ideas_runtime.gd")
 const SHAPES = preload("res://scripts/games/kart_world_meshes.gd")
 const MINIMAP = preload("res://scripts/games/kart_hud/kart_race_minimap.gd")
 const RACE_HUD = preload("res://scripts/games/kart_hud/kart_race_hud.gd")
@@ -159,6 +161,7 @@ var curve: Curve3D
 var world: LumoRaceWorld
 var windwerk_trials: Node3D
 var roadside_lasso: Node3D
+var track_ideas: Node3D
 var darkride_event = DARKRIDE_EVENT.new()
 var track_length: float
 var distance: float = 0.0
@@ -586,6 +589,7 @@ func _build_world() -> void:
 	ghost_road_hint = -1.0
 	windwerk_trials = null
 	roadside_lasso = null
+	track_ideas = null
 	world = null
 	reference_runtime = null
 	arena = null
@@ -627,6 +631,11 @@ func _build_world() -> void:
 			windwerk_trials.name = "WindwerkTrials"
 			world.add_child(windwerk_trials)
 			windwerk_trials.setup(world)
+		track_ideas = TRACK_IDEAS.new()
+		track_ideas.name = "TrackIdeas"
+		world.add_child(track_ideas)
+		track_ideas.setup(world)
+		track_ideas.bind_seed(race_seed, mode == "time_trial")
 		darkride_event.bind_world(world)
 		curve = world.curve
 		track_length = world.length
@@ -2339,6 +2348,9 @@ func _race_physics_step(delta: float) -> void:
 			TRACK_PIECES.race_tick(self, delta)
 			if is_instance_valid(roadside_lasso):
 				roadside_lasso.advance(self, delta)
+			# Nach dem Lasso: multipliziert nur dessen je Tick neu gesetzten Tempofaktor.
+			if is_instance_valid(track_ideas):
+				track_ideas.advance(self, delta)
 			if is_instance_valid(windwerk_trials):
 				windwerk_trials.advance(self, delta)
 			darkride_event.tick(distance, track_length, delta, reduced_motion)
