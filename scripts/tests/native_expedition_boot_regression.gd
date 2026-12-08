@@ -101,12 +101,21 @@ func _run() -> void:
 	var saturn := _button(expedition, "Saturn")
 	if not _check(saturn != null, "opened Atlas does not show an enabled Saturn button"):
 		return
+	var actual_camera := expedition.get("camera") as Camera3D
+	var before_destination := actual_camera.transform
 	saturn.pressed.emit()
 	await process_frame
 	var atlas_panel := expedition.get("atlas") as Control
 	if not _check(atlas_panel != null and not atlas_panel.is_visible_in_tree()
 		and _button(expedition, "Saturn") == null, "Atlas did not close when selecting Saturn"):
 		return
+	if not _check(expedition.get("beacon_target") == 5 and actual_camera.transform.is_equal_approx(before_destination),
+		"Saturn sets a manual beacon without moving the cockpit"):
+		return
+	var autopilot := _button(expedition, "Autopilot")
+	if not _check(autopilot != null, "guided arrival must be separately offered"):
+		return
+	autopilot.pressed.emit()
 	var film := _button(expedition, "Film")
 	var film_deadline := Time.get_ticks_msec() + 12000
 	while (expedition.get("planet") != 5 or film == null) and Time.get_ticks_msec() < film_deadline:

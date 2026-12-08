@@ -101,8 +101,13 @@ func _run() -> void:
 
 	_check(expedition.planet_buttons.size() == 8, "eight ordered planet controls")
 	for i in range(8):
+		expedition._toggle_atlas()
+		var before_destination: Transform3D = expedition.camera.transform
 		expedition.planet_buttons[i].pressed.emit()
-		_check(expedition.planet == i and expedition.planet_buttons[i].button_pressed, "button selects planet %d" % i)
+		_check(expedition.beacon_target == i and expedition.planet_buttons[i].button_pressed and not expedition.atlas.visible, "Atlas button sets beacon and closes the Atlas: %d" % i)
+		_check(expedition.camera.transform.is_equal_approx(before_destination) and expedition.flight.mode != expedition.FLIGHT.Mode.APPROACH, "setting the beacon cannot move the ship: %d" % i)
+		expedition.guided.pressed.emit()
+		_check(expedition.planet == i and expedition.flight.mode == expedition.FLIGHT.Mode.ORBIT, "explicit autopilot remains an accessible shortcut in reduced-motion mode: %d" % i)
 	_check(not expedition.looking_home, "initial camera looks at its selected planet")
 	expedition.toggle_earth_view()
 	_check(expedition.looking_home and expedition.planet == 7, "view Earth from Neptune without changing visited planet")

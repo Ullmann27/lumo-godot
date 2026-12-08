@@ -17,7 +17,9 @@ const COSMIC := preload("res://scripts/learning/weltraum/cosmic_flight.gd")
 const FRAME := preload("res://scripts/learning/weltraum/cockpit_frame.gd")
 const BEACON_DEAD_ZONE := deg_to_rad(7.0)
 const BEACON_REVERSE_ANGLE := deg_to_rad(155.0)
-const FLIGHT_HINT := "Pfeile: Kurs · Wischen: Blick · Schub und Bremse"
+const FLIGHT_HINT := "Pfeile: Kurs · Wischen: Rundumblick · Seitlich oder hoch/runter schweben"
+const THRUST_KEYS := [KEY_W, KEY_S, KEY_A, KEY_D, KEY_R, KEY_F]
+const STEER_KEYS := [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_Q, KEY_E, KEY_SPACE]
 var flight := FLIGHT.new()
 var cockpit
 var launch := VideoStreamPlayer.new()
@@ -41,6 +43,12 @@ var launch_completed := false
 var launch_pose := Transform3D.IDENTITY
 var heading_controls := {}
 var held_directions := {}
+var motion_buttons := {}
+var held_motion := {}
+var roll_buttons := {}
+var held_roll := {}
+var held_keys := {}
+var speed_button: Button
 var fingers := {}
 var brake: Button
 var steering_pad: HBoxContainer
@@ -50,7 +58,9 @@ var beacon_row: HBoxContainer
 var beacon_button: Button
 var beacon_label: Label
 var beacon_target := EARTH
-var solar_flight_attitude := Vector4.ZERO
+var solar_heading := Basis.IDENTITY
+var solar_camera_look := Basis.IDENTITY
+var solar_origin := Vector3.ZERO
 var atlas: PanelContainer
 var hint: Label
 var navigation: Label
@@ -194,6 +204,7 @@ func _ready() -> void:
 	navigation.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	navigation.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	navigation.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	navigation.tooltip_text = "Abstand zur Oberfläche in Modelleinheiten (ME), keine echten Kilometer."
 	instruments.add_child(navigation)
 	flight_meter = ProgressBar.new()
 	flight_meter.name = "CockpitSpeedMeter"
@@ -222,6 +233,7 @@ func _ready() -> void:
 	beacon_row.add_child(beacon_label)
 	beacon_row.hide()
 	hint = UI.label(FLIGHT_HINT, 15)
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	map_page.add_child(hint)
 	galactic_facts = UI.label("", 16)
@@ -244,16 +256,37 @@ func _ready() -> void:
 	_add_steer_button("↑", "Kurs hoch", Vector2(0, -1))
 	_add_steer_button("↓", "Kurs runter", Vector2(0, 1))
 	_add_steer_button("→", "Kurs rechts", Vector2(1, 0))
+	var drift_pad := HBoxContainer.new()
+	drift_pad.name = "SchwebePad"
+	drift_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	deck.add_child(drift_pad)
+	_add_motion_button(drift_pad, "↤", "Seitlich nach links", Vector3.LEFT)
+	_add_motion_button(drift_pad, "⇈", "Nach oben schweben", Vector3.UP)
+	_add_motion_button(drift_pad, "⇊", "Nach unten schweben", Vector3.DOWN)
+	_add_motion_button(drift_pad, "↦", "Seitlich nach rechts", Vector3.RIGHT)
+	var roll_pad := HBoxContainer.new()
+	roll_pad.name = "RollenPad"
+	roll_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	deck.add_child(roll_pad)
+	_add_roll_button(roll_pad, "⟲", "Nach links rollen", -1.0)
+	_add_roll_button(roll_pad, "⟳", "Nach rechts rollen", 1.0)
 	throttle = _button("Schub", Callable())
 	throttle.button_down.connect(_thrust_on)
 	throttle.button_up.connect(func(): flight.thrust = false)
 	deck.add_child(throttle)
+	_add_motion_button(deck, "Rückwärts", "Rückwärts fliegen", Vector3.BACK)
 	brake = _button("Bremse", Callable())
 	brake.button_down.connect(_brake_on)
 	brake.button_up.connect(func(): flight.braking = false)
 	deck.add_child(brake)
+	speed_button = _button("Tempo II", _cycle_speed)
+	speed_button.name = "CockpitSpeedGrade"
+	speed_button.tooltip_text = "I: Nahflug, II: Erkundung, III: weite Reise"
+	deck.add_child(speed_button)
 	deck.add_child(_button("Blick zentrieren", _center_cockpit_look))
-	guided = _button("Ziel", _next_target)
+	guided = _button("Autopilot", _toggle_autopilot)
+	guided.name = "ExpeditionAutopilot"
+	guided.tooltip_text = "Nur auf Wunsch automatisch zum Peilziel fliegen. Manuelle Eingaben schalten ihn sofort aus."
 	deck.add_child(guided)
 	spotlight_button = _button("Film", _open_planet_film)
 	deck.add_child(spotlight_button)
@@ -315,18 +348,21 @@ func _ready() -> void:
 		planet_buttons.append(choice)
 	row.add_child(_button("Sonne", _atlas_destination.bind(FLIGHT.SUN_ID)))
 	page.add_child(_button("Forschungsfilme", _show_films))
+	var sources: String = viewport.get_node("AstronomischerSternhimmel").get_meta("source_credit")
+	var credit := UI.label(sources, 13, UI.MUTED)
+	credit.name = "AstronomySourceCredits"
+	credit.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	page.add_child(credit)
+	if ResourceLoader.exists(ASCENT_STREAM_PATH, "VideoStream") and ResourceLoader.exists(ASCENT_LAST_FRAME_PATH, "Texture2D"):
+		page.add_child(_button("Startfilm ansehen", _play_optional_ascent))
 	_build_drawer(safe)
 	_build_arrival(safe)
 	select_planet(EARTH)
 	_start_in_cockpit()
 
 func _start_in_cockpit() -> void:
-	# A final matched film may replace the entrance, never the interactive scene.
-	if not reduced and ResourceLoader.exists(ASCENT_STREAM_PATH, "VideoStream") and ResourceLoader.exists(ASCENT_LAST_FRAME_PATH, "Texture2D"):
-		var clip := load(ASCENT_STREAM_PATH) as VideoStream
-		var ending := load(ASCENT_LAST_FRAME_PATH) as Texture2D
-		if clip != null and ending != null and begin_launch_preview(clip, WINDOW_POSE, ending):
-			return
+	# Even when an authored ascent is available, the child chooses it from the
+	# Atlas. The default opening always reveals the interactive 3D cockpit.
 	if reduced:
 		_prepare_window_view(WINDOW_POSE)
 		_update_navigation()
@@ -337,6 +373,29 @@ func _start_in_cockpit() -> void:
 	arrival_overlay.show()
 	arrival_skip.grab_focus()
 	_step_arrival(0.0)
+
+func _play_optional_ascent() -> void:
+	if not atlas.visible or book_visible or launch_completed or is_instance_valid(gravity_lab):
+		return
+	var clip := load(ASCENT_STREAM_PATH) as VideoStream
+	var ending := load(ASCENT_LAST_FRAME_PATH) as Texture2D
+	if clip == null or ending == null:
+		return
+	_toggle_atlas()
+	# The authored last frame is registered to Earth, not a random saved pose.
+	# Treat this as a film lesson unless the ship is still aligned at liftoff.
+	if camera.transform.is_equal_approx(WINDOW_POSE) and flight.origin.is_zero_approx():
+		begin_launch_preview(clip, WINDOW_POSE, ending)
+	else:
+		video.stream = clip
+		video.volume_db = 0.0 if bool(_launch_options().get("soundEnabled", true)) else -80.0
+		film_title.text = "Startfilm"
+		subtitle.text = ""
+		caption_cues.clear()
+		_release_flight_inputs()
+		book_visible = true
+		drawer.show()
+		video.play()
 
 func _build_arrival(parent: Control) -> void:
 	arrival_overlay = VBoxContainer.new()
@@ -406,12 +465,33 @@ func _toggle_atlas() -> void:
 	_update_beacon()
 
 func _atlas_destination(i: int) -> void:
+	if i < 0 or i > FLIGHT.SUN_ID or book_visible or is_instance_valid(gravity_lab):
+		return
 	if atlas.visible:
 		_toggle_atlas()
-	select_planet(i)
+	_set_beacon_target(i)
 
-func _next_target() -> void:
-	select_planet((flight.target + 1) % 9)
+func _set_beacon_target(i: int) -> void:
+	beacon_target = i
+	for n in planet_buttons.size():
+		planet_buttons[n].set_pressed_no_signal(n == i)
+	_update_navigation()
+
+func _toggle_autopilot() -> void:
+	if not _flight_open() or cosmic.sector > 0:
+		return
+	if flight.mode == FLIGHT.Mode.APPROACH:
+		flight.enter_free(camera)
+		flight.stop_motion()
+		_update_navigation()
+	elif beacon_target >= 0:
+		select_planet(beacon_target)
+
+func _cycle_speed() -> void:
+	if not _flight_open():
+		return
+	flight.speed_grade = (flight.speed_grade + 1) % 3
+	speed_button.text = ["Tempo I", "Tempo II", "Tempo III"][flight.speed_grade]
 
 func _thrust_on() -> void:
 	if not _flight_open():
@@ -441,127 +521,47 @@ func _center(i: int) -> Vector3:
 	return flight.center(i)
 
 func _build_space() -> void:
+	const Appearance := preload("res://scripts/learning/weltraum/astronomy_appearance.gd")
 	var environment_node := WorldEnvironment.new()
-	var dark_space := Color("#060918")
-	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = dark_space
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("899bd2")
-	env.ambient_light_energy = 0.36
-	environment_node.environment = env
+	environment_node.name = "AstronomischerSternhimmel"
+	environment_node.environment = Appearance.environment()
+	environment_node.set_meta("source_credit", Appearance.ATTRIBUTION)
 	viewport.add_child(environment_node)
+	# Retain a light for any standard-material objects in neighbouring exploration modules.
 	var key := DirectionalLight3D.new()
 	key.rotation_degrees = Vector3(-23, -44, 0)
 	key.light_color = Color("fff4db")
 	key.light_energy = 1.2
 	viewport.add_child(key)
-	var star := SphereMesh.new()
-	star.radius = 0.19
-	star.height = 0.38
-	star.radial_segments = 6
-	star.rings = 3
-	var star_mat := StandardMaterial3D.new()
-	star_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	star_mat.albedo_color = Color("c2d7ff")
-	star_mat.vertex_color_use_as_albedo = true
-	star.material = star_mat
-	var batch := MultiMesh.new()
-	batch.transform_format = MultiMesh.TRANSFORM_3D
-	batch.mesh = star
-	batch.use_colors = true
-	batch.instance_count = 1500
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7412
-	for i in batch.instance_count:
-		var az := rng.randf_range(0, TAU)
-		var y := rng.randf_range(-1, 1)
-		var p := Vector3(cos(az) * sqrt(1 - y * y), y, sin(az) * sqrt(1 - y * y))
-		var scale := rng.randf_range(0.48, 2.7)
-		batch.set_instance_color(i, Color("bed6ff").lerp(Color("ffe3b5"), rng.randf()))
-		batch.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * scale), p * rng.randf_range(275.0, 330.0)))
-	var stars := MultiMeshInstance3D.new()
-	stars.multimesh = batch
-	viewport.add_child(stars)
 	for i in PLANETS.NAMES.size():
 		var body := MeshInstance3D.new()
+		body.name = PLANETS.NAMES[i]
 		body.position = _center(i)
-		var sphere := SphereMesh.new()
-		sphere.radius = RADII[i]
-		sphere.height = RADII[i] * 2.0
-		var shader := Shader.new()
-		shader.code = """
-shader_type spatial;
-render_mode unshaded;
-uniform vec4 base_color : source_color;
-uniform int planet_index;
-uniform vec3 solar_direction;
-varying vec3 world_normal;
-void vertex() { world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL); }
-void fragment() {
-	vec3 p = normalize(vec3(cos(UV.x*6.283)*sin(UV.y*3.1416),cos(UV.y*3.1416),sin(UV.x*6.283)*sin(UV.y*3.1416)));
-	float cloud = sin(p.x*11.0+sin(p.z*15.0)*2.1)*cos(p.y*18.0+sin(p.x*12.0));
-	float bands = sin(p.y*44.0+cloud*0.9);
-	vec3 c = base_color.rgb*(0.84+cloud*0.13+bands*0.07);
-	if (planet_index == 2) {
-		c = mix(base_color.rgb, vec3(0.20,0.42,0.21), smoothstep(0.06,0.3,cloud+sin(p.z*12.0+p.y*7.0)*0.45));
-		c = mix(c, vec3(0.90,0.95,1.0),smoothstep(0.48,0.78,cloud*0.66+pow(abs(p.y),8.0)));
-	}
-	if (planet_index == 4 || planet_index == 5) { c = base_color.rgb*(0.87+bands*0.13+cloud*0.08); }
-	float sunlight = smoothstep(-0.20, 0.76, dot(normalize(world_normal), solar_direction));
-	ALBEDO = c * mix(0.11, 1.08, sunlight);
-}"""
-		var material := ShaderMaterial.new()
-		material.shader = shader
-		material.set_shader_parameter("base_color", Color(PLANETS.COLORS[i]))
-		material.set_shader_parameter("planet_index", i)
+		var sunlight := (FLIGHT.SUN - _center(i)).normalized()
 		if i == EARTH:
-			sphere.radial_segments = 96
-			sphere.rings = 48
+			var sphere := Appearance.sphere(RADII[i], 96)
 			var globe := ShaderMaterial.new()
 			globe.shader = EARTH_SHADER
 			globe.set_shader_parameter("earth_map", EARTH_IMAGE)
-			globe.set_shader_parameter("sun_direction", (FLIGHT.SUN - _center(EARTH)).normalized())
+			globe.set_shader_parameter("sun_direction", sunlight)
 			sphere.material = globe
+			body.mesh = sphere
 			# Put Africa and Europe in the opening view with the sun at left.
 			body.rotation.y = -PI * 1.10
+			body.add_child(Appearance.moon(RADII[i], sunlight))
 		else:
-			sphere.material = material
-		body.mesh = sphere
+			body.mesh = Appearance.planet(i, RADII[i], sunlight)
 		bodies.append(body)
 		solar_nodes.append(body)
 		viewport.add_child(body)
-		if i == 5:
-			var rings := MeshInstance3D.new()
-			var shape := TorusMesh.new()
-			shape.inner_radius = RADII[i] * 1.28
-			shape.outer_radius = RADII[i] * 1.95
-			var mat := StandardMaterial3D.new()
-			mat.albedo_color = Color("c7ae83")
-			mat.roughness = 1.0
-			shape.material = mat
-			rings.mesh = shape
-			rings.scale.y = 0.035
-			rings.rotation.z = deg_to_rad(20)
-			body.add_child(rings)
+		if i == SATURN:
+			body.add_child(Appearance.saturn_rings(RADII[i], sunlight))
 	sun = MeshInstance3D.new()
 	sun.name = "Sonne"
 	sun.position = FLIGHT.SUN
-	var solar_mesh := SphereMesh.new()
-	solar_mesh.radius = FLIGHT.SUN_RADIUS
-	solar_mesh.height = FLIGHT.SUN_RADIUS * 2.0
-	var solar_material := StandardMaterial3D.new()
-	solar_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	solar_material.albedo_color = Color("#ffe7a2")
-	solar_mesh.material = solar_material
-	sun.mesh = solar_mesh
+	sun.mesh = Appearance.sun(FLIGHT.SUN_RADIUS)
 	viewport.add_child(sun)
 	solar_nodes.append(sun)
-	for i in bodies.size():
-		bodies[i].name = PLANETS.NAMES[i]
-		if i != EARTH:
-			var surface := bodies[i].mesh.surface_get_material(0) as ShaderMaterial
-			surface.set_shader_parameter("solar_direction", (FLIGHT.SUN - _center(i)).normalized())
 	_add_orbits()
 	cosmic = COSMIC.new()
 	viewport.add_child(cosmic)
@@ -571,6 +571,7 @@ void fragment() {
 	camera.far = 620.0
 	viewport.add_child(camera)
 	camera.current = true
+
 
 func _add_orbits() -> void:
 	var tracks := ImmediateMesh.new()
@@ -624,7 +625,6 @@ func _set_planet_context(index: int) -> void:
 	home_button.text = "Zur Erde schauen"
 	for i in planet_buttons.size():
 		planet_buttons[i].set_pressed_no_signal(i == index)
-	guided.text = "Kurs · " + _name_for((index + 1) % (FLIGHT.SUN_ID + 1))
 
 func _name_for(index: int) -> String:
 	return "Sonne" if index == FLIGHT.SUN_ID else PLANETS.NAMES[index]
@@ -645,7 +645,7 @@ func _show_earth_side(day: bool) -> void:
 		return
 	if intro and intro.is_running():
 		intro.kill()
-	var light_dir := (FLIGHT.SUN - _center(EARTH)).normalized()
+	var light_dir := (_center(FLIGHT.SUN_ID) - _center(EARTH)).normalized()
 	azimuth = atan2(light_dir.x, light_dir.z) + (0.0 if day else PI)
 	elevation = 0.22 if day else -0.22
 	if day:
@@ -697,7 +697,7 @@ func _orbit_input(event: InputEvent) -> void:
 				moved = true
 			touches[event.index] = event.position
 		else:
-			if touches.has(event.index) and touches.size() == 1 and not moved:
+			if touches.has(event.index) and touches.size() == 1 and not moved and not event.canceled:
 				_pick_body(event.position)
 			touches.erase(event.index)
 	elif event is InputEventScreenDrag and touches.has(event.index):
@@ -725,12 +725,12 @@ func _orbit_input(event: InputEvent) -> void:
 
 func _pick_body(pixel: Vector2) -> void:
 	if cosmic.sector > 0:
-		galactic_facts.text = cosmic.scan(camera.position)
+		galactic_facts.text = cosmic.scan(camera.position + flight.origin)
 		return
 	var ray := camera.project_ray_normal(pixel)
 	var nearest := INF
 	var selected := -1
-	for i in 9:
+	for i in FLIGHT.SUN_ID + 1:
 		var offset := _center(i) - camera.position
 		var forward := offset.dot(ray)
 		if forward <= 0.0 or forward >= nearest:
@@ -740,7 +740,7 @@ func _pick_body(pixel: Vector2) -> void:
 			selected = i
 			nearest = forward
 	if selected >= 0:
-		select_planet(selected)
+		_set_beacon_target(selected)
 
 func _drag(relative: Vector2) -> void:
 	if book_visible or is_instance_valid(gravity_lab):
@@ -756,7 +756,7 @@ func _drag(relative: Vector2) -> void:
 
 func _open_planet_film() -> void:
 	if cosmic.sector > 0:
-		galactic_facts.text = cosmic.scan(camera.position)
+		galactic_facts.text = cosmic.scan(camera.position + flight.origin)
 		return
 	if is_instance_valid(gravity_lab):
 		return
@@ -859,11 +859,14 @@ func _set_scale(next: int) -> void:
 		return
 	if cosmic.sector == 0:
 		solar_pose = camera.transform
-		solar_flight_attitude = Vector4(flight.yaw, flight.pitch, flight.look_yaw, flight.look_pitch)
+		solar_origin = flight.origin
+		solar_heading = flight.ship_basis if flight.mode == FLIGHT.Mode.FREE else camera.basis
+		solar_camera_look = flight.view_basis if flight.mode == FLIGHT.Mode.FREE else Basis.IDENTITY
 		saved_solar_mode = FLIGHT.Mode.ORBIT if flight.mode == FLIGHT.Mode.ORBIT else FLIGHT.Mode.FREE
 	cosmic.set_sector(next)
 	_release_flight_inputs()
-	flight.speed = 0.0
+	flight.origin = solar_origin if next == 0 else Vector3.ZERO
+	cosmic.position = Vector3.ZERO
 	for node in solar_nodes:
 		node.visible = next == 0
 	orbit_paths.visible = next == 0 and atlas.visible
@@ -872,10 +875,8 @@ func _set_scale(next: int) -> void:
 	if next == 0:
 		camera.transform = solar_pose
 		flight.mode = saved_solar_mode
-		flight.yaw = solar_flight_attitude.x
-		flight.pitch = solar_flight_attitude.y
-		flight.look_yaw = solar_flight_attitude.z
-		flight.look_pitch = solar_flight_attitude.w
+		flight.ship_basis = solar_heading
+		flight.view_basis = solar_camera_look
 		title_label.text = _name_for(planet)
 		scale_button.text = "Weiter ins All"
 		spotlight_button.text = "Film" if planet in [EARTH, SATURN] else "3D-Clip"
@@ -889,18 +890,33 @@ func _set_scale(next: int) -> void:
 		scale_button.text = "Ins tiefe All" if next == 1 else "Zum Sonnensystem"
 		spotlight_button.text = "Scannen"
 		spotlight_button.disabled = false
-		galactic_facts.text = cosmic.scan(camera.position)
+		galactic_facts.text = cosmic.scan(camera.position + flight.origin)
 		hint.text = FLIGHT_HINT + " · Modellmaßstab"
-	_update_beacon()
+	if next == 0:
+		_update_navigation()
+	else:
+		_update_beacon()
+
+func _rebase_flight_frame() -> void:
+	var shift: Vector3 = flight.rebase(camera)
+	if shift.is_zero_approx():
+		return
+	if cosmic.sector == 0:
+		for node in solar_nodes:
+			node.position -= shift
+	else:
+		cosmic.position -= shift
 
 func _step_cosmic(delta: float) -> void:
-	var accelerating: bool = flight.thrust and not flight.braking
-	flight.speed = move_toward(flight.speed, (18.0 if reduced else 48.0) if accelerating else 0.0, delta * (24.0 if accelerating else (90.0 if flight.braking else 36.0)))
-	camera.position = (camera.position + flight.forward() * flight.speed * delta).limit_length(225.0)
-	navigation.text = "%s  ·  Tempo %d %%  ·  Kurs %03d°" % [COSMIC.TITLES[cosmic.sector], roundi(flight.speed / (18.0 if reduced else 48.0) * 100.0), _heading_degrees()]
+	flight.step(camera, delta, reduced, true)
+	_rebase_flight_frame()
+	navigation.text = "%s  ·  Tempo %d %%  ·  Kurs %s" % [COSMIC.TITLES[cosmic.sector], roundi(flight.speed / flight.speed_limit(reduced, true) * 100.0), _heading_readout()]
 
-func _heading_degrees() -> int:
-	return posmod(roundi(rad_to_deg(-flight.yaw)), 360)
+func _heading_readout() -> String:
+	var forward := flight.forward()
+	if Vector2(forward.x, forward.z).length_squared() < 0.00001:
+		return "–"
+	return "%03d°" % posmod(roundi(rad_to_deg(atan2(forward.x, -forward.z))), 360)
 
 func _update_navigation() -> void:
 	if flight.mode == FLIGHT.Mode.FREE:
@@ -915,11 +931,20 @@ func _update_navigation() -> void:
 			looking_home = false
 			_set_planet_context(nearest)
 			flight.target = nearest
-		navigation.text = "NAV · %s    Tempo %d %%    Kurs %03d°" % [_name_for(planet), roundi(flight.speed / (10.0 if reduced else 27.0) * 100.0), _heading_degrees()]
+		var surface_target := beacon_target if beacon_target >= 0 else planet
+		var surface_distance: float = maxf(0.0, camera.position.distance_to(_center(surface_target)) - flight.radius(surface_target))
+		if flight.contact >= 0:
+			navigation.text = "Halt · Oberfläche von " + _name_for(flight.contact)
+		else:
+			navigation.text = "NAV · %s   Tempo %d %%   Kurs %s   Abstand %.1f ME" % [_name_for(planet), roundi(flight.speed / flight.speed_limit(reduced) * 100.0), _heading_readout(), surface_distance]
 	elif flight.mode == FLIGHT.Mode.APPROACH:
-		navigation.text = "Anflug auf " + _name_for(planet)
+		navigation.text = "Autopilot · Anflug auf " + _name_for(planet)
 	else:
 		navigation.text = "Umlaufbahn   ·   " + _name_for(planet)
+		if beacon_target >= 0 and beacon_target != planet:
+			navigation.text += "   ·   Peilziel " + _name_for(beacon_target)
+	guided.text = "Autopilot aus" if flight.mode == FLIGHT.Mode.APPROACH else "Autopilot"
+	guided.disabled = beacon_target < 0 and flight.mode != FLIGHT.Mode.APPROACH
 	var distance := camera.position.distance_to(_center(planet))
 	spotlight_button.disabled = flight.mode == FLIGHT.Mode.APPROACH or distance > flight.radius(planet) * 8.0
 	_update_beacon()
@@ -928,8 +953,7 @@ func _cycle_beacon() -> void:
 	if not beacon_row.is_visible_in_tree() or not _flight_open():
 		return
 	# All nine solar destinations plus off. Never set flight.target here.
-	beacon_target = (beacon_target + 2) % (FLIGHT.SUN_ID + 2) - 1
-	_update_beacon()
+	_set_beacon_target((beacon_target + 2) % (FLIGHT.SUN_ID + 2) - 1)
 
 func _update_beacon() -> void:
 	beacon_row.visible = _flight_open() and cosmic.sector == 0 and flight.mode == FLIGHT.Mode.FREE
@@ -1006,21 +1030,36 @@ func _process(delta: float) -> void:
 			var steering := Vector2.ZERO
 			for dir: Vector2 in held_directions.values():
 				steering += dir
-			if not steering.is_zero_approx():
-				flight.steer(camera, steering.normalized() * minf(delta, 0.05) * 250.0)
+			var roll := float(held_keys.has(KEY_E)) - float(held_keys.has(KEY_Q))
+			for amount: float in held_roll.values():
+				roll += amount
+			steering += Vector2(
+				float(held_keys.has(KEY_RIGHT)) - float(held_keys.has(KEY_LEFT)),
+				float(held_keys.has(KEY_DOWN)) - float(held_keys.has(KEY_UP)))
+			var motion := Vector3(
+				float(held_keys.has(KEY_D)) - float(held_keys.has(KEY_A)),
+				float(held_keys.has(KEY_R)) - float(held_keys.has(KEY_F)),
+				float(held_keys.has(KEY_S)) - float(held_keys.has(KEY_W)))
+			for direction: Vector3 in held_motion.values():
+				motion += direction
+			flight.translation = motion
+			var timedelta := minf(delta, 0.05)
+			if not steering.is_zero_approx() or not is_zero_approx(roll):
+				flight.steer(camera, steering.limit_length() * timedelta * 250.0, clampf(roll, -1.0, 1.0) * timedelta * 1.32)
 				cockpit.show()
+			var touch_brake: bool = flight.braking
+			flight.braking = touch_brake or held_keys.has(KEY_SPACE)
 			if cosmic.sector > 0:
-				_step_cosmic(minf(delta, 0.05))
+				_step_cosmic(timedelta)
 			else:
-				flight.step(camera, minf(delta, 0.05), reduced)
-				if flight.mode == FLIGHT.Mode.FREE and camera.position.length() >= 208.0 and flight.thrust:
-					_set_scale(1)
-				else:
-					_update_navigation()
-			var max_speed := (18.0 if reduced else 48.0) if cosmic.sector > 0 else (10.0 if reduced else 27.0)
+				flight.step(camera, timedelta, reduced)
+				_rebase_flight_frame()
+				_update_navigation()
+			flight.braking = touch_brake
+			var max_speed: float = flight.speed_limit(reduced, cosmic.sector > 0)
 			cockpit.command = clampf(flight.speed / max_speed, 0.0, 1.0)
 			flight_meter.value = cockpit.command * 100.0
-			var show_reticle: bool = flight.mode == FLIGHT.Mode.FREE and Vector2(flight.look_yaw, flight.look_pitch).length() < 0.05
+			var show_reticle: bool = flight.mode == FLIGHT.Mode.FREE and flight.centered_view()
 			if cockpit.active != show_reticle:
 				cockpit.active = show_reticle
 				cockpit.queue_redraw()
@@ -1111,7 +1150,8 @@ func _notification(what: int) -> void:
 		return_to_menu()
 	elif what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT] and is_node_ready():
 		_release_flight_inputs()
-		flight.speed = 0.0
+		if cosmic.sector == 0:
+			_update_navigation()
 		if launch.is_playing():
 			launch.paused = true
 		if video.is_playing():
@@ -1130,25 +1170,70 @@ func _hold_direction(button: Button, dir: Vector2) -> void:
 	if _flight_open():
 		held_directions[button] = dir
 
+func _add_motion_button(pad: Container, glyph: String, help: String, direction: Vector3) -> void:
+	var button := _button(glyph, Callable())
+	button.tooltip_text = help
+	pad.add_child(button)
+	motion_buttons[button] = direction
+	button.button_down.connect(func():
+		if _flight_open():
+			flight.enter_free(camera)
+			cockpit.show()
+			held_motion[button] = direction)
+	button.button_up.connect(func(): held_motion.erase(button))
+
+func _add_roll_button(pad: Container, glyph: String, help: String, direction: float) -> void:
+	var button := _button(glyph, Callable())
+	button.tooltip_text = help
+	pad.add_child(button)
+	roll_buttons[button] = direction
+	button.button_down.connect(func():
+		if _flight_open():
+			flight.enter_free(camera)
+			cockpit.show()
+			held_roll[button] = direction)
+	button.button_up.connect(func(): held_roll.erase(button))
+
 func _center_cockpit_look() -> void:
 	if _flight_open() and flight.mode == FLIGHT.Mode.FREE:
 		flight.center_look(camera)
 
 func _brake_on() -> void:
 	if _flight_open():
+		flight.enter_free(camera)
 		flight.braking = true
 
 func _release_flight_inputs() -> void:
-	flight.thrust = false
-	flight.braking = false
+	if flight.mode == FLIGHT.Mode.APPROACH and is_instance_valid(camera):
+		# Do not leave an old autopilot running after a pause, Atlas selection,
+		# film or mode change. The child can explicitly request it again.
+		flight.enter_free(camera)
+	flight.stop_motion()
 	held_directions.clear()
+	held_motion.clear()
+	held_roll.clear()
+	held_keys.clear()
 	for button: Button in fingers.values():
 		button.set_pressed_no_signal(false)
 	fingers.clear()
 	touches.clear()
 
 func _input(event: InputEvent) -> void:
-	if not event is InputEventScreenTouch or not is_node_ready():
+	if not is_node_ready():
+		return
+	if event is InputEventKey:
+		var code: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+		if code in THRUST_KEYS or code in STEER_KEYS:
+			if not event.pressed:
+				if held_keys.erase(code):
+					get_viewport().set_input_as_handled()
+			elif _flight_open() and not event.alt_pressed and not event.ctrl_pressed and not event.meta_pressed:
+				held_keys[code] = true
+				flight.enter_free(camera)
+				cockpit.show()
+				get_viewport().set_input_as_handled()
+		return
+	if not event is InputEventScreenTouch:
 		return
 	if fingers.has(event.index):
 		if not event.pressed or event.canceled:
@@ -1161,7 +1246,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if not event.pressed or not _flight_open():
 		return
-	var targets: Array = heading_controls.keys() + [throttle, brake]
+	var targets: Array = heading_controls.keys() + motion_buttons.keys() + roll_buttons.keys() + [throttle, brake]
 	for button: Button in targets:
 		if button.is_visible_in_tree() and button.get_global_rect().has_point(event.position):
 			fingers[event.index] = button
