@@ -10,6 +10,7 @@ extends SceneTree
 const PLAN = preload("res://scripts/games/kart_portal/portal_event_plan.gd")
 const ROAD = preload("res://scripts/games/kart_portal/portal_road.gd")
 const FLEET = preload("res://scripts/games/kart_fleet.gd")
+const CATALOG = preload("res://scripts/games/kart_catalog.gd")
 const MARK := "[PortalAbnahme]"
 const STEP := 1.0 / 60.0
 const REQUIRED_EVENTS := 40
@@ -71,13 +72,15 @@ func _run() -> void:
 	await _frames(4)
 	if only in ["", "quality"]:
 		await _quality_and_capture()
+	if only in ["", "strecken"]:
+		await _track_ideas_quality()
 	if only in ["", "race"]:
 		var runs := int(_arg("runs", "30"))
-		if not bool(result.hooks.get("start_portal_race", false)) and runs > 1:
+		if not bool(result.hooks.get("start_rules_qa_race", false)) and runs > 1:
 			# Ohne Renn-Hook ist jede Konfiguration gleich (City-Training, comet, 1 Fahrer):
 			# ein Basislauf genügt, die übrigen werden ehrlich als blockiert gezählt.
 			result.races_blocked = runs - 1
-			_check(false, "Rennen 1..%d nicht ausführbar: Hook start_portal_race fehlt" % (runs - 1))
+			_check(false, "Rennen 1..%d nicht ausführbar: Hook start_rules_qa_race fehlt" % (runs - 1))
 			runs = 1
 		for i in range(runs):
 			await _race(i)
@@ -153,8 +156,10 @@ func _plan_checks() -> void:
 
 
 # ---------------------------------------------------------------- Hooks
-const HOOKS_GAME := ["start_portal_race", "portal_event_log", "race_laps", "gate_log", "respawn_log", "qa_trigger_respawn", "ai_route_log"]
-const HOOKS_PROPS := ["race_seed", "portal_schedule_descriptor"]
+## Hook-Namen laut SCHNITTSTELLEN.md (Bot 1: portal_event_log, Bot 3: start_rules_qa_race,
+## race_laps, rules_regulator, rules_race_seed, rules_profile).
+const HOOKS_GAME := ["start_rules_qa_race", "race_laps"]
+const HOOKS_PROPS := ["portal_event_log", "rules_regulator", "rules_race_seed", "rules_profile", "race_seed"]
 
 
 func _probe_hooks(game) -> void:
@@ -168,7 +173,7 @@ func _probe_hooks(game) -> void:
 	h["TOTAL_LAPS"] = int(game.TOTAL_LAPS)
 	h["rivalen_basis"] = game.opponent_distances.size()
 	result.hooks = h
-	for m in ["start_portal_race", "portal_event_log", "race_laps", "gate_log", "respawn_log", "ai_route_log"]:
+	for m in ["start_rules_qa_race", "race_laps", "portal_event_log", "rules_race_seed"]:
 		_check(bool(h[m]), "Hook fehlt: %s (siehe SCHNITTSTELLEN.md Test-Hooks)" % m)
 	print(MARK, " Hooks ", JSON.stringify(h))
 
@@ -186,9 +191,13 @@ func _race(i: int) -> void:
 	var game = await _new_game()
 	var row := {"run": i, "config": cfg}
 	var started := false
-	if game.has_method("start_portal_race"):
-		started = bool(game.start_portal_race(cfg))
-		row.entry = "start_portal_race"
+	if game.has_method("start_rules_qa_race"):
+		game.selected_kart = str(cfg.kart)
+		game.selected_driver = str(cfg.driver)
+		started = bool(game.start_rules_qa_race("portal_expedition_qa", str(cfg.profile), int(cfg.seed), str(cfg.mode)))
+		row.entry = "start_rules_qa_race"
+		row.kart_used = str(game.player.kart_style) if is_instance_valid(game.player) else ""
+		_check(row.kart_used == str(cfg.kart), "Rennen %d fährt gewähltes Kart %s (%s)" % [i, cfg.kart, row.kart_used])
 	else:
 		# Basis: nur privates City-Training (1 Fahrer, comet, kein Ziel). Ehrlich als Ersatz markiert.
 		started = game.start_portal_city_qa()
@@ -210,7 +219,7 @@ func _race(i: int) -> void:
 	var prev_rivals: Array = game.opponent_distances.duplicate()
 	game.auto_gas = true
 	var steps := 0
-	var real_race: bool = row.entry == "start_portal_race"
+	var real_race: bool = row.entry == "start_rules_qa_race"
 	while steps < max_steps and not game.finished:
 		if not real_race and float(game.distance) >= length * REQUIRED_LAPS:
 			break
@@ -248,7 +257,9 @@ func _race(i: int) -> void:
 	_check(laps == REQUIRED_LAPS, "Rennen %d drei Runden konfiguriert (%d)" % [i, laps])
 	_check(row.finished and row.completed and row.lap_times.size() == REQUIRED_LAPS, "Rennen %d drei Runden vollständig (%.0f m, %d Runden)" % [i, row.distance_m, row.lap_times.size()])
 	_check(teleports == 0, "Rennen %d kein Teleport (%d)" % [i, teleports])
-	_check(row.drivers == int(cfg.drivers) or cfg.mode == "time_trial", "Rennen %d Fahrerzahl %d wie Profil (%d)" % [i, int(cfg.drivers), row.drivers])
+	var expected_drivers: int = 1 if cfg.mode == "time_trial" else {"low": 6, "medium": 8, "high": 12}[cfg.profile]
+	row.drivers_expected = expected_drivers
+	_check(row.drivers == expected_drivers, "Rennen %d Fahrerzahl %d für Profil %s (%d)" % [i, expected_drivers, cfg.profile, row.drivers])
 	_events_for_run(game, i, row)
 	_gates_for_run(game, i, row, laps)
 	await _audio_after_finish(game, i, row)
@@ -266,48 +277,69 @@ func _pct(sorted_us: Array[int], q: float) -> float:
 
 
 func _events_for_run(game, i: int, row: Dictionary) -> void:
-	if not game.has_method("portal_event_log"):
+	var log_v: Variant = game.get("portal_event_log")
+	if not log_v is Array:
 		row.events = "Hook portal_event_log fehlt – Auslösung/Durchfahrt nicht nachweisbar"
 		return
-	var log: Array = game.portal_event_log()
+	var log: Array = log_v
 	var by := {}
+	var warned := {}
 	for rec in log:
-		if str(rec.get("driver", "player")) == "player":
-			by["%s@%d" % [rec.get("id"), int(rec.get("lap", 0))]] = rec
+		var key0 := "%s@%d" % [rec.get("id"), int(rec.get("lap", 0))]
+		if str(rec.get("kind", "")) == "warning":
+			warned[key0] = true
+		else:
+			by[key0] = rec
 	var missing: Array = []
 	var not_passed: Array = []
 	var no_warning: Array = []
+	var hits: Array = []
 	for lap in range(1, REQUIRED_LAPS + 1):
 		for ev in PLAN.events_for_lap(lap, int(row.config.seed)):
 			if ev.kind == "finish":
 				continue
 			var key := "%s@%d" % [ev.id, lap]
-			if not by.has(key) or not bool(by[key].get("triggered", false)):
+			if not by.has(key):
 				missing.append(key)
-			elif not bool(by[key].get("passed", false)):
+				continue
+			# Durchfahren: Ergebnis vorhanden und Fahrer kam an der Station vorbei (global_m >= Stationsmeter dieser Runde).
+			var gm: float = float(by[key].get("global_m", -1.0))
+			if str(by[key].get("outcome", "")).is_empty() or gm < float(lap - 1) * float(game.track_length) + float(ev.at_m) - 1.0:
 				not_passed.append(key)
-			elif int(ev.blocked_lanes) != 0 and int(by[key].get("warning_shown_m", -1)) < 0:
+			if int(ev.blocked_lanes) != 0 and not warned.has(key):
 				no_warning.append(key)
-	row.events = {"logged": log.size(), "missing": missing.size(), "not_passed": not_passed.size(), "no_warning": no_warning.size()}
+			if str(by[key].get("outcome", "")) == "hit":
+				hits.append(key)
+	row.events = {"logged": log.size(), "missing": missing.size(), "not_passed": not_passed.size(), "no_warning": no_warning.size(), "hits": hits.size(), "hits_ids": hits.slice(0, 10)}
 	_check(missing.is_empty(), "Rennen %d alle Ereignisse ausgelöst (fehlen %d: %s)" % [i, missing.size(), missing.slice(0, 5)])
 	_check(not_passed.is_empty(), "Rennen %d alle Ereignisse durchfahren (%d)" % [i, not_passed.size()])
 	_check(no_warning.is_empty(), "Rennen %d Warnung vor jeder Sperre (%d)" % [i, no_warning.size()])
 
 
 func _gates_for_run(game, i: int, row: Dictionary, laps: int) -> void:
-	if game.has_method("gate_log"):
-		var gates: Array = game.gate_log()
-		var mandatory := gates.filter(func(g): return bool(g.get("mandatory", false)))
-		row.gates = {"logged": gates.size(), "mandatory": mandatory.size()}
-		_check(not row.finished or mandatory.size() > 0, "Rennen %d Ziel erst nach Pflicht-Gates" % i)
-	else:
-		row.gates = "Hook gate_log fehlt; Basis-checkpoint_index=%d (Ziel braucht %d)" % [game.checkpoint_index, laps * 8]
-	if game.has_method("ai_route_log"):
-		row.ai_routes = game.ai_route_log().size()
-	if game.has_method("qa_trigger_respawn") and i % 5 == 0:
-		var r: Dictionary = game.qa_trigger_respawn()
-		row.respawn = r
-		_check(not r.is_empty() and float(r.get("to_m", -1)) >= 0.0, "Rennen %d Rücksetzer setzt auf Fahrbahn" % i)
+	var reg: Variant = game.get("rules_regulator")
+	if reg == null or not reg.has_method("snapshot"):
+		row.gates = "Hook rules_regulator fehlt; Basis-checkpoint_index=%d (Ziel braucht %d)" % [game.checkpoint_index, laps * 8]
+		_check(false, "Rennen %d Gate-Regler nicht prüfbar" % i)
+		return
+	var snap: Dictionary = reg.snapshot()
+	var racers: Dictionary = snap.get("racers", {})
+	var me: Dictionary = racers.get(0, racers.get("0", {}))
+	var need: int = int(snap.get("gates_per_lap", 0)) * int(snap.get("laps", 0))
+	var ai_finished := 0
+	var ai_respawns := 0
+	var rejected := 0
+	for k in racers:
+		rejected += int(racers[k].get("rejected_jumps", 0))
+		if str(k) != "0":
+			ai_finished += 1 if bool(racers[k].get("finished", false)) else 0
+			ai_respawns += int(racers[k].get("respawns", 0))
+	row.gates = {"gates_per_lap": snap.get("gates_per_lap"), "laps": snap.get("laps"), "player_passed": me.get("gates_passed"),
+		"player_respawns": me.get("respawns"), "rejected_jumps": rejected, "ai_finished": ai_finished, "ai_total": racers.size() - 1,
+		"ai_respawns": ai_respawns, "missed_events": (reg.get("events_log") as Array).filter(func(e): return str(e.get("kind", "")) == "missed").size() if reg.get("events_log") is Array else -1}
+	_check(not row.finished or int(me.get("gates_passed", 0)) >= need, "Rennen %d Ziel erst nach allen Pflicht-Gates (%s/%d)" % [i, me.get("gates_passed"), need])
+	_check(rejected == 0, "Rennen %d keine abgelehnten Sprünge/Teleports (%d)" % [i, rejected])
+	_check(racers.size() - 1 == 0 or ai_finished == racers.size() - 1, "Rennen %d alle KI-Fahrer im Ziel (%d/%d)" % [i, ai_finished, racers.size() - 1])
 
 
 func _audio_after_finish(game, i: int, row: Dictionary) -> void:
@@ -419,3 +451,38 @@ func _capture_stations(game) -> void:
 		"note": "Software-Render (llvmpipe) unter xvfb, freie Kamera an Stationsposition – kein Fahr-, Sicht- oder Gerätebeleg"}
 	result.perf.video_mem_mb = snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1)
 	cam.queue_free()
+
+
+# ---------------------------------------------------------------- Bestehende Strecken (Bot 2): eigene Idee + Qualität
+func _track_ideas_quality() -> void:
+	var rows: Array = []
+	var kinds := {}
+	for t in CATALOG.TRACKS:
+		var id := str(t.id)
+		var game = await _new_game()
+		game._start_selected_race({"track": id, "mode": "time_trial", "driver": "fox", "kart": "comet", "difficulty": "gemuetlich"})
+		await _frames(3)
+		var row := {"track": id, "world": is_instance_valid(game.world)}
+		var ideas: Node = game.world.get_node_or_null("TrackIdeas") if is_instance_valid(game.world) else null
+		row.ideas = ideas != null
+		if ideas:
+			var q := {"originalmodelle": 0, "primitive": [], "flaechen_im_bild_pruefen": [], "glb_pfade": {}}
+			_scan(ideas, q)
+			row.kind = str(ideas.get_meta("track_idea_kind", ""))
+			row.primitive = q.primitive.size()
+			row.primitive_beispiele = q.primitive.slice(0, 4)
+			kinds[row.kind] = int(kinds.get(row.kind, 0)) + 1
+			_check(q.primitive.is_empty(), "Strecke %s: Idee ohne primitive Ersatzformen (%d)" % [id, q.primitive.size()])
+		_check(row.world, "Strecke %s baut auf" % id)
+		_check(row.ideas, "Strecke %s: eigene spielerische Idee vorhanden (TrackIdeas)" % id)
+		rows.append(row)
+		game.abandoned = true
+		game.queue_free()
+		await _frames(3)
+	var copied: Array = []
+	for k in kinds:
+		if int(kinds[k]) > 1 and not str(k).is_empty():
+			copied.append("%s x%d" % [k, kinds[k]])
+	_check(copied.is_empty(), "Strecken: keine kopierten Einheits-Mechaniken (%s)" % [copied])
+	result.strecken = {"rows": rows, "kinds": kinds}
+	print(MARK, " Strecken ", JSON.stringify(result.strecken))
