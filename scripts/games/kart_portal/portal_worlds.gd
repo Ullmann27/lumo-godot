@@ -6,6 +6,22 @@ extends Node3D
 ## swaps inside the arch and the veil clears behind it; light and ambient
 ## colour blend over the same span, so there is no hard cut.
 const PLAN = preload("res://scripts/games/kart_portal/portal_event_plan.gd")
+const ROAD = preload("res://scripts/games/kart_portal/portal_road.gd")
+const FESTIVAL_GATE := "res://assets/kart/home_festival/sonnenhafen_festival_gate.glb"
+const LIGHT_CHAIN := "res://assets/kart/scenery/models/leuchte_kette.glb"
+const NEON_LAMP := "res://assets/kart/scenery/models/leuchte_neon.glb"
+const KIT = preload("res://scripts/games/visual/kart_detail_kit.gd")
+## Barrier look per world: body colour, metallic, roughness, light strip colour.
+const BARRIERS := [
+	{"from": 1800.0, "to": 2400.0, "body": Color("eef4fb"), "metal": 0.1, "rough": 0.35, "strip": Color("7fe6ff")},
+	{"from": 2400.0, "to": 3000.0, "body": Color("2a1f4a"), "metal": 0.5, "rough": 0.2, "strip": Color("b07bff")},
+	{"from": 3000.0, "to": 3600.0, "body": Color("161b26"), "metal": 0.85, "rough": 0.3, "strip": Color("54e6ff")},
+	{"from": 3600.0, "to": 4000.0, "body": Color("caa04a"), "metal": 0.75, "rough": 0.3, "strip": Color("ff4060")},
+]
+const RAIL_INNER := 7.0
+const RAIL_OUTER := 7.45
+const RAIL_TOP := 0.85
+const RAIL_SKIRT := -1.4
 const ASTRO = preload("res://scripts/learning/weltraum/astronomy_appearance.gd")
 const CLOUD_SEA = preload("res://assets/shaders/signature/signature_cloud_sea.gdshader")
 const NIGHT_SKY = preload("res://assets/shaders/kart_night_sky.gdshader")
@@ -79,6 +95,71 @@ func build(curve: Curve3D, low: bool) -> void:
 	_cloud_sea()
 	_crystal_field()
 	_finale_set()
+	for entry in BARRIERS:
+		_barriers(entry)
+
+
+## Edge barriers with a light strip and a skirt below the road edge, so the
+## road reads as a built deck rather than a strip floating in space.
+func _barriers(entry: Dictionary) -> void:
+	var from := float(entry.from)
+	var to := float(entry.to)
+	var body := StandardMaterial3D.new()
+	body.albedo_color = entry.body
+	body.metallic = float(entry.metal)
+	body.roughness = float(entry.rough)
+	var strip := StandardMaterial3D.new()
+	strip.albedo_color = entry.strip
+	strip.emission_enabled = true
+	strip.emission = entry.strip
+	strip.emission_energy_multiplier = 1.4 if low_profile else 2.0
+	var step := 6.0 if low_profile else 3.0
+	var rows := int(ceil((to - from) / step))
+	for side in [-1.0, 1.0]:
+		var walls := SurfaceTool.new()
+		walls.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var lights := SurfaceTool.new()
+		lights.begin(Mesh.PRIMITIVE_TRIANGLES)
+		# Profile faces (lateral, height) pairs: inner face, top, outer face down to the skirt.
+		var faces := [[Vector2(RAIL_INNER, -0.02), Vector2(RAIL_INNER, RAIL_TOP)],
+			[Vector2(RAIL_INNER, RAIL_TOP), Vector2(RAIL_OUTER, RAIL_TOP)],
+			[Vector2(RAIL_OUTER, RAIL_TOP), Vector2(RAIL_OUTER, RAIL_SKIRT)],
+			[Vector2(RAIL_OUTER, RAIL_SKIRT), Vector2(ROAD.HALF_WIDTH - 0.3, RAIL_SKIRT)]]
+		for row in rows:
+			var a := _placement(from + step * row)
+			var b := _placement(minf(to, from + step * (row + 1)))
+			for face in faces:
+				_quad(walls, a, b, side, face[0], face[1])
+			_quad(lights, a, b, side, Vector2(RAIL_INNER - 0.01, RAIL_TOP - 0.22), Vector2(RAIL_INNER - 0.01, RAIL_TOP - 0.08))
+		var label := "Leitplanke%d%s" % [int(from), "L" if side < 0.0 else "R"]
+		for pair in [[walls, body, label], [lights, strip, label + "Licht"]]:
+			var node := MeshInstance3D.new()
+			node.name = pair[2]
+			node.mesh = (pair[0] as SurfaceTool).commit()
+			node.material_override = pair[1]
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			node.set_meta("road_metres", (from + to) * 0.5)
+			node.set_meta("cull_radius", (to - from) * 0.5 + CULL_M)
+			add_child(node)
+
+
+func _quad(tool: SurfaceTool, a: Transform3D, b: Transform3D, side: float, p: Vector2, q: Vector2) -> void:
+	var corners := [
+		a.origin + a.basis.x * side * p.x + a.basis.y * p.y,
+		a.origin + a.basis.x * side * q.x + a.basis.y * q.y,
+		b.origin + b.basis.x * side * q.x + b.basis.y * q.y,
+		b.origin + b.basis.x * side * p.x + b.basis.y * p.y,
+	]
+	var normal: Vector3 = ((corners[1] - corners[0]).cross(corners[3] - corners[0])).normalized()
+	var order := [0, 1, 2, 0, 2, 3]
+	# Face the normal towards the road centre/up consistently on both sides.
+	var centre := a.origin + a.basis.y * 0.5
+	if normal.dot(centre - corners[0]) < 0.0 and absf(p.y - q.y) > 0.01:
+		normal = -normal
+		order = [0, 2, 1, 0, 3, 2]
+	for index in order:
+		tool.set_normal(normal)
+		tool.add_vertex(corners[index])
 
 
 func _procedural_sky() -> Sky:
@@ -116,7 +197,7 @@ func _placement(distance: float, lateral: float = 0.0) -> Transform3D:
 
 
 ## Wide ribbon that follows the road at a fixed depth below it.
-func _ribbon(label: String, from: float, to: float, depth: float, half_width: float, material: Material) -> MeshInstance3D:
+func _ribbon(label: String, from: float, to: float, depth: float, half_width: float, material: Material, surface_id: int = -1) -> MeshInstance3D:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rows := 30 if low_profile else 60
@@ -129,7 +210,12 @@ func _ribbon(label: String, from: float, to: float, depth: float, half_width: fl
 		for side in [-1.0, 1.0]:
 			var p: Vector3 = Vector3(at.origin.x, lowest - depth, at.origin.z) + flat * side * half_width
 			surface.set_normal(Vector3.UP)
-			surface.set_uv(Vector2(p.x, p.z) / 40.0)
+			if surface_id >= 0:
+				# Metres, offset far from the shader's centre line and kerbs.
+				surface.set_uv(Vector2(p.x + 50000.0, p.z))
+				surface.set_uv2(Vector2(1000000.0, float(surface_id)))
+			else:
+				surface.set_uv(Vector2(p.x, p.z) / 40.0)
 			surface.add_vertex(p)
 	for row in rows:
 		var n := row * 2
@@ -155,11 +241,12 @@ func _cloud_sea() -> void:
 
 func _crystal_field() -> void:
 	# Dark, slightly metallic floor under the crystal field (lit by the crystals).
-	var floor_material := StandardMaterial3D.new()
-	floor_material.albedo_color = Color("1a1430")
-	floor_material.roughness = 0.35
-	floor_material.metallic = 0.25
-	_ribbon("Kristallboden", 2380.0, 3020.0, 1.2, 160.0, floor_material)
+	# Original signature road shader, surface 3 (crystal obsidian with glowing veins).
+	var floor_material := ShaderMaterial.new()
+	floor_material.shader = ROAD.SIGNATURE_ROAD
+	floor_material.set_shader_parameter("accent", Color("8a6cff"))
+	floor_material.set_shader_parameter("accent_glow", 0.0)
+	_ribbon("Kristallboden", 2380.0, 3020.0, 1.2, 170.0, floor_material, 3)
 	var suffix := "mobile" if low_profile else "high"
 	var count := 14 if low_profile else 28
 	for i in count:
@@ -182,6 +269,28 @@ func _crystal_field() -> void:
 		holder.add_child(model)
 		_fit(model, 5.0 + fposmod(float(i) * 3.1, 7.0), 9.0)
 		model.rotate_y(float(i) * 1.7)
+	# Distant crystal groups fill the field; always the mobile LOD at that range.
+	var far_count := 10 if low_profile else 26
+	for i in far_count:
+		var d := 2400.0 + float(i) * 600.0 / float(far_count)
+		var side := 1.0 if i % 2 == 0 else -1.0
+		var lateral := side * (48.0 + fposmod(float(i) * 23.7, 95.0))
+		var path: String = CRYSTALS[(i + 1) % CRYSTALS.size()] % "mobile"
+		var scene := load(path) as PackedScene
+		if scene == null:
+			continue
+		var holder := Node3D.new()
+		holder.name = "Kristallferne%02d" % i
+		holder.transform = _placement(d, lateral)
+		holder.transform.origin.y -= 2.0
+		holder.set_meta("model_path", path)
+		holder.set_meta("road_metres", d)
+		add_child(holder)
+		var model := scene.instantiate() as Node3D
+		model.name = "Originalmodell"
+		holder.add_child(model)
+		_fit(model, 12.0 + fposmod(float(i) * 5.3, 14.0), 22.0)
+		model.rotate_y(float(i) * 2.3)
 	if not low_profile:
 		# Three coloured accent lights over the field; mobile relies on emission.
 		for k in 3:
@@ -197,6 +306,124 @@ func _crystal_field() -> void:
 			_lights.append(light)
 
 
+func _original(path: String, label: String, d: float, lateral: float) -> Node3D:
+	var scene := load(path) as PackedScene
+	if scene == null:
+		push_error("[PortalWorlds] Fehlendes Originalmodell: " + path)
+		return null
+	var holder := Node3D.new()
+	holder.name = label
+	holder.transform = _placement(d, lateral)
+	holder.set_meta("model_path", path)
+	holder.set_meta("road_metres", d)
+	add_child(holder)
+	var model := scene.instantiate() as Node3D
+	model.name = "Originalmodell"
+	holder.add_child(model)
+	return model
+
+
+## Banner quad with a cell of the original Kart banner atlas (8:1 cells).
+func _banner(parent: Node3D, cell: int, width: float, height_m: float) -> void:
+	var rect: Rect2 = KIT.banner_rect(cell)
+	var quad := QuadMesh.new()
+	quad.size = Vector2(width, width / 8.0)
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = load(KIT.BANNER_ATLAS)
+	material.uv1_scale = Vector3(rect.size.x, rect.size.y, 1.0)
+	material.uv1_offset = Vector3(rect.position.x, rect.position.y, 0.0)
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	material.emission_enabled = true
+	material.emission_texture = material.albedo_texture
+	material.emission = Color.WHITE
+	material.emission_energy_multiplier = 0.35
+	var node := MeshInstance3D.new()
+	node.name = "Banner"
+	node.mesh = quad
+	node.material_override = material
+	node.position = Vector3(0, height_m, 0.9)
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(node)
+
+
+## Godot particle fireworks above the finale plus confetti at the last gate.
+func _fireworks() -> void:
+	var colours := [Color("ffd35a"), Color("ff4060"), Color("54e6ff"), Color("b07bff")]
+	var shells := 1 if low_profile else 3
+	for k in shells:
+		var burst := CPUParticles3D.new()
+		burst.name = "Feuerwerk%d" % k
+		burst.amount = 50 if low_profile else 90
+		burst.lifetime = 1.8
+		burst.explosiveness = 0.95
+		burst.preprocess = 0.5
+		burst.direction = Vector3.UP
+		burst.spread = 180.0
+		burst.initial_velocity_min = 9.0
+		burst.initial_velocity_max = 13.0
+		burst.gravity = Vector3(0, -4.5, 0)
+		burst.damping_min = 1.5
+		burst.damping_max = 2.5
+		burst.scale_amount_min = 0.35
+		burst.scale_amount_max = 0.6
+		var ramp := Gradient.new()
+		ramp.set_color(0, colours[k % colours.size()])
+		ramp.set_color(1, Color(colours[(k + 1) % colours.size()], 0.0))
+		burst.color_ramp = ramp
+		burst.mesh = _spark_mesh()
+		var at := _placement(3700.0 + 110.0 * k, (-1.0 if k % 2 == 0 else 1.0) * 22.0)
+		burst.position = at.origin + Vector3.UP * (30.0 + 6.0 * k)
+		burst.set_meta("road_metres", 3700.0 + 110.0 * k)
+		burst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(burst)
+	var confetti := CPUParticles3D.new()
+	confetti.name = "Konfetti"
+	confetti.amount = 70 if low_profile else 180
+	confetti.lifetime = 4.0
+	confetti.preprocess = 4.0
+	confetti.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	confetti.emission_box_extents = Vector3(9.0, 0.5, 14.0)
+	confetti.direction = Vector3.DOWN
+	confetti.initial_velocity_min = 0.5
+	confetti.initial_velocity_max = 1.5
+	confetti.gravity = Vector3(0, -1.6, 0)
+	confetti.angular_velocity_min = -180.0
+	confetti.angular_velocity_max = 180.0
+	confetti.scale_amount_min = 0.12
+	confetti.scale_amount_max = 0.22
+	var paper := Gradient.new()
+	paper.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+	paper.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75])
+	paper.colors = PackedColorArray(colours)
+	confetti.color_initial_ramp = paper
+	var quad := QuadMesh.new()
+	quad.size = Vector2(1.0, 0.6)
+	var paper_material := StandardMaterial3D.new()
+	paper_material.vertex_color_use_as_albedo = true
+	paper_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	quad.material = paper_material
+	confetti.mesh = quad
+	confetti.transform = _placement(3890.0, 0.0)
+	confetti.position += confetti.transform.basis.y * 10.0
+	confetti.set_meta("road_metres", 3890.0)
+	confetti.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(confetti)
+
+
+func _spark_mesh() -> QuadMesh:
+	var quad := QuadMesh.new()
+	quad.size = Vector2(1.0, 1.0)
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.vertex_color_use_as_albedo = true
+	material.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	quad.material = material
+	return quad
+
+
 func _finale_set() -> void:
 	var floor_material := StandardMaterial3D.new()
 	floor_material.albedo_color = Color("2a1838")
@@ -205,25 +432,30 @@ func _finale_set() -> void:
 	floor_material.emission = Color("3a1440")
 	floor_material.emission_energy_multiplier = 0.25
 	_ribbon("Finalplaza", 3580.0, 4000.0, 1.0, 120.0, floor_material)
-	# Festive avenue: original neon and string lights on both road edges.
-	var pairs := 7 if low_profile else 14
+	# Festive avenue: original neon lamps on both edges.
+	var pairs := 5 if low_profile else 9
 	for i in pairs:
-		var d := 3615.0 + float(i) * 370.0 / float(pairs)
+		var d := 3620.0 + float(i) * 360.0 / float(pairs)
 		for side in [-1.0, 1.0]:
-			var path := "res://assets/kart/scenery/models/leuchte_neon.glb" if i % 2 == 0 else "res://assets/kart/scenery/models/leuchte_kette.glb"
-			var scene := load(path) as PackedScene
-			if scene == null:
-				continue
-			var holder := Node3D.new()
-			holder.name = "Festlicht%02d%s" % [i, "L" if side < 0.0 else "R"]
-			holder.transform = _placement(d, side * 8.6)
-			holder.set_meta("model_path", path)
-			holder.set_meta("road_metres", d)
-			add_child(holder)
-			var model := scene.instantiate() as Node3D
-			model.name = "Originalmodell"
-			holder.add_child(model)
-			_fit(model, 5.5, 3.0)
+			var lamp := _original(NEON_LAMP, "Festlicht%02d%s" % [i, "L" if side < 0.0 else "R"], d, side * 9.4)
+			if lamp != null:
+				_fit(lamp, 6.0, 4.0)
+	# Three original festival gates over the road, each with a LUMO-Kart banner
+	# (original banner atlas) and a string of lights hung across the road.
+	for k in 3:
+		var d := 3680.0 + 100.0 * float(k)
+		var gate := _original(FESTIVAL_GATE, "Festtor%d" % k, d, 0.0)
+		if gate != null:
+			# 7.8 m authored width -> 18 m: clears the 14 m road and barriers.
+			_fit(gate, 13.5, 18.0)
+			_banner(gate.get_parent(), 22 if k != 1 else 31, 9.0, 12.4)
+		var chain := _original(LIGHT_CHAIN, "Lichterkette%d" % k, d + 50.0, 0.0)
+		if chain != null:
+			# The authored chain runs 14 m along its Z axis: turn it across the road.
+			chain.rotation.y = PI * 0.5
+			chain.scale = Vector3.ONE * 1.15
+			chain.position.y = 5.2
+	_fireworks()
 	for row in FINALE_SET:
 		var scene := load(str(row[0])) as PackedScene
 		if scene == null:

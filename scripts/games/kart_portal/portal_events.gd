@@ -232,9 +232,6 @@ func arm_lap(lap: int) -> void:
 			var mask := int(event.blocked_lanes)
 			_blockers[id][PLAN.LEFT_LANE].visible = (mask & PLAN.LEFT_LANE) != 0
 			_blockers[id][PLAN.RIGHT_LANE].visible = (mask & PLAN.RIGHT_LANE) != 0
-			for bit in [PLAN.LEFT_LANE, PLAN.RIGHT_LANE]:
-				var holder: Node3D = _blockers[id][bit]
-				(holder.get_meta("stripe") as Node3D).visible = holder.visible
 			_blockers[id][PLAN.LEFT_LANE].set_meta("armed_lap", lap)
 			_blockers[id][PLAN.RIGHT_LANE].set_meta("armed_lap", lap)
 		if _signs.has(id):
@@ -629,16 +626,14 @@ func _build_hazard(id: String, d: float) -> void:
 				var model := scene.instantiate() as Node3D
 				model.name = "Originalmodell"
 				holder.add_child(model)
-				_fit(model, 4.2 if id != "finale_platforms" else 1.6, 4.4)
+				_fit(model, 4.2 if id != "finale_platforms" else 3.0, 4.4)
 				holder.set_meta("model_path", source)
 				if id == "finale_platforms":
-					model.position.y += 0.4
+					model.position.y += 0.3
 					_animate(holder, "bob", 1.3, 0.0)
 				elif id == "sky_storm":
 					_animate(model, "spin", 2.5, 0.0)
 		# Red warning stripe on the blocked lane in the 22 m before the obstacle.
-		var stripe := _marking(root, holder.name + "Spurwarnung", d - 14.0, lateral, Vector2(3.6, 22.0), Color("ff3b30"))
-		holder.set_meta("stripe", stripe)
 		lanes[bit] = holder
 	_blockers[id] = lanes
 	_build_sign(id, d - float(PLAN.MIN_WARNING_METERS))
