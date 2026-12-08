@@ -77,12 +77,13 @@ func _run() -> void:
 		game.speed = 24.0
 		game.physical_velocity = Vector3(-sin(game.player_heading), 0, -cos(game.player_heading)) * 24.0
 		game.steering = 0.0
-		# Bild 1: das Warnschild liegt ca. 12 m voraus.
+		# Bild 1: kurz nach dem Meldepunkt – Meldung steht, das Schild (22 m danach) ist voraus.
 		var warned_shot := false
-		var mech_target: float = {"kristall_echo": 45.0, "tempelpendel": -7.0, "turbinen_sog": 30.0, "lavazug": 8.0,
-			"blitzableiter": 6.0, "ueberholhilfe": 8.0, "lorenkreuzung": 34.0}.get(kind, 10.0)
+		var mech_target: float = {"kristall_echo": 45.0, "tempelpendel": 7.0, "leuchtturm": 25.0, "geysir_folge": -4.0, "sandwirbel": 15.0, "gluehwuermchen": -4.0, "sternschnuppen": 2.0, "turbinen_sog": 82.0, "lavazug": 8.0,
+			"blitzableiter": 6.0, "ueberholhilfe": 12.0, "lorenkreuzung": 34.0}.get(kind, 10.0)
 		var frames := 0
 		var mech_done := false
+		var rival_set := false
 		# Kamera folgt dem Kart erst nach einigen Bildern: kurz einfahren, bevor gemessen wird.
 		for _w in range(45):
 			game._physics_process(STEP)
@@ -91,14 +92,26 @@ func _run() -> void:
 		while frames < 1500 and not mech_done:
 			var d: float = fposmod(game.distance, game.world.length)
 			var x: float = d - float(idea.start)
-			if not warned_shot and d >= float(idea.warning_at) - 14.0:
+			if not warned_shot and d >= float(idea.warning_at) + 5.0:
 				warned_shot = true
 				await _shot(game, "1_warnung")
+
+			if kind == "ueberholhilfe" and not rival_set and x >= -8.0 and game.opponents.size() > 0:
+				# Wie im Live-Test: ein Rivale knapp voraus, sonst ist die Zone nie aktiv.
+				rival_set = true
+				game.opponent_distances[0] = d + 14.0
+				game.opponents[0].transform = game.world.reset_transform(d + 14.0, 0.45 * float(idea.half))
 			var ok_cond := true
 			if kind == "tempelpendel":
 				ok_cond = absf(rt.pendulum_lateral(game.elapsed, float(idea.half))) > 0.5 * float(idea.half)
 			elif kind == "lorenkreuzung":
 				ok_cond = bool(rt.lore_state(game.elapsed, float(idea.half)).crossing)
+			elif kind == "geysir_folge":
+				ok_cond = false
+				for g in range(3):
+					var ahead_m: float = 15.0 + 30.0 * g - x
+					if ahead_m > 9.0 and ahead_m < 26.0 and rt.geyser_state(g, game.elapsed) == 2:
+						ok_cond = true
 			elif kind == "blitzableiter":
 				ok_cond = rt.lightning_state(0, game.elapsed) == 1 or rt.lightning_state(1, game.elapsed) == 1 or rt.lightning_state(2, game.elapsed) == 1
 			if warned_shot and x >= mech_target and ok_cond:
