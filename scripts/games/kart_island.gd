@@ -41,6 +41,12 @@ const RIVAL_ITEM_FX = preload("res://scripts/games/kart_rival_item_fx.gd")
 const RIVAL_RACECRAFT = preload("res://scripts/games/kart_rival_racecraft.gd")
 const RIVAL_RAMP_PLAN = preload("res://scripts/games/kart_rival_ramp_plan.gd")
 const RIVAL_DRIVING = preload("res://scripts/games/kart_rival_driving.gd")
+## Bot 3 Rennregeln: Gate-Regler, Fahrerfeld, Renn-Seed und KI-Pfade.
+const RULES_REGULATOR = preload("res://scripts/games/kart_rules/race_regulator.gd")
+const RULES_FIELD = preload("res://scripts/games/kart_rules/race_field.gd")
+const RULES_SEED = preload("res://scripts/games/kart_rules/race_seed.gd")
+const RULES_AI = preload("res://scripts/games/kart_rules/ai_route.gd")
+const RULES_PORTAL_PLAN = preload("res://scripts/games/kart_portal/portal_event_plan.gd")
 const CHILD_ASSIST = preload("res://scripts/games/kart_child_assist.gd")
 const OPPONENT_ROSTER = preload("res://scripts/games/lumo_opponent_roster.gd")
 const VISUAL_GRADE = preload("res://scripts/games/kart_visual_grade.gd")
@@ -293,6 +299,21 @@ var rng := RandomNumberGenerator.new()
 ## Fester Zufalls-Seed nur für Tests und Messungen; -1 (Standard) lässt das Spiel wie bisher zufällig.
 ## Wird bei jedem Rennstart neu gesetzt, damit Vorher/Nachher-Läufe gleich beginnen.
 var race_seed: int = -1
+## Regelwerk: "classic" (bisher: 2 Runden, 6 Fahrer, 8 Checkpoints) oder
+## "grand_prix" (3 Runden, Feld je Leistungsprofil, Gate-Regler). Standard bleibt
+## "classic", bis Heinz das normale Menü umstellt. Portal fährt immer grand_prix.
+var rules_profile: String = "classic"
+## Der tatsächlich benutzte Renn-Seed (auch wenn race_seed = -1 war).
+var rules_race_seed: int = -1
+## Gate-Regler (nur grand_prix/Portal), Test-Hook für Bot 4.
+var rules_regulator = null
+var rules_portal_plans: Array = []
+## Privater QA-Lauf: kein Spielstand, keine Sterne, kein Host-Ergebnis.
+var rules_qa_private: bool = false
+var _rules_reset_from: float = 0.0
+## Je Rivale und Runde gewählte Ausweichseite vor wandernden Gefahren (keine Zickzack-Wechsel).
+var _rules_dodge_side: Dictionary = {}
+var _rules_dodge_clear: Dictionary = {}
 var player: LumoRaceKart
 var camera: Camera3D
 var speed_fx: Node3D
@@ -740,6 +761,13 @@ func _build_world() -> void:
 		else:
 			reference_rivals = false
 	var rival_count: int = 0 if mode in ["time_trial", "training"] else 5
+	if _rules_grand_prix() and mode not in ["time_trial", "training", "arena"]:
+		rival_count = RULES_FIELD.rival_count("grand_prix", graphics_profile, mode)
+		while animals.size() < rival_count:
+			# Größeres Feld: dieselben Originalfiguren in neuer Lackierung, nie Platzhalter.
+			var base: int = animals.size() % 5
+			animals.append(animals[base])
+			colors.append(colors[base].lightened(0.18) if (animals.size() / 5) % 2 == 1 else colors[base].darkened(0.15))
 	var rival_karts: Array[String] = _rival_karts()
 	PRODUCTION_PREFETCH.finish()
 	for i in range(rival_count):
@@ -1132,6 +1160,270 @@ var _portal_city_claimed: Dictionary = {}
 var portal_event_log: Array = []
 
 
+# --- Bot 3 Rennregeln (kart_rules/) -------------------------------------------
+
+## Rundenzahl dieses Rennens: grand_prix und Portal 3, sonst wie bisher.
+func race_laps() -> int:
+	return RULES_PORTAL_PLAN.LAP_COUNT if _rules_grand_prix() else TOTAL_LAPS
+
+
+func _rules_grand_prix() -> bool:
+	return rules_profile == "grand_prix" or track_id == WORLD.PORTAL_QA_ID
+
+
+func _rules_hud_lap() -> int:
+	if rules_regulator != null:
+		return rules_regulator.current_lap(0)
+	return mini(TOTAL_LAPS, int(distance / track_length) + 1)
+
+
+## Privater QA-Start (nur Debug-Build, nicht im Menü): grand_prix-Regeln auf
+## einer vorhandenen Strecke oder der Portal-Basis, festes Profil und Seed.
+func start_rules_qa_race(track: String, profile: String, seed_value: int, race_mode: String = "race", rules: String = "grand_prix") -> bool:
+	if not OS.is_debug_build() or not menu_active:
+		return false
+	if race_mode not in ["race", "time_trial"]:
+		return false
+	mode = race_mode
+	track_id = track
+	rules_profile = rules if rules in ["classic", "grand_prix"] else "grand_prix"
+	rules_qa_private = true
+	graphics_profile = profile if RULES_FIELD.PROFILE_DRIVERS.has(profile) else graphics_profile
+	lightweight = graphics_profile == "low"
+	race_seed = maxi(0, seed_value)
+	setup_snapshot = {"mode": mode, "track": track_id, "driver": selected_driver, "kart": selected_kart}
+	_begin_race()
+	return is_instance_valid(world) and world.track_id == track_id and (rules_regulator != null or rules_profile == "classic")
+
+
+## QA-Rücksetzer über den echten Pfad (_reset_kart), nur Debug-Build.
+## Rückgabe {from_m, to_m, lane, gate} oder {} wenn kein Rennen läuft.
+func qa_force_respawn() -> Dictionary:
+	if not OS.is_debug_build() or menu_active or finished or mode == "arena" or not is_instance_valid(player):
+		return {}
+	var from_m: float = distance
+	_reset_kart()
+	var result := {"from_m": from_m, "to_m": distance, "lane": lane}
+	if rules_regulator != null:
+		result["gate"] = int(rules_regulator.racers[0].next)
+		result["respawns"] = int(rules_regulator.racers[0].respawns)
+	return result
+
+
+## Vor dem Weltaufbau: Seed festlegen und Startaufstellung für das Feld.
+func _rules_prepare_race() -> void:
+	rules_regulator = null
+	_rules_dodge_side.clear()
+	_rules_dodge_clear.clear()
+	rules_portal_plans.clear()
+	if race_seed >= 0:
+		rules_race_seed = race_seed
+	else:
+		var seed_rng := RandomNumberGenerator.new()
+		seed_rng.randomize()
+		rules_race_seed = RULES_SEED.new_race_seed(seed_rng)
+	if not _rules_grand_prix() or mode in ["time_trial", "training", "arena"]:
+		return
+	var rivals: int = RULES_FIELD.rival_count("grand_prix", graphics_profile, mode)
+	opponent_distances.clear()
+	opponent_lanes.clear()
+	for slot in RULES_FIELD.grid(rivals, ROAD_WIDTH):
+		opponent_distances.append(float(slot.distance))
+		opponent_lanes.append(float(slot.lane))
+
+
+## Nach dem Weltaufbau: Gates aus der echten Streckenlänge (Portal: aus dem Plan).
+func _rules_attach_regulator() -> void:
+	if not _rules_grand_prix() or mode == "arena" or not is_instance_valid(world) or track_length <= 0.0:
+		return
+	# Gate-Breite = dieselbe Breite, auf der der Spieler selbst Fortschritt
+	# macht (Fahrbahn + 2 m Rand, siehe _drive_player) – je Gate an seiner Stelle.
+	var half_width: float = _road_width_at(0.0) * 0.5 + 2.0
+	var gates: Array[Dictionary]
+	if track_id == WORLD.PORTAL_QA_ID:
+		var portal_seed: int = RULES_SEED.portal_event_seed(rules_race_seed, mode)
+		var events = _rules_portal_events()
+		if events != null and events.has_method("configure") and mode != "training":
+			# Ein Seed für alles: Bot-1-Ereignisse, Gates und KI sehen denselben Plan.
+			events.configure(RULES_PORTAL_PLAN.schedule_descriptor(portal_seed, mode == "time_trial"))
+		for lap in range(1, RULES_PORTAL_PLAN.LAP_COUNT + 1):
+			if events != null and events.has_method("plan_for_lap") and mode != "training":
+				rules_portal_plans.append(events.plan_for_lap(lap))
+			else:
+				rules_portal_plans.append(RULES_PORTAL_PLAN.events_for_lap(lap, portal_seed))
+		gates = RULES_REGULATOR.portal_gates(rules_portal_plans[0], track_length, half_width)
+	else:
+		gates = RULES_REGULATOR.even_gates(track_length, 8, half_width)
+	for gate in gates:
+		gate.half_width = _road_width_at(fposmod(float(gate.at_m), track_length)) * 0.5 + 2.0
+	rules_regulator = RULES_REGULATOR.new(track_length, race_laps(), gates)
+	rules_regulator.add_racer(0, distance)
+	for i in range(opponents.size()):
+		rules_regulator.add_racer(i + 1, opponent_distances[i], true)
+
+
+func _rules_update_gates() -> void:
+	var limit: float = maxf(absf(speed), 40.0) * 1.6
+	# In Looping/Flugphase zählt die Fahrbahnposition, nicht die Seitenlage.
+	var gate_lane: float = 0.0 if loop_state.active or not spatial_flight.is_empty() else lane
+	var result: Dictionary = rules_regulator.advance(0, distance, gate_lane, get_physics_process_delta_time(), limit, elapsed)
+	if int(result.lap) > 0 and not bool(result.finished):
+		if lap_started_at >= 0.0:
+			lap_times.append(elapsed - lap_started_at)
+		lap_started_at = elapsed
+		message.text = "Letzte Runde!" if int(result.lap) == race_laps() - 1 else "Runde geschafft! Weiter so."
+	checkpoint_index = int(rules_regulator.racers[0].gates_passed) * 8 / rules_regulator.gates.size()
+	if bool(result.respawn_required):
+		_rules_respawn_player(result.respawn)
+	for i in range(opponents.size()):
+		var rival: Dictionary = rules_regulator.advance(i + 1, opponent_distances[i], opponent_lanes[i],
+			get_physics_process_delta_time(), 60.0, elapsed)
+		if bool(rival.respawn_required):
+			# Rücksetzen nur nach hinten, nie Vorsprung durch Sprung.
+			opponent_distances[i] = float(rival.respawn.distance)
+			opponent_lanes[i] = float(rival.respawn.lane)
+			opponents[i].transform = world.reset_transform(opponent_distances[i], opponent_lanes[i])
+			opponent_headings[i] = _heading(opponent_distances[i])
+			rules_regulator.notify_respawn(i + 1, opponent_distances[i], "missed_gate", elapsed)
+
+
+func _rules_respawn_player(point: Dictionary) -> void:
+	distance = float(point.distance)
+	lane = float(point.get("lane", 0.0))
+	player.transform = world.reset_transform(distance, lane)
+	if not WORLD.REFERENCES.has(track_id) and track_id != WORLD.TRACKS.DINO.ID:
+		player.position.y += GROUND_CLEARANCE
+	player_heading = _heading(distance)
+	previous_road_distance = fposmod(distance, track_length)
+	speed = 0.0
+	physical_velocity = Vector3.ZERO
+	airborne = false
+	vertical_speed = 0.0
+	reset_count += 1
+	ghost_valid = false
+	shield_time = maxf(shield_time, 1.5)
+	rules_regulator.notify_respawn(0, distance, "missed_gate", elapsed)
+	message.text = "Tor verpasst – die Lumo-Wolke bringt dich davor zurück."
+
+
+## Portal-Ereignis-Knoten von Bot 1 (falls auf dieser Strecke vorhanden).
+func _rules_portal_events() -> Node:
+	if track_id != WORLD.PORTAL_QA_ID or not is_instance_valid(world):
+		return null
+	return world.get_node_or_null("LumoCity/PortalEreignisse")
+
+
+## Letzte Prüfung der KI-Zielspur (nach Items, Überholen, Fehlern):
+## - Portal: gesperrte Spuren ab der Warnung (Plan) bzw. blocked_lanes_at() von Bot 1
+## - vorhandene Strecken: hazard_at() der Streckenideen von Bot 2
+## Seitlich bewegt sich der Rivale weiterhin nur über Lenkung und Physik.
+func _rules_rival_hazard_guard(index: int, road_distance: float, target: float) -> float:
+	if track_id == WORLD.PORTAL_QA_ID and not rules_portal_plans.is_empty():
+		var lap: int = clampi(int(floor(opponent_distances[index] / track_length)) + 1, 1, rules_portal_plans.size())
+		var local: float = fposmod(road_distance, track_length)
+		var blocked: int = 0
+		for event in rules_portal_plans[lap - 1]:
+			var mask: int = int(event.blocked_lanes)
+			if mask != 0 and local >= float(event.warning_at_m) and local <= float(event.at_m) + 15.0:
+				blocked |= mask
+		var events = _rules_portal_events()
+		if events != null and events.has_method("blocked_lanes_at"):
+			blocked |= int(events.blocked_lanes_at(opponent_distances[index]))
+		if blocked != 0:
+			target = RULES_AI.free_lane(target, blocked)
+	var ideas = world.get_node_or_null("TrackIdeas") if is_instance_valid(world) else null
+	if ideas != null and ideas.has_method("hazard_at"):
+		var lap_now: int = clampi(int(floor(opponent_distances[index] / track_length)) + 1, 1, race_laps())
+		var hazard: Dictionary = ideas.hazard_at(road_distance, elapsed, lap_now)
+		if not hazard.is_empty() and bool(hazard.get("active", true)):
+			var edge: float = _wall_lateral_at(road_distance) - 0.6
+			if hazard.has("safe_lateral"):
+				target = float(hazard.safe_lateral)
+			elif hazard.has("hazard_lateral") and _rules_hazard_static(ideas, road_distance, lap_now, float(hazard.hazard_lateral)):
+				# Nur feste Gefahren seitlich umfahren. Wandernde Gefahren (Pendel,
+				# Wirbel, Lore) nicht hinterherlenken – das gäbe Zickzack/Ruckeln.
+				var centre: float = float(hazard.hazard_lateral)
+				var clear: float = float(hazard.get("half_width", 1.5)) + 1.4
+				if absf(target - centre) < clear:
+					# Zur Seite mit mehr Platz ausweichen, innerhalb der Leitplanken.
+					var left: float = centre - clear
+					var right: float = centre + clear
+					target = left if (left >= -edge and (absf(left - target) <= absf(right - target) or right > edge)) else right
+			elif hazard.has("hazard_lateral"):
+				target = _rules_dodge_moving(index, ideas, road_distance, lap_now, target, edge)
+			target = clampf(target, -edge, edge)
+	return target
+
+
+## Wandernde Gefahr (Pendel): Phasenabfrage über hazard_at() für den
+## Ankunftszeitpunkt. Der Rivale wählt VOR der Gefahr einmal eine Spur, die über
+## sein ganzes Durchfahrtsfenster frei bleibt (nächste zur Wunschspur), und hält
+## sie – kein Hinterherlenken. Findet sich keine freie Spur, wählt er die mit dem
+## größten Abstand und nimmt Tempo heraus (siehe _rules_hazard_speed_cap).
+const RULES_DODGE_LEAD_M := 95.0
+const RULES_DODGE_CLEARANCE := 3.1
+
+
+func _rules_dodge_moving(index: int, ideas, road_distance: float, lap: int, target: float, edge: float) -> float:
+	var key := "%d|%d" % [index, lap]
+	if not _rules_dodge_side.has(key):
+		var constants: Dictionary = ideas.get_script().get_script_constant_map()
+		var zone_at: float = float(ideas.idea.start) + float(constants.get("PENDULUM_AT_M", 22.0))
+		var zone_len: float = float(constants.get("PENDULUM_HALF_LEN_M", 3.0))
+		var ahead: float = zone_at - zone_len - road_distance
+		if ahead > RULES_DODGE_LEAD_M or ahead < 0.0:
+			return target
+		var v: float = maxf(absf(opponents[index].motion_speed), 12.0)
+		var t_in: float = elapsed + ahead / v
+		var t_out: float = elapsed + (ahead + 2.0 * zone_len + 4.0) / v
+		var best_lane: float = target
+		var best_clear: float = -1.0
+		var chosen := INF
+		var lanes: Array[float] = []
+		var steps: int = int(ceil(edge * 2.0 / 0.25))
+		for k in range(steps + 1):
+			lanes.append(-edge + 0.25 * float(k))
+		lanes.sort_custom(func(l1: float, l2: float) -> bool: return absf(l1 - target) < absf(l2 - target))
+		for lane_c in lanes:
+			var clear: float = INF
+			for sample in range(7):
+				var tt: float = lerpf(t_in - 0.35, t_out + 0.35, float(sample) / 6.0)
+				var h: Dictionary = ideas.hazard_at(zone_at, tt, lap)
+				if h.is_empty() or not h.has("hazard_lateral"):
+					clear = INF
+					break
+				clear = minf(clear, absf(lane_c - float(h.hazard_lateral)))
+			if clear >= RULES_DODGE_CLEARANCE and chosen == INF:
+				chosen = lane_c
+			if clear > best_clear:
+				best_clear = clear
+				best_lane = lane_c
+		_rules_dodge_side[key] = chosen if chosen != INF else best_lane
+		_rules_dodge_clear[key] = best_clear if chosen == INF else RULES_DODGE_CLEARANCE
+	elif road_distance > float(ideas.idea.start) + 40.0:
+		return target
+	return clampf(float(_rules_dodge_side[key]), -edge, edge)
+
+
+func _rules_hazard_static(ideas, road_distance: float, lap: int, lateral_now: float) -> bool:
+	var later: Dictionary = ideas.hazard_at(road_distance, elapsed + 0.5, lap)
+	return later.has("hazard_lateral") and absf(float(later.hazard_lateral) - lateral_now) < 0.3
+
+
+## Routenwahl an Portal-Abzweigungen (Bot-1-Plan; Spurwerte aus lateral_for_route()).
+func _rules_rival_lane(index: int, road_distance: float, target: float) -> float:
+	if track_id != WORLD.PORTAL_QA_ID or rules_portal_plans.is_empty():
+		return target
+	var lap: int = clampi(int(floor(opponent_distances[index] / track_length)) + 1, 1, rules_portal_plans.size())
+	var skill: float = {"gemuetlich": 0.3, "pro": 0.9}.get(difficulty, 0.6)
+	var plan: Dictionary = RULES_AI.plan(rules_portal_plans[lap - 1], fposmod(road_distance, track_length),
+		target, index + 1, skill, rules_race_seed)
+	var events = _rules_portal_events()
+	if not str(plan.route).is_empty() and events != null and events.has_method("lateral_for_route"):
+		return float(events.lateral_for_route(str(plan.route)))
+	return float(plan.lane)
+
+
 func _start_selected_race(setup: Dictionary) -> void:
 	if str(setup.get("mode", "")) == "parcours":
 		_open_parcours(setup)
@@ -1267,7 +1559,9 @@ func _begin_race() -> void:
 	if race_seed >= 0:
 		rng.seed = race_seed
 		seed(race_seed)
+	_rules_prepare_race()
 	_build_world()
+	_rules_attach_regulator()
 	if is_instance_valid(kart_audio):
 		kart_audio.set_paused(false)
 		kart_audio.play_track("arena" if mode == "arena" else ("holo_city" if track_id == WORLD.PORTAL_QA_ID else track_id))
@@ -2376,7 +2670,10 @@ func _race_physics_step(delta: float) -> void:
 				records.capture(delta, elapsed, player.position, player.rotation, axis, speed)
 				_update_ghost()
 				friend_duel.tick(self, delta)
-			if mode != "training" and distance >= track_length * TOTAL_LAPS and checkpoint_index >= TOTAL_LAPS * 8:
+			if rules_regulator != null:
+				if mode != "training" and rules_regulator.is_finished(0):
+					_finish()
+			elif mode != "training" and distance >= track_length * TOTAL_LAPS and checkpoint_index >= TOTAL_LAPS * 8:
 				_finish()
 		save_timer += delta
 		if save_timer >= 5 or (first_active_snapshot_pending and elapsed >= 1.0):
@@ -3721,6 +4018,9 @@ func _drive_opponents(delta: float) -> void:
 		target_lane += sin(elapsed * float(profile.wobble_hz) + float(i)) * float(profile.wobble)
 		if float(profile.mistake) > 0.0:
 			target_lane += sin(elapsed * float(profile.mistake_hz) + float(i) * 2.3) * float(profile.mistake)
+		if opponents.size() > 5:
+			# Größeres Feld: jede Ideallinie bleibt auf der Fahrbahn.
+			target_lane = RULES_FIELD.home_lane(i, opponents.size(), _road_width_at(float(sampled.distance))) + target_lane - (-2.8 + float(i) * 1.35)
 		# A small measured apex bias improves the line without cutting across
 		# the verge. Every driver keeps an individual risk/clearance preference.
 		if difficulty != "gemuetlich":
@@ -3751,6 +4051,7 @@ func _drive_opponents(delta: float) -> void:
 		if is_instance_valid(windwerk_trials):
 			target_lane = windwerk_trials.rival_lane(opponent_distances[i], absf(rival.motion_speed), elapsed, i, target_lane)
 		target_lane = ROAD_SURFACES.rival_lane(world, float(sampled.distance), i, difficulty, target_lane)
+		target_lane = _rules_rival_lane(i, float(sampled.distance), target_lane)
 		var traffic: PackedVector3Array = _rival_traffic(i, sampled)
 		target_lane = RIVAL_RACECRAFT.choose_lane(
 			float(sampled.lateral), target_lane, traffic, float(profile.overtake) + 10.0, i
@@ -3789,6 +4090,9 @@ func _drive_opponents(delta: float) -> void:
 				look_ahead = 0.0  # Steer laterally out of the blocked lane before moving forward.
 		if track_id == WORLD.TRACKS.DINO.ID:
 			target_lane = WORLD.TRACKS.DINO.rival_lane(sampled.distance, sampled.lateral, target_lane, i, look_ahead)
+		# Gemeldete Gefahren haben das letzte Wort: kein Item-, Überhol- oder
+		# Fehlerversatz führt in eine gesperrte Spur (Bot 3 Rennregeln).
+		target_lane = _rules_rival_hazard_guard(i, float(sampled.distance), target_lane)
 		var aim: Vector3 = world.position_at(float(sampled.distance) + look_ahead, target_lane)
 		var desired_heading: float = atan2(-(aim.x - rival.position.x), -(aim.z - rival.position.z))
 		var angle: float = angle_difference(opponent_headings[i], desired_heading)
@@ -3992,6 +4296,7 @@ func _reset_kart() -> void:
 	spatial_flight = {}
 	if menu_active or not is_instance_valid(player) or finished:
 		return
+	_rules_reset_from = distance
 	var fell_from_edge: bool = (
 		open_edge_fall or (
 			mode != "arena" and world.open_edge_side(previous_road_distance) != 0.0
@@ -4014,6 +4319,11 @@ func _reset_kart() -> void:
 	else:
 		var checkpoint_floor: float = float(checkpoint_index) * track_length / 8.0
 		var checkpoint_ceiling: float = (checkpoint_index + 1) * track_length / 8.0 - 1.0
+		if rules_regulator != null:
+			# Gate-Regler: zwischen letztem passiertem und nächstem Pflicht-Gate.
+			var next_gate: int = int(rules_regulator.racers[0].next)
+			checkpoint_floor = rules_regulator.gate_distance(next_gate - 1) + 0.5 if next_gate > 0 else 0.0
+			checkpoint_ceiling = rules_regulator.gate_distance(mini(next_gate, rules_regulator.total_gates() - 1)) - 1.0
 		var retreat := 6.0
 		if fell_from_edge and track_id == SUMMIT_COURSE.ID and world.open_edge_side(previous_road_distance) != 0:
 			# Return the child to a clear approach on the protected outside lane.
@@ -4033,6 +4343,16 @@ func _reset_kart() -> void:
 	air_time = 0.0
 	reset_count += 1
 	ghost_valid = false
+	if rules_regulator != null and mode != "arena":
+		if distance > _rules_reset_from:
+			# Rücksetzen bringt nie Vorsprung – auch nicht um Zentimeter.
+			distance = _rules_reset_from
+			player.transform = world.reset_transform(distance, lane)
+			if not WORLD.REFERENCES.has(track_id) and track_id != WORLD.TRACKS.DINO.ID:
+				player.position.y += GROUND_CLEARANCE
+			player_heading = _heading(distance)
+			previous_road_distance = fposmod(distance, track_length)
+		rules_regulator.notify_respawn(0, distance, "reset", elapsed)
 	message.text = "Wieder sicher auf der Strecke. Du schaffst das!"
 	if fell_from_edge:
 		# Faire Rettung nach einem Sturz von der offenen Kante: etwas Schwung und kurzer Schutz.
@@ -4097,9 +4417,9 @@ func _update_hud() -> void:
 	elif mode == "training":
 		hud.text = "FREIES TRAINING    %d km/h    ★ %d    PAUSE → BEENDEN" % [display_speed, collected.size()]
 	elif mode == "time_trial":
-		hud.text = "ZEITFAHREN    RUNDE %d / %d    %.2f s    %d km/h" % [mini(TOTAL_LAPS, int(distance / track_length) + 1), TOTAL_LAPS, elapsed, display_speed]
+		hud.text = "ZEITFAHREN    RUNDE %d / %d    %.2f s    %d km/h" % [_rules_hud_lap(), race_laps(), elapsed, display_speed]
 	else:
-		hud.text = "RUNDE %d / %d    PLATZ %d / 6    %d km/h    ★ %d" % [mini(TOTAL_LAPS, int(distance / track_length) + 1), TOTAL_LAPS, place, display_speed, collected.size()]
+		hud.text = "RUNDE %d / %d    PLATZ %d / %d    %d km/h    ★ %d" % [_rules_hud_lap(), race_laps(), place, opponents.size() + 1, display_speed, collected.size()]
 	var enabled: bool = racing and not paused and not finished
 	boost_button.text = "SPEED\n◆ %d" % boosts
 	boost_button.disabled = boosts == 0 or not enabled
@@ -4153,6 +4473,8 @@ func arena_time_limit() -> float:
 
 func _place() -> int:
 	var place: int = 1
+	if rules_regulator != null and mode != "arena":
+		return rules_regulator.standings().find(0) + 1
 	if mode == "arena":
 		for score in opponent_scores:
 			if score > arena_scores:
@@ -4396,6 +4718,9 @@ func _update_arena(delta: float) -> void:
 
 
 func _update_checkpoints() -> void:
+	if rules_regulator != null:
+		_rules_update_gates()
+		return
 	if not loop_state.active and absf(lane) > _road_width_at(distance) * 0.5 + 0.8:
 		return
 	var spacing: float = track_length / 8.0
@@ -5271,6 +5596,8 @@ func _finish(cinematic: bool = true) -> void:
 	var earned: int = 3
 	if mode == "training":
 		earned = 1 if elapsed >= 45 else 0
+	if rules_qa_private:
+		earned = 0
 	if earned > 0:
 		ProgressStore.add_stars(earned)
 	result_payload = {
@@ -5287,7 +5614,7 @@ func _finish(cinematic: bool = true) -> void:
 			result_payload["hits"] = arena_scores
 		else:
 			result_payload["crystals"] = arena_scores
-	if mode == "time_trial":
+	if mode == "time_trial" and not rules_qa_private:
 		best_record = records.finish(elapsed, ghost_valid)
 		friend_duel.on_finish(self)
 	if mode == "cup":
@@ -5312,7 +5639,10 @@ func _finish(cinematic: bool = true) -> void:
 	if _track_pass_owner == track_pass.child_key.sha256_text():
 		result_payload["trackPass"] = track_pass.complete(pass_result, distance, track_length)
 	# Belohnung und Ergebnis-ID gehen sofort an der Linie raus; die Zielfahrt ist nur Bild.
-	var reward_accepted: bool = HostBridge.reward(result_payload)
+	if rules_regulator != null:
+		result_payload["rules"] = rules_regulator.snapshot()
+		result_payload["raceSeed"] = str(rules_race_seed)
+	var reward_accepted: bool = true if rules_qa_private else HostBridge.reward(result_payload)
 	_save_session()
 	_celebrate_opponents()
 	var save_failed: bool = HostBridge.is_embedded() and not reward_accepted
@@ -5944,7 +6274,7 @@ func _save_preferences() -> void:
 
 
 func _save_session() -> void:
-	if track_id == WORLD.PORTAL_QA_ID:
+	if track_id == WORLD.PORTAL_QA_ID or rules_qa_private:
 		return
 	if abandoned or _session_handed_off or menu_active or not is_instance_valid(player):
 		return
@@ -6069,7 +6399,7 @@ func _restore_session() -> bool:
 		target.assign(config.get_value("race", key, target))
 	_restore_item_continuity(config)
 	if int(config.get_value("race", "version", 0)) < 3:
-		checkpoint_index = clampi(int(distance / (track_length / 8.0)), 0, TOTAL_LAPS * 8)
+		checkpoint_index = clampi(int(distance / (track_length / 8.0)), 0, race_laps() * 8)
 		player.transform = world.reset_transform(distance, lane)
 		player_heading = _heading(distance)
 		previous_road_distance = fposmod(distance, track_length)
