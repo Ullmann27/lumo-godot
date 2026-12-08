@@ -439,7 +439,7 @@ func _finale_set() -> void:
 	for i in pairs:
 		var d := 3620.0 + float(i) * 360.0 / float(pairs)
 		for side in [-1.0, 1.0]:
-			var lamp := _original(NEON_LAMP, "Festlicht%02d%s" % [i, "L" if side < 0.0 else "R"], d, side * 9.4)
+			var lamp := _original(NEON_LAMP, "Festlicht%02d%s" % [i, "L" if side < 0.0 else "R"], d, side * 10.2)
 			if lamp != null:
 				_fit(lamp, 6.0, 4.0)
 	# Three original festival gates over the road, each with a LUMO-Kart banner
@@ -451,12 +451,21 @@ func _finale_set() -> void:
 			# 7.8 m authored width -> 18 m: clears the 14 m road and barriers.
 			_fit(gate, 13.5, 18.0)
 			_banner(gate.get_parent(), 22 if k != 1 else 31, 9.0, 12.4)
-		var chain := _original(LIGHT_CHAIN, "Lichterkette%d" % k, d + 50.0, 0.0)
-		if chain != null:
-			# The authored chain runs 14 m along its Z axis: turn it across the road.
-			chain.rotation.y = PI * 0.5
-			chain.scale = Vector3(1.6, 1.6, 1.3)
-			chain.position.y = 2.0
+	# Original light chains as authored: 14 m garlands along both edges of the
+	# finishing straight (only the LOD0 mesh is shown).
+	var chain_step := 28.0 if low_profile else 14.0
+	var chains := int(350.0 / chain_step)
+	for i in chains:
+		var d := 3630.0 + chain_step * float(i)
+		for side in [-1.0, 1.0]:
+			var chain := _original(LIGHT_CHAIN, "Lichterkette%02d%s" % [i, "L" if side < 0.0 else "R"], d, side * 8.3)
+			if chain == null:
+				continue
+			for child in chain.get_children():
+				if child is MeshInstance3D and not str(child.name).ends_with("lod0"):
+					(child as MeshInstance3D).visible = false
+			# Authored along +Z; the road runs along -Z of the placement basis.
+			chain.position = Vector3(0, 0, -7.0)
 	_fireworks()
 	for row in FINALE_SET:
 		var scene := load(str(row[0])) as PackedScene
