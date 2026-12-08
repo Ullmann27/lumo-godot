@@ -1095,6 +1095,25 @@ func _intro_wanted() -> bool:
 	return not OS.get_cmdline_args().has("--script")
 
 
+## Explicit internal City drive; never exposed through HostBridge, catalogue,
+## purchases, ranked results or the ordinary Android production menu.
+func start_portal_city_qa() -> bool:
+	if not OS.is_debug_build() or not menu_active:
+		return false
+	mode = "training"
+	track_id = WORLD.PORTAL_QA_ID
+	selected_driver = "fox"
+	selected_kart = "comet"
+	setup_snapshot = {"mode": mode, "track": track_id, "driver": selected_driver, "kart": selected_kart}
+	_portal_city_claimed.clear()
+	lightweight = true
+	_begin_race()
+	return is_instance_valid(world) and world.track_id == WORLD.PORTAL_QA_ID
+
+
+var _portal_city_claimed: Dictionary = {}
+
+
 func _start_selected_race(setup: Dictionary) -> void:
 	if str(setup.get("mode", "")) == "parcours":
 		_open_parcours(setup)
@@ -1233,7 +1252,7 @@ func _begin_race() -> void:
 	_build_world()
 	if is_instance_valid(kart_audio):
 		kart_audio.set_paused(false)
-		kart_audio.play_track("arena" if mode == "arena" else track_id)
+		kart_audio.play_track("arena" if mode == "arena" else ("holo_city" if track_id == WORLD.PORTAL_QA_ID else track_id))
 	message.text = (
 		"Stick links lenkt · rechts GAS halten, BREMSE, DRIFT, SPEED, TAKTIK"
 		if OS.has_feature("android") or OS.has_feature("ios")
@@ -2287,7 +2306,14 @@ func _race_physics_step(delta: float) -> void:
 		if Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN):
 			braking = 1.0
 		brake_visual_amount = braking
-		_drive_player(delta, axis, braking)
+		if track_id == WORLD.PORTAL_QA_ID:
+			var before_distance: float = distance
+			var before_lane: float = lane
+			var before_reset: int = reset_count
+			_drive_player(delta, axis, braking)
+			_update_portal_city_boost(before_distance, before_lane, before_reset)
+		else:
+			_drive_player(delta, axis, braking)
 		boost_time = maxf(0, boost_time - delta)
 		hit_timer = maxf(0, hit_timer - delta)
 		shield_time = maxf(0, shield_time - delta)
@@ -3087,6 +3113,20 @@ func _reset_action_course() -> void:
 	action_edge_falls = 0
 	action_in_dive = false
 	_update_dive_tint()
+
+
+func _update_portal_city_boost(before: float, before_lane: float, before_reset: int) -> void:
+	if airborne or not is_instance_valid(world):
+		return
+	var hits: PackedInt32Array = WORLD.PORTAL_CITY.turbo_crossings(
+		before, distance, before_lane, lane, track_length, _portal_city_claimed,
+		before_reset != reset_count
+	)
+	if not hits.is_empty():
+		action_pads_triggered += hits.size()
+		boost_time = maxf(boost_time, _boost_for(ACTION.PAD_BOOST_SECONDS))
+		message.text = "City-Turbo!"
+		_sound_effect("boost")
 
 
 ## Turbo-Felder, Slalom-Tore und Tauchstrecke des Action-Parcours (Schanze: _move_vertically).
@@ -5815,6 +5855,8 @@ static func known_level(id: String) -> String:
 
 
 func _save_preferences() -> void:
+	if track_id == WORLD.PORTAL_QA_ID:
+		return
 	var config := ConfigFile.new()
 	# Vorhandene Datei behalten: darin stehen die Stufen der anderen Kinder.
 	config.load(PREFERENCES)
@@ -5835,6 +5877,8 @@ func _save_preferences() -> void:
 
 
 func _save_session() -> void:
+	if track_id == WORLD.PORTAL_QA_ID:
+		return
 	if abandoned or _session_handed_off or menu_active or not is_instance_valid(player):
 		return
 	var config := ConfigFile.new()

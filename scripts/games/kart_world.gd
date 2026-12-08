@@ -105,6 +105,11 @@ var _road_kd_root: int = -1
 var _road_kd_count: int = 0
 var _rng := RandomNumberGenerator.new()
 
+const PORTAL_QA_ID := "portal_expedition_qa"
+const PORTAL_ROAD = preload("res://scripts/games/kart_portal/portal_road.gd")
+const PORTAL_CITY = preload("res://scripts/games/kart_portal/portal_city.gd")
+
+
 func build(
 	lightweight: bool, selected_track: String = "sonnenhafen", geometry_only: bool = false,
 	spread_frames: bool = false
@@ -138,7 +143,11 @@ func build(
 	decoration_count = 0
 	low_detail = lightweight
 	_only_geometry = geometry_only
-	definition = TRACKS.definition(selected_track)
+	definition = TRACKS.definition("holo_city" if selected_track == PORTAL_QA_ID else selected_track)
+	if selected_track == PORTAL_QA_ID:
+		definition["id"] = PORTAL_QA_ID
+		definition["name"] = "LUMO City · Portal-Streckentest"
+		definition["road_width_m"] = PORTAL_ROAD.HALF_WIDTH * 2.0
 	track_id = definition.id
 	track_name = definition.name
 	road_width = float(definition.get("road_width_m", WIDTH))
@@ -150,6 +159,15 @@ func build(
 	_make_curve()
 	jump={}
 	loop_layout={}
+	if track_id == PORTAL_QA_ID:
+		action = {"pads": [], "gates": [], "kickers": [], "dives": [], "edges": []}
+		var road_root := PORTAL_ROAD.build(curve)
+		add_child(road_root)
+		road = road_root.get_node("PortalRoad00").get_child(0) as MeshInstance3D
+		if not geometry_only:
+			_lighting()
+			add_child(PORTAL_CITY.build(curve, lightweight))
+		return
 	if track_id == TRACKS.DINO.ID:
 		THRILLS.plan(self)
 		action = ACTION.plan(self)
@@ -296,7 +314,9 @@ func build(
 		DETAIL_LAYER.schedule(self)
 
 func _make_curve() -> void:
-	if track_id == TRACKS.DINO.ID:
+	if track_id == PORTAL_QA_ID:
+		curve = PORTAL_ROAD.make_curve()
+	elif track_id == TRACKS.DINO.ID:
 		curve = TRACKS.DINO.make_curve()
 	elif REFERENCES.has(track_id):
 		curve = REFERENCES.make_curve(track_id)
@@ -312,7 +332,7 @@ func _make_curve() -> void:
 		_make_legacy_curve()
 	length = curve.get_baked_length()
 	PASSAGES.plan(self)
-	adventure_tunnel = {} if track_id in [JUNGLE.ID, GARDEN.ID, TRACKS.WINDWERK.ID, TRACKS.DINO.ID] or SIGNATURE.has(track_id) or REFERENCES.has(track_id) else ADVENTURE_TUNNELS.layout(self)
+	adventure_tunnel = {} if track_id in [JUNGLE.ID, GARDEN.ID, TRACKS.WINDWERK.ID, TRACKS.DINO.ID, PORTAL_QA_ID] or SIGNATURE.has(track_id) or REFERENCES.has(track_id) else ADVENTURE_TUNNELS.layout(self)
 	set_meta("adventure_tunnel_plan", adventure_tunnel.duplicate())
 	_road_samples.clear()
 	_road_distances.clear()
@@ -359,6 +379,8 @@ func _make_legacy_curve() -> void:
 		curve.add_point(points[index], -tangent, tangent)
 
 func road_width_at(distance: float) -> float:
+	if track_id == PORTAL_QA_ID:
+		return PORTAL_ROAD.HALF_WIDTH * 2.0
 	if track_id == TRACKS.DINO.ID:
 		return 2.0 * TRACKS.DINO.half_width(fposmod(distance, length))
 	if REFERENCES.has(track_id):
@@ -375,7 +397,7 @@ func road_width_at(distance: float) -> float:
 	return JUNGLE.width_at(distance) if track_id == JUNGLE.ID else WIDTH
 
 func wall_lateral_at(distance: float) -> float:
-	if REFERENCES.has(track_id) or track_id == TRACKS.DINO.ID:
+	if REFERENCES.has(track_id) or track_id in [TRACKS.DINO.ID, PORTAL_QA_ID]:
 		return road_width_at(distance) * 0.5 - 0.9
 	var base_wall: float = WALL_LATERAL
 	if track_id == TRACKS.WINDWERK.ID:
