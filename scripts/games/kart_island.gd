@@ -2187,6 +2187,10 @@ func _advance_jungle_world(delta: float) -> void:
 func _advance_signature_world(delta: float) -> void:
 	if not is_instance_valid(world):
 		return
+	if track_id == WORLD.PORTAL_QA_ID:
+		var ocean = world.get_node_or_null("LumoCity/Ozeanwelt")
+		if ocean != null and distance >= 1150.0 and distance < 1850.0:
+			ocean.advance(delta, racing and not paused and not reduced_motion)
 	var scenery = world.get_node_or_null("SignatureEnvironment")
 	if scenery != null:
 		scenery.advance_race(self, delta)

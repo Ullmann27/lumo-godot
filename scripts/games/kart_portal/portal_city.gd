@@ -14,6 +14,8 @@ const TURBO_DEPTH := 5.2
 const MAX_SWEEP_M := 85.0
 const PORTAL_CLEAR_WIDTH_M := 11.8
 const COLORS := [Color("24dfff"), Color("a371ff"), Color("ffc954")]
+const OCEAN = preload("res://scripts/games/kart_portal/portal_ocean.gd")
+const OCEAN_ASSETS := "res://assets/kart/signature/kristallflut/"
 const JUNGLE_EXIT := "res://assets/kart/production/tracks/jungle_temple/portal_exit.glb"
 const JUNGLE_EXIT_LOD := "res://assets/kart/production/tracks/jungle_temple/portal_exit_lod1.glb"
 const JUNGLE_TEMPLE := "res://assets/kart/scenery/landmarks/jungle_temple.glb"
@@ -77,7 +79,32 @@ static func build(curve: Curve3D, low_profile: bool) -> Node3D:
 		marker.transform = at
 		stage.add_child(marker)
 	_add_jungle(stage, curve, low_profile)
+	_add_ocean(stage, curve, low_profile)
 	return stage
+
+
+static func _add_ocean(stage: Node3D, curve: Curve3D, low_profile: bool) -> void:
+	var ocean := OCEAN.new()
+	ocean.build(func(d: float, lane: float) -> Transform3D: return _placement(curve, d, lane), low_profile)
+	stage.add_child(ocean)
+	var portal := _attach_model(ocean, curve, "Tauchportal", OCEAN_ASSETS + "tunnel_ring.glb", 1200.0)
+	if portal != null:
+		var bounds := _visual_bounds(portal, Transform3D.IDENTITY)
+		# The authoring manifest for the ring does not define an internal width.
+		# Keep it above the road, clear of the actual driving corridor.
+		if bounds.has_volume():
+			portal.position.y = 5.2 - bounds.position.y
+	for row in [
+		["Korallenbogen", "coral.glb", 1288.0, -13.0, 6.0, 8.0],
+		["Korallengarten", "coral.glb", 1346.0, 14.0, 7.0, 9.0],
+		["Meeresruine", "ruin_arch.glb", 1432.0, -16.0, 9.0, 13.0],
+		["Wrack", "ship.glb", 1594.0, 26.0, 13.0, 28.0],
+		["Wrackriff", "coral.glb", 1624.0, -13.0, 7.0, 8.0],
+		["LetzteSaeule", "ruin_column.glb", 1710.0, -16.0, 10.0, 13.0],
+	]:
+		var model := _attach_model(ocean, curve, row[0], OCEAN_ASSETS + str(row[1]), row[2], row[3])
+		if model != null:
+			_fit_roadside(model, row[4], row[5], absf(float(row[3])))
 
 
 static func _add_jungle(stage: Node3D, curve: Curve3D, low_profile: bool) -> void:
