@@ -2205,6 +2205,9 @@ func _advance_signature_world(delta: float) -> void:
 		var portal_events = _portal_events_node()
 		if portal_events != null:
 			portal_events.advance(delta, animate)
+		var portal_worlds = world.get_node_or_null("LumoCity/PortalWelten")
+		if portal_worlds != null:
+			portal_worlds.update(lap_metres)
 	var scenery = world.get_node_or_null("SignatureEnvironment")
 	if scenery != null:
 		scenery.advance_race(self, delta)
