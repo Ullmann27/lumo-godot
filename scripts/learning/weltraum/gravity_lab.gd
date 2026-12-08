@@ -3,6 +3,7 @@ extends Control
 signal back_requested
 
 const MODEL := preload("res://scripts/learning/weltraum/gravity_model.gd")
+const BLACK_HOLE_VIEW := preload("res://scripts/learning/weltraum/black_hole_view.gd")
 const UI := preload("res://scripts/learning/weltraum/mission_theme.gd")
 const INFO := {
 	"bounded": "Die Sonde kreist. Seitliche Bewegung und die Anziehung nach innen halten sie auf ihrer Bahn.",
@@ -20,6 +21,7 @@ var cursor := 0
 var reduce_motion := false
 var caption: Label
 var comparison: Label
+var black_hole_view: VBoxContainer
 var graph: Control
 var start_buttons: Dictionary = {}
 var back_button: Button
@@ -71,6 +73,11 @@ func _ready() -> void:
 	layout.add_child(UI.label("LUMO FORSCHERLABOR  /  MISSION 02", 13, UI.CYAN))
 	layout.add_child(UI.label("Schwarzes Loch", 32))
 	layout.add_child(UI.label("Wie verändert sich die Flugbahn einer Sonde, wenn sie näher vorbeifliegt?", 16, UI.MUTED))
+
+	black_hole_view = BLACK_HOLE_VIEW.new()
+	black_hole_view.name = "LichtlinsenAnsicht"
+	black_hole_view.set_reduced_motion(reduce_motion)
+	layout.add_child(black_hole_view)
 
 	var stage := PanelContainer.new()
 	stage.add_theme_stylebox_override("panel", UI.surface(Color("#0c1731"), Color("#304768"), 18, 8))
@@ -202,6 +209,8 @@ func _answer_finale(correct: bool) -> void:
 
 func _set_reduced_motion(value: bool) -> void:
 	reduce_motion = value
+	if is_instance_valid(black_hole_view):
+		black_hole_view.set_reduced_motion(value)
 	if value and not trail.is_empty():
 		cursor = trail.size() - 1
 		_finish()
@@ -221,19 +230,7 @@ func _draw_graph() -> void:
 	var scale_factor := minf(graph.size.x / 16.0, graph.size.y / 8.0)
 	if scale_factor <= 0.0:
 		return
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 61207
-	for i in range(90):
-		var point := Vector2(rng.randf_range(0, graph.size.x), rng.randf_range(0, graph.size.y))
-		graph.draw_circle(point, 1.5 if i % 12 == 0 else 0.8, Color(0.65, 0.76, 0.97, rng.randf_range(0.22, 0.65)), true, -1.0, true)
 	var horizon := scale_factor * MODEL.HORIZON
-	for ring in range(17, 0, -1):
-		var size := horizon * (1.3 + float(ring) * 0.16)
-		var arc := PackedVector2Array()
-		for i in range(73):
-			var angle := TAU * float(i) / 72.0
-			arc.append(center + Vector2(cos(angle) * size, sin(angle) * size * 0.31).rotated(-0.3))
-		graph.draw_polyline(arc, Color(1.0, 0.43 + float(17 - ring) * 0.021, 0.17, 0.09 + float(17 - ring) * 0.023), 2.4, true)
 	graph.draw_circle(center, horizon, Color("#03040c"), true, -1.0, true)
 	graph.draw_arc(center, horizon, 0.0, TAU, 64, UI.GOLD, 1.8, true)
 	for key: String in tested:
