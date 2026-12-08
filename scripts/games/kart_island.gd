@@ -310,6 +310,7 @@ var rules_qa_private: bool = false
 var _rules_reset_from: float = 0.0
 ## Je Rivale und Runde gewählte Ausweichseite vor wandernden Gefahren (keine Zickzack-Wechsel).
 var _rules_dodge_side: Dictionary = {}
+var _rules_dodge_clear: Dictionary = {}
 var player: LumoRaceKart
 var camera: Camera3D
 var speed_fx: Node3D
@@ -1195,6 +1196,7 @@ func qa_force_respawn() -> Dictionary:
 func _rules_prepare_race() -> void:
 	rules_regulator = null
 	_rules_dodge_side.clear()
+	_rules_dodge_clear.clear()
 	rules_portal_plans.clear()
 	if race_seed >= 0:
 		rules_race_seed = race_seed
@@ -1335,22 +1337,54 @@ func _rules_rival_hazard_guard(index: int, road_distance: float, target: float) 
 	return target
 
 
-## Wandernde Gefahr: Position zum Ankunftszeitpunkt vorhersagen und EINE Seite
-## wählen (je Rivale/Runde fest), statt dem Pendel hinterherzulenken.
+## Wandernde Gefahr (Pendel): Phasenabfrage über hazard_at() für den
+## Ankunftszeitpunkt. Der Rivale wählt VOR der Gefahr einmal eine Spur, die über
+## sein ganzes Durchfahrtsfenster frei bleibt (nächste zur Wunschspur), und hält
+## sie – kein Hinterherlenken. Findet sich keine freie Spur, wählt er die mit dem
+## größten Abstand und nimmt Tempo heraus (siehe _rules_hazard_speed_cap).
+const RULES_DODGE_LEAD_M := 95.0
+const RULES_DODGE_CLEARANCE := 3.1
+
+
 func _rules_dodge_moving(index: int, ideas, road_distance: float, lap: int, target: float, edge: float) -> float:
 	var key := "%d|%d" % [index, lap]
 	if not _rules_dodge_side.has(key):
-		var v: float = maxf(absf(opponents[index].motion_speed), 6.0)
-		var predicted: float = INF
-		for k in [0.6, 1.2, 1.8]:
-			var h: Dictionary = ideas.hazard_at(road_distance + v * k, elapsed + k, lap)
-			if not h.is_empty() and h.has("hazard_lateral"):
-				predicted = float(h.hazard_lateral)
-				break
-		if predicted == INF:
+		var constants: Dictionary = ideas.get_script().get_script_constant_map()
+		var zone_at: float = float(ideas.idea.start) + float(constants.get("PENDULUM_AT_M", 22.0))
+		var zone_len: float = float(constants.get("PENDULUM_HALF_LEN_M", 3.0))
+		var ahead: float = zone_at - zone_len - road_distance
+		if ahead > RULES_DODGE_LEAD_M or ahead < 0.0:
 			return target
-		_rules_dodge_side[key] = -1.0 if predicted > 0.0 else 1.0
-	return clampf(float(_rules_dodge_side[key]) * edge * 0.8, -edge, edge)
+		var v: float = maxf(absf(opponents[index].motion_speed), 12.0)
+		var t_in: float = elapsed + ahead / v
+		var t_out: float = elapsed + (ahead + 2.0 * zone_len + 4.0) / v
+		var best_lane: float = target
+		var best_clear: float = -1.0
+		var chosen := INF
+		var lanes: Array[float] = []
+		var steps: int = int(ceil(edge * 2.0 / 0.25))
+		for k in range(steps + 1):
+			lanes.append(-edge + 0.25 * float(k))
+		lanes.sort_custom(func(l1: float, l2: float) -> bool: return absf(l1 - target) < absf(l2 - target))
+		for lane_c in lanes:
+			var clear: float = INF
+			for sample in range(7):
+				var tt: float = lerpf(t_in - 0.35, t_out + 0.35, float(sample) / 6.0)
+				var h: Dictionary = ideas.hazard_at(zone_at, tt, lap)
+				if h.is_empty() or not h.has("hazard_lateral"):
+					clear = INF
+					break
+				clear = minf(clear, absf(lane_c - float(h.hazard_lateral)))
+			if clear >= RULES_DODGE_CLEARANCE and chosen == INF:
+				chosen = lane_c
+			if clear > best_clear:
+				best_clear = clear
+				best_lane = lane_c
+		_rules_dodge_side[key] = chosen if chosen != INF else best_lane
+		_rules_dodge_clear[key] = best_clear if chosen == INF else RULES_DODGE_CLEARANCE
+	elif road_distance > float(ideas.idea.start) + 40.0:
+		return target
+	return clampf(float(_rules_dodge_side[key]), -edge, edge)
 
 
 func _rules_hazard_static(ideas, road_distance: float, lap: int, lateral_now: float) -> bool:
