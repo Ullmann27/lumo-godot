@@ -4,7 +4,8 @@ extends SceneTree
 ## writes by the test). Counts every station trigger per lap.
 ## Lap 1: always the safe middle lane. Lap 2: speed routes at forks.
 ## Lap 3: expert routes and one deliberate drive into a blocked lane.
-const SEED := 20261208
+const DEFAULT_SEED := 20261208
+var SEED := DEFAULT_SEED
 var issues: PackedStringArray = []
 var checks := 0
 
@@ -37,6 +38,8 @@ func _target(events, lap: int, local: float, deliberate: String) -> float:
 	return 0.0
 
 func _run() -> void:
+	if OS.get_environment("PORTAL_SEED").is_valid_int():
+		SEED = int(OS.get_environment("PORTAL_SEED"))
 	var scene := load("res://scenes/games/kart_island.tscn") as PackedScene
 	var game = scene.instantiate()
 	root.add_child(game)
