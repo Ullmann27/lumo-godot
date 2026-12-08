@@ -1,0 +1,10 @@
+# LUMOS Portal-Expedition: erste technische Etappe
+Basis: dbb62f31734708b0192686485d141a925ee0e8af. Isolierter Entwicklungszweig, keine Menüfreigabe.
+## Nachgewiesen
+- Geschlossener 3D-Rundkurs: 4000,007 m, 52,6 m Höhenunterschied. Vierzig separat erzeugte Abschnitte mit je einem sichtbaren Mesh und einer echten Godot-Kollisionsfläche. 1605 Headless-Prüfungen, darunter 1200 Physikstrahlen über drei Spuren und Kursnaht.
+- Deterministischer Ereignisplan: 40 Stationen plus Ziel über sieben Welten, drei Rundenvorgaben; 269 Headless-Prüfungen. In einer isolierten Mutation blockierte ein Ereignis die sichere Mittelspur; der Test erkannte 18 Abweichungen. Das belegt nur den Datenvertrag, nicht physische Sicherheit der späteren Hindernisse.
+## Nächste Integration
+- Stadt als erster vollständiger Abschnitt: vorhandener mobiler LUMO-Startbogen, Holo-City-Landmark, getrennte LOD-/Kollisionsmodule für das kurze Portal und vorhandene Musik. Danach konkrete Welt-Module für Dino, Ozean, Himmel, Kristall, Orbit und Arena; statische Dino-Deko ist kein animierter T-Rex. Krake, animierter Pottwal und Stadionpublikum nicht als vorhandene Spielassets bestätigt.
+- Die Rundenanzahl muss pro Strecke gemeinsam in Rennende, Checkpoints, HUD, Wiederaufnahme, Ergebnis und Rekordrevision gelten. Nicht alle bestehenden Rennen von zwei auf drei Runden umstellen. Alternative Routen benötigen echte Physik und KI-Fahrlinien, nicht nur Katalogdaten.
+- Für bestehende Strecken erst den aktuellen Katalog auditieren, dann pro Strecke eine andere themengerechte Mechanik mit bestehender Kurs-Show und eigenem Prüfbeleg: etwa Sonnenhafen mit angekündigtem Schleusenschwall und sicherer Kaiseite, Himmelsinseln mit einer sichtbaren Windlinie anstelle von Bodengeysiren, Dino-Schlucht mit Herdenwechsel separat von Vulkanexpress. Kein identisches Portaltor auf allen Strecken.
+- Menü erst öffnen, wenn die komplette Strecke spielbar ist. 30 tatsächliche Rennläufe, alle Ereignisse visuell, adaptive Leistung auf Fold7 und Tab A11 Plus, Soundübergänge und erweiterte Teilnehmerzahl bleiben offen. Die vierzig Meshes sind noch nicht dynamisch gestreamt. Kein Final-APK-Bau.
