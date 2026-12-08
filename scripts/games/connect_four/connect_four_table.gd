@@ -123,7 +123,11 @@ func _process(delta: float) -> void:
 func _poll_state() -> void:
 	if _closed or not is_instance_valid(_host):
 		return
-	var raw: Variant = JSON.parse_string(str(_host.call("getConnectFourState")))
+	# The host can still be opening its session; no snapshot is not a JSON error.
+	var snapshot: String = str(_host.call("getConnectFourState"))
+	if snapshot.strip_edges().is_empty():
+		return
+	var raw: Variant = JSON.parse_string(snapshot)
 	if raw is Dictionary:
 		apply_state(raw)
 
