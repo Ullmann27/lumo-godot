@@ -66,6 +66,7 @@ func _run() -> void:
 	var idea_hits := {}
 	var gates_before_cheat := 0
 	var gate_while_offroad := false
+	var forced := {}
 	var resets_before := 0
 	var max_ticks := int(max_seconds / STEP)
 	var t0 := Time.get_ticks_msec()
@@ -116,6 +117,10 @@ func _run() -> void:
 			# Direkter Fortschrittssprung (wie ein Abkürzungs-Exploit): 150 m vor.
 			game.distance += 150.0
 			game.player.transform = game.world.reset_transform(game.distance, game.lane)
+		elif not cheated and cheat == "respawn" and game.distance > game.track_length * 1.5:
+			cheated = true
+			resets_before = int(reg.racers[0].respawns)
+			forced = game.qa_force_respawn()
 		elif not cheated and cheat == "offroad" and game.distance > game.track_length * 1.3:
 			var ahead: float = reg.gate_distance(int(reg.racers[0].next)) - game.distance
 			if ahead > 0.5 and ahead < 9.0:
@@ -159,6 +164,10 @@ func _run() -> void:
 	_req(game._place() >= 1 and game._place() <= game.opponents.size() + 1, "place in field")
 	if cheat == "teleport":
 		_req(int(p.rejected_jumps) >= 1 and int(p.respawns) > resets_before, "teleport rejected and set back")
+	if cheat == "respawn":
+		_req(not forced.is_empty(), "qa_force_respawn returned data")
+		_req(not forced.is_empty() and float(forced.to_m) <= float(forced.from_m) and float(forced.to_m) > reg.gate_distance(int(forced.gate) - 1), "forced respawn goes back, but not behind the last passed gate")
+		_req(int(p.respawns) == resets_before + 1, "forced respawn counted once")
 	if cheat == "offroad":
 		_req(cheated, "offroad attempt happened")
 		_req(not gate_while_offroad, "no gate counted while beside the road")
@@ -170,7 +179,7 @@ func _run() -> void:
 		"player": p, "finish_order": snap.finish_order, "rival_max_step_m": rival_max_step,
 		"rival_max_offroad_m": snappedf(max_rival_lateral, 0.01), "worst_offroad": worst_offroad, "rival_offroad_ticks_over_2m": offroad_ticks, "portal_hazard_passes": hazard_seen.size(), "rival_max_lateral_mps": snappedf(max_lateral_rate, 0.01), "idea_rival_passes": idea_zone.size(), "idea_rival_lane_overlap": idea_hits.size(),
 		"idea_stats": game.world.get_node("TrackIdeas").stats if game.world.get_node_or_null("TrackIdeas") != null else {}, "portal_hazard_in_blocked_lane": hazard_seen.values().count(true), "standings": reg.standings(),
-		"log_hash": JSON.stringify(reg.events_log).sha256_text().substr(0, 16), "mode": race_mode,
+		"log_hash": JSON.stringify(reg.events_log).sha256_text().substr(0, 16), "mode": race_mode, "forced_respawn": forced,
 		"plan_hash": JSON.stringify(game.rules_portal_plans).sha256_text().substr(0, 16), "race_seed_descriptor": game.RULES_SEED.descriptor(game.rules_race_seed, race_mode),
 	}
 	_end(game, summary)

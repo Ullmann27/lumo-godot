@@ -1174,6 +1174,20 @@ func start_rules_qa_race(track: String, profile: String, seed_value: int, race_m
 	return is_instance_valid(world) and world.track_id == track_id and (rules_regulator != null or rules_profile == "classic")
 
 
+## QA-Rücksetzer über den echten Pfad (_reset_kart), nur Debug-Build.
+## Rückgabe {from_m, to_m, lane, gate} oder {} wenn kein Rennen läuft.
+func qa_force_respawn() -> Dictionary:
+	if not OS.is_debug_build() or menu_active or finished or mode == "arena" or not is_instance_valid(player):
+		return {}
+	var from_m: float = distance
+	_reset_kart()
+	var result := {"from_m": from_m, "to_m": distance, "lane": lane}
+	if rules_regulator != null:
+		result["gate"] = int(rules_regulator.racers[0].next)
+		result["respawns"] = int(rules_regulator.racers[0].respawns)
+	return result
+
+
 ## Vor dem Weltaufbau: Seed festlegen und Startaufstellung für das Feld.
 func _rules_prepare_race() -> void:
 	rules_regulator = null
