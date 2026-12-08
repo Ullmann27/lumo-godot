@@ -15,6 +15,8 @@ const MAX_SWEEP_M := 85.0
 const PORTAL_CLEAR_WIDTH_M := 11.8
 const COLORS := [Color("24dfff"), Color("a371ff"), Color("ffc954")]
 const OCEAN = preload("res://scripts/games/kart_portal/portal_ocean.gd")
+const EVENTS = preload("res://scripts/games/kart_portal/portal_events.gd")
+const WORLDS = preload("res://scripts/games/kart_portal/portal_worlds.gd")
 const OCEAN_ASSETS := "res://assets/kart/signature/kristallflut/"
 const JUNGLE_EXIT := "res://assets/kart/production/tracks/jungle_temple/portal_exit.glb"
 const JUNGLE_EXIT_LOD := "res://assets/kart/production/tracks/jungle_temple/portal_exit_lod1.glb"
@@ -80,6 +82,12 @@ static func build(curve: Curve3D, low_profile: bool) -> Node3D:
 		stage.add_child(marker)
 	_add_jungle(stage, curve, low_profile)
 	_add_ocean(stage, curve, low_profile)
+	var events := EVENTS.new()
+	events.build(curve, low_profile)
+	stage.add_child(events)
+	var worlds := WORLDS.new()
+	worlds.build(curve, low_profile)
+	stage.add_child(worlds)
 	return stage
 
 
@@ -87,6 +95,8 @@ static func _add_ocean(stage: Node3D, curve: Curve3D, low_profile: bool) -> void
 	var ocean := OCEAN.new()
 	ocean.build(func(d: float, lane: float) -> Transform3D: return _placement(curve, d, lane), low_profile)
 	stage.add_child(ocean)
+	ocean.set_meta("road_metres", 1500.0)
+	ocean.set_meta("cull_radius", 950.0)
 	var portal := _attach_model(ocean, curve, "Tauchportal", OCEAN_ASSETS + "tunnel_ring.glb", 1200.0)
 	if portal != null:
 		var bounds := _visual_bounds(portal, Transform3D.IDENTITY)
@@ -111,6 +121,8 @@ static func _add_jungle(stage: Node3D, curve: Curve3D, low_profile: bool) -> voi
 	var jungle := Node3D.new()
 	jungle.name = "Dschungelwelt"
 	stage.add_child(jungle)
+	jungle.set_meta("road_metres", 900.0)
+	jungle.set_meta("cull_radius", 950.0)
 	# Soil extends past the widest roadside asset; decorative only, while
 	# the 4 km road remains the sole authoritative contact surface.
 	stage.add_child(_jungle_bank(curve, -1.0))
@@ -133,6 +145,8 @@ static func _add_jungle(stage: Node3D, curve: Curve3D, low_profile: bool) -> voi
 static func _jungle_bank(curve: Curve3D, side: float) -> MeshInstance3D:
 	var piece := MeshInstance3D.new()
 	piece.name = "DschungelBodenLinks" if side < 0.0 else "DschungelBodenRechts"
+	piece.set_meta("road_metres", 900.0)
+	piece.set_meta("cull_radius", 950.0)
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for row in range(61):

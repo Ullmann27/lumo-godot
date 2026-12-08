@@ -1097,7 +1097,7 @@ func _intro_wanted() -> bool:
 
 ## Explicit internal City drive; never exposed through HostBridge, catalogue,
 ## purchases, ranked results or the ordinary Android production menu.
-func start_portal_city_qa() -> bool:
+func start_portal_city_qa(seed_value: int = -1) -> bool:
 	if not OS.is_debug_build() or not menu_active:
 		return false
 	mode = "training"
@@ -1106,12 +1106,21 @@ func start_portal_city_qa() -> bool:
 	selected_kart = "comet"
 	setup_snapshot = {"mode": mode, "track": track_id, "driver": selected_driver, "kart": selected_kart}
 	_portal_city_claimed.clear()
+	portal_event_log.clear()
 	lightweight = true
 	_begin_race()
+	var events = _portal_events_node()
+	if events != null:
+		# Seed binding: a given race seed reproduces the same 3-lap schedule;
+		# without one the fixed time-trial run (seed 0) is used.
+		var seed_for_run: int = seed_value if seed_value >= 0 else (race_seed if race_seed >= 0 else 0)
+		events.configure(WORLD.PORTAL_CITY.EVENTS.PLAN.schedule_descriptor(seed_for_run, seed_for_run == 0))
 	return is_instance_valid(world) and world.track_id == WORLD.PORTAL_QA_ID
 
 
 var _portal_city_claimed: Dictionary = {}
+## Every Portal station result of this run, in crossing order (QA evidence).
+var portal_event_log: Array = []
 
 
 func _start_selected_race(setup: Dictionary) -> void:
@@ -2188,9 +2197,17 @@ func _advance_signature_world(delta: float) -> void:
 	if not is_instance_valid(world):
 		return
 	if track_id == WORLD.PORTAL_QA_ID:
+		var lap_metres: float = fposmod(distance, maxf(track_length, 1.0))
+		var animate: bool = racing and not paused and not reduced_motion
 		var ocean = world.get_node_or_null("LumoCity/Ozeanwelt")
-		if ocean != null and distance >= 1150.0 and distance < 1850.0:
-			ocean.advance(delta, racing and not paused and not reduced_motion)
+		if ocean != null and lap_metres >= 1150.0 and lap_metres < 1850.0:
+			ocean.advance(delta, animate)
+		var portal_events = _portal_events_node()
+		if portal_events != null:
+			portal_events.advance(delta, animate)
+		var portal_worlds = world.get_node_or_null("LumoCity/PortalWelten")
+		if portal_worlds != null:
+			portal_worlds.update(lap_metres)
 	var scenery = world.get_node_or_null("SignatureEnvironment")
 	if scenery != null:
 		scenery.advance_race(self, delta)
@@ -2315,7 +2332,7 @@ func _race_physics_step(delta: float) -> void:
 			var before_lane: float = lane
 			var before_reset: int = reset_count
 			_drive_player(delta, axis, braking)
-			_update_portal_city_boost(before_distance, before_lane, before_reset)
+			_update_portal_city_boost(before_distance, before_lane, before_reset, delta)
 		else:
 			_drive_player(delta, axis, braking)
 		boost_time = maxf(0, boost_time - delta)
@@ -3119,8 +3136,11 @@ func _reset_action_course() -> void:
 	_update_dive_tint()
 
 
-func _update_portal_city_boost(before: float, before_lane: float, before_reset: int) -> void:
-	if airborne or not is_instance_valid(world):
+func _update_portal_city_boost(before: float, before_lane: float, before_reset: int, delta: float = 0.0) -> void:
+	if not is_instance_valid(world):
+		return
+	_update_portal_events(before, before_lane, before_reset, delta)
+	if airborne:
 		return
 	var hits: PackedInt32Array = WORLD.PORTAL_CITY.turbo_crossings(
 		before, distance, before_lane, lane, track_length, _portal_city_claimed,
@@ -3131,6 +3151,37 @@ func _update_portal_city_boost(before: float, before_lane: float, before_reset: 
 		boost_time = maxf(boost_time, _boost_for(ACTION.PAD_BOOST_SECONDS))
 		message.text = "City-Turbo!"
 		_sound_effect("boost")
+
+
+func _portal_events_node():
+	if not is_instance_valid(world):
+		return null
+	return world.get_node_or_null("LumoCity/PortalEreignisse")
+
+
+## Portal stations: warnings, hazards with a free middle lane, routes, music
+## plates and drift zones. Jumps themselves are ordinary world.action kickers.
+func _update_portal_events(before: float, before_lane: float, before_reset: int, delta: float) -> void:
+	var events = _portal_events_node()
+	if events == null:
+		return
+	var discontinuous: bool = before_reset != reset_count
+	var drift: float = events.drift_at(distance)
+	if drift != 0.0 and not airborne and not discontinuous and delta > 0.0:
+		# A steady side force (wind, gravity well, black hole), weaker than steering.
+		player.position += world.frame(fposmod(distance, track_length)).x * drift * delta
+	for result: Dictionary in events.step(before, distance, before_lane, lane, discontinuous, airborne):
+		portal_event_log.append(result)
+		var text: String = str(result.get("message", ""))
+		if text != "":
+			message.text = text
+		if float(result.get("boost", 0.0)) > 0.0:
+			boost_time = maxf(boost_time, _boost_for(float(result.boost)))
+		if float(result.get("spin", 0.0)) > 0.0 and not airborne:
+			_spin_player(float(result.spin))
+		var sound: String = str(result.get("sound", ""))
+		if sound != "":
+			_sound_effect(sound, float(result.get("pitch", 1.0)))
 
 
 ## Turbo-Felder, Slalom-Tore und Tauchstrecke des Action-Parcours (Schanze: _move_vertically).

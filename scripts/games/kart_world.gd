@@ -160,7 +160,8 @@ func build(
 	jump={}
 	loop_layout={}
 	if track_id == PORTAL_QA_ID:
-		action = {"pads": [], "gates": [], "kickers": [], "dives": [], "edges": []}
+		# Portal jump stations are ordinary kickers: same flight physics and rival arcs.
+		action = {"pads": [], "gates": [], "kickers": PORTAL_CITY.EVENTS.kickers(), "dives": [], "edges": []}
 		var road_root := PORTAL_ROAD.build(curve)
 		add_child(road_root)
 		road = road_root.get_node("PortalRoad00").get_child(0) as MeshInstance3D
