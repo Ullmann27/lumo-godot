@@ -1204,8 +1204,15 @@ func _rules_attach_regulator() -> void:
 	var gates: Array[Dictionary]
 	if track_id == WORLD.PORTAL_QA_ID:
 		var portal_seed: int = RULES_SEED.portal_event_seed(rules_race_seed, mode)
+		var events = _rules_portal_events()
+		if events != null and events.has_method("configure") and mode != "training":
+			# Ein Seed für alles: Bot-1-Ereignisse, Gates und KI sehen denselben Plan.
+			events.configure(RULES_PORTAL_PLAN.schedule_descriptor(portal_seed, mode == "time_trial"))
 		for lap in range(1, RULES_PORTAL_PLAN.LAP_COUNT + 1):
-			rules_portal_plans.append(RULES_PORTAL_PLAN.events_for_lap(lap, portal_seed))
+			if events != null and events.has_method("plan_for_lap") and mode != "training":
+				rules_portal_plans.append(events.plan_for_lap(lap))
+			else:
+				rules_portal_plans.append(RULES_PORTAL_PLAN.events_for_lap(lap, portal_seed))
 		gates = RULES_REGULATOR.portal_gates(rules_portal_plans[0], track_length, half_width)
 	else:
 		gates = RULES_REGULATOR.even_gates(track_length, 8, half_width)
@@ -1261,34 +1268,63 @@ func _rules_respawn_player(point: Dictionary) -> void:
 	message.text = "Tor verpasst – die Lumo-Wolke bringt dich davor zurück."
 
 
-## Letzte Prüfung der KI-Zielspur: gesperrte Portal-Spur ab der Warnung meiden.
+## Portal-Ereignis-Knoten von Bot 1 (falls auf dieser Strecke vorhanden).
+func _rules_portal_events() -> Node:
+	if track_id != WORLD.PORTAL_QA_ID or not is_instance_valid(world):
+		return null
+	return world.get_node_or_null("LumoCity/PortalEreignisse")
+
+
+## Letzte Prüfung der KI-Zielspur (nach Items, Überholen, Fehlern):
+## - Portal: gesperrte Spuren ab der Warnung (Plan) bzw. blocked_lanes_at() von Bot 1
+## - vorhandene Strecken: hazard_at() der Streckenideen von Bot 2
+## Seitlich bewegt sich der Rivale weiterhin nur über Lenkung und Physik.
 func _rules_rival_hazard_guard(index: int, road_distance: float, target: float) -> float:
+	if track_id == WORLD.PORTAL_QA_ID and not rules_portal_plans.is_empty():
+		var lap: int = clampi(int(floor(opponent_distances[index] / track_length)) + 1, 1, rules_portal_plans.size())
+		var local: float = fposmod(road_distance, track_length)
+		var blocked: int = 0
+		for event in rules_portal_plans[lap - 1]:
+			var mask: int = int(event.blocked_lanes)
+			if mask != 0 and local >= float(event.warning_at_m) and local <= float(event.at_m) + 15.0:
+				blocked |= mask
+		var events = _rules_portal_events()
+		if events != null and events.has_method("blocked_lanes_at"):
+			blocked |= int(events.blocked_lanes_at(opponent_distances[index]))
+		if blocked != 0:
+			target = RULES_AI.free_lane(target, blocked)
+	var ideas = world.get_node_or_null("TrackIdeas") if is_instance_valid(world) else null
+	if ideas != null and ideas.has_method("hazard_at"):
+		var lap_now: int = clampi(int(floor(opponent_distances[index] / track_length)) + 1, 1, race_laps())
+		var hazard: Dictionary = ideas.hazard_at(road_distance, elapsed, lap_now)
+		if not hazard.is_empty() and bool(hazard.get("active", true)):
+			var edge: float = _wall_lateral_at(road_distance) - 0.6
+			if hazard.has("safe_lateral"):
+				target = float(hazard.safe_lateral)
+			elif hazard.has("hazard_lateral"):
+				var centre: float = float(hazard.hazard_lateral)
+				var clear: float = float(hazard.get("half_width", 1.5)) + 1.4
+				if absf(target - centre) < clear:
+					# Zur Seite mit mehr Platz ausweichen, innerhalb der Leitplanken.
+					var left: float = centre - clear
+					var right: float = centre + clear
+					target = left if (left >= -edge and (absf(left - target) <= absf(right - target) or right > edge)) else right
+			target = clampf(target, -edge, edge)
+	return target
+
+
+## Routenwahl an Portal-Abzweigungen (Bot-1-Plan; Spurwerte aus lateral_for_route()).
+func _rules_rival_lane(index: int, road_distance: float, target: float) -> float:
 	if track_id != WORLD.PORTAL_QA_ID or rules_portal_plans.is_empty():
 		return target
 	var lap: int = clampi(int(floor(opponent_distances[index] / track_length)) + 1, 1, rules_portal_plans.size())
-	var local: float = fposmod(road_distance, track_length)
-	var blocked: int = 0
-	for event in rules_portal_plans[lap - 1]:
-		var mask: int = int(event.blocked_lanes)
-		if mask != 0 and local >= float(event.warning_at_m) and local <= float(event.at_m) + 15.0:
-			blocked |= mask
-	return RULES_AI.free_lane(target, blocked) if blocked != 0 else target
-
-
-## KI-Spur für Portal-Gefahren (Bot 1 Plan) und Streckenideen (Bot 2), falls vorhanden.
-func _rules_rival_lane(index: int, road_distance: float, target: float) -> float:
-	if track_id == WORLD.PORTAL_QA_ID and not rules_portal_plans.is_empty():
-		var lap: int = clampi(int(floor(opponent_distances[index] / track_length)) + 1, 1, rules_portal_plans.size())
-		var skill: float = {"gemuetlich": 0.3, "pro": 0.9}.get(difficulty, 0.6)
-		var plan: Dictionary = RULES_AI.plan(rules_portal_plans[lap - 1], fposmod(road_distance, track_length),
-			target, index + 1, skill, rules_race_seed)
-		target = float(plan.lane)
-	var ideas = world.get_node_or_null("TrackIdeas") if is_instance_valid(world) else null
-	if ideas != null and ideas.has_method("hazard_at"):
-		var hazard: Dictionary = ideas.hazard_at(road_distance, elapsed)
-		if not hazard.is_empty() and absf(target - float(hazard.get("hazard_lateral", 0.0))) < float(hazard.get("half_width", 1.5)) + 1.0:
-			target = float(hazard.get("safe_lateral", target))
-	return target
+	var skill: float = {"gemuetlich": 0.3, "pro": 0.9}.get(difficulty, 0.6)
+	var plan: Dictionary = RULES_AI.plan(rules_portal_plans[lap - 1], fposmod(road_distance, track_length),
+		target, index + 1, skill, rules_race_seed)
+	var events = _rules_portal_events()
+	if not str(plan.route).is_empty() and events != null and events.has_method("lateral_for_route"):
+		return float(events.lateral_for_route(str(plan.route)))
+	return float(plan.lane)
 
 
 func _start_selected_race(setup: Dictionary) -> void:
