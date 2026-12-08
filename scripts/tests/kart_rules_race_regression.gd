@@ -4,6 +4,7 @@ extends SceneTree
 ## Argumente: --track=<id> --profile=low|medium|high --seed=<n>
 ##   --cheat=none|teleport|offroad  --max-seconds=<s>
 const STEP := 1.0 / 60.0
+const FLIGHT = preload("res://scripts/games/kart_rival_flight.gd")
 const AI_ROUTE = preload("res://scripts/games/kart_rules/ai_route.gd")
 var issues: PackedStringArray = []
 
@@ -15,6 +16,14 @@ func _initialize() -> void:
 func _req(ok: bool, label: String) -> void:
 	if not ok:
 		issues.append(label)
+
+
+## Looping/Flug: dort ist die Fahrbahn-Projektion (lane) bedeutungslos, nicht messen.
+func _off_surface(game, i: int) -> bool:
+	var kart = game.opponents[i]
+	if kart.has_meta(&"lumo_physical_loop"):
+		return true
+	return kart.has_meta(FLIGHT.STATE_KEY) and bool(kart.get_meta(FLIGHT.STATE_KEY).active)
 
 
 func _arg(name: String, fallback: String) -> String:
@@ -62,6 +71,7 @@ func _run() -> void:
 	var hazard_seen := {}
 	var idea_zone := {}
 	var prev_lanes: Array = []
+	var prev_off: Array = []
 	var max_lateral_rate := 0.0
 	var idea_hits := {}
 	var gates_before_cheat := 0
@@ -100,11 +110,16 @@ func _run() -> void:
 		if prev_lanes.size() == game.opponents.size():
 			for i in game.opponents.size():
 				var jump_l: float = absf(game.opponent_lanes[i] - prev_lanes[i])
-				if jump_l < 5.0:
+				if jump_l < 5.0 and not _off_surface(game, i) and not prev_off[i]:
 					max_lateral_rate = maxf(max_lateral_rate, jump_l / STEP)
 		prev_lanes = game.opponent_lanes.duplicate()
+		prev_off.clear()
+		for i in game.opponents.size():
+			prev_off.append(_off_surface(game, i))
 		for i in game.opponents.size():
 			var over: float = absf(game.opponent_lanes[i]) - game._road_width_at(fposmod(game.opponent_distances[i], game.track_length)) * 0.5
+			if _off_surface(game, i):
+				continue
 			if over > 2.0:
 				offroad_ticks += 1
 			if over > max_rival_lateral:
@@ -199,6 +214,8 @@ func _classic_baseline(game) -> void:
 		game.steering = clampf(-game.lane * 0.45, -0.6, 0.6)
 		for i in game.opponents.size():
 			var over: float = absf(game.opponent_lanes[i]) - game._road_width_at(fposmod(game.opponent_distances[i], game.track_length)) * 0.5
+			if _off_surface(game, i):
+				continue
 			if over > 2.0:
 				worst["ticks_over_2m"] = int(worst.get("ticks_over_2m", 0)) + 1
 			if over > max_over:
