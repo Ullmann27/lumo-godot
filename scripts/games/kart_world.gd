@@ -143,11 +143,9 @@ func build(
 	decoration_count = 0
 	low_detail = lightweight
 	_only_geometry = geometry_only
-	definition = TRACKS.definition("holo_city" if selected_track == PORTAL_QA_ID else selected_track)
-	if selected_track == PORTAL_QA_ID:
-		definition["id"] = PORTAL_QA_ID
-		definition["name"] = "LUMO City · Portal-Streckentest"
-		definition["road_width_m"] = PORTAL_ROAD.HALF_WIDTH * 2.0
+	# Portal-Expedition: Definition (Holo-Grundlinie, Portal-Straßenbreite,
+	# eigene Kursrevision) kommt jetzt regulär aus TRACKS.definition().
+	definition = TRACKS.definition(selected_track)
 	track_id = definition.id
 	track_name = definition.name
 	road_width = float(definition.get("road_width_m", WIDTH))

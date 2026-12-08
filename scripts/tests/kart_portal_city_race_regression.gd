@@ -17,7 +17,7 @@ func _run() -> void:
 		printerr("[PortalCityRace] private entry missing")
 		quit(1)
 		return
-	_require(not game._is_catalog_track("portal_expedition_qa"), "cannot select incomplete route in real menu")
+	_require(game._is_catalog_track("portal_expedition_qa"), "portal is a regular menu track (since 2026-12-08)")
 	_require(game.start_portal_city_qa(), "private city race entry starts")
 	_require(game.track_id == "portal_expedition_qa" and not game.menu_active, "real controller constructed requested track")
 	_require(game.world.has_node("LumoCity/Dschungelportal"), "city attached to the live KartWorld")

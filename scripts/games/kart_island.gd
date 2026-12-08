@@ -6252,8 +6252,6 @@ static func known_level(id: String) -> String:
 
 
 func _save_preferences() -> void:
-	if track_id == WORLD.PORTAL_QA_ID:
-		return
 	var config := ConfigFile.new()
 	# Vorhandene Datei behalten: darin stehen die Stufen der anderen Kinder.
 	config.load(PREFERENCES)

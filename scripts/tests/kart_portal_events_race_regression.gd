@@ -44,7 +44,7 @@ func _run() -> void:
 	var game = scene.instantiate()
 	root.add_child(game)
 	game.set_physics_process(false)
-	_require(not game._is_catalog_track("portal_expedition_qa"), "portal stays out of the real menu")
+	_require(game._is_catalog_track("portal_expedition_qa"), "portal is a regular menu track (since 2026-12-08)")
 	_require(game.start_portal_city_qa(SEED), "private portal race entry starts")
 	var events = game._portal_events_node()
 	if events == null:

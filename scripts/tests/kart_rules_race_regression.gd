@@ -45,7 +45,7 @@ func _run() -> void:
 	game.set_physics_process(false)
 	await process_frame
 	_req(game.has_method("start_rules_qa_race"), "QA entry exists")
-	_req(not game._is_catalog_track("portal_expedition_qa"), "portal not in regular menu")
+	_req(game._is_catalog_track("portal_expedition_qa"), "portal is a regular menu track (since 2026-12-08)")
 	var rules := _arg("rules", "grand_prix")
 	var race_mode := _arg("mode", "race")
 	var started: bool = game.start_rules_qa_race(track, profile, seed_value, race_mode, rules)
