@@ -205,6 +205,25 @@ func _finale_set() -> void:
 	floor_material.emission = Color("3a1440")
 	floor_material.emission_energy_multiplier = 0.25
 	_ribbon("Finalplaza", 3580.0, 4000.0, 1.0, 120.0, floor_material)
+	# Festive avenue: original neon and string lights on both road edges.
+	var pairs := 7 if low_profile else 14
+	for i in pairs:
+		var d := 3615.0 + float(i) * 370.0 / float(pairs)
+		for side in [-1.0, 1.0]:
+			var path := "res://assets/kart/scenery/models/leuchte_neon.glb" if i % 2 == 0 else "res://assets/kart/scenery/models/leuchte_kette.glb"
+			var scene := load(path) as PackedScene
+			if scene == null:
+				continue
+			var holder := Node3D.new()
+			holder.name = "Festlicht%02d%s" % [i, "L" if side < 0.0 else "R"]
+			holder.transform = _placement(d, side * 8.6)
+			holder.set_meta("model_path", path)
+			holder.set_meta("road_metres", d)
+			add_child(holder)
+			var model := scene.instantiate() as Node3D
+			model.name = "Originalmodell"
+			holder.add_child(model)
+			_fit(model, 5.5, 3.0)
 	for row in FINALE_SET:
 		var scene := load(str(row[0])) as PackedScene
 		if scene == null:
