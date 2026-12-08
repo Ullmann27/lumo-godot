@@ -307,6 +307,9 @@ var rules_regulator = null
 var rules_portal_plans: Array = []
 ## Privater QA-Lauf: kein Spielstand, keine Sterne, kein Host-Ergebnis.
 var rules_qa_private: bool = false
+var _rules_reset_from: float = 0.0
+## Je Rivale und Runde gewählte Ausweichseite vor wandernden Gefahren (keine Zickzack-Wechsel).
+var _rules_dodge_side: Dictionary = {}
 var player: LumoRaceKart
 var camera: Camera3D
 var speed_fx: Node3D
@@ -1191,6 +1194,7 @@ func qa_force_respawn() -> Dictionary:
 ## Vor dem Weltaufbau: Seed festlegen und Startaufstellung für das Feld.
 func _rules_prepare_race() -> void:
 	rules_regulator = null
+	_rules_dodge_side.clear()
 	rules_portal_plans.clear()
 	if race_seed >= 0:
 		rules_race_seed = race_seed
@@ -1325,8 +1329,28 @@ func _rules_rival_hazard_guard(index: int, road_distance: float, target: float) 
 					var left: float = centre - clear
 					var right: float = centre + clear
 					target = left if (left >= -edge and (absf(left - target) <= absf(right - target) or right > edge)) else right
+			elif hazard.has("hazard_lateral"):
+				target = _rules_dodge_moving(index, ideas, road_distance, lap_now, target, edge)
 			target = clampf(target, -edge, edge)
 	return target
+
+
+## Wandernde Gefahr: Position zum Ankunftszeitpunkt vorhersagen und EINE Seite
+## wählen (je Rivale/Runde fest), statt dem Pendel hinterherzulenken.
+func _rules_dodge_moving(index: int, ideas, road_distance: float, lap: int, target: float, edge: float) -> float:
+	var key := "%d|%d" % [index, lap]
+	if not _rules_dodge_side.has(key):
+		var v: float = maxf(absf(opponents[index].motion_speed), 6.0)
+		var predicted: float = INF
+		for k in [0.6, 1.2, 1.8]:
+			var h: Dictionary = ideas.hazard_at(road_distance + v * k, elapsed + k, lap)
+			if not h.is_empty() and h.has("hazard_lateral"):
+				predicted = float(h.hazard_lateral)
+				break
+		if predicted == INF:
+			return target
+		_rules_dodge_side[key] = -1.0 if predicted > 0.0 else 1.0
+	return clampf(float(_rules_dodge_side[key]) * edge * 0.8, -edge, edge)
 
 
 func _rules_hazard_static(ideas, road_distance: float, lap: int, lateral_now: float) -> bool:
@@ -4175,6 +4199,7 @@ func _reset_kart() -> void:
 	spatial_flight = {}
 	if menu_active or not is_instance_valid(player) or finished:
 		return
+	_rules_reset_from = distance
 	var fell_from_edge: bool = (
 		open_edge_fall or (
 			mode != "arena" and world.open_edge_side(previous_road_distance) != 0.0
@@ -4222,6 +4247,14 @@ func _reset_kart() -> void:
 	reset_count += 1
 	ghost_valid = false
 	if rules_regulator != null and mode != "arena":
+		if distance > _rules_reset_from:
+			# Rücksetzen bringt nie Vorsprung – auch nicht um Zentimeter.
+			distance = _rules_reset_from
+			player.transform = world.reset_transform(distance, lane)
+			if not WORLD.REFERENCES.has(track_id) and track_id != WORLD.TRACKS.DINO.ID:
+				player.position.y += GROUND_CLEARANCE
+			player_heading = _heading(distance)
+			previous_road_distance = fposmod(distance, track_length)
 		rules_regulator.notify_respawn(0, distance, "reset", elapsed)
 	message.text = "Wieder sicher auf der Strecke. Du schaffst das!"
 	if fell_from_edge:
