@@ -63,6 +63,9 @@ func _run() -> void:
 	lab.back_button.pressed.emit()
 	_check(lab.get_meta("back_requested_test", false), "existing lab return action stays wired")
 	lab.queue_free()
+	# The real pressed handlers also schedule 60 ms UI sounds via the global soundscape.
+	# Let audio mix and release them before ending the headless process.
+	await create_timer(0.25).timeout
 	await process_frame
 	print("[BlackHoleLensing] %d checks, %d failures" % [checks, failures])
 	quit(0 if failures == 0 else 1)
