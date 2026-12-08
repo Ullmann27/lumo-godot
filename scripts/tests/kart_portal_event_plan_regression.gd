@@ -75,6 +75,43 @@ func _initialize() -> void:
 	var mutated: Array = plan.events_for_lap(1, 0)
 	mutated[0].id = "test_mutation"
 	_expect(plan.events_for_lap(1, 0)[0].id == "city_start", "returned records cannot mutate catalog")
+	
+	var layouts := {}
+	var lap_layouts := [{}, {}, {}]
+	for seed_value in 256:
+		var whole: Array = []
+		for lap in range(1, 4):
+			var schedule: Array = plan.events_for_lap(lap, seed_value)
+			var key := JSON.stringify(_patterns(schedule))
+			lap_layouts[lap - 1][key] = true
+			whole.append(key)
+			_expect(plan.validate_lap(schedule).is_empty(), "seed sweep preserves lanes and warnings")
+		layouts[JSON.stringify(whole)] = true
+	print("[PortalEventPlan] 256 seeds: %d layouts, per-lap %s" % [layouts.size(),
+		[lap_layouts[0].size(), lap_layouts[1].size(), lap_layouts[2].size()]])
+	_expect(layouts.size() >= 128, "wide variation across 256 seeds")
+	for per_lap in lap_layouts:
+		_expect(per_lap.size() >= 40, "each lap varies safely across seeds")
+	_expect(plan.has_method("schedule_descriptor") and plan.has_method("seed_from_descriptor"),
+		"versioned lossless schedule descriptor")
+	if plan.has_method("schedule_descriptor") and plan.has_method("seed_from_descriptor"):
+		var large_seed := -9223372036854775807
+		var descriptor: Dictionary = plan.schedule_descriptor(large_seed, false)
+		var json: Variant = JSON.parse_string(JSON.stringify(descriptor))
+		_expect(plan.seed_from_descriptor(json, false) == large_seed, "64-bit seed survives JSON round trip")
+		_expect(plan.events_for_lap(2, large_seed) == plan.events_for_lap(2, plan.seed_from_descriptor(json, false)), "restored descriptor derives same world")
+		var fixed: Dictionary = plan.schedule_descriptor(1234, true)
+		_expect(fixed == plan.schedule_descriptor(-98, true), "time trial uses the same fixed run")
+		_expect(plan.seed_from_descriptor(fixed, true) == 0, "fixed time-trial seed")
+		_expect(plan.seed_from_descriptor(fixed, false) == null, "normal race cannot load time-trial descriptor")
+		_expect(plan.seed_from_descriptor({"revision":"future","seed":"1","mode":"race"}, false) == null, "unknown revision rejected")
+		_expect(plan.seed_from_descriptor({"revision":descriptor.revision,"seed":1.0,"mode":"race"}, false) == null, "ambiguous numeric seed rejected")
+		_expect(plan.seed_from_descriptor({"revision":descriptor.revision,"seed":"99999999999999999999","mode":"race"}, false) == null, "overflow rejected")
+		_expect(plan.seed_from_descriptor({"revision":descriptor.revision,"seed":"9223372036854775808","mode":"race"}, false) == null, "positive overflow rejected")
+		_expect(plan.seed_from_descriptor({"revision":descriptor.revision,"seed":"-9223372036854775809","mode":"race"}, false) == null, "negative overflow rejected")
+		_expect(str(plan.seed_from_descriptor({"revision":descriptor.revision,"seed":"-9223372036854775808","mode":"race"}, false)) == "-9223372036854775808", "minimum 64-bit seed survives")
+		_expect(plan.seed_from_descriptor({"revision":descriptor.revision,"seed":"0001","mode":"race"}, false) == null, "noncanonical seed rejected")
+		_expect(plan.seed_from_descriptor({"revision":[],"seed":"1","mode":"race"}, false) == null, "malformed revision rejected")
 	print("[PortalEventPlan] %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 

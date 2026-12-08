@@ -4,6 +4,8 @@ extends RefCounted
 
 const LENGTH_METERS := 4000
 const LAP_COUNT := 3
+const RULES_REVISION := "portal-v1"
+const TIME_TRIAL_SEED := 0
 const LEFT_LANE := 1
 const SAFE_LANE := 2
 const RIGHT_LANE := 4
@@ -49,15 +51,51 @@ static func world_at(distance_m: float) -> String:
 	return ""
 
 
+## Strings preserve a full signed 64-bit seed when JSON uses floating-point numbers.
+## Integration must store this descriptor with the run, not the current RNG state.
+static func schedule_descriptor(seed_value: int, time_trial: bool) -> Dictionary:
+	return {
+		"revision": RULES_REVISION,
+		"mode": "time_trial" if time_trial else "race",
+		"seed": str(TIME_TRIAL_SEED if time_trial else seed_value),
+	}
+
+
+static func seed_from_descriptor(descriptor: Variant, time_trial: bool) -> Variant:
+	if not descriptor is Dictionary or not is_same(descriptor.get("revision"), RULES_REVISION):
+		return null
+	if not is_same(descriptor.get("mode"), "time_trial" if time_trial else "race"):
+		return null
+	var encoded: Variant = descriptor.get("seed")
+	if not encoded is String or encoded.length() > 20 or not encoded.is_valid_int():
+		return null
+	var negative: bool = encoded.begins_with("-")
+	var digits: String = encoded.substr(1) if negative else encoded
+	var limit := "9223372036854775808" if negative else "9223372036854775807"
+	if digits.length() > limit.length() or (digits.length() == limit.length() and digits > limit):
+		return null
+	var seed_value := int(encoded)
+	if str(seed_value) != encoded or (time_trial and seed_value != TIME_TRIAL_SEED):
+		return null
+	return seed_value
+
+
+## Domain-specific digest inputs avoid shared parity, RNG order dependence, and
+## arithmetic overflow on negative/large seeds. Do not change v1 without a new revision.
+static func _variation(seed_value: int, station: String, phase: String) -> int:
+	var key := "%s|%d|%s|%s" % [RULES_REVISION, seed_value, station, phase]
+	return int(key.sha256_buffer()[0])
+
+
 static func events_for_lap(lap: int, race_seed: int) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	if lap < 1 or lap > LAP_COUNT:
 		return events
-	var stable_seed := posmod(race_seed, 1000003)
 	for index in STATIONS.size():
 		var at_m := index * 100
 		var role: String = STATIONS[index][1]
-		var side := posmod(stable_seed + index * 7919, 2)
+		var station: String = STATIONS[index][0]
+		var side := _variation(race_seed, station, "discover") & 1
 		var blocked := 0
 		if role == "hazard":
 			if lap == 1:
@@ -65,11 +103,17 @@ static func events_for_lap(lap: int, race_seed: int) -> Array[Dictionary]:
 			elif lap == 2:
 				blocked = RIGHT_LANE if side == 0 else LEFT_LANE
 			else:
-				blocked = LEFT_LANE | RIGHT_LANE
+				var finale := _variation(race_seed, station, "twilight")
+				# The City fountain always escalates on the finale lap. Other hazards
+				# can close either outside lane or both; never the middle route.
+				if station == "city_fountains" or (finale & 2) != 0:
+					blocked = LEFT_LANE | RIGHT_LANE
+				else:
+					blocked = LEFT_LANE if (finale & 1) == 0 else RIGHT_LANE
 		var routes: Array[String] = ["safe"]
 		if role == "fork":
 			routes.append("speed")
-			if index == 38 or (lap > 1 and (lap + side) % 2 == 0):
+			if index == 38 or (lap > 1 and (_variation(race_seed, station, "fork-%d" % lap) & 1) == 0):
 				routes.append("expert")
 		events.append({
 			"id": STATIONS[index][0],
