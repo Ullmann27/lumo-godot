@@ -723,7 +723,10 @@ func _build_ramp(id: String, d: float) -> void:
 		var n := row * 2
 		for index in [n, n + 2, n + 1, n + 1, n + 2, n + 3]:
 			surface.add_index(index)
-	_mesh(root, "Schanze", surface.commit(), Transform3D.IDENTITY, _material(Color("ffb000"), 0.35))
+	# Same asphalt as PortalRoad; only the lip carries a light marking.
+	var asphalt := _material(Color("4a566d"))
+	asphalt.roughness = 0.87
+	_mesh(root, "Schanze", surface.commit(), Transform3D.IDENTITY, asphalt)
 	var lip := _placement(d, 0.0)
 	var edge := _marking(root, "Absprungkante", d - 0.3, 0.0, Vector2(ROAD.HALF_WIDTH * 2.0, 0.6), Color("ffffff"))
 	edge.position += lip.basis.y * height
