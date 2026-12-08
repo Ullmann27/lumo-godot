@@ -122,6 +122,16 @@ func _run() -> void:
 		_check(int(gs.warned) >= 1, id + ": Warnung im Rennen ausgelöst")
 		_check(int(gs.entered) >= 1, id + ": Einfahrt im Rennen erkannt")
 		_check(int(gs.triggered) + int(bad.stats.triggered) >= 1, id + ": Mechanik im Rennen ausgelöst")
+		if kind == "tempelpendel":
+			# Meldungs-Vorrang: Warnung bleibt stehen, fremde Meldung (z. B. Lasso) wartet.
+			game.message.text = ""
+			rt._message_priority(game, {"text": "PENDEL-WARNUNG", "warned": true, "event": "", "boost": 0.0}, 0.016)
+			_check(game.message.text == "PENDEL-WARNUNG", id + ": Warnung wird angezeigt")
+			game.message.text = "Lasso links – ausweichen"
+			rt._message_priority(game, {"text": "", "warned": false, "event": "", "boost": 0.0}, 0.5)
+			_check(game.message.text == "PENDEL-WARNUNG", id + ": fremde Meldung überschreibt die Pendel-Warnung nicht")
+			rt._message_priority(game, {"text": "", "warned": false, "event": "", "boost": 0.0}, 2.0)
+			_check(game.message.text == "Lasso links – ausweichen", id + ": fremde Meldung kommt danach dran")
 		var rival_meta_ok := true
 		for rival in game.opponents:
 			if float(rival.get_meta("roadside_speed_factor", 1.0)) > 1.0:

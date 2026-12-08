@@ -27,7 +27,7 @@ const IDEAS: Dictionary = {
 	"crystal_canyon": {"kind": "kristall_echo", "title": "Klingende Kristallwand", "wish": 0.50, "span": 110.0,
 		"warn": "KRISTALL-ECHO\nnah an der Wand klingt's", "color": Color("c2a8ff"), "ready": true, "assets": ["res://assets/kart/cavern/mineral_kit/crystal_spire_high.glb", "res://assets/kart/cavern/mineral_kit/crystal_spire_mobile.glb"]},
 	"jungle_temple": {"kind": "tempelpendel", "title": "Tempel-Pendel", "wish": 0.69, "span": 40.0,
-		"warn": "PENDEL!\nwarte auf die Lücke", "color": Color("ffcf6b"), "ready": true, "assets": ["res://assets/games/run/jungle/models/log.glb", "res://assets/games/run/jungle/models/liana_a.glb"]},
+		"warn": "PENDEL!\nwarte auf die Lücke", "color": Color("ffcf6b"), "ready": true, "assets": ["res://assets/games/run/jungle/models/log.glb", "res://assets/games/run/jungle/models/liana_c.glb", "res://assets/games/run/jungle/models/arch.glb"]},
 	"candy_cloud": {"kind": "kaugummi_brause", "title": "Kaugummi- und Brausespur", "wish": 0.40, "span": 140.0,
 		"warn": "LINKS KLEBRIG · RECHTS BRAUSE\nMitte ruhig", "color": Color("ff8fd8")},
 	"volcano_night": {"kind": "geysir_folge", "title": "Geysir-Folge", "wish": 0.25, "span": 90.0,
@@ -57,7 +57,7 @@ const IDEAS: Dictionary = {
 	"apex_lagune": {"kind": "ueberholhilfe", "title": "Überhol-Hilfe auf der Geraden", "wish": 0.05, "span": 150.0,
 		"warn": "ÜBERHOL-ZONE\nnah dran = Extra-Schub", "color": Color("38e0ed"), "ready": true, "assets": []},
 	"tiefenrausch": {"kind": "lorenkreuzung", "title": "Lorenkreuzung", "wish": 0.40, "span": 80.0,
-		"warn": "LORE KREUZT!\nGlocke = gleich kommt sie", "color": Color("ffbd52"), "ready": true, "assets": ["res://assets/games/run/jungle/models/cart.glb"]},
+		"warn": "LORE KREUZT!\nGlocke = gleich kommt sie", "color": Color("ffbd52"), "ready": false, "assets": ["res://assets/games/run/jungle/models/cart.glb", "res://assets/games/run/jungle/models/rail.glb"]},
 	"dino_schlucht": {"kind": "langhals", "title": "Langhals-Schwanz-Rampe", "wish": 0.55, "span": 90.0,
 		"warn": "LANGHALS\nSchwanz unten = Rampe", "color": Color("a8dc78")},
 }

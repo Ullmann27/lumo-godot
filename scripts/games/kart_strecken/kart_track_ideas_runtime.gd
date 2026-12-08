@@ -17,7 +17,20 @@ const TRAIN_SPEED_MPS: float = 42.0
 ## Windwerk: zwei Luftbänder à 70 m (bei ~45 m/s rund 1,5 s je Band).
 const WIND_BAND_M: float = 70.0
 ## Halbe Breite des Original-Baumstamms (log.glb, 4,06 m) plus etwas Kart-Rand.
-const PENDULUM_HALF_M: float = 2.4
+const PENDULUM_HALF_M: float = 1.4
+## Echter Pendel-Takt einer ~11 m langen Aufhängung (T = 2π·√(L/g) ≈ 6,6 s; hier 6,0 s).
+const PENDULUM_PERIOD_S: float = 6.0
+const PENDULUM_HALF_LEN_M: float = 3.0
+## Aufhängung: Tempelbogen (arch.glb) in Maßstab 2,4 (Öffnung ≈ 11 m, Pfeiler außerhalb der Fahrbahn).
+const ARCH_SCALE: float = 2.4
+const PENDULUM_PIVOT_H: float = 12.0
+const PENDULUM_LOG_H: float = 0.95
+## Lava-Express: Länge Lok + 2 Wagen, Breite der Lok (Original-Maße aus den GLB).
+const TRAIN_LEN_M: float = 24.9
+const TRAIN_HALF_W_M: float = 1.45
+const KART_HALF_W_M: float = 0.9
+## Meldungs-Vorrang: eine Warnung bleibt kurz stehen, fremde Meldungen warten.
+const WARNING_HOLD_S: float = 2.2
 
 var world
 var plan: Array[Dictionary] = []
@@ -32,6 +45,10 @@ var _sign: Node3D
 var _materials: Dictionary = {}
 var _last_t: float = 0.0
 var _last_lap: int = 0
+var _held_text: String = ""
+var _hold_left: float = 0.0
+var _pending_text: String = ""
+var _own_text: String = ""
 
 
 func setup(race_world, geometry_only: bool = false, include_unready: bool = false) -> void:
@@ -89,12 +106,19 @@ func advance(game, delta: float) -> void:
 		var push: float = float(result.push) * delta + float(result.impulse)
 		if push != 0.0:
 			game.physical_velocity += world.frame(fposmod(d_now, track_length)).x * push
+	# Körperkontakt: spürbar abbremsen (Tempo und Rollgeschwindigkeit zugleich), nie stoppen.
+	if not flying and float(result.speed_mul) < 1.0:
+		game.speed *= float(result.speed_mul)
+		game.physical_velocity *= float(result.speed_mul)
+	if not flying and float(result.speed_cap) > 0.0 and absf(game.speed) > float(result.speed_cap):
+		var ratio: float = float(result.speed_cap) / absf(game.speed)
+		game.speed *= ratio
+		game.physical_velocity *= ratio
 	if float(result.boost) > 0.0:
 		game._award_boost("track_idea", float(result.boost), str(result.text))
 	if float(result.shield) > 0.0:
 		game.shield_time = maxf(game.shield_time, float(result.shield))
-	if not str(result.text).is_empty() and float(result.boost) <= 0.0:
-		game.message.text = str(result.text)
+	_message_priority(game, result, delta)
 	if str(result.event) == "hit":
 		game._sound_effect("collision")
 	_count(result, false)
@@ -112,6 +136,34 @@ func advance(game, delta: float) -> void:
 			rival.set_meta(SPEED_META, float(rival.get_meta(SPEED_META, 1.0)) * float(rr.factor))
 		_count(rr, true)
 	_present(t, game.reduced_motion)
+
+
+## Meldungs-Vorrang (nur Strecken-Ideen, kein Eingriff in fremde Dateien): Die Warnung der Idee
+## bleibt WARNING_HOLD_S stehen. Schreibt in dieser Zeit ein anderes System eine Meldung
+## (z. B. Lasso), wird sie gemerkt und danach angezeigt. Ereignis-Texte der Idee (Treffer,
+## Fortschritt, Belohnung) ersetzen die Warnung sofort.
+func _message_priority(game, result: Dictionary, delta: float) -> void:
+	var text: String = str(result.text)
+	var is_warning: bool = bool(result.warned)
+	if not text.is_empty() and float(result.boost) <= 0.0:
+		game.message.text = text
+		_own_text = text
+		if is_warning and str(result.event).is_empty():
+			_held_text = text
+			_hold_left = WARNING_HOLD_S
+			_pending_text = ""
+		else:
+			_hold_left = 0.0
+			_pending_text = ""
+		return
+	if _hold_left > 0.0:
+		_hold_left -= delta
+		if game.message.text != _held_text:
+			_pending_text = str(game.message.text)
+			game.message.text = _held_text
+		if _hold_left <= 0.0 and not _pending_text.is_empty():
+			game.message.text = _pending_text
+			_pending_text = ""
 
 
 func _count(result: Dictionary, rival: bool) -> void:
@@ -174,7 +226,7 @@ func _pick(salt: int, lap: int, index: int) -> int:
 ## rivals: Vector2(Strecke kumulativ, Querlage) – nur für Tiefschnee-Spuren genutzt.
 func step(state: Dictionary, distance_total: float, lateral: float, t: float, delta: float,
 		track_length: float, protected: bool, flying: bool, rivals: Array, is_player: bool = true) -> Dictionary:
-	var out := {"factor": 1.0, "boost": 0.0, "shield": 0.0, "push": 0.0, "impulse": 0.0,
+	var out := {"factor": 1.0, "boost": 0.0, "shield": 0.0, "push": 0.0, "impulse": 0.0, "speed_mul": 1.0, "speed_cap": 0.0,
 		"event": "", "text": "", "warned": false, "entered": false}
 	if idea.is_empty():
 		return out
@@ -274,10 +326,21 @@ func step(state: Dictionary, distance_total: float, lateral: float, t: float, de
 						out.event = "progress"
 						out.text = "Kristall klingt %d von 4" % rings
 		"tempelpendel":
-			if crossed.call(PENDULUM_AT_M):
-				if absf(lateral - pendulum_lateral(t, half)) < PENDULUM_HALF_M:
+			# Körperkontakt mit dem schwingenden Baumstamm (4 m lang, quer zur Fahrt schwingend).
+			var px: float = x - PENDULUM_AT_M
+			var in_zone: bool = absf(px) <= PENDULUM_HALF_LEN_M
+			var log_at: float = pendulum_lateral(t, half)
+			if in_zone:
+				state["pend_seen"] = true
+				if absf(lateral - log_at) < PENDULUM_HALF_M and float(state.get("cooldown", 0.0)) <= 0.0 and not bool(state.get("pend_hit", false)):
+					state["cooldown"] = 1.5
+					state["pend_hit"] = true
+					out.impulse = (1.0 if lateral >= log_at else -1.0) * 3.0
+					out.speed_mul = 0.9
 					_hit(out, state, protected, 0.75, 0.6, "Vom Pendel gestreift! Warte auf die Lücke.")
-				else:
+			elif px > PENDULUM_HALF_LEN_M and bool(state.get("pend_seen", false)) and not bool(state.get("pend_done", false)):
+				state["pend_done"] = true
+				if not bool(state.get("pend_hit", false)):
 					out.event = "dodge"
 					out.text = "Am Pendel vorbei!"
 		"kaugummi_brause":
@@ -386,15 +449,25 @@ func step(state: Dictionary, distance_total: float, lateral: float, t: float, de
 				state["train"] = float(state.train) + TRAIN_SPEED_MPS * delta
 				var gap: float = float(state.train) - x
 				var lane_line: float = 0.6 * half
-				if absf(lateral - lane_line) < 1.6:
-					if gap > 3.0 and gap < 18.0:
-						state["draft"] = float(state.get("draft", 0.0)) + delta
-						if float(state.draft) >= 0.6 and not bool(state.get("done", false)):
-							state["done"] = true
-							_reward(out, 0.6, "Windschatten vom Lava-Express · Turbo!")
-					elif gap >= 0.0 and gap <= 3.0 and float(state.get("cooldown", 0.0)) <= 0.0:
-						state["cooldown"] = 1.0
-						_hit(out, state, protected, 0.8, 0.5, "Zu nah am Lava-Express!")
+				var tail_x: float = float(state.train) - 0.3
+				var in_lane: bool = absf(lateral - lane_line) < TRAIN_HALF_W_M + KART_HALF_W_M
+				if in_lane and x >= tail_x - 1.2 and x <= tail_x + TRAIN_LEN_M and float(state.get("cooldown", 0.0)) <= 0.0:
+					# Körperkontakt: von hinten aufgelaufen = Tempo auf Zugtempo gedrückt; seitlich
+					# in den Zug gefahren = zur Seite weggeschoben. Nie hindurch, nie Stillstand.
+					state["cooldown"] = 1.0
+					if x < tail_x + 1.0:
+						out.speed_cap = TRAIN_SPEED_MPS - 4.0
+						out.speed_mul = 0.9
+						_hit(out, state, protected, 0.8, 0.5, "Aufgefahren! Weich nach links aus.")
+					else:
+						out.impulse = (1.0 if lateral >= lane_line else -1.0) * 4.5
+						out.speed_mul = 0.88
+						_hit(out, state, protected, 0.8, 0.5, "Vom Lava-Express gestreift!")
+				elif in_lane and gap > 3.0 and gap < 18.0:
+					state["draft"] = float(state.get("draft", 0.0)) + delta
+					if float(state.draft) >= 0.6 and not bool(state.get("done", false)):
+						state["done"] = true
+						_reward(out, 0.6, "Windschatten vom Lava-Express · Turbo!")
 		"blitzableiter":
 			for i in range(3):
 				var p: float = 15.0 + float(i) * 45.0
@@ -443,11 +516,20 @@ func step(state: Dictionary, distance_total: float, lateral: float, t: float, de
 			if crossed.call(30.0) and bool(state.get("drs", false)):
 				_reward(out, 0.45, "Überhol-Schub!")
 		"lorenkreuzung":
-			if crossed.call(50.0):
-				var lore: Dictionary = lore_state(t, half)
-				if bool(lore.crossing) and absf(lateral - float(lore.lateral)) < 2.0:
+			# Körperkontakt: die Lore ist ca. 2,8 m lang und 2,2 m breit (Original-GLB × 1,2).
+			var lx: float = x - 50.0
+			var lore: Dictionary = lore_state(t, half)
+			if absf(lx) <= 2.0 and bool(lore.crossing):
+				state["lore_seen"] = true
+				if absf(lateral - float(lore.lateral)) < 2.3 and float(state.get("cooldown", 0.0)) <= 0.0 and not bool(state.get("lore_hit", false)):
+					state["cooldown"] = 1.5
+					state["lore_hit"] = true
+					out.impulse = (1.0 if lateral >= float(lore.lateral) else -1.0) * 3.5
+					out.speed_mul = 0.9
 					_hit(out, state, protected, 0.75, 0.7, "Lore! Bei der Glocke warten oder vorbei.")
-				else:
+			elif lx > 2.0 and not bool(state.get("lore_done", false)):
+				state["lore_done"] = true
+				if not bool(state.get("lore_hit", false)):
 					out.event = "dodge"
 					out.text = "Gleis frei!"
 		"langhals":
@@ -492,7 +574,7 @@ func _open_lane(i: int, lap: int) -> int:
 
 
 func pendulum_lateral(t: float, half: float) -> float:
-	return sin(TAU * (t + _phase(3.2)) / 3.2) * 0.75 * half
+	return sin(TAU * (t + _phase(PENDULUM_PERIOD_S)) / PENDULUM_PERIOD_S) * 0.75 * half
 
 
 ## 0 ruhig, 1 grollt (Warnung), 2 Ausbruch.
@@ -652,17 +734,23 @@ func _build_views() -> void:
 					node.set_meta("echo_index", i)
 					_views.append(node)
 		"tempelpendel":
+			# Aufhängung: Tempelbogen (Original-Ruine) über der Fahrbahn; an seiner Unterseite
+			# hängen zwei Lianen, daran der Baumstamm. Der ganze Aufbau pendelt um den Bogen-Scheitel.
+			_model(_asset(2), start + PENDULUM_AT_M, 0.0, 0.0, 0.0, ARCH_SCALE)
 			var pendulum := Node3D.new()
 			pendulum.name = "TempelPendel"
 			add_child(pendulum)
-			var log_node: Node3D = load(_asset(0)).instantiate()
-			log_node.position = Vector3(0, 1.0, 0)
-			pendulum.add_child(log_node)
-			for side in [-1.4, 1.4]:
+			var length: float = PENDULUM_PIVOT_H - PENDULUM_LOG_H
+			for zz in [-1.2, 1.2]:
 				var vine: Node3D = load(_asset(1)).instantiate()
-				vine.position = Vector3(side, 1.5, 0)
+				vine.position = Vector3(0, 0, zz)
+				vine.scale = Vector3(1.0, length / 9.31, 1.0)
 				pendulum.add_child(vine)
-			_place(pendulum, start + PENDULUM_AT_M, 0.0, 0.0)
+			var log_node: Node3D = load(_asset(0)).instantiate()
+			log_node.position = Vector3(0, -length, 0)
+			log_node.rotation.y = PI * 0.5
+			pendulum.add_child(log_node)
+			_place(pendulum, start + PENDULUM_AT_M, 0.0, PENDULUM_PIVOT_H)
 			_views.append(pendulum)
 		"lavazug":
 			var train := Node3D.new()
@@ -696,7 +784,17 @@ func _build_views() -> void:
 				for k in range(2):
 					_views.append(_model(_asset(0), start + WIND_BAND_M * float(i) + 15.0 + 40.0 * float(k), side * (half + 6.5), 0.0, PI * 0.5, 0.55))
 		"lorenkreuzung":
-			_views.append(_model(_asset(0), start + 50.0, -half - 2.0, 0.0, PI * 0.5, 1.2))
+			# Gleis quer über die Fahrbahn aus dem Original-Schienenstück (rail.glb), zwei Stränge.
+			var tile: float = 0.4
+			var count: int = ceili((2.0 * half + 4.0) / tile)
+			for rail_z in [-0.9, 0.9]:
+				for i in range(count):
+					var piece: Node3D = load(_asset(1)).instantiate()
+					add_child(piece)
+					var basis: Basis = world.frame(start + 50.0)
+					var lat: float = -half - 2.0 + (float(i) + 0.5) * tile
+					piece.transform = Transform3D(basis.scaled_local(Vector3(tile, 0.3, tile)), world.position_at(start + 50.0 + rail_z, lat) + basis.y * 0.15)
+			_views.append(_model(_asset(0), start + 50.0, -half - 2.0, 0.3, PI * 0.5, 1.2))
 		"ueberholhilfe":
 			var second := Node3D.new()
 			add_child(second)
@@ -748,11 +846,14 @@ func _present(t: float, reduced_motion: bool) -> void:
 				var lit: bool = int(node.get_meta("echo_index")) < rings + 2 and int(_player.get("rings", 0)) > 0
 				node.scale = Vector3.ONE * (0.9 * (1.08 if lit and not reduced_motion and fmod(t, 0.5) < 0.25 else 1.0))
 		"tempelpendel":
-			# Pendel schwingt quer: Querlage wie die Regel, Neigung passend dazu.
+			# Echtes Pendel: Querlage des Stamms = L·sin(θ), der Aufbau neigt sich um den Scheitel.
 			var lateral: float = pendulum_lateral(t, half)
-			_place(_views[0], start + PENDULUM_AT_M, lateral, 0.0, 0.0)
-			if not reduced_motion:
-				_views[0].rotate_object_local(Vector3.FORWARD, -lateral / maxf(half, 1.0) * 0.35)
+			var length: float = PENDULUM_PIVOT_H - PENDULUM_LOG_H
+			var theta: float = asin(clampf(lateral / length, -0.95, 0.95))
+			var basis: Basis = world.frame(start + PENDULUM_AT_M)
+			var pivot: Vector3 = world.position_at(start + PENDULUM_AT_M, 0.0) + basis.y * PENDULUM_PIVOT_H
+			# Stamm hängt bei θ: Basis um die Fahrtrichtung (−z) drehen.
+			_views[0].transform = Transform3D(basis * Basis(Vector3(0, 0, 1), -theta), pivot)
 		"lavazug":
 			var train: float = float(_player.get("train", -1.0)) if _player.get("lap", -1) == _last_lap else -1.0
 			_views[0].visible = train >= 0.0 and train < float(idea.end) - start + 25.0
@@ -765,4 +866,4 @@ func _present(t: float, reduced_motion: bool) -> void:
 				flash.light_energy = [0.4, 6.0, 1.6][s] if not reduced_motion else [0.3, 2.0, 1.2][s]
 		"lorenkreuzung":
 			var lore: Dictionary = lore_state(t, half)
-			_place(_views[0], start + 50.0, float(lore.lateral) if bool(lore.crossing) else -half - 2.0, 0.0, PI * 0.5, 1.2)
+			_place(_views[0], start + 50.0, float(lore.lateral) if bool(lore.crossing) else -half - 2.0, 0.3, PI * 0.5, 1.2)

@@ -1,10 +1,15 @@
 extends SceneTree
-## Bot 2: Standbilder der aktiven Strecken-Ideen im echten Rennen (Renderer nötig, z. B. xvfb).
+## Bot 2: Belegbilder der aktiven Strecken-Ideen im echten Rennen (Renderer nötig, z. B. xvfb).
+## Je Idee zwei Bilder: "warnung" (Schild voraus) und "mechanik" (Idee sichtbar im Zug).
+## NUR IM TESTSKRIPT: Das Hilfefenster („Lumo zeigt es dir“) wird für die Aufnahme ausgeblendet.
+## Kamera ist die normale Verfolgerkamera des Spiels, nichts wird verstellt.
 const IDEAS = preload("res://scripts/games/kart_strecken/kart_track_ideas.gd")
 const LINES = preload("res://scripts/tests/helpers/kart_track_ideas_lines.gd")
 const STEP := 1.0 / 60.0
 var output := "/tmp/lumo-kart-20261208/bot2-bilder"
 var sha := "unbekannt"
+var tag := ""
+
 
 func _initialize() -> void:
 	for arg in OS.get_cmdline_user_args():
@@ -14,10 +19,29 @@ func _initialize() -> void:
 			sha = arg.trim_prefix("--sha=")
 	call_deferred("_run")
 
+
 func _steer_to(game, lateral: float) -> void:
 	var target: Vector3 = game.world.position_at(game.previous_road_distance + 8.0, lateral)
 	var direction: Vector3 = target - game.player.position
 	game.steering = clampf(-angle_difference(game.player_heading, atan2(-direction.x, -direction.z)) * 2.3, -1, 1)
+
+
+func _hide_guides(node: Node) -> void:
+	var script: Script = node.get_script()
+	if script != null and str(script.resource_path).ends_with("first_run_guide.gd"):
+		(node as CanvasLayer).visible = false
+	for child in node.get_children():
+		_hide_guides(child)
+
+
+func _shot(game, name: String) -> void:
+	_hide_guides(root)
+	for _i in range(3):
+		await process_frame
+	await RenderingServer.frame_post_draw
+	var path: String = output.path_join("%s_%s_%s.png" % [tag, name, sha.substr(0, 8)])
+	print("[TrackIdeasCapture] ", path, " ok=", root.get_texture().get_image().save_png(path) == OK, " msg=", game.message.text)
+
 
 func _run() -> void:
 	root.size = Vector2i(1280, 720)
@@ -29,6 +53,7 @@ func _run() -> void:
 		if not IDEAS.is_ready(id) or (not only.is_empty() and not only.has(id)):
 			continue
 		var game = load("res://scenes/games/kart_island.tscn").instantiate()
+		game.intro_mode = "off"  # nur Testskript: Start-Film aus, sonst deckt er die Warnung ab
 		root.add_child(game)
 		game.set_physics_process(false)
 		await process_frame
@@ -36,45 +61,55 @@ func _run() -> void:
 		game._end_preview()
 		for _i in range(4):
 			await process_frame
-		game.set_physics_process(false)
 		game.countdown = 0
 		game.racing = true
 		game.auto_gas = true
 		var rt = game.world.get_node("TrackIdeas")
 		var idea: Dictionary = rt.idea
-		var at: float = float(idea.warning_at) - 20.0
+		var kind: String = str(idea.kind)
+		tag = "%s_%s" % [id, kind]
+		var at: float = float(idea.warning_at) - 110.0
 		game.distance = at
 		game.previous_road_distance = at
 		game.player.transform = game.world.reset_transform(at, 0.0)
 		game.player_heading = game._heading(at)
 		game.player.rotation = Vector3(0, game.player_heading, 0)
-		game.speed = 30.0
-		var target_x: float = {"kristall_echo": 45.0, "tempelpendel": 5.0, "turbinen_sog": 20.0, "lavazug": 25.0,
-			"blitzableiter": 5.0, "ueberholhilfe": 5.0, "lorenkreuzung": 30.0}.get(str(idea.kind), 10.0)
+		game.speed = 24.0
+		game.physical_velocity = Vector3(-sin(game.player_heading), 0, -cos(game.player_heading)) * 24.0
+		game.steering = 0.0
+		# Bild 1: das Warnschild liegt ca. 12 m voraus.
+		var warned_shot := false
+		var mech_target: float = {"kristall_echo": 45.0, "tempelpendel": -7.0, "turbinen_sog": 30.0, "lavazug": 8.0,
+			"blitzableiter": 6.0, "ueberholhilfe": 8.0, "lorenkreuzung": 34.0}.get(kind, 10.0)
 		var frames := 0
-		while frames < 900 and fposmod(game.distance, game.world.length) - float(idea.start) < target_x:
-			var x: float = fposmod(game.distance, game.world.length) - float(idea.start)
-			_steer_to(game, LINES.line(rt, str(idea.kind), true, rt._player, game.elapsed, 0, x))
+		var mech_done := false
+		# Kamera folgt dem Kart erst nach einigen Bildern: kurz einfahren, bevor gemessen wird.
+		for _w in range(45):
+			game._physics_process(STEP)
+			if _w % 5 == 0:
+				await process_frame
+		while frames < 1500 and not mech_done:
+			var d: float = fposmod(game.distance, game.world.length)
+			var x: float = d - float(idea.start)
+			if not warned_shot and d >= float(idea.warning_at) - 14.0:
+				warned_shot = true
+				await _shot(game, "1_warnung")
+			var ok_cond := true
+			if kind == "tempelpendel":
+				ok_cond = absf(rt.pendulum_lateral(game.elapsed, float(idea.half))) > 0.5 * float(idea.half)
+			elif kind == "lorenkreuzung":
+				ok_cond = bool(rt.lore_state(game.elapsed, float(idea.half)).crossing)
+			elif kind == "blitzableiter":
+				ok_cond = rt.lightning_state(0, game.elapsed) == 1 or rt.lightning_state(1, game.elapsed) == 1 or rt.lightning_state(2, game.elapsed) == 1
+			if warned_shot and x >= mech_target and ok_cond:
+				mech_done = true
+				break
+			_steer_to(game, LINES.line(rt, kind, true, rt._player, game.elapsed, 0, x))
 			game._physics_process(STEP)
 			frames += 1
-			if frames % 6 == 0:
+			if frames % 4 == 0:
 				await process_frame
-		# Kamera: schräg hinter dem Kart mit Blick auf die Strecken-Idee (wie kart_track_pieces_regression).
-		var focus_d: float = float(idea.start) + {"kristall_echo": 70.0, "tempelpendel": 22.0, "turbinen_sog": 55.0,
-			"lavazug": float(rt._player.get("train", 30.0)) - 10.0, "blitzableiter": 15.0, "ueberholhilfe": 0.0,
-			"lorenkreuzung": 50.0}.get(str(idea.kind), 20.0)
-		var basis: Basis = game.world.frame(focus_d)
-		var focus: Vector3 = game.world.position_at(focus_d, 0.0) + basis.y * 1.5
-		game.set_process(false)
-		game.safe_ui.visible = false
-		game.camera.position = game.world.position_at(focus_d + 26.0, 2.0) + basis.y * 7.0
-		game.camera.look_at(focus, Vector3.UP)
-		for _i in range(4):
-			await process_frame
-		await RenderingServer.frame_post_draw
-		var path: String = output.path_join("%s_%s_%s.png" % [id, str(idea.kind), sha.substr(0, 8)])
-		var image: Image = root.get_texture().get_image()
-		print("[TrackIdeasCapture] ", path, " ok=", image.save_png(path) == OK, " msg=", game.message.text)
+		await _shot(game, "2_mechanik")
 		game.queue_free()
 		for _i in range(3):
 			await process_frame
