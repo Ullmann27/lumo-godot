@@ -1010,7 +1010,9 @@ func _process(delta: float) -> void:
 	if _landing_active and str(setup.mode) != _home_mode:
 		_home_mode = str(setup.mode)
 		_home_camera_phase = 1.0 if reduced_motion else 0.0
-		if is_instance_valid(preview_kart.lumo_animation):
+		# A missing preview may coincide with a mode change on this frame.
+		# Skip the nod, not the repair check below.
+		if is_instance_valid(preview_kart) and is_instance_valid(preview_kart.lumo_animation):
 			preview_kart.lumo_animation.play_menu_behavior("agree_nod")
 	_advance_home_camera(delta)
 	_watch_preview(delta)
