@@ -19,6 +19,8 @@ const MUSIC_THEMES := {
 	"kristallflut_2800": "neon", "jungle_emerald_3600": "forest",
 	"sternwarte_2700": "mountain",
 	"apex_lagune": "coast", "tiefenrausch": "mountain", "dino_schlucht": "forest",
+	# Portal-Expedition: dasselbe Neon-Thema, das im Rennen ohnehin läuft (kart_island.gd).
+	"portal_expedition_qa": "neon",
 	# The cavern uses a different licensed master, not a second alias of mountain.
 	"tiefenrausch/cavern": "neon",
 	"jungle_emerald_3600/main": "forest", "jungle_emerald_3600/calm": "forest",
