@@ -14,6 +14,33 @@ const TURBO_DEPTH := 5.2
 const MAX_SWEEP_M := 85.0
 const PORTAL_CLEAR_WIDTH_M := 11.8
 const COLORS := [Color("24dfff"), Color("a371ff"), Color("ffc954")]
+const JUNGLE_EXIT := "res://assets/kart/production/tracks/jungle_temple/portal_exit.glb"
+const JUNGLE_EXIT_LOD := "res://assets/kart/production/tracks/jungle_temple/portal_exit_lod1.glb"
+const JUNGLE_TEMPLE := "res://assets/kart/scenery/landmarks/jungle_temple.glb"
+const PALM := "res://assets/kart/scenery/models/palme.glb"
+const FERN := "res://assets/kart/scenery/models/farnflur.glb"
+const BASALT := "res://assets/kart/signature/vulkanexpress/basalt_columns.glb"
+## distance, lateral metres, desired crest height, max horizontal span.
+const JUNGLE_SET := [
+	["AnkunftPalmeLinks", PALM, 626.0, -13.0, 9.0, 7.0],
+	["AnkunftPalmeRechts", PALM, 636.0, 12.0, 8.0, 5.0],
+	["Tempelterrasse", JUNGLE_TEMPLE, 670.0, 25.0, 18.0, 28.0],
+	["SchluchtSaeulen", BASALT, 731.0, -23.0, 15.0, 24.0],
+	["WipfelAnDerKurve", PALM, 779.0, 13.0, 10.0, 8.0],
+	["LavaBasalt", BASALT, 938.0, 23.0, 17.0, 24.0],
+	["WipfelVorDemFluss", PALM, 1050.0, -14.0, 11.0, 9.0],
+	["FarnVorDemFluss", FERN, 1131.0, 10.5, 3.0, 4.0],
+	["AnkunftFarn", FERN, 618.0, -10.0, 2.3, 3.5],
+	["AnkunftFarnRechts", FERN, 648.0, 12.0, 2.9, 6.0],
+	["WipfelBeimTempel", PALM, 659.0, -13.0, 13.0, 8.0],
+	["TempelFarn", FERN, 688.0, 12.0, 3.0, 6.0],
+	["PalmenpaarSchlucht", PALM, 747.0, 14.0, 11.0, 9.0],
+	["BasaltFarn", FERN, 952.0, -12.0, 3.0, 6.0],
+	["LavaRandpalme", PALM, 984.0, -14.0, 10.0, 9.0],
+	["FlussFarnLinks", FERN, 1103.0, -11.0, 3.0, 5.0],
+]
+const JUNGLE_LOW_COUNT := 8
+
 
 
 static func build(curve: Curve3D, low_profile: bool) -> Node3D:
@@ -49,7 +76,89 @@ static func build(curve: Curve3D, low_profile: bool) -> Node3D:
 		at.origin += at.basis.y * 0.09
 		marker.transform = at
 		stage.add_child(marker)
+	_add_jungle(stage, curve, low_profile)
 	return stage
+
+
+static func _add_jungle(stage: Node3D, curve: Curve3D, low_profile: bool) -> void:
+	var jungle := Node3D.new()
+	jungle.name = "Dschungelwelt"
+	stage.add_child(jungle)
+	# Soil extends past the widest roadside asset; decorative only, while
+	# the 4 km road remains the sole authoritative contact surface.
+	stage.add_child(_jungle_bank(curve, -1.0))
+	stage.add_child(_jungle_bank(curve, 1.0))
+	var exit_arch := _attach_model(jungle, curve, "Tempelausgang",
+		JUNGLE_EXIT_LOD if low_profile else JUNGLE_EXIT, 609.0)
+	if exit_arch != null:
+		exit_arch.scale.x = (ROAD.HALF_WIDTH * 2.0 + 1.0) / PORTAL_CLEAR_WIDTH_M
+		exit_arch.get_parent().set_meta("width_m", 15.0)
+	var count := JUNGLE_LOW_COUNT if low_profile else JUNGLE_SET.size()
+	for index in count:
+		var row: Array = JUNGLE_SET[index]
+		var d: float = row[2]
+		var side: float = row[3]
+		var model := _attach_model(jungle, curve, row[0], row[1], d, side)
+		if model != null:
+			_fit_roadside(model, float(row[4]), float(row[5]), absf(side))
+
+
+static func _jungle_bank(curve: Curve3D, side: float) -> MeshInstance3D:
+	var piece := MeshInstance3D.new()
+	piece.name = "DschungelBodenLinks" if side < 0.0 else "DschungelBodenRechts"
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for row in range(61):
+		var d := 598.0 + float(row) * 10.0
+		var placement := _placement(curve, d)
+		for edge in [ROAD.HALF_WIDTH - 0.08, 46.0]:
+			var drop := 0.03 if float(edge) < 10.0 else 0.34
+			surface.set_normal(placement.basis.y)
+			surface.set_uv(Vector2(float(edge), d) / 5.0)
+			surface.add_vertex(placement.origin + placement.basis.x * (side * float(edge)) -
+				placement.basis.y * drop)
+	for row in range(60):
+		var n := row * 2
+		for index in ([n, n + 2, n + 1, n + 1, n + 2, n + 3] if side > 0 else
+				[n, n + 1, n + 2, n + 1, n + 3, n + 2]):
+			surface.add_index(index)
+	piece.mesh = surface.commit()
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("34442c")
+	material.roughness = 1.0
+	piece.material_override = material
+	return piece
+
+
+static func _fit_roadside(model: Node3D, desired_height: float, max_span: float,
+		lateral: float) -> void:
+	var bounds := _visual_bounds(model, Transform3D.IDENTITY)
+	if not bounds.has_volume():
+		push_error("[PortalCity] Leeres Dschungelmodell: " + str(model.get_parent().name))
+		return
+	var safe_width := 2.0 * (lateral - ROAD.HALF_WIDTH - 1.25)
+	var span := minf(max_span, safe_width)
+	var factor := minf(desired_height / bounds.size.y,
+		span / maxf(bounds.size.x, bounds.size.z))
+	var center := bounds.get_center()
+	model.scale = Vector3.ONE * factor
+	model.position = Vector3(-center.x, -bounds.position.y, -center.z) * factor
+	model.get_parent().set_meta("width_m", bounds.size.x * factor)
+
+
+## Bounds from the imported engine meshes (including their local hierarchy).
+static func _visual_bounds(node: Node, transform: Transform3D) -> AABB:
+	var here := transform
+	if node is Node3D:
+		here = transform * (node as Node3D).transform
+	var result := AABB()
+	if node is MeshInstance3D and (node as MeshInstance3D).mesh != null:
+		result = here * (node as MeshInstance3D).mesh.get_aabb()
+	for child in node.get_children():
+		var addition := _visual_bounds(child, here)
+		if addition.has_volume():
+			result = result.merge(addition) if result.has_volume() else addition
+	return result
 
 
 static func _placement(curve: Curve3D, distance: float, lateral: float = 0.0) -> Transform3D:
@@ -75,6 +184,8 @@ static func _attach_model(stage: Node3D, curve: Curve3D, label: String, path: St
 	var marker := Node3D.new()
 	marker.name = label
 	marker.set_meta("model_path", path)
+	marker.set_meta("road_metres", distance)
+	marker.set_meta("road_lateral", lateral)
 	marker.transform = _placement(curve, distance, lateral)
 	stage.add_child(marker)
 	visual.name = "Originalmodell"

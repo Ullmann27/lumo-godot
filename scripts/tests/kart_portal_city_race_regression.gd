@@ -21,6 +21,7 @@ func _run() -> void:
 	_require(game.start_portal_city_qa(), "private city race entry starts")
 	_require(game.track_id == "portal_expedition_qa" and not game.menu_active, "real controller constructed requested track")
 	_require(game.world.has_node("LumoCity/Dschungelportal"), "city attached to the live KartWorld")
+	_require(game.world.has_node("LumoCity/Dschungelwelt/LavaBasalt/Originalmodell"), "real jungle stage in KartWorld")
 	_require(game.countdown > 0.0 and not game.racing, "actual start countdown active")
 	game.auto_gas = true
 	var top_speed := 0.0
@@ -29,12 +30,12 @@ func _run() -> void:
 		game._physics_process(1.0 / 60.0)
 		top_speed = maxf(top_speed, game.speed)
 		reached_boost = reached_boost or (game.action_pads_triggered > 0 and game.boost_time > 0.0)
-		if game.distance >= 610.0:
+		if game.distance >= 1100.0:
 			break
 		# Steer towards the middle from the actual local lane; no reposition or
 		# direct progress writes. The normal controls drive through the portal.
 		game.steering = clampf(-game.lane * 0.5, -0.5, 0.5)
-	_require(game.distance >= 610.0, "physics drive crossed first portal")
+	_require(game.distance >= 1100.0, "physics drive crossed jungle landmarks and basalt passage")
 	_require(game.action_pads_triggered == 3 and reached_boost, "actual powertrain received all three boosts")
 	_require(not game.finished and top_speed > 20.0, "normal acceleration, training doesn't create result")
 	_require(not FileAccess.file_exists(game.SESSION), "private training did not persist a real save")
