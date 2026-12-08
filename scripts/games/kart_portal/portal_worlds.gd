@@ -422,6 +422,18 @@ func _spark_mesh() -> QuadMesh:
 	material.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	# Soft round spark instead of a hard square.
+	var glow := GradientTexture2D.new()
+	glow.fill = GradientTexture2D.FILL_RADIAL
+	glow.fill_from = Vector2(0.5, 0.5)
+	glow.fill_to = Vector2(0.5, 0.0)
+	glow.width = 32
+	glow.height = 32
+	var falloff := Gradient.new()
+	falloff.set_color(0, Color(1, 1, 1, 1))
+	falloff.set_color(1, Color(1, 1, 1, 0))
+	glow.gradient = falloff
+	material.albedo_texture = glow
 	quad.material = material
 	return quad
 
