@@ -93,9 +93,10 @@ func _run() -> void:
 	var velocity_before := model.velocity
 	_integrate(2)
 	_check(model.velocity.dot(velocity_before) > 0.0, "rebase preserves velocity")
-	for id in FLIGHT.SUN_ID + 1:
-		_reset(FLIGHT.SUN if id == FLIGHT.SUN_ID else FLIGHT.CENTERS[id])
-		var centre := camera.position
+	for id in FLIGHT.BODY_COUNT:
+		_reset(Vector3.ZERO)
+		var centre: Vector3 = model.center(id)
+		camera.position = centre
 		var physical_radius: float = model.radius(id)
 		camera.position += Vector3.UP * (physical_radius + 1.0)
 		model.velocity = Vector3.DOWN * 650.0
@@ -113,8 +114,8 @@ func _run() -> void:
 		_check(camera.position.z < centre.z - 5.0 and model.contact < 0, "all bodies allow a manual fly-by with a clear path: %d" % id)
 	# Verify every ordered transfer in the actual game model; no one special planet pair.
 	var orbit_direction := Vector3(sin(0.28) * cos(0.2), sin(0.2), cos(0.28) * cos(0.2))
-	for from_id in FLIGHT.SUN_ID + 1:
-		for to_id in FLIGHT.SUN_ID + 1:
+	for from_id in FLIGHT.BODY_COUNT:
+		for to_id in FLIGHT.BODY_COUNT:
 			if from_id == to_id:
 				continue
 			_reset(Vector3.ZERO)

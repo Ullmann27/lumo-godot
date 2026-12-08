@@ -55,12 +55,12 @@ func _run() -> void:
 		_check(got.is_equal_approx(want), "%s lit from the actual Sun" % body.name)
 		_check(mesh.radial_segments <= 96 and mesh.rings <= 48, "%s respects segment budget" % body.name)
 	var earth := scene.bodies[2] as MeshInstance3D
-	var moon := earth.get_node_or_null("Mond") as MeshInstance3D
-	_check(moon != null and moon.get_parent() == earth, "separate 3D Moon follows Earth across rebases")
+	var moon := scene.viewport.get_node_or_null("Mond") as MeshInstance3D
+	_check(moon != null and moon in scene.solar_nodes and earth.get_node_or_null("Mond") == null, "independent 3D Moon rebases with other destinations and is not spun with earth's surface")
 	if moon != null:
 		_check(is_equal_approx(moon.mesh.radius / earth.mesh.radius, 0.273), "Moon-to-Earth radius ratio")
 		_check(moon.mesh.material.get_shader_parameter("surface_map") == APPEARANCE.MOON_MAP, "measured lunar texture used")
-		_check(moon.position.length() > earth.mesh.radius + moon.mesh.radius, "Moon does not intersect Earth")
+		_check((moon.position - earth.position).length() > earth.mesh.radius + moon.mesh.radius, "Moon does not intersect Earth")
 	var mars_mesh := (scene.bodies[3] as MeshInstance3D).mesh as SphereMesh
 	var jupiter_mesh := (scene.bodies[4] as MeshInstance3D).mesh as SphereMesh
 	_check(mars_mesh.material.get_shader_parameter("surface_map") == APPEARANCE.MARS_MAP, "Mars uses NASA Viking mosaic")
@@ -78,9 +78,13 @@ func _run() -> void:
 	_check((scene.sun.mesh as SphereMesh).material.shader == APPEARANCE.SOLAR, "Sun uses independent photosphere material")
 	var stars := 0
 	for child in scene.viewport.get_children():
-		if child is MultiMeshInstance3D:
+		if child is MultiMeshInstance3D and child.name != "Hauptguertel":
 			stars += child.multimesh.instance_count
 	_check(stars == 0, "no local tiled star meshes; full sky remains behind distant flight")
+	var belt := scene.viewport.get_node_or_null("Hauptguertel") as MultiMeshInstance3D
+	_check(belt != null and belt.multimesh.mesh is ArrayMesh and belt.multimesh.instance_count <= 112, "sparsely batched 3D belt, not replacement sky")
+	var vesta := scene.viewport.get_node_or_null("Vesta") as MeshInstance3D
+	_check(vesta != null and vesta.mesh is ArrayMesh and vesta.material_override is ShaderMaterial, "Vesta is rendered as its own irregular shape")
 	scene.queue_free()
 	await process_frame
 	print("[AstronomyAppearance] %d checks, %d failures" % [checks, failures])

@@ -1,4 +1,7 @@
 extends Node3D
+
+const SPACE_AUDIO := preload("res://scripts/learning/weltraum/space_audio.gd")
+var _flight_audio: Node
 ## Separate, offline science activity. No save writes or external media at runtime.
 const PLANETS = preload("res://scripts/learning/weltraum/planets.gd")
 const UI := preload("res://scripts/learning/weltraum/mission_theme.gd")
@@ -12,6 +15,7 @@ const FILMS := {
 	"water_cycle": {"title": "Vom Meer zur Wolke", "source": "res://assets/learning/research_films/wasser.ogv"},
 }
 const FLIGHT := preload("res://scripts/learning/weltraum/space_flight.gd")
+const SMALL_BODIES := preload("res://scripts/learning/weltraum/space_small_bodies.gd")
 const RADII := FLIGHT.RADII
 const COSMIC := preload("res://scripts/learning/weltraum/cosmic_flight.gd")
 const FRAME := preload("res://scripts/learning/weltraum/cockpit_frame.gd")
@@ -116,9 +120,17 @@ var solar_nodes: Array[Node3D] = []
 var solar_pose := Transform3D.IDENTITY
 var scale_button: Button
 var galactic_facts: Label
+var celestial_readout: Label
+var celestial_scroll: ScrollContainer
+var solar_target_buttons: Array[Button] = []
 var saved_solar_mode := FLIGHT.Mode.ORBIT
 
 func _ready() -> void:
+	_flight_audio = SPACE_AUDIO.new()
+	_flight_audio.name = "SpaceAudio"
+	add_child(_flight_audio)
+	var sound: Variant = _launch_options().get("soundEnabled", true)
+	_flight_audio.set_host_sound_enabled(not (sound == false or str(sound).to_lower() in ["false", "0", "off", "no"]))
 	var hud := CanvasLayer.new()
 	add_child(hud)
 	var screen := ColorRect.new()
@@ -241,6 +253,18 @@ func _ready() -> void:
 	galactic_facts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	galactic_facts.hide()
 	map_page.add_child(galactic_facts)
+	celestial_scroll = ScrollContainer.new()
+	celestial_scroll.name = "SolarFieldNotes"
+	celestial_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	celestial_scroll.custom_minimum_size.y = 90.0
+	celestial_scroll.add_theme_stylebox_override("panel", UI.surface(Color("#ec102234"), Color("#456c7e"), 12, 8))
+	map_page.add_child(celestial_scroll)
+	celestial_readout = UI.label("", 16)
+	celestial_readout.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	celestial_readout.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	celestial_readout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	celestial_scroll.add_child(celestial_readout)
+	_set_celestial_open(false)
 	cockpit_deck = PanelContainer.new()
 	cockpit_deck.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cockpit_deck.add_theme_stylebox_override("panel", UI.surface(Color("#ec102234"), Color("#456c7e"), 12, 8))
@@ -346,7 +370,17 @@ func _ready() -> void:
 		choice.name = "Planet" + str(i)
 		row.add_child(choice)
 		planet_buttons.append(choice)
-	row.add_child(_button("Sonne", _atlas_destination.bind(FLIGHT.SUN_ID)))
+		solar_target_buttons.append(choice)
+	var small_targets := HFlowContainer.new()
+	small_targets.name = "WeitereHimmelskoerper"
+	page.add_child(small_targets)
+	for id in range(FLIGHT.SUN_ID, FLIGHT.BODY_COUNT):
+		var label := _name_for(id) + (" · Hauptgürtel" if id == FLIGHT.VESTA_ID else "")
+		var choice := _button(label, _atlas_destination.bind(id))
+		choice.toggle_mode = true
+		choice.name = "SolarDestination" + str(id)
+		small_targets.add_child(choice)
+		solar_target_buttons.append(choice)
 	page.add_child(_button("Forschungsfilme", _show_films))
 	var sources: String = viewport.get_node("AstronomischerSternhimmel").get_meta("source_credit")
 	var credit := UI.label(sources, 13, UI.MUTED)
@@ -465,16 +499,19 @@ func _toggle_atlas() -> void:
 	_update_beacon()
 
 func _atlas_destination(i: int) -> void:
-	if i < 0 or i > FLIGHT.SUN_ID or book_visible or is_instance_valid(gravity_lab):
+	if i < 0 or i >= FLIGHT.BODY_COUNT or book_visible or is_instance_valid(gravity_lab):
 		return
 	if atlas.visible:
 		_toggle_atlas()
 	_set_beacon_target(i)
 
 func _set_beacon_target(i: int) -> void:
+	if i != beacon_target and is_instance_valid(_flight_audio) and _flight_open():
+		_flight_audio.set_flight_active(true)
+		_flight_audio.play_nav_cue()
 	beacon_target = i
-	for n in planet_buttons.size():
-		planet_buttons[n].set_pressed_no_signal(n == i)
+	for n in solar_target_buttons.size():
+		solar_target_buttons[n].set_pressed_no_signal(n == i)
 	_update_navigation()
 
 func _toggle_autopilot() -> void:
@@ -548,7 +585,6 @@ func _build_space() -> void:
 			body.mesh = sphere
 			# Put Africa and Europe in the opening view with the sun at left.
 			body.rotation.y = -PI * 1.10
-			body.add_child(Appearance.moon(RADII[i], sunlight))
 		else:
 			body.mesh = Appearance.planet(i, RADII[i], sunlight)
 		bodies.append(body)
@@ -562,6 +598,19 @@ func _build_space() -> void:
 	sun.mesh = Appearance.sun(FLIGHT.SUN_RADIUS)
 	viewport.add_child(sun)
 	solar_nodes.append(sun)
+	var moon_at := _center(FLIGHT.MOON_ID)
+	var moon := Appearance.moon(flight.radius(FLIGHT.MOON_ID), (_center(FLIGHT.SUN_ID) - moon_at).normalized())
+	moon.position = moon_at
+	viewport.add_child(moon)
+	solar_nodes.append(moon)
+	var vesta_at := _center(FLIGHT.VESTA_ID)
+	var vesta := Appearance.vesta(flight.radius(FLIGHT.VESTA_ID), (_center(FLIGHT.SUN_ID) - vesta_at).normalized())
+	vesta.position = vesta_at
+	viewport.add_child(vesta)
+	solar_nodes.append(vesta)
+	var belt := Appearance.asteroid_belt(_center(FLIGHT.SUN_ID), vesta_at)
+	viewport.add_child(belt)
+	solar_nodes.append(belt)
 	_add_orbits()
 	cosmic = COSMIC.new()
 	viewport.add_child(cosmic)
@@ -593,7 +642,7 @@ func _add_orbits() -> void:
 	viewport.add_child(orbit_paths)
 
 func select_planet(index: int) -> void:
-	if index < 0 or index > FLIGHT.SUN_ID or book_visible or is_instance_valid(gravity_lab):
+	if index < 0 or index >= FLIGHT.BODY_COUNT or book_visible or is_instance_valid(gravity_lab):
 		return
 	looking_home = false
 	zoom = 1.0
@@ -607,6 +656,8 @@ func select_planet(index: int) -> void:
 func _set_planet_context(index: int) -> void:
 	# The Atlas and cockpit share a destination, including discoveries made by hand.
 	# Updating this context must not move the physical camera or interrupt thrust.
+	if planet != index:
+		_set_celestial_open(false)
 	planet = index
 	var world_name := _name_for(index)
 	earth_lesson.visible = index == EARTH
@@ -615,19 +666,37 @@ func _set_planet_context(index: int) -> void:
 	title_label.text = world_name
 	if index == FLIGHT.SUN_ID:
 		fact_label.text = "Die Sonne ist unser Stern. Größen vergrößert, Abstände verkürzt."
+	elif index >= FLIGHT.MOON_ID:
+		fact_label.text = _small_body_notes(index)
 	else:
 		fact_label.text = "%s Mio. km von der Sonne · Größen vergrößert, Abstände verkürzt.\n%s" % [
 			str(PLANETS.DISTANCES[index]).replace(".", ","), PLANETS.FACTS[index]]
 	if index == EARTH:
 		fact_label.text += "\nErdkarte: NASA / Reto Stöckli und Robert Simmon"
-	spotlight_button.text = "Film" if index in [EARTH, SATURN] else "3D-Clip"
+	_spotlight_for(index)
 	home_button.disabled = index == EARTH
 	home_button.text = "Zur Erde schauen"
-	for i in planet_buttons.size():
-		planet_buttons[i].set_pressed_no_signal(i == index)
+	for i in solar_target_buttons.size():
+		solar_target_buttons[i].set_pressed_no_signal(i == index)
 
 func _name_for(index: int) -> String:
+	if index >= FLIGHT.MOON_ID:
+		return SMALL_BODIES.NAMES[index - FLIGHT.MOON_ID]
 	return "Sonne" if index == FLIGHT.SUN_ID else PLANETS.NAMES[index]
+
+func _small_body_notes(index: int) -> String:
+	return SMALL_BODIES.FACTS[index - FLIGHT.MOON_ID] + "\n" + SMALL_BODIES.SCALE_NOTE
+
+func _set_celestial_open(opened: bool) -> void:
+	celestial_scroll.visible = opened
+	celestial_readout.visible = opened
+	celestial_scroll.scroll_vertical = 0
+
+func _spotlight_for(index: int) -> void:
+	if index >= FLIGHT.MOON_ID:
+		spotlight_button.text = "Wissen schließen" if celestial_readout.visible else "Wissen"
+	else:
+		spotlight_button.text = "Film" if index in [EARTH, SATURN] else "3D-Clip"
 
 func _refresh_bodies() -> void:
 	for body in bodies:
@@ -730,7 +799,7 @@ func _pick_body(pixel: Vector2) -> void:
 	var ray := camera.project_ray_normal(pixel)
 	var nearest := INF
 	var selected := -1
-	for i in FLIGHT.SUN_ID + 1:
+	for i in FLIGHT.BODY_COUNT:
 		var offset := _center(i) - camera.position
 		var forward := offset.dot(ray)
 		if forward <= 0.0 or forward >= nearest:
@@ -764,6 +833,10 @@ func _open_planet_film() -> void:
 		play_film("earth_day")
 	elif planet == SATURN:
 		play_film("saturn_rings")
+	elif planet >= FLIGHT.MOON_ID:
+		celestial_readout.text = _small_body_notes(planet)
+		_set_celestial_open(not celestial_readout.visible)
+		_spotlight_for(planet)
 	else:
 		_start_tour()
 
@@ -879,7 +952,7 @@ func _set_scale(next: int) -> void:
 		flight.view_basis = solar_camera_look
 		title_label.text = _name_for(planet)
 		scale_button.text = "Weiter ins All"
-		spotlight_button.text = "Film" if planet in [EARTH, SATURN] else "3D-Clip"
+		_spotlight_for(planet)
 		hint.text = FLIGHT_HINT
 	else:
 		camera.position = Vector3(0, 22, 38)
@@ -888,6 +961,7 @@ func _set_scale(next: int) -> void:
 		flight.enter_free(camera)
 		title_label.text = COSMIC.TITLES[next]
 		scale_button.text = "Ins tiefe All" if next == 1 else "Zum Sonnensystem"
+		_set_celestial_open(false)
 		spotlight_button.text = "Scannen"
 		spotlight_button.disabled = false
 		galactic_facts.text = cosmic.scan(camera.position + flight.origin)
@@ -922,7 +996,7 @@ func _update_navigation() -> void:
 	if flight.mode == FLIGHT.Mode.FREE:
 		var nearest := -1
 		var best := INF
-		for i in FLIGHT.SUN_ID + 1:
+		for i in FLIGHT.BODY_COUNT:
 			var d := camera.position.distance_to(_center(i)) / flight.radius(i)
 			if d < 6.0 and d < best:
 				nearest = i
@@ -946,14 +1020,14 @@ func _update_navigation() -> void:
 	guided.text = "Autopilot aus" if flight.mode == FLIGHT.Mode.APPROACH else "Autopilot"
 	guided.disabled = beacon_target < 0 and flight.mode != FLIGHT.Mode.APPROACH
 	var distance := camera.position.distance_to(_center(planet))
-	spotlight_button.disabled = flight.mode == FLIGHT.Mode.APPROACH or distance > flight.radius(planet) * 8.0
+	spotlight_button.disabled = flight.mode == FLIGHT.Mode.APPROACH or (not celestial_readout.visible and distance > flight.radius(planet) * 8.0)
 	_update_beacon()
 
 func _cycle_beacon() -> void:
 	if not beacon_row.is_visible_in_tree() or not _flight_open():
 		return
-	# All nine solar destinations plus off. Never set flight.target here.
-	_set_beacon_target((beacon_target + 2) % (FLIGHT.SUN_ID + 2) - 1)
+	# All solar destinations plus off. Never set flight.target here.
+	_set_beacon_target((beacon_target + 2) % (FLIGHT.BODY_COUNT + 1) - 1)
 
 func _update_beacon() -> void:
 	beacon_row.visible = _flight_open() and cosmic.sector == 0 and flight.mode == FLIGHT.Mode.FREE
@@ -1010,7 +1084,24 @@ func _end_tour() -> void:
 		control.show()
 	_update_beacon()
 
+func _sync_flight_audio() -> void:
+	if not is_instance_valid(_flight_audio):
+		return
+	var cockpit_open := is_visible_in_tree() and is_instance_valid(camera) and _flight_open()
+	_flight_audio.set_flight_active(cockpit_open)
+	# Browser-free video owns its soundtrack. Future coaching can use the native voice manager.
+	_flight_audio.set_speech_active(book_visible or film_time >= 0.0)
+	var under_thrust: bool = flight.thrust or not flight.translation.is_zero_approx()
+	if flight.mode == FLIGHT.Mode.APPROACH:
+		_flight_audio.set_thrust(0.35 if cockpit_open else 0.0)
+	elif cockpit_open and (under_thrust or flight.braking or held_keys.has(KEY_SPACE)):
+		_flight_audio.set_thrust(0.90 if under_thrust else 0.33)
+	else:
+		_flight_audio.set_thrust(0.0)
+
+
 func _process(delta: float) -> void:
+	_sync_flight_audio()
 	if arrival_clock >= 0.0:
 		_step_arrival(delta)
 		return
@@ -1137,6 +1228,9 @@ func return_to_menu() -> void:
 		_end_tour()
 	elif atlas.visible:
 		_toggle_atlas()
+	elif celestial_readout.visible:
+		_set_celestial_open(false)
+		_spotlight_for(planet)
 	elif cosmic.sector > 0:
 		_set_scale(0)
 	else:

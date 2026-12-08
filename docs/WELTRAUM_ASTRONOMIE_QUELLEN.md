@@ -22,3 +22,20 @@ Merkur, Venus, Saturn, Uranus und Neptun sind in diesem Stand noch bewusst **ill
 | Mond | `f7130a1822681fa7512d7dcfd40db8c10b9ba4f06777910348698260ed7a2170` | `7a19ad403c1762914b2bda28a5477c04e3b5b497c84be9c2b0505a9e49bbe16b` |
 | Mars | `0f9a3faf586ac857623660504e63dd3e2b8358203d8d0c32c27c5fe1585548c6` | `6797c4d3bacb4cea7dd741be5b8b2bce60e34f27d23873c4f1831e6ed31b257d` |
 | Jupiter | `c3b915227ef88899a07a2b62584d9303d77d3491b9bb7de8824fb6df4a52f7b2` | `a0349a8a5355e32929f5d0ad574670ba744d907a66549c1b02b1dfad2c800f2f` |
+
+## Eigenständige Nahziele: Mond und 4 Vesta
+
+- **Mond:** [NASA Science – Moon Facts](https://science.nasa.gov/moon/facts/) belegt
+  die mittlere Entfernung von 384.400 km und warum dieselbe Mondseite im
+  Wesentlichen zur Erde zeigt. Die vorhandene LROC-Karte bleibt unverändert.
+  Das Größenverhältnis zur Erde ist etwa 0,273; der Abstand zur Erde ist im
+  Modell stark verkleinert. Die feste Startposition ist keine Ephemeride.
+- **4 Vesta:** [NASA Science – 4 Vesta](https://science.nasa.gov/solar-system/asteroids/4-vesta/)
+  belegt, dass Dawn Vesta umkreiste. Der Durchmesser ist auf ungefähr 530 km
+  gerundet ([NASA-Aufnahme](https://science.nasa.gov/photojournal/vestas-surface-comes-into-view/)).
+  Das Felsmodell ist eigens prozedural erstellt, nicht aus einem vermessenen
+  Vesta-Geländemodell. Seine dargestellte Größe und Lage sind bewusst didaktisch.
+- Der [Hauptgürtel liegt zwischen Mars und Jupiter](https://science.nasa.gov/solar-system/asteroids/).
+  Die wenigen vergrößerten, gebündelt dargestellten Felsbrocken veranschaulichen
+  ihn. Sie sind keine individuellen Katalogobjekte oder Kollisionshindernisse.
+  Vesta und Mond sind jeweils echte eigenständige Ziele mit Kollisionsgrenze.

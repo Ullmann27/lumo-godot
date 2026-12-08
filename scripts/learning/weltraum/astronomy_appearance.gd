@@ -70,14 +70,12 @@ static func surface(map: Texture2D, color: Color, atmosphere: Color, pattern: in
 	return material
 
 
-static func moon(earth_radius: float, sun_dir: Vector3) -> MeshInstance3D:
+static func moon(radius: float, sun_dir: Vector3) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.name = "Mond"
-	var moon_mesh := sphere(earth_radius * 0.273, 64)
+	var moon_mesh := sphere(radius, 64)
 	moon_mesh.material = surface(MOON_MAP, Color.WHITE, Color.TRANSPARENT, 0, sun_dir)
 	node.mesh = moon_mesh
-	# Classroom scale: measured radius ratio, compressed separation. No claim of live ephemerides.
-	node.position = Vector3(3.9, 0.33, -2.05) * earth_radius
 	return node
 
 
@@ -102,3 +100,69 @@ static func sun(radius: float) -> SphereMesh:
 	material.shader = SOLAR
 	mesh.material = material
 	return mesh
+
+
+static func vesta(radius: float, sun_dir: Vector3) -> MeshInstance3D:
+	# Bounded procedural geometry, not an imported shape reconstruction.
+	var node := MeshInstance3D.new()
+	node.name = "Vesta"
+	node.mesh = _rock(radius, 36)
+	node.material_override = surface(null, Color("#81776f"), Color.TRANSPARENT, 1, sun_dir)
+	return node
+
+
+static func asteroid_belt(sun_at: Vector3, vesta_at: Vector3) -> MultiMeshInstance3D:
+	# Exaggerated representative silhouettes, not a dense flight hazard.
+	# Every rock is real 3D geometry, batched into one draw call.
+	var node := MultiMeshInstance3D.new()
+	node.name = "Hauptguertel"
+	node.position = sun_at
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("#797778")
+	material.roughness = 1.0
+	var rock := _rock(1.0, 8)
+	rock.surface_set_material(0, material)
+	var field := MultiMesh.new()
+	field.transform_format = MultiMesh.TRANSFORM_3D
+	field.mesh = rock
+	var objects := asteroid_belt_layout(sun_at, vesta_at)
+	field.instance_count = objects.size()
+	for index in objects.size():
+		field.set_instance_transform(index, objects[index])
+	node.multimesh = field
+	return node
+
+
+static func asteroid_belt_layout(sun_at: Vector3, vesta_at: Vector3) -> Array[Transform3D]:
+	var objects: Array[Transform3D] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 675430
+	for index in 112:
+		var azimuth := TAU * float(index) / 112.0 + rng.randf_range(-0.02, 0.02)
+		var distance := rng.randf_range(31.5, 37.5)
+		var local := Vector3(cos(azimuth) * distance, rng.randf_range(-1.6, 1.6), sin(azimuth) * distance)
+		if (sun_at + local).distance_to(vesta_at) < 2.4:
+			continue
+		var size := rng.randf_range(0.06, 0.24)
+		var axes := Basis.from_euler(Vector3(rng.randf() * TAU, rng.randf() * TAU, rng.randf() * TAU))
+		objects.append(Transform3D(axes.scaled(Vector3(size, size * 0.84, size * 0.75)), local))
+	return objects
+
+
+static func _rock(radius: float, segments: int) -> ArrayMesh:
+	var source := sphere(radius, segments)
+	var data := source.get_mesh_arrays()
+	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+	for index in points.size():
+		var vertex := points[index]
+		var direction := vertex / radius
+		var relief := 0.86 + 0.07 * sin(direction.x * 11.0 + direction.z * 3.0) * cos(direction.y * 8.0)
+		# Flattening in one direction distinguishes it from the eight planets.
+		points[index] = vertex * Vector3(1.0, 0.79, 0.91) * relief
+	data[Mesh.ARRAY_VERTEX] = points
+	var unlit := ArrayMesh.new()
+	unlit.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data)
+	var tool := SurfaceTool.new()
+	tool.create_from(unlit, 0)
+	tool.generate_normals()
+	return tool.commit()

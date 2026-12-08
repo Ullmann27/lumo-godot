@@ -1,5 +1,6 @@
 extends RefCounted
 ## Model units, not astronomical scale. The planet facts keep real distances.
+const SMALL_BODIES := preload("res://scripts/learning/weltraum/space_small_bodies.gd")
 const SUN := Vector3(-12, 1, -34)
 const CENTERS := [Vector3(-9, 0, -29), Vector3(-16, 0.4, -23), Vector3(0, 0, 0),
 	Vector3(9, -1, -12), Vector3(22, 1, -51), Vector3(-43, 2.4, -70),
@@ -7,6 +8,9 @@ const CENTERS := [Vector3(-9, 0, -29), Vector3(-16, 0.4, -23), Vector3(0, 0, 0),
 const RADII := [0.65, 1.1, 1.5, 0.85, 4.6, 3.5, 2.3, 2.2]
 const SUN_RADIUS := 3.5
 const SUN_ID := 8
+const MOON_ID := SMALL_BODIES.MOON_ID
+const VESTA_ID := SMALL_BODIES.VESTA_ID
+const BODY_COUNT := VESTA_ID + 1
 const REBASE_DISTANCE := 320.0
 const MODEL_SPEEDS := [4.5, 27.0, 92.0]
 const CALM_MODEL_SPEEDS := [3.0, 10.0, 34.0]
@@ -48,9 +52,15 @@ var duration := 0.0
 var contact := -1
 
 func center(id: int) -> Vector3:
+	if id >= MOON_ID:
+		return SMALL_BODIES.CENTERS[id - MOON_ID] - origin
 	return (SUN if id == SUN_ID else CENTERS[id]) - origin
 
 func radius(id: int) -> float:
+	if id == MOON_ID:
+		return RADII[2] * SMALL_BODIES.EARTH_RADIUS_RATIO
+	if id == VESTA_ID:
+		return SMALL_BODIES.VESTA_RADIUS
 	return SUN_RADIUS if id == SUN_ID else RADII[id]
 
 func speed_limit(reduced: bool, deep_space: bool = false) -> float:
@@ -206,7 +216,7 @@ func _clearance_radius(id: int) -> float:
 	return radius(id) + maxf(0.025, radius(id) * 0.04)
 
 func _clearance(p: Vector3) -> Vector3:
-	for i in SUN_ID + 1:
+	for i in BODY_COUNT:
 		var offset := p - center(i)
 		var limit := _clearance_radius(i)
 		if offset.length_squared() < limit * limit:
@@ -221,7 +231,7 @@ func _sweep(from: Vector3, to: Vector3) -> Vector3:
 	if length_squared < 0.00000001:
 		return _clearance(safe + step_vector)
 	var first := 1.0
-	for i in SUN_ID + 1:
+	for i in BODY_COUNT:
 		var offset := safe - center(i)
 		var limit := _clearance_radius(i)
 		var half_b := offset.dot(step_vector)
