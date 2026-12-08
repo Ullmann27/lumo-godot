@@ -786,6 +786,10 @@ func _build_portal(id: String, d: float) -> void:
 func _build_scenery(id: String, d: float) -> void:
 	var root := _station(id, d)
 	var sun := Vector3(0.4, 0.6, 0.7).normalized()
+	if id in ["space_earth", "space_saturn"]:
+		# Planets belong to the orbit sky only; PortalWelten hides them elsewhere.
+		root.set_meta("world_only", "space")
+		root.set_meta("cull_radius", 2000.0)
 	match id:
 		"ocean_whale":
 			var whale := _attach(root, "Wal", "res://assets/kart/production/windwerk/wind_whale.glb", d, 14.0)

@@ -95,6 +95,8 @@ static func _add_ocean(stage: Node3D, curve: Curve3D, low_profile: bool) -> void
 	var ocean := OCEAN.new()
 	ocean.build(func(d: float, lane: float) -> Transform3D: return _placement(curve, d, lane), low_profile)
 	stage.add_child(ocean)
+	ocean.set_meta("road_metres", 1500.0)
+	ocean.set_meta("cull_radius", 950.0)
 	var portal := _attach_model(ocean, curve, "Tauchportal", OCEAN_ASSETS + "tunnel_ring.glb", 1200.0)
 	if portal != null:
 		var bounds := _visual_bounds(portal, Transform3D.IDENTITY)
@@ -119,6 +121,8 @@ static func _add_jungle(stage: Node3D, curve: Curve3D, low_profile: bool) -> voi
 	var jungle := Node3D.new()
 	jungle.name = "Dschungelwelt"
 	stage.add_child(jungle)
+	jungle.set_meta("road_metres", 900.0)
+	jungle.set_meta("cull_radius", 950.0)
 	# Soil extends past the widest roadside asset; decorative only, while
 	# the 4 km road remains the sole authoritative contact surface.
 	stage.add_child(_jungle_bank(curve, -1.0))
@@ -141,6 +145,8 @@ static func _add_jungle(stage: Node3D, curve: Curve3D, low_profile: bool) -> voi
 static func _jungle_bank(curve: Curve3D, side: float) -> MeshInstance3D:
 	var piece := MeshInstance3D.new()
 	piece.name = "DschungelBodenLinks" if side < 0.0 else "DschungelBodenRechts"
+	piece.set_meta("road_metres", 900.0)
+	piece.set_meta("cull_radius", 950.0)
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for row in range(61):

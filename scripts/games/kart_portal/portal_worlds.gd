@@ -13,6 +13,10 @@ const STERNWARTE_SKY = preload("res://assets/shaders/signature/sternwarte_sky.gd
 const VEIL_M := 45.0
 const BOUNDARIES := [600.0, 1200.0, 1800.0, 2400.0, 3000.0, 3600.0]
 const OUTER := ["sky", "crystal", "space", "finale"]
+## Distance culling: scenery further than this along the road is hidden
+## (keeps draw calls low on mobile; the road itself always stays).
+const CULL_M := 650.0
+const CULL_STEP_M := 40.0
 
 ## sun: rotation, colour, energy; ambient colour/energy; fog colour/density.
 const LOOKS := {
@@ -22,8 +26,8 @@ const LOOKS := {
 		"amb": Color("6fd3ff"), "amb_e": 0.50, "fog": Color("3b2a78"), "fog_d": 0.0024, "exposure": 1.05},
 	"space": {"sun_rot": Vector3(-22, -70, 0), "sun": Color("fffaf0"), "sun_e": 1.35,
 		"amb": Color("5a6a90"), "amb_e": 0.22, "fog": Color("05070f"), "fog_d": 0.0, "exposure": 1.0},
-	"finale": {"sun_rot": Vector3(-14, 160, 0), "sun": Color("ffb36b"), "sun_e": 1.05,
-		"amb": Color("ffd2a8"), "amb_e": 0.40, "fog": Color("ff9a7a"), "fog_d": 0.0012, "exposure": 1.05},
+	"finale": {"sun_rot": Vector3(-12, 160, 0), "sun": Color("ffb36b"), "sun_e": 1.25,
+		"amb": Color("c9a2d8"), "amb_e": 0.30, "fog": Color("8a5a8c"), "fog_d": 0.0005, "exposure": 1.0},
 }
 
 ## Original crystal field models (mobile LOD on low profile).
@@ -54,6 +58,9 @@ var _base := {}
 var _skies := {}
 var _current_sky := ""
 var _lights: Array = []
+var _cullables: Array = []
+var _last_cull := -1000.0
+var hidden_count := 0
 var last_world := ""
 var last_veil := 0.0
 
@@ -133,6 +140,8 @@ func _ribbon(label: String, from: float, to: float, depth: float, half_width: fl
 	node.mesh = surface.commit()
 	node.material_override = material
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.set_meta("road_metres", (from + to) * 0.5)
+	node.set_meta("cull_radius", (to - from) * 0.5 + CULL_M)
 	add_child(node)
 	return node
 
@@ -166,6 +175,7 @@ func _crystal_field() -> void:
 		holder.transform = _placement(d, lateral)
 		holder.transform.origin.y -= 1.0
 		holder.set_meta("model_path", path)
+		holder.set_meta("road_metres", d)
 		add_child(holder)
 		var model := scene.instantiate() as Node3D
 		model.name = "Originalmodell"
@@ -203,6 +213,7 @@ func _finale_set() -> void:
 		holder.name = "Finale_%s_%d" % [str(row[0]).get_file().get_basename(), int(row[1])]
 		holder.transform = _placement(float(row[1]), float(row[2]))
 		holder.set_meta("model_path", str(row[0]))
+		holder.set_meta("road_metres", float(row[1]))
 		add_child(holder)
 		var model := scene.instantiate() as Node3D
 		model.name = "Originalmodell"
@@ -253,6 +264,42 @@ func _find_environment() -> void:
 		"fog_sky": _env.fog_sky_affect}
 
 
+func _collect_cullables() -> void:
+	var stage := get_parent()
+	if stage == null:
+		return
+	for group in [stage, stage.get_node_or_null("Dschungelwelt"), stage.get_node_or_null("Ozeanwelt"),
+			stage.get_node_or_null("PortalEreignisse"), self]:
+		if group == null:
+			continue
+		for child in group.get_children():
+			if child is Node3D and child.has_meta("road_metres") and not str(child.name).ends_with("_Warnung"):
+				_cullables.append(child)
+
+
+func _circular(a: float, b: float) -> float:
+	var gap := absf(fposmod(a, lap_length) - fposmod(b, lap_length))
+	return minf(gap, lap_length - gap)
+
+
+func _cull(d: float, world: String, veil: float) -> void:
+	if _cullables.is_empty():
+		_collect_cullables()
+	if absf(d - _last_cull) < CULL_STEP_M and veil <= 0.0:
+		return
+	_last_cull = d
+	hidden_count = 0
+	for node in _cullables:
+		if not is_instance_valid(node):
+			continue
+		var show := _circular(d, float(node.get_meta("road_metres"))) <= float(node.get_meta("cull_radius", CULL_M))
+		if node.has_meta("world_only"):
+			show = show and (world == str(node.get_meta("world_only")) or veil > 0.0)
+		(node as Node3D).visible = show
+		if not show:
+			hidden_count += 1
+
+
 func world_at(lap_metres: float) -> String:
 	return PLAN.world_at(clampf(fposmod(lap_metres, lap_length), 0.0, float(PLAN.LENGTH_METERS)))
 
@@ -299,6 +346,7 @@ func update(distance: float) -> void:
 	_env.fog_light_color = fog_colour.lerp(Color(0.92, 0.94, 1.0), veil * 0.35)
 	_env.fog_density = lerpf(density, 0.045, pow(veil, 1.6))
 	_env.fog_sky_affect = lerpf(float(_base.get("fog_sky", 1.0)), 1.0, veil)
+	_cull(d, world, veil)
 	for light in _lights:
 		(light as OmniLight3D).visible = world == "crystal"
 	last_world = world
