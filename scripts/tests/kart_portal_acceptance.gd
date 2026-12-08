@@ -254,6 +254,16 @@ func _race(i: int) -> void:
 		if steps % 600 == 0:
 			peak = maxf(peak, Performance.get_monitor(Performance.MEMORY_STATIC))
 			await process_frame
+	# Auslaufen: nach dem Zieleinlauf fahren die Rivalen regulär weiter, bis alle
+	# im Ziel sind (Spiel begrenzt auf RULES_RUNOUT_MAX_S). Gemessen wird danach.
+	var runout_steps := 0
+	if game.has_method("rules_rivals_running"):
+		while game.rules_rivals_running() and runout_steps < int(130.0 / STEP):
+			game._physics_process(STEP)
+			runout_steps += 1
+			if runout_steps % 600 == 0:
+				await process_frame
+	row.runout_s = snappedf(runout_steps * STEP, 0.1)
 	step_us.sort()
 	row.steps = steps
 	row.distance_m = snappedf(float(game.distance), 0.1)

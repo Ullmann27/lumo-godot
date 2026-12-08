@@ -1213,6 +1213,7 @@ func qa_force_respawn() -> Dictionary:
 ## Vor dem Weltaufbau: Seed festlegen und Startaufstellung für das Feld.
 func _rules_prepare_race() -> void:
 	rules_regulator = null
+	rules_runout_time = 0.0
 	_rules_dodge_side.clear()
 	_rules_dodge_clear.clear()
 	rules_portal_plans.clear()
@@ -1285,6 +1286,41 @@ func _rules_update_gates() -> void:
 			opponents[i].transform = world.reset_transform(opponent_distances[i], opponent_lanes[i])
 			opponent_headings[i] = _heading(opponent_distances[i])
 			rules_regulator.notify_respawn(i + 1, opponent_distances[i], "missed_gate", elapsed)
+
+
+## Auslaufen nach dem Zieleinlauf des Kindes: Früher fror das ganze Feld an der
+## Ziellinie ein, Rivalen 1–9 % vor dem Ziel kamen nie an (Portal-Abnahme 0/5,
+## 0/7, 2/11). Jetzt fahren sie mit derselben KI und demselben Gate-Regler weiter,
+## bis alle im Ziel sind (höchstens RULES_RUNOUT_MAX_S Sekunden).
+const RULES_RUNOUT_MAX_S := 120.0
+var rules_runout_time: float = 0.0
+
+
+func rules_rivals_running() -> bool:
+	if rules_regulator == null or mode in ["arena", "training"] or not finished or opponents.is_empty():
+		return false
+	if rules_runout_time >= RULES_RUNOUT_MAX_S:
+		return false
+	for i in range(opponents.size()):
+		if not rules_regulator.is_finished(i + 1):
+			return true
+	return false
+
+
+func _rules_rival_runout(delta: float) -> void:
+	rules_runout_time += delta
+	_drive_opponents(delta)
+	for i in range(opponents.size()):
+		if rules_regulator.is_finished(i + 1):
+			continue
+		var rival: Dictionary = rules_regulator.advance(i + 1, opponent_distances[i], opponent_lanes[i],
+			delta, 60.0, elapsed + rules_runout_time)
+		if bool(rival.respawn_required):
+			opponent_distances[i] = float(rival.respawn.distance)
+			opponent_lanes[i] = float(rival.respawn.lane)
+			opponents[i].transform = world.reset_transform(opponent_distances[i], opponent_lanes[i])
+			opponent_headings[i] = _heading(opponent_distances[i])
+			rules_regulator.notify_respawn(i + 1, opponent_distances[i], "missed_gate", elapsed + rules_runout_time)
 
 
 func _rules_respawn_player(point: Dictionary) -> void:
@@ -2575,6 +2611,8 @@ func _race_physics_step(delta: float) -> void:
 	_advance_jungle_world(delta)
 	_advance_garden_world(delta)
 	_advance_signature_world(delta)
+	if finished and not paused and rules_rivals_running():
+		_rules_rival_runout(delta)
 	if finished and finish_cine_left > 0.0:
 		if not paused:
 			_update_finish_cine(delta)
@@ -4761,7 +4799,8 @@ func _update_vehicles(_delta: float) -> void:
 		drive_fx.advance(_delta)
 	if is_instance_valid(spectacle):
 		spectacle.advance(_delta)
-	if not enabled:
+	# Beim Auslaufen nach dem Zieleinlauf behalten die Rivalen ihr echtes Tempo.
+	if not enabled and not rules_rivals_running():
 		for kart in opponents:
 			kart.set_motion(0, 0, false, false)
 	for i in range(opponents.size()):
