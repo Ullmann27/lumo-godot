@@ -15,6 +15,7 @@ const MAX_SWEEP_M := 85.0
 const PORTAL_CLEAR_WIDTH_M := 11.8
 const COLORS := [Color("24dfff"), Color("a371ff"), Color("ffc954")]
 const OCEAN = preload("res://scripts/games/kart_portal/portal_ocean.gd")
+const EVENTS = preload("res://scripts/games/kart_portal/portal_events.gd")
 const OCEAN_ASSETS := "res://assets/kart/signature/kristallflut/"
 const JUNGLE_EXIT := "res://assets/kart/production/tracks/jungle_temple/portal_exit.glb"
 const JUNGLE_EXIT_LOD := "res://assets/kart/production/tracks/jungle_temple/portal_exit_lod1.glb"
@@ -80,6 +81,9 @@ static func build(curve: Curve3D, low_profile: bool) -> Node3D:
 		stage.add_child(marker)
 	_add_jungle(stage, curve, low_profile)
 	_add_ocean(stage, curve, low_profile)
+	var events := EVENTS.new()
+	events.build(curve, low_profile)
+	stage.add_child(events)
 	return stage
 
 
