@@ -131,8 +131,7 @@ func _ready() -> void:
 	_flight_audio = SPACE_AUDIO.new()
 	_flight_audio.name = "SpaceAudio"
 	add_child(_flight_audio)
-	var sound: Variant = _launch_options().get("soundEnabled", true)
-	_flight_audio.set_host_sound_enabled(not (sound == false or str(sound).to_lower() in ["false", "0", "off", "no"]))
+	_flight_audio.set_host_sound_enabled(_host_sound_enabled())
 	var hud := CanvasLayer.new()
 	add_child(hud)
 	var screen := ColorRect.new()
@@ -431,7 +430,7 @@ func _play_optional_ascent() -> void:
 		begin_launch_preview(clip, WINDOW_POSE, ending)
 	else:
 		video.stream = clip
-		video.volume_db = 0.0 if bool(_launch_options().get("soundEnabled", true)) else -80.0
+		video.volume_db = 0.0 if _host_sound_enabled() else -80.0
 		film_title.text = "Startfilm"
 		subtitle.text = ""
 		caption_cues.clear()
@@ -886,7 +885,7 @@ func _build_drawer(safe: Control) -> void:
 	video = VideoStreamPlayer.new()
 	video.name = "LocalResearchVideo"
 	video.expand = true
-	video.volume_db = 0.0 if bool(_launch_options().get("soundEnabled", true)) else -80.0
+	video.volume_db = 0.0 if _host_sound_enabled() else -80.0
 	var frame := AspectRatioContainer.new()
 	frame.ratio = 16.0 / 9.0
 	frame.stretch_mode = AspectRatioContainer.STRETCH_FIT
@@ -1200,6 +1199,20 @@ func close_films() -> void:
 	book_visible = false
 	drawer.hide()
 
+# The Android bridge normally sends a boolean; some imports pass text or int.
+# GDScript does not allow cross-type comparisons such as a String == false.
+func _host_sound_enabled() -> bool:
+	var value: Variant = _launch_options().get("soundEnabled", true)
+	match typeof(value):
+		TYPE_BOOL:
+			return value
+		TYPE_INT, TYPE_FLOAT:
+			return float(value) == 1.0
+		TYPE_STRING, TYPE_STRING_NAME:
+			return str(value).strip_edges().to_lower() in ["true", "1", "on", "yes"]
+	return false
+
+
 func _launch_options() -> Dictionary:
 	return get_node("/root/SceneRouter").launch_options
 
@@ -1388,7 +1401,7 @@ func begin_launch_preview(stream: VideoStream, exact_end_pose: Transform3D, held
 	launch_last_frame.texture = held_frame
 	launch_last_frame.modulate.a = 1.0
 	launch.paused = false
-	launch.volume_db = 0.0 if bool(_launch_options().get("soundEnabled", true)) else -80.0
+	launch.volume_db = 0.0 if _host_sound_enabled() else -80.0
 	launch.show()
 	launch.play()
 	return true
