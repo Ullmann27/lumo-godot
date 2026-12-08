@@ -1,6 +1,8 @@
 extends Node3D
 
 const SPACE_AUDIO := preload("res://scripts/learning/weltraum/space_audio.gd")
+const SPACE_QUALITY := preload("res://scripts/learning/weltraum/space_quality.gd")
+var space_quality := SPACE_QUALITY.new()
 var _flight_audio: Node
 ## Separate, offline science activity. No save writes or external media at runtime.
 const PLANETS = preload("res://scripts/learning/weltraum/planets.gd")
@@ -393,6 +395,13 @@ func _ready() -> void:
 	_build_arrival(safe)
 	select_planet(EARTH)
 	_start_in_cockpit()
+	space_quality.attach(solar_nodes)
+	var graphics := get_node_or_null("/root/PerformanceManager")
+	var choice := String(graphics.get_profile_name()) if graphics != null else "medium"
+	_apply_space_quality(choice)
+	var bus := get_node_or_null("/root/EventBus")
+	if bus != null:
+		bus.connect("quality_profile_changed", _apply_space_quality)
 
 func _start_in_cockpit() -> void:
 	# Even when an authored ascent is available, the child chooses it from the
@@ -544,6 +553,22 @@ func _refresh_expedition_safe_area() -> void:
 	var physical := get_window().size
 	if physical.x >= 160 and physical.y >= 120:
 		MobileSafeArea.apply_safe_margins(safe_area)
+
+func _apply_space_quality(profile: String) -> void:
+	space_quality.set_profile(profile)
+	stage.stretch_shrink = space_quality.render_shrink()
+	stage.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	if cosmic.sector == 0:
+		space_quality.update(camera, stage.size.y / float(stage.stretch_shrink))
+
+func _step_space_geometry(delta: float) -> void:
+	if cosmic.sector == 0 and space_quality.due(delta):
+		space_quality.update(camera, stage.size.y / float(stage.stretch_shrink))
+
+func _stage_to_viewport(position_px: Vector2) -> Vector2:
+	# The surrounding controls remain native size when the 3D surface shrinks,
+	# so translate taps from that surface before constructing a 3D picking ray.
+	return position_px * viewport.get_visible_rect().size / stage.size.max(Vector2.ONE)
 
 func _resize_camera() -> void:
 	if is_instance_valid(camera) and flight.mode == FLIGHT.Mode.ORBIT:
@@ -767,7 +792,7 @@ func _orbit_input(event: InputEvent) -> void:
 			touches[event.index] = event.position
 		else:
 			if touches.has(event.index) and touches.size() == 1 and not moved and not event.canceled:
-				_pick_body(event.position)
+				_pick_body(_stage_to_viewport(event.position))
 			touches.erase(event.index)
 	elif event is InputEventScreenDrag and touches.has(event.index):
 		var before: Vector2 = touches[event.index]
@@ -788,7 +813,7 @@ func _orbit_input(event: InputEvent) -> void:
 				press_origin = event.position
 				moved = false
 			elif not moved:
-				_pick_body(event.position)
+				_pick_body(_stage_to_viewport(event.position))
 		elif flight.mode == FLIGHT.Mode.ORBIT and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			set_zoom(0.12 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -0.12)
 
@@ -1104,6 +1129,7 @@ func _process(delta: float) -> void:
 	_sync_flight_audio()
 	if arrival_clock >= 0.0:
 		_step_arrival(delta)
+		_step_space_geometry(delta)
 		return
 	if not is_instance_valid(camera) or launch.visible or is_instance_valid(gravity_lab) or atlas.visible and not book_visible:
 		return
@@ -1145,6 +1171,7 @@ func _process(delta: float) -> void:
 			else:
 				flight.step(camera, timedelta, reduced)
 				_rebase_flight_frame()
+				_step_space_geometry(delta)
 				_update_navigation()
 			flight.braking = touch_brake
 			var max_speed: float = flight.speed_limit(reduced, cosmic.sector > 0)
