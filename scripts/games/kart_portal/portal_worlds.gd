@@ -108,11 +108,13 @@ func _barriers(entry: Dictionary) -> void:
 	body.albedo_color = entry.body
 	body.metallic = float(entry.metal)
 	body.roughness = float(entry.rough)
+	body.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var strip := StandardMaterial3D.new()
 	strip.albedo_color = entry.strip
 	strip.emission_enabled = true
 	strip.emission = entry.strip
 	strip.emission_energy_multiplier = 1.4 if low_profile else 2.0
+	strip.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var step := 6.0 if low_profile else 3.0
 	var rows := int(ceil((to - from) / step))
 	for side in [-1.0, 1.0]:
@@ -453,8 +455,8 @@ func _finale_set() -> void:
 		if chain != null:
 			# The authored chain runs 14 m along its Z axis: turn it across the road.
 			chain.rotation.y = PI * 0.5
-			chain.scale = Vector3.ONE * 1.15
-			chain.position.y = 5.2
+			chain.scale = Vector3(1.6, 1.6, 1.3)
+			chain.position.y = 2.0
 	_fireworks()
 	for row in FINALE_SET:
 		var scene := load(str(row[0])) as PackedScene

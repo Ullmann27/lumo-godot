@@ -707,21 +707,61 @@ func _build_ramp(id: String, d: float) -> void:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rows := 8
+	var world_surface: Dictionary = ROAD.surface_for_chunk(int(d / ROAD.CHUNK_M))
 	for row in range(rows + 1):
 		var t := float(row) / float(rows)
 		var at := _placement(d - length + length * t, 0.0)
 		for lateral in [-ROAD.HALF_WIDTH, ROAD.HALF_WIDTH]:
 			surface.set_normal(at.basis.y)
-			surface.set_uv(Vector2(float(lateral), t * length) / 4.0)
+			if world_surface.is_empty():
+				surface.set_uv(Vector2(float(lateral), t * length) / 4.0)
+			else:
+				surface.set_uv(Vector2(float(lateral), d - length + t * length))
+				surface.set_uv2(Vector2(ROAD.HALF_WIDTH, float(world_surface.surface)))
 			surface.add_vertex(at.origin + at.basis.x * float(lateral) + at.basis.y * (0.04 + height * t))
 	for row in rows:
 		var n := row * 2
 		for index in [n, n + 2, n + 1, n + 1, n + 2, n + 3]:
 			surface.add_index(index)
 	# Same asphalt as PortalRoad; only the lip carries a light marking.
-	var asphalt := _material(Color("4a566d"))
-	asphalt.roughness = 0.87
+	# Outer worlds: the ramp carries the world's own signature road surface.
+	var asphalt: Material
+	if world_surface.is_empty():
+		var plain := _material(Color("4a566d"))
+		plain.roughness = 0.87
+		asphalt = plain
+	else:
+		asphalt = ROAD._signature_material(world_surface)
 	_mesh(root, "Schanze", surface.commit(), Transform3D.IDENTITY, asphalt)
+	# Solid side cheeks so the ramp reads as a built wedge, not a floating sheet.
+	var cheeks := SurfaceTool.new()
+	cheeks.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for side in [-1.0, 1.0]:
+		for row in rows:
+			var a := _placement(d - length + length * float(row) / rows, 0.0)
+			var b := _placement(d - length + length * float(row + 1) / rows, 0.0)
+			var ha := 0.04 + height * float(row) / rows
+			var hb := 0.04 + height * float(row + 1) / rows
+			var edge_a: Vector3 = a.origin + a.basis.x * side * ROAD.HALF_WIDTH
+			var edge_b: Vector3 = b.origin + b.basis.x * side * ROAD.HALF_WIDTH
+			var quad := [edge_a, edge_b, edge_b + b.basis.y * hb, edge_a + a.basis.y * ha]
+			for index in [0, 1, 2, 0, 2, 3]:
+				cheeks.set_normal(a.basis.x * side)
+				cheeks.add_vertex(quad[index])
+		var lip_at := _placement(d, 0.0)
+		var lip_edge: Vector3 = lip_at.origin + lip_at.basis.x * side * ROAD.HALF_WIDTH
+		var lip_quad := [lip_edge, lip_edge - lip_at.basis.x * side * ROAD.HALF_WIDTH * 2.0,
+			lip_edge - lip_at.basis.x * side * ROAD.HALF_WIDTH * 2.0 + lip_at.basis.y * (0.04 + height), lip_edge + lip_at.basis.y * (0.04 + height)]
+		if side > 0.0:
+			for index in [0, 1, 2, 0, 2, 3]:
+				cheeks.set_normal(lip_at.basis.z)
+				cheeks.add_vertex(lip_quad[index])
+	var cheek_material := _material(Color("262a36"))
+	cheek_material.metallic = 0.6
+	cheek_material.roughness = 0.4
+	cheek_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var cheek_node := _mesh(root, "SchanzeFlanken", cheeks.commit(), Transform3D.IDENTITY, cheek_material)
+	cheek_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var lip := _placement(d, 0.0)
 	var edge := _marking(root, "Absprungkante", d - 0.3, 0.0, Vector2(ROAD.HALF_WIDTH * 2.0, 0.6), Color("ffffff"))
 	edge.position += lip.basis.y * height
