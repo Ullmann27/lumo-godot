@@ -62,6 +62,19 @@ func _run() -> void:
 	out_dir = _arg("out", "user://portal_abnahme")
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	var only := _arg("only", "")
+	var git_out: Array = []
+	OS.execute("git", ["-C", ProjectSettings.globalize_path("res://"), "rev-parse", "HEAD"], git_out)
+	var dirty_out: Array = []
+	OS.execute("git", ["-C", ProjectSettings.globalize_path("res://"), "status", "--porcelain", "--untracked-files=no"], dirty_out)
+	var sha_run := str(git_out[0]).strip_edges() if git_out.size() > 0 else "unbekannt"
+	var user_dir := OS.get_user_data_dir()
+	print(MARK, " SHA ", sha_run, " dirty=", not str(dirty_out[0]).strip_edges().is_empty() if dirty_out.size() > 0 else "?", " user_dir=", user_dir)
+	result.sha = {"git_head": sha_run, "arbeitsbaum_veraendert": (not str(dirty_out[0]).strip_edges().is_empty()) if dirty_out.size() > 0 else null,
+		"user_dir": user_dir, "hinweis": "Ergebnis gilt nur für diesen SHA."}
+	# Eigener Speicherordner: ein vorhandener Spielstand wäre ein falscher Fehler (Bot 1).
+	_check(not FileAccess.file_exists("user://kart_sonnenhafen_session.cfg"), "Start: sauberer user://-Ordner (kein vorhandener Spielstand in %s; XDG_DATA_HOME setzen)" % user_dir)
+	var xdg := OS.get_environment("XDG_DATA_HOME")
+	_check(not xdg.is_empty() and user_dir.begins_with(xdg), "Start: eigenes XDG_DATA_HOME gesetzt, user:// nicht der geteilte Standardordner (%s)" % user_dir)
 	result.meta = {"display": DisplayServer.get_name(), "renderer": RenderingServer.get_current_rendering_driver_name(),
 		"godot": Engine.get_version_info().string, "headless_note": "Headless/Software-Render ist kein Sicht- oder Gerätebeleg; Fold7 und Tab A11+ offen."}
 	if only in ["", "plan"]:

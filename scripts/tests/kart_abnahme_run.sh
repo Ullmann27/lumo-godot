@@ -14,8 +14,8 @@ done
 BASE_SHA=ba27050035536370aea4e8576b8e28f601838df8
 LEARNING_SHA256=bd97dc50b22ef16e73f3024a5ba2c60ba432a5aaf0a051eadbb9889845d22d74
 SHA=$(git rev-parse HEAD)
-mkdir -p "$OUT/userdata"
-export XDG_DATA_HOME="$OUT/userdata"   # eigenes user://, nicht mit anderen Bots geteilt
+rm -rf "$OUT/userdata"; mkdir -p "$OUT/userdata"
+export XDG_DATA_HOME="$OUT/userdata"   # frisches eigenes user:// je Lauf (kein geteilter Spielstand)
 G="godot --path ."
 fail=0
 echo "SHA $SHA" | tee "$OUT/summary.txt"
