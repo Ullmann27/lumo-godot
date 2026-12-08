@@ -15,6 +15,10 @@ const PREVIEW_WATCH_SECONDS: float = 5.0
 const PREVIEW_PIXEL_SECONDS: float = 20.0
 const PREVIEW_REPAIR_GAP: float = 30.0
 const PREVIEW_REPAIR_LIMIT: int = 6
+# A resumed Android surface can be blank before the regular 20-second check.
+# Let its viewport draw, then require a second bad pixel sample before repair.
+const PREVIEW_RETURN_SETTLE_SECONDS := 0.60
+const PREVIEW_RETURN_CONFIRM_SECONDS := 0.30
 ## „Teile wechseln“ + „Werte“ beim gewählten Kart (Garage), siehe kart_parts_bay.gd.
 var parts_bay
 ## Gründe der Reparaturen durch den Vorschau-Wächter (für Tests und Protokoll).
@@ -47,6 +51,8 @@ var _studio_sky: Sky
 var _preview_watch_time := 0.0
 var _preview_pixel_time := 0.0
 var _preview_since_repair := PREVIEW_REPAIR_GAP
+var _preview_return_due := -1.0
+var _preview_return_reason := ""
 
 
 # The same live kart stays on the turntable while the child changes the studio.
@@ -192,6 +198,8 @@ func set_landing_active(active: bool) -> void:
 	preview_camera.make_current()
 	_sync_home_stage()
 	_fit_welcome_camera()
+	if active:
+		_queue_preview_return_check()
 
 
 func set_landing_stage_region(region: Rect2) -> void:
@@ -435,9 +443,7 @@ func _notification(what: int) -> void:
 			_queue_preview_render_scale()
 			_fit_welcome_camera.call_deferred()
 		_sync_home_stage()
-		# Nach der Rückkehr in die App sofort prüfen, ob die Vorschau noch zeichnet.
-		_preview_watch_time = PREVIEW_WATCH_SECONDS
-		_preview_pixel_time = PREVIEW_PIXEL_SECONDS
+		_queue_preview_return_check()
 
 
 func _next() -> void:
@@ -1035,10 +1041,33 @@ func handle_back() -> bool:
 ## Größenwechsel nachstellen. Darum prüft die Vorschau sich selbst: alle 5 s ihren Zustand,
 ## alle 20 s zusätzlich das tatsächlich gezeichnete Bild. Fehlt etwas, wird sie neu aufgebaut
 ## und der Grund ins Protokoll (logcat) geschrieben, damit ein Gerätelauf die Ursache zeigt.
+func _queue_preview_return_check() -> void:
+	_preview_return_due = PREVIEW_RETURN_SETTLE_SECONDS
+	_preview_return_reason = ""
+	_preview_watch_time = 0.0
+	_preview_pixel_time = 0.0
+
+
 func _watch_preview(delta: float) -> void:
 	_preview_since_repair += delta
 	if not visible or not _application_active or step == 3 or is_instance_valid(workshop_view):
 		_preview_watch_time = 0.0
+		return
+	if _preview_return_due >= 0.0:
+		_preview_return_due -= delta
+		if _preview_return_due <= 0.0:
+			_preview_return_due = -1.0
+			var state_problem := preview_problem()
+			if not state_problem.is_empty():
+				repair_preview(state_problem)
+			else:
+				var pixel_problem := preview_pixels_problem()
+				if not pixel_problem.is_empty():
+					if not _preview_return_reason.is_empty():
+						repair_preview(pixel_problem)
+					else:
+						_preview_return_reason = pixel_problem
+						_preview_return_due = PREVIEW_RETURN_CONFIRM_SECONDS
 		return
 	_preview_watch_time += delta
 	_preview_pixel_time += delta
@@ -1061,6 +1090,8 @@ func preview_problem() -> String:
 		return "vorschau_ohne_flaeche"
 	if preview_viewport.render_target_update_mode == SubViewport.UPDATE_DISABLED:
 		return "vorschau_angehalten"
+	if preview_viewport.disable_3d:
+		return "vorschau_3d_aus"
 	if not preview_camera.is_current():
 		return "kamera_nicht_aktiv"
 	return _preview_kart_problem()
@@ -1146,6 +1177,7 @@ func repair_preview(reason: String) -> bool:
 	if is_instance_valid(preview_viewport):
 		if reason in ["bild_fehlt", "bild_leer", "bild_einfarbig"]:
 			_renew_render_target()
+		preview_viewport.disable_3d = false
 		preview_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	# Der Drehpunkt der Vorschau steht immer im Ursprung (nur seine Drehung wird animiert).
 	if is_instance_valid(preview_pivot):

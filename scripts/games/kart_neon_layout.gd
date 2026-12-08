@@ -1,7 +1,7 @@
 extends RefCounted
 ## Layout des Neon-Hauptmenüs in dp. Hochformat (Handy), fast quadratisch (Fold7 innen),
 ## Querformat hoch (Tablet/Fold quer) und flaches Querformat (Handy quer).
-## Touch-Ziele: Modus-Kacheln >= 64 dp, Leiste >= 56 dp breit und 64 dp hoch, Chips >= 48 dp.
+## Touch-Ziele: Start >= 64 dp hoch, Navigation und Chips >= 48 dp.
 const MIN_TOUCH := 48.0
 
 
@@ -90,9 +90,9 @@ static func _header(hub: Control, r: Rect2, k: float) -> void:
 	var narrow := r.size.x < 420.0
 	var chip := MIN_TOUCH
 	_place(hub._back, Rect2(r.position.x, r.position.y + (r.size.y - chip) * 0.5, chip, chip), k)
-	var logo_w := 96.0 if narrow else clampf(r.size.x * 0.29, 126.0, 242.0)
+	var logo_w := clampf(r.size.x - 228.0, 72.0, 96.0) if narrow else clampf(r.size.x * 0.29, 126.0, 242.0)
 	_place(hub._logo, Rect2(r.position.x + chip + 2, r.position.y - 2, logo_w, r.size.y + 4), k)
-	var stars_w := 70.0 if narrow else 96.0
+	var stars_w := 64.0 if narrow else 96.0
 	_place(hub._stars_chip, Rect2(r.end.x - stars_w, r.position.y + (r.size.y - chip) * 0.5, stars_w, chip), k)
 	var px := r.position.x + chip + logo_w + 6
 	var player_end := r.end.x - stars_w - 6
@@ -108,8 +108,8 @@ static func _header(hub: Control, r: Rect2, k: float) -> void:
 			hub._friends_entry_bounds = Rect2(Vector2(r.position.x + (r.size.x - friends_w) * 0.5, r.end.y + 8.0) * k,
 				Vector2(friends_w, MIN_TOUCH) * k)
 	var card_w := minf(player_end - px, 340.0)
-	var card_h := minf(r.size.y, 50.0 if narrow else 56.0)
-	_place(hub._player, Rect2(px, r.position.y + (r.size.y - card_h) * 0.5, maxf(card_w, 96.0), card_h), k)
+	var card_h := minf(r.size.y, 48.0 if narrow else 56.0)
+	_place(hub._player, Rect2(px, r.position.y + (r.size.y - card_h) * 0.5, maxf(card_w, MIN_TOUCH), card_h), k)
 
 
 ## Auf schmalen Handys bleiben nur Ziele in der Leiste, die nicht schon als große Kachel da sind.
@@ -138,72 +138,62 @@ static func _nav(hub: Control, r: Rect2, k: float, short: bool) -> void:
 
 static func _hero_and_rotators(hub: Control, r: Rect2, k: float) -> void:
 	hub._stage_bounds = Rect2(r.position * k, r.size * k)
+	_place(hub._hero_outline, r, k)
+	_place(hub._hero_title, Rect2(12, 4, r.size.x - 24, 23), k)
+	hub._hero_title.add_theme_font_size_override("font_size", roundi(12 * k))
 	var b := MIN_TOUCH
-	_place(hub._rotation_left, Rect2(r.position.x + 4, r.end.y - b - 4, b, b), k)
-	_place(hub._rotation_right, Rect2(r.end.x - b - 4, r.end.y - b - 4, b, b), k)
+	_place(hub._rotation_left, Rect2(r.position.x + 5, r.end.y - b - 5, b, b), k)
+	_place(hub._rotation_right, Rect2(r.end.x - b - 5, r.end.y - b - 5, b, b), k)
 
 
 static func _highlight(hub: Control, r: Rect2, k: float, strip: bool) -> void:
 	_place(hub._highlight, r, k)
-	var pad := 5.0 if strip else 9.0
-	var inner := Rect2(pad, pad, r.size.x - 2 * pad, r.size.y - 2 * pad)
-	# Wie im Zielbild: groß die gewählte Strecke, klein die nächsten im Katalog. Der
-	# Katalog hat mehr Strecken, als nebeneinander passen – die Pfeile blättern weiter.
+	var inner := Rect2(6.0, 6.0, r.size.x - 12.0, r.size.y - 12.0)
+	var title_h := 22.0 if not strip and inner.size.y >= 146.0 else 0.0
+	var action_h := 64.0
+	hub._highlight_title.visible = title_h > 0.0
+	hub._highlight_icon.visible = title_h > 0.0
+	if title_h > 0.0:
+		_place(hub._highlight_icon, Rect2(inner.position.x + 3, inner.position.y + 2, 18, 18), k)
+		_place(hub._highlight_title, Rect2(inner.position.x + 25, inner.position.y, inner.size.x - 27, title_h), k)
+		hub._highlight_title.add_theme_font_size_override("font_size", roundi(12 * k))
+	var thumb_h := clampf(inner.size.y * 0.18, 48.0, 64.0) if not strip and inner.size.y >= 235.0 else 0.0
+	var thumb_gap := 5.0 if thumb_h > 0 else 0.0
+	var pick: Rect2
+	var go: Rect2
+	if strip:
+		var action_w := clampf(inner.size.x * 0.31, 72.0, 168.0)
+		pick = Rect2(inner.position, Vector2(inner.size.x - action_w - 6, inner.size.y))
+		go = Rect2(pick.end.x + 6, inner.position.y, action_w, inner.size.y)
+	else:
+		go = Rect2(inner.position.x, inner.end.y - action_h, inner.size.x, action_h)
+		pick = Rect2(inner.position.x, inner.position.y + title_h, inner.size.x,
+			go.position.y - inner.position.y - title_h - thumb_h - thumb_gap - 6.0)
+	_place(hub._highlight_pick, pick, k)
+	_place(hub._mode_tiles.race, go, k)
+	var short := pick.size.y < 115.0
+	var inset := MIN_TOUCH + 8.0 if short else 10.0
+	hub._highlight_course.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if short else HORIZONTAL_ALIGNMENT_LEFT
+	hub._highlight_course.add_theme_font_size_override("font_size", roundi((16.0 if short else 23.0) * k))
+	_place(hub._highlight_course, Rect2(inset, pick.size.y - (27.0 if short else 34.0),
+		maxf(1.0, pick.size.x - 2.0 * inset), 26.0 if short else 32.0), k)
+	_track_arrows(hub, pick, k)
 	var ids: Array = hub._track_buttons.keys()
-	var start: int = maxi(ids.find(hub._featured_track), 0)
-	var others: Array = []
-	for step in range(1, ids.size()):
-		others.append(hub._track_buttons[ids[(start + step) % ids.size()]])
 	for id in ids:
 		hub._track_buttons[id].visible = false
-	hub._highlight_icon.visible = not strip
-	if strip:
-		hub._highlight_title.visible = false
-		hub._dots.visible = false
-		# Breit genug, dass der Streckenname zwischen den beiden 48-dp-Pfeilen steht.
-		var big_w := inner.size.x * (0.42 if inner.size.x >= 420.0 else 0.36)
-		hub._highlight_pick.label_inset = MIN_TOUCH + 6.0
-		_place(hub._highlight_pick, Rect2(inner.position, Vector2(big_w, inner.size.y)), k)
-		_track_arrows(hub, Rect2(inner.position, Vector2(big_w, inner.size.y)), k)
-		_thumb_row(hub, others, Rect2(inner.position.x + big_w + 6, inner.position.y, inner.size.x - big_w - 6, inner.size.y), 6.0, k)
-		return
-	hub._highlight_pick.label_inset = 0.0
-	hub._highlight_title.visible = true
-	hub._dots.visible = true
-	var title_h := 28.0
-	# Die obere linke Ecke des Glasrahmens ist abgeschrägt: Icon und Titel rücken ein.
-	var title_x := inner.position.x + 8
-	var icon_w := title_h - 2 if inner.size.x >= 200.0 else 20.0
-	_place(hub._highlight_icon, Rect2(title_x, inner.position.y + (title_h - icon_w) * 0.5, icon_w, icon_w), k)
-	title_x += icon_w + 4
-	hub._highlight_title.position = (Vector2(title_x, inner.position.y) * k).round()
-	hub._highlight_title.size = (Vector2(inner.end.x - title_x, title_h) * k).round()
-	hub._highlight_title.clip_text = true
-	var title_px := 17.0
-	while title_px > 11.0 and hub._highlight_title.get_theme_font("font").get_string_size(hub._highlight_title.text,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(title_px * k)).x > (inner.end.x - title_x) * k:
-		title_px -= 1.0
-	hub._highlight_title.add_theme_font_size_override("font_size", roundi(title_px * k))
-	var dots_h := 10.0
-	var thumb_h := clampf(inner.size.y * 0.26, 48.0, 84.0)
-	var big_h := inner.size.y - title_h - thumb_h - dots_h - 12
-	_place(hub._highlight_pick, Rect2(inner.position.x, inner.position.y + title_h + 2, inner.size.x, big_h), k)
-	_track_arrows(hub, Rect2(inner.position.x, inner.position.y + title_h + 2, inner.size.x, big_h), k)
-	var ty := inner.position.y + title_h + 2 + big_h + 6
-	_thumb_row(hub, others, Rect2(inner.position.x, ty, inner.size.x, thumb_h), 5.0, k)
-	_place(hub._dots, Rect2(inner.position.x, ty + thumb_h + 2, inner.size.x, dots_h), k)
+	if thumb_h > 0:
+		var start: int = maxi(ids.find(hub._featured_track), 0)
+		var others: Array = []
+		for step in range(1, ids.size()):
+			others.append(hub._track_buttons[ids[(start + step) % ids.size()]])
+		_thumb_row(others, Rect2(inner.position.x, pick.end.y + thumb_gap, inner.size.x, thumb_h), 6.0, k)
 
 
-## Kleinste Breite eines Streckenbilds (dp); mindestens drei stehen nebeneinander.
-const THUMB_MIN_W := 66.0
-
-
-## Die kleinen Bilder zeigen die nächsten Strecken nach der gewählten (im Kreis).
-static func _thumb_row(hub: Control, others: Array, area: Rect2, gap: float, k: float) -> void:
+static func _thumb_row(others: Array, area: Rect2, gap: float, k: float) -> void:
 	var total := others.size()
 	if total == 0:
 		return
-	var fit := clampi(maxi(3, int(floor((area.size.x + gap) / (THUMB_MIN_W + gap)))), 1, total)
+	var fit := clampi(int(floor((area.size.x + gap) / (66.0 + gap))), 1, total)
 	var shown: Array = others.slice(0, fit)
 	var tw := (area.size.x - gap * (shown.size() - 1)) / maxf(shown.size(), 1)
 	_thumb_labels(shown, tw - 14.0, k)
@@ -212,25 +202,14 @@ static func _thumb_row(hub: Control, others: Array, area: Rect2, gap: float, k: 
 		_place(shown[i], Rect2(area.position.x + i * (tw + gap), area.position.y, tw, area.size.y), k)
 
 
-## Pfeile links und rechts auf dem großen Streckenbild: vorige / nächste Strecke.
 static func _track_arrows(hub: Control, big: Rect2, k: float) -> void:
-	# _place reserves at least 48dp, so position the full touch target as well.
 	var b := MIN_TOUCH
-	var y := big.position.y + (big.size.y - b) * 0.5
-	if hub._highlight_pick.size.y >= 110.0 * k:
-		# The thumbnail's 40dp Play icon ends 8dp above its lower edge.
-		# Keep 8dp clear above it; tall pictures retain their centered arrows.
-		var play_top: float = hub._highlight_pick.position.y + hub._highlight_pick.size.y - 48.0 * k
-		y = minf(y, (play_top - ceilf(b * k)) / k - 8.0)
+	var y := big.position.y + maxf(0.0, (big.size.y - b) * 0.5)
 	_place(hub._thumb_prev, Rect2(big.position.x + 4.0, y, b, b), k)
 	_place(hub._thumb_next, Rect2(big.end.x - b - 4.0, y, b, b), k)
 	for arrow: Button in [hub._thumb_prev, hub._thumb_next]:
 		arrow.visible = hub._track_buttons.size() > 1
 		arrow.add_theme_font_size_override("font_size", roundi(b * 0.62 * k))
-
-
-## Platz über jeder Kachelreihe, in den die großen 3D-Icons der Modus-Kacheln hineinragen.
-const ICON_POP := 0.0
 
 
 ## Streckennamen stehen nur auf den kleinen Bildern, wenn jeder Name in lesbarer Größe
@@ -245,17 +224,13 @@ static func _thumb_labels(thumbs: Array, width_dp: float, k: float) -> void:
 		thumb.label_hidden = not fits
 
 
-static func _mode_row(hub: Control, r: Rect2, k: float, columns: int, compact: bool) -> void:
-	var ids := ["race", "cup", "parcours", "event"]
-	var rows := ceili(4.0 / columns)
-	var w := (r.size.x - 8.0 * (columns - 1)) / columns
-	var h := (r.size.y - (8.0 + ICON_POP) * (rows - 1) - ICON_POP) / rows
-	for i in range(4):
+static func _mode_row(hub: Control, r: Rect2, k: float, compact: bool) -> void:
+	var ids := ["cup", "parcours", "event"]
+	var w := (r.size.x - 12.0) / 3.0
+	for i in range(ids.size()):
 		var tile = hub._mode_tiles[ids[i]]
 		tile.compact = compact
-		var col := i % columns
-		var row := i / columns
-		_place(tile, Rect2(r.position.x + col * (w + 8), r.position.y + ICON_POP + row * (h + 8 + ICON_POP), w, h), k)
+		_place(tile, Rect2(r.position.x + i * (w + 6.0), r.position.y, w, r.size.y), k)
 
 
 static func _feature_row(hub: Control, r: Rect2, k: float, compact: bool) -> void:
@@ -269,66 +244,61 @@ static func _feature_row(hub: Control, r: Rect2, k: float, compact: bool) -> voi
 
 
 static func _portrait(hub: Control, r: Rect2, k: float, g: float) -> void:
-	var season_h := clampf(r.size.y * 0.1, 58.0, 76.0)
-	var mode_h := clampf(r.size.y * 0.28, 146.0, 220.0)
-	var feature_h := clampf(r.size.y * 0.105, 58.0, 90.0)
-	var top_h := r.size.y - season_h - mode_h - feature_h - 3 * g
-	if top_h < 210.0:
-		var deficit := 210.0 - top_h
-		feature_h = maxf(64.0, feature_h - deficit * 0.5)
-		mode_h = maxf(136.0, mode_h - deficit * 0.5)
-		top_h = r.size.y - season_h - mode_h - feature_h - 3 * g
-	var hero_w := r.size.x * 0.5
-	_hero_and_rotators(hub, Rect2(r.position, Vector2(hero_w - g * 0.5, top_h)), k)
-	_highlight(hub, Rect2(r.position.x + hero_w + g * 0.5, r.position.y, r.size.x - hero_w - g * 0.5, top_h), k, false)
+	var two_columns := r.size.x >= 520.0
+	# Do not squeeze a 3D stage and a legible course into half a phone.
+	var modes_h := clampf(r.size.y * 0.13, 64.0, 102.0)
+	var season_h := clampf(r.size.y * 0.11, 52.0, 72.0)
+	var show_features := (two_columns and r.size.y >= 390.0) or (not two_columns and r.size.y >= 560.0)
+	var feature_h := clampf(r.size.y * 0.11, 54.0, 78.0) if show_features else 0.0
+	var top_h := r.size.y - modes_h - season_h - 2 * g - (feature_h + g if show_features else 0.0)
+	if two_columns:
+		var hero_w := (r.size.x - g) * 0.47
+		_hero_and_rotators(hub, Rect2(r.position, Vector2(hero_w, top_h)), k)
+		_highlight(hub, Rect2(r.position.x + hero_w + g, r.position.y, r.size.x - hero_w - g, top_h), k, false)
+	else:
+		var tight_h := 122.0
+		var stage_h := maxf(52.0, minf(top_h - g - tight_h, top_h * 0.44))
+		_hero_and_rotators(hub, Rect2(r.position, Vector2(r.size.x, stage_h)), k)
+		_highlight(hub, Rect2(r.position.x, r.position.y + stage_h + g, r.size.x, top_h - stage_h - g), k, false)
 	var y := r.position.y + top_h + g
-	_mode_row(hub, Rect2(r.position.x, y, r.size.x, mode_h), k, 2, r.size.x < 380.0)
-	y += mode_h + g
-	_feature_row(hub, Rect2(r.position.x, y, r.size.x, feature_h), k, feature_h < 80.0)
-	y += feature_h + g
+	_mode_row(hub, Rect2(r.position.x, y, r.size.x, modes_h), k, not two_columns)
+	y += modes_h + g
+	for tile in hub._feature_tiles.values():
+		tile.visible = show_features
+	if show_features:
+		_feature_row(hub, Rect2(r.position.x, y, r.size.x, feature_h), k, feature_h < 76.0)
+		y += feature_h + g
 	_place(hub._progress, Rect2(r.position.x, y, r.size.x, season_h), k)
 
 
 static func _landscape(hub: Control, r: Rect2, k: float, g: float, short: bool) -> void:
-	var left_w := r.size.x * (0.42 if short else 0.44)
+	var left_w := r.size.x * (0.38 if short else 0.45)
 	var right := Rect2(r.position.x + left_w + g, r.position.y, r.size.x - left_w - g, r.size.y)
 	if short:
 		var season_h := 52.0
 		_hero_and_rotators(hub, Rect2(r.position, Vector2(left_w, r.size.y - season_h - g)), k)
 		_place(hub._progress, Rect2(r.position.x, r.end.y - season_h, left_w, season_h), k)
-		var strip_h := clampf(right.size.y * 0.26, 60.0, 80.0)
+		var strip_h := clampf(right.size.y * 0.46, 76.0, 118.0)
 		var feature_h := clampf(right.size.y * 0.22, 54.0, 72.0)
-		var modes_h := right.size.y - strip_h - feature_h - 2 * g
-		# Sehr flache Fenster: die Modus-Kacheln brauchen 48 dp. Garage, Strecken und
-		# Belohnungen bleiben dann über die untere Leiste erreichbar.
-		var features := modes_h - ICON_POP >= 56.0
+		var modes_h := right.size.y - strip_h - feature_h - 2.0 * g
+		var features := modes_h >= 64.0
 		if not features:
 			modes_h += feature_h + g
 		_highlight(hub, Rect2(right.position, Vector2(right.size.x, strip_h)), k, true)
-		_mode_row(hub, Rect2(right.position.x, right.position.y + strip_h + g, right.size.x, modes_h), k, 4 if modes_h < 150.0 else 2, true)
+		_mode_row(hub, Rect2(right.position.x, right.position.y + strip_h + g, right.size.x, modes_h), k, true)
 		for tile in hub._feature_tiles.values():
 			tile.visible = features
 		if features:
 			_feature_row(hub, Rect2(right.position.x, right.end.y - feature_h, right.size.x, feature_h), k, true)
 		return
-	# Tablet/Fold quer wie im Zielbild: links die Schnellzugriff-Spalte aus dunklem Glas
-	# (Garage, Strecken, Belohnungen), in der Mitte Lumo neben dem Strecken-Highlight,
-	# darunter der Sternenpfad und unten die Reihe der vier farbigen Modus-Kacheln.
-	var modes_h := clampf(r.size.y * 0.24, 96.0, 150.0)
+	var modes_h := clampf(r.size.y * 0.14, 64.0, 104.0)
+	var feature_h := clampf(r.size.y * 0.11, 56.0, 82.0)
 	var season_h := clampf(r.size.y * 0.11, 58.0, 76.0)
-	var top_h := r.size.y - modes_h - season_h - 2 * g
-	var column_w := clampf(r.size.x * 0.22, 170.0, 250.0)
-	var column_h := top_h + g + season_h
-	var ids := ["garage", "world", "rewards"]
-	var tile_h := (column_h - 2 * g) / 3.0
-	for i in range(3):
-		var tile = hub._feature_tiles[ids[i]]
-		tile.visible = true
-		tile.compact = false
-		_place(tile, Rect2(r.position.x, r.position.y + i * (tile_h + g), column_w, tile_h), k)
-	var centre := Rect2(r.position.x + column_w + g, r.position.y, r.size.x - column_w - g, top_h)
-	var stage_w := centre.size.x * 0.5
-	_hero_and_rotators(hub, Rect2(centre.position, Vector2(stage_w - g * 0.5, top_h)), k)
-	_highlight(hub, Rect2(centre.position.x + stage_w + g * 0.5, centre.position.y, centre.size.x - stage_w - g * 0.5, top_h), k, false)
-	_place(hub._progress, Rect2(centre.position.x, centre.end.y + g, centre.size.x, season_h), k)
-	_mode_row(hub, Rect2(r.position.x, r.end.y - modes_h, r.size.x, modes_h), k, 4, false)
+	var top_h := r.size.y - modes_h - feature_h - season_h - 3.0 * g
+	_hero_and_rotators(hub, Rect2(r.position, Vector2(left_w, top_h)), k)
+	_highlight(hub, Rect2(right.position, Vector2(right.size.x, top_h)), k, false)
+	var y := r.position.y + top_h + g
+	_mode_row(hub, Rect2(r.position.x, y, r.size.x, modes_h), k, false)
+	y += modes_h + g
+	_feature_row(hub, Rect2(r.position.x, y, r.size.x, feature_h), k, feature_h < 76.0)
+	_place(hub._progress, Rect2(r.position.x, y + feature_h + g, r.size.x, season_h), k)
