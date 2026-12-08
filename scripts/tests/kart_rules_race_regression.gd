@@ -61,6 +61,8 @@ func _run() -> void:
 	var offroad_hold := 0
 	var hazard_seen := {}
 	var idea_zone := {}
+	var prev_lanes: Array = []
+	var max_lateral_rate := 0.0
 	var idea_hits := {}
 	var gates_before_cheat := 0
 	var gate_while_offroad := false
@@ -94,6 +96,12 @@ func _run() -> void:
 				idea_zone[key2] = true
 				if h.has("hazard_lateral") and absf(game.opponent_lanes[i] - float(h.hazard_lateral)) < float(h.get("half_width", 1.5)):
 					idea_hits[key2] = true
+		if prev_lanes.size() == game.opponents.size():
+			for i in game.opponents.size():
+				var jump_l: float = absf(game.opponent_lanes[i] - prev_lanes[i])
+				if jump_l < 5.0:
+					max_lateral_rate = maxf(max_lateral_rate, jump_l / STEP)
+		prev_lanes = game.opponent_lanes.duplicate()
 		for i in game.opponents.size():
 			var over: float = absf(game.opponent_lanes[i]) - game._road_width_at(fposmod(game.opponent_distances[i], game.track_length)) * 0.5
 			if over > 2.0:
@@ -160,7 +168,8 @@ func _run() -> void:
 		"game_seconds": snappedf(game.elapsed, 0.01), "ticks": ticks, "wall_seconds": wall,
 		"track_length": snappedf(game.track_length, 0.1), "gates_per_lap": reg.gates.size(),
 		"player": p, "finish_order": snap.finish_order, "rival_max_step_m": rival_max_step,
-		"rival_max_offroad_m": snappedf(max_rival_lateral, 0.01), "worst_offroad": worst_offroad, "rival_offroad_ticks_over_2m": offroad_ticks, "portal_hazard_passes": hazard_seen.size(), "idea_rival_passes": idea_zone.size(), "idea_rival_in_hazard": idea_hits.size(), "portal_hazard_in_blocked_lane": hazard_seen.values().count(true), "standings": reg.standings(),
+		"rival_max_offroad_m": snappedf(max_rival_lateral, 0.01), "worst_offroad": worst_offroad, "rival_offroad_ticks_over_2m": offroad_ticks, "portal_hazard_passes": hazard_seen.size(), "rival_max_lateral_mps": snappedf(max_lateral_rate, 0.01), "idea_rival_passes": idea_zone.size(), "idea_rival_lane_overlap": idea_hits.size(),
+		"idea_stats": game.world.get_node("TrackIdeas").stats if game.world.get_node_or_null("TrackIdeas") != null else {}, "portal_hazard_in_blocked_lane": hazard_seen.values().count(true), "standings": reg.standings(),
 		"log_hash": JSON.stringify(reg.events_log).sha256_text().substr(0, 16), "mode": race_mode,
 		"plan_hash": JSON.stringify(game.rules_portal_plans).sha256_text().substr(0, 16), "race_seed_descriptor": game.RULES_SEED.descriptor(game.rules_race_seed, race_mode),
 	}

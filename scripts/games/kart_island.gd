@@ -1301,7 +1301,9 @@ func _rules_rival_hazard_guard(index: int, road_distance: float, target: float) 
 			var edge: float = _wall_lateral_at(road_distance) - 0.6
 			if hazard.has("safe_lateral"):
 				target = float(hazard.safe_lateral)
-			elif hazard.has("hazard_lateral"):
+			elif hazard.has("hazard_lateral") and _rules_hazard_static(ideas, road_distance, lap_now, float(hazard.hazard_lateral)):
+				# Nur feste Gefahren seitlich umfahren. Wandernde Gefahren (Pendel,
+				# Wirbel, Lore) nicht hinterherlenken – das gäbe Zickzack/Ruckeln.
 				var centre: float = float(hazard.hazard_lateral)
 				var clear: float = float(hazard.get("half_width", 1.5)) + 1.4
 				if absf(target - centre) < clear:
@@ -1311,6 +1313,11 @@ func _rules_rival_hazard_guard(index: int, road_distance: float, target: float) 
 					target = left if (left >= -edge and (absf(left - target) <= absf(right - target) or right > edge)) else right
 			target = clampf(target, -edge, edge)
 	return target
+
+
+func _rules_hazard_static(ideas, road_distance: float, lap: int, lateral_now: float) -> bool:
+	var later: Dictionary = ideas.hazard_at(road_distance, elapsed + 0.5, lap)
+	return later.has("hazard_lateral") and absf(float(later.hazard_lateral) - lateral_now) < 0.3
 
 
 ## Routenwahl an Portal-Abzweigungen (Bot-1-Plan; Spurwerte aus lateral_for_route()).
