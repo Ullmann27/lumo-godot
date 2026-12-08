@@ -25,9 +25,9 @@ const IDEAS: Dictionary = {
 	"holo_city": {"kind": "neon_code", "title": "Neon-Farbcode", "wish": 0.45, "span": 110.0,
 		"warn": "NEON-CODE\nFarben der Reihe nach", "color": Color("d58bff")},
 	"crystal_canyon": {"kind": "kristall_echo", "title": "Klingende Kristallwand", "wish": 0.50, "span": 110.0,
-		"warn": "KRISTALL-ECHO\nnah an der Wand klingt's", "color": Color("c2a8ff")},
+		"warn": "KRISTALL-ECHO\nnah an der Wand klingt's", "color": Color("c2a8ff"), "ready": true, "assets": ["res://assets/kart/cavern/mineral_kit/crystal_spire_high.glb", "res://assets/kart/cavern/mineral_kit/crystal_spire_mobile.glb"]},
 	"jungle_temple": {"kind": "tempelpendel", "title": "Tempel-Pendel", "wish": 0.69, "span": 40.0,
-		"warn": "PENDEL!\nwarte auf die Lücke", "color": Color("ffcf6b")},
+		"warn": "PENDEL!\nwarte auf die Lücke", "color": Color("ffcf6b"), "ready": true, "assets": ["res://assets/games/run/jungle/models/log.glb", "res://assets/games/run/jungle/models/liana_a.glb"]},
 	"candy_cloud": {"kind": "kaugummi_brause", "title": "Kaugummi- und Brausespur", "wish": 0.40, "span": 140.0,
 		"warn": "LINKS KLEBRIG · RECHTS BRAUSE\nMitte ruhig", "color": Color("ff8fd8")},
 	"volcano_night": {"kind": "geysir_folge", "title": "Geysir-Folge", "wish": 0.25, "span": 90.0,
@@ -45,19 +45,19 @@ const IDEAS: Dictionary = {
 	"riesengarten_2400": {"kind": "giesskanne", "title": "Gießkannen-Tropfen", "wish": 0.45, "span": 100.0,
 		"warn": "RIESENTROPFEN\nSchatten = gleich platscht's", "color": Color("6fc8ff")},
 	"windwerk_3000": {"kind": "turbinen_sog", "title": "Turbinen-Sog", "wish": 0.55, "span": 140.0,
-		"warn": "WINDSOG\nim Luftband laden", "color": Color("62f0d4")},
+		"warn": "WINDSOG\nim Luftband laden", "color": Color("62f0d4"), "ready": true, "assets": ["res://assets/kart/production/windwerk/turbine.glb"]},
 	"vulkanexpress_3100": {"kind": "lavazug", "title": "Windschatten des Lava-Express", "wish": 0.30, "span": 150.0,
-		"warn": "LAVA-EXPRESS\nhinter ihm Windschatten", "color": Color("ff8a3a")},
+		"warn": "LAVA-EXPRESS\nhinter ihm Windschatten", "color": Color("ff8a3a"), "ready": true, "assets": ["res://assets/kart/signature/vulkanexpress/locomotive.glb", "res://assets/kart/signature/vulkanexpress/wagon.glb"]},
 	"wolkensturm_3300": {"kind": "blitzableiter", "title": "Blitzableiter", "wish": 0.70, "span": 110.0,
-		"warn": "BLITZE\nerst nach dem Blitz durch", "color": Color("fff36a")},
+		"warn": "BLITZE\nerst nach dem Blitz durch", "color": Color("fff36a"), "ready": true, "assets": ["res://assets/kart/signature/wolkensturm/holo_pylon.glb"]},
 	"kristallflut_2800": {"kind": "gezeiten", "title": "Steigende Flut", "wish": 0.70, "span": 140.0,
 		"warn": "FLUT STEIGT\njede Runde mehr Wasser", "color": Color("4fd4ff")},
 	"sternwarte_2700": {"kind": "sternschnuppen", "title": "Sternschnuppen fangen", "wish": 0.75, "span": 100.0,
 		"warn": "STERNSCHNUPPEN\n3 fangen = Schild", "color": Color("fff0b0")},
 	"apex_lagune": {"kind": "ueberholhilfe", "title": "Überhol-Hilfe auf der Geraden", "wish": 0.05, "span": 150.0,
-		"warn": "ÜBERHOL-ZONE\nnah dran = Extra-Schub", "color": Color("38e0ed")},
+		"warn": "ÜBERHOL-ZONE\nnah dran = Extra-Schub", "color": Color("38e0ed"), "ready": true, "assets": []},
 	"tiefenrausch": {"kind": "lorenkreuzung", "title": "Lorenkreuzung", "wish": 0.40, "span": 80.0,
-		"warn": "LORE KREUZT!\nGlocke = gleich kommt sie", "color": Color("ffbd52")},
+		"warn": "LORE KREUZT!\nGlocke = gleich kommt sie", "color": Color("ffbd52"), "ready": true, "assets": ["res://assets/games/run/jungle/models/cart.glb"]},
 	"dino_schlucht": {"kind": "langhals", "title": "Langhals-Schwanz-Rampe", "wish": 0.55, "span": 90.0,
 		"warn": "LANGHALS\nSchwanz unten = Rampe", "color": Color("a8dc78")},
 }
@@ -69,8 +69,15 @@ const WARNING_LEAD_M: float = 55.0
 const GAMEPLAY_LEAD_M: float = 15.0
 
 
+## "ready": im Rennen aktiv, weil die Darstellung aus hochwertigen Original-Assets steht.
+## Ohne "ready" ist nur die Regel fertig und getestet; die Darstellung ist offen, die Idee
+## bleibt im Rennen AUS (Heinz 8.12.: keine Platzhalter, keine Primitive als Ersatz).
 static func has(track_id: String) -> bool:
 	return IDEAS.has(track_id)
+
+
+static func is_ready(track_id: String) -> bool:
+	return IDEAS.has(track_id) and bool(IDEAS[track_id].get("ready", false))
 
 
 static func kinds() -> Array[String]:
@@ -113,10 +120,10 @@ static func blocked_ranges(world) -> Array:
 
 
 ## Ein Abschnitt je Strecke. Leeres Array = Strecke ohne Idee (Arena, Portal-QA).
-static func plan(world) -> Array[Dictionary]:
+static func plan(world, include_unready: bool = false) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var track_id: String = str(world.track_id)
-	if not has(track_id):
+	if not has(track_id) or not (include_unready or is_ready(track_id)):
 		return result
 	var idea: Dictionary = IDEAS[track_id]
 	var track_length: float = float(world.length)
@@ -131,7 +138,8 @@ static func plan(world) -> Array[Dictionary]:
 		"id": track_id + ":" + str(idea.kind), "track_id": track_id, "kind": str(idea.kind),
 		"title": str(idea.title), "warn": str(idea.warn), "color": idea.color,
 		"start": start, "end": start + span, "warning_at": start - lead,
-		"half": half, "seed": seed_value,
+		"half": half, "seed": seed_value, "ready": is_ready(track_id),
+		"assets": idea.get("assets", []),
 	})
 	return result
 

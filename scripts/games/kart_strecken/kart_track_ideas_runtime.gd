@@ -10,6 +10,14 @@ const SPEED_META: StringName = &"roadside_speed_factor"
 const LANE_NAMES: Array[String] = ["Pink links", "Blau Mitte", "Gelb rechts"]
 const LANE_COLORS: Array[Color] = [Color("ff5fd2"), Color("43d9ff"), Color("ffe14a")]
 const PENDULUM_AT_M: float = 22.0
+## Lava-Express: startet 12 m vor dem Kart und fährt 42 m/s (gemessene Kart-Tempi 38–48 m/s),
+## damit schnelle wie langsamere Karts einige Zehntel im Windschatten fahren können.
+const TRAIN_START_GAP_M: float = 12.0
+const TRAIN_SPEED_MPS: float = 42.0
+## Windwerk: zwei Luftbänder à 70 m (bei ~45 m/s rund 1,5 s je Band).
+const WIND_BAND_M: float = 70.0
+## Halbe Breite des Original-Baumstamms (log.glb, 4,06 m) plus etwas Kart-Rand.
+const PENDULUM_HALF_M: float = 2.4
 
 var world
 var plan: Array[Dictionary] = []
@@ -26,9 +34,9 @@ var _last_t: float = 0.0
 var _last_lap: int = 0
 
 
-func setup(race_world, geometry_only: bool = false) -> void:
+func setup(race_world, geometry_only: bool = false, include_unready: bool = false) -> void:
 	world = race_world
-	plan = IDEAS.plan(world)
+	plan = IDEAS.plan(world, include_unready)
 	idea = plan[0] if not plan.is_empty() else {}
 	phase_seed = int(idea.get("seed", 0))
 	stats = {"warned": 0, "entered": 0, "triggered": 0, "rewarded": 0, "hazard_hits": 0,
@@ -267,7 +275,7 @@ func step(state: Dictionary, distance_total: float, lateral: float, t: float, de
 						out.text = "Kristall klingt %d von 4" % rings
 		"tempelpendel":
 			if crossed.call(PENDULUM_AT_M):
-				if absf(lateral - pendulum_lateral(t, half)) < 1.5:
+				if absf(lateral - pendulum_lateral(t, half)) < PENDULUM_HALF_M:
 					_hit(out, state, protected, 0.75, 0.6, "Vom Pendel gestreift! Warte auf die Lücke.")
 				else:
 					out.event = "dodge"
@@ -344,9 +352,9 @@ func step(state: Dictionary, distance_total: float, lateral: float, t: float, de
 			if inside:
 				var calm: float = 0.35 if absf(lateral) < 0.25 * half else 1.0
 				out.push = sin(TAU * t / 2.4) * 4.0 * calm
-				if crossed.call(span):
-					out.event = "dodge"
-					out.text = "Über die Wackelbrücke!"
+			if crossed.call(span):
+				out.event = "dodge"
+				out.text = "Über die Wackelbrücke!"
 		"giesskanne":
 			if inside and float(state.get("cooldown", 0.0)) <= 0.0:
 				var drop: Dictionary = drop_state(t, half)
@@ -355,12 +363,12 @@ func step(state: Dictionary, distance_total: float, lateral: float, t: float, de
 					_hit(out, state, protected, 0.85, 0.6, "Riesentropfen! Schatten heißt: gleich platscht's.")
 		"turbinen_sog":
 			if inside and not bool(state.get("done", false)):
-				var band: float = (0.5 if floori(x / 35.0) % 2 == 0 else -0.5) * half
+				var band: float = (0.5 if floori(x / WIND_BAND_M) % 2 == 0 else -0.5) * half
 				var charge: float = float(state.get("charge", 0.0))
 				if absf(lateral - band) < 1.6:
-					charge += dd / 60.0
+					charge += dd / 50.0
 				else:
-					charge = maxf(0.0, charge - dd / 120.0)
+					charge = maxf(0.0, charge - dd / 150.0)
 				state["charge"] = charge
 				if charge >= 1.0:
 					state["done"] = true
@@ -373,15 +381,15 @@ func step(state: Dictionary, distance_total: float, lateral: float, t: float, de
 			# Jeder Fahrer hat seinen eigenen Zug-Zeitpunkt: er startet 20 m vor ihm.
 			# Der sichtbare Zug fährt nur für den Spieler; Rivalen bleiben davon unberührt.
 			if crossed.call(0.0) and is_player:
-				state["train"] = 20.0
+				state["train"] = TRAIN_START_GAP_M
 			if inside and state.has("train"):
-				state["train"] = float(state.train) + 22.0 * delta
+				state["train"] = float(state.train) + TRAIN_SPEED_MPS * delta
 				var gap: float = float(state.train) - x
 				var lane_line: float = 0.6 * half
 				if absf(lateral - lane_line) < 1.6:
-					if gap > 3.0 and gap < 14.0:
+					if gap > 3.0 and gap < 18.0:
 						state["draft"] = float(state.get("draft", 0.0)) + delta
-						if float(state.draft) >= 0.9 and not bool(state.get("done", false)):
+						if float(state.draft) >= 0.6 and not bool(state.get("done", false)):
 							state["done"] = true
 							_reward(out, 0.6, "Windschatten vom Lava-Express · Turbo!")
 					elif gap >= 0.0 and gap <= 3.0 and float(state.get("cooldown", 0.0)) <= 0.0:
@@ -561,7 +569,7 @@ func hazard_at(distance: float, t: float, lap: int = 0) -> Dictionary:
 		"wasserfall":
 			return {"kind": "wasserfall", "safe_lateral": float(_open_lane(clampi(floori((x - 15.0) / 40.0 + 0.5), 0, 2), lap)) * half * 0.66, "half_width": half * 0.33}
 		"tempelpendel":
-			return {"kind": "pendel", "hazard_lateral": pendulum_lateral(t, half), "half_width": 1.5}
+			return {"kind": "pendel", "hazard_lateral": pendulum_lateral(t, half), "half_width": PENDULUM_HALF_M}
 		"kaugummi_brause":
 			return {"kind": "kaugummi", "hazard_lateral": -0.66 * half, "half_width": half / 3.0, "safe_lateral": 0.0}
 		"geysir_folge":
@@ -588,6 +596,8 @@ func hazard_at(distance: float, t: float, lap: int = 0) -> Dictionary:
 
 
 # ------------------------------------------------------------------ Darstellung
+## Nur hochwertige Original-Modelle aus assets/ (Pfade in IDEAS[...].assets). Das Warnschild
+## folgt dem Stil der vorhandenen Strecken-Warnschilder (kart_track_pieces.gd).
 
 func _material(color: Color, energy: float = 1.2) -> StandardMaterial3D:
 	var key: String = color.to_html() + str(energy)
@@ -595,164 +605,135 @@ func _material(color: Color, energy: float = 1.2) -> StandardMaterial3D:
 		return _materials[key]
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
-	material.emission_enabled = true
-	material.emission = color
-	material.emission_energy_multiplier = energy
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	if energy > 0.0:
+		material.emission_enabled = true
+		material.emission = color
+		material.emission_energy_multiplier = energy
 	_materials[key] = material
 	return material
 
 
-func _place(node: Node3D, distance: float, lateral: float, height: float) -> void:
+func _place(node: Node3D, distance: float, lateral: float, height: float, yaw: float = 0.0, scale_by: float = 1.0) -> void:
 	var basis: Basis = world.frame(distance)
-	node.transform = Transform3D(basis, world.position_at(distance, lateral) + basis.y * height)
+	if yaw != 0.0:
+		basis = basis * Basis(Vector3.UP, yaw)
+	node.transform = Transform3D(basis.scaled_local(Vector3.ONE * scale_by), world.position_at(distance, lateral) + basis.y * height)
 
 
-func _piece(mesh: Mesh, color: Color, distance: float, lateral: float, height: float, energy: float = 1.2) -> MeshInstance3D:
-	var node := MeshInstance3D.new()
-	node.mesh = mesh
-	node.material_override = _material(color, energy)
-	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+func _model(path: String, distance: float, lateral: float, height: float, yaw: float = 0.0, scale_by: float = 1.0) -> Node3D:
+	var scene: PackedScene = load(path)
+	var node: Node3D = scene.instantiate()
 	add_child(node)
-	_place(node, distance, lateral, height)
-	node.set_meta("track_idea_distance", distance)
+	_place(node, distance, lateral, height, yaw, scale_by)
+	node.set_meta("track_idea_asset", path)
 	return node
+
+
+func _asset(index: int) -> String:
+	var assets: Array = idea.get("assets", [])
+	return str(assets[mini(index, assets.size() - 1)])
 
 
 func _build_views() -> void:
 	var start: float = float(idea.start)
 	var half: float = float(idea.half)
 	var color: Color = idea.color
-	# Warnschild am Rand: Pfosten, Tafel, Text.
 	_sign = Node3D.new()
 	_sign.name = "TrackIdeaWarning"
 	add_child(_sign)
-	_place(_sign, float(idea.warning_at), half + 1.6, 0.0)
-	var post := MeshInstance3D.new()
-	var post_mesh := CylinderMesh.new()
-	post_mesh.top_radius = 0.09
-	post_mesh.bottom_radius = 0.09
-	post_mesh.height = 2.4
-	post.mesh = post_mesh
-	post.position = Vector3(0, 1.2, 0)
-	post.material_override = _material(Color("2d3445"), 0.0)
-	_sign.add_child(post)
-	var board := MeshInstance3D.new()
-	var board_mesh := BoxMesh.new()
-	board_mesh.size = Vector3(2.6, 1.3, 0.08)
-	board.mesh = board_mesh
-	board.position = Vector3(0, 2.6, 0)
-	board.material_override = _material(color.darkened(0.55), 0.4)
-	_sign.add_child(board)
-	var label := Label3D.new()
-	label.text = str(idea.warn)
-	label.font_size = 54
-	label.outline_size = 10
-	label.modulate = Color.WHITE
-	label.pixel_size = 0.0075
-	label.position = Vector3(0, 2.6, 0.06)
-	label.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-	_sign.add_child(label)
-	var sphere := SphereMesh.new()
-	sphere.radius = 0.45
-	sphere.height = 0.9
-	var box := BoxMesh.new()
-	var column := CylinderMesh.new()
-	column.top_radius = 0.35
-	column.bottom_radius = 0.5
-	column.height = 3.0
+	_build_sign(_sign, float(idea.warning_at), half + 1.6, str(idea.warn), color)
+	var low: bool = bool(world.low_detail)
 	match str(idea.kind):
-		"leuchtturm":
-			box.size = Vector3(3.2, 0.06, 6.0)
-			_views.append(_piece(box, color, start + 60.0, 0.0, 0.05, 2.0))
-		"gluehwuermchen":
-			for i in range(5):
-				_views.append(_piece(sphere, color, start + 10.0 + i * 30.0, _orb_lateral(i, 0, half), 1.1, 3.0))
-		"wasserfall", "neon_code":
-			box.size = Vector3(half * 0.66, 3.2, 0.3)
-			for i in range(3):
-				for lane in range(3):
-					var tint: Color = color if str(idea.kind) == "wasserfall" else LANE_COLORS[lane]
-					var node := _piece(box, tint, start + 15.0 + i * 40.0, float(lane - 1) * half * 0.66, 1.6, 0.9)
-					node.set_meta("gate", i)
-					node.set_meta("lane", lane - 1)
-					_views.append(node)
 		"kristall_echo":
+			# Kristalltürme an beiden Wänden; sie „klingen“ (leuchten), wenn man nah vorbeifährt.
 			for i in range(6):
 				for side in [-1.0, 1.0]:
-					_views.append(_piece(column, color, start + 9.0 + i * 18.0, side * (half + 0.6), 1.5, 1.6))
+					var node := _model(_asset(1 if low else 0), start + 9.0 + i * 18.0, side * (half + 1.4), 0.0, side * 0.6 + i * 0.4, 0.9)
+					node.set_meta("echo_index", i)
+					_views.append(node)
 		"tempelpendel":
-			box.size = Vector3(1.2, 1.2, 1.2)
-			_views.append(_piece(box, color, start + PENDULUM_AT_M, 0.0, 1.4, 0.8))
-		"kaugummi_brause":
-			box.size = Vector3(half * 0.66, 0.05, 140.0)
-			_views.append(_piece(box, Color("ff6fc7"), start + 70.0, -0.66 * half, 0.04, 0.8))
-			_views.append(_piece(box, Color("9cf7ff"), start + 70.0, 0.66 * half, 0.04, 1.2))
-		"geysir_folge":
-			for i in range(3):
-				var node := _piece(column, color, start + 15.0 + i * 30.0, [-0.6, 0.0, 0.6][i] * half, 1.5, 2.0)
-				node.set_meta("geyser", i)
-				_views.append(node)
-		"tiefschnee":
-			box.size = Vector3(2.4, 0.05, 150.0)
-			_views.append(_piece(box, Color("aac8dd"), start + 75.0, groomed_lateral(0, half), 0.04, 0.3))
-		"schwerkraft":
-			var planet := SphereMesh.new()
-			planet.radius = 1.6
-			planet.height = 3.2
-			_views.append(_piece(planet, color, start + float(idea.end - idea.start), well_lateral(0, half) + 2.4, 2.0, 1.8))
-		"sandwirbel":
-			_views.append(_piece(column, color, start + 50.0, 0.0, 1.5, 0.7))
-		"schalter":
-			var button := CylinderMesh.new()
-			button.top_radius = 0.8
-			button.bottom_radius = 0.9
-			button.height = 0.12
-			_views.append(_piece(button, Color("ff4a5e"), start + 10.0, button_lateral(0, half), 0.06, 1.6))
-			box.size = Vector3(3.6, 0.05, 12.0)
-			_views.append(_piece(box, color, start + 120.0, 0.0, 0.04, 0.6))
-		"kronenbruecke":
-			box.size = Vector3(0.12, 0.12, 100.0)
-			for side in [-1.0, 1.0]:
-				_views.append(_piece(box, color, start + 50.0, side * (half + 0.3), 1.0, 0.6))
-		"giesskanne":
-			var shadow := CylinderMesh.new()
-			shadow.top_radius = 1.6
-			shadow.bottom_radius = 1.6
-			shadow.height = 0.04
-			_views.append(_piece(shadow, Color("1c3550"), start + 50.0, 0.0, 0.05, 0.0))
-			_views.append(_piece(sphere, color, start + 50.0, 0.0, 6.0, 1.4))
-		"turbinen_sog":
-			box.size = Vector3(3.2, 0.05, 34.0)
-			for i in range(4):
-				_views.append(_piece(box, color, start + 17.5 + i * 35.0, (0.5 if i % 2 == 0 else -0.5) * half, 0.04, 1.0))
+			var pendulum := Node3D.new()
+			pendulum.name = "TempelPendel"
+			add_child(pendulum)
+			var log_node: Node3D = load(_asset(0)).instantiate()
+			log_node.position = Vector3(0, 1.0, 0)
+			pendulum.add_child(log_node)
+			for side in [-1.4, 1.4]:
+				var vine: Node3D = load(_asset(1)).instantiate()
+				vine.position = Vector3(side, 1.5, 0)
+				pendulum.add_child(vine)
+			_place(pendulum, start + PENDULUM_AT_M, 0.0, 0.0)
+			_views.append(pendulum)
 		"lavazug":
-			box.size = Vector3(2.2, 2.0, 7.0)
-			_views.append(_piece(box, color, start + 20.0, 0.6 * half, 1.0, 1.0))
+			var train := Node3D.new()
+			train.name = "LavaExpress"
+			add_child(train)
+			var loco: Node3D = load(_asset(0)).instantiate()
+			loco.position = Vector3(0, 0, -20.0)
+			train.add_child(loco)
+			for k in range(2):
+				var wagon: Node3D = load(_asset(1)).instantiate()
+				wagon.position = Vector3(0, 0, -11.5 + float(k) * 8.0)
+				train.add_child(wagon)
+			_place(train, start, 0.6 * half, 0.0)
+			train.visible = false
+			_views.append(train)
 		"blitzableiter":
 			for i in range(3):
-				var node := _piece(column, color, start + 15.0 + i * 45.0, (-0.5 if i % 2 == 0 else 0.5) * half, 1.5, 1.0)
+				var node := _model(_asset(0), start + 15.0 + i * 45.0, (-0.5 if i % 2 == 0 else 0.5) * half, 0.0, 0.0, 0.55)
 				node.set_meta("rod", i)
+				var flash := OmniLight3D.new()
+				flash.position = Vector3(0, 7.0, 0)
+				flash.omni_range = 9.0
+				flash.light_color = Color("fff7c2")
+				flash.light_energy = 0.0
+				node.add_child(flash)
+				node.set_meta("flash", flash)
 				_views.append(node)
-		"gezeiten":
-			box.size = Vector3(half * 1.33, 0.05, 140.0)
-			_views.append(_piece(box, color, start + 70.0, 0.33 * half, 0.04, 0.5))
-		"sternschnuppen":
-			for i in range(3):
-				_views.append(_piece(sphere, color, start + 15.0 + i * 35.0, star_lateral(i, 0, half), 1.2, 3.0))
-		"ueberholhilfe":
-			box.size = Vector3(half * 2.0, 0.05, 1.2)
-			_views.append(_piece(box, color, start, 0.0, 0.04, 1.4))
-			_views.append(_piece(box, color, start + 30.0, 0.0, 0.04, 1.4))
+		"turbinen_sog":
+			for i in range(2):
+				var side: float = 1.0 if i % 2 == 0 else -1.0
+				for k in range(2):
+					_views.append(_model(_asset(0), start + WIND_BAND_M * float(i) + 15.0 + 40.0 * float(k), side * (half + 6.5), 0.0, PI * 0.5, 0.55))
 		"lorenkreuzung":
-			box.size = Vector3(half * 2.0 + 2.0, 0.08, 0.5)
-			_views.append(_piece(box, Color("6b5a48"), start + 50.0, 0.0, 0.05, 0.0))
-			box = BoxMesh.new()
-			box.size = Vector3(2.2, 1.6, 1.6)
-			_views.append(_piece(box, color, start + 50.0, -half - 1.0, 0.9, 0.6))
-		"langhals":
-			box.size = Vector3(1.6, 0.6, 9.0)
-			_views.append(_piece(box, color, start + 40.0, 0.4 * half, 0.3, 0.5))
+			_views.append(_model(_asset(0), start + 50.0, -half - 2.0, 0.0, PI * 0.5, 1.2))
+		"ueberholhilfe":
+			var second := Node3D.new()
+			add_child(second)
+			_build_sign(second, start + 30.0, half + 1.6, "ÜBERHOL-ZONE\nEnde der Messung", color)
+			_views.append(second)
+
+
+func _build_sign(root: Node3D, distance: float, lateral: float, text: String, color: Color) -> void:
+	_place(root, distance, lateral, 0.0)
+	var post := MeshInstance3D.new()
+	var post_mesh := BoxMesh.new()
+	post_mesh.size = Vector3(0.16, 2.8, 0.16)
+	post.mesh = post_mesh
+	post.position = Vector3(0, 1.4, 0)
+	post.material_override = _material(Color("dfe6ee"), 0.0)
+	root.add_child(post)
+	var board := MeshInstance3D.new()
+	var board_mesh := BoxMesh.new()
+	board_mesh.size = Vector3(2.4, 1.3, 0.08)
+	board.mesh = board_mesh
+	board.position = Vector3(0, 3.1, 0)
+	board.material_override = _material(color, 0.6)
+	root.add_child(board)
+	var inner := MeshInstance3D.new()
+	var inner_mesh := BoxMesh.new()
+	inner_mesh.size = Vector3(2.2, 1.1, 0.04)
+	inner.mesh = inner_mesh
+	inner.position = Vector3(0, 3.1, 0.05)
+	inner.material_override = _material(Color("1b2333"), 0.0)
+	root.add_child(inner)
+	var label := Label3D.new()
+	label.text = text
+	label.font_size = 44
+	label.outline_size = 3
+	label.pixel_size = 0.0085
+	label.position = Vector3(0, 3.1, 0.09)
+	root.add_child(label)
 
 
 func _present(t: float, reduced_motion: bool) -> void:
@@ -760,58 +741,28 @@ func _present(t: float, reduced_motion: bool) -> void:
 		return
 	var start: float = float(idea.start)
 	var half: float = float(idea.half)
-	var lap: int = _last_lap
 	match str(idea.kind):
-		"leuchtturm":
-			_place(_views[0], start + 60.0, sin(TAU * (t + _phase(4.0)) / 4.0) * 0.7 * half, 0.05)
-		"gluehwuermchen":
-			for i in range(5):
-				_place(_views[i], start + 10.0 + i * 30.0, _orb_lateral(i, lap, half), 1.1 + (0.0 if reduced_motion else sin(t * 3.0 + i) * 0.15))
-		"wasserfall":
+		"kristall_echo":
+			var rings: int = int(_player.get("rings", 0))
 			for node in _views:
-				node.visible = int(node.get_meta("lane")) != _open_lane(int(node.get_meta("gate")), lap)
-		"neon_code":
-			for node in _views:
-				var need: bool = int(node.get_meta("lane")) == _pick(4, lap, int(node.get_meta("gate")))
-				node.scale = Vector3(1.0, 1.0 if need else 0.25, 1.0)
+				var lit: bool = int(node.get_meta("echo_index")) < rings + 2 and int(_player.get("rings", 0)) > 0
+				node.scale = Vector3.ONE * (0.9 * (1.08 if lit and not reduced_motion and fmod(t, 0.5) < 0.25 else 1.0))
 		"tempelpendel":
-			_place(_views[0], start + PENDULUM_AT_M, pendulum_lateral(t, half), 1.4)
-		"geysir_folge":
-			for node in _views:
-				var s: int = geyser_state(int(node.get_meta("geyser")), t)
-				node.scale = Vector3(1.0, [0.15, 0.4, 1.6][s], 1.0)
-		"tiefschnee":
-			_place(_views[0], start + 75.0, groomed_lateral(lap, half), 0.04)
-		"schwerkraft":
-			_place(_views[0], float(idea.end), well_lateral(lap, half) + signf(well_lateral(lap, half)) * 2.4, 2.0)
-		"sandwirbel":
-			_place(_views[0], start + 50.0, whirl_lateral(t, half), 1.5)
+			# Pendel schwingt quer: Querlage wie die Regel, Neigung passend dazu.
+			var lateral: float = pendulum_lateral(t, half)
+			_place(_views[0], start + PENDULUM_AT_M, lateral, 0.0, 0.0)
 			if not reduced_motion:
-				_views[0].rotate_object_local(Vector3.UP, 0.3)
-		"schalter":
-			_place(_views[0], start + 10.0, button_lateral(lap, half), 0.06)
-		"giesskanne":
-			var drop: Dictionary = drop_state(t, half)
-			_place(_views[0], start + 50.0, float(drop.lateral), 0.05)
-			_place(_views[1], start + 50.0, float(drop.lateral), 0.6 if bool(drop.impact) else 6.0 - fposmod(t + _phase(1.2), 1.2) * 5.5)
+				_views[0].rotate_object_local(Vector3.FORWARD, -lateral / maxf(half, 1.0) * 0.35)
 		"lavazug":
-			var train: float = float(_player.get("train", 20.0))
-			_place(_views[0], start + clampf(train, 0.0, float(idea.end) - start), 0.6 * half, 1.0)
+			var train: float = float(_player.get("train", -1.0)) if _player.get("lap", -1) == _last_lap else -1.0
+			_views[0].visible = train >= 0.0 and train < float(idea.end) - start + 25.0
+			if _views[0].visible:
+				_place(_views[0], start + train, 0.6 * half, 0.0)
 		"blitzableiter":
 			for node in _views:
 				var s: int = lightning_state(int(node.get_meta("rod")), t)
-				(node as MeshInstance3D).material_override = _material(Color("fff36a") if s == 2 else (Color.WHITE if s == 1 else Color("5d6aa8")), [0.6, 4.0, 1.6][s])
-		"gezeiten":
-			var level: int = mini(lap, 2)
-			_views[0].scale = Vector3(0.5 if level == 0 else 1.0, 1.0, 1.0)
-			_place(_views[0], start + 70.0, (0.66 if level == 0 else 0.33) * half, 0.04)
-		"sternschnuppen":
-			for i in range(3):
-				_place(_views[i], start + 15.0 + i * 35.0, star_lateral(i, lap, half), 1.2)
+				var flash: OmniLight3D = node.get_meta("flash")
+				flash.light_energy = [0.4, 6.0, 1.6][s] if not reduced_motion else [0.3, 2.0, 1.2][s]
 		"lorenkreuzung":
 			var lore: Dictionary = lore_state(t, half)
-			_place(_views[1], start + 50.0, float(lore.lateral) if bool(lore.crossing) else -half - 1.0, 0.9)
-		"langhals":
-			var down: bool = tail_down(t)
-			_place(_views[0], start + 40.0, 0.4 * half, 0.3 if down else 1.4)
-			_views[0].scale = Vector3(1.0, 1.0 if down else 3.0, 1.0)
+			_place(_views[0], start + 50.0, float(lore.lateral) if bool(lore.crossing) else -half - 2.0, 0.0, PI * 0.5, 1.2)

@@ -8,8 +8,10 @@ const CATALOG = preload("res://scripts/games/kart_catalog.gd")
 const WORLD = preload("res://scripts/games/kart_world.gd")
 const IDEAS = preload("res://scripts/games/kart_strecken/kart_track_ideas.gd")
 const RUNTIME = preload("res://scripts/games/kart_strecken/kart_track_ideas_runtime.gd")
+const LINES = preload("res://scripts/tests/helpers/kart_track_ideas_lines.gd")
 const STEP := 1.0 / 60.0
-const SPEED := 25.0
+## Gemessen im echten Rennen (Live-Test): 38–48 m/s.
+const SPEED := 45.0
 const POSITIVE := ["leuchtturm", "gluehwuermchen", "neon_code", "kristall_echo", "schalter",
 	"turbinen_sog", "sternschnuppen", "ueberholhilfe", "schwerkraft", "lavazug", "kaugummi_brause"]
 var checks := 0
@@ -28,81 +30,6 @@ func _check(ok: bool, text: String) -> void:
 		printerr("[TrackIdeasRules] FAIL ", text)
 
 
-func _away(hazard: float, half: float) -> float:
-	return hazard - 2.8 if hazard > 0.0 else hazard + 2.8 if hazard + 2.8 < half else hazard - 2.8
-
-
-## Linie je Idee. good=true: Belohnung/Ausweichen, sonst Nachteil/keine Belohnung.
-func _line(rt, kind: String, good: bool, state: Dictionary, t: float, lap: int, x: float) -> float:
-	var h: float = float(rt.idea.half)
-	match kind:
-		"leuchtturm":
-			var beam: float = sin(TAU * (t + rt._phase(4.0)) / 4.0) * 0.7 * h
-			return beam if good else (beam - 3.6 if beam > 0.0 else beam + 3.6)
-		"gluehwuermchen":
-			var i: int = clampi(int(state.get("chain", 0)), 0, 4)
-			return rt._orb_lateral(i, lap, h) if good else -rt._orb_lateral(i, lap, h) + (0.0 if i < 4 else 3.0)
-		"wasserfall":
-			var gate: int = clampi(ceili((x - 15.6) / 40.0), 0, 2)
-			var open_lane: int = rt._open_lane(gate, lap)
-			return float(open_lane) * 0.66 * h if good else float(1 if open_lane != 1 else -1) * 0.66 * h
-		"neon_code":
-			var gate: int = clampi(ceili((x - 15.6) / 40.0), 0, 2)
-			var need: int = rt._pick(4, lap, gate)
-			return float(need) * 0.66 * h if good else float(1 if need != 1 else -1) * 0.66 * h
-		"kristall_echo":
-			return 0.8 * h if good else 0.0
-		"tempelpendel":
-			var p: float = rt.pendulum_lateral(t, h)
-			return _away(p, h) if good else p
-		"kaugummi_brause":
-			return 0.7 * h if good else -0.7 * h
-		"geysir_folge":
-			var i: int = clampi(ceili((x - 15.6) / 30.0), 0, 2)
-			var g: float = [-0.6, 0.0, 0.6][i] * h
-			return _away(g, h) if good else g
-		"tiefschnee":
-			var groomed: float = rt.groomed_lateral(lap, h)
-			return groomed if good else -groomed
-		"schwerkraft":
-			var well: float = rt.well_lateral(lap, h)
-			return well if good else -well
-		"sandwirbel":
-			var w: float = rt.whirl_lateral(t, h)
-			return _away(w, h) if good else w
-		"schalter":
-			if x < 14.0:
-				return rt.button_lateral(lap, h) if good else -rt.button_lateral(lap, h)
-			return 0.0
-		"kronenbruecke":
-			return 0.0 if good else 0.9 * h
-		"giesskanne":
-			var d: float = float(rt.drop_state(t, h).lateral)
-			return _away(d, h) if good else d
-		"turbinen_sog":
-			var band: float = (0.5 if floori(maxf(x, 0.0) / 35.0) % 2 == 0 else -0.5) * h
-			return band if good else -band
-		"lavazug":
-			return 0.6 * h if good else -0.6 * h
-		"blitzableiter":
-			var j: int = clampi(ceili((x - 15.6) / 45.0), 0, 2)
-			return (-0.5 if j % 2 == 0 else 0.5) * h
-		"gezeiten":
-			return -0.7 * h if good else 0.7 * h
-		"sternschnuppen":
-			var k: int = clampi(ceili((x - 15.6) / 35.0), 0, 2)
-			var s: float = rt.star_lateral(k, lap, h)
-			return s if good else _away(s, h)
-		"ueberholhilfe":
-			return 0.0
-		"lorenkreuzung":
-			var lore: Dictionary = rt.lore_state(t, h)
-			return 0.0 if good else float(lore.lateral)
-		"langhals":
-			return 0.4 * h
-	return 0.0
-
-
 func _drive(rt, kind: String, good: bool, t0: float, lap: int) -> Dictionary:
 	var state: Dictionary = {}
 	var length: float = float(rt.world.length)
@@ -114,7 +41,7 @@ func _drive(rt, kind: String, good: bool, t0: float, lap: int) -> Dictionary:
 	var t: float = t0
 	var rivals: Array = []
 	while x <= span + 6.0:
-		var lateral: float = _line(rt, kind, good, state, t, lap, x)
+		var lateral: float = LINES.line(rt, kind, good, state, t, lap, x)
 		var d_total: float = float(lap) * length + start + x
 		if kind == "ueberholhilfe" and good:
 			rivals = [Vector2(d_total + 15.0, 0.0)]
@@ -156,7 +83,7 @@ func _run() -> void:
 		world.build(true, id)
 		var rt = RUNTIME.new()
 		world.add_child(rt)
-		rt.setup(world, true)
+		rt.setup(world, true, true)
 		_check(rt.active(), id + ": hat eine eigene Idee")
 		if not rt.active():
 			world.queue_free()
@@ -213,7 +140,7 @@ func _run() -> void:
 		var again: Dictionary = _drive(rt, kind, true, float(good.get("t0", 0.0)), 0)
 		_check(int(again.reward) == int(good.reward) and int(again.hit) == int(good.hit), id + ": reproduzierbar")
 		rows.append({"track": id, "kind": kind, "start_m": snappedf(start, 0.1), "end_m": snappedf(float(rt.idea.end), 0.1),
-			"warning_m": snappedf(float(rt.idea.warning_at), 0.1), "overlap_m": snappedf(overlap, 0.1), "half_m": snappedf(float(rt.idea.half), 0.1),
+			"ready": bool(rt.idea.ready), "warning_m": snappedf(float(rt.idea.warning_at), 0.1), "overlap_m": snappedf(overlap, 0.1), "half_m": snappedf(float(rt.idea.half), 0.1),
 			"good": good, "bad": bad})
 		world.queue_free()
 		await process_frame
