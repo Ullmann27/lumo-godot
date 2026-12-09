@@ -20,6 +20,9 @@ var nodes_provider: Callable
 ## Optional: Callable(node: Node3D) -> Variant; ein Transform3D wird in Knoten-Raum
 ## nach der Zwischenlage angehängt (reiner Anzeige-Versatz), sonst null.
 var offset_provider: Callable
+## Optional presentation-only exception for a fast authored camera path.
+## All other transforms retain the normal teleport threshold.
+var snap_distance_provider: Callable
 ## Tests ohne echten Physiktakt rufen begin_tick()/end_tick() selbst und setzen das.
 var manual: bool = false
 ## Zwischenlage für manual (0..1), z. B. aus einer nachgestellten Bildfolge.
@@ -92,7 +95,10 @@ func end_tick() -> void:
 			var entry: Dictionary = _entries[id]
 			entry.prev = entry.curr
 			entry.curr = now
-			if entry.prev.origin.distance_to(now.origin) > SNAP_DISTANCE:
+			var snap_distance := SNAP_DISTANCE
+			if snap_distance_provider.is_valid():
+				snap_distance = maxf(snap_distance, float(snap_distance_provider.call(node)))
+			if entry.prev.origin.distance_to(now.origin) > snap_distance:
 				entry.prev = now
 		else:
 			_entries[id] = {

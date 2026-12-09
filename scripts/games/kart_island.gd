@@ -6909,6 +6909,7 @@ func _build_gameplay_layer() -> void:
 	rocket_flight.setup(self, graphics_profile, reduced_motion)
 	frame_smoother = FRAME_SMOOTHER.new()
 	frame_smoother.nodes_provider = _smoothed_nodes
+	frame_smoother.snap_distance_provider = _presentation_snap_distance
 	frame_smoother.offset_provider = _display_offset  # Hook items-neu (vorher rocket_flight.offset_for)
 	race_root.add_child(frame_smoother)
 	item_status_fx = ITEM_STATUS_FX.new()
@@ -6937,19 +6938,29 @@ func _build_gameplay_layer() -> void:
 	_build_item_experience()
 
 
-## Was der Bild-Glätter zwischen zwei Physiktakten weich zeigt: nur während des Rennens.
+## Glättet auch die echte Einrollbewegung und den Kameraflug vor dem Countdown.
 func _smoothed_nodes() -> Array:
-	if menu_active or not racing or finished:
+	if menu_active or (not racing and preview_left <= 0.0) or finished:
 		return []
 	if not is_instance_valid(player) or not is_instance_valid(camera):
 		return []
 	var nodes: Array = [camera, player]
 	nodes.append_array(opponents)
-	if is_instance_valid(item_runtime):
+	if racing and is_instance_valid(item_runtime):
 		for entry in item_runtime.projectiles + item_runtime.traps:
 			if is_instance_valid(entry.node):
 				nodes.append(entry.node)
 	return nodes
+
+
+func _presentation_snap_distance(node: Node3D) -> float:
+	if node != camera or preview_left <= 0.0 or racing:
+		return FRAME_SMOOTHER.SNAP_DISTANCE
+	# The authored flight covers 79% of a lap with smoothstep (1.5x peak
+	# rate). Allow that motion and the final scenic blend, but never change
+	# racer, reset, or active-race camera teleport rules.
+	var path_speed := track_length * 0.79 * 1.5 / (PREVIEW_SECONDS - PREVIEW_BLEND_SECONDS)
+	return path_speed / maxf(float(Engine.physics_ticks_per_second), 1.0) * 2.0 + 8.0
 
 
 ## Anzeige-Versatz für den Bild-Glätter: Raketen-Wirbel + Anhebung der Schwerkraft-Welle.
