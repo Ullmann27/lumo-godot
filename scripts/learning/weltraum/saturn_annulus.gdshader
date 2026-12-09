@@ -12,9 +12,13 @@ void vertex() {
 void fragment() {
 	vec2 centered = UV * 2.0 - vec2(1.0);
 	float r = length(centered) * 2.32;
+	float footprint = fwidth(r);
+	float fine = 1.0 - smoothstep(0.002, 0.016, footprint);
+	float medium = 1.0 - smoothstep(0.008, 0.037, footprint);
 	// Finite bounds and unfilled rings, with a true gap rather than a dark part of a torus.
 	if (r < 1.26 || r > 2.32 || (r > 1.94 && r < 2.03)) { discard; }
-	float bands = 0.21*sin(r*16.0) + 0.10*sin(r*80.0) + 0.04*sin(r*203.0);
+	float bands = 0.19 * sin(r * 16.0) + 0.09 * medium * sin(r * 80.0)
+			+ fine * (0.045 * sin(r * 203.0) + 0.022 * sin(r * 341.0));
 	float brightness = (r < 1.53 ? 0.54 : (r < 1.94 ? 0.95 : 0.75)) + bands;
 	vec3 dir = normalize(solar_direction);
 	float along = dot(ring_offset, dir);

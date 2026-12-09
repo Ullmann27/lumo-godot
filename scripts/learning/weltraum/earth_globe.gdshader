@@ -11,9 +11,14 @@ void vertex() {
 
 void fragment() {
 	vec3 base = texture(earth_map, UV).rgb;
-	float sunlight = smoothstep(-0.17, 0.42, dot(normalize(world_normal), normalize(sun_direction)));
-	float limb = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 3.2);
-	vec3 night = base * vec3(0.19, 0.27, 0.46) + vec3(0.007, 0.012, 0.025);
-	vec3 day = base * 1.05;
-	ALBEDO = mix(night, day, sunlight) + vec3(0.08, 0.27, 0.54) * limb * (0.25 + 0.75 * sunlight);
+	float sun_angle = dot(normalize(world_normal), normalize(sun_direction));
+	float daylight = pow(max(0.0, sun_angle), 0.58);
+	float horizon = 1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);
+	float scatter = smoothstep(-0.12, 0.39, sun_angle);
+	vec3 night = base * vec3(0.018, 0.026, 0.05);
+	vec3 exposed = base * daylight * vec3(1.04, 1.02, 0.98);
+	// The narrower blue limb reads as atmosphere, not a halo over dark oceans.
+	vec3 air = vec3(0.026, 0.13, 0.31) * pow(horizon, 3.1)
+			+ vec3(0.054, 0.19, 0.34) * pow(horizon, 11.0);
+	ALBEDO = night + exposed + air * scatter;
 }

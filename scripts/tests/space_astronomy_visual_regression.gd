@@ -28,12 +28,16 @@ func _run() -> void:
 		return
 	var env := sky_node.environment
 	_check(env.background_mode == Environment.BG_SKY, "sky covers all directions independently of camera position")
-	var map := env.sky.sky_material as PanoramaSkyMaterial
-	_check(map != null and map.panorama == APPEARANCE.STAR_MAP, "Gaia panorama rather than origin-bound mesh stars")
-	_check(map.panorama.get_width() == 4096 and map.panorama.get_height() == 2048, "full 4K equirectangular asset imported")
+	var map := env.sky.sky_material as ShaderMaterial
+	var panorama: Texture2D = map.get_shader_parameter("star_survey") if map != null else null
+	_check(panorama != null and panorama == APPEARANCE.STAR_MAP, "Gaia panorama rather than origin-bound mesh stars")
+	if panorama == null:
+		quit(1)
+		return
+	_check(panorama.get_width() == 4096 and panorama.get_height() == 2048, "full 4K equirectangular asset imported")
 	_check(env.ambient_light_energy == 0.0, "sky does not light the planet nightside")
 	_check(not String(sky_node.get_meta("source_credit", "")).is_empty(), "sources travel with the sky")
-	var img := map.panorama.get_image()
+	var img := panorama.get_image()
 	_check(img != null and not img.is_empty(), "imported sky contains actual pixels")
 	if img != null:
 		var min_value := 1.0

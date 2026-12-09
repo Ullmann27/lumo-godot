@@ -4,6 +4,7 @@ const STAR_MAP: Texture2D = preload("res://assets/learning/weltraum/gaia_milky_w
 const MOON_MAP: Texture2D = preload("res://assets/learning/weltraum/moon_lroc.webp")
 const MARS_MAP: Texture2D = preload("res://assets/learning/weltraum/mars_viking.webp")
 const JUPITER_MAP: Texture2D = preload("res://assets/learning/weltraum/jupiter_opal.webp")
+const SKYGRADE := preload("res://scripts/learning/weltraum/astronomy_sky.gdshader")
 const SURFACE := preload("res://scripts/learning/weltraum/astronomy_surface.gdshader")
 const RINGS := preload("res://scripts/learning/weltraum/saturn_annulus.gdshader")
 const SOLAR := preload("res://scripts/learning/weltraum/solar_photosphere.gdshader")
@@ -11,13 +12,15 @@ const ATTRIBUTION := "Sternhimmel: NASA/GSFC/SVS (Gaia DR2, Hipparcos, Tycho). M
 
 
 static func environment() -> Environment:
-	var panorama := PanoramaSkyMaterial.new()
-	panorama.panorama = STAR_MAP
-	panorama.filter = true
+	var panorama := ShaderMaterial.new()
+	panorama.shader = SKYGRADE
+	panorama.set_shader_parameter("star_survey", STAR_MAP)
+	panorama.set_shader_parameter("diffuse_gain", 0.18)
 	var sky := Sky.new()
 	sky.sky_material = panorama
 	sky.radiance_size = Sky.RADIANCE_SIZE_32
 	sky.process_mode = Sky.PROCESS_MODE_QUALITY
+	# The material contains no TIME or position-dependent effects.
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky

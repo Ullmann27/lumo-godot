@@ -29,6 +29,18 @@ float relief(vec3 p) {
 		t.z);
 }
 
+float cloud_bands(vec3 p, int pattern) {
+	float wind = relief(p * vec3(8.0, 4.0, 8.0)) - 0.5;
+	float wave = sin(p.x * 7.0 + p.z * 11.0) * sin(p.z * 9.0 + p.x);
+	float latitude = p.y * 39.0 + 1.15 * wind + 0.35 * wave;
+	// Avoid thin shimmer at a distance; keep the broad bands even when small.
+	float band = sin(latitude);
+	float filaments = sin(latitude * 2.67 + 0.45 * wave)
+			* (1.0 - smoothstep(0.22, 1.0, fwidth(latitude)));
+	float amplitude = pattern == 3 ? 0.17 : (pattern == 4 ? 0.042 : 0.098);
+	return amplitude * (0.66 * band + 0.28 * filaments + 0.34 * wind);
+}
+
 void fragment() {
 	vec3 p = normalize(sphere_direction);
 	float sun_angle = dot(normalize(solar_normal), normalize(sun_direction));
@@ -39,19 +51,20 @@ void fragment() {
 		color = texture(surface_map, UV).rgb;
 	} else if (atmosphere_pattern == 1) {
 		// Mercury: original illustrative relief, no geographic claim. Directional sampling has no UV seam.
-		float m = relief(p * 18.0);
-		float basin = smoothstep(0.57, 0.67, m) - smoothstep(0.67, 0.80, m);
-		color *= 0.86 + 0.24 * m - 0.23 * basin + 0.11 * relief(p * 70.0);
+		float basin = relief(p * 19.0);
+		float crater_depth = smoothstep(0.61, 0.80, basin);
+		float crater_rim = smoothstep(0.56, 0.65, basin) - smoothstep(0.65, 0.73, basin);
+		float grain = relief(p * 73.0) - 0.5;
+		grain *= 1.0 - smoothstep(0.25, 1.25, 73.0 * length(fwidth(p)));
+		color *= 0.85 + 0.20 * basin + 0.31 * crater_rim - 0.36 * crater_depth + 0.18 * grain;
 	} else if (atmosphere_pattern == 2) {
 		// A sulfuric cloud deck, not exposed surface geography.
 		float swirl = relief(p * vec3(6.0, 3.2, 6.0));
 		float filament = sin(p.y * 19.0 + swirl * 5.2 + sin(p.z * 5.0));
-		color *= 0.87 + swirl * 0.12 + filament * 0.075;
+		float streak = relief(vec3(p.x * 13.0, p.y * 32.0 + 5.0 * swirl, p.z * 13.0));
+		color *= 0.82 + swirl * 0.17 + filament * 0.11 + 0.15 * streak;
 	} else if (atmosphere_pattern >= 3) {
-		float turbulence = sin(p.x * 9.0 + p.z * 5.0) * sin(p.z * 9.0 + p.x);
-		float strip = 0.60 * sin(p.y * 38.0 + turbulence * 0.15) + 0.22 * sin(p.y * 83.0);
-		float amplitude = atmosphere_pattern == 3 ? 0.14 : (atmosphere_pattern == 4 ? 0.028 : 0.065);
-		color *= 1.0 + amplitude * strip;
+		color *= 1.0 + cloud_bands(p, atmosphere_pattern);
 	}
 	float limb = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 3.6);
 	float lit_air = smoothstep(-0.15, 0.37, sun_angle);
