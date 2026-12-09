@@ -25,6 +25,7 @@ var elapsed := 0.0
 var maximum_contact_error := 0.0
 var _tick := 0.0
 var _seated_leg_rotations: Dictionary = {}
+var _wheel_finger_rotations: Dictionary[int, Quaternion] = {}
 var _seated_root_bone := -1
 var _seated_root_position := Vector3.ZERO
 var _menu_gesture := false
@@ -75,6 +76,7 @@ func bind_visual(review_kart: Node3D) -> bool:
 		for part in ["Thigh.", "Shin.", "Foot.", "Toe.", "ToeTip."]:
 			var index: int = actor.skeleton.find_bone(part + side)
 			_seated_leg_rotations[index] = actor.skeleton.get_bone_pose_rotation(index)
+	_cache_wheel_grip()
 	return true
 
 
@@ -90,6 +92,7 @@ func release_for_rebuild() -> void:
 		actor.queue_free()
 	actor = null
 	_seated_leg_rotations.clear()
+	_wheel_finger_rotations.clear()
 	_seated_root_bone = -1
 	_seated_root_position = Vector3.ZERO
 
@@ -362,9 +365,10 @@ func _follow_wheel_hand(index: int) -> void:
 	)
 
 
-func _curl_fingers() -> void:
-	# Modest glove curl, not a validated finger/rim collision constraint.
-	# The single source mesh has finger bones but no separate hand colliders.
+func _cache_wheel_grip() -> void:
+	# Several source clips omit finger tracks. Capture the authored seated
+	# rotations once: multiplying the previous frame repeatedly makes the
+	# fingers wind up by an extra 0.18/0.48 radians on every visual tick.
 	var skeleton: Skeleton3D = actor.skeleton
 	for index in range(skeleton.get_bone_count()):
 		var name := skeleton.get_bone_name(index)
@@ -373,10 +377,14 @@ func _curl_fingers() -> void:
 		var number := int(name.trim_prefix("Finger_"))
 		var thumb := number in [33, 34, 35, 36, 49, 50, 51, 52]
 		var axis := skeleton.get_bone_global_rest(index).basis.inverse() * Vector3.RIGHT
-		skeleton.set_bone_pose_rotation(
-			index,
-			skeleton.get_bone_pose_rotation(index) * Quaternion(axis.normalized(), -0.18 if thumb else -0.48)
-		)
+		_wheel_finger_rotations[index] = skeleton.get_bone_pose_rotation(index) * Quaternion(
+			axis.normalized(), -0.18 if thumb else -0.48)
+
+
+func _curl_fingers() -> void:
+	var skeleton: Skeleton3D = actor.skeleton
+	for index in _wheel_finger_rotations:
+		skeleton.set_bone_pose_rotation(index, _wheel_finger_rotations[index])
 	skeleton.force_update_all_bone_transforms()
 
 

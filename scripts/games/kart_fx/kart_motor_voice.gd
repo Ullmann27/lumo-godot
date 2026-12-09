@@ -244,7 +244,7 @@ func advance(step: float, speed: float, throttle: float, brake: float, boost: bo
 	if not is_finite(speed) or not is_finite(throttle) or not is_finite(brake) or not is_finite(gain_db):
 		stop()
 		return
-	if not is_instance_valid(body) or body.stream == null or induction.stream == null:
+	if not is_instance_valid(body) or body.stream == null:
 		stop()
 		return
 	var delta := minf(step, .1)
@@ -294,7 +294,7 @@ func advance(step: float, speed: float, throttle: float, brake: float, boost: bo
 	induction.volume_db = _level(gain_db, load_gain * comfort)
 	if not body.playing:
 		body.play(body.stream.get_length() * _phase_offset)
-	if not induction.playing:
+	if induction.stream != null and not induction.playing:
 		induction.play(induction.stream.get_length() * fposmod(_phase_offset + .31, 1.0))
 	if changed != 0 and electric < .9:
 		shift.stop()

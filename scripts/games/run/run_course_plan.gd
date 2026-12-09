@@ -386,16 +386,20 @@ func _place_opening(look: String) -> float:
 	var plain: float = start_s + 34.0
 	if look != "forest" and look != "harbour":
 		return plain
-	var end: float = start_s + 140.0
-	if not _free(start_s, end):
+	var opening_start := start_s
+	# Keep the real harbour pads. Begin the wave sequence just beyond them.
+	if look == "harbour":
+		opening_start = _blocked_until(start_s, start_s + 140.0)
+	var end: float = opening_start + 140.0
+	if not _free(opening_start, end):
 		return plain
-	var usable: float = float(_world.wall_lateral_at(start_s + 70.0)) - 0.9
+	var usable: float = float(_world.wall_lateral_at(opening_start + 70.0)) - 0.9
 	var lane: float = clampf(usable * 0.55, 1.6, 2.4)
 	_opening_highlight = true
 	if look == "forest":
 		# The mushroom way on the right: the left verge has low branches.
 		return _mushroom_hops(start_s + 70.0, lane, -lane) + 4.0
-	return _wave_jump(start_s + 94.0, lane) + 4.0
+	return _wave_jump(opening_start, lane) + 4.0
 
 
 ## Zauberwald: three glowing mushrooms on one side (`upper`, the right since
@@ -443,13 +447,14 @@ func _mushroom_hops(first: float, upper: float, lower: float) -> float:
 ## Sonnenhafen: first the choice between a line of stars (left) and a turbo
 ## strip (right), then the wave: a full-width turbo strip, SPRINGEN at the glowing
 ## ring and over the rolling wave onto the landing target.
-func _wave_jump(edge: float, lane: float) -> float:
+func _wave_jump(origin: float, lane: float) -> float:
+	var edge := origin + 94.0
 	var gap: float = 5.0
 	var strip: float = edge - 22.0
-	_trail(start_s + 20.0, start_s + 50.0, 0.0, -lane)
-	boosts.append({"s0": start_s + 34.0, "s1": start_s + 39.0, "lat": lane, "half": 1.5, "seconds": 0.8})
-	_trail(start_s + 22.0, start_s + 32.0, 0.0, lane, 2.5)
-	_trail(start_s + 52.0, strip - 3.0, -lane, 0.0)
+	_trail(origin + 20.0, origin + 50.0, 0.0, -lane)
+	boosts.append({"s0": origin + 34.0, "s1": origin + 39.0, "lat": lane, "half": 1.5, "seconds": 0.8})
+	_trail(origin + 22.0, origin + 32.0, 0.0, lane, 2.5)
+	_trail(origin + 52.0, strip - 3.0, -lane, 0.0)
 	boosts.append({"s0": strip, "s1": strip + 6.0, "lat": 0.0, "half": 20.0})
 	channels.append({"s0": edge, "s1": edge + gap, "real": false, "respawn": strip + 8.0, "exit": edge + gap + 3.0, "look": "wave"})
 	var land: float = edge + gap + 4.5
@@ -461,7 +466,7 @@ func _wave_jump(edge: float, lane: float) -> float:
 	_trail(land + 4.0, land + 14.0, 0.0, lane * 0.6)
 	moments.append({
 		"id": "wellensprung", "name": "Wellensprung", "need": "clear", "look": "wave",
-		"cue": start_s + 56.0, "go": edge - 12.5, "s0": edge - 4.0, "s1": edge + gap,
+		"cue": origin + 56.0, "go": edge - 12.5, "s0": edge - 4.0, "s1": edge + gap,
 		"lat": 0.0, "arch_s": edge - 0.6, "colour": "ffb648", "coach": "jump",
 		"land_s": land, "land_lat": 0.0, "boost": 1.0,
 		"say": "Welle voraus! Über den Turbostreifen – am Ring SPRINGEN!",
@@ -496,16 +501,19 @@ func _place_finale(look: String) -> void:
 	if look != "forest" and look != "harbour":
 		return
 	var start: float = finish_s - FINALE_LENGTH
-	for attempt in range(8):
-		if _free(start - 6.0, finish_s - 38.0):
-			break
-		start -= 12.0
-	if not _free(start - 6.0, finish_s - 38.0):
+	# The finish is fixed. Moving the start backwards enlarged an already
+	# blocked interval and silently removed both road finales. Fit the run-up
+	# AFTER the last reserved ramp/pad, preserving a clear landing and run-out.
+	var blocked_end := _blocked_until(start - 6.0, finish_s - 38.0)
+	start = maxf(start, blocked_end + 6.0)
+	var available := finish_s - start
+	if available < 84.0 or not _free(start - 6.0, finish_s - 38.0):
 		return
+	var call_distance := minf(FINALE_CALL, available - 42.0 - FINALE_RUN_UP)
 	_reserve(start - 6.0, finish_s)
 	var forest: bool = look == "forest"
 	var gap: float = 6.0 if forest else 8.0
-	var launch: float = start + FINALE_CALL + FINALE_RUN_UP
+	var launch: float = start + call_distance + FINALE_RUN_UP
 	var edge: float = launch + (2.0 if forest else 1.5)
 	var power: float = TUNING.BOUNCE_SPEED if forest else TUNING.LAUNCH_SPEED
 	boosts.append({"s0": start + 14.0, "s1": start + 20.0, "lat": 0.0, "half": 20.0})
@@ -552,7 +560,7 @@ func _place_finale(look: String) -> void:
 			"id": "sternentor" if forest else "hafensprung",
 			"name": "Sternentor" if forest else "Hafensprung",
 			"finale": true, "need": "clear", "look": "" if forest else "wave",
-			"cue": start, "go": start + FINALE_CALL, "s0": launch - 2.0, "s1": edge + gap,
+			"cue": start, "go": start + call_distance, "s0": launch - 2.0, "s1": edge + gap,
 			"lat": 0.0, "arch_s": launch - 4.0, "colour": "b9a6ff" if forest else "ffd23a",
 			"coach": "", "land_s": land, "land_lat": 0.0, "boost": 1.0, "lane_to": finish_s,
 			"say": (

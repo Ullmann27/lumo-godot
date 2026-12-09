@@ -134,6 +134,16 @@ func _fleet_streams(voice: VOICE) -> void:
 		_check(not voice.body.playing and not voice.induction.playing, style + ": both players stop")
 
 
+func _fleet_native_pcm(voice: VOICE) -> void:
+	for style: String in FLEET.ids():
+		voice.configure(style, {})
+		_route(voice, CAPTURE_BUS)
+		_tick(voice, 60, 12.0)
+		var captured: Dictionary = await _pcm("fleet_" + style)
+		_check(float(captured.rms) > 0.001, style + ": audible engine signal on the actual mixer bus")
+		voice.stop()
+
+
 func _gears(voice: VOICE) -> void:
 	voice.configure("comet", {})
 	for index in VOICE.SHIFT_POINTS.size():
@@ -281,8 +291,17 @@ func _controls_and_pcm(audio: AUDIO, player: KartEmitter) -> void:
 	audio.set_volumes(0.0, 1.0)
 	audio._notification(Node.NOTIFICATION_WM_WINDOW_FOCUS_IN)
 	audio._notification(Node.NOTIFICATION_APPLICATION_RESUMED)
-	_route(voice, "Master")
 	voice.stop()
+	var intake: AudioStream = voice.induction.stream
+	voice.induction.stream = null
+	for frame in 30:
+		audio.update_player_motor(STEP, 8.0, 0.0, true, false, false, false, false)
+	_check(voice.body.playing and not voice.induction.playing, "missing intake does not mute the recorded chassis")
+	_check(float((await _pcm("chassis_without_intake")).rms) > 0.001,
+		"the individual recorded chassis still reaches the mixer")
+	voice.stop()
+	voice.induction.stream = intake
+	_route(voice, "Master")
 
 
 func _music_volume_control(audio: AUDIO) -> void:
@@ -380,6 +399,10 @@ func _run() -> void:
 	AudioServer.set_bus_name(bus, CAPTURE_BUS)
 	_tap.buffer_length = 0.8
 	AudioServer.add_bus_effect(bus, _tap)
+	var fleet_voice: VOICE = VOICE.new(_anchor, false)
+	await _fleet_native_pcm(fleet_voice)
+	fleet_voice.dispose()
+	await process_frame
 	var audio: AUDIO = AUDIO.new()
 	_anchor.add_child(audio)
 	# Capture feeds the production update methods deterministically. Disable

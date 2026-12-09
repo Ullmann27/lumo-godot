@@ -34,6 +34,12 @@ static func _all_tracks() -> Array[Dictionary]:
 	})
 	result.append_array(SIGNATURE.catalog())
 	result.append_array(REFERENCES.catalog())
+	result.append(preload("res://scripts/games/dino/kart_dino_course.gd").MENU)
+	result.append({
+		"id": "portal_expedition_qa", "name": "Portal-Expedition",
+		"tag": "LUMO CITY · PORTALE · 4,0 KM", "color": Color("7fd8ff"),
+		"description": "Durch LUMO City und die Portale: Weltraum, Ozean und Sprungstationen in drei Runden."
+	})
 	result.make_read_only()
 	return result
 

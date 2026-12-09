@@ -1,0 +1,8 @@
+# Explizite Tonoption am Android-Eingang normalisieren
+
+Ausgangscommit `5478700a5c6bb86a09395bb02e881ca9dd050510`. Der zentrale Mixer behandelte ältere Tonwerte bereits, aber die Android-Startoption gelangte unverändert in die einzelnen Spiele. In Schach und Vier gewinnt lösten als Text gesendete Werte beim Konvertieren einen Typfehler aus. Schach ließ in diesen Fällen unter anderem einen Ton trotz "false" zu. Die HostBridge normiert die explizite Option nun einmal beim Einlesen: echte boolesche Werte, erkennbare Altformate und sichere Stummschaltung bei ungültigen Werten. Wenn die Option fehlt, bleibt sie weiter ungesetzt. Andere Optionen sowie Guthaben- und Speicherquittungen sind nicht betroffen.
+
+- 67 Prüfungen über synthetisches Android-JSON und tatsächliche Schach-/Vier-gewinnt-Tonhandler. Vorher 6 Laufzeitfehler und 20 fehlgeschlagene Prüfungen, danach 67/67 ohne Fehler im Log. Fixtures haben eigene Profile; Spielszene und Handler bytegenau abgeglichen, Importe wiederverwendet. Kein hörbarer Gerätebeleg.
+- Der breitere HostBridge-Test meldet die Funktionsabschnitte als bestanden (Quittierung, Speicherung/Wiederaufnahme, Rückkehr und Jump), strict-log bleibt wegen einer Audiowarnung am Ende nicht grün.
+- Separater Kart-Audiotest kommt in dieser gemischten lokalen Umgebung vor wie nach dem Patch bis Sonnenhafen, scheitert jedoch bei `engine_player.playing` (Zeile 40). Schaltertest setzt die Optionen direkt und durchläuft nicht den neuen JSON-Eingang. Kein Nachweis eines Kart-Tonfehlers auf Android und keine Zusage, dass er behoben ist.
+- Kein APK-Bau und keine Senkung einer Qualitätsschranke.

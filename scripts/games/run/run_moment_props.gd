@@ -150,7 +150,7 @@ func _build_arch(index: int, moment: Dictionary, colour: Color) -> void:
 ## Landing target: two flat rings and a bright centre on the ground.
 func _build_target(s: float, lat: float, colour: Color) -> void:
 	var holder := Node3D.new()
-	holder.name = "LandingTarget"
+	holder.name = "LandingTarget_%d" % roundi(s * 100.0)
 	holder.transform = _frame_at(s, lat, 0.05)
 	add_child(holder)
 	for ring_size in [Vector2(1.5, 1.8), Vector2(0.75, 1.0)]:

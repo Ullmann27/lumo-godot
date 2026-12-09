@@ -1,5 +1,5 @@
 extends Control
-## LUMO Kart Hauptmenü (Neon-Glas, Zielbild 17.11.2026).
+## LUMO Kart Hauptmenü: Live-Kart, gewählte Strecke und klarer Rennstart.
 ## Jede Kachel führt in eine echte Szene/Route von kart_island.gd. Keine vorgetäuschten Werte:
 ## Stufe, Sternenpfad und Belohnungen werden aus echten Sternen und echten Freischalt-Schwellen
 ## berechnet; das Wochen-Abenteuer ist eine feste Offline-Rotation über vorhandene Strecken.
@@ -30,6 +30,50 @@ const MODE_GOALS := {
 	"race": "Fünf Karts überholen", "cup": "Punkte sammeln", "time_trial": "Gegen deinen Geist",
 	"training": "Lenken und driften", "arena": "Kristalle sammeln", "parcours": "Fahren und springen",
 }
+# One deliberately warm CTA. The course photo and secondary modes stay in cool ink.
+class PrimaryRaceAction extends "res://scripts/games/kart_mode_postcard.gd":
+	func _draw() -> void:
+		if size.x < 2.0 or size.y < 2.0:
+			return
+		var k: float = ui_scale
+		var r := Rect2(Vector2.ONE * k, size - Vector2.ONE * k * 2.0)
+		var gold := Color("ffd66b")
+		if is_pressed():
+			gold = Color("eab246")
+		elif is_hovered() or has_focus():
+			gold = Color("ffe28f")
+		var box := StyleBoxFlat.new()
+		box.bg_color = gold
+		box.set_corner_radius_all(roundi(14.0 * k))
+		box.set_border_width_all(maxi(1, roundi(k)))
+		box.border_color = Color("fff1ba")
+		box.shadow_color = Color("080b18", 0.62)
+		box.shadow_size = roundi(5 * k)
+		draw_style_box(box, r)
+		var dark := Color("251700")
+		# The amber button stays dominant; a small course detail changes with the selection.
+		var art_w := 0.0
+		if art != null and size.x >= 260.0 * k:
+			art_w = minf(96.0 * k, size.x * 0.30)
+			var card := Rect2(size.x - art_w - 8.0 * k, 8.0 * k, art_w, size.y - 16.0 * k)
+			var tex := art.get_size()
+			var crop := card.size / maxf(card.size.x / tex.x, card.size.y / tex.y)
+			draw_texture_rect_region(art, card, Rect2((tex - crop) * 0.5, crop), Color(1.0, 0.94, 0.80, 0.86))
+		var type: Font = UI.HEADING
+		var label := "Rennen starten" if size.x - art_w >= 175.0 * k else "Start"
+		var px := roundi((21.0 if label.length() > 5 else 19.0) * k)
+		var text_size := type.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1.0, px)
+		var left := maxf(10.0 * k, (size.x - art_w - text_size.x - 19.0 * k) * 0.5)
+		var cy := size.y * 0.5
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(left, cy - 6.0 * k), Vector2(left + 10.0 * k, cy), Vector2(left, cy + 6.0 * k)
+		]), dark)
+		draw_string(type, Vector2(left + 19.0 * k, cy + type.get_ascent(px) - text_size.y * 0.5),
+			label, HORIZONTAL_ALIGNMENT_LEFT, -1.0, px, dark)
+		if has_focus():
+			draw_style_box(KIT.focus_ring(roundi(12.0 * k), maxi(2, roundi(2.0 * k))), r.grow(-3.0 * k))
+
+
 const NEON := Color("21ccff")
 const AMBER := Color("ffa91f")
 const VIOLET := Color("8a5cff")
@@ -57,6 +101,11 @@ var _stars_chip: Button
 var _highlight: Panel
 var _highlight_title: Label
 var _highlight_icon: Control
+var _highlight_image: TextureRect
+var _highlight_shade: Control
+var _highlight_course: Label
+var _hero_outline: Panel
+var _hero_title: Label
 var _highlight_flat: StyleBoxFlat
 var _overlay_flat: StyleBoxFlat
 var _skin_scale := -1.0
@@ -69,7 +118,6 @@ var _featured_track := ""
 ## Strecke, die das nächste Rennen fährt. Das Highlight zeigt immer genau diese
 ## Strecke; der Besitzer setzt sie vor dem Einhängen aus der echten Auswahl.
 var selected_track := ""
-var _dots: Control
 var _mode_tiles: Dictionary = {}
 var _feature_tiles: Dictionary = {}
 var _progress: Button
@@ -118,6 +166,7 @@ func _ready() -> void:
 	_floor.draw.connect(_draw_floor)
 	_floor.resized.connect(_floor.queue_redraw)
 	_layout_root.add_child(_floor)
+	_build_hero_chrome()
 	_build_header()
 	_build_highlight()
 	_build_modes()
@@ -187,17 +236,36 @@ func _build_header() -> void:
 	_layout_root.add_child(_stars_chip)
 
 
+func _build_hero_chrome() -> void:
+	_hero_outline = Panel.new()
+	_hero_outline.name = "LiveKartShowcase"
+	_hero_outline.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var outline := StyleBoxFlat.new()
+	outline.bg_color = Color("0d2238", 0.10)
+	outline.border_color = Color("7fd5ef", 0.33)
+	outline.set_border_width_all(1)
+	outline.set_corner_radius_all(18)
+	_hero_outline.add_theme_stylebox_override("panel", outline)
+	_layout_root.add_child(_hero_outline)
+	_hero_title = Label.new()
+	_hero_title.text = "DEIN KART"
+	_hero_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hero_title.add_theme_font_override("font", THEME.HEADING)
+	_hero_title.add_theme_color_override("font_color", Color("9ee8fb"))
+	_hero_title.add_theme_color_override("font_outline_color", Color("071726"))
+	_hero_title.add_theme_constant_override("outline_size", 4)
+	_hero_outline.add_child(_hero_title)
+
+
 func _build_highlight() -> void:
 	_highlight = Panel.new()
 	_highlight.name = "StreckenHighlight"
 	_highlight.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var skin := StyleBoxFlat.new()
-	skin.bg_color = Color("071a45", 0.88)
-	skin.border_color = NEON
-	skin.set_border_width_all(2)
-	skin.set_corner_radius_all(16)
-	skin.shadow_color = Color(NEON.r, NEON.g, NEON.b, 0.28)
-	skin.shadow_size = 8
+	skin.bg_color = Color("0c1e31", 0.96)
+	skin.border_color = Color("75b3cd", 0.40)
+	skin.set_border_width_all(1)
+	skin.set_corner_radius_all(18)
 	_highlight_flat = skin
 	_highlight.add_theme_stylebox_override("panel", skin)
 	_layout_root.add_child(_highlight)
@@ -209,16 +277,45 @@ func _build_highlight() -> void:
 		minf(_highlight_icon.size.x, _highlight_icon.size.y), Color.WHITE))
 	_highlight.add_child(_highlight_icon)
 	_highlight_title = Label.new()
-	_highlight_title.text = "Strecken · %d" % CATALOG.TRACKS.size()
+	_highlight_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_highlight_title.add_theme_font_override("font", THEME.HEADING)
-	_highlight_title.add_theme_color_override("font_color", Color.WHITE)
+	_highlight_title.add_theme_color_override("font_color", Color("a6e2f0"))
 	_highlight_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_highlight_title.clip_text = true
 	_highlight.add_child(_highlight_title)
-	_highlight_pick = _tile("PlayFeaturedTrack", "Vulkan", "", "", AMBER, "thumb")
-	_highlight_pick.active = true
+	_highlight_pick = Button.new()
+	# Keep the stable target; a photo opens course selection, never an unsolicited race.
+	_highlight_pick.name = "PlayFeaturedTrack"
 	_highlight_pick.pressed.connect(func(): _track_select(_featured_track))
+	for state in ["normal", "hover", "pressed"]:
+		_highlight_pick.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	_highlight_pick.add_theme_stylebox_override("focus", KIT.focus_ring(8, 2))
 	_highlight.add_child(_highlight_pick)
-	# Every course of the catalogue gets its picture here (not only four of them).
+	_highlight_image = TextureRect.new()
+	_highlight_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_highlight_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_highlight_image.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_highlight_image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_highlight_image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_highlight_pick.add_child(_highlight_image)
+	_highlight_shade = Control.new()
+	_highlight_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_highlight_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_highlight_shade.resized.connect(_highlight_shade.queue_redraw)
+	_highlight_shade.draw.connect(_draw_highlight_shade)
+	_highlight_pick.focus_entered.connect(_highlight_shade.queue_redraw)
+	_highlight_pick.focus_exited.connect(_highlight_shade.queue_redraw)
+	_highlight_pick.add_child(_highlight_shade)
+	_highlight_course = Label.new()
+	_highlight_course.name = "SelectedCourseName"
+	_highlight_course.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_highlight_course.clip_text = true
+	_highlight_course.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_highlight_course.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_highlight_course.add_theme_font_override("font", THEME.HEADING)
+	_highlight_course.add_theme_color_override("font_color", Color.WHITE)
+	_highlight_pick.add_child(_highlight_course)
+	# The selection strip can display nearby courses; arrows still visit every course.
 	for entry in CATALOG.TRACKS:
 		var id: String = str(entry.id)
 		var thumb = _tile("Track_" + id, str(TRACK_NAMES.get(id, entry.get("name", id))), "", "", NEON, "thumb")
@@ -232,28 +329,36 @@ func _build_highlight() -> void:
 		_highlight.add_child(thumb)
 	_thumb_prev = _page_button("TrackPagePrev", "‹", -1)
 	_thumb_next = _page_button("TrackPageNext", "›", 1)
-	_dots = Control.new()
-	_dots.name = "HighlightDots"
-	_dots.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_dots.draw.connect(_draw_dots)
-	_highlight.add_child(_dots)
-	# Hervorgehoben ist, was "Rennen" wirklich startet – nie eine bloße Werbestrecke.
 	_feature_track(selected_track if _available_track(selected_track) else str(CATALOG.TRACKS[0].id))
+
+
+func _draw_highlight_shade() -> void:
+	var s := _highlight_shade.size
+	if s.x < 2.0 or s.y < 2.0:
+		return
+	_highlight_shade.draw_polygon(PackedVector2Array([
+		Vector2(0, s.y * 0.38), Vector2(s.x, s.y * 0.38), s, Vector2(0, s.y)
+	]), PackedColorArray([Color.TRANSPARENT, Color.TRANSPARENT, Color("040b17", 0.96), Color("040b17", 0.96)]))
+	if _highlight_pick.has_focus():
+		# Draw above the child photograph; the Button's built-in focus border is behind it.
+		_highlight_shade.draw_style_box(KIT.focus_ring(roundi(8 * _layout_scale), maxi(2, roundi(2 * _layout_scale))),
+			Rect2(Vector2.ZERO, s).grow(-3.0 * _layout_scale))
 
 
 func _page_button(node_name: String, sign_text: String, direction: int) -> Button:
 	var button := Button.new()
 	button.name = node_name
 	button.text = sign_text
-	button.focus_mode = Control.FOCUS_NONE
+	button.focus_mode = Control.FOCUS_ALL
 	button.tooltip_text = "Nächste Strecke" if direction > 0 else "Vorige Strecke"
+	button.accessibility_name = button.tooltip_text
 	button.add_theme_font_override("font", THEME.HEADING)
 	button.add_theme_color_override("font_color", Color.WHITE)
 	for state in ["normal", "hover", "pressed", "disabled"]:
 		var skin := StyleBoxFlat.new()
-		skin.bg_color = Color("0b2a66", 0.92) if state != "pressed" else Color("14479c", 0.96)
-		skin.border_color = NEON
-		skin.set_border_width_all(2)
+		skin.bg_color = Color("101e34", 0.94) if state != "pressed" else Color("283c59")
+		skin.border_color = Color("83c1dc", 0.72)
+		skin.set_border_width_all(1)
 		skin.set_corner_radius_all(10)
 		button.add_theme_stylebox_override(state, skin)
 	button.pressed.connect(func(): step_track(direction))
@@ -268,20 +373,6 @@ func step_track(direction: int) -> void:
 		ids.append(str(entry.id))
 	var index := ids.find(_featured_track)
 	_choose_track(ids[posmod(maxi(index, 0) + direction, ids.size())])
-
-
-func _draw_dots() -> void:
-	var count := _track_buttons.size()
-	if count == 0:
-		return
-	var r := _dots.size.y * 0.32
-	# 20 Strecken passen nicht mit vollem Abstand in das schmale Hochformat-Feld.
-	var step := minf(r * 3.2, (_dots.size.x - 2.0 * r) / maxf(count - 1, 1))
-	var x0 := (_dots.size.x - step * (count - 1)) * 0.5
-	var index := 0
-	for id in _track_buttons:
-		_dots.draw_circle(Vector2(x0 + step * index, _dots.size.y * 0.5), r, NEON if id == _featured_track else Color(1, 1, 1, 0.3))
-		index += 1
 
 
 func _available_track(id: String) -> bool:
@@ -301,20 +392,23 @@ func _feature_track(id: String) -> void:
 		if ResourceLoader.exists(preview, "Texture2D"):
 			_mode_tiles.race.art = load(preview)
 			_mode_tiles.race.queue_redraw()
-	_highlight_pick.title = TRACK_NAMES.get(id, str(CATALOG.entry(CATALOG.TRACKS, id).get("name", id)))
-	_highlight_pick.tooltip_text = "%s fahren – Strecke wählen" % _highlight_pick.title
+	_highlight_course.text = TRACK_NAMES.get(id, str(CATALOG.entry(CATALOG.TRACKS, id).get("name", id)))
+	_highlight_title.text = "STRECKE  %02d / %02d" % [_track_buttons.keys().find(id) + 1, _track_buttons.size()]
+	_highlight_pick.tooltip_text = "%s · Streckenwahl öffnen" % _highlight_course.text
+	_highlight_pick.accessibility_name = _highlight_pick.tooltip_text
+	if _mode_tiles.has("race"):
+		_mode_tiles.race.tooltip_text = "Rennen starten · " + _highlight_course.text
+		_mode_tiles.race.accessibility_name = _mode_tiles.race.tooltip_text
 	# Das große Bild nutzt das scharfe Bühnenbild der Streckenwahl (1920×1080); geladen
 	# wird nur die gerade gezeigte Strecke, die kleinen Bilder bleiben die Vorschauen.
 	var stage_art := STAGE_ART_DIR + id + ".webp"
 	if ResourceLoader.exists(stage_art, "Texture2D"):
-		_highlight_pick.art = load(stage_art)
-	elif _track_buttons.has(id):
-		_highlight_pick.art = _track_buttons[id].art
+		_highlight_image.texture = load(stage_art)
+	else:
+		_highlight_image.texture = _track_buttons[id].art if _track_buttons.has(id) else null
 	for key in _track_buttons:
 		_track_buttons[key].set_active(key == id)
 	_highlight_pick.queue_redraw()
-	if is_instance_valid(_dots):
-		_dots.queue_redraw()
 	if _hub_ready:
 		call_deferred("_layout")
 
@@ -350,14 +444,17 @@ func _build_modes() -> void:
 	var weekly_name: String = str(CATALOG.entry(CATALOG.TRACKS, _weekly_track).name)
 	var previews := STAGE_ART_DIR + "cards/"
 	for spec in [
-		["race", "Rennen", "Fünf Karts überholen", "flag", AMBER, previews + selected_track + ".webp"],
+		["race", "Rennen starten", "Fünf Karts überholen", "flag", AMBER, previews + selected_track + ".webp"],
 		["cup", "Turnier", "Punkte für den Pokal", "trophy", VIOLET, previews + "galaxy_ringway.webp"],
 		["parcours", "Abenteuer", "Fahren und springen", "road", Color("53e6b5"), "res://assets/kart/parcours_previews/wolkenwerkstatt.webp"],
 		["event", "Wochenrennen", "Strecke der Woche", "calendar", Color("ff8c99"), previews + _weekly_track + ".webp"],
 	]:
 		var id: String = spec[0]
-		var tile = POSTCARD.new()
+		var tile = PrimaryRaceAction.new() if id == "race" else POSTCARD.new()
 		tile.name = "Mode_" + id
+		if id == "race":
+			tile.tooltip_text = "Rennen starten · " + _highlight_course.text
+			tile.accessibility_name = tile.tooltip_text
 		tile.title = spec[1]
 		tile.short_caption = spec[2]
 		tile.caption = weekly_name if id == "event" else str(spec[2])
@@ -369,12 +466,16 @@ func _build_modes() -> void:
 			tile.art = load(str(spec[5]))
 		tile.pressed.connect(func(): _press_mode(id))
 		_mode_tiles[id] = tile
-		_layout_root.add_child(tile)
+		if id == "race":
+			_highlight.add_child(tile)
+		else:
+			_layout_root.add_child(tile)
 
 
 func _press_mode(id: String) -> void:
 	match id:
 		"race":
+			mode_selected.emit(_featured_track)
 			_start("race")
 		"cup":
 			# Erst die Strecken des Cups zeigen; START im Fenster beginnt das Turnier.
@@ -483,6 +584,8 @@ func _build_rotators() -> void:
 	_rotation_right = _tile("RotateKartRight", "", "", "rotate_right", NEON, "chip")
 	_rotation_left.tooltip_text = "Kart nach links drehen"
 	_rotation_right.tooltip_text = "Kart nach rechts drehen"
+	_rotation_left.accessibility_name = _rotation_left.tooltip_text
+	_rotation_right.accessibility_name = _rotation_right.tooltip_text
 	_rotation_left.pressed.connect(func(): preview_rotate_requested.emit(-PI / 8.0))
 	_rotation_right.pressed.connect(func(): preview_rotate_requested.emit(PI / 8.0))
 	_layout_root.add_child(_rotation_left)
@@ -628,13 +731,14 @@ func apply_kit_skins(k: float) -> void:
 	var glass := KIT.themed("panel_glass_navy", k, Vector4(16, 14, 16, 16), Color.WHITE, Color("050d33", 0.93))
 	if glass != null:
 		_overlay.add_theme_stylebox_override("panel", glass)
-		_highlight.add_theme_stylebox_override("panel", KIT.themed("panel_glass_navy", k, Vector4(0, 0, 0, 0)))
 	else:
 		_overlay_flat.set_content_margin_all(16 * k)
 		_overlay_flat.set_corner_radius_all(roundi(20 * k))
-		_highlight_flat.set_corner_radius_all(roundi(16 * k))
-		_highlight_flat.set_border_width_all(maxi(1, roundi(2 * k)))
-		_highlight_flat.shadow_size = roundi(8 * k)
+	_highlight_flat.set_corner_radius_all(roundi(18 * k))
+	_highlight_flat.set_border_width_all(maxi(1, roundi(k)))
+	_highlight_pick.add_theme_stylebox_override("focus", KIT.focus_ring(roundi(8 * k), maxi(2, roundi(2 * k))))
+	for arrow in [_thumb_prev, _thumb_next]:
+		arrow.add_theme_stylebox_override("focus", KIT.focus_ring(roundi(10 * k), maxi(2, roundi(2 * k))))
 	var close: Button = _overlay.find_child("CloseOverlay", true, false)
 	_skin_button(close, "button_secondary_blue", k, Color.WHITE)
 	_skin_button(_live_start, "button_primary_gold", k, Color("3a1c00"))

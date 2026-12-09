@@ -8,10 +8,15 @@ const HARBOR_LONG = preload("res://scripts/games/kart_sonnenhafen_long_course.gd
 const JUNGLE = preload("res://scripts/games/kart_jungle_course.gd")
 const GARDEN = preload("res://scripts/games/garden/kart_garden_course.gd")
 const WINDWERK = preload("res://scripts/games/windwerk/kart_windwerk_course.gd")
+const DINO = preload("res://scripts/games/dino/kart_dino_course.gd")
 ## Signatur-Strecken mit eigener Welt (scripts/games/kart_signature/, Team B1).
 const SIGNATURE = preload("res://scripts/games/kart_signature/kart_signature_tracks.gd")
 const REFERENCES = preload("res://scripts/games/kart_reference_courses.gd")
 const RECORD_REVISION = preload("res://scripts/games/kart_record_revision.gd")
+const PORTAL_ROAD = preload("res://scripts/games/kart_portal/portal_road.gd")
+## Portal-Expedition (LUMO City mit Portal-Welten): regulär wählbar seit 08.12.2026.
+## Die ID bleibt aus Kompatibilität mit Regeln, Tests und Ereignisplan unverändert.
+const PORTAL_ID := "portal_expedition_qa"
 static var IDS: Array[String] = _all_ids()
 
 static func _all_ids() -> Array[String]:
@@ -22,6 +27,8 @@ static func _all_ids() -> Array[String]:
 	result.append(WINDWERK.ID)
 	result.append_array(SIGNATURE.IDS)
 	result.append_array(REFERENCES.IDS)
+	result.append(DINO.ID)
+	result.append(PORTAL_ID)
 	result.make_read_only()
 	return result
 
@@ -31,6 +38,17 @@ static func definition(id: String) -> Dictionary:
 
 
 static func _unversioned_definition(id: String) -> Dictionary:
+	if id == PORTAL_ID:
+		# Fährt auf der Holo-City-Grundlinie mit eigener Portal-Straße; eigene
+		# Kursrevision, damit Bestzeiten nicht mit Holo City vermischt werden.
+		var portal: Dictionary = _unversioned_definition("holo_city")
+		portal["id"] = PORTAL_ID
+		portal["name"] = "Portal-Expedition"
+		portal["road_width_m"] = PORTAL_ROAD.HALF_WIDTH * 2.0
+		portal["course_revision"] = "20261208-portal1"
+		return portal
+	if id == DINO.ID:
+		return DINO.definition()
 	if REFERENCES.has(id):
 		return REFERENCES.definition(id)
 	if SIGNATURE.has(id):

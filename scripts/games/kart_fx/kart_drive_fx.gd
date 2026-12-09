@@ -67,6 +67,7 @@ const KART_SIDE := 0.98
 const HARD_HIT := 4.0
 
 var race: Node
+var camera_translation_managed: Callable
 var profile: String = ""
 var budget: Dictionary = BUDGETS.medium
 var style: Dictionary = STYLES.ASPHALT
@@ -267,9 +268,8 @@ func _physics_process(_delta: float) -> void:
 	_restore_zoom()
 
 
-## The camera jolt is laid on after the race has placed its camera (render time)
-## and taken off again before the next race tick, so the chase camera's own
-## smoothing never sees it.
+## FOV is independent of transform interpolation. Legacy callers without
+## a camera owner still get the direct positional effect and its undo.
 func _process(_delta: float) -> void:
 	_restore_camera()
 	_restore_zoom()
@@ -282,14 +282,19 @@ func _process(_delta: float) -> void:
 		_zoom_offset = zoom
 		camera_node.fov += zoom
 		_zoomed_camera = camera_node
-	if bool(race.get("paused")):
+	if camera_translation_managed.is_valid() and bool(camera_translation_managed.call()):
 		return
-	var camera: Camera3D = race.get("camera")
-	var jolt := camera_shake() + camera_body_offset()
-	if is_instance_valid(camera) and jolt != Vector3.ZERO:
-		_camera_offset = camera.basis * jolt
-		camera.position += _camera_offset
-		_shaken_camera = camera
+	var jolt := camera_presentation_translation()
+	if is_instance_valid(camera_node) and jolt != Vector3.ZERO:
+		_camera_offset = camera_node.basis * jolt
+		camera_node.position += _camera_offset
+		_shaken_camera = camera_node
+
+
+func camera_presentation_translation() -> Vector3:
+	if not is_instance_valid(race) or bool(race.get("paused")):
+		return Vector3.ZERO
+	return camera_shake() + camera_body_offset()
 
 
 func _restore_zoom() -> void:

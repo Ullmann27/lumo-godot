@@ -29,7 +29,7 @@ const MUSIC_PATH: String = "res://assets/audio/klangwelt/music/%s.ogg"
 const AMBIENCE_PATH: String = "res://assets/audio/klangwelt/ambience/%s.ogg"
 const PREFERENCES: String = "user://kart_preferences.cfg"
 const OWN_SETTINGS: String = "user://lumo_soundscape.cfg"
-const OWN_AUDIO_ROUTES: Array[String] = ["kart", "run"]
+const OWN_AUDIO_ROUTES: Array[String] = ["kart", "run", "expedition"]
 const FADE_SECONDS: float = 1.6
 const MUSIC_DB: float = -12.0
 const AMBIENCE_DB: float = -6.0
@@ -495,8 +495,7 @@ func _refresh_settings() -> void:
 	var options: Dictionary = {}
 	options.merge(SceneRouter.launch_options, true)
 	options.merge(HostBridge.launch_options(), true)
-	var sound: Variant = options.get("soundEnabled", true)
-	host_sound_enabled = not (sound == false or str(sound).to_lower() in ["false", "0", "off", "no"])
+	host_sound_enabled = _read_host_sound(options.get("soundEnabled", true))
 	var config := ConfigFile.new()
 	if config.load(PREFERENCES) == OK:
 		music_volume = clampf(float(config.get_value("race", "music_volume", 1.0)), 0.0, 1.0)
@@ -504,6 +503,20 @@ func _refresh_settings() -> void:
 		if AudioManager.has_method("set_sfx_volume"):
 			AudioManager.set_sfx_volume(effects_volume)
 	_apply_pause_state()
+
+
+# Older launch parameters can carry bools as text or numbers. Do not compare
+# unlike Variant types: an invalid flag must not revive the previous route's sound.
+static func _read_host_sound(value: Variant) -> bool:
+	match typeof(value):
+		TYPE_BOOL:
+			return bool(value)
+		TYPE_STRING, TYPE_STRING_NAME:
+			return str(value).strip_edges().to_lower() in ["true", "1", "on", "yes"]
+		TYPE_INT, TYPE_FLOAT:
+			return float(value) == 1.0
+		_:
+			return false
 
 
 func _load_own_settings() -> void:

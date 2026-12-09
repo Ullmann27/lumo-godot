@@ -1,5 +1,5 @@
 extends RefCounted
-## Individual roadside art pass for the eighteen pre-existing catalogue worlds.
+## Individual roadside art pass for the nineteen catalogue worlds with authored roadside art.
 ## Runs once immediately before World flushes its instance batches. It never
 ## changes physics, hidden event timing, saved IDs, hazards or a route's identity.
 const META: StringName = &"catalog_quality_pass"
@@ -23,6 +23,7 @@ const PROFILES: Dictionary = {
 	"vulkanexpress_3100": {"theme": "express", "name": "Express-Stützpunkte", "sites": [0.12, 0.41, 0.78], "color": Color("66545a"), "accent": Color("ffa25d")},
 	"wolkensturm_3300": {"theme": "storm", "name": "Wetter-Beobachter", "sites": [0.17, 0.39, 0.77], "color": Color("7b8ca9"), "accent": Color("8bf0ff")},
 	"kristallflut_2800": {"theme": "tide", "name": "Gezeiten-Pavillons", "sites": [0.13, 0.46, 0.78], "color": Color("bdc9b2"), "accent": Color("7ee5da")},
+	"sternwarte_2700": {"theme": "observatory", "name": "Teleskopstationen", "sites": [0.19, 0.48, 0.81], "color": Color("64748c"), "accent": Color("bdeaff")},
 }
 
 
@@ -208,6 +209,17 @@ static func _install(world, at: Vector3, basis: Basis, profile: Dictionary, inde
 			for side in [-1.0, 1.0]:
 				_beam(world, at, basis, Vector3(0, 10, 0), Vector3(side * 5, 10, 0), 0.18, Color("c0ccd6"))
 				_put(world, "ball", at, basis, Vector3(side * 5, 10, 0), Vector3(1.0, 0.7, 1.0), accent)
+		"observatory":
+			_put(world, "cylinder", at, basis, Vector3(0, 0.8, 0), Vector3(12, 1.6, 12), main.darkened(0.25))
+			_put(world, "cylinder", at, basis, Vector3(0, 3.2, 0), Vector3(2.2, 4.8, 2.2), main)
+			# Give the barrel and lens one transform, pivoting the assembly on
+			# the pedestal instead of rotating its position around ground level.
+			var pivot: Vector3 = at + basis * Vector3(0, 5.5, 0)
+			var tube: Basis = basis * Basis(Vector3.RIGHT, -0.75)
+			_put(world, "cylinder", pivot, tube, Vector3.ZERO, Vector3(2.2, 8, 2.2), main.lightened(0.32))
+			_put(world, "cylinder", pivot, tube, Vector3(0, 4.04, 0), Vector3(2.1, 0.24, 2.1), accent)
+			for side in [-1.0, 1.0]:
+				_put(world, "box", at, basis, Vector3(side * 4.0, 1.2, 3.7), Vector3(1.3, 0.5, 1.1), accent)
 		"tide":
 			for i in range(4):
 				var a: float = float(i) * TAU / 4.0
