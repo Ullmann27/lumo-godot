@@ -1081,14 +1081,14 @@ func _nearest_road_kd(at: Vector3, node_id: int, best: Vector2) -> Vector2:
 		best = _nearest_road_kd(at, far_id, best)
 	return best
 
-func _nearest_horizontal(at: Vector3) -> Vector2:
+func _nearest_horizontal(at: Vector3, limit: float = INF) -> Vector2:
 	# Test fixtures may replace the original sample arrays directly; retain
 	# the proven scan until their spatial index is explicitly regenerated.
 	if _road_kd_root >= 0 and _road_kd_count == _road_samples.size():
-		var hit: Vector2 = _nearest_road_kd(at, _road_kd_root, Vector2(INF, 0.0))
+		var hit: Vector2 = _nearest_road_kd(at, _road_kd_root, Vector2(limit * limit, 0.0 if is_inf(limit) else -1.0))
 		return Vector2(sqrt(hit.x), hit.y)
-	var best_square: float = INF
-	var best_index: int = 0
+	var best_square: float = limit * limit
+	var best_index: int = 0 if is_inf(limit) else -1
 	for i in range(_road_samples.size()):
 		var sample: Vector3 = _road_samples[i]
 		var dx: float = sample.x - at.x
@@ -1107,9 +1107,12 @@ func _ground_height(x: float, z: float) -> float:
 	if track_id=="holo_city": return -1.2
 	var base: float=0.35+sin(x*0.067)*cos(z*0.071)*1.6
 	if track_id=="bergwelt": base=1.7+sin(x*0.045+0.4)*cos(z*0.048)*5.0
-	var nearest: Vector2=_nearest_horizontal(Vector3(x,0,z))
+	# Beyond 23 m both this blend and the narrower precision-gap cut are
+	# identically zero. Keep the exact nearest sample and tie rule inside
+	# that radius, without walking distant KD subtrees for the terrain grid.
+	var nearest: Vector2=_nearest_horizontal(Vector3(x,0,z), 23.0)
 	var index: int=int(nearest.y)
-	if not _is_bridge(_road_distances[index]):
+	if index >= 0 and not _is_bridge(_road_distances[index]):
 		base=lerpf(base,_road_samples[index].y-0.85,1.0-smoothstep(5.0,23.0,nearest.x))
 	var terrain_height: float = lerpf(-2.4, base, smoothstep(0.0, 0.075, shore - radius))
 	if track_id == "sonnenhafen" and world_extent.x > 160.0:
