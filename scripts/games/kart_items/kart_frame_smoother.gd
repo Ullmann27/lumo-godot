@@ -64,6 +64,11 @@ func tracked_count() -> int:
 	return _entries.size()
 
 
+## Whether a node has been captured for the current tick, before drawing.
+func tracks_node(node: Node3D) -> bool:
+	return is_instance_valid(node) and _entries.has(node.get_instance_id())
+
+
 ## Vor dem Takt: echte Lage zurück (nur wenn niemand sonst inzwischen geschrieben hat).
 func begin_tick() -> void:
 	for id in _entries:

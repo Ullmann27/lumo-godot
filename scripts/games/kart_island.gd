@@ -710,6 +710,7 @@ func _build_world() -> void:
 	drive_fx = DRIVE_FX.new()
 	race_root.add_child(drive_fx)
 	drive_fx.bind_race(self)
+	drive_fx.camera_translation_managed = _drive_fx_camera_managed
 	# Hook kart_fx: große, bunte Effektschicht (Sternenschweif, Driftglut, Ringe, Konfetti).
 	spectacle = SPECTACLE.new()
 	race_root.add_child(spectacle)
@@ -6963,13 +6964,26 @@ func _presentation_snap_distance(node: Node3D) -> float:
 	return path_speed / maxf(float(Engine.physics_ticks_per_second), 1.0) * 2.0 + 8.0
 
 
-## Anzeige-Versatz für den Bild-Glätter: Raketen-Wirbel + Anhebung der Schwerkraft-Welle.
+func _drive_fx_camera_managed() -> bool:
+	return racing and not menu_active and not finished and is_instance_valid(camera) \
+		and is_instance_valid(frame_smoother) and frame_smoother.enabled \
+		and frame_smoother.tracks_node(camera)
+
+
+## Anzeige-Versätze gehören dem Bild-Glätter, nicht einem zweiten Kamera-Schreiber.
 func _display_offset(node: Node3D) -> Variant:  # Hook items-neu
 	var offset: Variant = rocket_flight.offset_for(node) if is_instance_valid(rocket_flight) else null
 	if is_instance_valid(item_ext):
 		var lift: Variant = item_ext.offset_for(node)
 		if lift is Transform3D:
 			offset = (offset as Transform3D) * lift if offset is Transform3D else lift
+	if node == camera and is_instance_valid(drive_fx) and _drive_fx_camera_managed():
+		var jolt: Vector3 = drive_fx.camera_presentation_translation()
+		if jolt != Vector3.ZERO:
+			var translation := Transform3D(Basis.IDENTITY, jolt)
+			# Preserve the existing order: camera-local DriveFx before the
+			# rocket presentation transform. Never apply this to a kart.
+			offset = translation * (offset as Transform3D) if offset is Transform3D else translation
 	return offset
 
 
