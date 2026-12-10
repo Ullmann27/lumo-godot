@@ -24,7 +24,10 @@ func _run() -> void:
 	game.lightweight = true
 	await _settle()
 	var garage = game.garage
-	assert(garage.view_choice.item_count == 7, "Real face view must be selectable")
+	# Seit dem Stand vom 06.12. folgen den sieben Ansichten drei Licht-Studios
+	# („Licht · …“). Die echte Gesichtsansicht bleibt der siebte Eintrag.
+	assert(garage.view_choice.item_count >= 7 and garage.view_choice.get_item_text(6) == "Lumos Gesicht",
+		"Real face view must be selectable")
 	garage.reduced_motion = true
 	garage.setup.driver = "fox"
 	garage.setup.kart = "comet"
