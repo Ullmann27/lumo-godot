@@ -157,9 +157,23 @@ class WholeFleetBindingTests(unittest.TestCase):
         changed = copy.deepcopy(original); changed["surface_bindings"][1]["carrier_surface"] = 0; cases.append(changed)
         changed = copy.deepcopy(original); changed["unmounted"] = [{"material": "RearBrakeLens"}]; cases.append(changed)
         changed = copy.deepcopy(original); changed["brake_material_owner_id"] = True; cases.append(changed)
+        changed = copy.deepcopy(original); changed["brake_material_owner_id"] = 0; cases.append(changed)
+        changed = copy.deepcopy(original); changed["surface_bindings"][1]["active_material_id"] = 0; cases.append(changed)
         for index, changed in enumerate(cases):
             with self.subTest(case=index), self.assertRaises(ValueError):
                 self.check_binding(changed)
+
+    def test_godot_refcounted_material_ids_are_negative_and_still_bound(self) -> None:
+        # Actual capture 48616709228: every material id carries the RefCounted bit.
+        godot = self.feedback()
+        godot["surface_bindings"][0]["active_material_id"] = -9223371975584381151
+        godot["surface_bindings"][1]["active_material_id"] = -9223371975584381000
+        godot["brake_material_owner_id"] = -9223371975584381151
+        self.check_binding(godot)
+        disconnected = copy.deepcopy(godot)
+        disconnected["brake_material_owner_id"] = -9223371975584381000
+        with self.assertRaises(ValueError):
+            self.check_binding(disconnected)
 
     def test_prepared_families_retain_strict_mount_and_offset_contract(self) -> None:
         original = self.feedback(True)
