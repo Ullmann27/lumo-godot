@@ -1,8 +1,8 @@
 {
- "generator": "tools/art/generate_rhythm_tracks.py",
+ "generator": "tools/art/fit_rhythm_song.py",
  "sample_rate": 32000,
  "seed": 20261210,
- "note": "Eigene Synthese, keine Samples oder fremden Melodien. Nicht abgehört; nur gemessen.",
+ "note": "Eigene Lieder mit eigenem Text, als Master erzeugt und mit diesem Werkzeug aufs Taktraster der Notenbilder gelegt. Nicht abgehört; Tempo, Taktlage und Lautheit sind gemessen.",
  "tracks": {
   "funkelreise_0": {
    "song": "funkelreise",
@@ -94,10 +94,13 @@
     1,
     2
    ],
-   "lufs": -15.0,
-   "true_peak_dbfs": -3.7,
-   "bytes": 739440,
-   "sha256": "fbe5680f656d36940e22e94febc9ade9caa86344bcef2899e07791c58105f4b2"
+   "lufs": -14.8,
+   "true_peak_dbfs": -3.0,
+   "bytes": 964348,
+   "sha256": "88a5d2596938ee69e80765e3f8efaf5ac69dca2db7edb2226333747492e728f0",
+   "source": "Master: ElevenLabs Music v2.5 über Higgsfield, eigener deutscher Text",
+   "measured_bpm": 120.0,
+   "beat_drift_max_ms": 2.0
   },
   "funkelreise_1": {
    "song": "funkelreise",
@@ -189,10 +192,13 @@
     1,
     2
    ],
-   "lufs": -15.0,
-   "true_peak_dbfs": -4.0,
-   "bytes": 567403,
-   "sha256": "2363e9faac8c594203bfa29af7d2c7794a4ac72d37eaa8b3bd481c73506ef938"
+   "lufs": -14.9,
+   "true_peak_dbfs": -3.0,
+   "bytes": 743627,
+   "sha256": "c7efde3f41be440f0bd12dacaf56baef05974cb57935d96e633bee0ecfa9bc68",
+   "source": "Master: ElevenLabs Music v2.5 über Higgsfield, eigener deutscher Text",
+   "measured_bpm": 120.0,
+   "beat_drift_max_ms": 2.0
   },
   "funkelreise_2": {
    "song": "funkelreise",
@@ -284,10 +290,13 @@
     1,
     2
    ],
-   "lufs": -15.0,
-   "true_peak_dbfs": -4.7,
-   "bytes": 398041,
-   "sha256": "df32bda8dce30ff7792bc756611626550b68c88653b7fb8bc3a016689bcfae31"
+   "lufs": -14.7,
+   "true_peak_dbfs": -3.0,
+   "bytes": 530418,
+   "sha256": "93bf4e15b1f93abb94756c2649c3c255e42adf1af1148836a4589f8b7977394c",
+   "source": "Master: ElevenLabs Music v2.5 über Higgsfield, eigener deutscher Text",
+   "measured_bpm": 120.0,
+   "beat_drift_max_ms": 2.0
   },
   "mondfunkeln_0": {
    "song": "mondfunkeln",
@@ -379,10 +388,13 @@
     1,
     3
    ],
-   "lufs": -15.0,
-   "true_peak_dbfs": -3.3,
-   "bytes": 1116739,
-   "sha256": "f9e66962329a635640886516edafd1cbf5ecdf6d3c1b62218b12d6d1bab912da"
+   "lufs": -14.8,
+   "true_peak_dbfs": -1.7,
+   "bytes": 1401122,
+   "sha256": "98379216ab38391e2c9d70b57dc7d046c49afeeaa6b22c5d3fdf6df96694c1a6",
+   "source": "Master: ElevenLabs Music v2.5 über Higgsfield, eigener deutscher Text",
+   "measured_bpm": 88.0,
+   "beat_drift_max_ms": 6.0
   },
   "mondfunkeln_1": {
    "song": "mondfunkeln",
@@ -474,10 +486,13 @@
     1,
     3
    ],
-   "lufs": -15.0,
-   "true_peak_dbfs": -4.2,
-   "bytes": 852977,
-   "sha256": "fbc02ff4a304cf77d6b60ec7e85524295d5804d86a0260b351c825591c9e5887"
+   "lufs": -14.8,
+   "true_peak_dbfs": -1.7,
+   "bytes": 1085185,
+   "sha256": "de6ef7a22577f211141428f267f9cc5cb4e549fd65e3c3f003eadbbcebce2751",
+   "source": "Master: ElevenLabs Music v2.5 über Higgsfield, eigener deutscher Text",
+   "measured_bpm": 88.0,
+   "beat_drift_max_ms": 6.0
   },
   "mondfunkeln_2": {
    "song": "mondfunkeln",
@@ -569,10 +584,13 @@
     1,
     3
    ],
-   "lufs": -15.0,
-   "true_peak_dbfs": -4.5,
-   "bytes": 591114,
-   "sha256": "d163d6ed158f1a5666dbd13cfc4a5e044e4aa7be3db4983a15acdf0ebb1aa5ee"
+   "lufs": -14.6,
+   "true_peak_dbfs": -1.7,
+   "bytes": 755185,
+   "sha256": "382d72796549daba12e26f4fde48b162e8096f691fc92f338d1e282449f10c73",
+   "source": "Master: ElevenLabs Music v2.5 über Higgsfield, eigener deutscher Text",
+   "measured_bpm": 88.0,
+   "beat_drift_max_ms": 6.0
   },
   "sternentanz_0": {
    "song": "sternentanz",
@@ -664,10 +682,13 @@
     1,
     3
    ],
-   "lufs": -15.0,
-   "true_peak_dbfs": -3.1,
-   "bytes": 798993,
-   "sha256": "71b07de0adb2f19f77df64f84be0dee28c8f3f3ee15d67279ddeb4b92d60bc3c"
+   "lufs": -14.4,
+   "true_peak_dbfs": -2.6,
+   "bytes": 1037074,
+   "sha256": "30f902eafeabf9d8a3d01e3f823f16799efa7e3563d40089284e1d8aaba91e04",
+   "source": "Master: ElevenLabs Music v2.5 über Higgsfield, eigener deutscher Text",
+   "measured_bpm": 94.99,
+   "beat_drift_max_ms": 10.0
   },
   "sternentanz_1": {
    "song": "sternentanz",
@@ -759,10 +780,13 @@
     1,
     3
    ],
-   "lufs": -15.0,
-   "true_peak_dbfs": -4.1,
-   "bytes": 613671,
-   "sha256": "2f4c92e52f0792969cf66b6afadafc11597c2b5fca5b9ede0e8529e9c10ab9fe"
+   "lufs": -14.4,
+   "true_peak_dbfs": -2.6,
+   "bytes": 807591,
+   "sha256": "8f672210c068f9d46d3f496e72bc20a1d054c7f1ec31776a3f2446fa7fdbca62",
+   "source": "Master: ElevenLabs Music v2.5 über Higgsfield, eigener deutscher Text",
+   "measured_bpm": 94.99,
+   "beat_drift_max_ms": 10.0
   },
   "sternentanz_2": {
    "song": "sternentanz",
@@ -854,10 +878,13 @@
     1,
     3
    ],
-   "lufs": -15.0,
-   "true_peak_dbfs": -5.0,
-   "bytes": 429750,
-   "sha256": "534d7943690c19019cd868abe6bc6377f7be727feb1d391f921087e004e15c2b"
+   "lufs": -14.2,
+   "true_peak_dbfs": -2.6,
+   "bytes": 569193,
+   "sha256": "2e589f1a8dc1e7782f3c266716e4a3647e1a013c0299e2985e414e99d9af4b31",
+   "source": "Master: ElevenLabs Music v2.5 über Higgsfield, eigener deutscher Text",
+   "measured_bpm": 94.99,
+   "beat_drift_max_ms": 10.0
   },
   "wolkenwalzer_0": {
    "song": "wolkenwalzer",
@@ -949,10 +976,13 @@
     3,
     2
    ],
-   "lufs": -15.0,
+   "lufs": -15.1,
    "true_peak_dbfs": -3.1,
-   "bytes": 869470,
-   "sha256": "8b2fdedf2f24c100a7c7d3b0f24c27aa85b8c3991260ab62f6125adb9b624d22"
+   "bytes": 1153639,
+   "sha256": "498e094faefa1d2eb8749feae8e9b08d5fd1f1e82f5379f6233750efe2830d47",
+   "source": "Master: ElevenLabs Music v2.5 über Higgsfield, eigener deutscher Text",
+   "measured_bpm": 108.0,
+   "beat_drift_max_ms": 4.0
   },
   "wolkenwalzer_1": {
    "song": "wolkenwalzer",
@@ -1044,10 +1074,13 @@
     3,
     2
    ],
-   "lufs": -15.0,
-   "true_peak_dbfs": -3.8,
-   "bytes": 660818,
-   "sha256": "58288252ed7a88330f27080c91f0e43d472eb3fb3396f1516a31ebb7ceca4a40"
+   "lufs": -15.1,
+   "true_peak_dbfs": -3.1,
+   "bytes": 884358,
+   "sha256": "0c0ca95e6f61b339b8b819b4a1dbebb1c4b465be14395561b6571e4a40963e01",
+   "source": "Master: ElevenLabs Music v2.5 über Higgsfield, eigener deutscher Text",
+   "measured_bpm": 108.0,
+   "beat_drift_max_ms": 4.0
   },
   "wolkenwalzer_2": {
    "song": "wolkenwalzer",
@@ -1139,10 +1172,13 @@
     3,
     2
    ],
-   "lufs": -15.0,
-   "true_peak_dbfs": -4.3,
-   "bytes": 461775,
-   "sha256": "a5196701ac99833f173f4a8a9eee02df776966700e92323c3962c98c818b9858"
+   "lufs": -15.1,
+   "true_peak_dbfs": -3.3,
+   "bytes": 623493,
+   "sha256": "ee465dfd490399c00495d7301ff71f00f6ff0316c3d0b5e9b638cd83940e28ac",
+   "source": "Master: ElevenLabs Music v2.5 über Higgsfield, eigener deutscher Text",
+   "measured_bpm": 108.0,
+   "beat_drift_max_ms": 4.0
   }
  }
 }
