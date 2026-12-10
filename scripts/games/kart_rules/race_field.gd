@@ -13,7 +13,9 @@ const GRID_FIRST_METERS := -4.0
 static func driver_count(rules: String, profile: String, mode: String) -> int:
 	if mode in ["time_trial", "training"]:
 		return 1
-	if mode == "arena" or rules != "grand_prix":
+	# Cup standings (cup_points, CUP_POINTS) cover exactly six drivers. The
+	# Portal-Expedition round inside a cup therefore keeps the classic field.
+	if mode in ["arena", "cup"] or rules != "grand_prix":
 		return CLASSIC_DRIVERS
 	return clampi(int(PROFILE_DRIVERS.get(profile, CLASSIC_DRIVERS)), 2, MAX_DRIVERS)
 

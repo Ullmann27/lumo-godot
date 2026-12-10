@@ -114,6 +114,11 @@ func _run() -> void:
 	var a := simulate(20261208, "high", dt60)
 	var snap: Dictionary = a.snap
 	_req(a.drivers == 12, "high profile has 12 drivers")
+	# A cup keeps six drivers on every round, Portal-Expedition included, because
+	# cup standings and CUP_POINTS cover exactly six places.
+	for cup_profile in ["low", "medium", "high", "ultra"]:
+		_req(FIELD.driver_count("grand_prix", cup_profile, "cup") == FIELD.CLASSIC_DRIVERS,
+			"cup keeps the classic six-driver field on %s" % cup_profile)
 	_req(snap.finish_order.size() == 12, "all 12 finish (got %d)" % snap.finish_order.size())
 	var total: int = a.reg.total_gates()
 	for id in snap.racers:
