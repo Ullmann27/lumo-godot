@@ -1,9 +1,9 @@
 extends RefCounted
 ## Original deterministic charts. Timing is seconds, independent of rendering FPS.
 const SONGS = [
-	{"id": "sternentanz", "name": "Sternentanz", "bpm": 96, "root": 60, "style": "Synth-Pop"},
-	{"id": "wolkenwalzer", "name": "Wolkenwalzer", "bpm": 108, "root": 65, "style": "Future Bass"},
-	{"id": "funkelreise", "name": "Funkelreise", "bpm": 120, "root": 67, "style": "Dance"},
+	{"id": "sternentanz", "name": "Sternentanz", "bpm": 96, "root": 60, "style": "K-Pop"},
+	{"id": "wolkenwalzer", "name": "Wolkenwalzer", "bpm": 108, "root": 65, "style": "Future-Pop"},
+	{"id": "funkelreise", "name": "Funkelreise", "bpm": 120, "root": 67, "style": "Dance-Pop"},
 	{"id": "mondfunkeln", "name": "Mondfunkeln", "bpm": 88, "root": 57, "style": "Trap-Pop"}
 ]
 # Each original song has an identifiable phrase. Difficulty changes spacing,
@@ -35,6 +35,15 @@ var best_combo: int = 0
 var combo_bonus: float = 0
 var last_cheer: int = 0
 var judgement: String = "Mach dich bereit!"
+## Stimmung im Publikum (0..1). Voll = Sternenfieber: eine kurze Phase, in der
+## jeder Treffer doppelt Fans bringt. Punkte, Sterne und XP bleiben davon
+## unberührt (siehe rhythm_career.gd).
+const FEVER_BEATS := 12.0
+var mood: float = 0.0
+var fever_until: float = -100.0
+var fever_count: int = 0
+var fever_hits: int = 0
+var fever_started: bool = false
 var held: Dictionary = {}
 var song: Dictionary
 
@@ -52,6 +61,11 @@ func setup(song_index: int, difficulty: int = 0) -> void:
 	best_combo = 0
 	combo_bonus = 0
 	last_cheer = 0
+	mood = 0.0
+	fever_until = -100.0
+	fever_count = 0
+	fever_hits = 0
+	fever_started = false
 	held.clear()
 	window = [0.28, 0.22, 0.17][clampi(difficulty, 0, 2)]
 	var beat: float = 60.0 / float(song.bpm)
@@ -101,6 +115,20 @@ func advance(delta: float) -> void:
 				_miss(note)
 		elif int(note.state) == 4 and time > float(note.time) + float(note.length) + window:
 			_miss(note)
+	if fever_until > -50.0:
+		if time >= fever_until:
+			fever_until = -100.0
+			mood = 0.0
+		else:
+			mood = clampf((fever_until - time) / fever_length(), 0.0, 1.0)
+
+
+func fever_active() -> bool:
+	return fever_until > -50.0 and time < fever_until
+
+
+func fever_length() -> float:
+	return FEVER_BEATS * 60.0 / float(song.get("bpm", 100))
 
 
 func press(lane: int) -> bool:
@@ -164,6 +192,14 @@ func _complete(note: Dictionary, quality: float) -> void:
 		judgement = str(COMBO_CHEERS[combo])
 	else:
 		judgement = "Perfekt!" if quality >= 0.99 else "Gut getroffen!"
+	if fever_active():
+		fever_hits += 1
+		return
+	mood = minf(1.0, mood + (0.09 if quality >= 0.99 else 0.07))
+	if mood >= 1.0:
+		fever_until = time + fever_length()
+		fever_count += 1
+		fever_started = true
 
 
 func _miss(note: Dictionary) -> void:
@@ -172,6 +208,8 @@ func _miss(note: Dictionary) -> void:
 	combo = 0
 	last_cheer = 0
 	judgement = "Beim nächsten Ton klappt es!"
+	if not fever_active():
+		mood = maxf(0.0, mood - 0.14)
 
 
 func accuracy() -> float:
