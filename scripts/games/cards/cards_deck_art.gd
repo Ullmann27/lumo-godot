@@ -88,8 +88,12 @@ static func material(kind: String) -> StandardMaterial3D:
 			mat.emission_energy_multiplier = 0.30
 			mat.albedo_color = Color(0.36, 0.38, 0.46)
 		_:
-			mat.emission_energy_multiplier = 0.22
-			mat.albedo_color = Color(0.72, 0.72, 0.72)
+			# Unter der hellen Tischlampe wuschen die farbigen Sternenkarten
+			# aus. Weniger Rückstrahlung, etwas mehr Eigenfarbe: satt und lesbar.
+			mat.emission_energy_multiplier = 0.34
+			mat.albedo_color = Color(0.44, 0.44, 0.44)
+			mat.roughness = 0.9
+			mat.metallic_specular = 0.12
 	_materials[kind] = mat
 	return mat
 
