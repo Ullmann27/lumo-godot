@@ -198,37 +198,76 @@ def corner_index(card: Image.Image, label: str, suit: str, dark) -> None:
 
 
 def number_card(suit_index: int, rank: int) -> Image.Image:
+    """Zahlenkarte im vollen Farbfeld (Fassung 10.12.2026): Strahlenkranz, glänzendes
+    Medaillon, große weiße Ziffer mit dunkler Kontur und das Mengenbild auf einem
+    dunklen Band. Wert und Farbe bleiben im Fächer oben links ablesbar."""
     key, _name, light, dark, accent = SUITS[suit_index]
-    card = Image.new('RGBA', (W, H), (252, 249, 237, 255))
-    draw = ImageDraw.Draw(card)
-    inset = int(W * .035)
-    draw.rounded_rectangle((inset, inset, W - inset, H - inset), radius=int(W * .065),
-                           outline=dark + (255,), width=3 * SS)
-    # An inset suit seal and a large dark numeral keep the value readable in a small hand.
-    cx, cy = W * .52, H * .49
-    radius = W * .33
-    paper_tint = tuple(round(.22 * v + .78 * 248) for v in light)
-    draw.ellipse((cx-radius, cy-radius, cx+radius, cy+radius), fill=paper_tint + (255,))
-    mark = tint(symbol_mask(key, int(W * .51)), accent)
-    card.alpha_composite(mark, (int(cx - mark.width/2), int(cy - mark.height/2)))
-    corner_index(card, str(rank), key, dark)
-    ink = tuple(round(v * .51) for v in dark)
+    card = card_base(light, dark, accent)
+    deep = tuple(int(v * 0.42) for v in dark)
+    centre = (W * 0.5, H * 0.455)
+    field_mask = rounded_mask((W - int(W * 0.10), H - int(W * 0.10)), int(W * 0.075))
+    clip = Image.new('L', (W, H), 0)
+    clip.paste(field_mask, (int(W * 0.05), int(W * 0.05)))
+    # Strahlenkranz hinter dem Medaillon.
+    rays = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(rays)
+    for index in range(18):
+        a0 = math.radians(index * 20.0 - 4.5)
+        a1 = math.radians(index * 20.0 + 4.5)
+        reach = W * 0.95
+        draw.polygon([centre, (centre[0] + reach * math.cos(a0), centre[1] + reach * math.sin(a0)),
+                      (centre[0] + reach * math.cos(a1), centre[1] + reach * math.sin(a1))], fill=WHITE + (34,))
+    rays.putalpha(ImageChops.multiply(rays.getchannel('A'), clip))
+    card.alpha_composite(rays)
+    # Medaillon: heller Ring, dunkles Glasfeld, große Farbform als Wasserzeichen.
+    radius = int(W * 0.335)
+    ring = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(ring)
+    draw.ellipse((centre[0] - radius - SS * 5, centre[1] - radius - SS * 5, centre[0] + radius + SS * 5,
+                  centre[1] + radius + SS * 5), fill=accent + (255,))
+    card.alpha_composite(soft_shadow(ring, (0, SS * 4), SS * 6, deep, 0.7))
+    card.alpha_composite(ring)
+    glass = gradient((radius * 2, radius * 2), tuple(int(v * 0.86) for v in dark), deep).convert('RGBA')
+    mark = tint(symbol_mask(key, int(radius * 1.55)), light, 0.34)
+    glass.alpha_composite(mark, ((radius * 2 - mark.width) // 2, (radius * 2 - mark.height) // 2))
+    shine = Image.new('L', (radius * 2, radius * 2), 0)
+    ImageDraw.Draw(shine).ellipse((-radius * 0.25, -radius * 1.25, radius * 2.25, radius * 0.72), fill=62)
+    glass = Image.composite(Image.new('RGBA', glass.size, WHITE + (255,)), glass,
+                            shine.filter(ImageFilter.GaussianBlur(SS * 2)))
+    disc = Image.new('L', (radius * 2, radius * 2), 0)
+    ImageDraw.Draw(disc).ellipse((0, 0, radius * 2 - 1, radius * 2 - 1), fill=255)
+    glass.putalpha(disc)
+    card.alpha_composite(glass, (int(centre[0] - radius), int(centre[1] - radius)))
+    # Große Ziffer: weiß mit dunkler Kontur und weichem Schatten.
     label = str(rank)
-    pixel = W * (.58 if len(label) == 1 else .47)
-    card.alpha_composite(text_layer((W, H), label, pixel, ink + (255,), at=(cx, cy)))
-    # Mengenbild: so viele kleine Formen wie der Wert (Zehnerfeld, 2 × 5).
-    pip = int(W * 0.088)
-    gap = int(pip * 0.22)
+    pixel = W * (0.60 if len(label) == 1 else 0.44)
+    numeral = text_layer((W, H), label, pixel, (255, 253, 244, 255), at=(centre[0], centre[1] + H * 0.004),
+                         stroke=SS * 5, stroke_fill=deep + (255,))
+    card.alpha_composite(soft_shadow(numeral, (0, SS * 5), SS * 4, (0, 0, 0), 0.55))
+    card.alpha_composite(numeral)
+    corner_index(card, label, key, dark)
+    # Mengenbild: so viele Formen wie der Wert (Zehnerfeld, 2 × 5) auf dunklem Band.
+    pip = int(W * 0.082)
+    gap = int(pip * 0.20)
     rows = [min(rank, 5), max(0, rank - 5)]
-    top = int(H * 0.735)
+    lines = 2 if rows[1] > 0 else 1
+    band_h = lines * pip + (lines - 1) * gap + int(pip * 0.62)
+    band_w = int(W * 0.62)
+    left = (W - band_w) // 2
+    top = int(H * 0.775) - (0 if lines == 1 else int(pip * 0.30))
+    band = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(band).rounded_rectangle((left, top, left + band_w, top + band_h), radius=int(pip * 0.62),
+                                           fill=deep + (214,), outline=accent + (235,), width=SS * 2)
+    card.alpha_composite(soft_shadow(band, (0, SS * 3), SS * 3, (0, 0, 0), 0.4))
+    card.alpha_composite(band)
     for row, count in enumerate(rows):
         if count == 0:
             continue
         total = count * pip + (count - 1) * gap
         x0 = (W - total) // 2
         for column in range(count):
-            symbol = tint(symbol_mask(key, pip), dark)
-            position = (x0 + column * (pip + gap), top + row * (pip + gap))
+            symbol = tint(symbol_mask(key, pip), (255, 250, 232))
+            position = (x0 + column * (pip + gap), top + int(pip * 0.31) + row * (pip + gap))
             card.alpha_composite(symbol, position)
     return card
 
