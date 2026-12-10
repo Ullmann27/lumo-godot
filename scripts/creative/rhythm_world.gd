@@ -315,7 +315,8 @@ func _toggle_mode() -> void:
 
 
 func _song_label() -> String:
-	return "♫  %s  ·  %d/%d" % [STATE.SONGS[song_index].name, song_index + 1, STATE.SONGS.size()]
+	var song: Dictionary = STATE.SONGS[song_index]
+	return "♫  %s · %s  ·  %d/%d" % [song.name, song.get("style", ""), song_index + 1, STATE.SONGS.size()]
 
 
 func _next_song() -> void:
@@ -393,7 +394,7 @@ func start() -> void:
 				root.set_meta("slide_target_lane", int(note.target))
 		root.position.x = x
 		note_nodes[i] = root
-	audio.stream = MUSIC.create(model.song, model.duration)
+	audio.stream = MUSIC.create(model.song, model.duration, round_difficulty)
 	running = true
 	paused = false
 	finished = false

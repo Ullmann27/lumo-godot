@@ -1,10 +1,10 @@
 extends RefCounted
 ## Original deterministic charts. Timing is seconds, independent of rendering FPS.
 const SONGS = [
-	{"id": "sternentanz", "name": "Sternentanz", "bpm": 96, "root": 60},
-	{"id": "wolkenwalzer", "name": "Wolkenwalzer", "bpm": 108, "root": 65},
-	{"id": "funkelreise", "name": "Funkelreise", "bpm": 120, "root": 67},
-	{"id": "mondfunkeln", "name": "Mondfunkeln", "bpm": 88, "root": 57}
+	{"id": "sternentanz", "name": "Sternentanz", "bpm": 96, "root": 60, "style": "Synth-Pop"},
+	{"id": "wolkenwalzer", "name": "Wolkenwalzer", "bpm": 108, "root": 65, "style": "Future Bass"},
+	{"id": "funkelreise", "name": "Funkelreise", "bpm": 120, "root": 67, "style": "Dance"},
+	{"id": "mondfunkeln", "name": "Mondfunkeln", "bpm": 88, "root": 57, "style": "Trap-Pop"}
 ]
 # Each original song has an identifiable phrase. Difficulty changes spacing,
 # never the amount of rewards available; every chart contains forty notes.
