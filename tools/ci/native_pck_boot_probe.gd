@@ -64,8 +64,52 @@ func _run() -> void:
 		observations["soundscape_route"] = str(soundscape.get("route"))
 		observations["music"] = str(soundscape.get("music_key"))
 		observations["ambience"] = str(soundscape.get("ambience_key"))
-		_check(observations.soundscape_route == "games" and observations.music == "hub" and observations.ambience == "playroom", "actual hub music and ambience are connected")
+		_check(observations.soundscape_route == "games" and observations.music.is_empty() and observations.ambience == "playroom", "hub keeps playroom ambience without background music")
+		var hub_audio: Dictionary = soundscape.call("debug_state")
+		observations["hub_playroom_playing"] = _deck_playing(hub_audio, "ambience_decks", "playroom")
+		observations["hub_music_playing"] = _deck_playing(hub_audio, "music_decks")
+		_check(observations.hub_playroom_playing and not observations.hub_music_playing, "hub mixers play ambience and no music")
+		if failures == 0:
+			await _probe_gameplay_audio(soundscape)
 	await _finish()
+
+
+func _deck_playing(state: Dictionary, list: String, key := "") -> bool:
+	for deck: Dictionary in state.get(list, []):
+		if deck.playing and not deck.paused and (key.is_empty() or deck.key == key):
+			return true
+	return false
+
+
+func _probe_gameplay_audio(soundscape: Node) -> void:
+	var portal := current_scene.find_child("GameRoute_puzzle", true, false) as BaseButton
+	_check(is_instance_valid(portal) and portal.is_visible_in_tree() and not portal.disabled, "real puzzle portal is visible and enabled")
+	if failures > 0:
+		return
+	portal.pressed.emit()
+	var started := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - started < BOOT_LIMIT_MS:
+		if is_instance_valid(current_scene) and current_scene.scene_file_path == "res://scenes/creative/puzzle_world.tscn":
+			break
+		await process_frame
+	_check(is_instance_valid(current_scene) and current_scene.scene_file_path == "res://scenes/creative/puzzle_world.tscn", "real portal enters the puzzle scene from the pack")
+	if failures > 0:
+		return
+	var sound: Dictionary
+	started = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - started < HUB_OBSERVATION_MS:
+		sound = soundscape.call("debug_state")
+		if _deck_playing(sound, "music_decks", "puzzle") and _deck_playing(sound, "ambience_decks", "playroom"):
+			break
+		await process_frame
+	observations["gameplay_scene"] = current_scene.scene_file_path
+	observations["gameplay_route"] = sound.get("route", "")
+	observations["gameplay_music"] = sound.get("music", "")
+	observations["gameplay_ambience"] = sound.get("ambience", "")
+	observations["gameplay_music_playing"] = _deck_playing(sound, "music_decks", "puzzle")
+	observations["gameplay_ambience_playing"] = _deck_playing(sound, "ambience_decks", "playroom")
+	_check(observations.gameplay_route == "puzzle" and observations.gameplay_music == "puzzle" and observations.gameplay_ambience == "playroom", "puzzle routes both original music and ambience")
+	_check(observations.gameplay_music_playing and observations.gameplay_ambience_playing, "puzzle has two genuine playing audio decks")
 
 
 func _hub_ready() -> bool:
@@ -131,8 +175,8 @@ func _shutdown() -> void:
 	observations["audio_players_before_release"] = references.players
 	observations["tracked_playbacks"] = references.playbacks.size()
 	observations["tracked_streams"] = references.streams.size()
-	if _hub_ready():
-		_check(references.playbacks.size() >= 2, "hub music and ambience created actual audio playbacks")
+	if observations.get("gameplay_scene") == "res://scenes/creative/puzzle_world.tscn":
+		_check(references.playbacks.size() >= 2, "gameplay created separate music and ambience playbacks")
 	var soundscape := root.get_node_or_null("GameSoundscape")
 	if soundscape != null and soundscape.has_method("release_audio"):
 		# Use the existing application API while the mixer can still process.
@@ -143,6 +187,12 @@ func _shutdown() -> void:
 	if is_instance_valid(current_scene):
 		scene_reference = weakref(current_scene)
 		current_scene.queue_free()
+		await process_frame
+	# The real portal tap triggered an ordinary AudioManager effect. Trigger
+	# production node exit so its own sound pool/cache shuts down as on quit.
+	var effects := root.get_node_or_null("AudioManager")
+	if is_instance_valid(effects):
+		effects.queue_free()
 	var started := Time.get_ticks_msec()
 	var frames := 0
 	while Time.get_ticks_msec() - started < RELEASE_LIMIT_MS:
@@ -162,7 +212,7 @@ func _shutdown() -> void:
 
 func _finish() -> void:
 	await _shutdown()
-	var report := {"schema": "game.native-pck-boot/v1", "status": "passed" if failures == 0 else "failed", "failure_count": failures, "checks": checks, "observations": observations}
+	var report := {"schema": "game.native-pck-boot/v2", "status": "passed" if failures == 0 else "failed", "failure_count": failures, "checks": checks, "observations": observations}
 	if not output_path.is_empty():
 		var target := FileAccess.open(output_path, FileAccess.WRITE)
 		if target == null:
