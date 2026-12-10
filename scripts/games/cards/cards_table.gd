@@ -38,6 +38,11 @@ const PICK_LIFT := 0.26
 const GOLD := Color(1.0, 0.78, 0.25, 0.95)
 const CYAN := Color(0.35, 0.9, 1.0, 0.95)
 const OFF := Color(0, 0, 0, 0)
+## Lichtfarbe je Kartenfarbe (Stern, Mond, Blatt, Welle) für Tisch-Effekte.
+const SUIT_LIGHT: Array[Color] = [
+	Color(1.0, 0.78, 0.25), Color(0.70, 0.55, 1.0), Color(0.36, 0.90, 0.55), Color(0.32, 0.78, 1.0)]
+const RIPPLE_SHADER = preload("res://assets/cards_table/shaders/table_ripple.gdshader")
+const STAR_TEXTURE := "res://assets/kart/ui3d/icon_star_gold.webp"
 const HAND_DEPTH := 1.0
 const STOCK_SHOWN := 7
 const GAMES := {
@@ -1316,7 +1321,7 @@ func _layout_zone(zone: String, owner: int, duration: float) -> void:
 		_send(cards[int(ids[index])], index, ids.size(), duration, 0.0, 0.0)
 
 
-func _send(node: Node3D, index: int, count: int, duration: float, delay: float, arc: float) -> void:
+func _send(node: Node3D, index: int, count: int, duration: float, delay: float, arc: float, spin: float = 0.0) -> void:
 	var in_hand: bool = node.zone == "hand"
 	var parent: Node3D = hand_root if in_hand else cards_root
 	if node.get_parent() != parent:
@@ -1342,7 +1347,7 @@ func _send(node: Node3D, index: int, count: int, duration: float, delay: float, 
 	if reduced_motion or duration <= 0.0:
 		node.snap_to(target)
 	elif not node.transform.is_equal_approx(target):
-		node.fly_to(target, quick, delay / maxf(0.01, time_scale), arc)
+		node.fly_to(target, quick, delay / maxf(0.01, time_scale), arc, spin)
 		node.set_suspended(_paused)
 
 
@@ -1471,6 +1476,7 @@ func _show_play(event: Dictionary) -> void:
 	_refresh_hud(int(event.get("target", -1)))
 	if not await _wait_for_cards():
 		return
+	_land(card)
 	if not await _wait(0.22):
 		return
 
@@ -1491,6 +1497,9 @@ func _show_trick(event: Dictionary) -> void:
 		hud.set_hint("%s den Stich!" % ("Du gewinnst" if winner == 0 else seats[winner].display_name + " gewinnt"))
 	if cards.has(best):
 		cards[best].set_glow(GOLD)
+		if not reduced_motion:
+			cards[best].celebrate(0.7 / maxf(0.01, time_scale))
+			_ripple_at(cards[best].global_position, GOLD, 1.5)
 	_sfx("trick_win")
 	_burst_at(Vector3(0.14, ROOM.TABLE_Y + 0.1, 0))
 	_winner_reaction(winner)
@@ -1510,7 +1519,8 @@ func _show_trick(event: Dictionary) -> void:
 		_won_owner[card] = winner
 		_place(card, "won", winner, base + index)
 		cards[card].set_glow(OFF)
-		_send(cards[card], 0, 1, 0.65, 0.0, 0.18)
+		# Gewonnene Karten wirbeln abwechselnd links- und rechtsherum zum Stapel.
+		_send(cards[card], 0, 1, 0.65, 0.0, 0.18, 1.4 if index % 2 == 0 else -1.4)
 		if not await _wait_for_cards():
 			return
 	_refresh_hud()
@@ -1531,6 +1541,7 @@ func _show_lay(event: Dictionary) -> void:
 	_refresh_hud()
 	if not await _wait_for_cards():
 		return
+	_land(card)
 	if not await _wait(0.22):
 		return
 	if int(event.left) == 0:
@@ -1677,29 +1688,50 @@ func _show_set(event: Dictionary) -> void:
 
 
 func _make_burst() -> CPUParticles3D:
+	# Kleine Sterne statt Kugeln: sie sprühen auf, drehen sich und verglühen.
 	var burst := CPUParticles3D.new()
 	burst.name = "StarBurst"
 	burst.emitting = false
 	burst.one_shot = true
-	burst.amount = 18
-	burst.lifetime = 0.8
-	burst.explosiveness = 0.92
+	burst.amount = 26
+	burst.lifetime = 0.95
+	burst.explosiveness = 0.94
 	burst.direction = Vector3.UP
-	burst.spread = 75.0
-	burst.initial_velocity_min = 0.7
-	burst.initial_velocity_max = 1.5
-	burst.gravity = Vector3(0, -1.6, 0)
-	burst.scale_amount_min = 0.5
-	burst.scale_amount_max = 1.1
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.022
-	mesh.height = 0.044
-	mesh.radial_segments = 6
-	mesh.rings = 3
+	burst.spread = 80.0
+	burst.initial_velocity_min = 0.6
+	burst.initial_velocity_max = 1.6
+	burst.gravity = Vector3(0, -1.7, 0)
+	burst.damping_min = 0.3
+	burst.damping_max = 0.9
+	burst.angle_min = -180.0
+	burst.angle_max = 180.0
+	burst.angular_velocity_min = -260.0
+	burst.angular_velocity_max = 260.0
+	burst.scale_amount_min = 0.55
+	burst.scale_amount_max = 1.25
+	var shrink := Curve.new()
+	shrink.add_point(Vector2(0.0, 0.35))
+	shrink.add_point(Vector2(0.18, 1.0))
+	shrink.add_point(Vector2(1.0, 0.0))
+	burst.scale_amount_curve = shrink
+	var fade := Gradient.new()
+	fade.offsets = PackedFloat32Array([0.0, 0.7, 1.0])
+	fade.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.95), Color(1, 1, 1, 0)])
+	burst.color_ramp = fade
+	var shades := Gradient.new()
+	shades.offsets = PackedFloat32Array([0.0, 0.45, 0.7, 1.0])
+	shades.colors = PackedColorArray([Color(1, 1, 1), Color(1.0, 0.92, 0.62), Color(0.62, 0.92, 1.0), Color(1.0, 0.70, 0.84)])
+	burst.color_initial_ramp = shades
+	var mesh := QuadMesh.new()
+	mesh.size = Vector2(0.085, 0.085)
 	burst.mesh = mesh
 	var material := StandardMaterial3D.new()
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = Color("ffd76a")
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.albedo_texture = load(STAR_TEXTURE)
+	material.vertex_color_use_as_albedo = true
+	material.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	material.billboard_keep_scale = true
 	burst.material_override = material
 	burst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(burst)
@@ -1712,6 +1744,39 @@ func _burst_at(at: Vector3) -> void:
 	_burst.global_position = at
 	_burst.restart()
 	_burst.emitting = true
+
+
+## Eine Karte ist gelandet: sie federt nach, ein Lichtring in ihrer Farbe
+## läuft über den Tisch. Rein optisch; ohne Bewegung bleibt beides aus.
+func _land(card: int) -> void:
+	if reduced_motion or not cards.has(card):
+		return
+	cards[card].land_pop()
+	_ripple_at(cards[card].global_position, SUIT_LIGHT[clampi(DECK.suit(card), 0, SUIT_LIGHT.size() - 1)], 1.05)
+
+
+func _ripple_at(at: Vector3, color: Color, size: float) -> void:
+	if reduced_motion or not is_inside_tree():
+		return
+	var ring := MeshInstance3D.new()
+	ring.name = "TableRipple"
+	var quad := QuadMesh.new()
+	quad.size = Vector2(size, size)
+	quad.orientation = PlaneMesh.FACE_Y
+	ring.mesh = quad
+	var material := ShaderMaterial.new()
+	material.shader = RIPPLE_SHADER
+	material.set_shader_parameter("tint", Color(color.r, color.g, color.b, 0.95))
+	material.set_shader_parameter("t", 0.0)
+	material.render_priority = -2
+	ring.material_override = material
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(ring)
+	ring.global_position = Vector3(at.x, ROOM.TABLE_Y + 0.003, at.z)
+	var grow := ring.create_tween()
+	grow.tween_method(func(t: float) -> void: material.set_shader_parameter("t", t), 0.0, 1.0, 0.62) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	grow.tween_callback(ring.queue_free)
 
 
 # ------------------------------------------------------------------ Anzeige
