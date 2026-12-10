@@ -56,7 +56,10 @@ jobs:
       - name: Drive two complete physical laps on all four original race worlds
         run: |
           set -euo pipefail
-          python3 tools/run_godot_probe.py --timeout 480 \
+          # Alle Kurse ohne --tracks: 21 Kurse brauchten am 03.12. 444 s; seitdem
+          # kamen dino_schlucht und die Portal-Expedition (Grand Prix, 3 Runden,
+          # etwa 12 km) dazu. Nur die Laufzeitgrenze wächst, jede Prüfung bleibt.
+          python3 tools/run_godot_probe.py --timeout 720 \
             --log "$RUNNER_TEMP/course-driving.log" \
             --required '[KartCourseDriving] PASS:' -- \
             godot --headless --audio-driver Dummy --path . \
