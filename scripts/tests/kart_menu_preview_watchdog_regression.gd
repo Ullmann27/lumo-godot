@@ -142,12 +142,25 @@ func _run() -> void:
 	)
 	garage.preview_kart.visible = true
 
-	# Rückkehr in die App: sofortige Prüfung beim nächsten Bild.
+	# Rückkehr in die App: Seit dem Stand vom 08.12. (15a30591) lässt der Wächter Android
+	# PREVIEW_RETURN_SETTLE_SECONDS Zeit, die Fläche neu zu zeichnen, und prüft dann sofort,
+	# nicht erst im regulären 5-s-Takt. Ein Ausfall wird nach dieser kurzen Wartezeit behoben.
 	garage.propagate_notification(Node.NOTIFICATION_APPLICATION_RESUMED)
 	_check(
-		is_equal_approx(garage._preview_watch_time, garage.PREVIEW_WATCH_SECONDS),
-		"nach der Rückkehr in die App prüft der Wächter sofort"
+		is_equal_approx(garage._preview_return_due, garage.PREVIEW_RETURN_SETTLE_SECONDS),
+		"nach der Rückkehr in die App ist die Sofortprüfung angesetzt"
 	)
+	var before_return: int = garage.preview_repairs.size()
+	garage.preview_kart.visible = false
+	garage._preview_since_repair = garage.PREVIEW_REPAIR_GAP
+	garage._watch_preview(garage.PREVIEW_RETURN_SETTLE_SECONDS + 0.01)
+	_check(
+		garage.preview_repairs.size() == before_return + 1
+			and garage.preview_repairs[-1] == "kart_unsichtbar",
+		"nach der Rückkehr in die App prüft der Wächter sofort (%s)" % str(garage.preview_repairs)
+	)
+	await _frames(6)
+	_healthy("nach der Rückkehr in die App")
 
 	# Höchstzahl je Besuch.
 	while garage.preview_repairs.size() < garage.PREVIEW_REPAIR_LIMIT:
