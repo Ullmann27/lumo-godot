@@ -9,6 +9,7 @@ const SHOWROOM = preload("res://scripts/games/kart_garage_showroom.gd")
 const PARTS_BAY = preload("res://scripts/games/kart_parts_bay.gd")
 ## Große Karten für „Fahrer“ und „Tempo & Gegner“ (Auftrag 18.11., Abschnitt 4).
 const SECTIONS = preload("res://scripts/games/kart_menu_sections.gd")
+const HOME_SHOWCASE = preload("res://scripts/games/kart_home_showcase.gd")
 const HOME_GLOW_SHADER := "res://assets/shaders/kart_menu_home_glow.gdshader"
 ## Wächter der 3D-Vorschau (siehe _watch_preview).
 const PREVIEW_WATCH_SECONDS: float = 5.0
@@ -25,6 +26,7 @@ var parts_bay
 var preview_repairs: Array[String] = []
 var service_station
 var home_promenade
+var home_showcase
 var track_stage
 var track_pass
 var _pinch = STAGE_PINCH.new()
@@ -328,6 +330,9 @@ func _sync_home_stage() -> void:
 	garage_interior.root.visible = not home_visible and step != 3
 	if is_instance_valid(_home_atmosphere):
 		_home_atmosphere.visible = home_promenade.visible
+		if is_instance_valid(home_showcase):
+			home_showcase.set_track(str(setup.track))
+			home_showcase.set_active(home_promenade.visible, reduced_motion)
 		for glow in _home_glow_materials:
 			glow.set_shader_parameter("motion", 0.0 if reduced_motion else 1.0)
 	if _home_environment != null:
@@ -366,6 +371,10 @@ func _install_home_atmosphere() -> void:
 	rim.omni_range = 6.5
 	rim.shadow_enabled = false
 	_home_atmosphere.add_child(rim)
+	# Lebendige Bühne: LED-Wand mit der gewählten Strecke, Spiegelung, Lichtkegel, Funken.
+	home_showcase = HOME_SHOWCASE.new()
+	_home_atmosphere.add_child(home_showcase)
+	home_showcase.build()
 
 
 func _home_glow(label: String, mesh: PrimitiveMesh, at: Vector3, inner: Color, outer: Color,
@@ -1007,6 +1016,8 @@ func _process(delta: float) -> void:
 		_horizon.set_shader_parameter("drift", 0.035 * sin(_studio_time * 0.23))
 	service_station.advance(delta)
 	home_promenade.advance(delta)
+	if is_instance_valid(home_showcase):
+		home_showcase.advance(delta)
 	if _landing_active and str(setup.mode) != _home_mode:
 		_home_mode = str(setup.mode)
 		_home_camera_phase = 1.0 if reduced_motion else 0.0
