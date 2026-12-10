@@ -106,6 +106,8 @@ var _road_kd_count: int = 0
 var _rng := RandomNumberGenerator.new()
 
 const PORTAL_QA_ID := "portal_expedition_qa"
+const COAST_RELIEF = preload("res://scripts/games/visual/kart_sonnenhafen_coast_relief.gd")
+const COAST_SLICE = preload("res://scripts/games/visual/kart_sonnenhafen_coast_slice.gd")
 const PORTAL_ROAD = preload("res://scripts/games/kart_portal/portal_road.gd")
 const PORTAL_CITY = preload("res://scripts/games/kart_portal/portal_city.gd")
 
@@ -291,6 +293,7 @@ func build(
 		HARBOR_CRANE.build(self)
 		STUNT.build(self)
 		GENERATION.build(self)
+		COAST_SLICE.build(self)
 		if not geometry_only:
 			DARK_RIDE.build(self)
 	if staged_classic:
@@ -306,6 +309,7 @@ func build(
 		await get_tree().process_frame
 	SPECTACLE.build(self)
 	_flush_instances()
+	COAST_SLICE.finish(self)
 	if not geometry_only:
 		AAA_GATES.decorate(self)
 		SCENERY.build(self)
@@ -1110,8 +1114,16 @@ func _ground_height(x: float, z: float) -> float:
 	# Beyond 23 m both this blend and the narrower precision-gap cut are
 	# identically zero. Keep the exact nearest sample and tie rule inside
 	# that radius, without walking distant KD subtrees for the terrain grid.
+	var coast_relief: bool = COAST_RELIEF.active(self)
+	if coast_relief:
+		base = COAST_RELIEF.meadow(x, z, base)
 	var nearest: Vector2=_nearest_horizontal(Vector3(x,0,z), 23.0)
 	var index: int=int(nearest.y)
+	if coast_relief and index < 0:
+		# Hills rise only well away from every road; the 23 m road blend below
+		# and all corridor dressing keep their existing ground.
+		var wide: Vector2 = _nearest_horizontal(Vector3(x,0,z), COAST_RELIEF.QUERY_M)
+		base += COAST_RELIEF.lift(x, z, wide.x)
 	if index >= 0 and not _is_bridge(_road_distances[index]):
 		base=lerpf(base,_road_samples[index].y-0.85,1.0-smoothstep(5.0,23.0,nearest.x))
 	var terrain_height: float = lerpf(-2.4, base, smoothstep(0.0, 0.075, shore - radius))
@@ -1144,6 +1156,7 @@ func _ground_height(x: float, z: float) -> float:
 func _terrain() -> void:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var coast_relief: bool = COAST_RELIEF.active(self)
 	var baseline: int = 72 if not low_detail else 48
 	# Scale only the terrain sampling grid when a genuinely longer course is
 	# authored. Keep mobile mesh growth bounded until chunk streaming lands.
@@ -1164,7 +1177,9 @@ func _terrain() -> void:
 			for coordinate in [Vector2i(x,z),Vector2i(x+1,z),Vector2i(x,z+1),Vector2i(x+1,z),Vector2i(x+1,z+1),Vector2i(x,z+1)]:
 				var p: Vector3=grid[coordinate.y][coordinate.x]
 				var tint: Color=definition.ground
-				if p.y< -0.3: tint=Color("d6c496") if track_id=="sonnenhafen" else Color("506b69")
+				if coast_relief:
+					tint = COAST_RELIEF.ground_tint(self, p, tint)
+				elif p.y< -0.3: tint=Color("d6c496") if track_id=="sonnenhafen" else Color("506b69")
 				elif track_id=="bergwelt" and p.y>10.0: tint=Color("a3b1ac")
 				surface.set_color(tint.lightened(sin(p.x*0.07+p.z*0.09)*0.05))
 				surface.add_vertex(p)
