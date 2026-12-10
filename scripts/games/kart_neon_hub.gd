@@ -23,6 +23,7 @@ const KIT = preload("res://scripts/games/kart_ui3d.gd")
 const ICONS = preload("res://scripts/games/kart_neon_icons.gd")
 ## Bebilderte Fenster: Sternen-Cup mit Strecken, Belohnungen und Sternenpfad als Karten.
 const OVERLAYS = preload("res://scripts/games/kart_neon_overlays.gd")
+const POLISH = preload("res://scripts/games/kart_neon_polish.gd")
 ## Kit-Icon je Rennart des Katalogs (Overlay "Rennarten").
 const RACE_KIND_ICONS := {"race": "icon_flag", "cup": "icon_trophy", "time_trial": "icon_stopwatch",
 	"training": "icon_route", "arena": "icon_star_crystal", "parcours": "icon_chevrons"}
@@ -140,6 +141,8 @@ var _live_start: Button
 var _weekly_track := ""
 var _stage_bounds := Rect2()
 var _hub_ready := false
+var _start_shine: ColorRect
+var _entrance_shown := false
 var _friends_available := false
 var _friends_entry_bounds := Rect2()
 
@@ -176,6 +179,9 @@ func _ready() -> void:
 	_build_rotators()
 	_build_overlay()
 	_hub_ready = true
+	_highlight_pick.clip_contents = true
+	_start_shine = POLISH.attach_shine(_mode_tiles.get("race"), 14.0, reduced_motion)
+	visibility_changed.connect(_play_entrance)
 	resized.connect(_layout)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
@@ -406,6 +412,8 @@ func _feature_track(id: String) -> void:
 		_highlight_image.texture = load(stage_art)
 	else:
 		_highlight_image.texture = _track_buttons[id].art if _track_buttons.has(id) else null
+	if _hub_ready and _entrance_shown:
+		POLISH.swap_flash(self, _highlight_image, reduced_motion)
 	for key in _track_buttons:
 		_track_buttons[key].set_active(key == id)
 	_highlight_pick.queue_redraw()
@@ -909,6 +917,32 @@ func _layout() -> void:
 		return
 	ADAPTIVE_LAYOUT.arrange(self)
 	_publish_stage_region()
+	POLISH.fit_shine(_start_shine, _layout_scale)
+	_highlight_image.pivot_offset = _highlight_image.size * 0.5
+	if not _entrance_shown:
+		_play_entrance()
+
+
+## Beim Öffnen des Menüs blenden die Flächen nacheinander ein, das Streckenbild
+## beginnt seine langsame Bildfahrt. Nur Deckkraft und Bildausschnitt ändern sich.
+func _play_entrance() -> void:
+	if not _hub_ready or not is_inside_tree():
+		return
+	if not is_visible_in_tree():
+		_entrance_shown = false
+		return
+	if _entrance_shown:
+		return
+	_entrance_shown = true
+	var surfaces: Array = [_highlight]
+	for id in ["cup", "parcours", "event"]:
+		surfaces.append(_mode_tiles.get(id))
+	for tile in _feature_tiles.values():
+		surfaces.append(tile)
+	surfaces.append(_progress)
+	surfaces.append(_dock)
+	POLISH.entrance(self, surfaces, reduced_motion)
+	POLISH.drift_image(self, _highlight_image, reduced_motion)
 
 
 func set_friends_available(available: bool) -> void:
