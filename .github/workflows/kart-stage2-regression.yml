@@ -138,6 +138,21 @@ jobs:
             --script "$RUNNER_TEMP/lumo-kart-packed-runtime/production_probe.gd" \
             -- exports/lumo-kart-production/packed
 
+      # Android-Rundgang 48629229811: Mit Statusleiste, Kameraaussparung und
+      # Navigationsleiste stand die Garagenkamera hinter der rechten Wand. Läuft vor
+      # dem Streckenvertrag, damit ein dort offener Befund diese Prüfung nicht überspringt.
+      - name: Garage Karts stage visible inside Android safe insets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p exports/garage-safe-area
+          LUMO_CAPTURE_DIR="$PWD/exports/garage-safe-area" python3 tools/run_godot_probe.py \
+            --log exports/garage-safe-area/garage-safe-area.log \
+            --timeout 420 --required '[GarageSafeArea] PASS: 5 screen shapes' -- \
+            xvfb-run -a -s '-screen 0 2500x2500x24' Godot_v4.6.3-stable_linux.x86_64 \
+            --path . --rendering-method gl_compatibility --audio-driver Dummy \
+            --script res://scripts/tests/kart_garage_safe_area_regression.gd
+
       - name: Track geometry contract
         shell: bash
         run: |
@@ -679,6 +694,7 @@ jobs:
             exports/character-review/**
             exports/source-integrity/**
             exports/menu-safe-area/**
+            exports/garage-safe-area/**
             exports/lumo-kart-production/**
             exports/production-menu/**
             exports/kart-loading/**
