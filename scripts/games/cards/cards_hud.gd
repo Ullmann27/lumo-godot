@@ -56,6 +56,8 @@ var _bubble_state: Dictionary = {}
 var _overlay_state: Dictionary = {}
 var _pulse := 0.0
 var _retired := 0
+## Nur ein frisch geöffnetes Fenster bewegt sich; ein Neuaufbau (Drehen, Größe) nicht.
+var _overlay_fresh := true
 
 
 func _ready() -> void:
@@ -637,6 +639,16 @@ func close_overlay(restore: bool = true) -> void:
 
 func _reopen_overlay() -> void:
 	var state := _overlay_state.duplicate(true)
+	_overlay_fresh = false
+	_reopen_kind(state)
+	_overlay_fresh = true
+
+
+func _lively() -> bool:
+	return _overlay_fresh and not reduced_motion
+
+
+func _reopen_kind(state: Dictionary) -> void:
 	match str(state.get("kind", "")):
 		"select":
 			show_select(state.data)
@@ -767,7 +779,7 @@ func show_select(data: Dictionary) -> void:
 	for game: Dictionary in data.get("games", []):
 		var tile := _tile(game, tiles.columns == 2 and area.y / density > 540.0, order)
 		tiles.add_child(tile)
-		if not reduced_motion:
+		if _lively():
 			# Nur die Deckkraft bewegt sich; Lage und Größe gehören dem Raster.
 			tile.modulate.a = 0.0
 			var fade := tile.create_tween()
@@ -1001,9 +1013,18 @@ func show_confirm(data: Dictionary) -> void:
 
 
 func _score_rows(column: VBoxContainer, rows: Array) -> void:
+	var order := 0
 	for row: Dictionary in rows:
 		var line := KIT.panel("plate_nav_active.webp" if bool(row.get("winner", false)) else "row_stat.webp", density, 8.0 if not compact else 4.0)
 		column.add_child(line)
+		var wait := 0.16 + 0.13 * order
+		order += 1
+		if _lively():
+			# Zeile für Zeile erscheint die Wertung; die Lage gehört dem Fenster.
+			line.modulate.a = 0.0
+			var fade := line.create_tween()
+			fade.tween_interval(wait)
+			fade.tween_property(line, "modulate:a", 1.0, 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		var items := HBoxContainer.new()
 		items.add_theme_constant_override("separation", int(dp(8)))
 		line.add_child(items)
@@ -1015,11 +1036,45 @@ func _score_rows(column: VBoxContainer, rows: Array) -> void:
 		names.add_child(KIT.label(str(row.name), 16, density, KIT.WHITE, true))
 		names.add_child(KIT.label(str(row.detail), 12.5, density, KIT.CYAN))
 		if bool(row.get("winner", false)):
-			items.add_child(KIT.picture(ICONS + "icon_crown.webp", 30, density))
+			var crown := KIT.picture(ICONS + "icon_crown.webp", 30, density)
+			items.add_child(crown)
+			if _lively():
+				_pop(crown, wait + 0.28)
 		var points := KIT.label(str(row.points), 20, density, KIT.GOLD, true)
 		points.custom_minimum_size.x = dp(54)
 		points.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		items.add_child(points)
+		if _lively():
+			_count_up(points, str(row.points), wait + 0.12)
+
+
+## Setzt ein Bild mit einem kleinen Hüpfer ein (nur Größe, keine Lage). Container
+## setzen die Größe ihrer Kinder beim Sortieren zurück; deshalb wartet das Bild
+## unsichtbar und der Hüpfer beginnt ausdrücklich bei null.
+func _pop(node: Control, wait: float) -> void:
+	node.modulate.a = 0.0
+	node.resized.connect(func(): node.pivot_offset = node.size * 0.5)
+	node.pivot_offset = node.custom_minimum_size * 0.5
+	var hop := node.create_tween()
+	hop.tween_interval(wait)
+	hop.tween_callback(func() -> void: node.modulate.a = 1.0)
+	hop.tween_property(node, "scale", Vector2.ONE, 0.34).from(Vector2.ZERO).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Lässt eine Punktzahl hochzählen. Der Endtext steht am Schluss unverändert da;
+## Texte ohne Zahl bleiben, wie sie sind.
+func _count_up(label: Label, final: String, wait: float) -> void:
+	var sign := "+" if final.begins_with("+") else ""
+	var digits := final.trim_prefix("+")
+	if not digits.is_valid_int() or int(digits) <= 0:
+		return
+	var target := int(digits)
+	label.text = sign + "0"
+	var run := label.create_tween()
+	run.tween_interval(wait)
+	run.tween_method(func(value: float) -> void: label.text = sign + str(int(round(value))), 0.0, float(target),
+		clampf(0.25 + 0.03 * target, 0.3, 0.9)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	run.tween_callback(func() -> void: label.text = final)
 
 
 ## Rundenwertung. data: title, text, rows, next_text.
@@ -1042,7 +1097,18 @@ func show_final(data: Dictionary) -> void:
 	head.add_theme_constant_override("separation", int(dp(10)))
 	head.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(head)
-	head.add_child(KIT.picture(ICONS + badge_file, 84 if not compact else 56, density))
+	var badge := KIT.picture(ICONS + badge_file, 84 if not compact else 56, density)
+	head.add_child(badge)
+	if _lively():
+		_pop(badge, 0.05)
+		var rain := StarRain.new()
+		rain.name = "StarRain"
+		rain.amount = [46, 26, 16, 8][place - 1]
+		rain.unit = density
+		rain.star = KIT.texture(ICONS + "icon_star_gold.webp")
+		rain.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		rain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		overlay.add_child(rain)
 	var words := VBoxContainer.new()
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -1204,6 +1270,55 @@ class CardFan:
 			draw_rect(Rect2(rect.position + Vector2(shade * 0.6, shade * 1.4), rect.size), Color(0, 0, 0, 0.16))
 			draw_rect(Rect2(rect.position + Vector2(shade * 0.3, shade * 0.7), rect.size), Color(0, 0, 0, 0.22))
 			draw_texture_rect(ART.face_texture(int(cards[index])), rect, false)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## Sternenregen über dem Endstand: fällt einmal durch das Bild und räumt sich selbst weg.
+## Fängt keine Berührung ab und wird bei "Weniger Bewegung" gar nicht erst angelegt.
+class StarRain:
+	extends Control
+	const LIFE := 3.4
+	var amount := 30
+	var unit := 1.0
+	var star: Texture2D
+	var _time := 0.0
+	var _drops: Array = []
+
+	func _ready() -> void:
+		var random := RandomNumberGenerator.new()
+		random.seed = 20261210
+		for index in range(amount):
+			_drops.append({
+				"x": random.randf(), "delay": random.randf() * 1.3, "speed": random.randf_range(0.34, 0.6),
+				"size": random.randf_range(12.0, 26.0), "sway": random.randf_range(8.0, 26.0),
+				"turn": random.randf_range(-2.4, 2.4), "phase": random.randf() * TAU,
+				"tint": [Color(1, 0.86, 0.3), Color(1, 1, 1), Color(0.55, 0.9, 1.0), Color(1, 0.62, 0.78)][index % 4],
+			})
+
+	func _process(delta: float) -> void:
+		_time += delta
+		if _time > LIFE:
+			queue_free()
+			return
+		queue_redraw()
+
+	func _draw() -> void:
+		if star == null:
+			return
+		var fade := clampf((LIFE - _time) / 0.7, 0.0, 1.0)
+		for drop: Dictionary in _drops:
+			var age: float = _time - float(drop.delay)
+			if age <= 0.0:
+				continue
+			var extent: float = float(drop.size) * unit
+			var at := Vector2(float(drop.x) * size.x + sin(age * 2.2 + float(drop.phase)) * float(drop.sway) * unit,
+				-extent + age * float(drop.speed) * (size.y + extent * 2.0))
+			if at.y > size.y + extent:
+				continue
+			draw_set_transform(at, age * float(drop.turn), Vector2.ONE)
+			var tint: Color = drop.tint
+			tint.a = fade * 0.95
+			draw_texture_rect(star, Rect2(Vector2(-extent, -extent) * 0.5, Vector2(extent, extent)), false, tint)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
