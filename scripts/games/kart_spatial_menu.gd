@@ -20,6 +20,8 @@ const PREVIEW_REPAIR_LIMIT: int = 6
 # Let its viewport draw, then require a second bad pixel sample before repair.
 const PREVIEW_RETURN_SETTLE_SECONDS := 0.60
 const PREVIEW_RETURN_CONFIRM_SECONDS := 0.30
+const GARAGE_VIEW_TURNS := 8
+const GARAGE_VIEW_TURN_DEGREES := 4.0
 ## „Teile wechseln“ + „Werte“ beim gewählten Kart (Garage), siehe kart_parts_bay.gd.
 var parts_bay
 ## Gründe der Reparaturen durch den Vorschau-Wächter (für Tests und Protokoll).
@@ -859,47 +861,62 @@ func _fit_welcome_camera() -> void:
 			focus.y = group.get_center().y
 			focus.x = group.get_center().x * 0.6
 			focus.z = group.get_center().z * 0.6
-	var distance := 6.0 if step == 3 else (2.6 if garage_stage or driver_stage or landing_stage else 4.8)
+	var start_distance := 6.0 if step == 3 else (2.6 if garage_stage or driver_stage or landing_stage else 4.8)
+	var distance := start_distance
 	preview_camera.keep_aspect = Camera3D.KEEP_HEIGHT
 	preview_camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	preview_camera.fov = 40.0 if aspect < 1.0 else 35.0
-	for attempt in range(64):
-		preview_camera.position = focus + direction * distance
-		preview_camera.look_at(focus)
-		var height := 2.0 * distance * tan(deg_to_rad(preview_camera.fov * 0.5))
-		preview_camera.h_offset = -height * aspect * (region.get_center().x - 0.5)
-		preview_camera.v_offset = height * (region.get_center().y - 0.5)
-		# Centre the actual projected silhouette, including the near edge of
-		# the turntable. Its perspective bounds differ from the 3D midpoint.
-		if garage_stage and aspect >= 1.0 and not points.is_empty():
-			for correction in range(2):
-				var projected := Rect2(preview_camera.unproject_position(points[0]), Vector2.ZERO)
-				for point in points:
-					projected = projected.expand(preview_camera.unproject_position(point))
-				var shift := (projected.get_center() - target.get_center()) * height / pixels.y
-				preview_camera.h_offset += shift.x
-				preview_camera.v_offset -= shift.y
-		var fits := true
-		for point in points:
-			if preview_camera.is_position_behind(point) or not target.has_point(preview_camera.unproject_position(point)):
-				fits = false
+	# Android-Rundgang 10.12.2026 (2400 x 1080 mit Statusleiste, Kameraaussparung und
+	# Navigationsleiste): Die knappere freie Bühne schob die Kamera samt seitlichem
+	# Bildversatz (h_offset verschiebt das Auge) hinter die rechte Garagenwand. Die
+	# Karts-Seite zeigte nur Wand. Ist die Sicht verdeckt, dreht die Kamera schrittweise
+	# frontaler und passt das Bild neu ein; Ausschnitt und Abstandsregeln bleiben gleich.
+	for turn in range(GARAGE_VIEW_TURNS + 1):
+		distance = start_distance
+		for attempt in range(64):
+			preview_camera.position = focus + direction * distance
+			preview_camera.look_at(focus)
+			var height := 2.0 * distance * tan(deg_to_rad(preview_camera.fov * 0.5))
+			preview_camera.h_offset = -height * aspect * (region.get_center().x - 0.5)
+			preview_camera.v_offset = height * (region.get_center().y - 0.5)
+			# Centre the actual projected silhouette, including the near edge of
+			# the turntable. Its perspective bounds differ from the 3D midpoint.
+			if garage_stage and aspect >= 1.0 and not points.is_empty():
+				for correction in range(2):
+					var projected := Rect2(preview_camera.unproject_position(points[0]), Vector2.ZERO)
+					for point in points:
+						projected = projected.expand(preview_camera.unproject_position(point))
+					var shift := (projected.get_center() - target.get_center()) * height / pixels.y
+					preview_camera.h_offset += shift.x
+					preview_camera.v_offset -= shift.y
+			var fits := true
+			for point in points:
+				if preview_camera.is_position_behind(point) or not target.has_point(preview_camera.unproject_position(point)):
+					fits = false
+					break
+			if fits:
 				break
-		if fits:
+			distance *= 1.045 if garage_stage else 1.08
+		# User-requested inspection zoom is applied after the default complete-subject
+		# fit. Section changes restore that fit; no UI positions or hitboxes move.
+		if step != 3 and not is_equal_approx(_camera_zoom, 1.0):
+			var fitted_offset := Vector2(preview_camera.h_offset, preview_camera.v_offset)
+			distance *= _camera_zoom
+			preview_camera.position = focus + direction * distance
+			preview_camera.look_at(focus)
+			var height := 2.0 * distance * tan(deg_to_rad(preview_camera.fov * 0.5))
+			preview_camera.h_offset = -height * aspect * (region.get_center().x - 0.5)
+			preview_camera.v_offset = height * (region.get_center().y - 0.5)
+			if garage_stage and aspect >= 1.0:
+				preview_camera.h_offset = fitted_offset.x * _camera_zoom
+				preview_camera.v_offset = fitted_offset.y * _camera_zoom
+		var blocked_side := garage_view_blocked_side() if garage_stage else 0
+		if blocked_side == 0:
 			break
-		distance *= 1.045 if garage_stage else 1.08
-	# User-requested inspection zoom is applied after the default complete-subject
-	# fit. Section changes restore that fit; no UI positions or hitboxes move.
-	if step != 3 and not is_equal_approx(_camera_zoom, 1.0):
-		var fitted_offset := Vector2(preview_camera.h_offset, preview_camera.v_offset)
-		distance *= _camera_zoom
-		preview_camera.position = focus + direction * distance
-		preview_camera.look_at(focus)
-		var height := 2.0 * distance * tan(deg_to_rad(preview_camera.fov * 0.5))
-		preview_camera.h_offset = -height * aspect * (region.get_center().x - 0.5)
-		preview_camera.v_offset = height * (region.get_center().y - 0.5)
-		if garage_stage and aspect >= 1.0:
-			preview_camera.h_offset = fitted_offset.x * _camera_zoom
-			preview_camera.v_offset = fitted_offset.y * _camera_zoom
+		if turn == GARAGE_VIEW_TURNS:
+			push_warning("[KartMenu] garage_view_blocked")
+			break
+		direction = direction.rotated(Vector3.UP, blocked_side * deg_to_rad(GARAGE_VIEW_TURN_DEGREES))
 	_camera_progress = 1.0
 	_camera_ready = true
 	_camera_focus = focus
@@ -950,6 +967,27 @@ func _visible_stage_region() -> Rect2:
 	if not clear.has_area():
 		return Rect2(0.36, 0.19, 0.61, 0.60)
 	return Rect2((clear.position - stage.position) / stage.size, clear.size / stage.size)
+
+
+## Steht das Auge der Vorschaukamera (Position samt h_offset/v_offset) in oder hinter
+## einer Seitenwand der Garage, sieht das Kind nur Wand statt Kart. 0 = freie Sicht,
+## sonst die Seite der Wand (+1 rechts, -1 links) im Raum der Garage.
+func garage_view_blocked_side() -> int:
+	if garage_interior.is_empty() or not is_instance_valid(preview_camera) or not is_instance_valid(preview_kart):
+		return 0
+	var room: Node3D = garage_interior.root
+	if not is_instance_valid(room) or not room.is_visible_in_tree():
+		return 0
+	var eye: Vector3 = preview_camera.get_camera_transform().origin
+	var subject: Vector3 = preview_kart.global_position + Vector3.UP * 0.5
+	for wall_name in ["GarageLeftWall", "GarageRightWall"]:
+		var wall := room.get_node_or_null(wall_name) as MeshInstance3D
+		if wall == null or not wall.is_visible_in_tree():
+			continue
+		var bounds: AABB = (wall.global_transform * wall.get_aabb()).grow(0.12)
+		if bounds.has_point(eye) or bounds.intersects_segment(eye, subject) != null:
+			return 1 if room.to_local(eye).x > 0.0 else -1
+	return 0
 
 
 ## The production animals are authored seated. Their real mesh bounds include
@@ -1125,6 +1163,11 @@ func _preview_kart_problem() -> String:
 		subject = parts_bay.preview_framing_point(preview_kart)
 	if not preview_camera.is_position_in_frustum(subject):
 		return "kart_ausserhalb_bild"
+	# Im Bildausschnitt, aber hinter einer Garagenwand: Das Bild ist nicht einfarbig,
+	# zeigt aber kein Kart (Android-Rundgang 10.12.2026).
+	if step == 2 and inspection_view == 0 and not (parts_bay != null and parts_bay.is_open()) \
+			and garage_view_blocked_side() != 0:
+		return "kart_verdeckt"
 	return ""
 
 
