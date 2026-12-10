@@ -149,6 +149,7 @@ func _ready() -> void:
 	add_child(layer)
 	hud = HUD.new()
 	hud.name = "Hud"
+	hud.reduced_motion = reduced_motion
 	layer.add_child(hud)
 	hud.chosen.connect(_on_chosen)
 	# Opening table deliberately shows members of the expanded production cast.

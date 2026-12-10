@@ -13,6 +13,7 @@ const DRIVER_PORTRAIT_IDS := ["lion", "owl", "rabbit", "squirrel", "turtle", "fr
 const SUIT_ICONS := "res://assets/cards_table/ui/suit_%s.webp"
 const ICONS := "res://assets/kart/ui3d/"
 const TILE_COLORS := {"stich": Color("956139"), "leiter": Color("34736c"), "quartett": Color("735982"), "ziel": Color("486a97")}
+const TILE_SHADER := preload("res://assets/cards_table/shaders/select_tile.gdshader")
 
 static func portrait_path(id: String) -> String:
 	var shared := SHARED_DRIVER_PORTRAITS % id
@@ -21,6 +22,8 @@ static func portrait_path(id: String) -> String:
 	return PORTRAITS % id
 
 var density := 1.0
+## "Weniger Bewegung": der Tisch setzt das aus den Host-Optionen.
+var reduced_motion := false
 var compact := false
 var wide := false
 ## Flaches Querformat: eigenes Schild links, Hinweis und Knopf rechts neben der Hand.
@@ -722,12 +725,24 @@ func show_select(data: Dictionary) -> void:
 	titles.alignment = BoxContainer.ALIGNMENT_CENTER
 	titles.add_theme_constant_override("separation", -int(dp(3)))
 	head.add_child(titles)
-	var logo := KIT.label("Lumo Karten", 26 if not compact else 22, density, KIT.GOLD, true)
-	logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	titles.add_child(logo)
-	var sub := KIT.label("Vier Spiele am Sternentisch", 13, density, KIT.CYAN)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	titles.add_child(sub)
+	# Auf schmalen Handys (360 dp) verkleinern sich Titel und Unterzeile, statt die
+	# Sternenanzeige und die Kacheln aus dem Bild zu schieben.
+	var game_count: int = data.get("games", []).size()
+	var counts := {2: "Zwei", 3: "Drei", 4: "Vier", 5: "Fünf", 6: "Sechs", 7: "Sieben", 8: "Acht"}
+	for entry: Array in [["Lumo Karten", 26.0 if not compact else 22.0, KIT.GOLD, true],
+			["%s Spiele am Sternentisch" % counts.get(game_count, str(game_count)), 13.0, KIT.CYAN, false]]:
+		var line := FitLabel.new()
+		line.text = entry[0]
+		line.base_size = roundf(float(entry[1]) * density)
+		line.add_theme_font_override("font", KIT.THEME.HEADING if entry[3] else KIT.THEME.BODY)
+		line.add_theme_font_size_override("font_size", int(line.base_size))
+		line.add_theme_color_override("font_color", entry[2])
+		line.add_theme_color_override("font_shadow_color", Color(0.0, 0.03, 0.12, 0.75))
+		line.add_theme_constant_override("shadow_offset_y", maxi(1, int(density)))
+		line.add_theme_constant_override("shadow_outline_size", maxi(1, int(2 * density)))
+		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		titles.add_child(line)
 	var stars := KIT.panel("row_stat.webp", density, 8.0)
 	head.add_child(stars)
 	var star_row := HBoxContainer.new()
@@ -748,11 +763,20 @@ func show_select(data: Dictionary) -> void:
 	tiles.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tiles.size_flags_stretch_ratio = 2.3
 	column.add_child(tiles)
+	var order := 0
 	for game: Dictionary in data.get("games", []):
-		tiles.add_child(_tile(game, tiles.columns == 2 and area.y / density > 540.0))
+		var tile := _tile(game, tiles.columns == 2 and area.y / density > 540.0, order)
+		tiles.add_child(tile)
+		if not reduced_motion:
+			# Nur die Deckkraft bewegt sich; Lage und Größe gehören dem Raster.
+			tile.modulate.a = 0.0
+			var fade := tile.create_tween()
+			fade.tween_interval(0.05 + 0.07 * order)
+			fade.tween_property(tile, "modulate:a", 1.0, 0.24).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		order += 1
 
 
-func _tile(game: Dictionary, sideways: bool) -> Button:
+func _tile(game: Dictionary, sideways: bool, order: int = 0) -> Button:
 	var tile := Button.new()
 	tile.name = "Tile_" + str(game.id)
 	tile.focus_mode = Control.FOCUS_ALL
@@ -769,6 +793,27 @@ func _tile(game: Dictionary, sideways: bool) -> Button:
 	tile.add_theme_stylebox_override("focus", KIT.surface(face, KIT.GOLD, density, 8.0))
 	tile.add_theme_stylebox_override("pressed", KIT.surface(face.darkened(.12), accent, density, 8.0))
 	tile.pressed.connect(_emit("game", {"game": str(game.id)}))
+	var backdrop := ColorRect.new()
+	backdrop.name = "Backdrop"
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var rim := float(maxi(1, roundi(density)))
+	backdrop.offset_left = roundi(dp(4))
+	backdrop.offset_top = rim
+	backdrop.offset_right = -rim
+	backdrop.offset_bottom = -rim
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var look := ShaderMaterial.new()
+	look.shader = TILE_SHADER
+	look.set_shader_parameter("accent", accent)
+	look.set_shader_parameter("corner_px", dp(12))
+	look.set_shader_parameter("phase", float(order) * 0.23)
+	look.set_shader_parameter("motion", 0.0 if reduced_motion else 1.0)
+	backdrop.material = look
+	tile.add_child(backdrop)
+	tile.mouse_entered.connect(func(): look.set_shader_parameter("lift", 1.0))
+	tile.mouse_exited.connect(func(): look.set_shader_parameter("lift", 0.0))
+	tile.button_down.connect(func(): look.set_shader_parameter("lift", -0.6))
+	tile.button_up.connect(func(): look.set_shader_parameter("lift", 0.0))
 	# Nebeneinander stehende Kacheln: Fächer oben, Text darunter.
 	# Untereinander (Hochformat): Fächer links, Text rechts.
 	var body: BoxContainer = VBoxContainer.new() if sideways else HBoxContainer.new()
@@ -784,6 +829,8 @@ func _tile(game: Dictionary, sideways: bool) -> Button:
 	var fan := CardFan.new()
 	fan.name = "Fan"
 	fan.cards = game.get("cards", [])
+	fan.lively = not reduced_motion
+	fan.beat = float(order) * 0.9
 	fan.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if sideways:
 		fan.custom_minimum_size = Vector2(0, 56) * density
@@ -793,8 +840,16 @@ func _tile(game: Dictionary, sideways: bool) -> Button:
 		fan.custom_minimum_size = Vector2(78 if compact else 96, 48 if compact else 60) * density
 		fan.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		fan.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		fan.size_flags_stretch_ratio = 0.5
+		fan.size_flags_stretch_ratio = 0.72
 	body.add_child(fan)
+	# Der Lichtschein der Kachel sitzt hinter dem Fächer und folgt jeder Größenänderung.
+	var place_glow := func() -> void:
+		if not is_instance_valid(backdrop) or not is_instance_valid(fan):
+			return
+		look.set_shader_parameter("size_px", backdrop.size)
+		look.set_shader_parameter("glow_px", fan.global_position + fan.size * 0.5 - backdrop.global_position)
+	backdrop.resized.connect(place_glow)
+	fan.resized.connect(place_glow)
 	var text := VBoxContainer.new()
 	text.name = "Text"
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1109,6 +1164,17 @@ class CardFan:
 	const SPREAD := 0.42
 	const TURN := 0.24
 	var cards: Array = []
+	## Fächer "atmet": öffnet und schließt sich ganz leicht. Aus bei "Weniger Bewegung".
+	var lively := false
+	var beat := 0.0
+	var _time := 0.0
+
+	func _ready() -> void:
+		set_process(lively)
+
+	func _process(delta: float) -> void:
+		_time += delta
+		queue_redraw()
 
 	func _notification(what: int) -> void:
 		if what == NOTIFICATION_RESIZED:
@@ -1119,17 +1185,24 @@ class CardFan:
 			return
 		var count := cards.size()
 		var outer := TURN * float(count - 1) * 0.5
-		# Halbe Breite und Höhe des Fächers in Kartenhöhen.
+		# Halbe Breite und Höhe des Fächers in Kartenhöhen (für die größte Öffnung gerechnet).
 		var half_width := 0.711 * (SPREAD * float(count - 1) * 0.5 + 0.5 * cos(outer)) + sin(outer)
 		var below := 0.711 * 0.5 * sin(outer)
 		var card_height := minf(size.y / (1.0 + below) * 0.96, size.x / (2.0 * half_width) * 0.96)
 		var card_width := card_height * 0.711
 		var centre := Vector2(size.x * 0.5, size.y * 0.5 + card_height * (1.0 - below) * 0.5)
+		# Atmen schließt den Fächer höchstens um 9 % – er wird nie breiter als berechnet.
+		var open := 1.0
+		if lively:
+			open = 0.955 + 0.045 * sin(_time * 1.35 + beat)
+		var shade := maxf(1.0, card_height * 0.035)
 		for index in range(count):
 			var offset := float(index) - float(count - 1) * 0.5
-			draw_set_transform(centre + Vector2(offset * card_width * SPREAD, 0), offset * TURN, Vector2.ONE)
+			var nod := sin(_time * 1.35 + beat + float(index) * 0.7) * card_height * 0.012 if lively else 0.0
+			draw_set_transform(centre + Vector2(offset * card_width * SPREAD * open, nod), offset * TURN * open, Vector2.ONE)
 			var rect := Rect2(-card_width * 0.5, -card_height, card_width, card_height)
-			draw_rect(Rect2(rect.position + Vector2(2, 3), rect.size), Color(0, 0, 0, 0.28))
+			draw_rect(Rect2(rect.position + Vector2(shade * 0.6, shade * 1.4), rect.size), Color(0, 0, 0, 0.16))
+			draw_rect(Rect2(rect.position + Vector2(shade * 0.3, shade * 0.7), rect.size), Color(0, 0, 0, 0.22))
 			draw_texture_rect(ART.face_texture(int(cards[index])), rect, false)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
