@@ -2,9 +2,9 @@ extends Node3D
 ## Own environment for the four outer Portal worlds (sky, crystal, orbit,
 ## finale): sky, fog, sun, ambient light and a ground layer, built only from
 ## project shaders/models. City, jungle and ocean keep the original lighting.
-## Portal transitions: a fog veil thickens towards each portal arch, the sky
-## swaps inside the arch and the veil clears behind it; light and ambient
-## colour blend over the same span, so there is no hard cut.
+## Portal transitions keep coloured distance haze and a denser arch veil.
+## Bound both so the near racing line, kerbs and warning boards stay legible
+## while the sky and light change around the arch.
 const PLAN = preload("res://scripts/games/kart_portal/portal_event_plan.gd")
 const ROAD = preload("res://scripts/games/kart_portal/portal_road.gd")
 const FESTIVAL_GATE := "res://assets/kart/home_festival/sonnenhafen_festival_gate.glb"
@@ -27,6 +27,10 @@ const CLOUD_SEA = preload("res://assets/shaders/signature/signature_cloud_sea.gd
 const NIGHT_SKY = preload("res://assets/shaders/kart_night_sky.gdshader")
 const STERNWARTE_SKY = preload("res://assets/shaders/signature/sternwarte_sky.gdshader")
 const VEIL_M := 45.0
+const TRACK_FOG_SCALE := 0.58
+const VEIL_PEAK_DENSITY := 0.0068
+const TRACK_SKY_FOG_MAX := 0.28
+const VEIL_SKY_FOG_MAX := 0.48
 const BOUNDARIES := [600.0, 1200.0, 1800.0, 2400.0, 3000.0, 3600.0]
 const OUTER := ["sky", "crystal", "space", "finale"]
 ## Distance culling: scenery further than this along the road is hidden
@@ -36,10 +40,10 @@ const CULL_STEP_M := 40.0
 
 ## sun: rotation, colour, energy; ambient colour/energy; fog colour/density.
 const LOOKS := {
-	"sky": {"sun_rot": Vector3(-48, -30, 0), "sun": Color("fff1d6"), "sun_e": 1.15,
-		"amb": Color("cfe3ff"), "amb_e": 0.42, "fog": Color("d9e9ff"), "fog_d": 0.0011, "exposure": 1.0},
+	"sky": {"sun_rot": Vector3(-48, -30, 0), "sun": Color("fff1d6"), "sun_e": 1.10,
+		"amb": Color("cfe3ff"), "amb_e": 0.37, "fog": Color("d9e9ff"), "fog_d": 0.0011, "exposure": 0.96},
 	"crystal": {"sun_rot": Vector3(-30, 40, 0), "sun": Color("b9a4ff"), "sun_e": 0.55,
-		"amb": Color("6fd3ff"), "amb_e": 0.50, "fog": Color("3b2a78"), "fog_d": 0.0024, "exposure": 1.05},
+		"amb": Color("6fd3ff"), "amb_e": 0.43, "fog": Color("3b2a78"), "fog_d": 0.0024, "exposure": 0.97},
 	"space": {"sun_rot": Vector3(-22, -70, 0), "sun": Color("fffaf0"), "sun_e": 1.35,
 		"amb": Color("5a6a90"), "amb_e": 0.22, "fog": Color("05070f"), "fog_d": 0.0, "exposure": 1.0},
 	"finale": {"sun_rot": Vector3(-12, 160, 0), "sun": Color("ffb36b"), "sun_e": 1.25,
@@ -615,11 +619,13 @@ func update(distance: float) -> void:
 	_env.ambient_light_energy = lerpf(float(look.amb_e), float(other.amb_e), mix)
 	_env.tonemap_exposure = lerpf(float(look.exposure), float(other.exposure), mix)
 	var fog_colour := (look.fog as Color).lerp(other.fog, mix)
-	var density := lerpf(float(look.fog_d), float(other.fog_d), mix)
-	# The veil: dense, sky-covering fog inside the arch hides the sky swap.
-	_env.fog_light_color = fog_colour.lerp(Color(0.92, 0.94, 1.0), veil * 0.35)
-	_env.fog_density = lerpf(density, 0.045, pow(veil, 1.6))
-	_env.fog_sky_affect = lerpf(float(_base.get("fog_sky", 1.0)), 1.0, veil)
+	var density := lerpf(float(look.fog_d), float(other.fog_d), mix) * TRACK_FOG_SCALE
+	# The palette follows the adjacent worlds: no white wash over the
+	# road. At the arch, keep the stronger effect in the distant scenery.
+	_env.fog_light_color = fog_colour
+	_env.fog_density = lerpf(density, VEIL_PEAK_DENSITY, pow(veil, 1.6))
+	var sky_fog := minf(float(_base.get("fog_sky", 1.0)), TRACK_SKY_FOG_MAX)
+	_env.fog_sky_affect = lerpf(sky_fog, VEIL_SKY_FOG_MAX, veil)
 	_cull(d, world, veil)
 	for light in _lights:
 		(light as OmniLight3D).visible = world == "crystal"
