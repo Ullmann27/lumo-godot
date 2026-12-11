@@ -59,6 +59,28 @@ func _place(distance: float, lane: float) -> void:
 	game.physical_velocity = Vector3.ZERO
 	game.vertical_speed = 0.0
 	game.airborne = false
+	_sync_rule_gates(distance)
+
+
+## Fixture teleport on courses with a gate regulator (Portal-Expedition since
+## 08.12.): the regulator must see the kart arrive at the placed spot as after a
+## legal drive. Otherwise its anti-teleport rule rightly sends the kart back to
+## the start, and the reset protection of kart_rocket_fairness.gd then hides
+## every later rocket, shield and rival check on that course. The gate rules
+## themselves are covered by kart_rules_race_regression.gd.
+func _sync_rule_gates(distance: float) -> void:
+	var regulator = game.get("rules_regulator")
+	if regulator == null or not regulator.racers.has(0):
+		return
+	var record: Dictionary = regulator.racers[0]
+	var next_gate := 0
+	while next_gate < regulator.total_gates() and regulator.gate_distance(next_gate) <= distance:
+		next_gate += 1
+	record.distance = distance
+	record.next = next_gate
+	record.gates_passed = next_gate
+	record.missed = -1
+	record.missed_reason = ""
 
 
 func _place_racers() -> void:
