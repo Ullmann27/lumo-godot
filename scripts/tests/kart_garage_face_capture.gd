@@ -67,6 +67,17 @@ func _run() -> void:
 		var frame: Vector2 = Vector2(garage.preview_viewport.size)
 		assert(center.x > frame.x * 0.15 and center.x < frame.x * 0.85)
 		assert(center.y > frame.y * 0.10 and center.y < frame.y * 0.90)
+		# 11.12.2026: ears, cheeks and chin lie in the part of the stage that no menu
+		# panel covers. Before, the button bar hid the lower half of the face.
+		if garage.has_method("_visible_stage_region") and garage.has_method("_face_subject_points"):
+			var region: Rect2 = garage._visible_stage_region()
+			var free := Rect2(region.position * frame, region.size * frame)
+			var face_points: Array = garage._face_subject_points()
+			assert(face_points.size() >= 5, "Lumos Gesicht needs the real head points")
+			for point in face_points:
+				var at: Vector2 = garage.preview_camera.unproject_position(point)
+				assert(free.has_point(at), "Lumos Gesicht lies in the free stage: %s outside %s at %s" % [at, free, pixels])
+			print("[LumoFaceCapture] face inside the free stage at %s: %s" % [pixels, free])
 		var img: Image = root.get_texture().get_image()
 		assert(img.get_width() > 0 and img.get_height() > 0)
 		var path := "%s/lumo-face-%dx%d.png" % [OUTPUT, pixels.x, pixels.y]

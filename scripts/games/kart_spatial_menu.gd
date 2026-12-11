@@ -22,6 +22,11 @@ const PREVIEW_RETURN_SETTLE_SECONDS := 0.60
 const PREVIEW_RETURN_CONFIRM_SECONDS := 0.30
 const GARAGE_VIEW_TURNS := 8
 const GARAGE_VIEW_TURN_DEGREES := 4.0
+## „Lumos Gesicht“ (Eintrag 7 der Ansichten): die frontale Nahaufnahme des echten Kopfes.
+const FACE_VIEW := 6
+## The established close-up angle of kart_garage_menu.gd: almost frontal, a little above.
+const FACE_VIEW_DIRECTION := Vector3(0.0, 0.18, -2.42)
+const FACE_VIEW_FOV := 34.0
 ## „Teile wechseln“ + „Werte“ beim gewählten Kart (Garage), siehe kart_parts_bay.gd.
 var parts_bay
 ## Gründe der Reparaturen durch den Vorschau-Wächter (für Tests und Protokoll).
@@ -756,6 +761,9 @@ func _choose_preview_view(index: int, animate: bool = true) -> void:
 	_sync_workshop_host()
 	if step == 3 or inspection_view == 0:
 		return
+	if inspection_view == FACE_VIEW:
+		_fit_face_camera()
+		return
 	# The live studio is a room. Inspection cameras must stay on the model
 	# side of its walls and ceiling, including while changing projection.
 	var inside_positions := {
@@ -779,6 +787,8 @@ func _fit_welcome_camera() -> void:
 	if inspection_view != 0 and step != 3:
 		preview_camera.h_offset = 0.0
 		preview_camera.v_offset = 0.0
+		if inspection_view == FACE_VIEW:
+			_fit_face_camera()
 		return
 	if parts_bay != null and parts_bay.is_open() and step == 2:
 		parts_bay.fit_camera(_visible_stage_region())
@@ -926,6 +936,114 @@ func _fit_welcome_camera() -> void:
 		_home_camera_focus = focus
 		_home_camera_offsets = Vector2(preview_camera.h_offset, preview_camera.v_offset)
 		_advance_home_camera(0.0)
+
+
+## Lumos Gesicht: der echte 3D-Kopf (animiertes Rig, sonst Fahrerfigur bzw. Kopfgelenk)
+## liegt vollständig im Bühnenteil, den kein Menü verdeckt. Bis 11.12.2026 zielte die
+## Nahaufnahme fest auf die Mitte des ganzen Bildes; in der Garage verdeckte die untere
+## Knopfleiste dadurch die untere Gesichtshälfte. Blickwinkel und Brennweite bleiben.
+func _fit_face_camera() -> void:
+	if inspection_view != FACE_VIEW or step == 3 or not _spatial_ready:
+		return
+	if not is_instance_valid(preview_camera) or not is_instance_valid(preview_viewport) or preview_viewport.size.y <= 0:
+		return
+	var points := _face_subject_points()
+	if points.is_empty():
+		return
+	var parent := preview_camera.get_parent_node_3d()
+	var to_parent: Transform3D = parent.global_transform.affine_inverse() if parent != null else Transform3D.IDENTITY
+	var bounds := AABB(points[0], Vector3.ZERO)
+	for point in points:
+		bounds = bounds.expand(point)
+	var focus: Vector3 = to_parent * bounds.get_center()
+	var direction := FACE_VIEW_DIRECTION.normalized()
+	var region := _visible_stage_region()
+	var pixels := Vector2(preview_viewport.size)
+	var target := Rect2(region.position * pixels, region.size * pixels)
+	# A little air around ears and chin inside the free stage.
+	target = target.grow(-minf(target.size.x, target.size.y) * 0.06)
+	var keep_transform := preview_camera.transform
+	var keep_projection := preview_camera.projection
+	var keep_fov := preview_camera.fov
+	var to_world: Transform3D = parent.global_transform if parent != null else Transform3D.IDENTITY
+	preview_camera.keep_aspect = Camera3D.KEEP_HEIGHT
+	preview_camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	preview_camera.fov = FACE_VIEW_FOV
+	# Inspection views keep a centred lens (no h/v offset). The camera turns slightly
+	# instead, so the head lands in the free stage; the eye stays where it was.
+	preview_camera.h_offset = 0.0
+	preview_camera.v_offset = 0.0
+	# Same distance as the established close-up (about 2.4 m); only farther when the
+	# free stage is too small for the whole head.
+	var distance := FACE_VIEW_DIRECTION.length()
+	for attempt in range(64):
+		preview_camera.position = focus + direction * distance
+		var height := 2.0 * distance * tan(deg_to_rad(FACE_VIEW_FOV * 0.5))
+		var look := focus
+		for correction in range(4):
+			preview_camera.look_at(to_world * look)
+			var projected := Rect2(preview_camera.unproject_position(points[0]), Vector2.ZERO)
+			for point in points:
+				projected = projected.expand(preview_camera.unproject_position(point))
+			var shift := (projected.get_center() - target.get_center()) * height / pixels.y
+			look += preview_camera.transform.basis.x * shift.x - preview_camera.transform.basis.y * shift.y
+		preview_camera.look_at(to_world * look)
+		var fits := true
+		for point in points:
+			if preview_camera.is_position_behind(point) or not target.has_point(preview_camera.unproject_position(point)):
+				fits = false
+				break
+		if fits:
+			break
+		distance *= 1.06
+	_camera_to = preview_camera.transform
+	_camera_to_focus = focus
+	_camera_to_fov = FACE_VIEW_FOV
+	_camera_to_projection = Camera3D.PROJECTION_PERSPECTIVE
+	if _camera_progress < 1.0:
+		# The move from the previous view keeps animating towards the fitted pose.
+		preview_camera.transform = keep_transform
+		preview_camera.projection = keep_projection
+		preview_camera.fov = keep_fov
+	else:
+		_camera_focus = focus
+
+
+## Punkte rund um den tatsächlich gezeigten Kopf: Ohren, Wangen, Kinn und Schnauze.
+func _face_subject_points() -> Array[Vector3]:
+	var points: Array[Vector3] = []
+	if not is_instance_valid(preview_kart):
+		return points
+	var center := Vector3.INF
+	if is_instance_valid(preview_kart.lumo_animation) and preview_kart.lumo_animation.actor != null:
+		var actor = preview_kart.lumo_animation.actor
+		var bone: int = actor.skeleton.find_bone("Head")
+		if bone >= 0:
+			center = actor.skeleton.to_global(actor.skeleton.get_bone_global_pose(bone).origin)
+	if center == Vector3.INF and is_instance_valid(preview_kart.production_driver):
+		# Seated production rivals: the top of their real mesh silhouette.
+		var body := _driver_subject_points()
+		if not body.is_empty():
+			var bounds := AABB(body[0], Vector3.ZERO)
+			for point in body:
+				bounds = bounds.expand(point)
+			var top := bounds.end.y
+			var middle := bounds.get_center()
+			for x in [-0.4, 0.4]:
+				for y in [top - 0.78, top]:
+					for z in [-0.3, 0.3]:
+						points.append(Vector3(middle.x + x, y, middle.z + z))
+			return points
+	if center == Vector3.INF and is_instance_valid(preview_kart.head):
+		center = preview_kart.head.global_position
+	if center == Vector3.INF:
+		return points
+	for offset in [
+		Vector3(0.0, 0.46, 0.0), Vector3(-0.37, 0.08, 0.0), Vector3(0.37, 0.08, 0.0),
+		Vector3(0.0, -0.30, 0.0), Vector3(0.0, -0.05, -0.32),
+	]:
+		points.append(center + offset)
+	return points
 
 
 func _visible_stage_region() -> Rect2:
