@@ -33,17 +33,21 @@ static func make_curve() -> Curve3D:
 	curve.bake_interval = 0.4
 	# Die zwei Viertelkreise nach der Geraden haben je 56 m Radius.
 	var quarter := 56.0 * 0.55228475
-	curve.add_point(Vector3(0, 8, 75), Vector3.BACK * 24, Vector3.FORWARD * 46)
-	curve.add_point(Vector3(0, 8, -73), Vector3.BACK * 46, Vector3.FORWARD * quarter)
+	# Jeder Kontrollpunkt hat gleich lange, genau gegenläufige Griffe (in == -out),
+	# wie es kart_argon_coordinate_audit für alle Strecken verlangt. Auf den Geraden
+	# ändert die Grifflänge die Form nicht; in den Bögen ab der Kuppe weicht die Linie
+	# höchstens 0,5 m von der Fassung vom 06.12. ab (Länge −0,17 m).
+	curve.add_point(Vector3(0, 8, 75), Vector3.BACK * 46, Vector3.FORWARD * 46)
+	curve.add_point(Vector3(0, 8, -73), Vector3.BACK * quarter, Vector3.FORWARD * quarter)
 	curve.add_point(Vector3(56, 8, -129), Vector3.LEFT * quarter, Vector3.RIGHT * quarter)
-	curve.add_point(Vector3(112, 8, -73), Vector3.FORWARD * quarter, Vector3.BACK * 29)
+	curve.add_point(Vector3(112, 8, -73), Vector3.FORWARD * quarter, Vector3.BACK * quarter)
 	curve.add_point(Vector3(112, 10, 10), Vector3(0, -0.5, -28), Vector3(0, 0.5, 28))
 	# Gemeinsame Kuppe hinter der Brücke, mit waagerechter Tangente am Scheitel.
 	curve.add_point(Vector3(136, 16, 103), Vector3(-12, 0, -28), Vector3(12, 0, 28))
-	curve.add_point(Vector3(156, 14, 165), Vector3(0, 1.4, -22), Vector3(0, -1.6, 25))
-	curve.add_point(Vector3(102, 9, 222), Vector3(30, 0, 0), Vector3(-23, 0, 0))
-	curve.add_point(Vector3(40, 8, 208), Vector3(18, 0, 10), Vector3(-20, 0, -11))
-	curve.add_point(Vector3(0, 8, 152), Vector3.BACK * 23, Vector3.FORWARD * 24)
+	curve.add_point(Vector3(156, 14, 165), Vector3(0, 1.6, -25), Vector3(0, -1.6, 25))
+	curve.add_point(Vector3(102, 9, 222), Vector3(29, 0, 0), Vector3(-29, 0, 0))
+	curve.add_point(Vector3(40, 8, 208), Vector3(18, 0, 10), Vector3(-18, 0, -10))
+	curve.add_point(Vector3(0, 8, 152), Vector3.BACK * 23, Vector3.FORWARD * 23)
 	curve.add_point(curve.get_point_position(0), curve.get_point_in(0), curve.get_point_out(0))
 	return curve
 
