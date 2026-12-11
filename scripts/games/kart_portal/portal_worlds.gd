@@ -193,13 +193,8 @@ func _shader_sky(shader: Shader, params: Dictionary) -> Sky:
 
 
 func _placement(distance: float, lateral: float = 0.0) -> Transform3D:
-	var d := fposmod(distance, lap_length)
-	var center := _curve.sample_baked(d, true)
-	var tangent := (_curve.sample_baked(fposmod(d + 0.5, lap_length), true) -
-		_curve.sample_baked(fposmod(d - 0.5, lap_length), true)).normalized()
-	var side := Vector3(-tangent.z, 0.0, tangent.x).normalized()
-	var up := side.cross(tangent).normalized()
-	return Transform3D(Basis(side, up, -tangent), center + side * lateral)
+	# One road frame for road, rails and scenery, including the banked section.
+	return ROAD.placement(_curve, distance, lateral)
 
 
 ## Wide ribbon that follows the road at a fixed depth below it.

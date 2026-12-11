@@ -8,6 +8,29 @@ const SAMPLE_M := 2.0
 const HALF_WIDTH := 7.0
 const CURVE_KEYS := 168
 const ROAD_LAYER := 1
+## Weltraum-Steilkurve: the tight left bend right behind the space portal
+## (3000 m). It starts at 3018 m, where the flat crystal floor (2380-3020 m)
+## ends, so the lowered inner edge never dips under that floor, and it ends at
+## 3088 m, before the upright asteroid warning gate (3090 m). Physics takes
+## its window from THRILL_SPECS via the shared THRILLS plan; the road mesh,
+## the rails and everything within BANK_FOLLOW_M of the centre line roll with
+## the same profile. Scenery further out stays upright. This bend is wider
+## than the banked curves of the other courses, so it uses its own gain to
+## reach the 29 degree minimum (about 33 degrees).
+const BANK_ID := "weltraumkurve"
+const BANK_AT_M := 3053.0
+const BANK_LENGTH_M := 70.0
+const BANK_GAIN := 17.0
+const BANK_LIMIT := PI / 5.0
+const BANK_EASE_M := 30.0
+const BANK_STEP_M := 2.0
+const BANK_FOLLOW_M := HALF_WIDTH + 1.0
+const BANK_START_M := BANK_AT_M - BANK_LENGTH_M * 0.5
+const BANK_END_M := BANK_START_M + BANK_LENGTH_M
+const THRILL_SPECS := [
+	{"kind": "bank", "id": BANK_ID, "name": "Weltraum-Steilkurve", "at": BANK_AT_M,
+		"length": BANK_LENGTH_M, "window": 0.0},
+]
 const SIGNATURE_ROAD = preload("res://assets/shaders/signature/kart_signature_road.gdshader")
 ## Outer worlds drive on the original signature road surfaces (UV = lateral m,
 ## along m; UV2 = half width, surface): 8 cloud road, 3 crystal obsidian,
@@ -94,17 +117,71 @@ static func build(curve: Curve3D) -> Node3D:
 		root.add_child(body)
 	return root
 
+## Same eased window as THRILLS._bake_bank, read the way World.bank_weight
+## reads the baked 2 m profile, so road and physics share one weight.
+static func bank_weight(curve: Curve3D, distance: float) -> float:
+	var length := curve.get_baked_length()
+	var metre := fposmod(distance, length) / BANK_STEP_M
+	var slot := floori(metre)
+	var count := ceili(length / BANK_STEP_M)
+	return lerpf(_bank_sample(float(slot) * BANK_STEP_M),
+		_bank_sample(float((slot + 1) % count) * BANK_STEP_M), metre - float(slot))
+
+
+static func _bank_sample(d: float) -> float:
+	if d < BANK_START_M or d > BANK_END_M:
+		return 0.0
+	var w := minf(1.0, minf(d - BANK_START_M, BANK_END_M - d) / BANK_EASE_M)
+	return w * w * (3.0 - 2.0 * w)
+
+
+## Extra roll of the banked section, measured like World.frame: the bend of
+## the 0.5 m forward direction over the next 5 m.
+static func bank_roll(curve: Curve3D, distance: float) -> float:
+	var weight := bank_weight(curve, distance)
+	if weight <= 0.0:
+		return 0.0
+	var ahead := _ahead(curve, distance)
+	var right := ahead.cross(Vector3.UP).normalized()
+	var bend := right.dot(_ahead(curve, distance + 5.0) - ahead)
+	return weight * clampf(bend * BANK_GAIN, -BANK_LIMIT, BANK_LIMIT)
+
+
+static func _ahead(curve: Curve3D, distance: float) -> Vector3:
+	var length := curve.get_baked_length()
+	return (curve.sample_baked(fposmod(distance + 0.5, length), true) -
+		curve.sample_baked(fposmod(distance, length), true)).normalized()
+
+
+## Road frame shared by the road mesh and the portal scenery. Outside the
+## banked section, and beyond BANK_FOLLOW_M from the centre, it is the
+## original upright frame unchanged.
+static func placement(curve: Curve3D, distance: float, lateral: float = 0.0) -> Transform3D:
+	var length := curve.get_baked_length()
+	var d := fposmod(distance, length)
+	var center := curve.sample_baked(d, true)
+	var tangent := (curve.sample_baked(fposmod(d + 0.5, length), true) -
+		curve.sample_baked(fposmod(d - 0.5, length), true)).normalized()
+	var side := Vector3(-tangent.z, 0.0, tangent.x).normalized()
+	var up := side.cross(tangent).normalized()
+	var basis := Basis(side, up, -tangent)
+	if absf(lateral) <= BANK_FOLLOW_M:
+		var roll := bank_roll(curve, d)
+		if roll != 0.0:
+			basis = basis.rotated(tangent, roll)
+	return Transform3D(basis, center + basis.x * lateral)
+
+
 static func _chunk(curve: Curve3D, length: float, from: float, to: float, surface_id: int = -1) -> ArrayMesh:
 	var rows := ceili((to - from) / SAMPLE_M)
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for row in range(rows + 1):
 		var d := lerpf(from, to, float(row) / float(rows))
-		var p := curve.sample_baked(fposmod(d, length), true)
-		var tangent := (curve.sample_baked(fposmod(d + 0.5, length), true) -
-			curve.sample_baked(fposmod(d - 0.5, length), true)).normalized()
-		var side := Vector3(-tangent.z, 0.0, tangent.x).normalized()
-		var upward := side.cross(tangent).normalized()
+		var frame := placement(curve, d)
+		var p := frame.origin
+		var side := frame.basis.x
+		var upward := frame.basis.y
 		for lane in [-1.0, 1.0]:
 			surface.set_normal(upward)
 			if surface_id >= 0:

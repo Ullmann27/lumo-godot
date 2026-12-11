@@ -162,6 +162,8 @@ func build(
 	if track_id == PORTAL_QA_ID:
 		# Portal jump stations are ordinary kickers: same flight physics and rival arcs.
 		action = {"pads": [], "gates": [], "kickers": PORTAL_CITY.EVENTS.kickers(), "dives": [], "edges": []}
+		# The Weltraum-Steilkurve: same THRILLS plan and bank profile as other courses.
+		THRILLS.plan(self)
 		var road_root := PORTAL_ROAD.build(curve)
 		add_child(road_root)
 		road = road_root.get_node("PortalRoad00").get_child(0) as MeshInstance3D
@@ -434,8 +436,10 @@ func frame(distance: float) -> Basis:
 	var up: Vector3 = right.cross(ahead).normalized()
 	var bend: float = right.dot(forward(distance + 5.0) - ahead)
 	var weight := bank_weight(distance)
+	# Portal-Expedition banks a wider bend, so its road carries its own gain.
+	var gain: float = PORTAL_ROAD.BANK_GAIN if track_id == PORTAL_QA_ID else THRILLS.BANK_GAIN
 	var roll := lerpf(clampf(-bend * 0.68, -0.14, 0.14),
-		clampf(bend * THRILLS.BANK_GAIN, -THRILLS.BANK_LIMIT, THRILLS.BANK_LIMIT), weight)
+		clampf(bend * gain, -THRILLS.BANK_LIMIT, THRILLS.BANK_LIMIT), weight)
 	if REFERENCES.has(track_id):
 		roll += REFERENCES.bank_angle(track_id, distance, bend)
 	return Basis(right, up, -ahead).rotated(ahead, roll)

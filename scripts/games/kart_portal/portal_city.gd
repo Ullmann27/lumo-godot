@@ -203,14 +203,8 @@ static func _visual_bounds(node: Node, transform: Transform3D) -> AABB:
 
 
 static func _placement(curve: Curve3D, distance: float, lateral: float = 0.0) -> Transform3D:
-	var length := curve.get_baked_length()
-	var d := fposmod(distance, length)
-	var center := curve.sample_baked(d, true)
-	var tangent := (curve.sample_baked(fposmod(d + 0.5, length), true) -
-		curve.sample_baked(fposmod(d - 0.5, length), true)).normalized()
-	var side := Vector3(-tangent.z, 0.0, tangent.x).normalized()
-	var up := side.cross(tangent).normalized()
-	return Transform3D(Basis(side, up, -tangent), center + side * lateral)
+	# One road frame for road, rails and scenery, including the banked section.
+	return ROAD.placement(curve, distance, lateral)
 
 
 static func _attach_model(stage: Node3D, curve: Curve3D, label: String, path: String,

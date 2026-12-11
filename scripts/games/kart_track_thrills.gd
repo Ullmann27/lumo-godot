@@ -34,6 +34,7 @@ const WOLKEN = preload("res://scripts/games/wolkensturm/wolken_course.gd")
 const FLUT = preload("res://scripts/games/kristallflut/flut_course.gd")
 const STERN = preload("res://scripts/games/sternwarte/stern_course.gd")
 const DINO = preload("res://scripts/games/dino/kart_dino_course.gd")
+const PORTAL_ROAD = preload("res://scripts/games/kart_portal/portal_road.gd")
 const META: String = "thrill_plan"
 const OFF_META: String = "thrills_off"
 const ROAD_HALF: float = 5.4
@@ -79,6 +80,8 @@ const THEMES: Dictionary = {
 ## Je Strecke: Wunschlage (m, negativ = vor dem Ziel) – die Planung rückt jede Stelle auf den
 ## nächsten freien, ausreichend geraden Abschnitt. Fehlt eine Strecke, bleibt sie unverändert.
 const SPECS: Dictionary = {
+	# Portal-Expedition: one fixed banked section right behind the space portal (portal_road.gd).
+	"portal_expedition_qa": PORTAL_ROAD.THRILL_SPECS,
 	"sonnenhafen":
 	[
 		{"kind": "bank", "id": "werftkurve", "name": "Werftkurve", "at": 900.0, "length": 86.0, "window": 650.0},

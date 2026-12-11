@@ -41,11 +41,13 @@ static func _unversioned_definition(id: String) -> Dictionary:
 	if id == PORTAL_ID:
 		# Fährt auf der Holo-City-Grundlinie mit eigener Portal-Straße; eigene
 		# Kursrevision, damit Bestzeiten nicht mit Holo City vermischt werden.
+		# portal2 (11.12.): Weltraum-Steilkurve am Portal; Zeiten und Geister der
+		# flachen Fassung bleiben gespeichert, werden aber nicht mehr verglichen.
 		var portal: Dictionary = _unversioned_definition("holo_city")
 		portal["id"] = PORTAL_ID
 		portal["name"] = "Portal-Expedition"
 		portal["road_width_m"] = PORTAL_ROAD.HALF_WIDTH * 2.0
-		portal["course_revision"] = "20261208-portal1"
+		portal["course_revision"] = "20261211-portal2"
 		return portal
 	if id == DINO.ID:
 		return DINO.definition()
