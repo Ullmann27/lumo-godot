@@ -88,6 +88,7 @@ jobs:
             --case 'kart_touch_regression.gd:[KartTouchTests] PASS' \
             --case 'mobile_safe_area_regression.gd:MOBILE_SAFE_AREA_PASS' \
             --case 'kart_record_revision_regression.gd:[KartRecordRevisions] PASS' \
+            --case 'kart_portal_bank_regression.gd:[PortalBank] PASS' \
             --case 'kart_harbor_route_regression.gd:[KartHarborRoutes]'
       - name: Verify camera-driven LOD and all harbor and rival jump approaches
         env:

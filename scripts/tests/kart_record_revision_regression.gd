@@ -49,6 +49,14 @@ func _initialize() -> void:
 			_check(not REVISIONS.can_resume(original, definition), id + ": pre-repair active race is not resumed")
 			_check(REVISIONS.can_resume(original, definition, true), id + ": completed pre-repair reward stays available")
 			_check_records(id, original)
+		elif id == TRACKS.PORTAL_ID:
+			# The Portal-Expedition has had its own course key since 08.12.; the
+			# banked space curve of 11.12. changes the road again.
+			var before_bank := REVISIONS.combined("20261208-portal1")
+			_check(definition.course_revision == "20261211-portal2", id + ": banked space curve has its own record key")
+			_check(not REVISIONS.can_resume(before_bank, definition), id + ": a race on the flat portal road is not resumed")
+			_check(REVISIONS.can_resume(before_bank, definition, true), id + ": completed pre-bank reward stays available")
+			_check_records(id, before_bank, PASSAGES.ghost_suffix(id) + "_" + before_bank.validate_filename())
 		else:
 			_check(definition.course_revision == "20261129-r2", id + ": actual changed World plan is versioned")
 	var previous_reference_revision: String = REVISIONS.combined("20261129-r2")
@@ -94,7 +102,7 @@ func _initialize() -> void:
 	quit(0 if failures.is_empty() else 1)
 
 
-func _check_records(id: String, previous_reference_revision: String = "20261129-r1") -> void:
+func _check_records(id: String, previous_reference_revision: String = "20261129-r1", previous_suffix: String = "") -> void:
 	# This unique injected file uses the real save method without touching the
 	# application's records or another test's user data.
 	var path: String = "user://revision-fixture-%d-%d-%s.cfg" % [OS.get_process_id(), Time.get_ticks_usec(), id]
@@ -102,6 +110,9 @@ func _check_records(id: String, previous_reference_revision: String = "20261129-
 	var old_suffix: String = PASSAGES.ghost_suffix(id) + ("_s2" if THRILLS.has(id) else "")
 	if TRACKS.REFERENCES.has(id):
 		old_suffix += "_" + previous_reference_revision
+	if not previous_suffix.is_empty():
+		# The exact key the previous course revision wrote.
+		old_suffix = previous_suffix
 	var old_key: String = "%s%s_comet_flott_v3" % [id, old_suffix]
 	var old_frames: Array = [[0.0, Vector3.ZERO, Vector3.ZERO, 0.0, 20.0], [10.0, Vector3(20, 0, 0), Vector3.ZERO, 0.0, 20.0]]
 	var saved: ConfigFile = ConfigFile.new()
