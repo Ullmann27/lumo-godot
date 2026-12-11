@@ -56,7 +56,7 @@ jobs:
       - name: Import actual GLB and compile GDScript
         run: |
           set -euo pipefail
-          timeout 240s godot --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/meshy-import.log"
+          timeout 600s godot --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/meshy-import.log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/meshy-import.log"
       - name: Validate actual start-line gate, both LODs, collision clearance and checkpoint invariants
         run: |

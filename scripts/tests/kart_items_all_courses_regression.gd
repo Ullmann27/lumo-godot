@@ -16,10 +16,11 @@ extends SceneTree
 ## `--tracks=a,b` limits the run, `--report=<file>` writes the table as JSON.
 const TRACKS = preload("res://scripts/games/kart_tracks.gd")
 const STYLES = preload("res://scripts/games/kart_fx/kart_fx_surface_styles.gd")
+const TEARDOWN = preload("res://scripts/tests/helpers/kart_scene_teardown.gd")
 const STEP := 1.0 / 60.0
 ## Courses on loose or special ground must not drive with plain asphalt effects.
 const EXPECTED_SURFACE := {
-	"zauberwald": "forest", "jungle_emerald_3600": "forest", "desert_drift": "sand",
+	"zauberwald": "forest", "jungle_emerald_3600": "forest", "dino_schlucht": "forest", "desert_drift": "sand",
 	"winter_sprint": "snow", "volcano_night": "lava", "galaxy_ringway": "starglass",
 }
 
@@ -58,6 +59,28 @@ func _place(distance: float, lane: float) -> void:
 	game.physical_velocity = Vector3.ZERO
 	game.vertical_speed = 0.0
 	game.airborne = false
+	_sync_rule_gates(distance)
+
+
+## Fixture teleport on courses with a gate regulator (Portal-Expedition since
+## 08.12.): the regulator must see the kart arrive at the placed spot as after a
+## legal drive. Otherwise its anti-teleport rule rightly sends the kart back to
+## the start, and the reset protection of kart_rocket_fairness.gd then hides
+## every later rocket, shield and rival check on that course. The gate rules
+## themselves are covered by kart_rules_race_regression.gd.
+func _sync_rule_gates(distance: float) -> void:
+	var regulator = game.get("rules_regulator")
+	if regulator == null or not regulator.racers.has(0):
+		return
+	var record: Dictionary = regulator.racers[0]
+	var next_gate := 0
+	while next_gate < regulator.total_gates() and regulator.gate_distance(next_gate) <= distance:
+		next_gate += 1
+	record.distance = distance
+	record.next = next_gate
+	record.gates_passed = next_gate
+	record.missed = -1
+	record.missed_reason = ""
 
 
 func _place_racers() -> void:
@@ -386,8 +409,7 @@ func _run() -> void:
 		await _course_run(track)
 	await process_frame
 	game.abandoned = true
-	game.queue_free()
-	await process_frame
+	_check(await TEARDOWN.release_scene(self, game, "[KartItemsAllCourses]"), "Rennszene und Audio freigegeben")
 	if not report.is_empty():
 		var file := FileAccess.open(report, FileAccess.WRITE)
 		if file != null:
@@ -401,5 +423,4 @@ func _run() -> void:
 		for text in failures:
 			print("[KartItemsAllCourses]   - ", text)
 		print("[KartItemsAllCourses] FAILED: %d of %d checks" % [failures.size(), checks])
-	await create_timer(0.12).timeout
 	quit(0 if failures.is_empty() else 1)

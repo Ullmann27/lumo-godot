@@ -53,7 +53,10 @@ jobs:
             --required '[SonnenhafenLong] PASS:' -- \
             godot --headless --audio-driver Dummy --path . \
             --script res://scripts/tests/kart_sonnenhafen_long_course_regression.gd
-          python3 tools/run_godot_probe.py --timeout 480 \
+          # Alle Kurse ohne --tracks: 21 Kurse brauchten am 03.12. 444 s; seitdem
+          # kamen dino_schlucht und die Portal-Expedition (Grand Prix, 3 Runden,
+          # etwa 12 km) dazu. Nur die Laufzeitgrenze wächst, jede Prüfung bleibt.
+          python3 tools/run_godot_probe.py --timeout 720 \
             --log "$RUNNER_TEMP/two-lap-drive.log" \
             --required '[KartCourseDriving] PASS:' -- \
             godot --headless --audio-driver Dummy --path . \
@@ -89,8 +92,8 @@ jobs:
           # Godot 4.6.3 crashed here four times on 17.11. (segfault / heap corruption right
           # after the first reimport line) while importing this unchanged older tree.
           # One retry of the idempotent import; a second crash still fails the job.
-          (cd "$baseline" && timeout 240s godot --headless --path . --editor --import --quit) \
-            || (cd "$baseline" && timeout 240s godot --headless --path . --editor --import --quit)
+          (cd "$baseline" && timeout 600s godot --headless --path . --editor --import --quit) \
+            || (cd "$baseline" && timeout 600s godot --headless --path . --editor --import --quit)
           mkdir -p "$GITHUB_WORKSPACE/exports/sonnenhafen-b3/before"
           (cd "$baseline" && LUMO_CAPTURE_DIR="$GITHUB_WORKSPACE/exports/sonnenhafen-b3/before" \
             timeout 240s xvfb-run -a -s '-screen 0 1280x720x24' \

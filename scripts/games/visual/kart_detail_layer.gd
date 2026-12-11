@@ -17,6 +17,8 @@ extends RefCounted
 
 const KIT = preload("res://scripts/games/visual/kart_detail_kit.gd")
 const THEMES = preload("res://scripts/games/visual/kart_detail_themes.gd")
+const REFERENCE_SUPPORT = preload("res://scripts/games/kart_reference_environment.gd")
+const DINO_SUPPORT = preload("res://scripts/games/dino/kart_dino_world.gd")
 ## Pfützen melden ihre Lage an die Fahreffekte (Wasserspritzer unter den Reifen).
 const FX_GROUND = preload("res://scripts/games/kart_fx/kart_fx_ground.gd")
 const ROOT_NAME: String = "KartDetailLayer"
@@ -39,10 +41,29 @@ var batches: Dictionary = {}  # "chunk:material" -> KIT.Batch
 var stats: Dictionary = {"wear": 0, "props": 0, "life": 0, "light": 0, "stage": 0, "facade": 0}
 var placed: Array[Dictionary] = []  # für den Test: stehende Teile mit Abstand zur Fahrbahn
 var _occupied: Array[Vector3] = []
+var _mine_balconies: Dictionary = {-1.0: [], 1.0: []}
 var _model_bounds: Dictionary = {}
 ## Fremde Kulisse (Bäume/Leuchten des Kulissen-Moduls) in 8-m-Zellen: Vector4(x, y, z, Radius).
 var _obstacles: Dictionary = {}
 const OBSTACLE_CELL: float = 8.0
+# Never move the full crowd search or all the ArrayMesh uploads into one frame.
+const LIFE_ATTEMPTS_PER_SLICE: int = 8
+const SEARCH_SLICE_USEC: int = 3500
+const COMMIT_SLICE_USEC: int = 4000
+var _slice_peaks: Dictionary = {}
+var _roadside_d: float = 70.0
+var _roadside_index: int = 0
+var _reflector_d: float = 20.0
+var _railside_d: float = 50.0
+var _last_flag: float = -999.0
+var _lantern_d: float = 30.0
+var _lantern_side: float = 1.0
+var _life_pass: int = 0
+var _life_distance: float = 120.0
+var _life_found: int = 0
+var _commit_keys: Array = []
+var _commit_index: int = 0
+var _commit_triangles: Dictionary = {}
 
 
 ## Merkt den Aufbau für das Ende des Frames vor (nach allen Zweigen von build()).
@@ -57,28 +78,66 @@ static func schedule(target: Node3D) -> void:
 
 class Scheduler:
 	extends Node
+	var builder: RefCounted
+	var steps: Array[Callable] = []
+	var step_index: int = 0
+	var max_usec: int = 0
+	var total_usec: int = 0
+	var frames: int = 0
 
 	func run() -> void:
 		var target := get_parent() as Node3D
-		queue_free()
-		if target == null or target.is_queued_for_deletion():
-			return
-		target.remove_child(self)
 		var layer: GDScript = load("res://scripts/games/visual/kart_detail_layer.gd")
-		layer.apply(target, str(target.get("track_id")), layer.profile_for(target))
+		if not layer._can_build(target):
+			queue_free()
+			return
+		builder = layer.new()
+		builder._begin(target, str(target.get("track_id")), layer.profile_for(target))
+		steps = builder._stages()
+
+	func _process(_delta: float) -> void:
+		if builder == null:
+			return
+		var target := get_parent() as Node3D
+		var layer_root: Node3D = builder.root
+		if not is_instance_valid(layer_root) or target == null or target.is_queued_for_deletion() \
+			or layer_root.is_queued_for_deletion() or layer_root.get_parent() != target:
+			queue_free()
+			return
+		# Node ownership cancels the job on immediate race-to-garage teardown.
+		# Do not leave nested await states connected to the surviving SceneTree.
+		var stage: Callable = steps[step_index]
+		var started := Time.get_ticks_usec()
+		var done := bool(stage.call())
+		var used := Time.get_ticks_usec() - started
+		var label := stage.get_method()
+		if label == &"_once":
+			label = (stage.get_bound_arguments()[0] as Callable).get_method()
+		builder._slice_peaks[label] = maxf(float(builder._slice_peaks.get(label, 0.0)), used / 1000.0)
+		total_usec += used
+		max_usec = maxi(max_usec, used)
+		frames += 1
+		if done:
+			step_index += 1
+		if step_index == steps.size():
+			builder._report(total_usec / 1000.0, max_usec / 1000.0, frames)
+			set_process(false)
+			queue_free()
 
 
 ## Einstieg: baut (oder ersetzt) die Detail-Schicht einer fertig gebauten Strecke.
 static func apply(target: Node3D, wanted_track: String, wanted_profile: String) -> void:
-	if not is_instance_valid(target) or target.get("curve") == null:
-		return
-	if target.get("_only_geometry"):
-		return
-	# Für Vorher/Nachher-Aufnahmen und Messungen abschaltbar.
-	if OS.get_environment("LUMO_KART_DETAILS") == "off":
+	if not _can_build(target):
 		return
 	var builder = new()
 	builder._run(target, wanted_track, wanted_profile)
+
+
+static func _can_build(target: Node3D) -> bool:
+	# The environment knob is only for comparative captures, not a game setting.
+	return is_instance_valid(target) and not target.is_queued_for_deletion() \
+		and target.get("curve") != null and not target.get("_only_geometry") \
+		and OS.get_environment("LUMO_KART_DETAILS") != "off"
 
 
 ## Profil der laufenden Strecke: Leicht-Modus schlägt die App-Stufe.
@@ -90,7 +149,7 @@ static func profile_for(target: Node3D) -> String:
 	return LumoQuality.tier()
 
 
-func _run(target: Node3D, wanted_track: String, wanted_profile: String) -> void:
+func _begin(target: Node3D, wanted_track: String, wanted_profile: String) -> void:
 	world = target
 	# Die Welt kann zwischen Aufruf und Ausführung neu gebaut worden sein.
 	track_id = str(world.track_id) if str(world.track_id) != "" else wanted_track
@@ -105,28 +164,45 @@ func _run(target: Node3D, wanted_track: String, wanted_profile: String) -> void:
 	root = Node3D.new()
 	root.name = ROOT_NAME
 	world.add_child(root)
-	var started: int = Time.get_ticks_usec()
-	_collect_scenery()
-	_stage()
+
+
+func _once(stage: Callable) -> bool:
+	stage.call()
+	return true
+
+
+func _stages() -> Array[Callable]:
+	var steps: Array[Callable] = [_once.bind(_collect_scenery), _once.bind(_stage)]
 	if profile == "low":
-		_low_wear()
+		steps.append(_once.bind(_low_wear))
 	else:
-		_road_wear()
-		_edge_drifts()
-		_facades()
-		_roadside()
-		_railside()
-		_life()
-		_lights()
-	_commit()
+		steps.append_array([_once.bind(_road_wear), _once.bind(_edge_drifts), _once.bind(_facades),
+			_roadside_slice, _reflector_slice, _railside_slice, _life_slice, _lantern_slice, _once.bind(_light_strings)])
+	steps.append(_commit_slice)
+	return steps
+
+
+func _run(target: Node3D, wanted_track: String, wanted_profile: String) -> void:
+	_begin(target, wanted_track, wanted_profile)
+	var started := Time.get_ticks_usec()
+	for stage in _stages():
+		while not bool(stage.call()):
+			pass
+	var total_ms := float(Time.get_ticks_usec() - started) / 1000.0
+	_report(total_ms, total_ms, 1)
+
+
+func _report(total_ms: float, max_stage_ms: float, stage_frames: int) -> void:
 	var info: Dictionary = {
 		"track": track_id, "profile": profile, "stats": stats.duplicate(),
-		"placed": placed, "build_ms": float(Time.get_ticks_usec() - started) / 1000.0,
+		"placed": placed, "build_ms": total_ms,
+		"max_stage_ms": max_stage_ms, "stage_frames": stage_frames, "stage_peaks_ms": _slice_peaks,
 		"meshes": root.get_child_count(),
 	}
 	world.set_meta(META, info)
 	root.set_meta(META, info)
-	print("[KartDetail] %s %s %s %.0f ms" % [track_id, profile, JSON.stringify(stats), info.build_ms])
+	print("[KartDetail] %s %s %s %.0f ms (max stage %.1f ms across %d frames)" % [
+		track_id, profile, JSON.stringify(stats), total_ms, max_stage_ms, stage_frames])
 
 
 # ---------------------------------------------------------------- Grundlagen
@@ -218,6 +294,14 @@ func _blocked(d: float, padding: float = 10.0) -> bool:
 	return false
 
 
+## Keep the authored underground chamber, precision jump, ×5, loop,
+## runout, tunnels and waterfall mouth entirely free of extra detail.
+func _mine_protected(d: float, padding: float) -> bool:
+	var course: Dictionary = world.get_meta(REFERENCE_SUPPORT.COURSES.META)
+	return d >= float(course.tunnels.front().start) - padding \
+		and d <= float(course.tunnels.back().end) + 24.0 + padding
+
+
 ## Bodenhöhe neben der Fahrbahn oder NAN, wenn dort nichts Tragendes ist.
 func _ground(at: Vector3, road_y: float) -> float:
 	match str(theme.get("ground", "terrain")):
@@ -244,11 +328,27 @@ func _facing_road(d: float, side: float) -> Basis:
 	return Basis(x, Vector3.UP, z)
 
 
+func _authored_ground(d: float, side: float, at: Vector3, road_y: float) -> float:
+	if track_id == "apex_lagune":
+		return REFERENCE_SUPPORT.detail_coast_height(world, d, side, at, road_y)
+	return DINO_SUPPORT.detail_surface_height(at)
+
+
 ## Stellplatz am Rand: prüft Fahrbahnabstand (auch zu anderen Streckenteilen),
 ## Untergrund und Überlappung. Liefert {} wenn ungeeignet.
 func _site(d: float, side: float, lateral: float, footprint: float, check_block: bool = true) -> Dictionary:
 	d = fposmod(d, _length())
 	if check_block and _blocked(d):
+		return {}
+	if track_id == "apex_lagune":
+		var course: Dictionary = world.get_meta(REFERENCE_SUPPORT.COURSES.META)
+		for tunnel: Dictionary in course.tunnels:
+			if d >= float(tunnel.start) - footprint and d <= float(tunnel.end) + footprint:
+				return {}
+	elif track_id == "dino_schlucht" and side > 0.0:
+		if d >= DINO_SUPPORT.COURSE.ENTRY - footprint and d <= DINO_SUPPORT.COURSE.JOIN + footprint:
+			return {}
+	if track_id == "tiefenrausch" and _mine_protected(d, footprint + 10.0):
 		return {}
 	var half: float = _half_width(d)
 	var lat: float = maxf(lateral, half + CLEARANCE_M + footprint)
@@ -256,7 +356,38 @@ func _site(d: float, side: float, lateral: float, footprint: float, check_block:
 	var road_y: float = world.position_at(d).y
 	if world._near_road(at, half + CLEARANCE_M + footprint - 0.05):
 		return {}
-	var h: float = _ground(at, road_y)
+	var h: float
+	if track_id == "tiefenrausch":
+		# Keep the waterfall/cliff side open as the course comes out of the mine.
+		var course: Dictionary = world.get_meta(REFERENCE_SUPPORT.COURSES.META)
+		if side < 0.0 and d >= float(course.segment_ends[9]) and d <= float(course.segment_ends[10]):
+			return {}
+		var anchor := world.position_at(d, side * (half + 0.9)) as Vector3
+		var half_depth: float = footprint + 0.8
+		var a := world.position_at(d - half_depth, side * (half + 0.9)) as Vector3
+		var b := world.position_at(d + half_depth, side * (half + 0.9)) as Vector3
+		if maxf(absf(a.y - anchor.y), absf(b.y - anchor.y)) > 0.30 or absf(_corner_strength(d)) > 0.36:
+			return {}
+		for other: Vector2 in _mine_balconies[side]:
+			var delta: float = absf(other.x - d)
+			if minf(delta, _length() - delta) < other.y + half_depth:
+				return {}
+		road_y = anchor.y
+	if track_id in ["apex_lagune", "dino_schlucht"]:
+		h = _authored_ground(d, side, at, road_y)
+		if is_nan(h) or h < road_y - 2.6 or h > road_y + 1.2:
+			return {}
+		# Broad stands and groups require ground under the footprint, not only
+		# one point of contact on a steep edge or the bank of a ravine.
+		if footprint >= 1.3:
+			var facing := _facing_road(d, side)
+			var extent := footprint * 0.65
+			for offset in [facing.x + facing.z, facing.x - facing.z, -facing.x + facing.z, -facing.x - facing.z]:
+				var edge_height := _authored_ground(d, side, at + offset * extent, road_y)
+				if is_nan(edge_height) or absf(edge_height - h) > 1.0:
+					return {}
+	else:
+		h = _ground(at, road_y)
 	if is_nan(h):
 		return {}
 	at.y = h
@@ -269,6 +400,8 @@ func _site(d: float, side: float, lateral: float, footprint: float, check_block:
 	_occupied.append(at)
 	var site := {"at": at, "d": d, "side": side, "lateral": lat, "basis": _facing_road(d, side), "road_y": road_y}
 	if str(theme.get("ground", "terrain")) == "road" and road_y - float(theme.get("plane_y", -2.0)) > 0.8:
+		if track_id == "tiefenrausch":
+			_mine_balconies[side].append(Vector2(d, footprint + 0.8))
 		_pad(site, footprint)
 	return site
 
@@ -301,6 +434,9 @@ func _pad(site: Dictionary, footprint: float) -> void:
 		_beam_box(post, post + Vector3.UP * 1.0, 0.05, Color("9aa3ab"), d, "props")
 	# Schräge Stütze zum Fahrbahnfundament.
 	var foot: Vector3 = world.position_at(d, side * (half + 0.6)) - Vector3.UP * 1.6
+	if track_id == "tiefenrausch":
+		# ReferenceRoad draws DeckFoundation at +0.30 m and -0.10 to -0.65 m.
+		foot = world.position_at(d, side * (half + 0.30)) - world.frame(d).y * 0.5
 	_beam_box(edge - Vector3.UP * 0.25, foot, 0.16, colour.darkened(0.25), d, "props")
 
 
@@ -364,6 +500,8 @@ func _place(kind: String, site: Dictionary, category: String, offset: Vector3 = 
 ## Flaches Decal auf der Fahrbahn: Mittelpunkt (d, lateral), Größe along x across.
 func _road_decal(tile: String, d: float, lateral: float, along: float, across: float, color: Color, spin: float = 0.0, wet: bool = false) -> void:
 	d = fposmod(d, _length())
+	if track_id == "tiefenrausch" and _mine_protected(d, along * 0.5 + 1.0):
+		return
 	if world.PASSAGES.keeps_clear(world, d, along * 0.5 + 1.0):
 		return  # LUMO passage: no wear decals floating over the gap or on the narrow deck.
 	var basis: Basis = world.frame(d)
@@ -704,18 +842,21 @@ func _pennant_line(a: Vector3, b: Vector3, d: float, colors: Array, count: int, 
 
 # ---------------------------------------------------------------- Streckenrand
 
-func _roadside() -> void:
+func _roadside_slice() -> bool:
 	var density: float = float(DENSITY[profile])
 	var clusters: Array = theme.get("clusters", [])
 	if clusters.is_empty():
-		return
+		return true
 	var step: float = lerpf(60.0, 24.0, density) * float(theme.get("cluster_spacing", 1.0))
-	var d: float = 70.0
-	var index: int = 0
 	var brands: Array = theme.get("brands", ["sternenbrause"])
-	while d < _length() - 40.0:
-		d += step * rng.randf_range(0.75, 1.25)
-		index += 1
+	var deadline := Time.get_ticks_usec() + SEARCH_SLICE_USEC
+	while _roadside_d < _length() - 40.0:
+		if Time.get_ticks_usec() >= deadline:
+			return false
+		_roadside_d += step * rng.randf_range(0.75, 1.25)
+		var d := _roadside_d
+		_roadside_index += 1
+		var index := _roadside_index
 		var side: float = -1.0 if (index + int(rng.randf() < 0.3)) % 2 == 0 else 1.0
 		if index % 5 == 0:
 			_banner_board(d, side, int(KIT.BRAND_CELLS.get(brands[(index / 5) % brands.size()], 13)), 5.6, "props")
@@ -725,16 +866,23 @@ func _roadside() -> void:
 		_cluster(d, side, cluster)
 		if int(stats.props) == previous_props and bool(theme.get("search_both_shoulders", false)):
 			_cluster(d, -side, cluster)
-	# Reflektorpfosten an den Begrenzungen.
-	if bool(theme.get("reflectors", true)):
-		var spacing: float = 26.0 if profile == "high" else 40.0
-		var r: float = 20.0
-		while r < _length() - 10.0:
-			r += spacing
-			for side in [-1.0, 1.0]:
-				var site: Dictionary = _site(r + side * 3.0, side, _half_width(r) + 1.25, 0.1)
-				if not site.is_empty():
-					_place("reflector_post", site, "light")
+	return true
+
+
+func _reflector_slice() -> bool:
+	if not bool(theme.get("reflectors", true)) or (theme.get("clusters", []) as Array).is_empty():
+		return true
+	var spacing: float = 26.0 if profile == "high" else 40.0
+	var deadline := Time.get_ticks_usec() + SEARCH_SLICE_USEC
+	while _reflector_d < _length() - 10.0:
+		if Time.get_ticks_usec() >= deadline:
+			return false
+		_reflector_d += spacing
+		for side: float in [-1.0, 1.0]:
+			var site: Dictionary = _site(_reflector_d + side * 3.0, side, _half_width(_reflector_d) + 1.25, 0.1)
+			if not site.is_empty():
+				_place("reflector_post", site, "light")
+	return true
 
 
 func _cluster(d: float, side: float, cluster: Array) -> void:
@@ -769,15 +917,17 @@ func _container_wear(site: Dictionary) -> void:
 
 ## Direkt hinter der Leitplanke, wo die Rennkamera wirklich hinschaut:
 ## Reifenstapel an Kurvenaußenseiten, Fahnen und Wimpel auf den Geraden.
-func _railside() -> void:
+func _railside_slice() -> bool:
 	var density: float = float(DENSITY[profile])
 	var kinds: Array = theme.get("railside", ["tire_stack", "flag_pole"])
-	var d: float = 50.0
 	var flag_gap: float = lerpf(90.0, 45.0, density)
 	var step: float = lerpf(16.0, 8.0, density) * float(theme.get("railside_spacing", 1.0))
-	var last_flag: float = -999.0
-	while d < _length() - 30.0:
-		d += step
+	var deadline := Time.get_ticks_usec() + SEARCH_SLICE_USEC
+	while _railside_d < _length() - 30.0:
+		if Time.get_ticks_usec() >= deadline:
+			return false
+		_railside_d += step
+		var d := _railside_d
 		var turn: float = _corner_strength(d)
 		if absf(turn) > 0.16:
 			var outside: float = -signf(turn)
@@ -790,40 +940,47 @@ func _railside() -> void:
 				_place(kind, site, "props", Vector3(1.0, 0, 0.0), rng.randf_range(-0.5, 0.5))
 				if rng.randf() < 0.5:
 					_place(kind, site, "props", Vector3(0.5, 1.0, 0.0), rng.randf_range(-0.5, 0.5), 0.95)
-		elif d - last_flag > flag_gap:
+		elif d - _last_flag > flag_gap:
 			var side: float = -1.0 if int(d / flag_gap) % 2 == 0 else 1.0
 			var site: Dictionary = _site(d, side, _half_width(d) + 1.6, 0.4)
 			if site.is_empty():
 				continue
-			last_flag = d
+			_last_flag = d
 			_place(kinds[1] if kinds.size() > 1 else "flag_pole", site, "props", Vector3.ZERO, side * 0.4)
+	return true
 
 
 # ---------------------------------------------------------------- Leben
 
-func _life() -> void:
+func _life_slice() -> bool:
 	var fans: Array[String] = ["fan_a", "fan_b", "fan_c", "fan_d"]
-	# Publikumsgruppen an markanten Stellen (Kurven-Scheitel).
 	var groups: int = 6 if profile == "medium" else 12
-	var found: int = 0
-	# Erst Kurvenscheitel, dann – falls die Strecke dort keinen Platz hat –
-	# auch Geraden, damit jede Strecke ihr Publikum bekommt.
-	for pass_index in range(3):
-		var d: float = 120.0 + pass_index * 41.0 - (pass_index / 2) * 70.0
-		while d < _length() - 80.0 and found < groups:
-			d += 23.0
-			d += float(pass_index) * 3.0
-			if pass_index == 0 and absf(_corner_strength(d)) < 0.22:
-				continue
-			var turn: float = _corner_strength(d)
-			var side: float = -signf(turn) if absf(turn) > 0.05 else (1.0 if int(d) % 2 == 0 else -1.0)
-			var placed_group: bool = _fan_group(d, side, found, fans)
-			if not placed_group and pass_index > 0 and bool(theme.get("search_both_shoulders", false)):
-				placed_group = _fan_group(d, -side, found, fans)
-			if placed_group:
-				found += 1
-				d += 60.0 if profile == "high" else 110.0
+	var attempts := 0
+	var deadline := Time.get_ticks_usec() + SEARCH_SLICE_USEC
+	# Keep the same ordered candidates and RNG calls across frame boundaries.
+	while _life_pass < 3 and _life_found < groups:
+		if _life_distance >= _length() - 80.0:
+			_life_pass += 1
+			_life_distance = 120.0 + _life_pass * 41.0 - (_life_pass / 2) * 70.0
+			continue
+		if attempts >= LIFE_ATTEMPTS_PER_SLICE or Time.get_ticks_usec() >= deadline:
+			return false
+		attempts += 1
+		_life_distance += 23.0
+		_life_distance += float(_life_pass) * 3.0
+		var d := _life_distance
+		var turn: float = _corner_strength(d)
+		if _life_pass == 0 and absf(turn) < 0.22:
+			continue
+		var side: float = -signf(turn) if absf(turn) > 0.05 else (1.0 if int(d) % 2 == 0 else -1.0)
+		var placed_group: bool = _fan_group(d, side, _life_found, fans)
+		if not placed_group and _life_pass > 0 and bool(theme.get("search_both_shoulders", false)):
+			placed_group = _fan_group(d, -side, _life_found, fans)
+		if placed_group:
+			_life_found += 1
+			_life_distance += 60.0 if profile == "high" else 110.0
 	_marshals()
+	return true
 
 
 func _fan_group(d: float, outside: float, found: int, fans: Array[String], barrier_category: String = "props") -> bool:
@@ -949,18 +1106,24 @@ func _airship() -> void:
 
 # ---------------------------------------------------------------- Licht
 
-func _lights() -> void:
+func _lantern_slice() -> bool:
 	var lantern: String = str(theme.get("lantern", ""))
+	if lantern.is_empty():
+		return true
 	var spacing: float = 34.0 if profile == "high" else 55.0
-	if lantern != "":
-		var d: float = 30.0
-		var side: float = 1.0
-		while d < _length() - 20.0:
-			d += spacing * rng.randf_range(0.8, 1.2)
-			side = -side
-			var site: Dictionary = _site(d, side, _half_width(d) + 1.9, 0.3)
-			if not site.is_empty():
-				_place(lantern, site, "light")
+	var deadline := Time.get_ticks_usec() + SEARCH_SLICE_USEC
+	while _lantern_d < _length() - 20.0:
+		if Time.get_ticks_usec() >= deadline:
+			return false
+		_lantern_d += spacing * rng.randf_range(0.8, 1.2)
+		_lantern_side = -_lantern_side
+		var site: Dictionary = _site(_lantern_d, _lantern_side, _half_width(_lantern_d) + 1.9, 0.3)
+		if not site.is_empty():
+			_place(lantern, site, "light")
+	return true
+
+
+func _light_strings() -> void:
 	# Lichterketten zwischen Pfosten entlang der Strecke.
 	var strings: int = 3 if profile == "medium" else 7
 	var colors: Array = theme.get("string_colors", [Color("ffd98a"), Color("ff9d5c"), Color("9fe6ff")])
@@ -982,11 +1145,14 @@ func _lights() -> void:
 
 # ---------------------------------------------------------------- Ausgabe
 
-func _commit() -> void:
-	var materials: Dictionary = {}
-	var keys: Array = batches.keys()
-	keys.sort()
-	for key: String in keys:
+func _commit_slice() -> bool:
+	if _commit_index == 0:
+		_commit_keys = batches.keys()
+		_commit_keys.sort()
+	var deadline := Time.get_ticks_usec() + COMMIT_SLICE_USEC
+	while _commit_index < _commit_keys.size():
+		var key: String = _commit_keys[_commit_index]
+		_commit_index += 1
 		var batch: KIT.Batch = batches[key]
 		if batch.is_empty():
 			continue
@@ -1005,8 +1171,12 @@ func _commit() -> void:
 			node.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 		node.set_meta("triangles", batch.triangles)
 		root.add_child(node)
-		materials[kind] = int(materials.get(kind, 0)) + batch.triangles
-	stats["triangles"] = materials
+		_commit_triangles[kind] = int(_commit_triangles.get(kind, 0)) + batch.triangles
+		# Individual meshes remain intact, and at least one is uploaded per slice.
+		if _commit_index < _commit_keys.size() and Time.get_ticks_usec() >= deadline:
+			return false
+	stats["triangles"] = _commit_triangles
 	if theme.has("sky_tint"):
 		var decal: ShaderMaterial = KIT.material("decal")
 		decal.set_shader_parameter("sky_tint", theme.sky_tint)
+	return true

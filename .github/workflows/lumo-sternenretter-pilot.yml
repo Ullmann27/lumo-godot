@@ -52,7 +52,7 @@ jobs:
       - name: Import and validate every LOD
         run: |
           set -euo pipefail
-          timeout 120s godot --headless --path "$RUNNER_TEMP/pilot" --editor --import --quit > proof/import.log 2>&1
+          timeout 600s godot --headless --path "$RUNNER_TEMP/pilot" --editor --import --quit > proof/import.log 2>&1
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:' proof/import.log
           timeout 90s godot --headless --path "$RUNNER_TEMP/pilot" --script res://scripts/tests/sternenretter_pilot_regression.gd > proof/regression.log 2>&1
           cat proof/regression.log

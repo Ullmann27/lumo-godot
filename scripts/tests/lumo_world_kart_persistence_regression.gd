@@ -3,6 +3,7 @@ extends SceneTree
 ## The full scene re-entry regression remains in lumo_world_device_regression.gd.
 const STATE = preload("res://scripts/creative/lumo_world_state.gd")
 const MAP = preload("res://scripts/creative/lumo_world_map.gd")
+const TEARDOWN = preload("res://scripts/tests/helpers/kart_scene_teardown.gd")
 var checks := 0
 var failures: Array[String] = []
 
@@ -63,6 +64,8 @@ func _run() -> void:
 		_check(JSON.stringify(returned.to_data()) == unchanged, "a rejected restore cannot partly replace the world")
 	DirAccess.remove_absolute(path)
 	await _atlas(returned)
+	_check(await TEARDOWN.release_audio(self, root, "[WorldKartPersistence]"),
+		"UI click audio is released before the probe ends")
 	_finish()
 
 

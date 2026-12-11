@@ -8,6 +8,7 @@ const FLEET = preload("res://scripts/games/kart_fleet.gd")
 const POWERTRAIN = preload("res://scripts/games/kart_powertrain.gd")
 const THUMBNAIL: String = "res://assets/kart/menu/fleet/%s.webp"
 var item: Dictionary = {}
+var equipped := false
 var locked: bool = false
 var missing_stars: int = 0
 var tuning_level: int = 0
@@ -64,8 +65,8 @@ func _ready() -> void:
 	column.add_child(title_label)
 	role_label = Label.new()
 	var tag_text: String = str(item.tag).to_lower()
-	role_label.text = tag_text.capitalize()
-	role_label.add_theme_color_override("font_color", Color("74e5f5"))
+	role_label.text = "Antippen: Licht wechseln" if equipped else tag_text.capitalize()
+	role_label.add_theme_color_override("font_color", Color("ffe075") if equipped else Color("74e5f5"))
 	role_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	role_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	column.add_child(role_label)
@@ -120,6 +121,22 @@ func _draw() -> void:
 		return
 	var paint: Color = item.get("look", {}).get("paint", Color("537da8"))
 	var box := Rect2(thumb.global_position - global_position, thumb.size)
+	if box.size.x < 1 or box.size.y < 1:
+		return
+	# A painted turntable and a chequered finish strip distinguish the active kart
+	# even without colour. All decoration stays underneath the vehicle artwork.
+	var accent := Color("ffe075") if equipped else paint.lightened(0.32)
+	var radius := minf(box.size.x * 0.45, box.size.y * 0.44)
+	var centre := box.get_center()
+	draw_circle(centre, radius, Color(accent, 0.16 if equipped else 0.08))
+	draw_arc(centre, radius, -2.7, -0.44, 28, accent, maxf(1.5, radius * 0.065), true)
+	draw_arc(centre, radius, 0.44, 2.7, 28, Color(accent, 0.55), maxf(1.5, radius * 0.065), true)
+	if equipped:
+		var unit := maxf(2.0, radius * 0.12)
+		for col in range(6):
+			for row_index in range(2):
+				var tint := accent if (col + row_index) % 2 == 0 else Color("12223a")
+				draw_rect(Rect2(Vector2(box.position.x + col * unit, box.position.y + row_index * unit), Vector2.ONE * unit), tint)
 	var band := minf(box.size.x * 0.19, size.y * 0.28)
 	var mid := box.get_center()
 	var h := minf(size.y * 0.35, box.size.y * 0.4)

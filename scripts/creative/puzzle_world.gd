@@ -468,14 +468,41 @@ func start() -> void:
 	_save()
 
 
-func _resume() -> void:
-	var saved = JSON.parse_string(FileAccess.get_file_as_string(save_path))
-	if not saved is Dictionary or not model.restore(saved):
-		status.text = (
-			"Dieser Spielstand konnte nicht geöffnet werden. "
-			+ "Dein offenes Puzzle bleibt erhalten."
-		)
+func _show_resume_error() -> void:
+	var message := "Der Spielstand lässt sich nicht öffnen."
+	message += (
+		" Du kannst ein neues Puzzle beginnen."
+		if model.pieces.is_empty()
+		else " Dein offenes Puzzle bleibt erhalten."
+	)
+	status.text = message
+	if not menu.visible:
 		return
+	var feedback := menu_box.get_node_or_null("PuzzleResumeError") as Label
+	if not is_instance_valid(feedback) or feedback.is_queued_for_deletion():
+		feedback = KIT.label("", 17)
+		feedback.name = "PuzzleResumeError"
+		feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		menu_box.add_child(feedback)
+		menu_box.move_child(feedback, 0)
+	feedback.text = message
+	menu_scroll.set_deferred("scroll_vertical", 0)
+	call_deferred("_fit_menu")
+
+
+func _resume() -> void:
+	var file := FileAccess.open(save_path, FileAccess.READ)
+	var json := JSON.new()
+	if file == null or json.parse(file.get_as_text()) != OK:
+		_show_resume_error()
+		return
+	if not json.data is Dictionary or not model.restore(json.data):
+		_show_resume_error()
+		return
+	var feedback := menu_box.get_node_or_null("PuzzleResumeError") as Label
+	if is_instance_valid(feedback):
+		feedback.hide()
+		feedback.queue_free()
 	selected_count = model.count
 	selected_motif = model.motif
 	selected_rotation = model.rotation_enabled
@@ -484,6 +511,7 @@ func _resume() -> void:
 	_build_pieces()
 	paused = false
 	menu.hide()
+	status.text = "Dein Puzzle ist wieder da."
 	if model.complete():
 		_win()
 

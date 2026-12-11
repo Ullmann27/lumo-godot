@@ -17,7 +17,10 @@ const MUSIC_THEMES := {
 	"desert_drift": "mountain", "learning_lab": "neon", "riesengarten_2400": "forest",
 	"windwerk_3000": "coast", "vulkanexpress_3100": "mountain", "wolkensturm_3300": "coast",
 	"kristallflut_2800": "neon", "jungle_emerald_3600": "forest",
-	"apex_lagune": "coast", "tiefenrausch": "mountain",
+	"sternwarte_2700": "mountain",
+	"apex_lagune": "coast", "tiefenrausch": "mountain", "dino_schlucht": "forest",
+	# Portal-Expedition: dasselbe Neon-Thema, das im Rennen ohnehin läuft (kart_island.gd).
+	"portal_expedition_qa": "neon",
 	# The cavern uses a different licensed master, not a second alias of mountain.
 	"tiefenrausch/cavern": "neon",
 	"jungle_emerald_3600/main": "forest", "jungle_emerald_3600/calm": "forest",
@@ -118,6 +121,10 @@ func _ensure_players() -> void:
 		player.name = "Music%d" % index
 		player.bus = "Master"
 		player.volume_db = MUSIC_DB
+		# Stop before AudioStreamPlayer's exit notification pauses the mixer
+		# playback. Pausing and then stopping the same Ogg can strand it in
+		# the mixer when a garage is closed while the loop is starting.
+		player.tree_exiting.connect(player.stop)
 		add_child(player)
 		_music.append(player)
 	for index in range(4):
@@ -277,6 +284,8 @@ func effect_db() -> float:
 
 func play_menu() -> void:
 	_track_id = ""
+	# The bundled garage arrangement shares the two race decks. Returning
+	# from a race fades out the course; repeated menu callbacks keep the loop.
 	_play_music("garage")
 
 
@@ -520,6 +529,19 @@ func _apply_pause() -> void:
 	var blocked := _blocked()
 	for player in _music:
 		player.stream_paused = blocked or music_volume <= .01
+	# An interruption can stop playback rather than just pause it. _current
+	# still names the selected score, so repeated play_track() takes its
+	# early return. Restart only the selected deck and honor every mute gate.
+	if not blocked and music_volume > .01 and not _current.is_empty() and not _music.is_empty():
+		var selected := _music[_active]
+		if selected.stream != null and not selected.playing:
+			if is_instance_valid(_fade):
+				_fade.kill()
+			_fade = null
+			_fade_paused = false
+			_music[1 - _active].stop()
+			selected.volume_db = music_db()
+			selected.play()
 	if blocked:
 		for player in _effects:
 			player.stop()

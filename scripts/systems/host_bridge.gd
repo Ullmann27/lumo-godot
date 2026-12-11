@@ -49,6 +49,8 @@ static func supports_method(host: Object, method: StringName) -> bool:
 
 static func validated_options(raw: Dictionary) -> Dictionary:
 	var options: Dictionary = raw.duplicate(true)
+	if raw.has("soundEnabled"):
+		options["soundEnabled"] = _normalize_sound_flag(raw["soundEnabled"])
 	options["grade"] = clampi(int(raw.get("grade", 1)), 1, 4)
 	options["stars"] = maxi(0, int(raw.get("stars", 0)))
 	options["scene"] = str(raw.get("game", raw.get("scene", "kart")))
@@ -82,6 +84,8 @@ static func validated_options(raw: Dictionary) -> Dictionary:
 			"chess",
 			"quiz",
 			"stars",
+			"escape",
+			"expedition",
 			"games",
 			"home"
 		]
@@ -93,6 +97,20 @@ static func validated_options(raw: Dictionary) -> Dictionary:
 	):
 		options["subject"] = "Mathematik"
 	return options
+
+
+# Normalize before individual games receive the shared launch data. An invalid
+# explicit option stays muted, while a missing option leaves each fallback alone.
+static func _normalize_sound_flag(value: Variant) -> bool:
+	match typeof(value):
+		TYPE_BOOL:
+			return bool(value)
+		TYPE_STRING, TYPE_STRING_NAME:
+			return str(value).strip_edges().to_lower() in ["true", "1", "on", "yes"]
+		TYPE_INT, TYPE_FLOAT:
+			return float(value) == 1.0
+		_:
+			return false
 
 
 func launch_options() -> Dictionary:

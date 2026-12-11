@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "parts": [
+    {
+      "slot": "wing",
+      "id": "stern",
+      "node": "Wing_Star",
+      "path": "assets/kart/production/parts/meshy_star_wing.glb",
+      "bytes": 1189708,
+      "sha256": "bf2d08147871d728e63af64aa7373c126d910d8d10ca87b32928a3d00b633fbe",
+      "origin": "Meshy text-to-3d, ai_model meshy-7.1, texture_model meshy-7, 30 Credits, 2026-12-03",
+      "processing": "Textur von 2048 auf 1024 px verkleinert und als PNG eingebettet; Geometrie unverändert (8000 Dreiecke angefordert)",
+      "wrapper": "assets/kart/production/parts/parts_meshy.tscn (Skalierung 0.46, Ursprung am Fuß der Streben)"
+    }
+  ]
+}

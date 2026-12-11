@@ -1,8 +1,25 @@
 extends RefCounted
 
+## Produced tracks live next to this path, one per song and difficulty. Each
+## was rendered around that chart: the lead plays exactly where the notes are
+## (tools/art/generate_rhythm_tracks.py). No recordings, no foreign samples.
+const TRACKS := "res://assets/audio/rhythm/%s_%d.ogg"
+
+
+## Returns the produced track for this chart. Without a difficulty, or when
+## the file is missing, the simple built-in synth keeps the round playable.
+static func create(song: Dictionary, duration: float, difficulty: int = -1) -> AudioStream:
+	if difficulty >= 0:
+		var path := TRACKS % [str(song.get("id", "")), clampi(difficulty, 0, 2)]
+		if ResourceLoader.exists(path):
+			var track := load(path) as AudioStream
+			if track != null:
+				return track
+	return synth(song, duration)
+
 
 ## Original synthesized melodies, bass and beat-grid percussion. No recordings.
-static func create(song: Dictionary, duration: float) -> AudioStreamWAV:
+static func synth(song: Dictionary, duration: float) -> AudioStreamWAV:
 	const RATE := 22050
 	var count := int((duration + 1.0) * RATE)
 	var data := PackedByteArray()

@@ -75,11 +75,11 @@ def checked_engine(command: list[str], root: Path, env: dict, log: Path, timeout
 
 def validate_boot_report(report: dict) -> None:
     provenance.require(isinstance(report, dict), "Pack boot result is not an object")
-    provenance.require(report.get("schema") == "game.native-pck-boot/v1" and report.get("status") == "passed"
+    provenance.require(report.get("schema") == "game.native-pck-boot/v2" and report.get("status") == "passed"
                        and type(report.get("failure_count")) is int and report["failure_count"] == 0,
                        "Pack boot did not pass the real runtime probe")
     checks = report.get("checks", [])
-    provenance.require(isinstance(checks, list) and len(checks) >= 28
+    provenance.require(isinstance(checks, list) and len(checks) >= 33
                        and all(isinstance(check, dict) and check.get("passed") is True and isinstance(check.get("detail"), str)
                                and bool(check["detail"]) for check in checks)
                        and len({check["detail"] for check in checks}) == len(checks),
@@ -88,7 +88,11 @@ def validate_boot_report(report: dict) -> None:
     provenance.require(isinstance(observations, dict), "Pack boot observations are not an object")
     required = {"configured_main_scene": "res://scenes/app/boot.tscn", "hub_scene": "res://scenes/games/game_hub.tscn",
                 "lumo_usable": True, "model_load_kind": "imported_packed_scene", "bone_count": 65,
-                "soundscape_route": "games", "music": "hub", "ambience": "playroom",
+                "soundscape_route": "games", "music": "", "ambience": "playroom",
+                "hub_playroom_playing": True, "hub_music_playing": False,
+                "gameplay_scene": "res://scenes/creative/puzzle_world.tscn",
+                "gameplay_route": "puzzle", "gameplay_music": "puzzle", "gameplay_ambience": "playroom",
+                "gameplay_music_playing": True, "gameplay_ambience_playing": True,
                 "retained_playbacks": [], "retained_streams": []}
     provenance.require(all(type(observations.get(key)) is type(value) and observations[key] == value for key, value in required.items()),
                        "Pack boot did not observe the production route, Lumo or released audio")

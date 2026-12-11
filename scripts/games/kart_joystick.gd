@@ -16,6 +16,9 @@ const KART_KNOB_PRESSED = "res://assets/kart/controls/rendered/stick_knob_presse
 const KART_LEAD := Color("43d8ff")
 
 signal axis_changed(value: Vector2)
+## Daumenweg bis zum Vollausschlag als Anteil der Stickbreite. Lumo Kart stellt einen
+## längeren Weg ein, damit kleine Daumenbewegungen feine Korrekturen bleiben.
+var travel_ratio: float = 0.31
 var axis := Vector2.ZERO
 var target := Vector2.ZERO
 var touch_id: int = -1
@@ -73,7 +76,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _move(at: Vector2) -> void:
-	var raw: Vector2 = (at - size * 0.5) / (size.x * 0.31)
+	var raw: Vector2 = (at - size * 0.5) / (size.x * travel_ratio)
 	target = raw.limit_length(1.0)
 	if target.length() < 0.08:
 		target = Vector2.ZERO

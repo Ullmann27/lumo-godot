@@ -13,6 +13,7 @@ var body: MeshInstance3D
 var glow: MeshInstance3D
 var _move: Tween
 var _riffle: Tween
+var _pop: Tween
 var _look := ""
 var _suspended := false
 
@@ -79,6 +80,37 @@ func stop() -> void:
 	if _riffle != null and _riffle.is_valid():
 		_riffle.kill()
 	_riffle = null
+	_end_pop()
+
+
+func _end_pop() -> void:
+	if _pop != null and _pop.is_valid():
+		_pop.kill()
+	_pop = null
+	if body != null:
+		body.scale = Vector3.ONE
+		body.position.y = 0.0
+
+
+## Aufsetzen: die Karte federt beim Landen einmal kurz nach. Rein optisch,
+## zählt nicht als Bewegung und hält deshalb keinen Zug auf.
+func land_pop(strength: float = 1.0) -> void:
+	_end_pop()
+	var wide := 1.0 + 0.10 * strength
+	_pop = create_tween()
+	_pop.tween_property(body, "scale", Vector3(wide, 1.0, wide), 0.06).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_pop.tween_property(body, "scale", Vector3.ONE, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Siegerkarte: hebt sich kurz, wird etwas größer und setzt wieder auf.
+func celebrate(seconds: float = 0.7) -> void:
+	_end_pop()
+	_pop = create_tween()
+	_pop.set_parallel(true)
+	_pop.tween_property(body, "position:y", 0.045, seconds * 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_pop.tween_property(body, "scale", Vector3(1.14, 1.0, 1.14), seconds * 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_pop.chain().tween_property(body, "position:y", 0.0, seconds * 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_pop.parallel().tween_property(body, "scale", Vector3.ONE, seconds * 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func snap_to(target: Transform3D) -> void:

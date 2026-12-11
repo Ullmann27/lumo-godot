@@ -17,8 +17,8 @@ const FREE_GAP: float = 2.4
 const LIFE: float = 8.0
 const DROP: float = 0.35
 const COLLAPSE: float = 0.5
-const SLOW: float = 0.7
-const SLOW_SECONDS: float = 0.9
+const SLOW: float = 0.25
+const SLOW_SECONDS: float = 1.5
 const VIOLET := Color(0.75, 0.45, 1.0)
 const WHITE_HOT := Color(0.95, 0.9, 1.0)
 

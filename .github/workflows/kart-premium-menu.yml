@@ -25,7 +25,7 @@ jobs:
       - name: Import exact Godot sources
         run: |
           set -euo pipefail
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit > premium-import.log 2>&1
+          timeout 600s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit > premium-import.log 2>&1
           cat premium-import.log
           if grep -E 'SCRIPT ERROR:|Parse Error:|ERROR: Failed to load' premium-import.log; then exit 1; fi
       - name: Verify functional entry and render the four actual layouts

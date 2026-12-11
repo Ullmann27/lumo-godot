@@ -10,7 +10,8 @@ var report: Dictionary = {"status": "source_geometry_contract", "played_lap": fa
 
 
 func _initialize() -> void:
-	_check(CATALOG_QUALITY.PROFILES.size() == 18, "catalog: eighteen individually authored art profiles")
+	_check(CATALOG_QUALITY.PROFILES.size() == 19 and CATALOG_QUALITY.PROFILES.has("sternwarte_2700"),
+		"catalog: nineteen individually authored art profiles, including Sternwarte")
 	var themes: Dictionary = {}
 	for id: String in CATALOG_QUALITY.PROFILES:
 		var profile: Dictionary = CATALOG_QUALITY.PROFILES[id]

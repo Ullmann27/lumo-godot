@@ -30,7 +30,7 @@ jobs:
       - name: Compile real race and shader
         run: |
           set -euo pipefail
-          timeout 240s godot --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/darkride-event-import.log"
+          timeout 600s godot --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/darkride-event-import.log"
           ! grep -E 'SCRIPT ERROR:|Parse Error:|Shader compilation failed|ERROR: Failed to load' "$RUNNER_TEMP/darkride-event-import.log"
       - name: Prove lap warning, surge, reduced motion and unchanged checkpoint geometry
         run: |

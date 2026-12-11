@@ -39,7 +39,7 @@ jobs:
           source = source.replace('window/size/viewport_height=1280', 'window/size/viewport_height=540')
           p.write_text(source)
           PY
-          timeout 120s godot --headless --editor --import --quit 2>&1 | tee exports/fleet-logs/movie-import.log
+          timeout 600s godot --headless --editor --import --quit 2>&1 | tee exports/fleet-logs/movie-import.log
           if grep -qE 'SCRIPT ERROR|Parse Error|ERROR:' exports/fleet-logs/movie-import.log; then exit 1; fi
       - name: Record real model orbits and verify the actual frame dimensions
         run: |

@@ -77,12 +77,18 @@ jobs:
             --case 'kart_catalog_warning_regression.gd:CATALOG_WARNING_REGRESSION' \
             --case 'kart_catalog_review_plan_regression.gd:CATALOG_REVIEW_PLAN_OK' \
             --case 'kart_reference_coast_regression.gd:[CoastalGeometry]' \
+            --case 'kart_coastal_ground_reuse_regression.gd:[CoastalGroundReuse] PASS' \
+            --case 'kart_reference_frame_cache_regression.gd:[ReferenceFrameCache] PASS' \
+            --case 'kart_rival_prefetch_regression.gd:[RivalPrefetch] PASS' \
+            --case 'kart_road_contact_drop_regression.gd:[RoadContactDrop] PASS' \
+            --case 'kart_drawn_contact_bounds_regression.gd:[DrawnContactBounds] PASS' \
             --case 'kart_reference_architecture_regression.gd:REFERENCE_ARCHITECTURE_CONTRACT_OK' \
             --case 'kart_reference_headland_geometry.gd:REFERENCE_HEADLAND_GEOMETRY_OK' \
             --case 'kart_jump_hint_layout_regression.gd:[JumpHintLayout] PASS' \
             --case 'kart_touch_regression.gd:[KartTouchTests] PASS' \
             --case 'mobile_safe_area_regression.gd:MOBILE_SAFE_AREA_PASS' \
             --case 'kart_record_revision_regression.gd:[KartRecordRevisions] PASS' \
+            --case 'kart_portal_bank_regression.gd:[PortalBank] PASS' \
             --case 'kart_harbor_route_regression.gd:[KartHarborRoutes]'
       - name: Verify camera-driven LOD and all harbor and rival jump approaches
         env:

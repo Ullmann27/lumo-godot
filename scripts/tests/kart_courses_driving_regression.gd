@@ -39,7 +39,10 @@ func _run() -> void:
 			game.gas_held = true
 		# The original 183-second limit predates the 6.18-km mine. Reference
 		# acceptance uses the same finite 900-second simulation bound here.
-		var maximum_frames: int = 54000 if is_reference else 11000
+		# Circuits race two laps; the Portal-Expedition is a three-lap Grand Prix
+		# (about 12 km). Keep the original per-lap budget instead of a flat cap.
+		var laps: int = game.race_laps()
+		var maximum_frames: int = 54000 if is_reference else 5500 * laps
 		var refresh_jump: Dictionary = {}
 		var refresh_pads: Array[int] = []
 		var observed_pads: Dictionary = {}
@@ -91,7 +94,7 @@ func _run() -> void:
 			print("[RefreshDrive] ", track, " landed=", observed_landing, " triggered pads=", observed_pads.keys())
 			assert(observed_landing and observed_pads.size() == 3, "Real landing and all three turbo activations required")
 		assert(game.finished, "Every selected track must be finishable with physical input")
-		assert(game.checkpoint_index == 16, "Two laps cross all sixteen ordered gates")
+		assert(game.checkpoint_index == 8 * laps, "Every lap crosses all eight ordered gates")
 		assert(game.reset_count == 0, "A complete physical drive must not need a rescue")
 		if track == "tiefenrausch":
 			assert(game.loop_count >= 2, "The mandatory loop must complete on both laps")
@@ -106,7 +109,7 @@ func _run() -> void:
 				"peak_mps": game.reference_runtime.measured_peak_mps,
 				"peak_ratio": game.reference_runtime.measured_peak_ratio,
 				"pilot_decisions": input_driver.decisions}))
-		print("[KartCourseDriving] %s: two laps, %.2fs, no resets, place%d, seed %d" % [track, game.elapsed, int(game.result_payload.place), race_seed])
+		print("[KartCourseDriving] %s: %d laps, %.2fs, no resets, place%d, seed %d" % [track, laps, game.elapsed, int(game.result_payload.place), race_seed])
 	await process_frame
 	game.abandoned = true
 	game.queue_free()

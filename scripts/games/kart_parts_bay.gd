@@ -19,8 +19,14 @@ const LIFT_SLOTS := ["tires", "wheel_cover", "brakes", "suspension"]
 const LIFT_HEIGHT := 0.42
 const COMPACT_WIDTH_DP := 470.0
 const INK := Color("f3f6fa")
-const ACCENT := Color("78dbbf")
-const PANEL := Color("13212e")
+## Königsblau und Cyan wie Startbild und Auswahlseiten (vorher Petrol/Graugrün).
+const ACCENT := Color("7fe3ff")
+const PANEL := Color("0a1d4cf5")
+const FIELD := Color("0d2358")
+const FIELD_EDGE := Color("3f73c4")
+const FIELD_HOVER := Color("14408a")
+const CHOSEN := Color("1c5fd2")
+const CHOSEN_EDGE := Color("8feaff")
 const CHILD_EFFECTS := {
 	"top_kmh": ["Fährt auf der Geraden schneller.", "Fährt auf der Geraden langsamer."],
 	"sprint_s": ["Kommt schneller vom Start weg.", "Kommt langsamer vom Start weg."],
@@ -75,6 +81,7 @@ var _drawer := Rect2()
 var _angle_before := 0.0
 var _focused := false
 var _compact_portrait := false
+var _short_landscape := false
 var _lift: Node3D
 var _lift_kart: Node3D
 var _lift_rest := Vector3.ZERO
@@ -145,7 +152,7 @@ func _action(text: String, callback: Callable, fill: Color, ink: Color) -> Butto
 	button.add_theme_stylebox_override("hover", hover)
 	button.add_theme_stylebox_override("pressed", hover)
 	button.add_theme_stylebox_override("focus", hover)
-	button.add_theme_stylebox_override("disabled", _style(Color("24394f"), Color("58738c")))
+	button.add_theme_stylebox_override("disabled", _style(Color("1a2c55"), Color("5673a6")))
 	button.add_theme_color_override("font_disabled_color", Color("cfdae4"))
 	button.pressed.connect(callback)
 	return button
@@ -199,7 +206,7 @@ func _build_panel() -> void:
 	panel = PanelContainer.new()
 	panel.name = "PartsConfigurator"
 	panel.add_theme_stylebox_override(
-		"panel", _style(PANEL, Color("3c5364"), 16)
+		"panel", _style(PANEL, Color("4a9fe6"), 16)
 	)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(panel)
@@ -217,9 +224,9 @@ func _build_panel() -> void:
 	category.tooltip_text = "Teile-Kategorie wählen"
 	category.fit_to_longest_item = false
 	category.add_theme_font_override("font", UI.HEADING)
-	category.add_theme_stylebox_override("normal", _style(Color("243846"), Color("567a83"), 10))
-	category.add_theme_stylebox_override("hover", _style(Color("284855"), ACCENT, 10))
-	category.add_theme_stylebox_override("pressed", _style(Color("284855"), ACCENT, 10))
+	category.add_theme_stylebox_override("normal", _style(FIELD, FIELD_EDGE, 10))
+	category.add_theme_stylebox_override("hover", _style(FIELD_HOVER, ACCENT, 10))
+	category.add_theme_stylebox_override("pressed", _style(FIELD_HOVER, ACCENT, 10))
 	for id in TUNING.PART_SLOTS:
 		category.add_item(TUNING.SLOT_NAMES[id])
 	category.item_selected.connect(func(index: int): _on_slot(TUNING.PART_SLOTS[index]))
@@ -256,10 +263,10 @@ func _build_panel() -> void:
 		tab.toggle_mode = true
 		tab.custom_minimum_size = Vector2(48, 48)
 		tab.add_theme_font_override("font", UI.HEADING)
-		tab.add_theme_stylebox_override("normal", _style(Color("21333f"), Color("465f6b"), 12))
-		tab.add_theme_stylebox_override("hover", _style(Color("28434e"), ACCENT, 12))
-		tab.add_theme_stylebox_override("pressed", _style(Color("30483f"), ACCENT, 12))
-		tab.add_theme_stylebox_override("hover_pressed", _style(Color("30483f"), ACCENT, 12))
+		tab.add_theme_stylebox_override("normal", _style(FIELD, FIELD_EDGE, 12))
+		tab.add_theme_stylebox_override("hover", _style(FIELD_HOVER, ACCENT, 12))
+		tab.add_theme_stylebox_override("pressed", _style(CHOSEN, CHOSEN_EDGE, 12))
+		tab.add_theme_stylebox_override("hover_pressed", _style(CHOSEN, CHOSEN_EDGE, 12))
 		tab.pressed.connect(_on_slot.bind(str(slot_id)))
 		slot_row.add_child(tab)
 		slot_tabs[slot_id] = tab
@@ -278,7 +285,7 @@ func _build_panel() -> void:
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 10)
 	body_scroll.get_parent().add_child(actions)
-	back_button = _action("Zurück", _on_back, Color("253846"), INK)
+	back_button = _action("Zurück", _on_back, FIELD, INK)
 	back_button.name = "PartsBackButton"
 	back_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	actions.add_child(back_button)
@@ -293,7 +300,7 @@ func _build_dyno(column: VBoxContainer) -> void:
 	var frame := PanelContainer.new()
 	frame.name = "PartsDyno"
 	frame.add_theme_stylebox_override(
-		"panel", _style(Color("192c38"), Color("365561"), 12)
+		"panel", _style(Color("071740"), Color("2f5aa3"), 12)
 	)
 	column.add_child(frame)
 	dyno_box = VBoxContainer.new()
@@ -306,7 +313,7 @@ func _build_dyno(column: VBoxContainer) -> void:
 	dyno_summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dyno_box.add_child(dyno_summary)
 	dyno_details_button = _action(
-		"Messwerte zeigen", _toggle_dyno_details, Color("28434e"), INK
+		"Messwerte zeigen", _toggle_dyno_details, FIELD_HOVER, INK
 	)
 	dyno_details_button.name = "PartsDynoDetailsButton"
 	dyno_box.add_child(dyno_details_button)
@@ -409,21 +416,22 @@ func _build_tiles() -> void:
 	for option in TUNING.options(slot):
 		var id: String = str(option.id)
 		var tile := Button.new()
+		tile.set_meta("kart_self_sized", true)
 		tile.name = "PartTile_%s_%s" % [slot, id]
 		tile.toggle_mode = true
 		tile.focus_mode = Control.FOCUS_ALL
 		tile.set_pressed_no_signal(id == current)
 		tile.add_theme_stylebox_override(
-			"normal", _style(Color("21333f"), Color("465f6b"), 12)
+			"normal", _style(FIELD, FIELD_EDGE, 12)
 		)
 		tile.add_theme_stylebox_override(
-			"hover", _style(Color("28434e"), ACCENT, 12)
+			"hover", _style(FIELD_HOVER, ACCENT, 12)
 		)
 		tile.add_theme_stylebox_override(
-			"pressed", _style(Color("30483f"), ACCENT, 12)
+			"pressed", _style(CHOSEN, CHOSEN_EDGE, 12)
 		)
 		tile.add_theme_stylebox_override(
-			"hover_pressed", _style(Color("30483f"), ACCENT, 12)
+			"hover_pressed", _style(CHOSEN, CHOSEN_EDGE, 12)
 		)
 		tile.add_theme_stylebox_override("focus", _style(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 18))
 		tile.pressed.connect(_on_tile.bind(id))
@@ -536,12 +544,16 @@ func _enter_focus() -> void:
 	_sync_focus()
 	_focus_camera()
 	menu._apply_responsive_layout.call_deferred()
+	if _short_landscape:
+		# Keep the selected variant in view after the dyno changes height.
+		body_scroll.set_deferred("scroll_vertical", 0)
+		_reveal_current_tile.call_deferred()
 
 
 func _sync_focus() -> void:
 	var close_view := _compact_portrait and _focused
 	category.visible = not close_view
-	slot_scroll.visible = not close_view
+	slot_scroll.visible = not close_view and not _short_landscape
 	tile_scroll.visible = not close_view
 	part_title.visible = close_view
 	if close_view:
@@ -926,6 +938,7 @@ func _sync() -> void:
 ## Auf schmalen Bildschirmen sitzen sie zwischen freier Bühne und Kartauswahl.
 func relayout(ui_scale: float, stage: Rect2, drawer: Rect2, actions: Rect2) -> void:
 	_scale = ui_scale
+	_short_landscape = menu.size.x > menu.size.y and menu.size.y / ui_scale <= 480.0
 	_compact_portrait = menu.size.x < menu.size.y and menu.size.x / ui_scale < COMPACT_WIDTH_DP
 	_sync_focus()
 	var button_height: float = 52.0 * ui_scale
@@ -1023,6 +1036,11 @@ func _apply_tile_size() -> void:
 		return
 	var tile_width := clampf(_drawer.size.x / _scale * 0.29, 108.0, 152.0)
 	var tile_height := clampf(_drawer.size.y / _scale * 0.27, 84.0, 132.0)
+	if _short_landscape:
+		# The category dropdown already exposes every slot. Give the thumbnails
+		# its duplicate tab row's space on a short phone.
+		tile_width = clampf(_drawer.size.x / _scale * 0.45, 114.0, 174.0)
+		tile_height = clampf(_drawer.size.y / _scale * 0.40, 100.0, 142.0)
 	for tile in tiles.values():
 		tile.custom_minimum_size = Vector2(tile_width, tile_height) * _scale
 		for label in tile.find_children("*", "Label", true, false):

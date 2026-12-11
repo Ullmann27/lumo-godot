@@ -29,12 +29,17 @@ func _sample(kart, variant: String, phase: String, at: float) -> void:
 	var fit = kart.production_lumo_seat
 	_check(fit.maximum_foot_error < 0.001, "%s %s %.1f leg reach" % [variant, phase, at])
 	var support_error := 0.0
+	# The pedal plane follows chassis roll. Measure every skinned vertex along
+	# the physical body's normal, independently of the foot solver's samples.
+	var body := kart.production_vehicle.asset_root.find_child("SprungBody", true, false) as Node3D
+	assert(body != null)
+	var pedal_normal: Vector3 = (kart.global_basis.inverse() * body.global_basis.y).normalized()
 	for side in range(2):
 		var vertices: Array[Vector3] = fit._foot_vertices("L" if side == 0 else "R", Transform3D.IDENTITY)
 		var lowest := INF
 		for vertex in vertices:
-			lowest = minf(lowest, vertex.y)
-		support_error = maxf(support_error, absf(lowest - fit.support_points[side].y - fit.SOLE_CLEARANCE))
+			lowest = minf(lowest, vertex.dot(pedal_normal))
+		support_error = maxf(support_error, absf(lowest - fit.support_points[side].dot(pedal_normal) - fit.SOLE_CLEARANCE))
 	_check(support_error < 0.002, "%s %s %.1f skinned sole contact" % [variant, phase, at])
 	_skin_bounds(kart, true)
 	var geometry := sample_directory + "/%s_%s_%03d.json" % [variant, phase, int(at * 10.0)]

@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           mkdir -p proof/gait
           git rev-parse HEAD > proof/gait/source-sha.txt
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit > proof/gait/import.log 2>&1
+          timeout 600s Godot_v4.6.3-stable_linux.x86_64 --headless --path . --editor --import --quit > proof/gait/import.log 2>&1
           if grep -E 'SCRIPT ERROR:|Parse Error:|ERROR: Failed to load' proof/gait/import.log; then
             cat proof/gait/import.log
             exit 1

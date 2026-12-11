@@ -50,7 +50,9 @@ func _window(dimensions: Vector2i, density: float) -> void:
 func _track_controls(hub, pixels_per_canvas: Vector2, density: float, tag: String) -> void:
 	var hero: Control = hub._highlight_pick
 	var hero_rect := hero.get_global_rect()
-	var k: float = hero.ui_scale
+	# Das große Streckenbild ist seit dem Menü vom 08.12. eine einfache Schaltfläche ohne
+	# eigenes ui_scale; maßgeblich ist der Layoutmaßstab des Menüs.
+	var k: float = hub._layout_scale
 	var has_play := hero.size.y >= 110.0 * k
 	# Independent of arrow placement: _draw_thumb draws a 40dp Play square,
 	# inset 8dp from the lower-right edge of each sufficiently tall picture.
@@ -105,7 +107,14 @@ func _track_layouts() -> void:
 				if thumb.is_visible_in_tree():
 					shown.append(thumb)
 					_check(id != hub._featured_track, "Vorschau ergänzt die gewählte Strecke: " + tag)
-			_check(shown.size() >= 3, "mindestens drei weitere Streckenbilder: " + tag)
+			# Die Bildreihe braucht Platz: kart_neon_layout zeigt sie ab 235 dp Kartenhöhe.
+			# Darunter (kleines Handy, flaches Querformat) blättern die Pfeile durch alle Strecken.
+			var room: bool = hub._highlight.size.y / hub._layout_scale - 12.0 >= 235.0 and hub._highlight_title.visible
+			if room:
+				_check(shown.size() >= 3, "mindestens drei weitere Streckenbilder: " + tag)
+			else:
+				_check(hub._thumb_prev.is_visible_in_tree() and hub._thumb_next.is_visible_in_tree(),
+					"ohne Bildreihe bleiben die Pfeile zum Blättern: " + tag)
 			for index in range(shown.size()):
 				var rect := shown[index].get_global_rect()
 				var touch_dp := rect.size * pixels_per_canvas / float(config.density)
@@ -180,7 +189,9 @@ func _run() -> void:
 	_check(rotations.size() == 2 and is_equal_approx(rotations[0] + rotations[1], 0), "Drehteller links/rechts")
 	_check(hub._mode_tiles.size() == 4, "vier spielbare Modus-Kacheln: Rennen, Turnier, Abenteuer, Wochenrennen")
 	hub._mode_tiles["race"].pressed.emit()
-	_check(routes == ["race"] and starts == 1 and hub.current_mode == "race", "Rennen startet sofort ein echtes Rennen")
+	# Der Startknopf übergibt zuerst die gezeigte Strecke, dann den Modus (Commit 15a30591).
+	_check(routes == [hub._featured_track, "race"] and starts == 1 and hub.current_mode == "race",
+		"Rennen startet sofort ein echtes Rennen auf der gezeigten Strecke")
 	routes.clear()
 	hub._mode_tiles["cup"].pressed.emit()
 	_check(routes == ["cup"] and starts == 1 and hub._overlay.visible and hub._overlay_title.text == "Sternen-Cup",

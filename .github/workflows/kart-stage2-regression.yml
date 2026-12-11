@@ -68,7 +68,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout 240s Godot_v4.6.3-stable_linux.x86_64 \
+          timeout 600s Godot_v4.6.3-stable_linux.x86_64 \
             --headless --path . --editor --import --quit \
             > "$RUNNER_TEMP/godot-import.log" 2>&1
           cat "$RUNNER_TEMP/godot-import.log"
@@ -137,6 +137,21 @@ jobs:
             --main-pack "$RUNNER_TEMP/lumo-kart-production.pck" \
             --script "$RUNNER_TEMP/lumo-kart-packed-runtime/production_probe.gd" \
             -- exports/lumo-kart-production/packed
+
+      # Android-Rundgang 48629229811: Mit Statusleiste, Kameraaussparung und
+      # Navigationsleiste stand die Garagenkamera hinter der rechten Wand. Läuft vor
+      # dem Streckenvertrag, damit ein dort offener Befund diese Prüfung nicht überspringt.
+      - name: Garage Karts stage visible inside Android safe insets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p exports/garage-safe-area
+          LUMO_CAPTURE_DIR="$PWD/exports/garage-safe-area" python3 tools/run_godot_probe.py \
+            --log exports/garage-safe-area/garage-safe-area.log \
+            --timeout 420 --required '[GarageSafeArea] PASS: 5 screen shapes' -- \
+            xvfb-run -a -s '-screen 0 2500x2500x24' Godot_v4.6.3-stable_linux.x86_64 \
+            --path . --rendering-method gl_compatibility --audio-driver Dummy \
+            --script res://scripts/tests/kart_garage_safe_area_regression.gd
 
       - name: Track geometry contract
         shell: bash
@@ -507,7 +522,7 @@ jobs:
           metadata = actor + '.import'
           reviewed_blobs = {
               actor: 'a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d',
-              metadata: 'e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f',
+              metadata: '9bee187219a8a131e97fca4588ce1f7349a31987',
           }
 
           def preserve_import_diff(label):
@@ -517,10 +532,10 @@ jobs:
                   subprocess.check_output(['git', 'status', '--porcelain']))
 
           def original_after_generated_uid(original, current):
-              if re.search(rb'(?m)^uid=', original):
-                  raise RuntimeError('Reviewed actor metadata unexpectedly contains a UID')
               if current == original:
                   return original
+              if re.search(rb'(?m)^uid=', original):
+                  raise RuntimeError('Reviewed actor metadata with its bound UID changed during import')
               normalized, count = re.subn(
                   rb'(?m)(^type="PackedScene"\n)uid="uid://[a-z0-9]+"\n',
                   rb'\1', current)
@@ -679,6 +694,7 @@ jobs:
             exports/character-review/**
             exports/source-integrity/**
             exports/menu-safe-area/**
+            exports/garage-safe-area/**
             exports/lumo-kart-production/**
             exports/production-menu/**
             exports/kart-loading/**

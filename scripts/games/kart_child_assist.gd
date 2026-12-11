@@ -5,17 +5,42 @@ extends RefCounted
 
 ## Small thumb corrections on a touch display should not throw the kart into
 ## the rail at speed. Preserve full left/right travel and direct expert input.
+## Fahrgefühl 3.12.2026: Die Kennlinie ist eine Potenz statt einer fast geraden
+## Mischung. Halber Stick lenkt bei vollem Tempo nur noch rund ein Fünftel bis ein
+## Viertel so stark wie der Vollausschlag; der Vollausschlag selbst bleibt erhalten.
 static func touch_axis(axis: float, speed: float, difficulty: String) -> float:
 	if difficulty == "pro":
 		return axis
 	var deflection: float = clampf(inverse_lerp(0.12, 1.0, absf(axis)), 0.0, 1.0)
 	var pace: float = smoothstep(12.0, 35.0, absf(speed))
-	var response: float
+	var power: float = lerpf(1.25, 1.9, pace) if difficulty == "gemuetlich" else lerpf(1.15, 1.7, pace)
+	return signf(axis) * pow(deflection, power)
+
+
+## Lenkträgheit in Stickeinheiten je Sekunde: [Einlenken, Zurücklenken].
+## Gilt für Gemütlich und Flott. Profi hat keine Lenkträgheit (siehe follow()).
+static func follow_rates(speed: float, difficulty: String) -> Vector2:
+	var pace: float = smoothstep(12.0, 35.0, absf(speed))
 	if difficulty == "gemuetlich":
-		response = lerpf(0.58, 0.30, pace)
-	else:
-		response = lerpf(0.82, 0.60, pace)
-	return signf(axis) * lerpf(deflection * deflection, deflection, response)
+		return Vector2(lerpf(8.0, 4.0, pace), lerpf(12.0, 8.0, pace))
+	return Vector2(lerpf(9.0, 5.0, pace), lerpf(12.0, 9.0, pace))
+
+
+## Kurze Lenkträgheit: Der gefahrene Lenkwert folgt der Eingabe mit begrenztem Tempo,
+## gleich ob sie vom Daumen, von Tasten oder vom Gamepad kommt. Ein Zucken von einer
+## Zehntelsekunde reißt das Kart dadurch nicht mehr quer; ein gehaltener Vollausschlag
+## steht bei vollem Tempo nach 0,20 s (Flott) bis 0,25 s (Gemütlich) ganz an. Zurück
+## zur Mitte geht es schneller als hinein, ein Gegenlenken läuft durch die Mitte.
+## Profi: Die Eingabe wirkt im selben Bild, ohne Kennlinie und ohne Trägheit.
+static func follow(current: float, wanted: float, speed: float, difficulty: String, delta: float) -> float:
+	if difficulty == "pro":
+		return wanted
+	var rates: Vector2 = follow_rates(speed, difficulty)
+	if current * wanted < 0.0:
+		return move_toward(current, 0.0, rates.y * delta)
+	if absf(wanted) > absf(current):
+		return move_toward(current, wanted, rates.x * delta)
+	return move_toward(current, wanted, rates.y * delta)
 
 
 ## Steering help at the road edge, for the child's kart: it grows

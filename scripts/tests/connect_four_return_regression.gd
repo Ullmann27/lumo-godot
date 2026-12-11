@@ -14,9 +14,10 @@ class HostFixture:
 	var actions: Array[Dictionary] = []
 	var returns: Array[Dictionary] = []
 	var allow_return := false
+	var state_ready := false
 
 	func getConnectFourState() -> String:
-		return JSON.stringify(state)
+		return JSON.stringify(state) if state_ready else ""
 
 	func submitConnectFourAction(payload: String) -> bool:
 		actions.append(JSON.parse_string(payload))
@@ -82,6 +83,10 @@ func _run() -> void:
 	table.set_process(false)
 	for frame in range(3):
 		await process_frame
+	_check(table._state.is_empty(), "missing initial snapshot keeps input disabled")
+	_check(not table._send("drop", {"column": 0}), "move cannot start without host state")
+	host.state_ready = true
+	table._poll_state()
 	_check(table._state.token == TOKEN, "real scene consumes the matching host session")
 	table._process(0.1)
 	_check(host.returns.is_empty(), "ordinary repeated state cannot leave the game")
@@ -89,6 +94,11 @@ func _run() -> void:
 	_check(host.actions.size() == 1, "exactly one action reaches the host")
 	var sequence: int = host.actions[0].sequence
 	_check(table._pending == sequence, "accepted request still awaits durable host state")
+	host.state_ready = false
+	table._poll_state()
+	_check(table._pending == sequence, "missing snapshot does not discard an outstanding action")
+	_check(table._state.token == TOKEN, "missing snapshot does not clear a valid board")
+	host.state_ready = true
 	host.state["revision"] = 2
 	host.state["exit"] = true
 	host.state["paused"] = true

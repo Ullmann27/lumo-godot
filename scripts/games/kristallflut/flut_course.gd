@@ -138,6 +138,8 @@ const THRILL_SPECS: Array = [
 		"window": 10.0,
 		"name": "Muschel-Steilkurve",
 	},
+	# Breite, flache Kuppe auf gerader Küstenfahrbahn vor dem Unterwassertunnel.
+	{"kind": "crest", "id": "brandungskuppe", "at": 590.0, "name": "Brandungs-Kuppe"},
 	{"kind": "crest", "id": "hafenbuckel", "at": 2712.0, "name": "Hafenbuckel"},
 ]
 const AMBIENCE: Array = [
@@ -199,7 +201,7 @@ static func action_plan(_world: Node3D) -> Dictionary:
 			}
 		)
 	)
-	for pad in [[345.0, 2.6], [560.0, -2.6], [620.0, 2.6]]:
+	for pad in [[345.0, 2.6], [560.0, -2.6], [665.0, 2.6]]:
 		result.pads.append({"start": pad[0], "end": pad[0] + 6.0, "lateral": pad[1]})
 	# Säulengang (enge linke Linie der Ruineninsel) und Klippenweg (enge rechte Linie).
 	for start in [1276.0, 1300.0, 1324.0]:

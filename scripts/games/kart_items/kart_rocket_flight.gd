@@ -25,10 +25,16 @@ const MAX_TRAILS: int = 8
 const IMPACT_POOL: int = 2
 const MUZZLE_POOL: int = 4
 ## Wirbel des getroffenen Rivalen (Anteil der Drehzeit): Flug, Aufsetzer, Ausrollen.
-const TUMBLE_HEIGHT: float = 1.7
-const TUMBLE_AIR: float = 0.7
-const TUMBLE_BOUNCE_END: float = 0.84
+## Abschuss 3.12.2026: hoch hinaus (Rivale 4,4 m, das Kind 3,0 m), zwei Rollen und eine
+## volle Drehung, dann Aufsetzer. Die Zeit kommt aus dem Item (gut 2 s).
+const TUMBLE_HEIGHT: float = 4.4
+const TUMBLE_HEIGHT_CHILD: float = 3.0
+const TUMBLE_AIR: float = 0.78
+const TUMBLE_BOUNCE_END: float = 0.9
 const TUMBLE_PIVOT: float = 0.55
+const RESPONSE_MAX_SECONDS: float = 3.2
+## Meteor: kurzer Satz, dann zittert das Kart im Lavabecken.
+const BURN_HOP: float = 0.42
 ## Das Kind selbst: kurzer, milder Hüpfer ohne Überschlag.
 const MILD_HEIGHT: float = 0.5
 const MILD_AIR: float = 0.5
@@ -334,13 +340,16 @@ func on_item_event(event: Dictionary, rocket: bool) -> void:
 
 ## Startet den Wirbel eines getroffenen Fahrers (key -1 = Kind). total = Drehzeit (s).
 func start_tumble(key: int, total: float, rocket: bool) -> void:
-	start_response(key, "mild" if key == -1 else ("rocket" if rocket else "spin"), total)
+	start_response(key, "rocket" if rocket else ("mild" if key == -1 else "spin"), total)
 	if key >= 0 and rocket:
 		_assist_watch = maxf(_assist_watch, total)
 
 
 func start_response(key: int, kind: String, seconds: float, direction: float = 1.0) -> void:
-	tumbles[key] = {"age": 0.0, "total": clampf(seconds, .3, 1.2), "kind": kind, "direction": direction}
+	tumbles[key] = {
+		"age": 0.0, "total": clampf(seconds, .3, RESPONSE_MAX_SECONDS), "kind": kind,
+		"direction": direction, "height": TUMBLE_HEIGHT_CHILD if key == -1 else TUMBLE_HEIGHT
+	}
 	stats.tumbles += 1
 
 
@@ -397,22 +406,34 @@ func muzzle(at: Transform3D) -> void:
 ## Anzeige-Versatz eines Fahrers in Kart-Raum für den Anteil u (0..1) der Drehzeit.
 ## Rakete auf Rivalen: hoch (~1,9 m), eine Rolle um die Längsachse, Aufsetzer, steht.
 ## mild (das Kind): kleiner Hüpfer ohne Rolle. reduced: nichts (nur der alte Rutscher).
-static func tumble_offset(u: float, kind: String, reduced: bool, direction: float = 1.0) -> Transform3D:
+static func tumble_offset(
+	u: float, kind: String, reduced: bool, direction: float = 1.0, height: float = TUMBLE_HEIGHT
+) -> Transform3D:
 	if reduced or u <= 0.0 or u >= 1.0:
 		return Transform3D.IDENTITY
 	var lift: float = 0.0
 	var roll: float = 0.0
 	var pitch: float = 0.0
+	var yaw := 0.0
 	if kind == "rocket":
 		if u < TUMBLE_AIR:
 			var s: float = u / TUMBLE_AIR
-			lift = TUMBLE_HEIGHT * 4.0 * s * (1.0 - s)
-			# Die Rolle ist fertig, bevor das Kart tief genug für Bodenkontakt wäre.
-			roll = TAU * smoothstep(0.06, 0.6, u)
-			pitch = -0.32 * sin(PI * s)
+			lift = height * 4.0 * s * (1.0 - s)
+			# Zwei Rollen und eine volle Drehung; fertig, bevor das Kart wieder tief ist.
+			var turned: float = smoothstep(0.03, 0.9, s)
+			roll = TAU * 2.0 * turned
+			yaw = direction * TAU * turned
+			pitch = -0.4 * sin(PI * s)
 		elif u < TUMBLE_BOUNCE_END:
-			lift = 0.2 * sin(PI * (u - TUMBLE_AIR) / (TUMBLE_BOUNCE_END - TUMBLE_AIR))
-			roll = TAU
+			lift = 0.32 * sin(PI * (u - TUMBLE_AIR) / (TUMBLE_BOUNCE_END - TUMBLE_AIR))
+	elif kind == "meteor":
+		# Satz nach oben, dann Zittern, das mit der Hitze abklingt.
+		var hop: float = clampf(u / 0.18, 0.0, 1.0)
+		lift = BURN_HOP * sin(PI * hop)
+		var shake: float = (1.0 - smoothstep(0.15, 0.85, u))
+		roll = 0.09 * shake * sin(u * 95.0)
+		pitch = 0.06 * shake * sin(u * 71.0 + 1.3)
+		lift += 0.05 * shake * absf(sin(u * 83.0))
 	elif kind == "mild":
 		if u < MILD_AIR:
 			var m: float = u / MILD_AIR
@@ -420,7 +441,6 @@ static func tumble_offset(u: float, kind: String, reduced: bool, direction: floa
 			pitch = -0.12 * sin(PI * m)
 		elif u < MILD_AIR + 0.12:
 			lift = 0.06 * sin(PI * (u - MILD_AIR) / 0.12)
-	var yaw := 0.0
 	if kind in ["thunder_star", "whirlwind", "star_magnet"]:
 		# A short anticipation, one clean arc, then damped suspension travel.
 		var airborne := clampf((u - .08) / .62, 0.0, 1.0)
@@ -461,7 +481,10 @@ func offset_for(node: Node3D) -> Variant:
 	if key < -1 or not tumbles.has(key):
 		return null
 	var record: Dictionary = tumbles[key]
-	return tumble_offset(float(record.age) / float(record.total), str(record.kind), reduced_motion, float(record.direction))
+	return tumble_offset(
+		float(record.age) / float(record.total), str(record.kind), reduced_motion,
+		float(record.direction), float(record.get("height", TUMBLE_HEIGHT))
+	)
 
 
 
@@ -490,7 +513,10 @@ func tumble_lift(key: int) -> float:
 		return 0.0
 	var record: Dictionary = tumbles[key]
 	var u: float = float(record.age) / float(record.total)
-	return tumble_offset(u, str(record.kind), reduced_motion, float(record.direction)).origin.y
+	return tumble_offset(
+		u, str(record.kind), reduced_motion, float(record.direction),
+		float(record.get("height", TUMBLE_HEIGHT))
+	).origin.y
 
 
 # --- Physiktakt: Wirbel-Uhr, Kamera-Hilfe, Trefferbild, Fluggeräusch ------------------------

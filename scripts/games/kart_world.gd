@@ -91,6 +91,11 @@ var thrill_bank := PackedFloat32Array()
 ## zwei 256er-Spiegelungstexturen bis zum Beenden liegen („Texture … leaked“).
 static var _skies: Dictionary = {}
 var loop_layout: Dictionary = {}
+## Row spacing and strips of the drawn reference deck, as in
+## kart_reference_environment._road() and its DECK_COLUMNS (test-checked).
+const REFERENCE_DECK_STEP: float = 2.0
+const REFERENCE_DECK_COLUMNS: int = 8
+var _deck_rows: Dictionary = {}
 var _road_samples := PackedVector3Array()
 var _road_distances := PackedFloat32Array()
 ## 2D k-d search over the SAME baked road samples used by the original scan.
@@ -100,11 +105,19 @@ var _road_kd_root: int = -1
 var _road_kd_count: int = 0
 var _rng := RandomNumberGenerator.new()
 
+const PORTAL_QA_ID := "portal_expedition_qa"
+const COAST_RELIEF = preload("res://scripts/games/visual/kart_sonnenhafen_coast_relief.gd")
+const COAST_SLICE = preload("res://scripts/games/visual/kart_sonnenhafen_coast_slice.gd")
+const PORTAL_ROAD = preload("res://scripts/games/kart_portal/portal_road.gd")
+const PORTAL_CITY = preload("res://scripts/games/kart_portal/portal_city.gd")
+
+
 func build(
 	lightweight: bool, selected_track: String = "sonnenhafen", geometry_only: bool = false,
 	spread_frames: bool = false
 ) -> void:
 	_piece_markers = TRACK_PIECES.collect_markers(self)
+	_deck_rows.clear()
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
@@ -132,6 +145,8 @@ func build(
 	decoration_count = 0
 	low_detail = lightweight
 	_only_geometry = geometry_only
+	# Portal-Expedition: Definition (Holo-Grundlinie, Portal-Straßenbreite,
+	# eigene Kursrevision) kommt jetzt regulär aus TRACKS.definition().
 	definition = TRACKS.definition(selected_track)
 	track_id = definition.id
 	track_name = definition.name
@@ -139,11 +154,28 @@ func build(
 	_rng.seed = definition.seed
 	# Deferred details must see the finished scenery, including on a staged build.
 	var staged_classic := spread_frames and track_id in ["zauberwald", "sonnenhafen"]
-	if not staged_classic and not REFERENCES.has(track_id):
+	if not staged_classic:
 		DETAIL_LAYER.schedule(self)
 	_make_curve()
 	jump={}
 	loop_layout={}
+	if track_id == PORTAL_QA_ID:
+		# Portal jump stations are ordinary kickers: same flight physics and rival arcs.
+		action = {"pads": [], "gates": [], "kickers": PORTAL_CITY.EVENTS.kickers(), "dives": [], "edges": []}
+		# The Weltraum-Steilkurve: same THRILLS plan and bank profile as other courses.
+		THRILLS.plan(self)
+		var road_root := PORTAL_ROAD.build(curve)
+		add_child(road_root)
+		road = road_root.get_node("PortalRoad00").get_child(0) as MeshInstance3D
+		if not geometry_only:
+			_lighting()
+			add_child(PORTAL_CITY.build(curve, lightweight))
+		return
+	if track_id == TRACKS.DINO.ID:
+		THRILLS.plan(self)
+		action = ACTION.plan(self)
+		load("res://scripts/games/dino/kart_dino_world.gd").build(self, geometry_only)
+		return
 	if REFERENCES.has(track_id):
 		REFERENCES.build(self, geometry_only)
 		var reference_runtime: Node3D = REFERENCE_RUNTIME.new()
@@ -263,6 +295,7 @@ func build(
 		HARBOR_CRANE.build(self)
 		STUNT.build(self)
 		GENERATION.build(self)
+		COAST_SLICE.build(self)
 		if not geometry_only:
 			DARK_RIDE.build(self)
 	if staged_classic:
@@ -278,6 +311,7 @@ func build(
 		await get_tree().process_frame
 	SPECTACLE.build(self)
 	_flush_instances()
+	COAST_SLICE.finish(self)
 	if not geometry_only:
 		AAA_GATES.decorate(self)
 		SCENERY.build(self)
@@ -285,7 +319,11 @@ func build(
 		DETAIL_LAYER.schedule(self)
 
 func _make_curve() -> void:
-	if REFERENCES.has(track_id):
+	if track_id == PORTAL_QA_ID:
+		curve = PORTAL_ROAD.make_curve()
+	elif track_id == TRACKS.DINO.ID:
+		curve = TRACKS.DINO.make_curve()
+	elif REFERENCES.has(track_id):
 		curve = REFERENCES.make_curve(track_id)
 	elif track_id == JUNGLE.ID:
 		curve = JUNGLE.make_curve()
@@ -299,7 +337,7 @@ func _make_curve() -> void:
 		_make_legacy_curve()
 	length = curve.get_baked_length()
 	PASSAGES.plan(self)
-	adventure_tunnel = {} if track_id in [JUNGLE.ID, GARDEN.ID, TRACKS.WINDWERK.ID] or SIGNATURE.has(track_id) or REFERENCES.has(track_id) else ADVENTURE_TUNNELS.layout(self)
+	adventure_tunnel = {} if track_id in [JUNGLE.ID, GARDEN.ID, TRACKS.WINDWERK.ID, TRACKS.DINO.ID, PORTAL_QA_ID] or SIGNATURE.has(track_id) or REFERENCES.has(track_id) else ADVENTURE_TUNNELS.layout(self)
 	set_meta("adventure_tunnel_plan", adventure_tunnel.duplicate())
 	_road_samples.clear()
 	_road_distances.clear()
@@ -346,6 +384,10 @@ func _make_legacy_curve() -> void:
 		curve.add_point(points[index], -tangent, tangent)
 
 func road_width_at(distance: float) -> float:
+	if track_id == PORTAL_QA_ID:
+		return PORTAL_ROAD.HALF_WIDTH * 2.0
+	if track_id == TRACKS.DINO.ID:
+		return 2.0 * TRACKS.DINO.half_width(fposmod(distance, length))
 	if REFERENCES.has(track_id):
 		return REFERENCES.width_at(track_id, distance, length)
 	if track_id == TRACKS.WINDWERK.ID:
@@ -360,7 +402,7 @@ func road_width_at(distance: float) -> float:
 	return JUNGLE.width_at(distance) if track_id == JUNGLE.ID else WIDTH
 
 func wall_lateral_at(distance: float) -> float:
-	if REFERENCES.has(track_id):
+	if REFERENCES.has(track_id) or track_id in [TRACKS.DINO.ID, PORTAL_QA_ID]:
 		return road_width_at(distance) * 0.5 - 0.9
 	var base_wall: float = WALL_LATERAL
 	if track_id == TRACKS.WINDWERK.ID:
@@ -394,8 +436,10 @@ func frame(distance: float) -> Basis:
 	var up: Vector3 = right.cross(ahead).normalized()
 	var bend: float = right.dot(forward(distance + 5.0) - ahead)
 	var weight := bank_weight(distance)
+	# Portal-Expedition banks a wider bend, so its road carries its own gain.
+	var gain: float = PORTAL_ROAD.BANK_GAIN if track_id == PORTAL_QA_ID else THRILLS.BANK_GAIN
 	var roll := lerpf(clampf(-bend * 0.68, -0.14, 0.14),
-		clampf(bend * THRILLS.BANK_GAIN, -THRILLS.BANK_LIMIT, THRILLS.BANK_LIMIT), weight)
+		clampf(bend * gain, -THRILLS.BANK_LIMIT, THRILLS.BANK_LIMIT), weight)
 	if REFERENCES.has(track_id):
 		roll += REFERENCES.bank_angle(track_id, distance, bend)
 	return Basis(right, up, -ahead).rotated(ahead, roll)
@@ -472,6 +516,86 @@ func sample_road(world_position: Vector3, hint_distance: float = -1.0) -> Dictio
 	var lateral: float = (world_position-centre).dot(basis.x)
 	var surface_position: Vector3 = centre+basis.x*lateral
 	return {"distance":best_distance,"lateral":lateral,"height":surface_position.y,"position":surface_position,"basis":basis,"on_road":absf(lateral)<=road_width_at(best_distance)*0.5,"width":road_width_at(best_distance),"forward":-basis.z}
+
+## Clearance (m) of the lowest given point above the drawn road deck, along
+## the deck normal. Ramps and raised lanes count with the height the race
+## gives them. points are in this world's space, near road distance hint.
+## Reference courses use the drawn deck triangles themselves: rows every
+## REFERENCE_DECK_STEP metres, REFERENCE_DECK_COLUMNS strips across, each quad
+## split along the same diagonal as kart_reference_environment._quad(). Other
+## courses use the road surface. Drawn kart contact only; physics never read it.
+func deck_clearance(points: PackedVector3Array, hint: float) -> float:
+	var base: float = fposmod(hint, length)
+	var ahead: Vector3 = forward(base)
+	var origin: Vector3 = curve.sample_baked(base, true)
+	var reference: bool = REFERENCES.has(track_id)
+	var lowest: float = INF
+	for point: Vector3 in points:
+		var d: float = fposmod(base + (point - origin).dot(ahead), length)
+		var gap: float
+		var up: Vector3
+		var lateral: float
+		if reference:
+			var a: float = 0.0
+			var b: float = 0.0
+			var t: float = 0.0
+			var row_a: Array = []
+			var row_b: Array = []
+			# The tangent guess drifts in bends away from the centre line; two
+			# steps along the drawn rows find the span the point lies over.
+			for _refine in range(3):
+				a = floorf(d / REFERENCE_DECK_STEP) * REFERENCE_DECK_STEP
+				b = minf(a + REFERENCE_DECK_STEP, length)
+				row_a = _deck_row(a)
+				row_b = _deck_row(b)
+				var run: Vector3 = (row_b[0] as Vector3) - (row_a[0] as Vector3)
+				var along: float = (point - (row_a[0] as Vector3)).dot(run) / maxf(run.length_squared(), 0.000001)
+				t = clampf(along, 0.0, 1.0)
+				if along >= 0.0 and along <= 1.0:
+					break
+				d = fposmod(a + along * (b - a), length)
+			var centre: Vector3 = (row_a[0] as Vector3).lerp(row_b[0], t)
+			var right: Vector3 = (row_a[1] as Vector3).lerp(row_b[1], t)
+			up = (row_a[2] as Vector3).lerp(row_b[2], t).normalized()
+			lateral = (point - centre).dot(right) / maxf(right.length_squared(), 0.000001)
+			var half: float = lerpf(float(row_a[3]), float(row_b[3]), t)
+			var columns: int = REFERENCE_DECK_COLUMNS
+			var u: float = clampf(lateral / maxf(half, 0.001), -1.0, 1.0)
+			var column: int = clampi(floori((u + 1.0) * 0.5 * float(columns)), 0, columns - 1)
+			var u0: float = float(column) / float(columns) * 2.0 - 1.0
+			var u1: float = float(column + 1) / float(columns) * 2.0 - 1.0
+			var across: float = (u - u0) / (u1 - u0)
+			var a_left: Vector3 = (row_a[0] as Vector3) + (row_a[1] as Vector3) * (float(row_a[3]) * u0)
+			var a_right: Vector3 = (row_a[0] as Vector3) + (row_a[1] as Vector3) * (float(row_a[3]) * u1)
+			var b_right: Vector3 = (row_b[0] as Vector3) + (row_b[1] as Vector3) * (float(row_b[3]) * u1)
+			var b_left: Vector3 = (row_b[0] as Vector3) + (row_b[1] as Vector3) * (float(row_b[3]) * u0)
+			var second: Vector3 = a_right if across >= t else b_right
+			var third: Vector3 = b_right if across >= t else b_left
+			var normal: Vector3 = (second - a_left).cross(third - a_left).normalized()
+			if normal.dot(up) < 0.0:
+				normal = -normal
+			gap = (point - a_left).dot(normal)
+			up = normal
+		else:
+			var basis: Basis = frame(d)
+			var centre: Vector3 = curve.sample_baked(d, true)
+			up = basis.y
+			lateral = (point - centre).dot(basis.x)
+			gap = (point - centre - basis.x * lateral).dot(up)
+		var lift: float = ramp_height(d) + alternate_route_height(d, lateral)
+		lowest = minf(lowest, gap - lift * up.y)
+	return lowest
+
+
+## Centre, right, up and half width of one drawn deck row, exactly as
+## kart_reference_environment._road() evaluates it (cached per world build).
+func _deck_row(distance: float) -> Array:
+	if not _deck_rows.has(distance):
+		var basis: Basis = frame(distance)
+		_deck_rows[distance] = [curve.sample_baked(fposmod(distance, length), true), basis.x, basis.y,
+			road_width_at(distance) * 0.5]
+	return _deck_rows[distance]
+
 
 func in_gap(distance: float) -> bool:
 	var d: float = fposmod(distance, length)
@@ -605,6 +729,8 @@ func safe_respawn_distance(candidate: float, floor_distance: float, ceiling_dist
 
 func reset_transform(distance: float, lateral: float = 0.0) -> Transform3D:
 	var basis: Basis = frame(distance)
+	if track_id == TRACKS.DINO.ID:
+		return Transform3D(basis, position_at(distance, clampf(lateral, -3.5, 3.5)) + basis.y * 0.035)
 	if REFERENCES.has(track_id):
 		var d: float = fposmod(distance, length)
 		var reference_rules = preload("res://scripts/games/kart_reference_rules.gd")
@@ -618,6 +744,8 @@ func reset_transform(distance: float, lateral: float = 0.0) -> Transform3D:
 ## Query the real hollow tunnel proxy using the race's existing road coordinate space.
 ## Player origin is at the feet: radius 0.85 m, total capsule height 2.0 m, centre +1 m.
 func resolve_tunnel_motion(from: Vector3, desired: Vector3, hint: float = -1.0) -> Dictionary:
+	if track_id == TRACKS.DINO.ID:
+		return TRACKS.DINO.contact(self, from, desired, hint)
 	if REFERENCES.has(track_id):
 		return preload("res://scripts/games/kart_reference_rules.gd").constrain_motion(self, from, desired, 0.85, 2.0, true, hint)
 	if track_id == GARDEN.ID:
@@ -630,6 +758,8 @@ func resolve_tunnel_motion(from: Vector3, desired: Vector3, hint: float = -1.0) 
 
 
 func clip_tunnel_camera(anchor: Vector3, desired: Vector3, hint: float = -1.0) -> Vector3:
+	if track_id == TRACKS.DINO.ID:
+		return TRACKS.DINO.camera_position(self, anchor, desired, hint)
 	if REFERENCES.has(track_id):
 		return preload("res://scripts/games/kart_reference_rules.gd").camera_position(self, anchor, desired, hint)
 	if track_id == JUNGLE.ID:
@@ -959,14 +1089,14 @@ func _nearest_road_kd(at: Vector3, node_id: int, best: Vector2) -> Vector2:
 		best = _nearest_road_kd(at, far_id, best)
 	return best
 
-func _nearest_horizontal(at: Vector3) -> Vector2:
+func _nearest_horizontal(at: Vector3, limit: float = INF) -> Vector2:
 	# Test fixtures may replace the original sample arrays directly; retain
 	# the proven scan until their spatial index is explicitly regenerated.
 	if _road_kd_root >= 0 and _road_kd_count == _road_samples.size():
-		var hit: Vector2 = _nearest_road_kd(at, _road_kd_root, Vector2(INF, 0.0))
+		var hit: Vector2 = _nearest_road_kd(at, _road_kd_root, Vector2(limit * limit, 0.0 if is_inf(limit) else -1.0))
 		return Vector2(sqrt(hit.x), hit.y)
-	var best_square: float = INF
-	var best_index: int = 0
+	var best_square: float = limit * limit
+	var best_index: int = 0 if is_inf(limit) else -1
 	for i in range(_road_samples.size()):
 		var sample: Vector3 = _road_samples[i]
 		var dx: float = sample.x - at.x
@@ -985,9 +1115,20 @@ func _ground_height(x: float, z: float) -> float:
 	if track_id=="holo_city": return -1.2
 	var base: float=0.35+sin(x*0.067)*cos(z*0.071)*1.6
 	if track_id=="bergwelt": base=1.7+sin(x*0.045+0.4)*cos(z*0.048)*5.0
-	var nearest: Vector2=_nearest_horizontal(Vector3(x,0,z))
+	# Beyond 23 m both this blend and the narrower precision-gap cut are
+	# identically zero. Keep the exact nearest sample and tie rule inside
+	# that radius, without walking distant KD subtrees for the terrain grid.
+	var coast_relief: bool = COAST_RELIEF.active(self)
+	if coast_relief:
+		base = COAST_RELIEF.meadow(x, z, base)
+	var nearest: Vector2=_nearest_horizontal(Vector3(x,0,z), 23.0)
 	var index: int=int(nearest.y)
-	if not _is_bridge(_road_distances[index]):
+	if coast_relief and index < 0:
+		# Hills rise only well away from every road; the 23 m road blend below
+		# and all corridor dressing keep their existing ground.
+		var wide: Vector2 = _nearest_horizontal(Vector3(x,0,z), COAST_RELIEF.QUERY_M)
+		base += COAST_RELIEF.lift(x, z, wide.x)
+	if index >= 0 and not _is_bridge(_road_distances[index]):
 		base=lerpf(base,_road_samples[index].y-0.85,1.0-smoothstep(5.0,23.0,nearest.x))
 	var terrain_height: float = lerpf(-2.4, base, smoothstep(0.0, 0.075, shore - radius))
 	if track_id == "sonnenhafen" and world_extent.x > 160.0:
@@ -1019,6 +1160,7 @@ func _ground_height(x: float, z: float) -> float:
 func _terrain() -> void:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var coast_relief: bool = COAST_RELIEF.active(self)
 	var baseline: int = 72 if not low_detail else 48
 	# Scale only the terrain sampling grid when a genuinely longer course is
 	# authored. Keep mobile mesh growth bounded until chunk streaming lands.
@@ -1039,7 +1181,9 @@ func _terrain() -> void:
 			for coordinate in [Vector2i(x,z),Vector2i(x+1,z),Vector2i(x,z+1),Vector2i(x+1,z),Vector2i(x+1,z+1),Vector2i(x,z+1)]:
 				var p: Vector3=grid[coordinate.y][coordinate.x]
 				var tint: Color=definition.ground
-				if p.y< -0.3: tint=Color("d6c496") if track_id=="sonnenhafen" else Color("506b69")
+				if coast_relief:
+					tint = COAST_RELIEF.ground_tint(self, p, tint)
+				elif p.y< -0.3: tint=Color("d6c496") if track_id=="sonnenhafen" else Color("506b69")
 				elif track_id=="bergwelt" and p.y>10.0: tint=Color("a3b1ac")
 				surface.set_color(tint.lightened(sin(p.x*0.07+p.z*0.09)*0.05))
 				surface.add_vertex(p)
@@ -1323,7 +1467,10 @@ func _beam(a: Vector3, b: Vector3, width: float, color: Color, glow: bool=false)
 	var basis: Basis=Basis.looking_at(delta.normalized(),up)
 	_prop("box",(a+b)*0.5,Vector3(width,width,delta.length()),color,basis,glow)
 
-func _suspension_bridge(distance: float, span: float, palette: Dictionary={}) -> void:
+func _bridge_lateral(distance: float, follow_edge: bool) -> float:
+	return road_width_at(distance) * 0.5 + 1.3 if follow_edge else 6.55
+
+func _suspension_bridge(distance: float, span: float, palette: Dictionary={}, follow_edge: bool=false) -> void:
 	# The authoritative road already supplies the deck. A covered gallery replaces
 	# the otherwise overlapping outdoor pylons and cables on this part of the route.
 	if ADVENTURE_TUNNELS.contains(self, distance, span * 0.5 + 8.0):
@@ -1336,21 +1483,24 @@ func _suspension_bridge(distance: float, span: float, palette: Dictionary={}) ->
 	for end in [-1.0,1.0]:
 		var d: float=distance+end*span*0.5
 		var basis: Basis=frame(d)
+		var lateral := _bridge_lateral(d, follow_edge)
 		for side in [-1.0,1.0]:
-			var foot: Vector3=position_at(d,side*6.55)
+			var foot: Vector3=position_at(d,side*lateral)
 			_prop("box",foot+Vector3.UP*5.4,Vector3(1.05,12.0,1.0),tower,basis)
 			_prop("box",foot+Vector3.UP*11.6,Vector3(1.5,0.35,1.3),cap,basis)
-		_prop("box",position_at(d)+Vector3.UP*10.6,Vector3(14.0,0.75,1.0),crossbeam,basis)
+		_prop("box",position_at(d)+Vector3.UP*10.6,Vector3(2.0*lateral+0.9,0.75,1.0),crossbeam,basis)
 	for side in [-1.0,1.0]:
 		for i in range(19):
 			var t: float=float(i)/19.0
 			var next_t: float=float(i+1)/19.0
 			var d: float=distance-span*0.5+t*span
 			var next_d: float=distance-span*0.5+next_t*span
-			var p: Vector3=position_at(d,side*6.55)+Vector3.UP*(3.0+pow(t*2.0-1.0,2.0)*8.0)
-			var q: Vector3=position_at(next_d,side*6.55)+Vector3.UP*(3.0+pow(next_t*2.0-1.0,2.0)*8.0)
+			var foot := position_at(d, side*_bridge_lateral(d, follow_edge))
+			var next_foot := position_at(next_d, side*_bridge_lateral(next_d, follow_edge))
+			var p: Vector3=foot+Vector3.UP*(3.0+pow(t*2.0-1.0,2.0)*8.0)
+			var q: Vector3=next_foot+Vector3.UP*(3.0+pow(next_t*2.0-1.0,2.0)*8.0)
 			_beam(p,q,0.14,cable)
-			_beam(position_at(d,side*6.55)+Vector3.UP*1.05,p,0.055,hanger)
+			_beam(foot+Vector3.UP*1.05,p,0.055,hanger)
 
 func _navigation() -> void:
 	for gate in range(1,8):

@@ -19,6 +19,7 @@ const OPEN_WORLD = preload("res://scripts/creative/lumo_world_open_world.gd")
 const SONNENHAFEN = preload("res://scripts/creative/lumo_world_sonnenhafen.gd")
 const WALDHEIM = preload("res://scripts/creative/lumo_world_waldheim.gd")
 const STERNENSTADT = preload("res://scripts/creative/lumo_world_sternenstadt.gd")
+const WORLD_GOAL = preload("res://scripts/creative/lumo_world_goal_view.gd")
 
 const PERSON_ZOOM_MIN := 3.2
 const PERSON_ZOOM_MAX := 13.0
@@ -65,6 +66,9 @@ var joystick: Control
 var safe_ui: Control
 var mission_panel: PanelContainer
 var mission_label: Label
+## True on the unfolded-portrait top row, where the mission panel is too
+## narrow for the side-mission counter next to a wrapped chapter task.
+var mission_compact := false
 var status_label: Label
 var action_button: Button
 var vehicle_button: Button
@@ -119,6 +123,9 @@ var waldheim_original: Variant = {}
 var in_waldheim := false
 var sternenstadt: Node3D
 var sternenstadt_original: Variant = {}
+## Overall goal: the compass of seven lights on the starting island.
+var goal: Node3D
+var goal_original: Variant = {}
 var save_pending := false
 var camera_clearance = CAMERA_CLEARANCE.new()
 var build_mode := false
@@ -159,6 +166,7 @@ func _ready() -> void:
 				sonnenhafen_original = parser.data.get("sonnenhafen", {})
 				waldheim_original = parser.data.get("waldheim", {})
 				sternenstadt_original = parser.data.get("sternenstadt", {})
+				goal_original = parser.data.get("worldGoal", {})
 				save_blocked = not model.restore(parser.data)
 		if save_blocked:
 			checkpoint_message = "Dein gespeicherter Weltstand konnte nicht geöffnet werden. Er bleibt unverändert. Bitte kehre zur Spielewelt zurück."
@@ -196,6 +204,10 @@ func _ready() -> void:
 	add_child(sternenstadt)
 	if not sternenstadt.setup(self, sternenstadt_original) and not save_blocked:
 		checkpoint_message = "Die Stadtaufträge konnten nicht geladen werden. Deine gespeicherte Sternenstadt bleibt erhalten."
+	goal = WORLD_GOAL.new()
+	add_child(goal)
+	if not goal.setup(self, goal_original) and not save_blocked:
+		checkpoint_message = "Der Lichterkompass konnte nicht geladen werden. Deine gespeicherten Lichter bleiben erhalten."
 	var vegetation_roots: Array[Node3D] = [art.zones.Gartenlandschaft, own_village.region]
 	camera_clearance.attach(vegetation_roots)
 	wonder = WISPS.new()
@@ -223,6 +235,8 @@ func _ready() -> void:
 	_update_mission()
 	if not save_blocked and model.is_complete():
 		_report_completed_reward()
+	if checkpoint_message.is_empty() and goal.adopted > 0:
+		checkpoint_message = "Neu: der Lichterkompass auf der Schatzinsel. %d von 7 Lichtern leuchten schon für das, was du geschafft hast." % goal.adopted
 	if not checkpoint_message.is_empty():
 		status_label.text = checkpoint_message
 	RUNTIME.watch_safe_area(self, _layout)
@@ -504,6 +518,8 @@ func _build_ui() -> void:
 	status_label.add_theme_constant_override("shadow_offset_x", 2)
 	status_label.add_theme_constant_override("shadow_offset_y", 2)
 	safe_ui.add_child(status_label)
+	if is_instance_valid(goal) and goal.unlocked():
+		safe_ui.add_child(goal.build_chip())
 	joystick = STICK.new()
 	joystick.skin = "kart3d"
 	joystick.reduced_motion = reduced_motion
@@ -721,6 +737,11 @@ func _layout() -> void:
 	var mission_width := maxf(48, size.x - margin * 2)
 	if beside_mission:
 		mission_width = minf(610, maxf(48, build_button.position.x - margin * 2))
+	var compact := beside_mission and portrait and mission_width < 480.0
+	if compact != mission_compact:
+		mission_compact = compact
+		if model != null and is_instance_valid(marker):
+			_update_mission()
 	mission_panel.position = Vector2(margin, margin)
 	mission_panel.size = Vector2(mission_width, maxf(64, mission_panel.get_combined_minimum_size().y))
 	if not beside_mission:
@@ -748,6 +769,13 @@ func _layout() -> void:
 		button_bottom = button.position.y - 6
 	var top_bottom := maxf(mission_panel.get_rect().end.y, maxf(map_button.get_rect().end.y, build_button.get_rect().end.y))
 	var status_y := top_bottom + 8
+	var chip: Control = goal.chip if is_instance_valid(goal) else null
+	if is_instance_valid(chip):
+		# A badge on the lower edge of the mission panel; the hint line moves
+		# down by the part that hangs below the panel.
+		chip.size = chip.get_combined_minimum_size()
+		chip.position = Vector2(mission_panel.get_rect().end.x - chip.size.x - 12, mission_panel.get_rect().end.y - chip.size.y * 0.5)
+		status_y = maxf(status_y, chip.get_rect().end.y + 4)
 	status_label.position = Vector2(margin, status_y)
 	status_label.size = Vector2(size.x - 24, 48)
 	if size.y < 420:
@@ -835,7 +863,8 @@ func _physics_process(delta: float) -> void:
 	var harbour_action: String = sonnenhafen.action_label(at)
 	var forest_action: String = waldheim.action_label(at)
 	var city_action: String = sternenstadt.action_label(at)
-	action_button.disabled = driving or (not model.near_current(at) and portal.is_empty() and not friend_available and not figure_available and not crossing_available and harbour_action.is_empty() and forest_action.is_empty() and city_action.is_empty())
+	var compass_action: String = goal.action_label(at)
+	action_button.disabled = driving or (not model.near_current(at) and portal.is_empty() and not friend_available and not figure_available and not crossing_available and harbour_action.is_empty() and forest_action.is_empty() and city_action.is_empty() and compass_action.is_empty())
 	if crossing_available or str(mission.get("id", "")) == "safe_crossing":
 		action_button.text = "Ampelknopf"
 	elif str(mission.get("id", "")) == "school_numbers":
@@ -853,6 +882,8 @@ func _physics_process(delta: float) -> void:
 			action_button.text = forest_action
 		elif not city_action.is_empty():
 			action_button.text = city_action
+		elif not compass_action.is_empty():
+			action_button.text = compass_action
 		elif not portal.is_empty():
 			action_button.text = "Ort öffnen"
 	_refresh_vehicle_button()
@@ -860,6 +891,7 @@ func _physics_process(delta: float) -> void:
 	sonnenhafen.tick(at, driving, delta)
 	waldheim.tick(at, driving, delta)
 	sternenstadt.tick(at, driving, delta)
+	goal.tick(at, delta)
 	if model.observe_crossing(player.position, signal_green, not driving):
 		_completed_step("Du hast auf Grün und den Verkehr geachtet. Jetzt geht es zur Schule!")
 	for friend in residents:
@@ -1245,6 +1277,8 @@ func _interact() -> void:
 			return
 		if sternenstadt.interact(player.position):
 			return
+		if goal.interact(player.position):
+			return
 		var portal := _near_portal()
 		if not portal.is_empty():
 			_open_dialog(str(portal.title), str(portal.description))
@@ -1353,13 +1387,28 @@ func _report_completed_reward() -> bool:
 func _update_mission() -> void:
 	var mission: Dictionary = model.current()
 	marker.visible = not mission.is_empty()
-	mission_label.text = "%s · %d / %d Aufträge\n%s" % [str(mission.get("title", "Deine Welt voller Freunde")), model.completed.size(), STATE.MISSIONS.size(), str(mission.get("lead", "Sonnendorf, Sternenstadt, Sonnenhafen und Waldheim stehen dir offen."))]
+	# The seven lights are shown as a row of dots at the panel edge, so the
+	# mission text keeps its compact height on every screen.
+	var lights: String = goal.hud_text() if is_instance_valid(goal) else ""
+	if is_instance_valid(goal):
+		goal.refresh_chip()
+	mission_label.text = "%s · %d / %d Aufträge\n%s" % [str(mission.get("title", "Deine Welt voller Freunde")), model.completed.size(), STATE.MISSIONS.size(), str(mission.get("lead", _open_world_lead()))]
 	if mission.is_empty():
 		wonder.set_routes(_active_position(), [])
 		var post_briefing: String = friend_post.briefing()
-		if not post_briefing.is_empty():
+		# Finished post no longer covers the next goal; with the compass
+		# unavailable the familiar thank-you stays.
+		if not post_briefing.is_empty() and not (friend_post.model.is_complete() and not lights.is_empty()):
 			mission_label.text = post_briefing
 	var quest_line: String = open_world.hud_line() if is_instance_valid(open_world) else ""
+	# While a chapter task leads, the side-mission counter stays on one line;
+	# its hint returns when the chapter no longer needs the space.
+	if not mission.is_empty() and not quest_line.contains("\n") and quest_line.count(" · ") >= 2:
+		quest_line = " · ".join(quest_line.split(" · ").slice(0, 2))
+	# The narrow top row of an unfolded portrait screen keeps the chapter task
+	# readable; the counter stays on the map and returns on wider screens.
+	if mission_compact and not mission.is_empty():
+		quest_line = ""
 	if not quest_line.is_empty():
 		mission_label.text += "\n" + quest_line
 	var harbour_line: String = sonnenhafen.hud_line() if is_instance_valid(sonnenhafen) else ""
@@ -1369,6 +1418,20 @@ func _update_mission() -> void:
 		mission_label.text = "Waldheim\n" + waldheim.hud_line()
 	if is_instance_valid(sternenstadt) and not sternenstadt.tracked_route().is_empty() and (sternenstadt.region_contains(_active_position()) or waldheim.tracked_route().is_empty()):
 		mission_label.text = "Sternenstadt\n" + sternenstadt.hud_line()
+
+
+## After the first chapter the compass names the next light instead of a
+## general sentence, so the open world always has a next goal.
+func _open_world_lead() -> String:
+	var general := "Sonnendorf, Sternenstadt, Sonnenhafen und Waldheim stehen dir offen."
+	if not is_instance_valid(goal) or not goal.unlocked():
+		return general
+	if goal.model.festival_seen:
+		return "Alle sieben Lichter leuchten. " + general
+	var following: Dictionary = goal.model.next_step(goal.cached)
+	if following.is_empty():
+		return "Alle sieben Lichter leuchten. Geh zum Lichterkompass auf der Schatzinsel."
+	return "Nächstes Licht: %s · %s" % [str(following.title), str(following.where)]
 
 
 func _map_dialog() -> void:
@@ -1395,6 +1458,7 @@ func _map_dialog() -> void:
 	overview.add_places(open_world.map_places())
 	overview.add_places(sonnenhafen.map_places())
 	overview.add_places(waldheim.map_places())
+	overview.add_places(goal.map_places())
 	overview.add_paths(open_world.map_paths())
 	overview.add_paths(sonnenhafen.map_paths())
 	overview.add_paths(waldheim.map_paths())
@@ -1418,6 +1482,10 @@ func _map_dialog() -> void:
 		modal_box.add_child(clue)
 		if friend_post.model.carrying() and map_mission.is_empty():
 			modal_box.add_child(KIT.button("Ziel zeigen lassen", friend_post._show_destination, 180))
+	if goal.unlocked():
+		var compass_button := KIT.button("Lichterkompass · %s" % goal.hud_text(), _open_goal_from_dialog, 180, Color("b8762a"))
+		compass_button.name = "WorldMapCompassButton"
+		modal_box.add_child(compass_button)
 	var journal_button := KIT.button("Aufträge & Figurenkarten", _open_journal_from_dialog, 180, Color("7b5cc4"))
 	journal_button.name = "WorldJournalButton"
 	modal_box.add_child(journal_button)
@@ -1445,6 +1513,11 @@ func _open_journal_from_dialog() -> void:
 	sternenstadt.append_journal()
 
 
+func _open_goal_from_dialog() -> void:
+	_close_dialog()
+	goal.open_overview()
+
+
 func _open_build_from_dialog() -> void:
 	_close_dialog()
 	_toggle_build_mode()
@@ -1458,6 +1531,8 @@ func _pause_menu() -> void:
 	_open_dialog("Deine Welt wartet auf dich", "Deine Aufträge und dein Platz bleiben gespeichert. Du kannst in Ruhe weiter erkunden oder zur Spielewelt zurückgehen.")
 	modal_box.add_child(KIT.button("Weiter erkunden", _close_dialog, 160, Color("1b7d63")))
 	modal_box.add_child(KIT.button("Aufträge & Figurenkarten", _open_journal_from_dialog, 160))
+	if goal.unlocked():
+		modal_box.add_child(KIT.button("Lichterkompass", _open_goal_from_dialog, 160))
 	modal_box.add_child(KIT.button("Zur Spielewelt", _leave, 160))
 
 
@@ -1487,6 +1562,12 @@ func _save() -> bool:
 		data["waldheim"] = waldheim.to_data() if waldheim.save_valid else waldheim_original
 	if is_instance_valid(sternenstadt):
 		data["sternenstadt"] = sternenstadt.to_data() if sternenstadt.save_valid else sternenstadt_original
+	if is_instance_valid(goal):
+		# An unreadable section stays as it was; a save from before the compass has none.
+		if goal.save_valid:
+			data["worldGoal"] = goal.to_data()
+		elif not (goal_original is Dictionary and goal_original.is_empty()):
+			data["worldGoal"] = goal_original
 	file.store_string(JSON.stringify(data))
 	file.flush()
 	var result := file.get_error()

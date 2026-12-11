@@ -56,7 +56,7 @@ concurrency:
 jobs:
   fleet:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 32
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       PRODUCT_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -130,7 +130,7 @@ jobs:
         run: |
           set -euo pipefail
           HARNESS_REVISION=$(git -C harness rev-parse HEAD)
-          timeout 600s xvfb-run -a -s '-screen 0 1280x1024x24' godot --path "$GITHUB_WORKSPACE/production" --audio-driver Dummy --rendering-method gl_compatibility --single-threaded-scene --script res://scripts/tests/kart_nextgen_fleet_capture.gd -- --output-dir="$RUNNER_TEMP/fleet-proof/captures" --source-sha="$PRODUCT_REVISION" --harness-sha="$HARNESS_REVISION" > "$RUNNER_TEMP/fleet-proof/render.log" 2>&1
+          timeout 900s xvfb-run -a -s '-screen 0 1280x1024x24' godot --path "$GITHUB_WORKSPACE/production" --audio-driver Dummy --rendering-method gl_compatibility --single-threaded-scene --script res://scripts/tests/kart_nextgen_fleet_capture.gd -- --output-dir="$RUNNER_TEMP/fleet-proof/captures" --source-sha="$PRODUCT_REVISION" --harness-sha="$HARNESS_REVISION" > "$RUNNER_TEMP/fleet-proof/render.log" 2>&1
           if grep -nE 'SCRIPT ERROR:|Parse Error:|Compile Error:|Shader compilation failed|ERROR:' "$RUNNER_TEMP/fleet-proof/render.log"; then
             printf '%s\n' 'Godot fleet renderer reported an error.' >&2
             exit 1

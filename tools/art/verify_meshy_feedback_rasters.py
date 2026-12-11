@@ -98,14 +98,16 @@ def require_feedback_binding(feedback: dict, expected: set[str], design: dict, l
             and {item["material"] for item in bindings} == expected,
             "Missing or foreign visible material binding")
     owner = feedback["brake_material_owner_id"]
-    require(type(owner) is int and owner > 0, "Invalid brake material owner")
+    # Godot 4 sets the reference bit (1 << 63) in every RefCounted ObjectID, so a
+    # material instance id is a negative signed int64. Only zero means "no object".
+    require(type(owner) is int and owner != 0, "Invalid brake material owner")
     slots = set()
     for binding in bindings:
         slot, material = binding["carrier_surface"], binding["active_material_id"]
         require(type(slot) is int and slot >= 0 and slot not in slots,
                 "Invalid or duplicate visible surface")
         slots.add(slot)
-        require(type(material) is int and material > 0, "Invalid active material")
+        require(type(material) is int and material != 0, "Invalid active material")
         if binding["material"] == "RearBrakeLens":
             require(material == owner, "Visible brake material is disconnected from its owner")
     if prepared:

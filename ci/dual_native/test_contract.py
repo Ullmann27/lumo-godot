@@ -144,7 +144,7 @@ class NativeProducerTests(unittest.TestCase):
 
     def observed_pack_boot(self):
         evidence = Path(__file__).resolve().parents[2] / 'docs/evidence/native-pck-boot-20261130'
-        return json.loads((evidence/'controlled-boot-runtime.json').read_text()), evidence
+        return json.loads((evidence/'hub-puzzle-boot-runtime.json').read_text()), evidence
 
     def test_real_observed_pack_boot_is_accepted_without_retired_controller_marker(self):
         report, evidence = self.observed_pack_boot()
@@ -152,6 +152,12 @@ class NativeProducerTests(unittest.TestCase):
         log = (evidence/'controlled-boot.log').read_text()
         self.assertNotIn('[Lumo] character_ready', log)
         aggregate.validate_boot_log(log)
+
+    def test_retired_hub_music_proof_cannot_accept_the_current_pack(self):
+        _, evidence = self.observed_pack_boot()
+        legacy = json.loads((evidence/'controlled-boot-runtime.json').read_text())
+        with self.assertRaises(prepare.provenance.GateError):
+            aggregate.validate_boot_report(legacy)
 
     def test_pack_boot_rejects_failed_empty_duplicate_and_wrong_route_evidence(self):
         original, _ = self.observed_pack_boot()
@@ -163,6 +169,11 @@ class NativeProducerTests(unittest.TestCase):
             lambda r: r['checks'][0].update(passed=False),
             lambda r: r['checks'].__setitem__(0, r['checks'][1]),
             lambda r: r['observations'].update(hub_scene='res://a_fixture.tscn'),
+            lambda r: r['observations'].update(hub_music_playing=True),
+            lambda r: r['observations'].update(hub_playroom_playing=False),
+            lambda r: r['observations'].update(gameplay_route='games'),
+            lambda r: r['observations'].update(gameplay_music_playing=False),
+            lambda r: r['observations'].update(gameplay_ambience_playing=False),
             lambda r: r['observations'].update(lumo_usable=False),
             lambda r: r['observations'].update(model_load_kind='runtime_glb_fallback'),
         ]

@@ -212,7 +212,8 @@ func _test_thunder() -> void:
 		):
 			bolt_seen = true
 	_check(bolt_seen, "Blitz-Geometrie wurde gezeichnet")
-	_check(slowest < 0.72 and slowest > 0.6, "Treffer: kurz langsamer, kein Stopp (%.2f)" % slowest)
+	# Abschuss 3.12.2026: ein Treffer bremst deutlich (Blitz: auf rund ein Fünftel).
+	_check(slowest <= 0.25 and slowest >= 0.15, "Treffer: bremst deutlich (%.2f)" % slowest)
 	_check(game.opponent_grace_times[0] > 0.0, "Treffer setzt die Schonzeit")
 	_check(game.opponent_spin_times[0] <= 0.0, "kein Dreher, kein hartes Stoppen")
 	await _tick(1.6, at, ahead)
@@ -471,11 +472,20 @@ func _test_meteor() -> void:
 	for _f in range(90):
 		await _tick(STEP, at, ahead)
 		slowest = minf(slowest, ext.speed_factor(0))
-	_check(slowest < 0.65 and slowest > 0.55, "Treffer: kurze Tempoeinbuße (%.2f)" % slowest)
+	# Abschuss 3.12.2026: Volltreffer = Stillstand im Lavabecken, danach wieder anrollen.
+	_check(slowest <= 0.01, "Volltreffer: Stillstand im Lavabecken (%.2f)" % slowest)
+	_check(
+		is_instance_valid(game.rocket_flight) and game.rocket_flight.tumbles.has(0)
+		and str(game.rocket_flight.tumbles[0].kind) == "meteor",
+		"Volltreffer: das Kart zittert im Lavabecken"
+	)
 	_check(
 		int(effect.stats.hits) == 1 and game.opponent_grace_times[0] > 0.0,
 		"ein Treffer, Schonzeit gesetzt"
 	)
+	for _f in range(150):
+		await _tick(STEP, at, ahead)
+	_check(is_equal_approx(ext.speed_factor(0), 1.0), "nach dem Lavabecken rollt das Kart wieder an")
 	await _tick(1.2, at, ahead)
 	_check(is_equal_approx(ext.speed_factor(0), 1.0), "Tempo zurück")
 	# Kein Treffer -> Glutfeld auf sicherer Fahrbahn, wirkt einmal, glüht aus.
@@ -977,7 +987,7 @@ func _test_arc() -> void:
 	var through: Array = [[0.0, 0.0, 0.0], [float(trap.get("progress", at)) - at, 0.2]]
 	await _tick(0.1, at, through)
 	_check(ext.speed_factor(0) < 0.75 and int(effect.stats.hits) == 1, "Durchfahrt bremst kurz")
-	await _tick(1.6, at, through)
+	await _tick(2.3, at, through)
 	_check(
 		effect.active.is_empty() and is_equal_approx(ext.speed_factor(0), 1.0),
 		"Bogen bricht zusammen und verschwindet"

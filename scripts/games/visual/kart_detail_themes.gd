@@ -28,6 +28,14 @@ const WIND_STATION: Array = [
 ]
 
 const THEMES: Dictionary = {
+	"tiefenrausch": {
+		"ground": "road", "road_wear": ["crack", "patch", "rubber"],
+		"clusters": [CANYON, PIT], "cluster_spacing": 1.55, "railside_spacing": 1.55,
+		"search_both_shoulders": true, "brands": ["lumo_kart"],
+		"pad_color": Color("4b4041"), "pad_trim": Color("d8a45d"), "plane_y": -128.0,
+		"lantern": "lamp_post_small", "airship": false,
+		"string_colors": [Color("ffd98a"), Color("d8a45d")],
+	},
 	"windwerk_3000": {
 		"ground": "road", "road_wear": ["patch", "tar", "crack"],
 		"cluster_spacing": 1.85, "railside_spacing": 2.0, "reflectors": false,
@@ -66,6 +74,14 @@ const THEMES: Dictionary = {
 		"edge_tint": Color(1, 1, 1, 0.8), "clusters": [HARBOUR_QUAY, HARBOUR_BOXES, TIRES],
 		"brands": ["milos_muscheln", "sternenbrause", "kometen_kakao"], "flock": "gull_flock",
 		"flock_height": 12.0, "lantern": "buoy", "airship_color": Color("3fd8d0"),
+	},
+	# Signatur-Strecke Sternwarten-Gipfel: Almbankett, Heuballen, Funkschüsseln, kein Luftschiff.
+	"sternwarte_2700": {
+		"ground": "road", "road_wear": ["crack", "patch"], "edge": "leaves",
+		"edge_tint": Color("cfe3a4"), "clusters": [HAY, FOREST, GALAXY, TIRES],
+		"brands": ["sternenbrause", "kometen_kakao", "mondmilch"], "lantern": "lamp_post_small",
+		"airship": false, "flock": "gull_flock", "flock_height": 16.0,
+		"string_colors": [Color("ffe7a3"), Color("ffc86b"), Color("9fb6ff")],
 	},
 	"sonnenhafen": {
 		"ground": "terrain", "min_ground": -1.5,

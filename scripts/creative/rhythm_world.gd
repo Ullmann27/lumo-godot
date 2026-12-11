@@ -1,6 +1,7 @@
 extends Node3D
 const STATE = preload("res://scripts/creative/rhythm_state.gd")
 const TOUR = preload("res://scripts/creative/rhythm_tour.gd")
+const CAREER = preload("res://scripts/creative/rhythm_career.gd")
 const MUSIC = preload("res://scripts/creative/rhythm_audio.gd")
 const KIT = preload("res://scripts/creative/creative_kit.gd")
 const RUNTIME = preload("res://scripts/creative/creative_runtime.gd")
@@ -65,6 +66,10 @@ var audio_latency := 0.0
 var use_audio_clock := false
 var tour_beacons: Array[MeshInstance3D] = []
 var concert: Node3D
+var career = CAREER.new()
+var last_career_result: Dictionary = {}
+var mood_bar: ProgressBar
+var mood_fill: StyleBoxFlat
 
 
 func _ready() -> void:
@@ -80,6 +85,8 @@ func _ready() -> void:
 	progress_read_only = load_error not in [OK, ERR_FILE_NOT_FOUND]
 	if not progress_read_only:
 		progress_read_only = not tour.read_from(progress_config)
+	if not progress_read_only:
+		career.read_from(progress_config, _song_ids())
 	kit.environment(self, LumoEnvironmentCreativePresets.PRESET_RHYTHM_PARTY)
 	kit.box(self, Vector3(0, -0.55, -9), Vector3(23, 1, 49), Color("12081f"))
 	var stage: MeshInstance3D = kit.box(
@@ -209,13 +216,33 @@ func _ui() -> void:
 	goal_banner.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	goal_banner.offset_left = 14
 	goal_banner.offset_right = -14
-	goal_banner.offset_top = -134
-	goal_banner.offset_bottom = -106
+	goal_banner.offset_top = -146
+	goal_banner.offset_bottom = -118
 	goal_banner.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	goal_banner.add_theme_stylebox_override("normal", _hud_label_panel())
 	goal_banner.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	goal_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	safe_ui.add_child(goal_banner)
+	# Stimmungsleiste direkt über den Tasten: füllt sich mit jedem Treffer,
+	# voll = Sternenfieber. Zeigt nur an; Punkte, Sterne und XP ändert sie nicht.
+	mood_bar = ProgressBar.new()
+	mood_bar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	mood_bar.offset_left = 14
+	mood_bar.offset_right = -14
+	mood_bar.offset_top = -113
+	mood_bar.offset_bottom = -104
+	mood_bar.custom_minimum_size.y = 9
+	mood_bar.max_value = 100
+	mood_bar.show_percentage = false
+	mood_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mood_track := StyleBoxFlat.new()
+	mood_track.bg_color = Color("17243f")
+	mood_track.set_corner_radius_all(4)
+	mood_bar.add_theme_stylebox_override("background", mood_track)
+	mood_fill = mood_track.duplicate() as StyleBoxFlat
+	mood_fill.bg_color = Color("70dcf6")
+	mood_bar.add_theme_stylebox_override("fill", mood_fill)
+	safe_ui.add_child(mood_bar)
 	bottom = HBoxContainer.new()
 	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom.offset_top = -100
@@ -272,6 +299,8 @@ func _clear_menu() -> void:
 func _show_start() -> void:
 	_clear_menu()
 	menu_box.add_child(_menu_text("Lumos Sternentour" if tour_mode else "Finde deinen Rhythmus", 27))
+	if not progress_read_only:
+		menu_box.add_child(_menu_text("★ " + career.summary(), 16))
 	menu_box.add_child(KIT.button("Modus: Sternentour" if tour_mode else "Modus: Freies Spielen", _toggle_mode))
 	if tour_mode:
 		var stage: Dictionary = tour.stage(tour_stage, difficulty)
@@ -286,6 +315,9 @@ func _show_start() -> void:
 		menu_box.add_child(_menu_text("Treffe den Ton an der leuchtenden Ziellinie. Jedes Lied hat sein eigenes Muster.", 16))
 		song_button = KIT.button(_song_label(), _next_song)
 		menu_box.add_child(song_button)
+		var medal := career.medal(str(STATE.SONGS[song_index].id), difficulty)
+		if medal > 0:
+			menu_box.add_child(_menu_text("Deine Medaille hier: %s" % CAREER.MEDALS[medal], 15))
 	menu_box.add_child(KIT.button([
 		"Entdecken · mehr Zeit", "Abenteuer · flüssige Folgen", "Sternen-Profi · schneller Takt"
 	][difficulty], _next_difficulty))
@@ -315,7 +347,8 @@ func _toggle_mode() -> void:
 
 
 func _song_label() -> String:
-	return "♫  %s  ·  %d/%d" % [STATE.SONGS[song_index].name, song_index + 1, STATE.SONGS.size()]
+	var song: Dictionary = STATE.SONGS[song_index]
+	return "♫  %s · %s  ·  %d/%d" % [song.name, song.get("style", ""), song_index + 1, STATE.SONGS.size()]
 
 
 func _next_song() -> void:
@@ -349,6 +382,7 @@ func start() -> void:
 	audio_latency = AudioServer.get_output_latency()
 	use_audio_clock = AudioServer.get_driver_name() != "Dummy"
 	last_tour_result.clear()
+	last_career_result.clear()
 	goal_banner.text = tour.goal_text(round_stage, round_difficulty) if round_stage >= 0 else ""
 	_update_tour_landmarks()
 	if concert != null:
@@ -393,7 +427,7 @@ func start() -> void:
 				root.set_meta("slide_target_lane", int(note.target))
 		root.position.x = x
 		note_nodes[i] = root
-	audio.stream = MUSIC.create(model.song, model.duration)
+	audio.stream = MUSIC.create(model.song, model.duration, round_difficulty)
 	running = true
 	paused = false
 	finished = false
@@ -404,6 +438,7 @@ func start() -> void:
 		"0 Punkte · 0× Combo · %s" % STATE.DIFFICULTY_NAMES[round_difficulty]
 	)
 	progress_bar.value = 0
+	_show_mood()
 	_set_play_hud_visible(true)
 
 
@@ -513,7 +548,15 @@ func _process(delta: float) -> void:
 	_animate_performer()
 	_fade_bursts(delta)
 	if concert != null:
-		concert.tick(delta, model.time, 60.0 / float(model.song.get("bpm", 100)), running and not paused, model.held, model.combo)
+		concert.tick(
+			delta,
+			model.time,
+			60.0 / float(model.song.get("bpm", 100)),
+			running and not paused,
+			model.held,
+			# Im Sternenfieber leuchtet die Bühne wie bei einer langen Combo.
+			maxi(model.combo, 20) if running and model.fever_active() else model.combo
+		)
 	if not running or paused:
 		return
 	if resume_countdown > 0:
@@ -524,11 +567,15 @@ func _process(delta: float) -> void:
 		return
 	_sync_music_time(delta)
 	_maybe_cheer()
+	_maybe_fever()
 	_draw_notes()
 	for lamp in lamps:
 		lamp.scale.y = lerpf(lamp.scale.y, 1.0, minf(1, delta * 10))
 	info.text = "%d Punkte · %d× Combo · %s" % [model.total_score(), model.combo, STATE.DIFFICULTY_NAMES[round_difficulty]]
 	feedback.text = model.judgement if model.time > 0 else "Start in %d …" % ceili(-model.time)
+	if model.fever_active() and model.time > 0:
+		feedback.text = "★ Sternenfieber! Doppelte Fans ★\n" + model.judgement
+	_show_mood()
 	progress_bar.value = clampf(model.time / model.duration * 100, 0, 100)
 	if round_stage >= 0:
 		goal_banner.text = "%s · %d/%d Töne" % [TOUR.STAGES[round_stage].title, model.hits, tour.stage(round_stage, round_difficulty).hits]
@@ -564,6 +611,8 @@ func _finish() -> void:
 	progress_config.set_value(str(model.song.id), "best", maxi(old, points))
 	if round_stage >= 0:
 		last_tour_result = tour.record(round_stage, round_difficulty, model.notes, result_id)
+	if not progress_read_only:
+		last_career_result = career.record(str(model.song.id), round_difficulty, model, result_id)
 	var saved := _save_progress()
 	_update_tour_landmarks()
 	if earned > 0:
@@ -613,6 +662,22 @@ func _finish() -> void:
 				"Combo-Bonus: +%d Punkte · +%d XP" % [int(model.combo_bonus), model.combo_xp()], 17
 			)
 		)
+	if bool(last_career_result.get("accepted", false)):
+		var fan_text := "+%d Fans" % int(last_career_result.fans)
+		if model.fever_count > 0:
+			fan_text += " · %d× Sternenfieber" % model.fever_count
+		menu_box.add_child(_menu_text(fan_text, 20))
+		if bool(last_career_result.get("rank_up", false)):
+			menu_box.add_child(
+				_menu_text("Neuer Rang: %s!" % str(last_career_result.rank_title), 22)
+			)
+		if bool(last_career_result.get("medal_new", false)):
+			menu_box.add_child(
+				_menu_text(
+					"Neue Lied-Medaille: %s" % CAREER.MEDALS[int(last_career_result.medal)], 18
+				)
+			)
+		menu_box.add_child(_menu_text(career.summary(), 16))
 	menu_box.add_child(
 		KIT.button("Noch einmal spielen", start, 82, Color(0, 0, 0, 0), "primary")
 	)
@@ -721,12 +786,16 @@ func _reload_progress() -> void:
 		tour.best_hits[key] = maxi(int(tour.best_hits.get(key, 0)), int(disk_tour.best_hits[key]))
 	for key in disk_tour.attempts:
 		tour.attempts[key] = maxi(int(tour.attempts.get(key, 0)), int(disk_tour.attempts[key]))
+	var disk_career = CAREER.new()
+	disk_career.read_from(disk, _song_ids())
+	career.merge(disk_career)
 
 
 func _save_progress() -> bool:
 	if progress_read_only:
 		return false
 	tour.write_to(progress_config)
+	career.write_to(progress_config)
 	if progress_config.save(progress_path + ".tmp") != OK:
 		return false
 	return DirAccess.rename_absolute(progress_path + ".tmp", progress_path) == OK
@@ -842,6 +911,35 @@ func _maybe_cheer() -> void:
 	model.last_cheer = 0
 
 
+## Einmal je Fieberphase: Publikum jubelt, Konfetti, Lumo feiert.
+func _maybe_fever() -> void:
+	if not model.fever_started:
+		return
+	model.fever_started = false
+	if concert != null:
+		concert.cheer(true)
+	if cheer_burst != null:
+		cheer_burst.position = Vector3(0, 2.35, 2.2)
+		cheer_burst.scale = Vector3.ONE * 1.9
+		cheer_burst.visible = true
+	cheer_until = model.time + model.fever_length()
+
+
+func _show_mood() -> void:
+	if mood_bar == null:
+		return
+	var fever: bool = model.fever_active()
+	mood_bar.value = clampf(model.mood * 100.0, 0.0, 100.0)
+	mood_fill.bg_color = Color("ffd45e") if fever else Color("70dcf6").lerp(Color("ffb3f2"), model.mood)
+
+
+func _song_ids() -> Array:
+	var ids: Array = []
+	for song in STATE.SONGS:
+		ids.append(str(song.id))
+	return ids
+
+
 func _fade_bursts(delta: float) -> void:
 	for burst in [hit_burst, cheer_burst]:
 		if burst == null or not burst.visible:
@@ -865,6 +963,8 @@ func _set_play_hud_visible(playing: bool) -> void:
 	info.visible = playing
 	feedback.visible = playing
 	progress_bar.visible = playing
+	if mood_bar != null:
+		mood_bar.visible = playing
 	if not playing:
 		goal_banner.visible = false
 

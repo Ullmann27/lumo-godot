@@ -16,6 +16,8 @@ extends RefCounted
 const LEGACY_FILE := "res://assets/kart/production/parts/kart_parts.glb"
 const SLOT_FILE := "res://assets/kart/production/parts/parts_%s.glb"
 const WORKSHOP_FILE := "res://assets/kart/production/parts/parts_workshop.glb"
+## Mit Meshy erzeugte Bauteile: eigene Szene, je Teil ein Knoten mit dem Teilenamen.
+const MESHY_FILE := "res://assets/kart/production/parts/parts_meshy.tscn"
 const SLOTS: Array[String] = [
 	"engine", "tires", "wing", "booster", "suspension", "steering", "brakes", "gearbox", "ballast"
 ]
@@ -701,6 +703,12 @@ static func catalog() -> Dictionary:
 			for entry in workshop_parts[slot]:
 				entry["file"] = WORKSHOP_FILE
 				_catalog[slot].append(entry)
+		var star_wing := _part("wing", "stern", "Sternflügel", 8, "Wing_Star",
+			{"grip": 1.04, "air_turn": 1.15, "speed": 0.985}, {},
+			"Hält in Kurven besser und lenkt im Sprung etwas stärker. Auf der Geraden fährt das Kart etwas langsamer.",
+			"Halt und Sprunglenkung")
+		star_wing["file"] = MESHY_FILE
+		_catalog["wing"].append(star_wing)
 	return _catalog
 
 

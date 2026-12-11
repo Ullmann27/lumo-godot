@@ -46,6 +46,11 @@ func close_table() -> void:
 
 
 func run() -> void:
+	# Headless starts with a 64x64 window. The skip button then lies outside
+	# the viewport and a real touch on its centre never arrives. Use the same
+	# explicit phone-landscape size as cards_table_regression (SHAPES[1]).
+	var back: Vector2i = root.size
+	root.size = Vector2i(1280, 720)
 	var bridge = root.get_node("HostBridge")
 	var options: Dictionary = bridge._options.duplicate(true)
 	if not shots.is_empty():
@@ -97,6 +102,7 @@ func run() -> void:
 	await close_table()
 	DirAccess.remove_absolute(save_path)
 	bridge._options = options
+	root.size = back
 	RenderingServer.render_loop_enabled = true
 	root.get_node("GameSoundscape").release_audio()
 	await create_timer(0.35).timeout

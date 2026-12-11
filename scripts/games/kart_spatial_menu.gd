@@ -9,17 +9,31 @@ const SHOWROOM = preload("res://scripts/games/kart_garage_showroom.gd")
 const PARTS_BAY = preload("res://scripts/games/kart_parts_bay.gd")
 ## Große Karten für „Fahrer“ und „Tempo & Gegner“ (Auftrag 18.11., Abschnitt 4).
 const SECTIONS = preload("res://scripts/games/kart_menu_sections.gd")
+const HOME_SHOWCASE = preload("res://scripts/games/kart_home_showcase.gd")
+const HOME_GLOW_SHADER := "res://assets/shaders/kart_menu_home_glow.gdshader"
 ## Wächter der 3D-Vorschau (siehe _watch_preview).
 const PREVIEW_WATCH_SECONDS: float = 5.0
 const PREVIEW_PIXEL_SECONDS: float = 20.0
 const PREVIEW_REPAIR_GAP: float = 30.0
 const PREVIEW_REPAIR_LIMIT: int = 6
+# A resumed Android surface can be blank before the regular 20-second check.
+# Let its viewport draw, then require a second bad pixel sample before repair.
+const PREVIEW_RETURN_SETTLE_SECONDS := 0.60
+const PREVIEW_RETURN_CONFIRM_SECONDS := 0.30
+const GARAGE_VIEW_TURNS := 8
+const GARAGE_VIEW_TURN_DEGREES := 4.0
+## „Lumos Gesicht“ (Eintrag 7 der Ansichten): die frontale Nahaufnahme des echten Kopfes.
+const FACE_VIEW := 6
+## The established close-up angle of kart_garage_menu.gd: almost frontal, a little above.
+const FACE_VIEW_DIRECTION := Vector3(0.0, 0.18, -2.42)
+const FACE_VIEW_FOV := 34.0
 ## „Teile wechseln“ + „Werte“ beim gewählten Kart (Garage), siehe kart_parts_bay.gd.
 var parts_bay
 ## Gründe der Reparaturen durch den Vorschau-Wächter (für Tests und Protokoll).
 var preview_repairs: Array[String] = []
 var service_station
 var home_promenade
+var home_showcase
 var track_stage
 var track_pass
 var _pinch = STAGE_PINCH.new()
@@ -38,13 +52,56 @@ var _home_camera_focus := Vector3.ZERO
 var _home_camera_offsets := Vector2.ZERO
 var _home_mode := ""
 var _home_environment: Environment
+var _home_atmosphere: Node3D
+var _home_glow_materials: Array[ShaderMaterial] = []
 var _studio_ambient := Color.WHITE
 var _studio_ambient_energy := 0.46
 var _studio_sky: Sky
 var _preview_watch_time := 0.0
 var _preview_pixel_time := 0.0
 var _preview_since_repair := PREVIEW_REPAIR_GAP
+var _preview_return_due := -1.0
+var _preview_return_reason := ""
 
+
+# The same live kart stays on the turntable while the child changes the studio.
+const STUDIO_NAMES := ["Sonnenpass", "Polarlicht", "Vulkaninsel"]
+const STUDIO_COLORS := [
+	["231856", "ff7043", "42f5ff"],
+	["052b52", "20dda4", "91faff"],
+	["481635", "ff3924", "ffca38"],
+]
+var _horizon: ShaderMaterial
+var _studio_time := 0.0
+var _studio_index := 0
+
+func _select(key: String, value: String) -> void:
+	if step == 2 and key == "kart" and value == str(setup.kart) and _spatial_ready:
+		_studio((_studio_index + 1) % STUDIO_NAMES.size())
+		return
+	super._select(key, value)
+
+func _studio(index: int) -> void:
+	_studio_index = index
+	var colors: Array = STUDIO_COLORS[index]
+	for i in range(STUDIO_NAMES.size()):
+		view_choice.set_item_text(7 + i, ("✓ " if i == index else "") + "Licht · " + STUDIO_NAMES[i])
+	garage_interior.materials.wall.albedo_color = Color(colors[0]).lightened(0.16)
+	garage_interior.materials.floor.albedo_color = Color("303950")
+	garage_interior.materials.podium.albedo_color = Color(colors[2]).lightened(0.38)
+	var panel := _selection_surface.get_theme_stylebox("panel") as StyleBoxFlat
+	panel.bg_color = Color("0c1435f5")
+	panel.border_color = Color(colors[2])
+	panel.set_border_width_all(2)
+	panel.border_width_top = 5
+	panel.set_corner_radius_all(18)
+	panel.shadow_color = Color(Color(colors[0]), 0.45)
+	panel.shadow_size = 8
+	if _horizon != null:
+		_horizon.set_shader_parameter("sky", Color(colors[0]))
+		_horizon.set_shader_parameter("rim", Color(colors[1]))
+		_horizon.set_shader_parameter("neon", Color(colors[2]))
+	view_choice.tooltip_text = "Kamera und Licht · " + STUDIO_NAMES[index]
 
 func _ready() -> void:
 	super._ready()
@@ -64,7 +121,7 @@ func _ready() -> void:
 	_selection_surface.name = "ReadableSelectionSurface"
 	_selection_surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var surface := _status_glass()
-	surface.bg_color = Color(0.018, 0.045, 0.11, 0.91)
+	surface.bg_color = Color(0.024, 0.075, 0.20, 0.93)
 	surface.set_content_margin_all(0)
 	_selection_surface.add_theme_stylebox_override("panel", surface)
 	add_child(_selection_surface)
@@ -104,6 +161,12 @@ func _ready() -> void:
 	garage_interior.materials.podium.metallic = 0.2
 	garage_interior.materials.podium.roughness = 0.3
 	_style_view_choice()
+	var screen := garage_interior.root.find_child("SunsetLedWall", true, false) as MeshInstance3D
+	if screen != null:
+		_horizon = screen.material_override as ShaderMaterial
+	for studio in STUDIO_NAMES:
+		view_choice.add_item("Licht · " + studio)
+	_studio(0)
 	parts_bay = PARTS_BAY.new()
 	add_child(parts_bay)
 	parts_bay.setup(self)
@@ -113,6 +176,7 @@ func _ready() -> void:
 	home_promenade = HOME_PROMENADE.new()
 	preview.add_child(home_promenade)
 	home_promenade.build()
+	_install_home_atmosphere()
 	for child in preview.get_children():
 		if child is WorldEnvironment and child.environment != null:
 			_home_environment = child.environment
@@ -143,6 +207,8 @@ func set_landing_active(active: bool) -> void:
 	preview_camera.make_current()
 	_sync_home_stage()
 	_fit_welcome_camera()
+	if active:
+		_queue_preview_return_check()
 
 
 func set_landing_stage_region(region: Rect2) -> void:
@@ -175,7 +241,7 @@ func _refresh() -> void:
 		parts_bay._sync()
 	subtitle.hide()
 	SECTIONS.build(self, step, _select)
-	title_label.text = ["Rennen", "Dein Fahrer", "Deine Garage", "Rennwelten", "Tempo & Gegner"][step]
+	title_label.text = ["Rennen", "Dein Fahrer", "Lumos Boxengasse", "Rennwelten", "Tempo & Gegner"][step]
 	_update_track_goals()
 	track_stage.sync()
 	_apply_responsive_layout.call_deferred()
@@ -269,13 +335,71 @@ func _sync_home_stage() -> void:
 	var home_visible := _landing_active and step == 0
 	home_promenade.set_active(home_visible and visible and _application_active, reduced_motion)
 	garage_interior.root.visible = not home_visible and step != 3
+	if is_instance_valid(_home_atmosphere):
+		_home_atmosphere.visible = home_promenade.visible
+		if is_instance_valid(home_showcase):
+			home_showcase.set_track(str(setup.track))
+			home_showcase.set_active(home_promenade.visible, reduced_motion)
+		for glow in _home_glow_materials:
+			glow.set_shader_parameter("motion", 0.0 if reduced_motion else 1.0)
 	if _home_environment != null:
-		_home_environment.ambient_light_color = Color("284286") if home_visible else _studio_ambient
-		_home_environment.ambient_light_energy = 0.36 if home_visible else _studio_ambient_energy
+		# Etwas mehr kühles Grundlicht: Kart und Fahrer stehen nicht mehr im Schwarzen.
+		_home_environment.ambient_light_color = Color("3554b4") if home_visible else _studio_ambient
+		_home_environment.ambient_light_energy = 0.50 if home_visible else _studio_ambient_energy
 		var workshop_visible := step == 2 and visible and _application_active and not _landing_active
 		if workshop_visible and _studio_sky == null:
 			_studio_sky = SHOWROOM.studio_sky()
 		SHOWROOM.apply_reflections(_home_environment, _studio_sky, workshop_visible)
+
+
+## Tiefe und Licht für die Startbühne: Lichtteich unter dem Kart, Horizontschein an
+## der Rückwand und ein kühles Kantenlicht. Die Halle, das Kart und der Fahrer
+## bleiben dieselben; alles hier ist nur auf dem Startbild sichtbar.
+func _install_home_atmosphere() -> void:
+	var shader := load(HOME_GLOW_SHADER) as Shader
+	if shader == null:
+		return
+	_home_atmosphere = Node3D.new()
+	_home_atmosphere.name = "HomeStageAtmosphere"
+	_home_atmosphere.visible = false
+	preview.add_child(_home_atmosphere)
+	var pool_mesh := PlaneMesh.new()
+	pool_mesh.size = Vector2(15.0, 15.0)
+	_home_glow("HomeFloorLightPool", pool_mesh, Vector3(0, -0.052, 0.6), Color("6fdcff"), Color("2a48ff"), 0.50, false)
+	var horizon_mesh := QuadMesh.new()
+	horizon_mesh.size = Vector2(35.0, 12.5)
+	_home_glow("HomeHorizonGlow", horizon_mesh, Vector3(0, 4.9, 28.7), Color("9a7dff"), Color("1f5cff"), 0.62, true)
+	var rim := OmniLight3D.new()
+	rim.name = "HomeCoolRimLight"
+	rim.position = Vector3(-1.6, 2.2, 2.6)
+	rim.light_color = Color("7fdcff")
+	rim.light_energy = 1.1
+	rim.light_specular = 0.25
+	rim.omni_range = 6.5
+	rim.shadow_enabled = false
+	_home_atmosphere.add_child(rim)
+	# Lebendige Bühne: LED-Wand mit der gewählten Strecke, Spiegelung, Lichtkegel, Funken.
+	home_showcase = HOME_SHOWCASE.new()
+	_home_atmosphere.add_child(home_showcase)
+	home_showcase.build()
+
+
+func _home_glow(label: String, mesh: PrimitiveMesh, at: Vector3, inner: Color, outer: Color,
+		strength: float, horizon: bool) -> void:
+	var material := ShaderMaterial.new()
+	material.shader = load(HOME_GLOW_SHADER)
+	material.set_shader_parameter("inner_color", inner)
+	material.set_shader_parameter("outer_color", outer)
+	material.set_shader_parameter("strength", strength)
+	material.set_shader_parameter("horizon", 1.0 if horizon else 0.0)
+	var instance := MeshInstance3D.new()
+	instance.name = label
+	instance.mesh = mesh
+	instance.position = at
+	instance.material_override = material
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_home_atmosphere.add_child(instance)
+	_home_glow_materials.append(material)
 
 
 func _advance_home_camera(delta: float) -> void:
@@ -335,9 +459,7 @@ func _notification(what: int) -> void:
 			_queue_preview_render_scale()
 			_fit_welcome_camera.call_deferred()
 		_sync_home_stage()
-		# Nach der Rückkehr in die App sofort prüfen, ob die Vorschau noch zeichnet.
-		_preview_watch_time = PREVIEW_WATCH_SECONDS
-		_preview_pixel_time = PREVIEW_PIXEL_SECONDS
+		_queue_preview_return_check()
 
 
 func _next() -> void:
@@ -578,7 +700,7 @@ func _apply_responsive_layout() -> void:
 	view_choice.fit_to_longest_item = not side_toolbar
 	view_choice.clip_text = side_toolbar and not two_rows
 	var short_label := (side_toolbar and not two_rows) or narrow
-	view_choice.set_item_text(0, "Rundum" if short_label else "Rundum ansehen")
+	view_choice.set_item_text(0, "Licht & Blick" if short_label else "Licht & Kamera")
 	var actions := Rect2()
 	if landscape_workshop:
 		var view_width := choices_rect.size.x
@@ -627,6 +749,10 @@ func _stage_rect(control: Control, rect: Rect2, ui_scale: float) -> void:
 
 
 func _choose_preview_view(index: int, animate: bool = true) -> void:
+	if index >= 7 and index < 10:
+		_studio(index - 7)
+		view_choice.select(inspection_view)
+		return
 	_camera_zoom = 1.0
 	if is_instance_valid(preview_camera):
 		preview_camera.h_offset = 0.0
@@ -634,6 +760,9 @@ func _choose_preview_view(index: int, animate: bool = true) -> void:
 	super._choose_preview_view(index, animate)
 	_sync_workshop_host()
 	if step == 3 or inspection_view == 0:
+		return
+	if inspection_view == FACE_VIEW:
+		_fit_face_camera()
 		return
 	# The live studio is a room. Inspection cameras must stay on the model
 	# side of its walls and ceiling, including while changing projection.
@@ -658,6 +787,8 @@ func _fit_welcome_camera() -> void:
 	if inspection_view != 0 and step != 3:
 		preview_camera.h_offset = 0.0
 		preview_camera.v_offset = 0.0
+		if inspection_view == FACE_VIEW:
+			_fit_face_camera()
 		return
 	if parts_bay != null and parts_bay.is_open() and step == 2:
 		parts_bay.fit_camera(_visible_stage_region())
@@ -683,7 +814,7 @@ func _fit_welcome_camera() -> void:
 		# The landscape drawer offsets the optical origin to the left. A
 		# shallow view from the right keeps that origin inside the service bay
 		# instead of backing through the left wall while framing the whole kart.
-		direction = Vector3(1.6, 0.82, -4.6).normalized()
+		direction = Vector3(2.4, 0.52, -4.6).normalized() if aspect >= 1.0 else Vector3(1.6, 0.82, -4.6).normalized()
 	# Fahrer: nah an Figur und Cockpit, leicht von vorn – Gesicht und Silhouette groß.
 	var driver_stage: bool = step == 1 and inspection_view == 0
 	# Hauptmenü (offenes Fold): Kart und Lumo füllen die linke Bühne; der Lichtring darf
@@ -724,6 +855,8 @@ func _fit_welcome_camera() -> void:
 					for y in [0.95, 2.02]:
 						for z in [-0.55, 0.4]:
 							points.append(preview_kart.to_global(Vector3(x, y, z)))
+		if garage_stage:
+			points.append_array(service_station.workbench_points())
 		if garage_stage and aspect >= 1.0:
 			var plinth: MeshInstance3D = garage_interior.turntable.get_parent().get_node("GarageTurntablePlinth")
 			var base := plinth.mesh as CylinderMesh
@@ -735,35 +868,65 @@ func _fit_welcome_camera() -> void:
 			var group := AABB(points[0], Vector3.ZERO)
 			for point in points:
 				group = group.expand(point)
+			focus.y = group.get_center().y
 			focus.x = group.get_center().x * 0.6
 			focus.z = group.get_center().z * 0.6
-	var distance := 6.0 if step == 3 else (2.6 if garage_stage or driver_stage or landing_stage else 4.8)
+	var start_distance := 6.0 if step == 3 else (2.6 if garage_stage or driver_stage or landing_stage else 4.8)
+	var distance := start_distance
 	preview_camera.keep_aspect = Camera3D.KEEP_HEIGHT
 	preview_camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	preview_camera.fov = 40.0 if aspect < 1.0 else 35.0
-	for attempt in range(64):
-		preview_camera.position = focus + direction * distance
-		preview_camera.look_at(focus)
-		var height := 2.0 * distance * tan(deg_to_rad(preview_camera.fov * 0.5))
-		preview_camera.h_offset = -height * aspect * (region.get_center().x - 0.5)
-		preview_camera.v_offset = height * (region.get_center().y - 0.5)
-		var fits := true
-		for point in points:
-			if preview_camera.is_position_behind(point) or not target.has_point(preview_camera.unproject_position(point)):
-				fits = false
+	# Android-Rundgang 10.12.2026 (2400 x 1080 mit Statusleiste, Kameraaussparung und
+	# Navigationsleiste): Die knappere freie Bühne schob die Kamera samt seitlichem
+	# Bildversatz (h_offset verschiebt das Auge) hinter die rechte Garagenwand. Die
+	# Karts-Seite zeigte nur Wand. Ist die Sicht verdeckt, dreht die Kamera schrittweise
+	# frontaler und passt das Bild neu ein; Ausschnitt und Abstandsregeln bleiben gleich.
+	for turn in range(GARAGE_VIEW_TURNS + 1):
+		distance = start_distance
+		for attempt in range(64):
+			preview_camera.position = focus + direction * distance
+			preview_camera.look_at(focus)
+			var height := 2.0 * distance * tan(deg_to_rad(preview_camera.fov * 0.5))
+			preview_camera.h_offset = -height * aspect * (region.get_center().x - 0.5)
+			preview_camera.v_offset = height * (region.get_center().y - 0.5)
+			# Centre the actual projected silhouette, including the near edge of
+			# the turntable. Its perspective bounds differ from the 3D midpoint.
+			if garage_stage and aspect >= 1.0 and not points.is_empty():
+				for correction in range(2):
+					var projected := Rect2(preview_camera.unproject_position(points[0]), Vector2.ZERO)
+					for point in points:
+						projected = projected.expand(preview_camera.unproject_position(point))
+					var shift := (projected.get_center() - target.get_center()) * height / pixels.y
+					preview_camera.h_offset += shift.x
+					preview_camera.v_offset -= shift.y
+			var fits := true
+			for point in points:
+				if preview_camera.is_position_behind(point) or not target.has_point(preview_camera.unproject_position(point)):
+					fits = false
+					break
+			if fits:
 				break
-		if fits:
+			distance *= 1.045 if garage_stage else 1.08
+		# User-requested inspection zoom is applied after the default complete-subject
+		# fit. Section changes restore that fit; no UI positions or hitboxes move.
+		if step != 3 and not is_equal_approx(_camera_zoom, 1.0):
+			var fitted_offset := Vector2(preview_camera.h_offset, preview_camera.v_offset)
+			distance *= _camera_zoom
+			preview_camera.position = focus + direction * distance
+			preview_camera.look_at(focus)
+			var height := 2.0 * distance * tan(deg_to_rad(preview_camera.fov * 0.5))
+			preview_camera.h_offset = -height * aspect * (region.get_center().x - 0.5)
+			preview_camera.v_offset = height * (region.get_center().y - 0.5)
+			if garage_stage and aspect >= 1.0:
+				preview_camera.h_offset = fitted_offset.x * _camera_zoom
+				preview_camera.v_offset = fitted_offset.y * _camera_zoom
+		var blocked_side := garage_view_blocked_side() if garage_stage else 0
+		if blocked_side == 0:
 			break
-		distance *= 1.08
-	# User-requested inspection zoom is applied after the default complete-subject
-	# fit. Section changes restore that fit; no UI positions or hitboxes move.
-	if step != 3 and not is_equal_approx(_camera_zoom, 1.0):
-		distance *= _camera_zoom
-		preview_camera.position = focus + direction * distance
-		preview_camera.look_at(focus)
-		var height := 2.0 * distance * tan(deg_to_rad(preview_camera.fov * 0.5))
-		preview_camera.h_offset = -height * aspect * (region.get_center().x - 0.5)
-		preview_camera.v_offset = height * (region.get_center().y - 0.5)
+		if turn == GARAGE_VIEW_TURNS:
+			push_warning("[KartMenu] garage_view_blocked")
+			break
+		direction = direction.rotated(Vector3.UP, blocked_side * deg_to_rad(GARAGE_VIEW_TURN_DEGREES))
 	_camera_progress = 1.0
 	_camera_ready = true
 	_camera_focus = focus
@@ -773,6 +936,114 @@ func _fit_welcome_camera() -> void:
 		_home_camera_focus = focus
 		_home_camera_offsets = Vector2(preview_camera.h_offset, preview_camera.v_offset)
 		_advance_home_camera(0.0)
+
+
+## Lumos Gesicht: der echte 3D-Kopf (animiertes Rig, sonst Fahrerfigur bzw. Kopfgelenk)
+## liegt vollständig im Bühnenteil, den kein Menü verdeckt. Bis 11.12.2026 zielte die
+## Nahaufnahme fest auf die Mitte des ganzen Bildes; in der Garage verdeckte die untere
+## Knopfleiste dadurch die untere Gesichtshälfte. Blickwinkel und Brennweite bleiben.
+func _fit_face_camera() -> void:
+	if inspection_view != FACE_VIEW or step == 3 or not _spatial_ready:
+		return
+	if not is_instance_valid(preview_camera) or not is_instance_valid(preview_viewport) or preview_viewport.size.y <= 0:
+		return
+	var points := _face_subject_points()
+	if points.is_empty():
+		return
+	var parent := preview_camera.get_parent_node_3d()
+	var to_parent: Transform3D = parent.global_transform.affine_inverse() if parent != null else Transform3D.IDENTITY
+	var bounds := AABB(points[0], Vector3.ZERO)
+	for point in points:
+		bounds = bounds.expand(point)
+	var focus: Vector3 = to_parent * bounds.get_center()
+	var direction := FACE_VIEW_DIRECTION.normalized()
+	var region := _visible_stage_region()
+	var pixels := Vector2(preview_viewport.size)
+	var target := Rect2(region.position * pixels, region.size * pixels)
+	# A little air around ears and chin inside the free stage.
+	target = target.grow(-minf(target.size.x, target.size.y) * 0.06)
+	var keep_transform := preview_camera.transform
+	var keep_projection := preview_camera.projection
+	var keep_fov := preview_camera.fov
+	var to_world: Transform3D = parent.global_transform if parent != null else Transform3D.IDENTITY
+	preview_camera.keep_aspect = Camera3D.KEEP_HEIGHT
+	preview_camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	preview_camera.fov = FACE_VIEW_FOV
+	# Inspection views keep a centred lens (no h/v offset). The camera turns slightly
+	# instead, so the head lands in the free stage; the eye stays where it was.
+	preview_camera.h_offset = 0.0
+	preview_camera.v_offset = 0.0
+	# Same distance as the established close-up (about 2.4 m); only farther when the
+	# free stage is too small for the whole head.
+	var distance := FACE_VIEW_DIRECTION.length()
+	for attempt in range(64):
+		preview_camera.position = focus + direction * distance
+		var height := 2.0 * distance * tan(deg_to_rad(FACE_VIEW_FOV * 0.5))
+		var look := focus
+		for correction in range(4):
+			preview_camera.look_at(to_world * look)
+			var projected := Rect2(preview_camera.unproject_position(points[0]), Vector2.ZERO)
+			for point in points:
+				projected = projected.expand(preview_camera.unproject_position(point))
+			var shift := (projected.get_center() - target.get_center()) * height / pixels.y
+			look += preview_camera.transform.basis.x * shift.x - preview_camera.transform.basis.y * shift.y
+		preview_camera.look_at(to_world * look)
+		var fits := true
+		for point in points:
+			if preview_camera.is_position_behind(point) or not target.has_point(preview_camera.unproject_position(point)):
+				fits = false
+				break
+		if fits:
+			break
+		distance *= 1.06
+	_camera_to = preview_camera.transform
+	_camera_to_focus = focus
+	_camera_to_fov = FACE_VIEW_FOV
+	_camera_to_projection = Camera3D.PROJECTION_PERSPECTIVE
+	if _camera_progress < 1.0:
+		# The move from the previous view keeps animating towards the fitted pose.
+		preview_camera.transform = keep_transform
+		preview_camera.projection = keep_projection
+		preview_camera.fov = keep_fov
+	else:
+		_camera_focus = focus
+
+
+## Punkte rund um den tatsächlich gezeigten Kopf: Ohren, Wangen, Kinn und Schnauze.
+func _face_subject_points() -> Array[Vector3]:
+	var points: Array[Vector3] = []
+	if not is_instance_valid(preview_kart):
+		return points
+	var center := Vector3.INF
+	if is_instance_valid(preview_kart.lumo_animation) and preview_kart.lumo_animation.actor != null:
+		var actor = preview_kart.lumo_animation.actor
+		var bone: int = actor.skeleton.find_bone("Head")
+		if bone >= 0:
+			center = actor.skeleton.to_global(actor.skeleton.get_bone_global_pose(bone).origin)
+	if center == Vector3.INF and is_instance_valid(preview_kart.production_driver):
+		# Seated production rivals: the top of their real mesh silhouette.
+		var body := _driver_subject_points()
+		if not body.is_empty():
+			var bounds := AABB(body[0], Vector3.ZERO)
+			for point in body:
+				bounds = bounds.expand(point)
+			var top := bounds.end.y
+			var middle := bounds.get_center()
+			for x in [-0.4, 0.4]:
+				for y in [top - 0.78, top]:
+					for z in [-0.3, 0.3]:
+						points.append(Vector3(middle.x + x, y, middle.z + z))
+			return points
+	if center == Vector3.INF and is_instance_valid(preview_kart.head):
+		center = preview_kart.head.global_position
+	if center == Vector3.INF:
+		return points
+	for offset in [
+		Vector3(0.0, 0.46, 0.0), Vector3(-0.37, 0.08, 0.0), Vector3(0.37, 0.08, 0.0),
+		Vector3(0.0, -0.30, 0.0), Vector3(0.0, -0.05, -0.32),
+	]:
+		points.append(center + offset)
+	return points
 
 
 func _visible_stage_region() -> Rect2:
@@ -816,6 +1087,27 @@ func _visible_stage_region() -> Rect2:
 	return Rect2((clear.position - stage.position) / stage.size, clear.size / stage.size)
 
 
+## Steht das Auge der Vorschaukamera (Position samt h_offset/v_offset) in oder hinter
+## einer Seitenwand der Garage, sieht das Kind nur Wand statt Kart. 0 = freie Sicht,
+## sonst die Seite der Wand (+1 rechts, -1 links) im Raum der Garage.
+func garage_view_blocked_side() -> int:
+	if garage_interior.is_empty() or not is_instance_valid(preview_camera) or not is_instance_valid(preview_kart):
+		return 0
+	var room: Node3D = garage_interior.root
+	if not is_instance_valid(room) or not room.is_visible_in_tree():
+		return 0
+	var eye: Vector3 = preview_camera.get_camera_transform().origin
+	var subject: Vector3 = preview_kart.global_position + Vector3.UP * 0.5
+	for wall_name in ["GarageLeftWall", "GarageRightWall"]:
+		var wall := room.get_node_or_null(wall_name) as MeshInstance3D
+		if wall == null or not wall.is_visible_in_tree():
+			continue
+		var bounds: AABB = (wall.global_transform * wall.get_aabb()).grow(0.12)
+		if bounds.has_point(eye) or bounds.intersects_segment(eye, subject) != null:
+			return 1 if room.to_local(eye).x > 0.0 else -1
+	return 0
+
+
 ## The production animals are authored seated. Their real mesh bounds include
 ## different ears, tails and shells; the original Lumo keeps his measured head fit.
 func _driver_subject_points() -> Array[Vector3]:
@@ -840,7 +1132,7 @@ func _stage_subject_points(close_up: bool = false) -> Array[Vector3]:
 		var bounds: AABB = mesh.get_aabb()
 		for corner in range(8):
 			points.append(mesh.to_global(bounds.get_endpoint(corner)))
-	if is_instance_valid(preview_kart.lumo_animation):
+	if is_instance_valid(preview_kart.lumo_animation) and preview_kart.lumo_animation.is_visible_in_tree():
 		var skeleton: Skeleton3D = preview_kart.lumo_animation.actor.skeleton
 		var head := skeleton.find_bone("Head")
 		var head_point := skeleton.to_global(skeleton.get_bone_global_pose(head).origin)
@@ -875,12 +1167,19 @@ func _process(delta: float) -> void:
 		return
 	_sync_workshop_host()
 	_sync_home_stage()
+	if step == 2 and not _landing_active and _application_active and not reduced_motion and graphics_profile != "low" and _horizon != null:
+		_studio_time += delta
+		_horizon.set_shader_parameter("drift", 0.035 * sin(_studio_time * 0.23))
 	service_station.advance(delta)
 	home_promenade.advance(delta)
+	if is_instance_valid(home_showcase):
+		home_showcase.advance(delta)
 	if _landing_active and str(setup.mode) != _home_mode:
 		_home_mode = str(setup.mode)
 		_home_camera_phase = 1.0 if reduced_motion else 0.0
-		if is_instance_valid(preview_kart.lumo_animation):
+		# A missing preview may coincide with a mode change on this frame.
+		# Skip the nod, not the repair check below.
+		if is_instance_valid(preview_kart) and is_instance_valid(preview_kart.lumo_animation):
 			preview_kart.lumo_animation.play_menu_behavior("agree_nod")
 	_advance_home_camera(delta)
 	_watch_preview(delta)
@@ -911,10 +1210,33 @@ func handle_back() -> bool:
 ## Größenwechsel nachstellen. Darum prüft die Vorschau sich selbst: alle 5 s ihren Zustand,
 ## alle 20 s zusätzlich das tatsächlich gezeichnete Bild. Fehlt etwas, wird sie neu aufgebaut
 ## und der Grund ins Protokoll (logcat) geschrieben, damit ein Gerätelauf die Ursache zeigt.
+func _queue_preview_return_check() -> void:
+	_preview_return_due = PREVIEW_RETURN_SETTLE_SECONDS
+	_preview_return_reason = ""
+	_preview_watch_time = 0.0
+	_preview_pixel_time = 0.0
+
+
 func _watch_preview(delta: float) -> void:
 	_preview_since_repair += delta
 	if not visible or not _application_active or step == 3 or is_instance_valid(workshop_view):
 		_preview_watch_time = 0.0
+		return
+	if _preview_return_due >= 0.0:
+		_preview_return_due -= delta
+		if _preview_return_due <= 0.0:
+			_preview_return_due = -1.0
+			var state_problem := preview_problem()
+			if not state_problem.is_empty():
+				repair_preview(state_problem)
+			else:
+				var pixel_problem := preview_pixels_problem()
+				if not pixel_problem.is_empty():
+					if not _preview_return_reason.is_empty():
+						repair_preview(pixel_problem)
+					else:
+						_preview_return_reason = pixel_problem
+						_preview_return_due = PREVIEW_RETURN_CONFIRM_SECONDS
 		return
 	_preview_watch_time += delta
 	_preview_pixel_time += delta
@@ -937,6 +1259,8 @@ func preview_problem() -> String:
 		return "vorschau_ohne_flaeche"
 	if preview_viewport.render_target_update_mode == SubViewport.UPDATE_DISABLED:
 		return "vorschau_angehalten"
+	if preview_viewport.disable_3d:
+		return "vorschau_3d_aus"
 	if not preview_camera.is_current():
 		return "kamera_nicht_aktiv"
 	return _preview_kart_problem()
@@ -957,6 +1281,11 @@ func _preview_kart_problem() -> String:
 		subject = parts_bay.preview_framing_point(preview_kart)
 	if not preview_camera.is_position_in_frustum(subject):
 		return "kart_ausserhalb_bild"
+	# Im Bildausschnitt, aber hinter einer Garagenwand: Das Bild ist nicht einfarbig,
+	# zeigt aber kein Kart (Android-Rundgang 10.12.2026).
+	if step == 2 and inspection_view == 0 and not (parts_bay != null and parts_bay.is_open()) \
+			and garage_view_blocked_side() != 0:
+		return "kart_verdeckt"
 	return ""
 
 
@@ -1022,6 +1351,7 @@ func repair_preview(reason: String) -> bool:
 	if is_instance_valid(preview_viewport):
 		if reason in ["bild_fehlt", "bild_leer", "bild_einfarbig"]:
 			_renew_render_target()
+		preview_viewport.disable_3d = false
 		preview_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	# Der Drehpunkt der Vorschau steht immer im Ursprung (nur seine Drehung wird animiert).
 	if is_instance_valid(preview_pivot):

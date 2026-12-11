@@ -18,6 +18,8 @@ const GOLD: Color = Color("ffcc60")
 const WOOD: Color = Color("966037")
 const STONE: Color = Color("bfa47b")
 const CHUNK: float = 160.0
+## Strips across the drawn road deck (see _road).
+const DECK_COLUMNS: int = 8
 
 
 static func build(world, geometry_only: bool) -> void:
@@ -84,6 +86,42 @@ static func _quad(tool: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vect
 		tool.set_normal(normal)
 		tool.set_uv(uv[index])
 		tool.add_vertex(points[index])
+
+
+## One 2 m deck span as DECK_COLUMNS strips that share their corner
+## vertices (indexed: 2 x (DECK_COLUMNS + 1) vertices instead of 6 per
+## strip). Every strip has the corners, normal, UV, winding and diagonal
+## _span()/_quad() would give it; kart_world.deck_clearance() relies on that
+## diagonal. Returns the next free vertex index of tool.
+static func _deck_span(tool: SurfaceTool, a: float, b: float, pa: Vector3, pb: Vector3,
+		ba: Basis, bb: Basis, ha: float, hb: float, first: int) -> int:
+	var normal: Vector3 = ba.y.lerp(bb.y, 0.5).normalized()
+	var near: Array[Vector3] = []
+	var far: Array[Vector3] = []
+	for column in range(DECK_COLUMNS + 1):
+		var u: float = float(column) / float(DECK_COLUMNS) * 2.0 - 1.0
+		var at_a: Vector3 = pa + ba.x * (ha * u) + ba.y * 0.0
+		var at_b: Vector3 = pb + bb.x * (hb * u) + bb.y * 0.0
+		near.append(at_a)
+		far.append(at_b)
+		tool.set_normal(normal)
+		tool.set_uv(Vector2(ha * u, a))
+		tool.add_vertex(at_a)
+		tool.set_normal(normal)
+		tool.set_uv(Vector2(hb * u, b))
+		tool.add_vertex(at_b)
+	for column in range(DECK_COLUMNS):
+		# _quad(left a, right a, right b, left b): diagonal left a -> right b.
+		var left_a: int = first + column * 2
+		var left_b: int = left_a + 1
+		var right_a: int = left_a + 2
+		var right_b: int = left_a + 3
+		var order: Array[int] = [left_a, right_a, right_b, left_a, right_b, left_b]
+		if (near[column + 1] - near[column]).cross(far[column + 1] - near[column]).dot(normal) > 0.0:
+			order = [left_a, right_b, right_a, left_a, left_b, right_b]
+		for index: int in order:
+			tool.add_index(index)
+	return first + (DECK_COLUMNS + 1) * 2
 
 
 static func _new_surface() -> SurfaceTool:
@@ -166,24 +204,44 @@ static func _road(world, data: Dictionary) -> void:
 		var caps: SurfaceTool = _new_surface()
 		var underside: SurfaceTool = _new_surface()
 		var wrote: bool = false
+		var deck_vertices: int = 0
+		# Road frame, centre line point and width of every sample are evaluated
+		# once and shared by all strips of both neighbouring spans. Previously
+		# each 2 m span re-evaluated frame() about 48 times through _strip() and
+		# position_at(). position_at(d, lateral) is exactly centre + frame.x *
+		# lateral, so every vertex, normal and UV stays bit-identical.
+		var frames: Array[Basis] = []
+		var centres: Array[Vector3] = []
+		var halves: Array[float] = []
+		for d: float in samples:
+			frames.append(world.frame(d))
+			centres.append(world.curve.sample_baked(fposmod(d, world.length), true))
+			halves.append(world.road_width_at(d) * 0.5)
 		for index in range(samples.size() - 1):
 			var a: float = samples[index]
 			var b: float = samples[index + 1]
 			if b - a < 0.001 or _inside_cut((a + b) * 0.5, cuts):
 				continue
 			wrote = true
-			var ba: Basis = world.frame(a)
-			var bb: Basis = world.frame(b)
-			var ha: float = world.road_width_at(a) * 0.5
-			var hb: float = world.road_width_at(b) * 0.5
-			_strip(world, deck, a, b, -ha, ha, -hb, hb, 0.0)
+			var ba: Basis = frames[index]
+			var bb: Basis = frames[index + 1]
+			var pa: Vector3 = centres[index]
+			var pb: Vector3 = centres[index + 1]
+			var ha: float = halves[index]
+			var hb: float = halves[index + 1]
+			# The deck is 14-16 m wide. As one quad per 2 m it folded along its
+			# diagonal wherever the bank changes and lay up to 10 cm above the
+			# road between two rows (Apex 1167 m); tyres dipped into that fold.
+			# DECK_COLUMNS strips of about 1.9 m follow the road surface. Same
+			# vertices on both edges, same UV (lateral metres, distance).
+			deck_vertices = _deck_span(deck, a, b, pa, pb, ba, bb, ha, hb, deck_vertices)
 			for side: float in [-1.0, 1.0]:
-				_strip(world, paint, a, b, side * (ha - 0.28), side * (ha - 0.10), side * (hb - 0.28), side * (hb - 0.10), 0.018)
+				_span(paint, a, b, pa, pb, ba, bb, side * (ha - 0.28), side * (ha - 0.10), side * (hb - 0.28), side * (hb - 0.10), 0.018)
 				var curb_tool: SurfaceTool = red if floori(a / 3.0) % 2 == 0 else paint
-				_strip(world, curb_tool, a, b, side * ha, side * (ha + 0.60), side * hb, side * (hb + 0.60), 0.028)
-				_strip(world, teal, a, b, side * (ha + 0.60), side * (ha + 1.20), side * (hb + 0.60), side * (hb + 1.20), -0.025)
-				var left: Vector3 = world.position_at(a, side * (ha + 0.30))
-				var right: Vector3 = world.position_at(b, side * (hb + 0.30))
+				_span(curb_tool, a, b, pa, pb, ba, bb, side * ha, side * (ha + 0.60), side * hb, side * (hb + 0.60), 0.028)
+				_span(teal, a, b, pa, pb, ba, bb, side * (ha + 0.60), side * (ha + 1.20), side * (hb + 0.60), side * (hb + 1.20), -0.025)
+				var left: Vector3 = pa + ba.x * (side * (ha + 0.30))
+				var right: Vector3 = pb + bb.x * (side * (hb + 0.30))
 				# Open rails retain the view of the coast and supported lower decks.
 				for band: Vector2 in [Vector2(0.18, 0.36), Vector2(0.51, 0.65), Vector2(0.83, 0.96)]:
 					_quad(walls, left + ba.y * band.x, right + bb.y * band.x,
@@ -212,6 +270,14 @@ static func _road(world, data: Dictionary) -> void:
 		_mesh(segment, "DeckFoundation", underside, foundation)
 	world.set_meta("reference_road_chunks", chunk_count)
 	world.set_meta("reference_road_gaps", cuts)
+
+
+## _strip() with the frames and centre points of both ends already known.
+static func _span(tool: SurfaceTool, a: float, b: float, pa: Vector3, pb: Vector3,
+		ba: Basis, bb: Basis, la: float, ra: float, lb: float, rb: float, rise: float) -> void:
+	_quad(tool, pa + ba.x * la + ba.y * rise, pa + ba.x * ra + ba.y * rise,
+		pb + bb.x * rb + bb.y * rise, pb + bb.x * lb + bb.y * rise,
+		ba.y.lerp(bb.y, 0.5).normalized(), Vector2(la, a), Vector2(ra, a), Vector2(rb, b), Vector2(lb, b))
 
 
 static func _strip(world, tool: SurfaceTool, a: float, b: float, la: float, ra: float,
@@ -405,14 +471,30 @@ static func _ground_at(data: Dictionary, d: float) -> bool:
 
 
 static func _coast_section(world, data: Dictionary, d: float, side: float) -> Array[Vector3]:
+	# All points of one section lie at the same distance d. Its road frame and
+	# centre point are evaluated once; world.position_at(d, lateral) is exactly
+	# centre + frame.x * lateral, so every point stays bit-identical while
+	# frame() runs once instead of up to about 33 times per section.
+	var basis: Basis = world.frame(d)
+	var centre: Vector3 = world.curve.sample_baked(fposmod(d, world.length), true)
 	var half: float = world.road_width_at(d) * 0.5
 	var inner: float = half + 1.24
 	var outer: float = (74.0 if side < 0.0 else 44.0) + sin(d * 0.011 + side) * 7.0 + sin(d * 0.027) * 3.5
+	# The horizontal distance to the nearest road sample changes by at most the
+	# lateral step between two probes (frame.x is a unit vector), so probes up
+	# to (distance - 10 m) further out cannot be near the road and are skipped.
+	# A 0.25 m margin covers float rounding; the first near probe and therefore
+	# the outer edge stay exactly the same.
+	var clear_until: float = -INF
 	for step in range(ceili((outer - half - 6.0) / 4.0)):
 		var lateral: float = half + 6.0 + float(step) * 4.0
-		if world._near_road(world.position_at(d, side * lateral), 10.0):
+		if lateral <= clear_until:
+			continue
+		var nearest: float = world._nearest_horizontal(centre + basis.x * (side * lateral)).x
+		if nearest < 10.0:
 			outer = maxf(inner + 4.0, lateral - 4.0)
 			break
+		clear_until = lateral + nearest - 10.25
 	var plateau: float = half + 6.2
 	var civic: bool = false
 	if side < 0.0 and d < 120.0:
@@ -435,7 +517,7 @@ static func _coast_section(world, data: Dictionary, d: float, side: float) -> Ar
 	var angle: float = acos(clampf(before.dot(after), -1.0, 1.0))
 	if turn * side < 0.0:
 		ridge *= 1.0 - smoothstep(0.12, 0.65, angle)
-	var road_y: float = world.position_at(d).y
+	var road_y: float = (centre + basis.x * 0.0).y
 	var sea: float = float(data.sea_level)
 	# Rock faces and grass benches share all border vertices. The previous
 	# six-point section stretched one brown slope across most of each view.
@@ -449,15 +531,15 @@ static func _coast_section(world, data: Dictionary, d: float, side: float) -> Ar
 		high + ridge * 0.38, high + ridge * 0.70, high + ridge * 0.70,
 		high + ridge * 0.96, high + ridge * 0.96, middle, lower, lower,
 		sea + 1.4, sea + 1.0, sea + 0.25]
-	var result: Array[Vector3] = [world.position_at(d, side * inner) - Vector3.UP * 0.20]
+	var result: Array[Vector3] = [centre + basis.x * (side * inner) - Vector3.UP * 0.20]
 	for index in range(fractions.size()):
 		var u: float = fractions[index]
 		var irregular: float = sin(d * 0.09 + u * 12.0) * minf(0.65, room * 0.025) * sin(PI * u)
-		var p: Vector3 = world.position_at(d, side * (plateau + room * u + irregular))
+		var p: Vector3 = centre + basis.x * (side * (plateau + room * u + irregular))
 		var erosion: float = (sin(d * 0.15 + u * 8.0) * 0.55 + sin(d * 0.39 + u * 12.0) * 0.30)
 		p.y = heights[index] + erosion * sin(PI * u) * smoothstep(5.0, 18.0, room)
 		result.append(p)
-	var seabed: Vector3 = world.position_at(d, side * (outer + 3.0))
+	var seabed: Vector3 = centre + basis.x * (side * (outer + 3.0))
 	seabed.y = sea - 7.0
 	result.append(seabed)
 	return result
@@ -478,6 +560,55 @@ static func _coast_placement(world, data: Dictionary, d: float, lateral: float) 
 	return at
 
 
+static func _coast_key(d: float) -> int:
+	return floori(d / CHUNK) * ceili(CHUNK / 6.0) + floori(fmod(d, CHUNK) / 6.0)
+
+
+static func _projected_height(at: Vector3, a: Vector3, b: Vector3, c: Vector3) -> float:
+	if at.x < minf(a.x, minf(b.x, c.x)) or at.x > maxf(a.x, maxf(b.x, c.x)) \
+		or at.z < minf(a.z, minf(b.z, c.z)) or at.z > maxf(a.z, maxf(b.z, c.z)):
+		return NAN
+	var ab := Vector2(b.x - a.x, b.z - a.z)
+	var ac := Vector2(c.x - a.x, c.z - a.z)
+	var point := Vector2(at.x - a.x, at.z - a.z)
+	var area := ab.cross(ac)
+	if absf(area) < 0.00001:
+		return NAN
+	var u := point.cross(ac) / area
+	var v := ab.cross(point) / area
+	if u < -0.00001 or v < -0.00001 or u + v > 1.00001:
+		return NAN
+	return a.y + (b.y - a.y) * u + (c.y - a.y) * v
+
+
+## The cached vertices are the ones passed to the rendered quad at build time.
+## Adjacent strips are searched because bank and curvature displace the
+## horizontal projection of a shoulder. No match means no authored surface.
+static func detail_coast_height(world, d: float, side: float, at: Vector3, road_y: float) -> float:
+	var terrain: Node3D = world.get_node_or_null("ConnectedLagoonHeadlands")
+	if terrain == null:
+		return NAN
+	var strips: Dictionary = terrain.get_meta("detail_support_strips", {})
+	var checked: Dictionary = {}
+	var best := -INF
+	var slot := 0 if side < 0.0 else 1
+	for offset: int in [0, -6, 6, -12, 12, -18, 18, -24, 24]:
+		var key := _coast_key(fposmod(d + float(offset), world.length))
+		if checked.has(key) or not strips.has(key):
+			continue
+		checked[key] = true
+		var pair: Array = strips[key][slot]
+		var a: Array = pair[0]
+		var b: Array = pair[1]
+		for layer in range(a.size() - 1):
+			var height := _projected_height(at, a[layer], a[layer + 1], b[layer + 1])
+			if is_nan(height):
+				height = _projected_height(at, a[layer], b[layer + 1], b[layer])
+			if not is_nan(height) and height >= road_y - 2.6 and height <= road_y + 1.2:
+				best = maxf(best, height)
+	return NAN if best == -INF else best
+
+
 static func _coastal_ground(world, data: Dictionary) -> void:
 	var stone: ShaderMaterial = _stone_material(Color("c18c60"))
 	stone.set_shader_parameter("vegetation_cover", 0.10)
@@ -486,7 +617,15 @@ static func _coastal_ground(world, data: Dictionary) -> void:
 	var terrain := Node3D.new()
 	terrain.name = "ConnectedLagoonHeadlands"
 	world.add_child(terrain)
+	var support_strips: Dictionary = {}
 	var built: int = 0
+	# Adjacent 6 m strips share their border section exactly: the end distance
+	# of one strip is the start distance of the next, chunk borders included.
+	# _coast_section is a pure function of the finished road, so the end
+	# section is carried over instead of being sampled a second time. Strips
+	# after a gap (bridge, bay, cut) do not match and are sampled as before.
+	var carried_at: Array[float] = [NAN, NAN]
+	var carried: Array = [[], []]
 	for chunk in range(ceili(float(world.length) / CHUNK)):
 		var rock := _new_surface()
 		var turf := _new_surface()
@@ -498,9 +637,18 @@ static func _coastal_ground(world, data: Dictionary) -> void:
 			var b: float = minf(a + 6.0, finish)
 			if not _ground_at(data, a + 0.01) or not _ground_at(data, b - 0.01):
 				continue
+			var support_pair: Array = []
 			for side in [-1.0, 1.0]:
-				var left: Array[Vector3] = _coast_section(world, data, a, side)
+				var slot: int = 0 if side < 0.0 else 1
+				var left: Array[Vector3]
+				if carried_at[slot] == a:
+					left = carried[slot]
+				else:
+					left = _coast_section(world, data, a, side)
 				var right: Array[Vector3] = _coast_section(world, data, b, side)
+				carried_at[slot] = b
+				carried[slot] = right
+				support_pair.append([left, right])
 				for layer in range(left.size() - 1):
 					var a0: Vector3 = left[layer]
 					var a1: Vector3 = left[layer + 1]
@@ -514,10 +662,12 @@ static func _coastal_ground(world, data: Dictionary) -> void:
 					var grass_bench: bool = layer in [0, 3, 5, 7, 10] and normal.y > 0.64 and minf(a0.y, a1.y) > float(data.sea_level) + 1.1
 					_quad(turf if grass_bench else rock, a0, a1, b1, right[layer], normal)
 				wrote = true
+			support_strips[chunk * ceili(CHUNK / 6.0) + index] = support_pair
 		if wrote:
 			_mesh(terrain, "Cliff_%03d" % chunk, rock, stone)
 			_mesh(terrain, "Terrace_%03d" % chunk, turf, grass)
 			built += 1
+	terrain.set_meta("detail_support_strips", support_strips)
 	world.set_meta("reference_connected_coast_chunks", built)
 
 
