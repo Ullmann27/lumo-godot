@@ -28,6 +28,9 @@ func run() -> void:
 	await process_frame
 	var menu = game.reference_landing
 	menu._open_overlay("race")
+	menu.contest_tab.pressed.emit()
+	menu.find_child("SoccerModes",true,false).pressed.emit()
+	check(menu.find_child("soccer",true,false).is_visible_in_tree() and not menu._live_start.visible,"Spielart ohne fremden Startknopf")
 	menu.find_child("soccer", true, false).pressed.emit()
 	await process_frame
 	var ball = game.ball
@@ -63,6 +66,27 @@ func run() -> void:
 		game._start_selected_race({"mode":"arena","arena_rule":rule,"track":"sonnenhafen","driver":"fox","kart":"comet"})
 		await process_frame
 		ball = game.ball
+		if rule == "blitz":
+			ball.state.saves = 7
+			ball.state.v = Vector3.BACK*16
+			ball._strike(game,0,Vector3.FORWARD,Vector3.ZERO,false)
+			check(ball.state.saves == 8 and ball.state.side == -1, "Parade öffnet die andere Hälfte")
+			check(ball.state.v.length() <= 26.001 and ball.depth*2 / ball.state.v.length() >= 1.5, "Flugzeit bei Höchsttempo")
+			ball.tick(game,DT)
+			check(ball.state.side == -1,"Offene Hälfte bleibt stabil")
+			ball.state.side = 1
+		if rule == "assist":
+			ball.state.v = Vector3.BACK*10
+			ball.state.last = 1
+			ball.state.touch = 0.0
+			ball._strike(game,0,Vector3.FORWARD,Vector3.ZERO,false)
+			check(ball.state.bonus == 0,"Vorlage erkannt")
+			ball.state.clock += 0.3
+			ball._strike(game,0,Vector3.FORWARD,Vector3.ZERO,true)
+			check(ball.state.bonus == -1 and ball.state.v.length() > 32,"Abschlussbonus")
+			ball.state.clock += 0.3
+			ball._strike(game,0,Vector3.FORWARD,Vector3.ZERO,true)
+			check(ball.state.bonus == -1 and ball.state.v.length() <= 32.001,"Kein doppelter Bonus")
 		ball.state.clock = 119.995
 		ball.state.p = Vector3(3,ball.R,-ball.depth-ball.R+0.2)
 		ball.state.v = Vector3(0,0,-23)
@@ -70,6 +94,8 @@ func run() -> void:
 		check(ball.state.limit==150 and ball.state.score[0]==0, "Verlängerung ohne verspätetes Tor")
 		ball.tick(game,DT)
 		check(ball.state.over and ball.state.score[0]==1, "Entscheidung durch ein Tor")
+		if rule == "blitz":
+			check(ball.state.saves == 0,"Nach Tor wieder Stufe eins")
 		ball.state.over = false
 		ball.state.score = [2,2]
 		ball.state.limit = 120

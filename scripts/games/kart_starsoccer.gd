@@ -12,6 +12,7 @@ var variant := "soccer"
 var depth := 28.8
 var orb: MeshInstance3D
 var shadow: MeshInstance3D
+var facets: Node3D
 var lights := []
 var state := {
 	"p": Vector3.UP*R, "v": Vector3.ZERO, "clock": 0.0, "limit": 120.0,
@@ -43,6 +44,14 @@ func build(game, rule: String) -> void:
 		depth = 21.6
 	state.module = int(game.setup_snapshot.get("ball_module",0))
 	orb = _piece(Vector3.UP*R, Vector3.ONE*R*2, Color("ffe490"), true)
+	facets = Node3D.new()
+	add_child(facets)
+	for face in [Vector3.UP,Vector3.DOWN,Vector3.LEFT,Vector3.RIGHT,Vector3.FORWARD,Vector3.BACK]:
+		var badge := _piece(Vector3.ZERO,Vector3(0.95,0.95,0.19),Color("21406d"),true)
+		badge.reparent(facets,false)
+		badge.position = face*(R-0.05)
+		badge.basis = Basis.looking_at(face,Vector3.RIGHT if absf(face.y)>0.9 else Vector3.UP)
+		badge.scale = Vector3(0.95,0.95,0.19)
 	shadow = _piece(Vector3.UP*0.04, Vector3(2.4,0.045,2.4), Color("102538"), true)
 	_piece(Vector3.UP*0.021,Vector3(WIDTH*2,0.03,0.15),Color("bfebef"))
 	for side in [-1,1]:
@@ -57,8 +66,18 @@ func build(game, rule: String) -> void:
 				crystal.rotation.z = x*(i-3)*0.13
 		_piece(Vector3(0,BAR,side*depth),Vector3(2*GOAL,0.35,0.35),color)
 		_piece(Vector3(0,0.04,side*depth),Vector3(2*GOAL,0.04,0.3),color)
+		for post in range(-5,6):
+			_piece(Vector3(post,BAR/2,side*(depth+2)),Vector3(0.04,BAR,0.04),color)
+		for row in range(1,6):
+			_piece(Vector3(0,row,side*(depth+2)),Vector3(GOAL*2,0.04,0.04),color)
 		if variant == "blitz":
 			lights.append(_piece(Vector3(0,BAR+0.5,side*depth),Vector3(GOAL,0.4,0.6),Color("fff36d")))
+	# Blue has a single stripe, orange two. Keep these out of the collision model.
+	for id in range(1,4):
+		var color := Color("49e3ff") if id == 1 else Color("fb8c55")
+		for i in (1 if id == 1 else 2):
+			var badge := _piece(Vector3(0,2.52+0.22*i,0),Vector3(1.05,0.15,0.28),color)
+			badge.reparent(kart(game,id),false)
 	kickoff(game)
 
 
@@ -71,12 +90,15 @@ func kickoff(game) -> void:
 	state.v = Vector3.ZERO
 	state.spin = 0.0
 	state.last = -1
+	state.saves = 0
+	state.swap = state.clock
 	state.bonus = -1
 	state.previous.clear()
 	for id in 4:
 		var actor := kart(game,id)
+		var flank := 1 if (state.score[0]+state.score[1])%2 == 0 else -1
 		var heading := 0.0 if id < 2 else PI
-		actor.position = Vector3([-4,5,4,-5][id],0.035,[0.58,0.78,-0.6,-0.77][id]*depth)
+		actor.position = Vector3(flank*[-3,1,3,-1][id],0.035,[0.52,0.78,-0.62,-0.78][id]*depth)
 		actor.rotation.y = heading
 		state.previous.append(actor.position)
 		if id == 0:
@@ -90,6 +112,7 @@ func kickoff(game) -> void:
 
 func draw_ball() -> void:
 	orb.position = state.p
+	facets.position = state.p
 	shadow.position = Vector3(state.p.x,0.04,state.p.z)
 	orb.material_override.emission = Color("71ffff") if state.bonus >= 0 else Color("ef9a34")
 	for bar in lights:
@@ -114,17 +137,28 @@ func _pilot(game, dt: float) -> void:
 		var attack := -1 if team == 0 else 1
 		var goal := Vector3(0,0,attack*depth)
 		var target := aim - goal*0.095
-		if id != state.strikers[team]:
+		var guarding: bool = attack*state.v.z < -3 and attack*state.p.z < 6
+		if guarding and id%2 == 1:
+			# Stay behind the shot and intercept its projected path, even when
+			# the nearest-player role switches just before the goal line.
+			var line := -attack*(depth-4)
+			var eta := clampf((line-state.p.z)/state.v.z,0,1.3)
+			var x := clampf(state.p.x+state.v.x*eta,-GOAL,GOAL)
+			target = Vector3(x,0,line)
+		elif id != state.strikers[team]:
 			target = Vector3(clampf(aim.x*0.6,-GOAL,GOAL),0,-attack*(depth-4))
 			if attack*aim.z > 3:
 				target = Vector3(-signf(aim.x)*8,0,aim.z*0.48)
 		elif actor.position.distance_to(aim) < 4:
 			target = aim
 		var delta := _bound(target) - actor.position
-		var heading := rotate_toward(actor.rotation.y,atan2(-delta.x,-delta.z),dt*4.8)
+		var desired := atan2(-delta.x,-delta.z)
+		if delta.length_squared() < 0.36:
+			desired = 0.0 if team == 0 else PI
+		var heading := rotate_toward(actor.rotation.y,desired,dt*4.8)
 		actor.rotation.y = heading
 		game.opponent_headings[id-1] = heading
-		var pace := minf(14.5, delta.length()*5)
+		var pace := minf(14.5, delta.length()*5) * clampf(-actor.basis.z.dot(delta.normalized()),0,1)
 		actor.position = _bound(actor.position-actor.basis.z*pace*dt)
 		actor.set_motion(pace,0,false,false)
 
@@ -165,9 +199,10 @@ func _strike(game, id: int, n: Vector3, motion: Vector3, active: bool) -> void:
 		speed = 24
 	if variant == "assist":
 		if state.bonus == id and state.until > state.clock:
-			speed *= 1.15
+			if front.dot(n) >= 0.75 and dir.z*sign_z > 0.75:
+				speed *= 1.15
 			state.bonus = -1
-		elif state.last == (id^1) and state.clock-state.touch <= 3.0:
+		elif state.last == (id^1) and state.clock-state.touch <= 3.0 and state.v.dot(n) < -1.0:
 			state.bonus = id
 			state.until = state.clock+2.5
 		else:
@@ -184,7 +219,7 @@ func _strike(game, id: int, n: Vector3, motion: Vector3, active: bool) -> void:
 			1: dir.y = 0.38
 			2: dir = dir.lerp(state.p.direction_to(Vector3(0,R,sign_z*depth)),0.4)
 	state.v = dir.normalized()*minf(speed,26 if variant=="blitz" else 36)
-	state.spin = front.cross(n).y * 0.4
+	state.spin = front.cross(n).y * (0.08 if variant == "blitz" else 0.4)
 	state.last = id
 	state.touch = state.clock
 	state.ready[id] = state.clock + 0.23
@@ -222,6 +257,9 @@ func _step(game, dt: float, start: float, end: float, total: float) -> void:
 		v.z *= -0.74
 	state.v = v
 	state.p = q
+	var axis := Vector3.UP.cross(q-p)
+	if axis.length_squared()>0.00001:
+		facets.rotate(axis.normalized(),axis.length()/R)
 	for id in 4:
 		var actor := kart(game,id)
 		var prev: Vector3 = state.previous[id]
@@ -249,10 +287,11 @@ func tick(game, dt: float) -> void:
 	if dt_active > 0:
 		game.player.position = _bound(game.player.position)
 		_pilot(game,dt_active)
+		var goals: int = state.score[0]+state.score[1]
 		var count := maxi(1,ceili(dt_active*120))
 		for i in count:
 			_step(game,dt_active/count,float(i)/count,float(i+1)/count,dt_active)
-			if state.over:
+			if goals != state.score[0]+state.score[1]:
 				break
 		for id in 4:
 			state.previous[id] = kart(game,id).position

@@ -42,6 +42,9 @@ func run() -> void:
 	await process_frame
 	var menu = game.reference_landing
 	menu._open_overlay("race")
+	menu.contest_tab.pressed.emit()
+	menu.find_child("WorkshopModes",true,false).pressed.emit()
+	check(menu.find_child("Kit2",true,false).is_visible_in_tree() and not menu._live_start.visible,"Spielart ohne fremden Startknopf")
 	menu.find_child("Kit2", true, false).pressed.emit()
 	menu.find_child("Workshop", true, false).pressed.emit()
 	await process_frame
@@ -67,6 +70,7 @@ func run() -> void:
 		if game.finished:
 			break
 	check(game.finished and game.result_payload.get("arenaRule") == "workshop", "Duellende")
+	check(game.elapsed == 120.0,"Exaktes Spielende")
 	print("Workshop scores ",game.arena_scores,game.opponent_scores)
 	game._start_selected_race({"mode":"race","race_rule":"hearts","track":"tiefenrausch","driver":"fox","kart":"comet"})
 	game.countdown = 0

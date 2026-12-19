@@ -14,6 +14,7 @@ func _run() -> void:
 	game.lightweight = true
 	game.race_seed = test_seed
 	var args := OS.get_cmdline_user_args()
+	var stride := 15 if "--four-fps" in args else 10
 	if "--max-tuning" in args:
 		var workshop = game._ensure_workshop()
 		workshop.save_enabled = false
@@ -46,18 +47,19 @@ func _run() -> void:
 		else:
 			fixture_speed = -1.0
 		_tick()
-		if frame % 10 == 0:
-			await _video_frame_to(output,frame/10)
+		if frame % stride == 0:
+			await _video_frame_to(output,frame/stride)
 		if frame % 300 == 0:
 			print(frame," ",game.distance," ",game.reset_count," milo ",game.opponent_distances[0]," ",game.opponent_lanes[0])
 		if game.distance >= game.track_length+15:
 			break
 	print("lap ",game.elapsed," ",game.checkpoint_index," ",game.reset_count)
-	_write(output.path_join("events.json"), {"events":game.reference_runtime.evidence,
+	_write(output.path_join("events.json"), {"events":game.reference_runtime.evidence if is_instance_valid(game.reference_runtime) else [],
 		"seconds":game.elapsed,"checkpoints":game.checkpoint_index,"resets":game.reset_count,
 		"kart":game.selected_kart,"factors":game.kart_factors,"difficulty":game.difficulty,
-		"track":part,"fps":6,"seed":test_seed})
+		"track":part,"fps":60/stride,"seed":test_seed})
 	_require(game.checkpoint_index == 8 and game.reset_count == 0,"clean lap")
-	_require(game.reference_runtime.completed_passages.has(Vector2i(-1,0)) == ("--alternate" in args),"player path")
+	if is_instance_valid(game.reference_runtime):
+		_require(game.reference_runtime.completed_passages.has(Vector2i(-1,0)) == ("--alternate" in args),"player path")
 	game.abandoned = true
 	quit(0 if failures.is_empty() else 1)

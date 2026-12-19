@@ -683,6 +683,8 @@ func _build_world() -> void:
 		if setup_snapshot.get("arena_rule") in SOCCER.MODES:
 			ball = SOCCER.new()
 		arena.build(lightweight, is_instance_valid(ball))
+		if is_instance_valid(ball) or (combat != null and setup_snapshot.get("field")!="shaft"):
+			arena.waterfront(is_instance_valid(ball))
 		track_length = 240
 		if setup_snapshot.get("arena_rule", "") in ["battle", "workshop"]:
 			battle = ARENA_BATTLE.new()
@@ -2772,6 +2774,10 @@ func _race_physics_step(delta: float) -> void:
 			racing = true
 			_update_audio()
 	if racing and not paused and not finished:
+		if mode == "arena":
+			var remaining := maxf(0.0,arena_time_limit()-elapsed)
+			if remaining <= delta + 0.0000001:
+				delta = remaining
 		elapsed += delta
 		var axis: float = Input.get_axis("ui_left", "ui_right")
 		if Input.is_physical_key_pressed(KEY_A):
@@ -4897,6 +4903,8 @@ func _use_item() -> void:
 
 
 func _update_arena(delta: float) -> void:
+	if is_instance_valid(arena.harbor):
+		arena.harbor.sync(elapsed)
 	if is_instance_valid(ball):
 		ball.tick(self,delta)
 		return
@@ -6432,11 +6440,14 @@ func _rebuild_graphics() -> void:
 	var saved_combat: Dictionary = combat.snapshot() if combat != null else {}
 	var saved_protection := [rocket_fairness._protect_until, rocket_fairness._hit_protect_until]
 	var saved_crane: float = reference_runtime.crane_start if is_instance_valid(reference_runtime) else -1
+	var on_outing := is_instance_valid(outing) and outing.entered
 	var saved_ball: Dictionary = ball.state.duplicate(true) if is_instance_valid(ball) else {}
 	var saved_battle_item := item
 	var saved_battle_charges := item_charges
 	var saved_item_ext: Dictionary = item_ext.save_state() if is_instance_valid(item_ext) else {}
 	_build_world()
+	if is_instance_valid(outing):
+		outing.entered = on_outing
 	if combat != null:
 		combat.restore(saved_combat)
 		if is_instance_valid(item_runtime):

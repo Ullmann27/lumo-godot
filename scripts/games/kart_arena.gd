@@ -1,6 +1,8 @@
 extends Node3D
 ## Original circular crystal arena; its flat surface supports completely free driving.
 const RADIUS: float = 39.0
+const SHIPYARD = preload("res://scripts/games/kart_shipyard.gd")
+var harbor: SHIPYARD
 var pickups: Array[Vector3] = []
 var obstacles: Array[Vector3] = []
 
@@ -48,6 +50,12 @@ func build(lightweight: bool, pitch := false) -> void:
 		for i in range(10):
 			var angle: float = TAU * i / 10 + ring * 0.018
 			pickups.append(Vector3(cos(angle), 0.9, sin(angle)) * Vector3(ring, 1, ring))
+
+func waterfront(pitch: bool) -> void:
+	harbor = SHIPYARD.new()
+	add_child(harbor)
+	harbor.build(self,pitch)
+
 
 func _material(color: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
