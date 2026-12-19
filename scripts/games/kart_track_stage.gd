@@ -9,6 +9,7 @@ const UI = preload("res://scripts/games/kart_ui_theme.gd")
 const CARD = preload("res://scripts/games/kart_track_card.gd")
 const CHOICE = preload("res://scripts/games/kart_menu_choice.gd")
 const PLAYER = preload("res://scripts/games/kart_track_preview_player.gd")
+const PORTAL_ROAD = preload("res://scripts/games/kart_portal/portal_road.gd")
 const REFERENCES = preload("res://scripts/games/kart_reference_courses.gd")
 const STAGE_DIR := "res://assets/kart/track_stage/"
 const FALLBACK_DIR := "res://assets/kart/neon_previews/"
@@ -335,7 +336,10 @@ func _refresh_map() -> void:
 		map_view.queue_redraw()
 		return
 	var route: Curve3D
-	if REFERENCES.has(track_id):
+	if track_id == "portal_expedition_qa":
+		# The stage defers its 3D world, so sample the production curve directly.
+		route = PORTAL_ROAD.make_curve()
+	elif REFERENCES.has(track_id):
 		route = REFERENCES.make_curve(track_id)
 	else:
 		var world = menu.get("preview_world")
