@@ -134,15 +134,15 @@ func _draw() -> void:
 		var base_width: float = bar_width * FLEET.bar(value_base)
 		var bonus_width: float = bar_width * (FLEET.bar(value_base + value_bonus) - FLEET.bar(value_base))
 		if base_width > 0.5:
-			draw_rect(Rect2(track.position, Vector2(base_width, bar_height)), STAT_COLORS[key] if compact else BASE_COLOR, true)
+			draw_rect(Rect2(track.position, Vector2(base_width, bar_height)), STAT_COLORS.get(key,BASE_COLOR), true)
 			draw_rect(Rect2(track.position, Vector2(base_width, bar_height * 0.42)), Color(1, 1, 1, 0.22), true)
 		if bonus_width > 0.5:
 			draw_rect(Rect2(track.position + Vector2(base_width, 0), Vector2(bonus_width, bar_height)), BONUS_COLOR, true)
 			draw_rect(Rect2(track.position + Vector2(base_width, 0), Vector2(bonus_width, bar_height * 0.42)), Color(1, 1, 1, 0.28), true)
 		# Skalenstriche bei 3, 6 und 9 helfen beim Vergleichen.
-		for tick in [3.0, 6.0, 9.0]:
+		for tick in range(1,13) if not compact else [3,6,9]:
 			var x: float = track.position.x + bar_width * FLEET.bar(tick)
-			draw_line(Vector2(x, track.position.y), Vector2(x, track.end.y), Color(0.02, 0.07, 0.14, 0.55), scale)
+			draw_line(Vector2(x, track.position.y), Vector2(x, track.end.y), Color(0.02, 0.07, 0.14, 0.82), scale*1.6)
 		if show_numbers:
 			var total: float = value_base + value_bonus
 			var text: String = "%.1f" % total if value_bonus > 0.04 else "%d" % roundi(total) if is_equal_approx(total, roundf(total)) else "%.1f" % total

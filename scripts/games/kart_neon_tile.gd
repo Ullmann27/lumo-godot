@@ -216,8 +216,22 @@ func _draw() -> void:
 		return
 	var name := _plate_name()
 	var tint := PRESSED_TINT if down else (LIT_TINT if lit else Color.WHITE)
-	var kit := KIT.draw_plate(self, name, rect, k, tint)
-	if kit:
+	var studio := tile_style in ["feature","nav"]
+	var kit := not studio and KIT.draw_plate(self, name, rect, k, tint)
+	if studio:
+		var action := tile_style == "feature"
+		var fill := Color("102540") if action else Color("091626")
+		var edge := accent if lit or active else Color("294361")
+		draw_style_box(_box(fill.lightened(0.10) if lit or down else fill,edge,7*k,k,0),rect)
+		if action:
+			var end := rect.end.x - 12*k
+			var h := rect.size.y*0.23
+			draw_line(Vector2(rect.position.x+2*k,h),Vector2(rect.position.x+2*k,rect.size.y-h),accent,3*k)
+			if size.x > 180*k:
+				for i in 3:
+					var v := Vector2(end-i*10*k,rect.size.y*0.5)
+					draw_line(v+Vector2(-5*k,h),v+Vector2(5*k,-h),Color(accent,0.65-i*0.19),5*k,true)
+	elif kit:
 		_update_geometry(name)
 		if not _overlay_uvs.is_empty():
 			KIT.draw_overlay(self, _overlay_name(), _outline, _overlay_uvs, Color(1, 1, 1, 0.75 if down else 1.0))

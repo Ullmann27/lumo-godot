@@ -222,11 +222,18 @@ func _run() -> void:
 	_check(route != null and route.get_child_count() == PATH.milestones().size(),
 		"Sternenpfad als Weg mit einer Station je echter Freischaltung")
 	_check(hub.handle_back() and not hub._overlay.visible, "Zurück schließt den Sternenpfad")
-	hub._feature_tiles["garage"].pressed.emit()
-	hub._feature_tiles["world"].pressed.emit()
+	hub._feature_tiles["tuning"].pressed.emit()
+	hub._feature_tiles["driver"].pressed.emit()
+	_check(routes == ["tuning","driver"], "Schnellzugriff auf Werkstatt und Fahrer")
+	routes.clear()
+	hub._feature_tiles["contests"].pressed.emit()
+	_check(hub._overlay.visible and hub.contest_group == "extras","Arena öffnet Wettbewerbe")
+	hub._close_overlay()
+	hub._navigation.get_node("Open_garage").pressed.emit()
+	hub._navigation.get_node("Open_world").pressed.emit()
 	_check(routes == ["garage", "world"], "Garage und Strecken führen in echte Garage-Schritte")
 	routes.clear()
-	hub._feature_tiles["rewards"].pressed.emit()
+	hub._navigation.get_node("Dock_rewards").pressed.emit()
 	_check(hub._overlay.visible and hub._overlay_title.text == "Belohnungen", "Belohnungen zeigt echte Freischaltungen")
 	var rewards: GridContainer = hub._overlay_list.get_node_or_null("RewardCards")
 	_check(rewards != null and rewards.get_child_count() == PATH.milestones().size(), "Belohnungen als Karten")
@@ -256,7 +263,7 @@ func _run() -> void:
 	await process_frame
 	_check(PATH.level(0) == 1 and PATH.level_progress(0).x == 0, "Neustart bei Stufe 1 mit 0 Sternen")
 	_check(PATH.path_progress(0).x == 0, "Sternenpfad startet ehrlich bei 0")
-	_check(not fresh._feature_tiles["rewards"].badge, "kein Belohnungs-Hinweis ohne echte Freischaltung")
+	_check(not fresh._navigation.get_node("Dock_rewards").badge, "kein Belohnungs-Hinweis ohne echte Freischaltung")
 	var texts := ""
 	for node in fresh.find_children("*", "", true, false):
 		if "title" in node:

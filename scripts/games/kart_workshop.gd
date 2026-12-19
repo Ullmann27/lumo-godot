@@ -31,6 +31,7 @@ var right_scroll: ScrollContainer
 var preview_container: SubViewportContainer
 var preview_pivot: Node3D
 var preview_camera: Camera3D
+var dyno_display := preload("res://scripts/games/kart_dyno_display.gd").new()
 var preview_kart: Node3D
 var preview_angle: float = 0.6
 var rotate_drag: bool = false
@@ -58,7 +59,7 @@ func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_STOP
 	theme = UI.create()
 	var background := ColorRect.new()
-	background.color = Color("101923")
+	background.color = Color("060d19")
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(background)
@@ -112,12 +113,14 @@ func _label(value: String, font_size: int, color: Color, heading: bool = false) 
 	return label
 
 
-func _glass(selected: bool = false, tint: Color = Color("1a2834")) -> StyleBoxFlat:
+func _glass(selected: bool = false, tint: Color = Color("101f32")) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("233b42") if selected else tint
-	style.border_color = Color("74cbb4") if selected else Color("3a505e")
+	style.bg_color = Color("102c42") if selected else tint
+	style.border_color = Color("50d9ee") if selected else Color("2b445d")
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(12)
+	style.set_corner_radius_all(8)
+	if selected:
+		style.border_width_left = 4
 	style.set_content_margin_all(12)
 	style.shadow_color = Color(0, 0.02, 0.06, 0.45)
 	style.shadow_size = 3
@@ -134,7 +137,7 @@ func _button(value: String, callback: Callable, primary: bool = false) -> Button
 	var face := Color("302410") if primary else Color("f4f8ff")
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		button.add_theme_color_override(state, face)
-	button.add_theme_color_override("font_disabled_color", Color("8295ab"))
+	button.add_theme_color_override("font_disabled_color", Color("a7bbd1"))
 	var normal := _glass()
 	var hover := _glass(true)
 	if primary:
@@ -161,6 +164,7 @@ func _build_left() -> void:
 	stage_panel.add_theme_stylebox_override("panel", _glass(false))
 	stage_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left_column.add_child(stage_panel)
+	stage_panel.add_child(dyno_display)
 	preview_container = SubViewportContainer.new()
 	preview_container.stretch = true
 	preview_container.custom_minimum_size = Vector2(240, 200)
@@ -211,7 +215,7 @@ func _fit_preview_camera() -> void:
 		return
 	var tall := preview_container.size.y > preview_container.size.x * 1.05
 	preview_camera.keep_aspect = Camera3D.KEEP_WIDTH if tall else Camera3D.KEEP_HEIGHT
-	preview_camera.fov = 46.0 if tall else 37.0
+	preview_camera.fov = 44.0 if tall else 34.0
 
 
 func _build_right() -> void:
@@ -411,6 +415,9 @@ func _refresh_all() -> void:
 func _refresh_dyno() -> void:
 	var original: Dictionary = POWERTRAIN.report(FLEET.multipliers(FLEET.base_stats(kart_id)))
 	var tuned: Dictionary = POWERTRAIN.report(tuning.multipliers(kart_id))
+	dyno_display.model = FLEET.entry(kart_id).name
+	dyno_display.peak = tuned.top_kmh
+	dyno_display.queue_redraw()
 	dyno_label.text = (
 		"Tempo  %.1f → %.1f km/h\n0–50  %.2f → %.2f s\n50–0  %.1f → %.1f m\nTurbo  %.2f → %.2f s"
 		% [original.top_kmh, tuned.top_kmh, original.zero_fifty, tuned.zero_fifty,
@@ -496,6 +503,8 @@ func _refresh_preview() -> void:
 		preview_pivot.add_child(preview_kart)
 	else:
 		preview_kart.set_look(look)
+	dyno_display.accent = Color(look.neon).lightened(0.23)
+	dyno_display.queue_redraw()
 
 
 func _show_toast(text: String) -> void:
@@ -598,12 +607,13 @@ func _process(delta: float) -> void:
 		dyno_time += delta
 		var factors: Dictionary = tuning.multipliers(kart_id)
 		var braking: bool = dyno_time > 3.5
-		var target: float = 0.0 if braking else POWERTRAIN.top_speed(factors)
+		var target: float = 0.0 if braking else POWERTRAIN.top_speed(factors,POWERTRAIN.race_pace())
 		dyno_speed = move_toward(dyno_speed, target, delta * POWERTRAIN.acceleration(factors, braking))
 		dyno_button.text = "%s · %d km/h" % ["Bremsen" if braking else "Beschleunigen", roundi(dyno_speed * 3.6)]
 		if braking and dyno_speed <= 0.0:
 			dyno_time = 0.0
 			dyno_button.text = "Prüflauf wiederholen"
+	dyno_display.readout(dyno_speed,dyno_time > 0.0,dyno_time > 3.5)
 	if is_instance_valid(preview_kart):
 		preview_kart.set_motion(dyno_speed if not reduced_motion else 0.0, 0.0, false, false)
 	if toast_time > 0.0:

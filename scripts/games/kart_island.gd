@@ -1069,6 +1069,8 @@ func _show_reference_landing(preserve_setup: bool = false) -> void:
 		garage.setup.mode = "cup"
 	reference_landing.current_mode = _known_mode(str(garage.setup.mode))
 	reference_landing.selected_track = str(garage.setup.get("track", ""))
+	var model: Dictionary = CATALOG.entry(CATALOG.KARTS,garage.setup.kart)
+	reference_landing.garage_model = "%s   /   %s" % [model.name.to_upper(),model.role]
 	reference_landing.mode_selected.connect(_reference_select_mode)
 	reference_landing.quick_start.connect(_reference_quick_start)
 	reference_landing.open_settings.connect(_reference_open_settings)
@@ -1135,7 +1137,7 @@ func _reference_select_mode(selected: String) -> void:
 			return
 		"driver":
 			garage.step = 1
-		"garage":
+		"garage","tuning":
 			garage.step = 2
 		"world":
 			# Die Streckenliste gibt es nur für Rennarten mit frei wählbarer Strecke.
@@ -1150,7 +1152,8 @@ func _reference_select_mode(selected: String) -> void:
 	_hide_reference_landing()
 	garage._refresh()
 	garage._apply_responsive_layout.call_deferred()
-
+	if selected == "tuning":
+		garage._open_workshop()
 
 
 ## Abenteuer-Parcours: eigene Szene (scripts/games/parcours/) mit dem gewählten Kart und

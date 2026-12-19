@@ -90,11 +90,11 @@ func _studio(index: int) -> void:
 	garage_interior.materials.floor.albedo_color = Color("303950")
 	garage_interior.materials.podium.albedo_color = Color(colors[2]).lightened(0.38)
 	var panel := _selection_surface.get_theme_stylebox("panel") as StyleBoxFlat
-	panel.bg_color = Color("0c1435f5")
+	panel.bg_color = Color("081422f8")
 	panel.border_color = Color(colors[2])
 	panel.set_border_width_all(2)
-	panel.border_width_top = 5
-	panel.set_corner_radius_all(18)
+	panel.border_width_top = 3
+	panel.set_corner_radius_all(10)
 	panel.shadow_color = Color(Color(colors[0]), 0.45)
 	panel.shadow_size = 8
 	if _horizon != null:
@@ -131,7 +131,7 @@ func _ready() -> void:
 	add_child(track_stage)
 	move_child(track_stage, premium_hero_shell.get_index() + 1)
 	workshop_button.reparent(setup_left, false)
-	workshop_button.text = "Lack, Teile & Effekte"
+	workshop_button.text = "Tuning & Lack"
 	kart_bars.reparent(setup_left, false)
 	title_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	title_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -241,7 +241,14 @@ func _refresh() -> void:
 		parts_bay._sync()
 	subtitle.hide()
 	SECTIONS.build(self, step, _select)
-	title_label.text = ["Rennen", "Dein Fahrer", "Lumos Boxengasse", "Rennwelten", "Tempo & Gegner"][step]
+	title_label.text = ["Rennen", "Dein Fahrer", "Kart wählen", "Rennwelten", "Tempo & Gegner"][step]
+	if step == 2:
+		var id := str(setup.kart)
+		var model := FLEET.entry(id)
+		var factors: Dictionary = workshop.multipliers(id) if workshop != null else FLEET.multipliers(model.stats,model.traits)
+		var report := preload("res://scripts/games/kart_powertrain.gd").report(factors)
+		title_label.text = "%s   ·   %d km/h" % [model.name,roundi(report.top_kmh)]
+		title_label.tooltip_text = ("%s   ·   0–50 km/h in %.2f s   ·   Bremsweg %.1f m" % [model.role,report.zero_fifty,report.brake_metres]).replace(".",",")
 	_update_track_goals()
 	track_stage.sync()
 	_apply_responsive_layout.call_deferred()
@@ -565,7 +572,7 @@ func _apply_responsive_layout() -> void:
 		workshop_button.reparent(workshop_parent, false)
 		if workshop_in_footer:
 			footer.move_child(workshop_button, next_button.get_index())
-	workshop_button.text = "Werkstatt" if workshop_in_footer else "Lack, Teile & Effekte"
+	workshop_button.text = "Werkstatt" if workshop_in_footer else "Tuning & Lack"
 	workshop_button.tooltip_text = "Werkstatt · %d Sterne verfügbar" % workshop.available() if workshop != null else "Werkstatt"
 	var margin := 12.0 if narrow or short_view else 20.0
 	var header_height := 0.0 if ultra_short else (48.0 if short_view else 64.0)

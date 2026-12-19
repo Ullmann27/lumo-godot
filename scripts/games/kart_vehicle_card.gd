@@ -65,7 +65,9 @@ func _ready() -> void:
 	column.add_child(title_label)
 	role_label = Label.new()
 	var tag_text: String = str(item.tag).to_lower()
-	role_label.text = "Antippen: Licht wechseln" if equipped else tag_text.capitalize()
+	role_label.text = "Licht wechseln" if equipped else tag_text.capitalize()
+	if not equipped and not locked and not performance_factors.is_empty():
+		role_label.text = "%d km/h  ·  %s" % [roundi(POWERTRAIN.report(performance_factors).top_kmh),tag_text.capitalize()]
 	role_label.add_theme_color_override("font_color", Color("ffe075") if equipped else Color("74e5f5"))
 	role_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	role_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

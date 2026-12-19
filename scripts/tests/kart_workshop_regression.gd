@@ -42,7 +42,9 @@ func _check_cards() -> void:
 		assert(card.name.begins_with("KartCard_"))
 		if card.disabled:
 			locked += 1
-	assert(locked == 5, "Fünf Karts sind bei 20 Sternen noch gesperrt (%d)" % locked)
+		var model := FLEET.entry(str(card.item.id))
+		assert(card.disabled == (model.unlock > 20 and not garage.unlocked_ids.has(model.id)), model.id)
+	assert(locked == 15, "15 von 24 Karts sind bei 20 Sternen gesperrt (%d)" % locked)
 	assert(not grid.get_node("KartCard_glider").disabled and grid.get_node("KartCard_turbo").disabled == false, "Glider (8) und Aurora GT (18) sind offen")
 	assert(grid.get_node("KartCard_blitz").disabled and grid.get_node("KartCard_stella").disabled, "Blitz und Stella gesperrt")
 	assert(grid.get_node("KartCard_stella").lock_label.visible and "noch 100" in grid.get_node("KartCard_stella").lock_label.text, "Gesperrte Karte nennt die fehlenden Sterne")
@@ -89,6 +91,12 @@ func _check_workshop() -> void:
 	assert(view.tuning.level("comet", "motor") == 1 and view.budget_label.text == "★ 8 frei" and changes[0] == 1)
 	assert(is_equal_approx(float(view.bars.bonus.speed), 0.4) and is_equal_approx(float(view.bars.base.speed), 6.0), "Tuning-Anteil erscheint als Bonus am Balken")
 	assert("Motor" in view.toast_label.text and "Stufe 1" in view.toast_label.text and "km/h" in view.toast_label.text, "Rückmeldung nennt das Teil und das neue Tempo")
+	view._start_dyno()
+	view._process(1.6)
+	assert(view.dyno_display.active and view.dyno_display.speed == roundi(view.dyno_display.peak), "Lauf erreicht das angezeigte Spitzentempo")
+	view._process(1.75)
+	view._process(0.18)
+	assert(view.dyno_display.braking and view.dyno_display.speed < roundi(view.dyno_display.peak), "Bremsphase")
 	var stock: Dictionary = view.tuning.performance("comet", false)
 	var tuned: Dictionary = view.tuning.performance("comet", true)
 	var dyno: String = view.dyno_label.text

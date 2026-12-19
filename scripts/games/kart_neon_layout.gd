@@ -234,7 +234,7 @@ static func _mode_row(hub: Control, r: Rect2, k: float, compact: bool) -> void:
 
 
 static func _feature_row(hub: Control, r: Rect2, k: float, compact: bool) -> void:
-	var ids := ["garage", "world", "rewards"]
+	var ids := ["tuning", "contests", "driver"]
 	var w := (r.size.x - 16.0) / 3.0
 	for i in range(3):
 		var tile = hub._feature_tiles[ids[i]]

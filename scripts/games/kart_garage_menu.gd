@@ -1226,8 +1226,8 @@ func _status_glass() -> StyleBoxFlat:
 
 func _step_glass(active: bool) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("1c5fd2") if active else Color("0d2358ea")
-	style.border_color = Color("8feaff") if active else Color("3f73c4")
+	style.bg_color = Color("155272") if active else Color("09172af5")
+	style.border_color = Color("8feaff") if active else Color("294460")
 	style.set_border_width_all(1)
 	style.border_width_bottom = 4 if active else 1
 	style.set_corner_radius_all(12)
@@ -1284,10 +1284,10 @@ func _gold_glass(hovered: bool) -> StyleBoxFlat:
 
 func _glass(selected: bool) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("16519f") if selected else Color("0d2150f2")
-	style.border_color = Color("7fe3ff") if selected else Color("3a66ad")
+	style.bg_color = Color("113851") if selected else Color("0c1b2ef2")
+	style.border_color = Color("7fe3ff") if selected else Color("293f58")
 	style.set_border_width_all(2 if selected else 1)
-	style.set_corner_radius_all(14)
+	style.set_corner_radius_all(8)
 	style.set_content_margin_all(12)
 	style.shadow_color = Color(0.16, 0.74, 1.0, 0.24) if selected else Color(0.0, 0.03, 0.14, 0.34)
 	style.shadow_size = 5 if selected else 3

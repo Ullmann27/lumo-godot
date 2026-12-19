@@ -38,7 +38,7 @@ class PrimaryRaceAction extends "res://scripts/games/kart_mode_postcard.gd":
 			return
 		var k: float = ui_scale
 		var r := Rect2(Vector2.ONE * k, size - Vector2.ONE * k * 2.0)
-		var gold := Color("ffd66b")
+		var gold := Color("ffcc47")
 		if is_pressed():
 			gold = Color("eab246")
 		elif is_hovered() or has_focus():
@@ -89,6 +89,8 @@ const TRACK_NAMES := {
 }
 
 const COMBAT = preload("res://scripts/games/kart_combat.gd")
+var contest_tab: Button
+var contest_group := "classic"
 var field := "port"
 var fox_line := true
 var ball_module := 0
@@ -124,6 +126,7 @@ var _featured_track := ""
 ## Strecke, die das nächste Rennen fährt. Das Highlight zeigt immer genau diese
 ## Strecke; der Besitzer setzt sie vor dem Einhängen aus der echten Auswahl.
 var selected_track := ""
+var garage_model := "DEIN KART"
 var _mode_tiles: Dictionary = {}
 var _feature_tiles: Dictionary = {}
 var _progress: Button
@@ -207,8 +210,8 @@ func _adopt_owner_motion() -> void:
 func _draw_floor() -> void:
 	var s := _floor.size
 	var top := Color("0a2a9a", 0.0)
-	var mid := Color("0a2a9a", 0.42)
-	var low := Color("061a66", 0.62)
+	var mid := Color("071223", 0.84)
+	var low := Color("060d1d", 0.98)
 	_floor.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(s.x, 0), Vector2(s.x, s.y * 0.45), Vector2(0, s.y * 0.45)]),
 		PackedColorArray([top, top, mid, mid]))
 	_floor.draw_polygon(PackedVector2Array([Vector2(0, s.y * 0.45), Vector2(s.x, s.y * 0.45), s, Vector2(0, s.y)]),
@@ -259,7 +262,8 @@ func _build_hero_chrome() -> void:
 	_hero_outline.add_theme_stylebox_override("panel", outline)
 	_layout_root.add_child(_hero_outline)
 	_hero_title = Label.new()
-	_hero_title.text = "DEIN KART"
+	_hero_title.text = garage_model
+	_hero_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_hero_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hero_title.add_theme_font_override("font", THEME.HEADING)
 	_hero_title.add_theme_color_override("font_color", Color("9ee8fb"))
@@ -513,19 +517,15 @@ func _start(mode: String) -> void:
 
 func _build_features() -> void:
 	for spec in [
-		["garage", "Garage", "Karts tunen und lackieren", "wrench", VIOLET, "assets/kart/landing/garage_art.webp", ""],
-		["world", "Strecken", "Alle Strecken entdecken", "flag", NEON, "", "road"],
-		["rewards", "Belohnungen", "Deine Fahrer und Karts", "gift", MAGENTA, "", "gift"],
+		["tuning","Tuning","Leistung und Lack","wrench",Color("58e3ff")],
+		["contests","Arena","Ball und Duelle","trophy",Color("ffba62")],
+		["driver","Fahrer","Wer fährt mit?","star",Color("a694ff")],
 	]:
 		var id: String = spec[0]
 		var tile = _tile("Feature_" + id, spec[1], spec[2], spec[3], spec[4], "feature")
-		tile.art_icon = spec[6]
-		if not str(spec[5]).is_empty() and ResourceLoader.exists("res://" + str(spec[5]), "Texture2D"):
-			tile.art = load("res://" + str(spec[5]))
-		tile.pressed.connect(func(): _route(id))
+		tile.pressed.connect(_route.bind(id))
 		_feature_tiles[id] = tile
 		_layout_root.add_child(tile)
-	_feature_tiles["rewards"].badge = PATH.unlocked_count(total_stars) > 0
 
 
 func _build_progress() -> void:
@@ -569,6 +569,7 @@ func _build_dock() -> void:
 		# Kurzform nur für schmale Handys, auf denen das volle Wort unter 11 sp fiele.
 		tile.short_title = spec[5]
 		tile.active = target == "home"
+		tile.badge = target == "rewards" and PATH.unlocked_count(total_stars) > 0
 		tile.pressed.connect(func(): _route(target))
 		_navigation.add_child(tile)
 
@@ -586,7 +587,10 @@ func _route(target: String) -> void:
 			_press_mode(target)
 		"rewards":
 			_open_overlay("rewards")
-		"garage", "world", "driver":
+		"contests":
+			_open_overlay("race")
+			_choose_group("extras")
+		"garage", "world", "driver", "tuning":
 			mode_selected.emit(target)
 		"settings":
 			open_settings.emit()
@@ -642,6 +646,12 @@ func _build_overlay() -> void:
 	_overlay_title.add_theme_font_size_override("font_size", 24)
 	_overlay_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(_overlay_title)
+	contest_tab = Button.new()
+	contest_tab.name = "MoreContests"
+	contest_tab.custom_minimum_size = Vector2(90,52)
+	THEME.premium_button(contest_tab,NEON,false)
+	contest_tab.pressed.connect(func(): _choose_group("extras" if contest_group=="classic" else "classic"))
+	head.add_child(contest_tab)
 	var close := Button.new()
 	close.name = "CloseOverlay"
 	close.text = "Schließen"
@@ -803,6 +813,7 @@ func set_race_kind_layout(landscape: bool, short: bool) -> void:
 
 func _open_overlay(kind: String) -> void:
 	_kind_description = null
+	contest_tab.visible = kind=="race"
 	for child in _overlay_list.get_children():
 		if child == _race_kinds:
 			continue
@@ -827,6 +838,7 @@ func _open_overlay(kind: String) -> void:
 		_overlay_list.add_child(_kind_description)
 		_overlay_list.move_child(_race_kinds, -1)
 		_contests()
+		_choose_group("classic")
 		_refresh_race_kinds()
 		_show_overlay("Dock_race")
 		return
@@ -983,21 +995,39 @@ func _option(id: String, caption: String, action: Callable) -> Button:
 	return button
 
 
+func _choose_group(group: String) -> void:
+	contest_group = group
+	_overlay_title.text = {"classic":"Rennarten","extras":"Mehr","duel":"Duell","sports":"Ball"}[group]
+	contest_tab.text = "Mehr" if group=="classic" else "Zurück"
+	_live_start.visible = group=="classic"
+	for child in _overlay_list.get_children():
+		child.visible = child.get_meta("contest_group","classic")==group
+	_overlay_list.get_parent().scroll_vertical = 0
+	_refresh_race_kinds()
+
+
 func _contests() -> void:
+	var first := _overlay_list.get_child_count()
+	_option("SoccerModes","Kristallwerft · Sternenball 2 gegen 2",_choose_group.bind("sports"))
+	_option("WorkshopModes","Werkstatt-Duell · Kart ausrüsten",_choose_group.bind("duel"))
+	_option("Explore","Erkunden · Aussichtsrampen ohne Wertung",_start.bind("explore"))
+	_option("Hearts","Kampfrennen · Mit drei Herzen ins Ziel",_start.bind("combat_race"))
 	var fox := CheckButton.new()
 	fox.text = "Apex-Lagune · Fuchsspur"
 	fox.custom_minimum_size.y = 54
 	fox.button_pressed = fox_line
 	fox.toggled.connect(func(on): fox_line = on)
 	_overlay_list.add_child(fox)
-	_option("Explore","Erkunden · Aussichtsrampen ohne Wertung",_start.bind("explore"))
-	_option("Hearts", "Kampfrennen · Mit drei Herzen ins Ziel", _start.bind("combat_race"))
+	var sports := _overlay_list.get_child_count()
+	_option("MoreSports","‹ Andere Spielarten",_choose_group.bind("extras"))
 	_overlay_line("Kristallwerft · 2 gegen 2. Drei Tore oder 120 s. Stoß wirkt nur am Ball.", Color("a6efff"))
 	for id in ["soccer","assist","blitz"]:
 		_option(id, {"soccer":"Sternenball","assist":"Sternenpass · Vorlage verstärkt den Abschluss","blitz":"Torblitz · Ziele auf die helle Hälfte"}[id], _start.bind(id))
 	var ability := _option("Ability","",Callable(self,"_switch_ability"))
 	ability.text = "Ballmodul · " + ["Kraftstoß","Lupfer","Zielhilfe"][ball_module]
 	_option("ball_module","Sternenball mit Modul",_start.bind("ball_module"))
+	var duel := _overlay_list.get_child_count()
+	_option("MoreDuel","‹ Andere Spielarten",_choose_group.bind("extras"))
 	_overlay_line("Werkstatt · Nur Abschüsse zählen. Schießen beendet deinen Rückkehrschutz.", Color("a6efff"))
 	var labels := {"arc":"Bogenwerfer", "spark":"Funkenwerfer", "wing":"Schutzflügel",
 		"pulse":"Impulsring", "jet":"Sprintdüse", "drone":"Reparaturdrohne"}
@@ -1021,6 +1051,8 @@ func _contests() -> void:
 	update.call()
 	_option("Workshop", "Gezeitenhafen · 120 s", _start_duel.bind("port"))
 	_option("Shaft", "Schacht 7 · 120 s", _start_duel.bind("shaft"))
+	for i in range(first,_overlay_list.get_child_count()):
+		_overlay_list.get_child(i).set_meta("contest_group","duel" if i>=duel else "sports" if i>=sports else "extras")
 
 
 func _start_duel(id: String) -> void:
