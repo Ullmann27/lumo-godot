@@ -61,12 +61,12 @@ func build(world, data: Dictionary) -> void:
 	for i in range(66):
 		var d := float(i) * 5.0
 		var b: Basis = world.frame(d)
-		var bank: Vector3 = world.position_at(d, 18)
-		world._prop("rock", bank - UP * 10, Vector3(24,22,17), Color("719452"), b)
+		var bank: Vector3 = world.position_at(d, 30)
+		world._prop("rock", bank - UP * 10, Vector3(21,22,17), Color("719452"), b)
 		world._prop("fir", bank, Vector3(4,8+i%6,4), PINE, b)
 		if i % 3 == 0:
 			world._prop("mountain", bank + b.x * 105 - UP * 26, Vector3(130,100+i%7*8,90), Color("749083"), b)
-		world._prop("box", world.position_at(d) - b.y * 2.2, Vector3(19,4,5.5),Color("6d7662"),b)
+		world._prop("box", world.position_at(d) - b.y * 2.2, Vector3(18,3.8,5.5),Color("6d7662"),b)
 	for i in range(16):
 		var p := top + Vector3((i - 8) * 22, -55, -121)
 		world._prop("rock", p, Vector3(44,82 + i%3*9,58), Color("527268"))

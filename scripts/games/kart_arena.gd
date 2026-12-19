@@ -4,7 +4,7 @@ const RADIUS: float = 39.0
 var pickups: Array[Vector3] = []
 var obstacles: Array[Vector3] = []
 
-func build(lightweight: bool) -> void:
+func build(lightweight: bool, pitch := false) -> void:
 	var environment := WorldEnvironment.new()
 	var settings := Environment.new()
 	settings.background_mode = Environment.BG_COLOR
@@ -37,6 +37,8 @@ func build(lightweight: bool) -> void:
 		tower.position = p * 1.9 + Vector3.DOWN * 7
 		tower.material_override = _material(Color("123558"))
 		add_child(tower)
+	if pitch:
+		return
 	for i in range(4):
 		var p := Vector3(cos(TAU * i / 4), 0, sin(TAU * i / 4)) * 16
 		obstacles.append(p)

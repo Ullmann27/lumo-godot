@@ -32,6 +32,8 @@ const FLIGHT_ARC: float = 0.85
 
 var track_length: float = 1.0
 var wall_lateral: float = 4.6
+const FORK = preload("res://scripts/games/kart_fork.gd")
+var route_world: Node
 var placer: Callable
 var reduced_motion: bool = false
 ## "low" | "medium" | "high": trail particle budget.
@@ -179,6 +181,8 @@ func step(delta: float, racers: Array) -> Array[Dictionary]:
 			else:
 				_retire(entry, true)
 			continue
+		var old_lane: float = entry.lateral
+		var secondary := is_instance_valid(route_world) and FORK.on_branch(route_world,fposmod(entry.progress,track_length),old_lane)
 		var target_racer: Dictionary = _racer(racers, int(entry.target))
 		if entry.kind == "homing" and not target_racer.is_empty():
 			var to_target: float = float(target_racer.progress) - float(entry.progress)
@@ -193,11 +197,14 @@ func step(delta: float, racers: Array) -> Array[Dictionary]:
 				entry.lateral = move_toward(float(entry.lateral), aim, HOMING_LATERAL_SPEED * delta)
 		elif entry.kind == "bouncing":
 			entry.lateral = float(entry.lateral) + float(entry.lateral_velocity) * delta
-			if absf(float(entry.lateral)) > wall_lateral:
+			if not secondary and absf(float(entry.lateral)) > wall_lateral:
 				entry.lateral = signf(entry.lateral) * (wall_lateral * 2.0 - absf(entry.lateral))
 				entry.lateral_velocity = -float(entry.lateral_velocity)
 				_cue("wall_bounce", entry)
-		entry.progress = float(entry.progress) + float(entry.speed) * delta
+		if is_instance_valid(route_world):
+			FORK.advance_item(route_world,entry,old_lane,float(entry.speed)*delta)
+		else:
+			entry.progress = float(entry.progress) + float(entry.speed) * delta
 		var catcher: Dictionary = _trap_in_path(entry)
 		if not catcher.is_empty():
 			# A Blubberblase swallows the projectile: both pop harmlessly.
@@ -314,6 +321,10 @@ func _first_contact(entry: Dictionary, racers: Array) -> Dictionary:
 			else float(racer.progress) - float(entry.progress)
 		)
 		if absf(along) <= HIT_PROGRESS and absf(float(racer.lateral) - float(entry.lateral)) <= HIT_LATERAL:
+			if is_instance_valid(route_world):
+				var station := fposmod(entry.progress,track_length)
+				if FORK.on_branch(route_world,station,entry.lateral) != FORK.on_branch(route_world,station,racer.lateral):
+					continue
 			return racer
 	return {}
 
@@ -327,7 +338,7 @@ func _resolve(entry: Dictionary, racer: Dictionary) -> Dictionary:
 	return {
 		"type": "blocked" if blocked else "hit", "target": int(racer.key), "source": int(entry.owner),
 		"item": str(entry.item), "spin": CATALOG.number(str(entry.item), "spin_seconds", 1.0),
-		"position": _node_position(entry.node), "pair": int(entry.get("pair", 0)),
+		"position": _node_position(entry.node), "pair": int(entry.get("pair", 0)), "age":entry.age,
 	}
 
 

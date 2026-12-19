@@ -1,10 +1,16 @@
 extends RefCounted
 ## A second edge between two stations of the existing road. Coordinates on
 ## either edge share the station, never the wheel position or arc length.
+const PIER_LIMIT := 27.8
 const CLEARANCE := 0.9
 const HALF := 4.2
 const TAPER := 57.0
 const KEY := &"kart_route"
+
+static func pier_limit(factors: Dictionary) -> float:
+	# Spray reduces tyre contact. Both the motor and grip count here.
+	return clampf(PIER_LIMIT * float(factors.get("speed",1)) * float(factors.get("grip",1)),24,33)
+
 
 static func create(world, data: Dictionary) -> void:
 	var mine: bool = data.id == "tiefenrausch"
@@ -100,7 +106,7 @@ static func constrain(world, start: Dictionary, road: Dictionary, radius: float)
 	return {"shift": side * shift, "normal": side * signf(shift)}
 
 
-static func plan_rival(world, rival, local: float, plan: Dictionary) -> void:
+static func plan_rival(world, rival, local: float, plan: Dictionary, factors: Dictionary) -> void:
 	if not world.has_meta(KEY):
 		return
 	var edge: Dictionary = world.get_meta(KEY)
@@ -113,6 +119,42 @@ static func plan_rival(world, rival, local: float, plan: Dictionary) -> void:
 		plan.look_ahead = 13.0
 		plan.lane = aim(world, edge, minf(edge.end, local + 13.0))
 		plan.kicker = {}
-		plan.speed = 31.0 if edge.layer == 0 else 29.0
+		plan.speed = pier_limit(factors) if edge.layer == 0 else 29.0
 	elif local < edge.start + TAPER + 6.0:
 		plan.lane = -edge.side * 2.2
+
+
+## Convert travelled metres back into the common station used by the gates.
+## The last lookup interval need not have unit length.
+static func advance(edge: Dictionary, station: float, metres: float) -> float:
+	var arc: PackedFloat32Array = edge.arc
+	var x := clampf(station-edge.start,0,edge.end-edge.start)
+	var i := mini(floori(x),arc.size()-2)
+	var fraction: float = (x-i)/minf(1,edge.end-edge.start-i)
+	var target := lerpf(arc[i],arc[i+1],fraction)+metres
+	if target>=arc[-1]:
+		return edge.end+target-arc[-1]
+	var j := maxi(1,arc.bsearch(target))
+	var progress := inverse_lerp(arc[j-1],arc[j],target)
+	return edge.start+j-1+progress*minf(1,edge.end-edge.start-j+1)
+
+
+## Homing missiles and bouncing balls cannot track through a solid divider.
+## Follow the arc of the deck they entered, then release into the merge.
+static func advance_item(world, shot: Dictionary, old_lane: float, metres: float) -> void:
+	var d := fposmod(shot.progress,world.length)
+	var edge := active(world,d)
+	if edge.is_empty() or not separate(edge,d):
+		shot.progress += metres
+		return
+	if not on_branch(world,d,old_lane):
+		var bound: float = world.road_width_at(d)*0.5-0.4
+		shot.lateral = clampf(shot.lateral,-bound,bound)
+		shot.progress += metres
+		return
+	var next := advance(edge,d,metres)
+	var offset_x: float = shot.lateral-aim(world,edge,d)
+	if absf(offset_x)>HALF-0.4 and shot.kind=="bouncing":
+		shot.lateral_velocity = -signf(offset_x)*absf(shot.lateral_velocity)
+	shot.lateral = aim(world,edge,next)+clampf(offset_x,0.4-HALF,HALF-0.4)
+	shot.progress += next-d

@@ -429,6 +429,12 @@ var opponent_pulse_warning_times: Array[float] = []
 var opponent_item_fx: Array = []
 var opponent_scores: Array[int] = []
 var opponent_targets: Array[int] = []
+const COMBAT = preload("res://scripts/games/kart_combat.gd")
+var combat: COMBAT
+const SOCCER = preload("res://scripts/games/kart_starsoccer.gd")
+var ball: SOCCER
+const OUTING = preload("res://scripts/games/kart_outing.gd")
+var outing: OUTING
 var battle: Node3D
 var arena: Node3D
 var arena_scores: int = 0
@@ -550,6 +556,52 @@ func _wait_for_landscape() -> bool:
 	return false
 
 
+func _prepare_contest() -> void:
+	combat = null
+	if mode == "race" and setup_snapshot.get("race_rule") == "hearts":
+		combat = COMBAT.new(1 + opponent_distances.size(), false)
+	elif mode == "arena" and setup_snapshot.get("arena_rule") == "workshop":
+		combat = COMBAT.new(6, true, setup_snapshot.get("loadout", []))
+
+
+func combat_hit(source: int, target: int, attack: int = 0, age: float = 0.0) -> bool:
+	if combat == null or combat.duel or not racing or paused or finished:
+		return false
+	var result := combat.hit(elapsed, source+1, target+1, attack if attack != 0 else combat.next_attack(), elapsed-age)
+	if result not in ["out", "heart"]:
+		return false
+	var driver: Node3D = player if target == -1 else opponents[target]
+	_fx("rocket_hit", driver.position + Vector3.UP, 0.45)
+	if target == -1:
+		rocket_fairness.note_child_hit(elapsed)
+		physical_velocity *= 0.94
+		message.text = "Notfahrt – du kannst weiterlenken!" if result == "out" else "Ein Herz verloren – grüne Spur heilt!"
+		_stat("player_hits_taken")
+	elif source == -1:
+		_stat("player_hits_scored")
+		message.text = "Treffer bei " + _rival_name(target)
+	return true
+
+
+func _tick_hearts() -> void:
+	if combat == null:
+		return
+	var hall: float = world.get_meta("reference_course").segment_ends[4] if track_id == "tiefenrausch" else 0.0
+	for id in opponents.size()+1:
+		if combat.update(elapsed, id):
+			if id == 0:
+				shield_time = maxf(shield_time, 4)
+			else:
+				opponent_shield_times[id-1] = maxf(opponent_shield_times[id-1], 4)
+		var d: float = distance if id == 0 else opponent_distances[id-1]
+		var x: float = lane if id == 0 else opponent_lanes[id-1]
+		var p := fposmod(d, track_length) - hall
+		if d >= 0 and p >= 12 and p <= 156 and absf(x - 5.5) <= 1.5 and combat.heal(elapsed, id, floori(d / track_length)):
+			if id == 0:
+				message.text = "Repariert! Ein Herz zurück."
+				_sound_effect("item")
+
+
 func _build_world() -> void:
 	# All production callers require a synchronous world replacement. Unbind
 	# external owners before freeing the old subtree, and let exit-tree hooks
@@ -616,6 +668,8 @@ func _build_world() -> void:
 	reference_runtime = null
 	arena = null
 	battle = null
+	ball = null
+	outing = null
 	crystal_mesh = _gem_mesh()
 	star_mesh = SHAPES.star()
 	# Godot 4.6.3's headless Dummy renderer cannot allocate mesh RIDs on
@@ -626,13 +680,15 @@ func _build_world() -> void:
 	if mode == "arena":
 		arena = ARENA.new()
 		race_root.add_child(arena)
-		arena.build(lightweight)
+		if setup_snapshot.get("arena_rule") in SOCCER.MODES:
+			ball = SOCCER.new()
+		arena.build(lightweight, is_instance_valid(ball))
 		track_length = 240
-		if setup_snapshot.get("arena_rule", "") == "battle":
+		if setup_snapshot.get("arena_rule", "") in ["battle", "workshop"]:
 			battle = ARENA_BATTLE.new()
 			arena.add_child(battle)
 			battle.build(self)
-		else:
+		elif not is_instance_valid(ball):
 			for position in arena.pickups:
 				gems.append(_mesh(race_root, crystal_mesh, position, Color("89f3ff")))
 				arena_pickup_timers.append(0.0)
@@ -641,6 +697,22 @@ func _build_world() -> void:
 		world.set_meta("reduce_motion", reduced_motion)
 		race_root.add_child(world)
 		world.build(lightweight, track_id)
+		if mode=="training" and setup_snapshot.get("explore",false) and OUTING.SPOTS.has(track_id):
+			outing = OUTING.new()
+			world.add_child(outing)
+			outing.build(world,CATALOG.entry(CATALOG.TRACKS,track_id).color)
+		if combat != null and track_id != "tiefenrausch":
+			for i in 10:
+				var patch := MeshInstance3D.new()
+				var strip := BoxMesh.new()
+				strip.size = Vector3(2, 0.055, 9)
+				patch.mesh = strip
+				var tint := StandardMaterial3D.new()
+				tint.albedo_color = Color("32e3a9")
+				patch.material_override = tint
+				world.add_child(patch)
+				patch.transform = world.reset_transform(12 + i*16, 5.5)
+				patch.position = world.position_at(12 + i*16, 5.5) + Vector3.UP*0.06
 		reference_runtime = world.get_node_or_null("ReferenceCourseRuntime")
 		if is_instance_valid(kart_audio):
 			kart_audio.bind_world(world)
@@ -783,6 +855,8 @@ func _build_world() -> void:
 			var base: int = animals.size() % 5
 			animals.append(animals[base])
 			colors.append(colors[base].lightened(0.18) if (animals.size() / 5) % 2 == 1 else colors[base].darkened(0.15))
+	if is_instance_valid(ball):
+		rival_count = 3
 	var rival_karts: Array[String] = _rival_karts()
 	PRODUCTION_PREFETCH.finish()
 	for i in range(rival_count):
@@ -838,6 +912,10 @@ func _build_world() -> void:
 			opponent_headings[i] = angle
 		if is_instance_valid(battle):
 			battle.start(self)
+		if is_instance_valid(ball):
+			arena.add_child(ball)
+			ball.build(self, setup_snapshot.arena_rule)
+			kart_factors = _ensure_workshop().multipliers_stock("comet")
 	else:
 		player.transform = world.reset_transform(distance, lane)
 		# Reference courses already include the race clearance in reset_transform().
@@ -1011,6 +1089,29 @@ func _hide_reference_landing() -> void:
 func _reference_select_mode(selected: String) -> void:
 	if not is_instance_valid(garage):
 		return
+	garage.setup.erase("race_rule")
+	garage.setup.erase("explore")
+	if selected=="explore":
+		garage.setup.mode = "training"
+		garage.setup.explore = true
+		garage.setup.erase("arena_rule")
+		return
+	if selected == "combat_race":
+		garage.setup.mode = "race"
+		garage.setup.erase("arena_rule")
+		garage.setup.race_rule = "hearts"
+		return
+	if selected in SOCCER.MODES:
+		garage.setup.mode = "arena"
+		garage.setup.arena_rule = selected
+		garage.setup.ball_module = reference_landing.ball_module
+		return
+	if selected == "workshop":
+		garage.setup.mode = "arena"
+		garage.setup.arena_rule = "workshop"
+		garage.setup.loadout = reference_landing.parts.duplicate()
+		garage.setup.field = reference_landing.field
+		return
 	if _is_catalog_track(selected):
 		# Neon-Menü: Strecken-Highlight und Wochen-Abenteuer wählen echte Katalogstrecken.
 		garage.setup["track"] = selected
@@ -1130,6 +1231,8 @@ func _reference_quick_start() -> void:
 	if not is_instance_valid(garage):
 		return
 	var selection: Dictionary = garage.setup.duplicate(true)
+	if is_instance_valid(reference_landing):
+		selection.fox_line = reference_landing.fox_line
 	var requested: String = str(reference_landing.current_mode) if is_instance_valid(reference_landing) else "cup"
 	selection["mode"] = _known_mode(requested) if requested in MODE_IDS else _known_mode(str(garage.setup.mode))
 	_hide_reference_landing()
@@ -1250,6 +1353,8 @@ func _rules_prepare_race() -> void:
 
 ## Nach dem Weltaufbau: Gates aus der echten Streckenlänge (Portal: aus dem Plan).
 func _rules_attach_regulator() -> void:
+	if is_instance_valid(outing):
+		return
 	var branched := mode != "training" and WORLD.REFERENCES.has(track_id)
 	if (not _rules_grand_prix() and not branched) or mode == "arena" or not is_instance_valid(world) or track_length <= 0.0:
 		return
@@ -1283,7 +1388,7 @@ func _rules_update_gates() -> void:
 	var limit: float = maxf(absf(speed), 40.0) * 1.6
 	# In Looping/Flugphase zählt die Fahrbahnposition, nicht die Seitenlage.
 	var gate_lane: float = 0.0 if loop_state.active or not spatial_flight.is_empty() else lane
-	if FORK.on_branch(world, previous_road_distance, lane):
+	if FORK.outside(world, previous_road_distance, lane):
 		gate_lane = lane - FORK.aim(world, world.get_meta(FORK.KEY), previous_road_distance)
 	var result: Dictionary = rules_regulator.advance(0, distance, gate_lane, get_physics_process_delta_time(), limit, elapsed)
 	if int(result.lap) > 0 and not bool(result.finished):
@@ -1295,7 +1400,11 @@ func _rules_update_gates() -> void:
 	if bool(result.respawn_required):
 		_rules_respawn_player(result.respawn)
 	for i in range(opponents.size()):
-		var rival: Dictionary = rules_regulator.advance(i + 1, opponent_distances[i], opponent_lanes[i],
+		var road_d := fposmod(opponent_distances[i], track_length)
+		var offset := opponent_lanes[i]
+		if FORK.outside(world, road_d, offset):
+			offset -= FORK.aim(world, world.get_meta(FORK.KEY), road_d)
+		var rival: Dictionary = rules_regulator.advance(i + 1, opponent_distances[i], offset,
 			get_physics_process_delta_time(), 60.0, elapsed)
 		if bool(rival.respawn_required):
 			# Rücksetzen nur nach hinten, nie Vorsprung durch Sprung.
@@ -1331,7 +1440,11 @@ func _rules_rival_runout(delta: float) -> void:
 	for i in range(opponents.size()):
 		if rules_regulator.is_finished(i + 1):
 			continue
-		var rival: Dictionary = rules_regulator.advance(i + 1, opponent_distances[i], opponent_lanes[i],
+		var road_d := fposmod(opponent_distances[i], track_length)
+		var offset := opponent_lanes[i]
+		if FORK.outside(world, road_d, offset):
+			offset -= FORK.aim(world, world.get_meta(FORK.KEY), road_d)
+		var rival: Dictionary = rules_regulator.advance(i + 1, opponent_distances[i], offset,
 			delta, 60.0, elapsed + rules_runout_time)
 		if bool(rival.respawn_required):
 			opponent_distances[i] = float(rival.respawn.distance)
@@ -1614,6 +1727,7 @@ func _begin_race() -> void:
 		rng.seed = race_seed
 		seed(race_seed)
 	_rules_prepare_race()
+	_prepare_contest()
 	_build_world()
 	_rules_attach_regulator()
 	if is_instance_valid(kart_audio):
@@ -1661,6 +1775,7 @@ func _resume_saved_race() -> void:
 	_close_garage_for_race()
 	menu_active = false
 	hud_content.show()
+	_prepare_contest()
 	_build_world()
 	_apply_responsive_layout()
 	_apply_responsive_layout.call_deferred()
@@ -1684,7 +1799,7 @@ func _resume_saved_race() -> void:
 		_begin_race()
 		var revisions = preload("res://scripts/games/kart_record_revision.gd")
 		var saved_complete: bool = bool(session_config.get_value("race", "finished", false)) or bool(session_config.get_value("race", "completed_race", false))
-		if not revisions.can_resume(str(session_config.get_value("race", "track_revision", "")), world.definition, saved_complete):
+		if mode != "arena" and not revisions.can_resume(str(session_config.get_value("race", "track_revision", "")), world.definition, saved_complete):
 			message.text = "Die Strecke wurde umgebaut. Dein neues Rennen beginnt an der Startlinie."
 
 
@@ -2701,10 +2816,11 @@ func _race_physics_step(delta: float) -> void:
 		wall_sound_timer = maxf(0, wall_sound_timer - delta)
 		if mode == "arena":
 			_update_arena(delta)
-			if elapsed >= arena_time_limit():
+			if (ball.state.over if is_instance_valid(ball) else elapsed >= arena_time_limit()):
 				_finish()
 		else:
 			_drive_opponents(delta)
+			_tick_hearts()
 			if is_instance_valid(reference_runtime):
 				reference_runtime.advance_race(self, delta)
 			_update_gameplay_layer(delta)
@@ -2843,7 +2959,7 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 	var manual_gas: bool = _manual_gas_active()
 	var throttle: float = 1.0 if auto_gas or manual_gas else 0.0
 	if mode == "arena":
-		target *= 0.68
+		target = 18.0 if is_instance_valid(ball) else target * 0.68
 		if difficulty == "gemuetlich":
 			target *= 1.0 - absf(axis) * 0.24
 	# A precision flight keeps the launch momentum used by its speed hint.
@@ -2881,7 +2997,11 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 		road = world.sample_road(player.position, previous_road_distance)
 		lane = float(road.lateral)
 		var in_fork := not FORK.active(world, road.distance).is_empty()
-		if not FORK.outside(world, road.distance, lane) and absf(lane) > _road_width_at(float(road.distance)) * 0.48:
+		if is_instance_valid(outing) and outing.active(road.distance):
+			in_fork = true
+			if outing.entered:
+				target = minf(target,26)
+		if not (is_instance_valid(outing) and outing.entered) and not FORK.outside(world, road.distance, lane) and absf(lane) > _road_width_at(float(road.distance)) * 0.48:
 			target *= _factor("offroad", 0.54)
 		# Beginner assistance nudges the steering at the shoulder; movement stays physical.
 		if difficulty == "gemuetlich" and not in_fork:
@@ -2892,12 +3012,18 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 			)
 		axis = _passage_steer_assist(axis, road)
 	var precision_limit: float = STUNT.SPEED_ZONE.speed_limit(world, previous_road_distance, kart_factors) if mode != "arena" and not airborne else INF
+	if FORK.on_branch(world, previous_road_distance, lane):
+		precision_limit = FORK.pier_limit(kart_factors) if track_id == "apex_lagune" else INF
 	var approach_braking: bool = is_finite(precision_limit) and speed > precision_limit
 	target = minf(target, precision_limit)
 	var acceleration: float = POWERTRAIN.acceleration(kart_factors, braking > 0.1 or approach_braking)
 	if is_instance_valid(reference_runtime) and not airborne and speed > target and REFERENCE_RULES.speed_factor(world, previous_road_distance) > 1.001:
 		acceleration = POWERTRAIN.acceleration(kart_factors, true)
-	if approach_braking:
+	if is_instance_valid(reference_runtime) and not airborne and speed < target and REFERENCE_RULES.speed_factor(world, previous_road_distance) > 1.001:
+		# For a fixed runway, required acceleration scales with the square of top speed.
+		var top := REFERENCE_RULES.reference_speed(kart_factors)
+		acceleration *= maxf(1.06, 1.06 * pow(top / 48.0, 2))
+	if approach_braking and not FORK.on_branch(world, previous_road_distance, lane):
 		message.text = "Präzisionssprung: Bremshilfe hält den Tunnel frei."
 	if hit_timer > 0.0 and braking <= 0.1 and not approach_braking and target >= 0.0 and target < speed:
 		acceleration = POWERTRAIN.contact_deceleration(kart_factors)
@@ -2972,7 +3098,7 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 		return
 	road = world.sample_road(player.position, previous_road_distance)
 	lane = float(road.lateral)
-	var extra_deck := FORK.outside(world, road.distance, lane)
+	var extra_deck := FORK.outside(world, road.distance, lane) or (is_instance_valid(outing) and outing.entered)
 	if not extra_deck and not open_edge_fall and absf(lane) > _wall_lateral_at(float(road.distance)) and world.open_edge_side(float(road.distance)) != signf(lane) and not PASSAGES.void_at(world, float(road.distance)):
 		_collide_with_rail(road)
 		road = world.sample_road(player.position, previous_road_distance)
@@ -3282,6 +3408,9 @@ func _rescue_reference_jump(kicker: Dictionary, classification: String) -> void:
 
 
 func _move_vertically(road: Dictionary, road_distance: float, delta: float) -> bool:
+	if is_instance_valid(outing) and outing.entered:
+		player.position.y = world.position_at(road_distance,lane).y+outing.rise(road_distance)+0.095
+		return true
 	if not airborne and FORK.on_branch(world, road_distance, lane):
 		player.position.y = float(road.height) + 0.035 + FORK.floor_offset(world, road_distance, lane)
 		return true
@@ -3471,6 +3600,8 @@ func _leap_take_off(road: Dictionary, road_distance: float) -> bool:
 ## the same swept collision query for horizontal movement and ballistic lift.
 func _constrain_tunnel_motion(previous_position: Vector3) -> void:
 	if mode == "arena" or not is_instance_valid(world):
+		return
+	if is_instance_valid(outing) and outing.constrain(self,previous_position):
 		return
 	var contact: Dictionary = world.resolve_tunnel_motion(previous_position, player.position, previous_road_distance)
 	player.position = contact.position
@@ -3850,6 +3981,8 @@ func _sync_rival_item_fx(index: int) -> void:
 
 
 func _update_rival_item_tactics(index: int, local_gap: Vector3, delta: float) -> void:
+	if combat != null and combat.down(index+1):
+		return
 	if index >= opponent_items.size() or index >= opponent_pulse_warning_times.size():
 		return
 	opponent_item_cooldowns[index] = maxf(0.0, opponent_item_cooldowns[index] - delta)
@@ -4075,7 +4208,8 @@ func _drive_opponents(delta: float) -> void:
 		var sampled: Dictionary = world.sample_road(rival.position, fposmod(opponent_distances[i], track_length))
 		var reference_plan: Dictionary = REFERENCE_RIVALS.update_before_drive(self, i, delta, sampled)
 		var bend: float = RIVAL_RACECRAFT.curvature(world, float(sampled.distance))
-		var target_lane: float = -2.8 + float(i) * 1.35
+		var character: Dictionary = RIVAL_RACECRAFT.DRIVERS.get(rival.animal,RIVAL_RACECRAFT.DRIVERS.fox)
+		var target_lane: float = -2.8 + float(i) * 1.35 + character.bias
 		target_lane += sin(elapsed * float(profile.wobble_hz) + float(i)) * float(profile.wobble)
 		if float(profile.mistake) > 0.0:
 			target_lane += sin(elapsed * float(profile.mistake_hz) + float(i) * 2.3) * float(profile.mistake)
@@ -4085,7 +4219,7 @@ func _drive_opponents(delta: float) -> void:
 		# A small measured apex bias improves the line without cutting across
 		# the verge. Every driver keeps an individual risk/clearance preference.
 		if difficulty != "gemuetlich":
-			target_lane -= clampf(bend * 35.0, -1.0, 1.0) * float(RIVAL_RACECRAFT.style(i).line)
+			target_lane -= clampf(bend * 35.0, -1.0, 1.0) * float(character.line)
 		if difficulty != "gemuetlich" and opponent_items[i].is_empty():
 			# Earn the next resonance gate by actually driving through it. Traffic
 			# safety still wins over a pickup, and stunt lane choice is applied later.
@@ -4114,8 +4248,13 @@ func _drive_opponents(delta: float) -> void:
 		target_lane = ROAD_SURFACES.rival_lane(world, float(sampled.distance), i, difficulty, target_lane)
 		target_lane = _rules_rival_lane(i, float(sampled.distance), target_lane)
 		var traffic: PackedVector3Array = _rival_traffic(i, sampled)
+		if combat != null and combat.states[i+1].hearts < 3 and not combat.down(i+1):
+			var hall: float = world.get_meta("reference_course").segment_ends[4] if track_id == "tiefenrausch" else 0
+			var to_repair: float = sampled.distance - hall
+			if to_repair > -30 and to_repair < 140 and traffic.is_empty():
+				target_lane = 3.4
 		target_lane = RIVAL_RACECRAFT.choose_lane(
-			float(sampled.lateral), target_lane, traffic, float(profile.overtake) + 10.0, i
+			float(sampled.lateral), target_lane, traffic, float(profile.overtake) * character.preview + 10.0, i, rival.animal
 		)
 		if is_instance_valid(item_ext):
 			target_lane += item_ext.rival_lane_bias(i)
@@ -4128,6 +4267,12 @@ func _drive_opponents(delta: float) -> void:
 		if not slip.is_empty():
 			var edge: float = _wall_lateral_at(float(sampled.distance)) - 0.45
 			target_lane = clampf(target_lane + float(slip.lane), -edge, edge)
+		if combat != null and combat.states[i+1].hearts < 3 and target_lane>=3.39 and traffic.is_empty():
+			var repair_d: float = sampled.distance
+			if track_id == "tiefenrausch":
+				repair_d -= world.get_meta("reference_course").segment_ends[4]
+			if repair_d >= 0 and repair_d <= 140:
+				target_lane = minf(5.5, _wall_lateral_at(sampled.distance)-0.85)
 		var local_gap: Vector3 = player.position - rival.position
 		_update_rival_item_tactics(i, local_gap, delta)
 		RIVAL_DRIVING.update_slipstream(self, i, delta)
@@ -4211,6 +4356,9 @@ func _drive_opponents(delta: float) -> void:
 			# Brake, wait and pull away again smoothly at a LUMO passage.
 			target_speed = minf(target_speed, float(passage_rule.speed))
 			target_speed = minf(target_speed, absf(rival.motion_speed) + 30.0 * delta)
+		if not reference_plan.kicker.is_empty():
+			# Catch-up and an active item must not override the predicted lip speed.
+			target_speed = minf(target_speed, float(reference_plan.speed))
 		var precision_factors: Dictionary = RIVAL_RACECRAFT.factors(rival.kart_style, i, difficulty)
 		var contact_state: Dictionary = rival.get_meta(&"surface_contact_velocity", {})
 		var contact_speed: float = absf(rival.motion_speed)
@@ -4501,6 +4649,20 @@ func _update_hud() -> void:
 		item_button.text += " ×%d" % item_charges
 	item_button.item_kind = item
 	item_button.disabled = item.is_empty() or not enabled
+	if is_instance_valid(ball):
+		item_button.disabled = not enabled
+		item_button.text = "STOSS"
+		hud.text = "%s   %s   %d s" % [SOCCER.TITLES[ball.variant],ball.score_text(),ceili(ball.state.limit-ball.state.clock)]
+	elif combat != null:
+		hud.text = ("Werkstatt · %d Abschüsse   " % arena_scores if combat.duel else hud.text) + "   %d/3 Herzen" % combat.states[0].hearts
+		if combat.duel:
+			var kit: Dictionary = combat.states[0]
+			boost_button.text = "SPRINT" if kit.parts[2]=="jet" else "DROHNE"
+			boost_button.disabled = not enabled or kit.parts[2]!="jet" or kit.disabled==2 or elapsed<kit.jet_at or kit.hearts==0
+			item_button.disabled = item_button.disabled or kit.disabled==0 or elapsed<kit.fire_at
+			item_button.text = "LADEN" if item.is_empty() else ("BOGEN" if item=="fire_meteor" else "FUNKEN ×%d" % item_charges)
+		if combat.down(0):
+			item_button.disabled = true
 	joystick.set_enabled(enabled)
 	var grid_rev := countdown > 0.0 and preview_left <= 0.0 and not paused and not finished
 	gas_button.disabled = not (enabled or grid_rev)
@@ -4514,7 +4676,7 @@ func _update_jump_hint(enabled: bool) -> void:
 	if not is_instance_valid(jump_hint):
 		return
 	var kicker: Dictionary = {}
-	if enabled and mode != "arena" and is_instance_valid(world) and not airborne and not loop_state.active:
+	if enabled and mode != "arena" and is_instance_valid(world) and not airborne and not loop_state.active and not FORK.on_branch(world, previous_road_distance, lane):
 		var d: float = fposmod(previous_road_distance, track_length)
 		for candidate in world.action.get("kickers", []):
 			if not bool(candidate.get("precision_jump", false)):
@@ -4531,16 +4693,23 @@ func _update_jump_hint(enabled: bool) -> void:
 
 
 func arena_time_limit() -> float:
+	if is_instance_valid(ball):
+		return ball.state.limit
+	if combat != null and combat.duel:
+		return 120.0
 	return ARENA_BATTLE.SECONDS if is_instance_valid(battle) else 90.0
 
 
 func _place() -> int:
+	if is_instance_valid(ball):
+		return 2 if ball.state.score[0] < ball.state.score[1] else 1
 	var place: int = 1
 	if rules_regulator != null and mode != "arena":
 		return rules_regulator.standings().find(0) + 1
 	if mode == "arena":
-		for score in opponent_scores:
-			if score > arena_scores:
+		for i in opponent_scores.size():
+			var score: int = opponent_scores[i]
+			if score > arena_scores or (combat != null and score == arena_scores and combat.states[i+1].losses < combat.states[0].losses):
 				place += 1
 	else:
 		for i in range(opponents.size()):
@@ -4672,6 +4841,12 @@ func _track_events() -> void:
 
 
 func _use_item() -> void:
+	if is_instance_valid(ball):
+		if racing and not paused and not finished:
+			ball.action(self)
+		return
+	if combat != null and combat.down(0):
+		return
 	if item_roulette_time > 0.0 and not item.is_empty() and racing and not paused and not finished:
 		# Tipp während der Ziehung: Ergebnis sofort zeigen, aber nichts benutzen.
 		_finish_item_roulette(true)
@@ -4722,6 +4897,9 @@ func _use_item() -> void:
 
 
 func _update_arena(delta: float) -> void:
+	if is_instance_valid(ball):
+		ball.tick(self,delta)
+		return
 	if is_instance_valid(battle):
 		battle.tick(self, delta)
 		return
@@ -4936,6 +5114,17 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 	if mode != "arena" and not airborne and is_instance_valid(world):
 		var road_ahead: Vector3 = world.forward(previous_road_distance)
 		var slope := clampf(road_ahead.y * ahead.dot(road_ahead), -0.35, 0.35)
+		if track_id == "tiefenrausch" and speed >= 0.0:
+			var d := previous_road_distance
+			var pass_view := smoothstep(25.0, 100.0, d) * (1.0 - smoothstep(160.0, 217.0, d))
+			var shaft_view := smoothstep(385.0, 452.0, d) * (1.0 - smoothstep(1210.0, 1282.0, d))
+			var turn: Vector3 = world.forward(d + clampf(speed * 0.53, 8.0, 26.0))
+			var lead := clampf(turn.dot(right), -0.5, 0.5) * shaft_view
+			var pan := -pass_view * 0.29 + lead * 0.6
+			desired -= right * chase_distance * pan
+			desired.y += pass_view * 1.9 + shaft_view * 0.65
+			target += right * VISUAL_GRADE.CAMERA_LOOK_AHEAD * pan
+			target.y -= pass_view * 0.38 + shaft_view * 0.25
 		target.y += slope * VISUAL_GRADE.CAMERA_LOOK_AHEAD
 		desired.y -= slope * chase_distance
 	camera.position = camera_follow.position(camera.position, desired,
@@ -5092,6 +5281,13 @@ static func _resize_compensated_fov(vertical_fov: float, aspect: float) -> float
 
 
 func _boost() -> void:
+	if combat != null and combat.duel:
+		var kit: Dictionary = combat.states[0]
+		if racing and not paused and not finished and kit.parts[2]=="jet" and kit.disabled!=2 and elapsed>=kit.jet_at and not combat.down(0):
+			kit.jet_at = elapsed + 6
+			boost_time = 0.76
+			_sound_effect("boost")
+		return
 	if boosts > 0 and racing and not paused and not finished:
 		boosts -= 1
 		boost_time = _boost_for(3.2)
@@ -5659,7 +5855,7 @@ func _finish(cinematic: bool = true) -> void:
 	var place: int = _place()
 	var earned: int = 3
 	if mode == "training":
-		earned = 1 if elapsed >= 45 else 0
+		earned = 1 if elapsed >= 45 and not is_instance_valid(outing) else 0
 	if rules_qa_private:
 		earned = 0
 	if earned > 0:
@@ -5673,8 +5869,12 @@ func _finish(cinematic: bool = true) -> void:
 		"checkpoints": checkpoint_index, "resets": reset_count
 	}
 	if mode == "arena":
-		if is_instance_valid(battle):
-			result_payload["arenaRule"] = "battle"
+		if is_instance_valid(ball):
+			result_payload["arenaRule"] = ball.variant
+			result_payload["goals"] = ball.state.score.duplicate()
+			result_payload["draw"] = ball.state.score[0] == ball.state.score[1]
+		elif is_instance_valid(battle):
+			result_payload["arenaRule"] = "workshop" if combat != null else "battle"
 			result_payload["hits"] = arena_scores
 		else:
 			result_payload["crystals"] = arena_scores
@@ -5700,7 +5900,7 @@ func _finish(cinematic: bool = true) -> void:
 	pass_result["difficulty"] = difficulty
 	# Legacy race checkpoints had no child owner. Keep those races resumable,
 	# but never attribute their objectives to the next child who opens Kart.
-	if _track_pass_owner == track_pass.child_key.sha256_text():
+	if not is_instance_valid(outing) and _track_pass_owner == track_pass.child_key.sha256_text():
 		result_payload["trackPass"] = track_pass.complete(pass_result, distance, track_length)
 	# Belohnung und Ergebnis-ID gehen sofort an der Linie raus; die Zielfahrt ist nur Bild.
 	if rules_regulator != null:
@@ -5770,7 +5970,10 @@ func _show_result() -> void:
 	if mode == "training":
 		title = "Gut trainiert!"
 	elif mode == "arena":
-		title = "Trefferjagd beendet!" if is_instance_valid(battle) else "Kristall-Arena geschafft!"
+		if is_instance_valid(ball):
+			title = SOCCER.TITLES[ball.variant] + " · " + ("Unentschieden" if result_payload.get("draw",false) else "Blau gewinnt" if _place()==1 else "Orange gewinnt")
+		else:
+			title = "Werkstatt-Duell beendet!" if combat != null else "Trefferjagd beendet!" if is_instance_valid(battle) else "Kristall-Arena geschafft!"
 	elif mode == "cup":
 		title = (
 			"Rennen %d von %d geschafft!" % [cup_index + 1, CATALOG.TRACKS.size()]
@@ -5808,7 +6011,10 @@ func _show_result() -> void:
 		mastery_row.name = "TrackPassResult"
 		modal_column.add_child(mastery_row)
 	if mode == "arena":
-		var crystals := RESULT_WIDGETS.Row.new().setup("crystal", "Treffer erzielt" if is_instance_valid(battle) else "Kristalle gesammelt", str(arena_scores))
+		var crystals := RESULT_WIDGETS.Row.new().setup("crystal", "Abschüsse" if combat != null else "Treffer erzielt" if is_instance_valid(battle) else "Kristalle gesammelt", str(arena_scores))
+		if is_instance_valid(ball):
+			crystals.free()
+			crystals = RESULT_WIDGETS.Row.new().setup("crystal","Blau   /   Orange",ball.score_text())
 		crystals.name = "ResultCrystals"
 		modal_column.add_child(crystals)
 	if mode == "time_trial":
@@ -6222,14 +6428,30 @@ func _rebuild_graphics() -> void:
 	var saved_recording: Array = records.recording.duplicate(true)
 	var saved_replay_index: int = records.replay_index
 	var saved_battle_shots: Array = battle.save_shots() if is_instance_valid(battle) else []
+	var saved_pair: int = item_runtime._next_pair if is_instance_valid(item_runtime) else 1
+	var saved_combat: Dictionary = combat.snapshot() if combat != null else {}
+	var saved_protection := [rocket_fairness._protect_until, rocket_fairness._hit_protect_until]
+	var saved_crane: float = reference_runtime.crane_start if is_instance_valid(reference_runtime) else -1
+	var saved_ball: Dictionary = ball.state.duplicate(true) if is_instance_valid(ball) else {}
 	var saved_battle_item := item
 	var saved_battle_charges := item_charges
 	var saved_item_ext: Dictionary = item_ext.save_state() if is_instance_valid(item_ext) else {}
 	_build_world()
+	if combat != null:
+		combat.restore(saved_combat)
+		if is_instance_valid(item_runtime):
+			item_runtime._next_pair = saved_pair
+	rocket_fairness._protect_until = saved_protection[0]
+	rocket_fairness._hit_protect_until = saved_protection[1]
+	if is_instance_valid(reference_runtime):
+		reference_runtime.crane_start = saved_crane
 	if is_instance_valid(battle):
 		item = saved_battle_item
 		item_charges = saved_battle_charges
 		battle.restore_shots(saved_battle_shots)
+	if is_instance_valid(ball) and not saved_ball.is_empty():
+		ball.state = saved_ball
+		ball.draw_ball()
 	if is_instance_valid(item_ext):
 		item_ext.restore_state(saved_item_ext)
 	player.transform = saved_transform
@@ -6396,6 +6618,17 @@ func _save_session() -> void:
 		config.set_value("race", "item_ext", item_ext.save_state())
 	if is_instance_valid(battle):
 		config.set_value("race", "arena_shots", battle.save_shots())
+	if is_instance_valid(ball):
+		config.set_value("race","ball",ball.state)
+	if combat != null:
+		config.set_value("race", "combat", combat.snapshot())
+		if is_instance_valid(item_runtime):
+			config.set_value("race","next_pair",item_runtime._next_pair)
+	if rules_regulator != null and is_instance_valid(reference_runtime):
+		config.set_value("race", "gates_v2", [rules_regulator.racers, rules_regulator.finish_order, reference_runtime.crane_start])
+	if is_instance_valid(outing):
+		config.set_value("race","outing",outing.entered)
+	config.set_value("race", "protection_v2", [rocket_fairness._protect_until, rocket_fairness._hit_protect_until])
 	var tmp_path: String = SESSION + ".tmp"
 	if config.save(tmp_path) != OK:
 		push_warning("Race checkpoint tmp write failed")
@@ -6429,7 +6662,7 @@ func _restore_session() -> bool:
 	# A changed road cannot inherit its old position. A handling-only revision
 	# can resume the same road; ghost_valid below excludes mixed-version times.
 	# Completed results retain their original identity and outstanding reward.
-	if not revisions.can_resume(saved_revision, tracks.definition(saved_track), saved_complete):
+	if config.get_value("race", "mode", "") != "arena" and not revisions.can_resume(saved_revision, tracks.definition(saved_track), saved_complete):
 		return false
 	spatial_flight = {}
 	precision_kicker = {}
@@ -6460,6 +6693,26 @@ func _restore_session() -> bool:
 		var target: Array = get(key)
 		target.assign(config.get_value("race", key, target))
 	_restore_item_continuity(config)
+	if is_instance_valid(ball):
+		ball.state = config.get_value("race","ball",ball.state)
+		ball.draw_ball()
+	if combat != null:
+		combat.restore(config.get_value("race", "combat", {}))
+		if is_instance_valid(item_runtime):
+			item_runtime._next_pair = config.get_value("race","next_pair",item_runtime._next_pair)
+	var gates: Array = config.get_value("race", "gates_v2", [])
+	if gates.size() == 3 and is_instance_valid(reference_runtime) and gates[0].size() == opponents.size()+1:
+		_rules_attach_regulator()
+		rules_regulator.racers = gates[0]
+		rules_regulator.finish_order.assign(gates[1])
+		rules_regulator.racers[0].distance = distance
+		reference_runtime.crane_start = gates[2]
+	if is_instance_valid(outing):
+		outing.entered = config.get_value("race","outing",false)
+	var protection: Array = config.get_value("race", "protection_v2", [0.0,0.0])
+	rocket_fairness._protect_until = protection[0]
+	rocket_fairness._hit_protect_until = protection[1]
+	rocket_fairness._resets_seen = reset_count
 	if int(config.get_value("race", "version", 0)) < 3:
 		checkpoint_index = clampi(int(distance / (track_length / 8.0)), 0, race_laps() * 8)
 		player.transform = world.reset_transform(distance, lane)
@@ -6917,6 +7170,8 @@ func _build_gameplay_layer() -> void:
 	race_root.add_child(item_runtime)
 	if mode != "arena" and is_instance_valid(world):
 		item_runtime.setup(track_length, WORLD.WALL_LATERAL, _frame_at)
+		if is_instance_valid(world) and world.has_meta(FORK.KEY):
+			item_runtime.route_world = world
 	item_ext = ITEM_EXT.new()  # Hook items-neu
 	race_root.add_child(item_ext)
 	item_ext.setup(self)
@@ -7012,7 +7267,9 @@ func _display_offset(node: Node3D) -> Variant:  # Hook items-neu
 
 
 func _frame_at(progress: float, lateral: float) -> Transform3D:
-	return Transform3D(world.frame(progress), _track_position(progress, lateral))
+	var origin := _track_position(progress,lateral)
+	origin.y += FORK.floor_offset(world,fposmod(progress,track_length),lateral)
+	return Transform3D(world.frame(progress), origin)
 
 
 func _reset_gameplay_layer() -> void:
@@ -7092,6 +7349,8 @@ func _gem_pickup_radius() -> float:
 
 ## Player top-speed factor from spins, Nordlicht, magnet tow and the catch-up help.
 func _gameplay_speed_factor() -> float:
+	if combat != null and combat.down(0):
+		return 0.0 if combat.duel else 0.45
 	var factor: float = 1.0
 	if player_spin_time > 0.0:
 		factor *= RACE_RULES.knock_factor(1.0 - player_spin_time / maxf(0.1, player_spin_total))
@@ -7107,6 +7366,8 @@ func _gameplay_speed_factor() -> float:
 
 
 func _rival_gameplay_factor(index: int) -> float:
+	if combat != null and combat.down(index+1):
+		return 0.45
 	var factor: float = 1.0
 	if index < opponent_spin_times.size() and opponent_spin_times[index] > 0.0:
 		factor *= RACE_RULES.knock_factor(
@@ -7394,6 +7655,9 @@ func _apply_item_event(event: Dictionary) -> void:
 		return
 	if rocket and is_instance_valid(rocket_flight):
 		rocket_flight.on_item_event(event, true)
+	if combat != null and event.type == "hit" and event.item in COMBAT.DAMAGE:
+		combat_hit(source, target, -int(event.get("pair", 0)), float(event.get("age", 0)))
+		return
 	var grace: float = float(_lock_rules().grace)
 	if target == -1:
 		_spin_player(

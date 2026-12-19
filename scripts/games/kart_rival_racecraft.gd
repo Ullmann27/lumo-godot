@@ -13,6 +13,20 @@ const STYLES: Array[Dictionary] = [
 	{"id": "flow", "clearance": 1.80, "line": 0.95, "corner": 1.00},
 	{"id": "defender", "clearance": 1.95, "line": 0.50, "corner": 0.97},
 ]
+## Preferred apex, clearance and how far ahead to commit to an overtake.
+## These belong to the driver, independently of grid order and engine parts.
+const DRIVERS := {
+	"fox":      {"line":0.65,"clearance":1.85,"preview":1.00,"bias":0.00},
+	"rabbit":   {"line":0.98,"clearance":1.72,"preview":1.13,"bias":0.22},
+	"otter":    {"line":0.38,"clearance":2.09,"preview":1.08,"bias":-0.18},
+	"frog":     {"line":0.56,"clearance":1.82,"preview":0.92,"bias":0.32},
+	"badger":   {"line":0.47,"clearance":1.96,"preview":1.04,"bias":0.00},
+	"cat":      {"line":0.92,"clearance":1.76,"preview":0.94,"bias":-0.25},
+	"lion":     {"line":0.80,"clearance":1.65,"preview":1.02,"bias":0.35},
+	"owl":      {"line":0.70,"clearance":2.05,"preview":1.22,"bias":0.05},
+	"squirrel": {"line":0.84,"clearance":1.71,"preview":0.89,"bias":-0.34},
+	"turtle":   {"line":0.28,"clearance":2.15,"preview":1.18,"bias":0.08}
+}
 static var _kart_factors: Dictionary = {}
 
 
@@ -82,12 +96,13 @@ static func corner_speed(bend: float, difficulty: String, kart_id: String, index
 ## Obstacles have speed zero. Every racer, including the player, is evaluated
 ## by the same geometry. Cars on another stacked deck are filtered by caller.
 static func choose_lane(
-	current: float, preferred: float, traffic: PackedVector3Array, look_ahead: float, index: int
+	current: float, preferred: float, traffic: PackedVector3Array, look_ahead: float, index: int, driver: String = ""
 ) -> float:
+	var clearance: float = DRIVERS.get(driver, style(index)).clearance
 	var best: float = clampf(preferred, -3.4, 3.4)
-	var best_cost: float = _lane_cost(best, current, preferred, traffic, look_ahead, index)
+	var best_cost: float = _lane_cost(best, current, preferred, traffic, look_ahead, clearance)
 	for candidate in LANES:
-		var cost: float = _lane_cost(candidate, current, preferred, traffic, look_ahead, index)
+		var cost: float = _lane_cost(candidate, current, preferred, traffic, look_ahead, clearance)
 		if cost < best_cost - 0.001:
 			best = candidate
 			best_cost = cost
@@ -100,10 +115,9 @@ static func _lane_cost(
 	preferred: float,
 	traffic: PackedVector3Array,
 	look_ahead: float,
-	index: int
+	clearance: float
 ) -> float:
 	var cost: float = absf(candidate - preferred) * 0.26 + absf(candidate - current) * 0.12
-	var clearance: float = float(style(index).clearance)
 	for obstacle in traffic:
 		# Standing obstacles (slalom pylons, rocks, a parked kart) are planned for from
 		# further away: a rival that reached a pylon on the rail side had no free lane left.

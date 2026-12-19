@@ -79,6 +79,12 @@ func drive(options: Dictionary = {}) -> Dictionary:
 		var loop: Dictionary = data.get("loop", {})
 		if not loop.is_empty() and absf(d - float(loop.start)) < 120.0:
 			target_lane = float(loop.lane)
+	if options.get("alternate", false) and world.has_meta("kart_route"):
+		var edge: Dictionary = world.get_meta("kart_route")
+		if d >= edge.start - 42 and d < edge.end:
+			look = 13
+			target_lane = game.FORK.aim(world, edge, minf(edge.end, d + look))
+			desired = minf(base, 34.0 if edge.layer < 0 else 41.0)
 	if fixture_speed >= 0.0:
 		desired = fixture_speed
 	if fixture_lane < INF:

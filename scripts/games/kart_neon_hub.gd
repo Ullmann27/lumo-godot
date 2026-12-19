@@ -88,6 +88,11 @@ const TRACK_NAMES := {
 	"crystal_canyon": "Kristall-Canyon", "zauberwald": "Zauberwald",
 }
 
+const COMBAT = preload("res://scripts/games/kart_combat.gd")
+var field := "port"
+var fox_line := true
+var ball_module := 0
+var parts: Array = COMBAT.PRESETS[0].duplicate()
 var total_stars := 0
 var current_mode := "race"
 var reduced_motion := false
@@ -821,6 +826,7 @@ func _open_overlay(kind: String) -> void:
 		_kind_description.add_theme_font_override("font", THEME.BODY)
 		_overlay_list.add_child(_kind_description)
 		_overlay_list.move_child(_race_kinds, -1)
+		_contests()
 		_refresh_race_kinds()
 		_show_overlay("Dock_race")
 		return
@@ -963,3 +969,65 @@ func _publish_stage_region() -> void:
 	if size.x <= 0.0 or size.y <= 0.0 or not _stage_bounds.has_area():
 		return
 	stage_region_changed.emit(Rect2(_stage_bounds.position / size, _stage_bounds.size / size))
+
+
+func _option(id: String, caption: String, action: Callable) -> Button:
+	var button := Button.new()
+	button.name = id
+	button.text = caption
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	button.custom_minimum_size = Vector2(0, 56)
+	THEME.premium_button(button, VIOLET, false)
+	button.pressed.connect(action)
+	_overlay_list.add_child(button)
+	return button
+
+
+func _contests() -> void:
+	var fox := CheckButton.new()
+	fox.text = "Apex-Lagune · Fuchsspur"
+	fox.custom_minimum_size.y = 54
+	fox.button_pressed = fox_line
+	fox.toggled.connect(func(on): fox_line = on)
+	_overlay_list.add_child(fox)
+	_option("Explore","Erkunden · Aussichtsrampen ohne Wertung",_start.bind("explore"))
+	_option("Hearts", "Kampfrennen · Mit drei Herzen ins Ziel", _start.bind("combat_race"))
+	_overlay_line("Kristallwerft · 2 gegen 2. Drei Tore oder 120 s. Stoß wirkt nur am Ball.", Color("a6efff"))
+	for id in ["soccer","assist","blitz"]:
+		_option(id, {"soccer":"Sternenball","assist":"Sternenpass · Vorlage verstärkt den Abschluss","blitz":"Torblitz · Ziele auf die helle Hälfte"}[id], _start.bind(id))
+	var ability := _option("Ability","",Callable(self,"_switch_ability"))
+	ability.text = "Ballmodul · " + ["Kraftstoß","Lupfer","Zielhilfe"][ball_module]
+	_option("ball_module","Sternenball mit Modul",_start.bind("ball_module"))
+	_overlay_line("Werkstatt · Nur Abschüsse zählen. Schießen beendet deinen Rückkehrschutz.", Color("a6efff"))
+	var labels := {"arc":"Bogenwerfer", "spark":"Funkenwerfer", "wing":"Schutzflügel",
+		"pulse":"Impulsring", "jet":"Sprintdüse", "drone":"Reparaturdrohne"}
+	var buttons := []
+	var update := func():
+		for i in 3:
+			buttons[i].text = ["Front", "Seite", "Heck"][i] + " · " + labels[parts[i]] + "   ⚡ %d/4" % COMBAT.cost(parts)
+	for i in 3:
+		_option("Kit%d" % i, ["Jäger", "Wächter", "Tüftler"][i], func():
+			parts = COMBAT.PRESETS[i].duplicate()
+			update.call())
+	for i in 3:
+		buttons.append(_option("Slot%d" % i, "", func():
+			var next := parts.duplicate()
+			next[i] = COMBAT.SLOTS[i][1 - COMBAT.SLOTS[i].find(parts[i])]
+			if COMBAT.cost(next) <= 0:
+				buttons[i].text = "Zu viel Energie · erst anderes Modul wechseln"
+				return
+			parts = next
+			update.call()))
+	update.call()
+	_option("Workshop", "Gezeitenhafen · 120 s", _start_duel.bind("port"))
+	_option("Shaft", "Schacht 7 · 120 s", _start_duel.bind("shaft"))
+
+
+func _start_duel(id: String) -> void:
+	field = id
+	_start("workshop")
+
+
+func _switch_ability() -> void:
+	ball_module = (ball_module+1)%3
+	_overlay_list.get_node("Ability").text = "Ballmodul · " + ["Kraftstoß","Lupfer","Zielhilfe"][ball_module]

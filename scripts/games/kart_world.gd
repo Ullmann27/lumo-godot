@@ -493,7 +493,11 @@ func sample_road(world_position: Vector3, hint_distance: float = -1.0) -> Dictio
 			if square < best_square:
 				best_square = square
 				best_distance = d
-	if hint_distance < 0.0 or best_square > 625.0:
+	var in_branch_window := false
+	if has_meta(&"kart_route"):
+		var edge: Dictionary = get_meta(&"kart_route")
+		in_branch_window = hint_distance >= edge.start - 10 and hint_distance <= edge.end + 10
+	if hint_distance < 0.0 or best_square > (1024.0 if in_branch_window else 625.0):
 		for i in range(_road_samples.size()):
 			var p: Vector3 = _road_samples[i]
 			var square: float = p.distance_squared_to(world_position)

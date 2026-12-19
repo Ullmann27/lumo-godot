@@ -65,7 +65,9 @@ func _groups() -> Array:
 		"arena":
 			var left: int = int(values.get("time", 0.0))
 			groups = [["clock", "%d:%02d" % [left / 60, left % 60], ""], ["score", str(int(values.get("score", 0))), "TREFFER" if values.get("battle", false) else ""]]
-			if place > 0:
+			if values.get("ball","") != "":
+				groups[1] = ["title", "BLAU   " + values.ball + "   ORANGE", ""]
+			elif place > 0:
 				groups.append(["place", str(place), "/%d" % int(values.get("field", 6))])
 		"training":
 			groups = [["title", "TRAINING", ""], ["tacho", "", ""], ["stars", str(int(values.get("stars", 0))), ""]]
@@ -73,6 +75,13 @@ func _groups() -> Array:
 			groups = [["lap", lap, "RUNDE"], ["clock", "%.1f s" % float(values.get("time", 0.0)), ""], ["tacho", "", ""]]
 		_:
 			groups = [["lap", lap, "RUNDE"], ["place", str(place), "/%d" % int(values.get("field", 6))], ["tacho", "", ""], ["stars", str(int(values.get("stars", 0))), ""]]
+	var hp := int(values.get("hearts", -1))
+	if hp >= 0:
+		if mode == "arena":
+			groups[1][2] = "K.O."
+		else:
+			groups.pop_back()
+		groups.append(["title", "♥".repeat(hp) + "♡".repeat(3 - hp), ""])
 	return groups
 
 

@@ -84,6 +84,10 @@ func danger_at(world, distance: float) -> String:
 	if not is_instance_valid(world):
 		return ""
 	var d: float = fposmod(distance, float(world.length))
+	if world.has_meta("reference_course"):
+		var data: Dictionary = world.get_meta("reference_course")
+		if data.id == "tiefenrausch" and d >= data.precision_jump.take_off - 95 and d <= data.precision_jump.take_off + 140:
+			return "jump"
 	for area in _areas(world):
 		if ZONES._inside(d, area, float(world.length)):
 			return str(area.kind)

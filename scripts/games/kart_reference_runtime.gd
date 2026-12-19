@@ -11,6 +11,10 @@ const WATER_STREAMS = preload("res://scripts/games/kart_water_window_streams.gd"
 const WET_LANES = preload("res://scripts/games/kart_water_lane_marks.gd")
 var world: Variant
 var course: Dictionary = {}
+const FOX_LINE = preload("res://scripts/games/kart_fox_line.gd")
+var fox_line: FOX_LINE
+var crossing_times := {}
+var last_station := -1.0
 var crane_start := -1.0
 var shark: Node3D
 var shark_mouth: Node3D
@@ -336,6 +340,25 @@ func _check_actor(game: Variant, index: int, actor: Node3D, progress: float) -> 
 	var at: Vector3 = actor.position + Vector3.UP * 0.8
 	var previous: Vector3 = previous_positions.get(index, at)
 	var local: float = fposmod(progress, float(world.length))
+	_sample_branch(game, actor, index, local, progress)
+	if index == -1 and world.track_id == "apex_lagune":
+		var lap := floori(progress/world.length)
+		if game.setup_snapshot.get("fox_line",true):
+			if not is_instance_valid(fox_line):
+				fox_line = FOX_LINE.new()
+				add_child(fox_line)
+				fox_line.build(game,self)
+			fox_line.tick(game,self,local,lap)
+		var edge: Dictionary = world.get_meta(FORK.KEY)
+		if local - last_station < 5.0 and last_station < edge.start and local >= edge.start:
+			crossing_times[lap] = {"start":seconds,"resets":game.reset_count}
+		if last_station < edge.end and local >= edge.end and crossing_times.has(lap):
+			var entry: Dictionary = crossing_times[lap]
+			evidence.append({"event":"bay_split","actor":-1,"time":seconds,"seconds":seconds-entry.start,
+				"clean":entry.resets==game.reset_count,"lap":lap,"pier":completed_passages.has(Vector2i(-1,lap)),
+				"ring_landing":completed_bays.has("-1:%d" % lap)})
+			crossing_times.erase(lap)
+		last_station = local
 	if world.track_id == "apex_lagune" and FORK.on_branch(world, local, game.lane if index == -1 else game.opponent_lanes[index]):
 		return
 	if seconds < float(contact_cooldowns.get(index, -1.0)):
@@ -567,3 +590,40 @@ func telemetry() -> Dictionary:
 		"peak_measured_mps": measured_peak_mps, "peak_measured_ratio": measured_peak_ratio,
 		"events": evidence.duplicate(true)}
 
+
+
+## Only count a ground passage after continuous travelled samples from the
+## splitter through the protected span. A reset or lane switch invalidates it.
+var passages := {}
+var completed_passages := {}
+func _sample_branch(game, actor: Node3D, index: int, local: float, progress: float) -> void:
+	var edge := FORK.active(world, local)
+	if edge.is_empty():
+		passages.erase(index)
+		return
+	var lane: float = game.lane if index == -1 else game.opponent_lanes[index]
+	var lap := floori(progress / world.length)
+	var key := Vector2i(index, lap)
+	if completed_passages.has(key):
+		return
+	var inside := FORK.on_branch(world, local, lane)
+	var start: float = edge.start + FORK.TAPER
+	var finish: float = edge.end - FORK.TAPER
+	if not passages.has(index):
+		if inside and local < start + 3.0:
+			passages[index] = {"at":actor.position, "d":local, "time":game.elapsed, "metres":0.0}
+		return
+	var span: Dictionary = passages[index]
+	var moved: float = actor.position.distance_to(span.at)
+	if moved > 5.0 or local < span.d - 0.1 or (not inside and local < finish):
+		passages.erase(index)
+		return
+	span.metres += moved
+	span.at = actor.position
+	span.d = local
+	if local >= finish:
+		if span.metres > (finish - start) * 0.6:
+			evidence.append({"event":"branch_crossing", "route":edge.id, "actor":index,
+				"lap":lap, "time":game.elapsed, "seconds":game.elapsed - span.time, "metres":span.metres})
+			completed_passages[key] = true
+		passages.erase(index)

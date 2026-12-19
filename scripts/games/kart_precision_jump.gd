@@ -156,7 +156,7 @@ static func spatial_prediction(
 		if discriminant >= 0.0:
 			var root: float = sqrt(discriminant)
 			for candidate: float in [(-b - root) / (2.0 * a), (-b + root) / (2.0 * a)]:
-				if candidate > 0.00001 and b + 2.0 * a * candidate < 0.0:
+				if candidate > 0.0 and b + 2.0 * a * candidate < 0.0:
 					if time < 0.0 or candidate < time:
 						time = candidate
 	if time < 0.0 or not is_finite(time):

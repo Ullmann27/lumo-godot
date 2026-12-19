@@ -157,10 +157,11 @@ static func push(game: Node, place: int, display_speed: int) -> void:
 				gear_text = "R" if game.speed < -0.5 else ("E" if voice.electric >= 0.9 else "G%d" % (voice.gear + 1))
 		bar.show_values({
 			"gear": gear_text,
-			"mode": game.mode, "lap": lap, "laps": game.TOTAL_LAPS, "place": place, "field": 6,
+			"mode": game.mode, "lap": lap, "laps": game.race_laps() if game.has_method("race_laps") else game.TOTAL_LAPS, "place": place, "field": game.opponents.size()+1 if game.get("opponents") != null else 6,
+			"hearts": game.combat.states[0].hearts if game.get("combat") != null else -1,
 			"speed": display_speed, "top": top, "stars": game.collected.size(),
 			"time": maxf(0.0, game.arena_time_limit() - game.elapsed) if game.mode == "arena" else game.elapsed,
-			"score": game.arena_scores, "battle": is_instance_valid(game.battle),
+			"ball": game.ball.score_text() if is_instance_valid(game.get("ball")) else "", "score": game.arena_scores, "battle": is_instance_valid(game.battle),
 		}, delta)
 	if game.gas_button.get("skin") == "kart3d":
 		game.gas_button.meter = clampf(float(display_speed) / top, 0.0, 1.0)

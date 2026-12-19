@@ -436,6 +436,12 @@ func resolve(
 	if in_grace(target) or not _fair_hit(target):
 		stats.grace += 1
 		return "grace"
+	if item_id == "fire_meteor" and race.get("combat") != null:
+		if not race.combat_hit(source, target):
+			return "grace"
+		set_grace(target)
+		stats.hits += 1
+		return "hit"
 	set_grace(target)
 	if target == PLAYER and race.get("rocket_fairness") != null:
 		race.rocket_fairness.note_child_hit(float(race.elapsed))

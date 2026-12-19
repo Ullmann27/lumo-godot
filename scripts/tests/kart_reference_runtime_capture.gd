@@ -169,6 +169,12 @@ func _requested_setup() -> Dictionary:
 
 
 func _start(id: String) -> void:
+	if "--max-tuning" in OS.get_cmdline_user_args():
+		var workshop = game._ensure_workshop()
+		workshop.save_enabled = false
+		workshop.levels[test_kart] = {}
+		for part in workshop.PARTS:
+			workshop.levels[test_kart][part.id] = workshop.MAX_LEVEL
 	game.race_seed = test_seed
 	game.graphics_profile = "high"
 	game.lightweight = false
@@ -265,6 +271,7 @@ func _tick(hitch: bool = false, follow_rival: int = -1) -> void:
 
 func _pilot() -> void:
 	var released: Dictionary = input_driver.drive({
+		"alternate": "--alternate" in OS.get_cmdline_user_args(),
 		"speed": fixture_speed, "lane": fixture_lane,
 		"lane_switch_time": fixture_lane_switch_time, "lane_after": fixture_lane_after,
 		"ignore_shark": fixture_ignore_shark, "drift_requested": fixture_drift_requested,
@@ -370,7 +377,7 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		if DisplayServer.get_name() != "headless" and not material_view.is_empty():
 			_require(bool(material_view.image_captured), "Winter-Sprint: actual ice and dry lane image saved")
 	_require(game.finished, id + ": complete two-lap race")
-	_require(int(game.checkpoint_index) == 16, id + ": all sixteen ordered gates")
+	_require(int(game.checkpoint_index) == 8 * game.race_laps(), id + ": all ordered gates for every lap")
 	if COURSES.has(id):
 		_require(game.reset_count == 0, id + ": clean whole race without an unscheduled rescue")
 	var report: Dictionary = {"track": id, "kind": "whole_race_input_only", "finished": game.finished,
@@ -399,6 +406,17 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 	if is_instance_valid(game.reference_runtime):
 		var runtime: Variant = game.reference_runtime
 		report.events = runtime.evidence.duplicate(true)
+		var alternate := "--alternate" in OS.get_cmdline_user_args()
+		report["alternate"] = alternate
+		report["max_tuning"] = "--max-tuning" in OS.get_cmdline_user_args()
+		for lap in 2:
+			_require(runtime.completed_passages.has(Vector2i(-1,lap)) == alternate, id + ": selected player route lap %d" % lap)
+			if id == "tiefenrausch":
+				for i in game.opponents.size():
+					if game.opponents[i].animal == "otter" and game.opponent_distances[i] >= lap*game.track_length + game.world.get_meta("kart_route").end:
+						_require(runtime.completed_passages.has(Vector2i(i,lap)), "Milo drove the service tunnel continuously")
+					if game.opponents[i].animal == "rabbit":
+						_require(not runtime.completed_passages.has(Vector2i(i,lap)), "Nova took the main route")
 		report.measured_reference_mps = runtime.measured_normal_mps
 		report.measured_peak_mps = runtime.measured_peak_mps
 		report.measured_peak_ratio = runtime.measured_peak_ratio
@@ -412,7 +430,10 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 		for index in range(game.opponents.size()):
 			var attempts: int = 0
 			var valid_landings: int = 0
+			var pier_laps := {}
 			for event: Dictionary in runtime.evidence:
+				if event.get("actor", -1) == index and event.event == "branch_crossing" and event.route == "pier":
+					pier_laps[event.lap] = true
 				if int(event.get("actor", -1)) == index and str(event.event) == "rival_spatial_takeoff":
 					attempts += 1
 				if int(event.get("actor", -1)) == index and str(event.event) == "rival_spatial_landing" and str(event.get("classification", "")) == PRECISION.LANDING_ZONE:
@@ -420,6 +441,11 @@ func _race(id: String, recurrent_hitches: bool = false) -> void:
 			var jump: Dictionary = RULES.data(game.world).precision_jump
 			var cleared_landing: float = float(jump.take_off) + float(jump.landing_max) + 2.0
 			var passed_jumps: int = maxi(0, floori((game.opponent_distances[index] - cleared_landing) / game.track_length) + 1)
+			report.rivals[index]["recorded_pier_crossings"] = pier_laps.size()
+			if id == "apex_lagune":
+				for lap in range(passed_jumps):
+					if pier_laps.has(lap):
+						passed_jumps -= 1
 			report.rivals[index]["recorded_spatial_launches"] = attempts
 			report.rivals[index]["recorded_valid_landings"] = valid_landings
 			_require(attempts >= passed_jumps, id + ": rival %d physically launches on every completed jump passage" % index)
@@ -665,6 +691,7 @@ func _rival_approaches(lod_probe_only: bool = false) -> void:
 			var launches: int = 0
 			var outcomes: int = 0
 			var valid_landings: int = 0
+			var pier_laps := {}
 			for event: Dictionary in game.reference_runtime.evidence:
 				if int(event.get("actor", -1)) != index:
 					continue

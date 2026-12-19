@@ -1140,6 +1140,9 @@ static func _mine(world, data: Dictionary) -> void:
 			_lantern(world, at + basis.y * 2.4, basis)
 			world._prop("box", at + basis.y * 1.1, Vector3(0.45, 2.2, 0.45), WOOD, basis)
 			var base: Vector3 = Vector3(at.x, -128.0, at.z)
+			# Upper shaft beams must stop before crossing the next road deck.
+			if d < float(e[4]) + 165.0:
+				base.y = at.y - 7.0
 			_beam(world, base, at - basis.y * 0.4, 0.85, WOOD)
 			if index % 2 == 0:
 				var branch := FORK.active(world, d)
@@ -1539,6 +1542,12 @@ static func _branch(world, data: Dictionary) -> void:
 	var start: float = edge.start
 	var count := ceili(edge.end - start)
 	var mine: bool = edge.layer == -1
+	for n in range(5):
+		var approach := start + n * 9.0
+		var b: Basis = world.frame(approach)
+		var arrow: Vector3 = world.position_at(approach, edge.side * (2.6 + n * 0.9)) + b.y * 0.10
+		for side in [-1,1]:
+			VALLEY.beam(world, arrow + b.x * side * 0.95 + b.z, arrow + b.x * edge.side * 0.45 - b.z, 0.22, GOLD)
 	for i in range(count):
 		var a := start + i
 		var b := minf(edge.end, a + 1.0)

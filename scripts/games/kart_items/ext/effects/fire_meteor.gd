@@ -199,7 +199,8 @@ func _hit(entry: Dictionary, key: int) -> void:
 	match str(entry.result):
 		"hit":
 			stats.hits += 1
-			host.add_mod(key, "meteor", SLOW_SECONDS, SLOW, 0.6, 1.0, SLOW_HOLD)
+			if host.race.get("combat") == null:
+				host.add_mod(key, "meteor", SLOW_SECONDS, SLOW, 0.6, 1.0, SLOW_HOLD)
 			entry.end_at = float(entry.age) + host.mod_left(key, "meteor") + 0.2
 			if is_instance_valid(host.race.rocket_flight):
 				host.race.rocket_flight.start_response(key, "meteor", host.mod_left(key, "meteor"))
