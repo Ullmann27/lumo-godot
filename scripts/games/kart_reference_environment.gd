@@ -1,6 +1,8 @@
 extends RefCounted
+const FORK = preload("res://scripts/games/kart_fork.gd")
 ## Runtime geometry for Apex-Lagune and Tiefenrausch. All coordinates come from
 ## reference course metres. No decorative controller advances a kart or an event.
+const VALLEY = preload("res://scripts/games/kart_valley.gd")
 const COURSES = preload("res://scripts/games/kart_reference_courses.gd")
 const RAMP = preload("res://scripts/games/track_pieces/kart_ramp_piece.gd")
 const ASPHALT = preload("res://assets/shaders/kart_reference_asphalt.gdshader")
@@ -27,6 +29,7 @@ static func build(world, geometry_only: bool) -> void:
 	_reference_meshes(world)
 	world.road_width = 18.0 if str(world.track_id) == "tiefenrausch" else 14.0
 	_road(world, data)
+	_branch(world, data)
 	_build_jump(world, data.precision_jump)
 	var actions: Script = load("res://scripts/games/kart_action_course.gd")
 	for pad in world.action.pads:
@@ -240,6 +243,9 @@ static func _road(world, data: Dictionary) -> void:
 				var curb_tool: SurfaceTool = red if floori(a / 3.0) % 2 == 0 else paint
 				_span(curb_tool, a, b, pa, pb, ba, bb, side * ha, side * (ha + 0.60), side * hb, side * (hb + 0.60), 0.028)
 				_span(teal, a, b, pa, pb, ba, bb, side * (ha + 0.60), side * (ha + 1.20), side * (hb + 0.60), side * (hb + 1.20), -0.025)
+				var edge := FORK.active(world, (a + b) * 0.5)
+				if not edge.is_empty() and edge.side == side and not FORK.separate(edge, (a + b) * 0.5):
+					continue
 				var left: Vector3 = pa + ba.x * (side * (ha + 0.30))
 				var right: Vector3 = pb + bb.x * (side * (hb + 0.30))
 				# Open rails retain the view of the coast and supported lower decks.
@@ -1102,6 +1108,12 @@ static func _lantern(world, at: Vector3, basis: Basis, scale: float = 1.0) -> vo
 
 static func _mine(world, data: Dictionary) -> void:
 	var e: Array = data.segment_ends
+	var valley := VALLEY.new()
+	valley.name = "Valley"
+	world.add_child(valley)
+	valley.build(world, data)
+	_water(world, Vector3(154, 12, -178), Vector2(365, 270), "PassLake")
+	_waterfall(world, data.bridge - 59, 1.0, 52.0)
 	var spiral_center: Vector3 = world.position_at(float(e[3]) + 200.0)
 	_water(world, Vector3(spiral_center.x, -126.0, spiral_center.z), Vector2(650, 650), "MineUndergroundLake")
 	_cavern(world, float(e[3]), float(e[8]), 190.0, 280.0)
@@ -1130,6 +1142,9 @@ static func _mine(world, data: Dictionary) -> void:
 			var base: Vector3 = Vector3(at.x, -128.0, at.z)
 			_beam(world, base, at - basis.y * 0.4, 0.85, WOOD)
 			if index % 2 == 0:
+				var branch := FORK.active(world, d)
+				if not branch.is_empty() and branch.side == side:
+					continue
 				var cluster: Vector3 = p + basis.x * side * (half + 12.0)
 				for crystal in range(3):
 					world._prop("crystal", cluster + basis.z * float(crystal) * 2.5 + basis.y * 2.0,
@@ -1143,6 +1158,8 @@ static func _mine(world, data: Dictionary) -> void:
 	_loop_supports(world, data.loop)
 	for index in range(18):
 		var d: float = lerpf(float(e[9]), float(data.length), (float(index) + 0.4) / 18.0)
+		if absf(d - data.bridge) < 280.0:
+			continue
 		var p: Vector3 = world.position_at(d, -60.0 - float(index % 4) * 12.0)
 		if not world._near_road(p, 20.0):
 			world._prop("mountain", p - Vector3.UP * 35.0, Vector3(90, 110 + index % 4 * 12, 100), Color("66817a"))
@@ -1513,3 +1530,41 @@ static func _reference_foliage(world) -> void:
 			child.material_override = palm_material
 	stats["palm_core_coverage"] = 0.90
 	world.set_meta("reference_authored_foliage", stats)
+
+
+static func _branch(world, data: Dictionary) -> void:
+	var edge: Dictionary = world.get_meta(FORK.KEY)
+	var deck := _new_surface()
+	var rail := _new_surface()
+	var start: float = edge.start
+	var count := ceili(edge.end - start)
+	var mine: bool = edge.layer == -1
+	for i in range(count):
+		var a := start + i
+		var b := minf(edge.end, a + 1.0)
+		var pa := FORK.point(world, edge, a)
+		var pb := FORK.point(world, edge, b)
+		var xa: Vector3 = world.frame(a).x * edge.side
+		var xb: Vector3 = world.frame(b).x * edge.side
+		var outer_a := pa + xa * FORK.HALF
+		var outer_b := pb + xb * FORK.HALF
+		var inner_a := outer_a - xa * minf(FORK.HALF * 2.0, FORK.offset(edge, a))
+		var inner_b := outer_b - xb * minf(FORK.HALF * 2.0, FORK.offset(edge, b))
+		_quad(deck, inner_a, outer_a, outer_b, inner_b, world.frame(a).y)
+		var rise := Vector3.UP
+		_quad(rail, outer_a, outer_a + rise, outer_b + rise, outer_b, -xa)
+		if FORK.separate(edge, a):
+			_quad(rail, inner_a, inner_a + rise, inner_b + rise, inner_b, xa)
+			if mine and a < 440:
+				_quad(rail, inner_a + rise * 7, outer_a + rise * 7, outer_b + rise * 7, inner_b + rise * 7, -rise)
+				if i % 9 == 0:
+					for post in [inner_a, outer_a]:
+						VALLEY.beam(world, post, post + rise * 7, 0.48, WOOD)
+					VALLEY.beam(world, inner_a + rise * 7, outer_a + rise * 7, 0.6, WOOD)
+					world._prop("box", pa + rise * 6.4, Vector3(1.6,0.3,0.6),GOLD,world.frame(a),true)
+			elif not mine:
+				VALLEY.beam(world, inner_a, outer_a, 0.075, WOOD)
+		if i % 7 == 0:
+			world._prop("box", outer_a + rise, Vector3(0.35,0.55,0.35),GOLD,world.frame(a),true)
+	_mesh(world, "ServiceRoad" if mine else "SprayPier", deck, _material(Color("596578") if mine else Color("be8953")), true)
+	_mesh(world, "BranchRails", rail, _material(Color("775241") if mine else Color("168888")), true)

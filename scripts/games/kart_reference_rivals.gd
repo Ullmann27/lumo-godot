@@ -1,4 +1,5 @@
 extends RefCounted
+const FORK = preload("res://scripts/games/kart_fork.gd")
 ## Reference-course planning and one physical flight owner per computer kart.
 ## The normal driving controller still owns throttle, braking and steering.
 ## Flight uses the same launch vector, landing plane and gravity as the hint.
@@ -55,6 +56,7 @@ static func update_before_drive(game: Variant, opponent: int, _delta: float, roa
 			plan.look_ahead = 12.0
 			plan.speed = _planned_jump_speed(game.world, rival, kicker, factors)
 			_plan_shark_wait(game, opponent, local, factors, course.get("shark_bay", {}), kicker, plan)
+	FORK.plan_rival(game.world, rival, local, plan)
 	var loop: Dictionary = game.world.loop_layout
 	if not loop.is_empty() and bool(loop.get("mandatory", false)):
 		var lead: float = float(loop.start) - local

@@ -1,4 +1,5 @@
 extends Node3D
+const FORK = preload("res://scripts/games/kart_fork.gd")
 # gdlint: disable=max-file-lines
 ## Free steering arcade racing, original Lumo worlds, five complete modes and host-safe saves.
 ## Product rule (Heinz, 2026-10-04): no learning questions, learning cups or answer timers in Kart.
@@ -761,6 +762,19 @@ func _build_world() -> void:
 				colors[index] = Color(str(chosen[index].color))
 		else:
 			reference_rivals = false
+	if track_id in ["tiefenrausch", "apex_lagune"]:
+		# Keep the two route scouts on the grid, unless the child chose one.
+		var slot := 0
+		for scout in ["otter", "rabbit"]:
+			if selected_driver == scout:
+				continue
+			var old := animals.find(scout)
+			if old >= 0:
+				animals[old] = animals[slot]
+				colors[old] = colors[slot]
+			animals[slot] = scout
+			colors[slot] = CATALOG.entry(CATALOG.DRIVERS, scout).color
+			slot += 1
 	var rival_count: int = 0 if mode in ["time_trial", "training"] else 5
 	if _rules_grand_prix() and mode not in ["time_trial", "training", "arena"]:
 		rival_count = RULES_FIELD.rival_count("grand_prix", graphics_profile, mode)
@@ -1236,7 +1250,8 @@ func _rules_prepare_race() -> void:
 
 ## Nach dem Weltaufbau: Gates aus der echten Streckenlänge (Portal: aus dem Plan).
 func _rules_attach_regulator() -> void:
-	if not _rules_grand_prix() or mode == "arena" or not is_instance_valid(world) or track_length <= 0.0:
+	var branched := mode != "training" and WORLD.REFERENCES.has(track_id)
+	if (not _rules_grand_prix() and not branched) or mode == "arena" or not is_instance_valid(world) or track_length <= 0.0:
 		return
 	# Gate-Breite = dieselbe Breite, auf der der Spieler selbst Fortschritt
 	# macht (Fahrbahn + 2 m Rand, siehe _drive_player) – je Gate an seiner Stelle.
@@ -1268,6 +1283,8 @@ func _rules_update_gates() -> void:
 	var limit: float = maxf(absf(speed), 40.0) * 1.6
 	# In Looping/Flugphase zählt die Fahrbahnposition, nicht die Seitenlage.
 	var gate_lane: float = 0.0 if loop_state.active or not spatial_flight.is_empty() else lane
+	if FORK.on_branch(world, previous_road_distance, lane):
+		gate_lane = lane - FORK.aim(world, world.get_meta(FORK.KEY), previous_road_distance)
 	var result: Dictionary = rules_regulator.advance(0, distance, gate_lane, get_physics_process_delta_time(), limit, elapsed)
 	if int(result.lap) > 0 and not bool(result.finished):
 		if lap_started_at >= 0.0:
@@ -2863,10 +2880,11 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 	if mode != "arena":
 		road = world.sample_road(player.position, previous_road_distance)
 		lane = float(road.lateral)
-		if absf(lane) > _road_width_at(float(road.distance)) * 0.48:
+		var in_fork := not FORK.active(world, road.distance).is_empty()
+		if not FORK.outside(world, road.distance, lane) and absf(lane) > _road_width_at(float(road.distance)) * 0.48:
 			target *= _factor("offroad", 0.54)
 		# Beginner assistance nudges the steering at the shoulder; movement stays physical.
-		if difficulty == "gemuetlich":
+		if difficulty == "gemuetlich" and not in_fork:
 			axis = CHILD_ASSIST.edge_assist(
 				axis, lane, _road_width_at(float(road.distance)),
 				angle_difference(player_heading, _heading(float(road.distance))),
@@ -2954,7 +2972,8 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 		return
 	road = world.sample_road(player.position, previous_road_distance)
 	lane = float(road.lateral)
-	if not open_edge_fall and absf(lane) > _wall_lateral_at(float(road.distance)) and world.open_edge_side(float(road.distance)) != signf(lane) and not PASSAGES.void_at(world, float(road.distance)):
+	var extra_deck := FORK.outside(world, road.distance, lane)
+	if not extra_deck and not open_edge_fall and absf(lane) > _wall_lateral_at(float(road.distance)) and world.open_edge_side(float(road.distance)) != signf(lane) and not PASSAGES.void_at(world, float(road.distance)):
 		_collide_with_rail(road)
 		road = world.sample_road(player.position, previous_road_distance)
 		lane = float(road.lateral)
@@ -2967,7 +2986,7 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 	var passage_void: bool = mode != "arena" and PASSAGES.void_at(world, road_distance)
 	if passage_void:
 		edge_margin = PASSAGES.DECK_FALL_MARGIN
-	if not open_edge_fall and absf(lane) < _road_width_at(road_distance) * 0.5 + edge_margin:
+	if not open_edge_fall and (extra_deck or absf(lane) < _road_width_at(road_distance) * 0.5 + edge_margin):
 		var before_vertical: Vector3 = player.position
 		if not _move_vertically(road, road_distance, delta):
 			return
@@ -3000,7 +3019,7 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 	var pitch: float = 0.0
 	if airborne:
 		pitch = clampf(vertical_speed * 0.05, -0.32, 0.32)
-	elif world.ramp_height(road_distance) > 0.0:
+	elif not extra_deck and world.ramp_height(road_distance) > 0.0:
 		pitch = world.ramp_pitch(road_distance)
 	else:
 		pitch = world.alternate_route_pitch(road_distance, lane)
@@ -3263,6 +3282,9 @@ func _rescue_reference_jump(kicker: Dictionary, classification: String) -> void:
 
 
 func _move_vertically(road: Dictionary, road_distance: float, delta: float) -> bool:
+	if not airborne and FORK.on_branch(world, road_distance, lane):
+		player.position.y = float(road.height) + 0.035 + FORK.floor_offset(world, road_distance, lane)
+		return true
 	var ground: float = float(road.height) + 0.035 + world.ramp_height(road_distance) + world.alternate_route_height(road_distance, lane)
 	if not airborne and is_instance_valid(reference_runtime) and speed > 6.0:
 		for spatial: Dictionary in world.action.get("kickers", []):
@@ -4259,7 +4281,9 @@ func _drive_opponents(delta: float) -> void:
 			continue
 		if RIVAL_FLIGHT.try_launch(self, i, sampled, next, target_speed):
 			continue
-		if is_instance_valid(reference_runtime) and world.in_gap(float(next.distance)):
+		var branch := FORK.on_branch(world, next.distance, next.lateral)
+		var extra_deck := FORK.outside(world, next.distance, next.lateral)
+		if not branch and is_instance_valid(reference_runtime) and world.in_gap(float(next.distance)):
 			# A reference gap has no invisible road for computer drivers. If an
 			# approach misses its real launch plane, apply the same explicit miss
 			# consequence instead of snapping the wheels to the absent base deck.
@@ -4272,7 +4296,7 @@ func _drive_opponents(delta: float) -> void:
 			RIVAL_FLIGHT.rescue_to(self, i, float(next.distance))
 			continue
 		var rival_lateral: float = float(next.lateral)
-		if absf(rival_lateral) > _wall_lateral_at(float(next.distance)) and absf(rival_lateral) <= _road_width_at(float(next.distance)) * 0.5 + 1:
+		if not extra_deck and absf(rival_lateral) > _wall_lateral_at(float(next.distance)) and absf(rival_lateral) <= _road_width_at(float(next.distance)) * 0.5 + 1:
 			# Rivals respect the same rail wall as the player.
 			var rail_side: float = signf(rival_lateral)
 			var overlap: float = rival_lateral - rail_side * _wall_lateral_at(float(next.distance))
@@ -4284,10 +4308,10 @@ func _drive_opponents(delta: float) -> void:
 		rival.position.y = (
 			float(next.height)
 			+ 0.035
-			+ world.ramp_height(float(next.distance))
+			+ (FORK.floor_offset(world, next.distance, rival_lateral) if branch else world.ramp_height(float(next.distance)))
 			+ world.alternate_route_height(float(next.distance), rival_lateral)
 		)
-		if absf(float(next.lateral)) > _road_width_at(float(next.distance)) * 0.5 + 1:
+		if not extra_deck and absf(float(next.lateral)) > _road_width_at(float(next.distance)) * 0.5 + 1:
 			# Steer back onto the asphalt. Never teleport with reset_transform.
 			var overflow: float = absf(float(next.lateral)) - (_road_width_at(float(next.distance)) * 0.5 + 0.85)
 			var recover: float = minf(overflow, maxf(target_speed, 8.0) * delta * 1.15)

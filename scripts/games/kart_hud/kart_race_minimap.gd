@@ -1,4 +1,5 @@
 extends "res://scripts/games/kart_minimap.gd"
+const FORK = preload("res://scripts/games/kart_fork.gd")
 ## Lumo Kart minimap with a clean road, a start/finish mark, rivals as clear outlined
 ## dots in their kart colour and the player as a small Lumo face (fox ears, muzzle, eyes).
 ## Same data as the base map: the real course and the real racer positions.
@@ -20,6 +21,13 @@ func _draw() -> void:
 	draw_polyline(mapped, ROAD_EDGE, 10.0 * u, true)
 	draw_polyline(mapped, Color("6fe6ff", 0.55), 6.5 * u, true)
 	draw_polyline(mapped, ROAD, 4.0 * u, true)
+	if is_instance_valid(race.world) and race.world.has_meta(FORK.KEY):
+		var edge: Dictionary = race.world.get_meta(FORK.KEY)
+		var branch := PackedVector2Array()
+		for step in range(65):
+			var p := FORK.point(race.world, edge, lerpf(edge.start, edge.end, step / 64.0))
+			branch.append(_map(Vector2(p.x, p.z)))
+		draw_polyline(branch, Color("fdbd4a"), 2.0 * u, true)
 	# Start/finish: a short checkered bar across the road at the first path point.
 	if mapped.size() > 2:
 		var along: Vector2 = (mapped[1] - mapped[0]).normalized()

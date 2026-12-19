@@ -1,4 +1,5 @@
 extends RefCounted
+const FORK = preload("res://scripts/games/kart_fork.gd")
 ## Authoritative authored routes for the two 2026-11-29 reference worlds.
 ## Geometry, checkpoints, jump parameters, recovery and reference cameras share metres.
 ## No dependency on World, Catalog, Action or Powertrain: Catalog can load this safely.
@@ -6,8 +7,8 @@ const GEOMETRY = preload("res://scripts/games/kart_signature/kart_signature_geom
 const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const IDS: Array[String] = ["apex_lagune", "tiefenrausch"]
 const META: StringName = &"reference_course"
-const REVISION: String = "20261129-r2"
-const APEX_REVISION: String = "20261129-r3"
+const REVISION: String = "20261219-r1"
+const APEX_REVISION: String = "20261219-r1"
 static var _plans: Dictionary = {}
 
 
@@ -68,7 +69,7 @@ static func _segments(id: String) -> Array:
 		{"s": 170.0, "h": 76.0},
 		{"turn": -30.0, "r": 100.0, "ramp": 20.0, "h": 72.0},
 		{"turn": 720.0, "r": 65.0, "ramp": 24.0, "h": -28.0},
-		{"s": 180.0, "h": -28.0},
+		{"s": 320.0, "h": -28.0},
 		{"turn": 120.0, "r": 450.0, "ramp": 75.0, "h": -78.0},
 		{"s": 360.0, "h": -78.0},
 		{"s": 700.0, "h": -78.0},
@@ -96,6 +97,8 @@ static func plan(id: String) -> Dictionary:
 		_apex_plan(data)
 	else:
 		_mine_plan(data)
+		var bridge: float = curve.get_closest_offset(Vector3(212, 56, -135))
+		data.bridge = bridge
 	var count: int = 8
 	for index in range(count):
 		data.checkpoints.append(float(index) * float(data.length) / float(count))
@@ -135,6 +138,26 @@ static func _authored_geometry(spec: Dictionary, planar_ends: Array[float]) -> D
 			var envelope: float = pow(sin(PI * u), 2.0)
 			var lateral: float = sin(TAU * float(wave.cycles) * u) * envelope * float(wave.amplitude)
 			points[i] += direction * lateral
+	if str(spec.ID) == IDS[1]:
+		# Fold the return through the valley below the pass. Keep the two
+		# original end tangents and resample in metres before computing gates.
+		var first: int = planar.bsearch(planar_ends[11] + 240.0)
+		var last: int = planar.bsearch(planar_ends[12] - 4.0)
+		var valley := Curve3D.new()
+		var way := PackedVector3Array([points[first], Vector3(110, 67, -1120),
+			Vector3(60, 53, -770), Vector3(220, 40, -490), Vector3(260, 47, -225),
+			Vector3(175, 62, -122), Vector3(-60, 78, -235), points[last]])
+		for i in range(way.size()):
+			var handle: Vector3
+			if i == 0:
+				handle = (points[first] - points[first - 1]).normalized() * 110.0
+			elif i == way.size() - 1:
+				handle = (points[last + 1] - points[last]).normalized() * 36.0
+			else:
+				handle = (way[i + 1] - way[i - 1]) / 6.0
+			valley.add_point(way[i], -handle, handle)
+		for i in range(first + 1, last):
+			points[i] = valley.sample_baked(valley.get_baked_length() * float(i - first) / float(last - first), true)
 	var curve := Curve3D.new()
 	curve.bake_interval = 0.2
 	for i in range(points.size() + 1):
@@ -178,7 +201,7 @@ static func _apex_plan(data: Dictionary) -> void:
 	_section(data, "coast", "Küsten-S", e[5], e[7], "03", "Richtungswechsel ruhig verbinden.", "Cyanpfeile zeigen den nächsten Ausgang.", "Innen driften oder außen sicher rollen.", "Schwung bleibt bis zur Brücke erhalten.", "Wandkontakt reduziert Schwung.", Vector3(29, 39, 48))
 	_section(data, "bridge", "Panorama-Viadukt", e[7], e[10], "04", "Überhöhte Kurve und Kuppe früh lesen.", "Durchgehende Geländer und sichtbare Fahrbahn am Gegenhang.", "Weite stabile Linie oder später enger Scheitel.", "Gute Ausgangslage für das Wasserfenster.", "Kurvenausgang erfordert zusätzliches Bremsen.", Vector3(30, 40, 50))
 	_section(data, "water", "Wasserfenster", e[10], e[11], "05", "Die angekündigte freie Spur wählen.", "X, Pfeil, Warnzeichen und Pumpensignal.", "Sichere Spur halten oder kurz vor dem Tor wechseln.", "Trockene Durchfahrt erhält das Tempo.", "Wasserstoß bremst kurz und spritzt sichtbar.", Vector3(25, 36, 46))
-	_section(data, "shark", "Feuerring und Haibucht", e[11], e[12], "06/07", "Tempo, Anfahrt und Haizyklus abstimmen.", "Flosse, Wasserbewegung, Warnlicht und sichtbare Landung.", "Den sicheren Zyklus nutzen oder am Rampenvorplatz warten.", "Ring durchqueren, Hai passieren und aufsetzen.", "Sichtbarer Haikontakt mit sicherer Rücksetzung hinter der Bucht.", Vector3(25, 36, 44))
+	_section(data, "shark", "Feuerring und Haibucht", e[11], e[12], "06/07", "Tempo, Anfahrt und Haizyklus abstimmen.", "Flosse, Wasserbewegung, Warnlicht und sichtbare Landung.", "Den sicheren Zyklus nutzen oder außen über den Gischtsteg fahren.", "Ring durchqueren, Hai passieren und aufsetzen.", "Sichtbarer Haikontakt mit sicherer Rücksetzung hinter der Bucht.", Vector3(25, 36, 44))
 	_section(data, "harbor", "Hafenverzweigung", e[12], e[15] + 260.0, "08", "Kürzere enge Innenroute gegen breitere Außenroute abwägen.", "Richtungszeichen und sichtbarer gemeinsamer Ausgang.", "Innen mit Bremspunkt, außen mit größerer Reserve.", "Verdienter Zeitvorteil durch saubere Linie.", "Fehler kosten den Vorteil; keine Sackgasse.", Vector3(28, 39, 48))
 	_section(data, "falls", "Wasserfall-Galerie", e[15] + 260.0, e[16], "09", "Nasse Bereiche und weite Wechselkurven lesen.", "Helle Fahrbahnkanten, Tropfenschimmer, beleuchtetes Tunnelende.", "Innen kürzer und nass, außen trockener.", "Ruhige Lenkung bewahrt Traktion.", "Überlenken vergrößert den Drift.", Vector3(32, 42, 51))
 	_section(data, "stadium", "Stadion und letzte Schikane", e[16], e[18], "10", "Letzten Rhythmuswechsel vor der Zielkurve meistern.", "Tribünen und weit sichtbare Zielgerade.", "Später Drift oder sichere Außenlinie.", "Ziel mit kontrolliertem Endspurt.", "Fehler kosten Zeit, kein unlesbarer letzter Angriff.", Vector3(29, 40, 49))
@@ -241,7 +264,7 @@ static func _mine_plan(data: Dictionary) -> void:
 	_section(data, "runout", "Kontrollierter Auslauf", e[7], e[8], "H06", "Tempo vor der Ausfahrtskurve zurücknehmen.", "Drei Bremsbögen und zunehmendes Tageslicht.", "Früh sanft bremsen oder später stärker.", "Normales Karttempo vor engeren Kurven.", "Randkontakt kostet Tempo; keine blinde Kuppe.", Vector3(60, 90, 120))
 	_section(data, "daylight", "Wasserfall-Ausfahrt", e[8], e[10], "H06", "Der Bergstraße zurück ins Tageslicht folgen.", "Helle Öffnung, Wasserfall und Talpanorama.", "Panoramaline oder spätere Innenlinie.", "Kontrollierte Rückkehr in die Bergwelt.", "Zusätzliches Bremsen kostet Rundenzeit.", Vector3(30, 42, 50))
 	_section(data, "return", "Bergkamm und Heimkehr", e[10], data.length, "H06", "Weite Bergwechselkurven und kurze Überholabschnitte verbinden.", "Steinmarken, Hütten und die Startanlage als Zielpunkt.", "Driftrhythmus oder ruhige Außenlinie.", "Vollständiger Rundenschluss auf demselben Kurs.", "Kein Abkürzen über eine andere Höhlenebene.", Vector3(31, 43, 51))
-	var lip: float = float(e[4]) + 56.0
+	var lip: float = float(e[4]) + 196.0
 	data.precision_jump = _jump(lip, 20.0, 4.5, 18.0, 36.0, 67.0, 5.4, "mine_precision")
 	data.speed_zone = {"start": float(e[5]) + 18.0, "full_start": float(e[5]) + 290.0,
 		"full_end": float(e[6]) - 25.0, "end": float(e[8]), "runout_end": float(e[8]),
@@ -262,7 +285,7 @@ static func _mine_plan(data: Dictionary) -> void:
 			section.estimated_driving_length = loop_estimate
 			section.estimated_seconds = Vector3(loop_estimate / 110.0, loop_estimate / 170.0, loop_estimate / 220.0)
 			section.timing_status = "Entwurfswert aus physischem Loopweg; keine gemessene Durchfahrt"
-	data.tunnels = [{"start": 180.0, "end": e[3], "height": 16.0, "kind": "entry"},
+	data.tunnels = [{"start": 335.0, "end": e[3], "height": 16.0, "kind": "entry"},
 		{"start": lip + 55.0, "end": float(e[5]) - 12.0, "height": 13.0, "kind": "landing"},
 		{"start": e[8], "end": float(e[9]) + 80.0, "height": 18.0, "kind": "exit"}]
 	data.width_keys = [[0.0, 18.0], [e[3] - 30.0, 18.0], [e[3] + 30.0, 16.0],
@@ -351,6 +374,7 @@ static func prepare(world) -> void:
 	var data: Dictionary = plan(str(world.track_id)).duplicate(true)
 	data.erase("curve")
 	world.set_meta(META, data)
+	FORK.create(world, data)
 	world.action = action_plan(world)
 	world.loop_layout = data.loop.duplicate(true)
 	world.jump = {}

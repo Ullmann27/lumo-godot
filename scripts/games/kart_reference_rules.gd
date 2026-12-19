@@ -1,4 +1,5 @@
 extends RefCounted
+const FORK = preload("res://scripts/games/kart_fork.gd")
 ## Shared deterministic rules for the two reference circuits. Presentation and
 ## race contact query these same states; graphics quality never changes a cue.
 
@@ -113,6 +114,17 @@ static func constrain_motion(world: Variant, from: Vector3, desired: Vector3,
 	var normal: Vector3 = Vector3.ZERO
 	var kind: String = ""
 	if splitters:
+		if world.track_id == "tiefenrausch" and world.get_meta("crane_lift", 0.0) < 1.0:
+			var hall: float = data(world).segment_ends[4]
+			if absf(d - hall - 78.0) < 2.6 and absf(road.lateral + 4.7) < 2.6:
+				var bound := -7.3 if start.lateral < -4.7 else -2.1
+				var correction: float = bound - road.lateral
+				return {"position": position + basis.x * correction, "normal": basis.x * signf(correction), "collided": true, "kind": "crane"}
+		var fork_hit := FORK.constrain(world, start, road, radius)
+		if not fork_hit.is_empty():
+			return {"position": position + fork_hit.shift, "normal": fork_hit.normal, "collided": true, "kind": "branch"}
+		if FORK.outside(world, d, road.lateral):
+			return {"position": position, "normal": normal, "collided": false, "kind": ""}
 		var fork: Dictionary = data(world).get("fork", {})
 		var edges: Vector2 = COURSES.fork_island(fork, d)
 		var previous_edges: Vector2 = COURSES.fork_island(fork, float(start.distance))

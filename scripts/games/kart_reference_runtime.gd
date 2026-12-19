@@ -1,4 +1,5 @@
 extends Node3D
+const FORK = preload("res://scripts/games/kart_fork.gd")
 ## One race-clock owner for water gates, shark animation/contact and jump aid.
 ## No independent AnimationPlayer timers or invisible attack triggers exist.
 const RULES = preload("res://scripts/games/kart_reference_rules.gd")
@@ -10,6 +11,7 @@ const WATER_STREAMS = preload("res://scripts/games/kart_water_window_streams.gd"
 const WET_LANES = preload("res://scripts/games/kart_water_lane_marks.gd")
 var world: Variant
 var course: Dictionary = {}
+var crane_start := -1.0
 var shark: Node3D
 var shark_mouth: Node3D
 var shark_jaw: Node3D
@@ -235,6 +237,9 @@ func sync_visuals(game: Variant, delta: float = 0.0) -> void:
 		return
 	LIGHTING.update(world, float(game.distance), delta)
 	var seconds: float = float(game.elapsed)
+	var valley = world.get_node_or_null("Valley")
+	if valley != null:
+		valley.sync(world, seconds, game.distance, float(world.get_meta("crane_lift", 0.0)))
 	_update_water_visuals(seconds)
 	if is_instance_valid(shark):
 		shark.transform = _shark_transform(seconds)
@@ -249,6 +254,14 @@ func sync_visuals(game: Variant, delta: float = 0.0) -> void:
 func advance_race(game: Variant, delta: float) -> void:
 	if not is_instance_valid(game.player) or game.paused:
 		return
+	if world.track_id == "tiefenrausch":
+		var lead: float = game.distance
+		for i in range(game.opponents.size()):
+			lead = maxf(lead, game.opponent_distances[i])
+		if lead >= world.length and crane_start < 0 and game.mode != "time_trial":
+			crane_start = game.elapsed
+		var lift := smoothstep(0.0, 2.0, float(game.elapsed) - crane_start) if crane_start >= 0 else 0.0
+		world.set_meta("crane_lift", lift)
 	sync_visuals(game, delta)
 	if is_instance_valid(game.kart_audio):
 		var selected_score: String = game.kart_audio.update_reference_course(world)
@@ -323,6 +336,8 @@ func _check_actor(game: Variant, index: int, actor: Node3D, progress: float) -> 
 	var at: Vector3 = actor.position + Vector3.UP * 0.8
 	var previous: Vector3 = previous_positions.get(index, at)
 	var local: float = fposmod(progress, float(world.length))
+	if world.track_id == "apex_lagune" and FORK.on_branch(world, local, game.lane if index == -1 else game.opponent_lanes[index]):
+		return
 	if seconds < float(contact_cooldowns.get(index, -1.0)):
 		return
 	var water: Dictionary = course.get("water_window", {})
@@ -443,6 +458,8 @@ func _rescue_player(game: Variant) -> void:
 
 func _update_prediction(game: Variant) -> void:
 	target_marker.visible = false
+	if FORK.on_branch(world, game.previous_road_distance, game.lane):
+		return
 	if game.airborne or not game.racing or game.finished or holding_player(float(game.elapsed)):
 		return
 	for kicker: Dictionary in world.action.get("kickers", []):
