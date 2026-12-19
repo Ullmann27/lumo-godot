@@ -14,7 +14,6 @@ func _initialize() -> void:
 func _settle() -> void:
 	for frame in range(8):
 		await process_frame
-	await RenderingServer.frame_post_draw
 
 
 func _pixels(rect: Rect2) -> Rect2:
@@ -58,7 +57,7 @@ func _record(label: String, passed: bool) -> bool:
 	var scroll := game.garage.choices.get_parent() as ScrollContainer
 	records.append({"label": label, "passed": passed, "window": str(root.size),
 		"step": game.garage.step, "selection": game.garage.setup.duplicate(),
-		"scroll": scroll.scroll_vertical, "page": scroll.get_v_scroll_bar().page,
+		"horizontal": scroll.scroll_horizontal, "scroll": scroll.scroll_vertical, "page": scroll.get_v_scroll_bar().page,
 		"content": scroll.get_v_scroll_bar().max_value,
 		"menu": str(game.garage.get_global_rect()), "choices": str(scroll.get_global_rect())})
 	var file := FileAccess.open(output.path_join("garage-touch.json"), FileAccess.WRITE)
@@ -75,7 +74,7 @@ func _record(label: String, passed: bool) -> bool:
 
 
 func _capture(label: String) -> void:
-	await RenderingServer.frame_post_draw
+	RenderingServer.force_draw(true)
 	root.get_texture().get_image().save_png(output.path_join(label + ".png"))
 
 
@@ -87,6 +86,7 @@ func _run() -> void:
 	if DisplayServer.get_name() == "headless":
 		quit(2)
 		return
+	RenderingServer.render_loop_enabled = false
 	previous_emulation = Input.emulate_touch_from_mouse
 	Input.emulate_touch_from_mouse = true
 	var host = root.get_node("HostBridge")
@@ -114,27 +114,42 @@ func _run() -> void:
 		var expected_driver := "rabbit" if driver_index == 1 else "fox"
 		var driver: Button = game.garage.choices.get_child(driver_index)
 		var scroll := game.garage.choices.get_parent() as ScrollContainer
-		if not await _record("Unlocked Nova button is visible and reachable",
-			not driver.disabled and scroll.get_global_rect().encloses(driver.get_global_rect())):
+		# At 361 dp in landscape only one 120 dp driver card fits. Reveal
+		# the next focus target before tapping its actual display position.
+		if not scroll.get_global_rect().encloses(driver.get_global_rect()):
+			scroll.ensure_control_visible(driver)
+			await _settle()
+		if not await _record("Unlocked driver button is visible and reachable",
+			not driver.disabled and scroll.get_global_rect().grow(1).encloses(driver.get_global_rect())):
 			return
 		await _tap(driver)
 		if not await _record("Real tap changes the unlocked driver", game.garage.setup.driver == expected_driver):
 			return
 		await _tap(game.garage.step_buttons[3])
 		await _capture("%02d-worlds-before" % index)
-		var before: int = scroll.scroll_vertical
+		var horizontal: bool = not game.garage.choices.vertical
+		var before: int = scroll.scroll_horizontal if horizontal else scroll.scroll_vertical
 		var bounds := _pixels(scroll.get_global_rect())
 		var start := Vector2(bounds.get_center().x, bounds.end.y - bounds.size.y * 0.25)
 		var end := Vector2(start.x, bounds.position.y + bounds.size.y * 0.15)
+		if horizontal:
+			start = bounds.position + bounds.size * Vector2(0.94,0.5)
+			end = bounds.position + bounds.size * Vector2(0.09,0.5)
 		await _drag(start, end)
 		await _capture("%02d-worlds-after-drag" % index)
 		if not await _record("Drag on world buttons scrolls without selecting",
-			scroll.scroll_vertical > before + 8 and game.garage.setup.track == "sonnenhafen"):
+			(scroll.scroll_horizontal if horizontal else scroll.scroll_vertical) > before + 8 and game.garage.setup.track == "sonnenhafen"):
 			return
 		var visible: Button = null
-		for child in game.garage.choices.get_children():
-			if child is Button and scroll.get_global_rect().encloses(child.get_global_rect()):
-				visible = child
+		# A portrait swipe can end between two landscape thumbnails.
+		for attempt in 8:
+			for child in game.garage.choices.get_children():
+				if child is Button and scroll.get_global_rect().grow(1).encloses(child.get_global_rect()):
+					visible = child
+			if visible != null:
+				break
+			var nudge := Vector2(70,0) if horizontal else Vector2(0,40)
+			await _drag(bounds.get_center(),bounds.get_center()-nudge)
 		if not await _record("Scrolled world has a complete tappable button", visible != null):
 			return
 		var title: String = visible.title
@@ -145,6 +160,8 @@ func _run() -> void:
 			return
 		# Reset via actual touch on the first step and driver's Lumo choice.
 		await _tap(game.garage.step_buttons[1])
+		scroll.ensure_control_visible(game.garage.choices.get_child(0))
+		await _settle()
 		await _tap(game.garage.choices.get_child(0))
 		await _tap(game.garage.step_buttons[2])
 		var kart_before: String = game.garage.setup.kart

@@ -88,11 +88,11 @@ func _run() -> void:
 		await _settle(6)
 		game._show_reference_landing()
 		await _settle(8)
-		var tile: Control = game.reference_landing.find_child("Feature_world", true, false)
+		var tile: Control = game.reference_landing.find_child("Open_world", true, false)
 		await _touch(tile)
 		await _settle(30)
 		print(
-			"[TrackStageCapture] Menüpfad: Kart-Hauptmenü → Feature_world → step=",
+			"[TrackStageCapture] Menüpfad: Kart-Hauptmenü → Open_world → step=",
 			game.garage.step,
 			" title=",
 			game.garage.title_label.text,

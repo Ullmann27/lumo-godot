@@ -135,10 +135,10 @@ func _run() -> void:
 	await _settle(6)
 	garage = game.garage
 	stage = garage.track_stage
-	await _open_tracks("Feature_world")
+	await _open_tracks("Open_world")
 	print(
 		(
-			"[TrackStage] Menüpfad: Kart-Hauptmenü → Kachel „Strecken“ (Feature_world) → step=%d"
+			"[TrackStage] Menüpfad: Kart-Hauptmenü → Kachel „Strecken“ (Open_world) → step=%d"
 			% garage.step
 		)
 	)

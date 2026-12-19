@@ -56,7 +56,7 @@ func _draw_calls(tag: String) -> void:
 
 ## Fokusring und gedrückter Zustand, damit beide im Bild geprüft werden können.
 func _capture_states(hub: Control) -> void:
-	var pressed: Array[Button] = [hub._mode_tiles["race"], hub._feature_tiles["garage"], hub._back]
+	var pressed: Array[Button] = [hub._mode_tiles["race"], hub._feature_tiles["tuning"], hub._back]
 	for tile in pressed:
 		tile.toggle_mode = true
 		tile.set_pressed_no_signal(true)

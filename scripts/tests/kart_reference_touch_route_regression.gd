@@ -205,7 +205,7 @@ func _run() -> void:
 	game.garage.setup.driver = "fox"
 	game.garage.setup.kart = "comet"
 	game.garage.setup.difficulty = "flott"
-	var tracks: Control = game.reference_landing.find_child("Feature_world", true, false)
+	var tracks: Control = game.reference_landing.find_child("Open_world", true, false)
 	if not is_instance_valid(tracks) or not tracks.is_visible_in_tree():
 		tracks = game.reference_landing.find_child("Open_world", true, false)
 	if not await _tap(tracks):

@@ -518,13 +518,23 @@ func layout(
 		"panel", border_style
 	)
 	# Unten links: Name und Ziel in der ruhigen, abgedunkelten Ecke.
-	var pad := 18.0
+	var compact := stage_rect.size.y < 225.0
+	var pad := 10.0 if compact else 18.0
 	var info_width := minf(stage_rect.size.x - pad * 2, 560.0)
+	if compact:
+		info_width = maxf(100,info_width-clampf(stage_rect.size.x*0.24,104,150)-14)
+	world_label.visible = not compact
+	progress_label.visible = not compact and menu.track_pass != null
+	goal_label.visible = stage_rect.size.y >= 130.0
+	name_label.max_lines_visible = 1 if compact else 2
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	goal_label.max_lines_visible = 1 if compact else -1
+	goal_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	world_label.add_theme_font_size_override("font_size", roundi(14 * ui_scale))
 	name_label.add_theme_font_size_override(
-		"font_size", roundi((34 if stage_rect.size.x > 480 else 30) * ui_scale)
+		"font_size", roundi((21 if compact else 34 if stage_rect.size.x > 480 else 30) * ui_scale)
 	)
-	goal_label.add_theme_font_size_override("font_size", roundi(18 * ui_scale))
+	goal_label.add_theme_font_size_override("font_size", roundi((14 if compact else 18) * ui_scale))
 	progress_label.add_theme_font_size_override("font_size", roundi(18 * ui_scale))
 	for label in [world_label, name_label, goal_label, progress_label]:
 		label.add_theme_constant_override("outline_size", roundi(4 * ui_scale))
