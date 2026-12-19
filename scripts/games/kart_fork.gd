@@ -8,8 +8,10 @@ const TAPER := 57.0
 const KEY := &"kart_route"
 
 static func pier_limit(factors: Dictionary) -> float:
-	# Spray reduces tyre contact. Both the motor and grip count here.
-	return clampf(PIER_LIMIT * float(factors.get("speed",1)) * float(factors.get("grip",1)),24,33)
+	# On the wet deck grip and motor scale the same speed limit. Use
+	# their geometric mean to avoid applying a shared upgrade twice.
+	var response := float(factors.get("speed",1.0))*float(factors.get("grip",1.0))
+	return clampf(PIER_LIMIT*sqrt(maxf(response,0.0)),24,33)
 
 
 static func create(world, data: Dictionary) -> void:

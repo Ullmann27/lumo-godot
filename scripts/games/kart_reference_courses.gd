@@ -8,7 +8,7 @@ const PRECISION = preload("res://scripts/games/kart_precision_jump.gd")
 const IDS: Array[String] = ["apex_lagune", "tiefenrausch"]
 const META: StringName = &"reference_course"
 const REVISION: String = "20261219-r1"
-const APEX_REVISION: String = "20261219-r1"
+const APEX_REVISION: String = "20261219-r2"
 static var _plans: Dictionary = {}
 
 

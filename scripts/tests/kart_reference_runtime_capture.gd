@@ -530,6 +530,14 @@ func _capture_catalog_material(id: String, target: Dictionary) -> Dictionary:
 
 func _pose(at: float, lane: float, speed: float, seconds: float = 0.0) -> void:
 	game.distance = at
+	# Direct section fixtures start between gates. Initialise the validation
+	# cursor there so that the first physics tick is not a teleport from zero.
+	# Full races do not call _pose during their recorded run.
+	var gates = game.rules_regulator
+	if gates != null:
+		gates.add_racer(0,at)
+		while gates.racers[0].next < gates.total_gates() and gates.gate_distance(gates.racers[0].next) <= at:
+			gates.racers[0].next += 1
 	game.previous_road_distance = at
 	game.checkpoint_index = floori(at / (game.track_length / 8.0))
 	game.player.transform = Transform3D(game.world.frame(at), game.world.position_at(at, lane) + game.world.frame(at).y * 0.035)
