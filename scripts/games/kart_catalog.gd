@@ -40,6 +40,7 @@ static func _all_tracks() -> Array[Dictionary]:
 		"tag": "LUMO CITY · PORTALE · 4,0 KM", "color": Color("7fd8ff"),
 		"description": "Durch LUMO City und die Portale: Weltraum, Ozean und Sprungstationen in drei Runden."
 	})
+	result.append(preload("res://scripts/games/kart_circuit.gd").MENU)
 	result.make_read_only()
 	return result
 

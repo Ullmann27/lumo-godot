@@ -304,6 +304,19 @@ var race_seed: int = -1
 ## "grand_prix" (3 Runden, Feld je Leistungsprofil, Gate-Regler). Standard bleibt
 ## "classic", bis Heinz das normale Menü umstellt. Portal fährt immer grand_prix.
 var rules_profile: String = "classic"
+const SPORT = preload("res://scripts/games/kart_sport.gd")
+var sport: RefCounted
+
+
+func sport_race() -> bool:
+	return mode == "race" and (track_id == WORLD.TRACKS.CIRCUIT.ID or bool(setup_snapshot.get("sport_gp", false)))
+
+
+func _field_rivals() -> int:
+	if sport_race():
+		return 10
+	return RULES_FIELD.rival_count("grand_prix", graphics_profile, mode)
+
 ## Der tatsächlich benutzte Renn-Seed (auch wenn race_seed = -1 war).
 var rules_race_seed: int = -1
 ## Gate-Regler (nur grand_prix/Portal), Test-Hook für Bot 4.
@@ -699,6 +712,8 @@ func _build_world() -> void:
 		world.set_meta("reduce_motion", reduced_motion)
 		race_root.add_child(world)
 		world.build(lightweight, track_id)
+		if sport_race() and track_id=="apex_lagune":
+			preload("res://scripts/games/kart_copper_gallery.gd").build(world)
 		if mode=="training" and setup_snapshot.get("explore",false) and OUTING.SPOTS.has(track_id):
 			outing = OUTING.new()
 			world.add_child(outing)
@@ -777,6 +792,10 @@ func _build_world() -> void:
 	player.reduced_motion = reduced_motion
 	player.set_graphics_quality(graphics_profile)
 	race_root.add_child(player)
+	sport = null
+	if sport_race():
+		sport = SPORT.new()
+		sport.mount(self)
 	drive_feedback = DRIVE_FEEDBACK.new()
 	drive_feedback.reduced_motion = reduced_motion
 	race_root.add_child(drive_feedback)
@@ -851,7 +870,21 @@ func _build_world() -> void:
 			slot += 1
 	var rival_count: int = 0 if mode in ["time_trial", "training"] else 5
 	if _rules_grand_prix() and mode not in ["time_trial", "training", "arena"]:
-		rival_count = RULES_FIELD.rival_count("grand_prix", graphics_profile, mode)
+		rival_count = _field_rivals()
+		if sport_race() and reference_rivals:
+			# Preserve the validated high-detail rigs. A teammate shares one model,
+			# but has a different chassis, style and grid slot.
+			for entry in OPPONENT_ROSTER.rotation("kart", int(track_id.hash())):
+				if str(entry.id)!=selected_driver and not animals.has(str(entry.id)):
+					animals.append(str(entry.id))
+					colors.append(Color(str(entry.color)))
+		if sport_race() and reference_rivals:
+			# Vega is always the same teammate regardless of track seed.
+			if animals.size()==8 and selected_driver!="fox":
+				animals.append("fox")
+				colors.append(Color("6987db"))
+			animals.append("squirrel" if selected_driver!="squirrel" else "cat")
+			colors.append(Color("c66834"))
 		while animals.size() < rival_count:
 			# Größeres Feld: dieselben Originalfiguren in neuer Lackierung, nie Platzhalter.
 			var base: int = animals.size() % 5
@@ -1006,6 +1039,7 @@ func _show_garage() -> void:
 	garage.track_pass = track_pass
 	if not setup_snapshot.is_empty():
 		var restored: Dictionary = setup_snapshot.duplicate(true)
+		restored.erase("sport_gp")
 		restored["mode"] = _known_mode(str(restored.get("mode", "race")))
 		garage.setup = restored
 	else:
@@ -1043,6 +1077,7 @@ func _show_garage() -> void:
 			# full-resolution scenes underneath the video decoder on a folding phone.
 			var previous_visible: bool = garage.visible
 			var previous_mode: ProcessMode = garage.process_mode
+			var preview_ref := weakref(garage.preview_viewport) as WeakRef
 			var preview: SubViewport = garage.preview_viewport
 			var previous_update := preview.render_target_update_mode
 			garage.hide()
@@ -1052,8 +1087,9 @@ func _show_garage() -> void:
 				if is_instance_valid(garage):
 					garage.process_mode = previous_mode
 					garage.visible = previous_visible
-				if is_instance_valid(preview):
-					preview.render_target_update_mode = previous_update
+				var viewport := preview_ref.get_ref() as SubViewport
+				if is_instance_valid(viewport):
+					viewport.render_target_update_mode = previous_update
 				intro = null)
 			safe_ui.add_child(intro)
 
@@ -1092,6 +1128,18 @@ func _hide_reference_landing() -> void:
 
 func _reference_select_mode(selected: String) -> void:
 	if not is_instance_valid(garage):
+		return
+	garage.setup.erase("sport_gp")
+	if selected in ["azur_gp","apex_gp","custom_gp"]:
+		garage.setup.erase("race_rule")
+		garage.setup.erase("arena_rule")
+		garage.setup.erase("explore")
+		garage.setup.mode = "race"
+		garage.setup.sport_gp = true
+		if selected != "custom_gp":
+			garage.setup.track = WORLD.TRACKS.CIRCUIT.ID if selected=="azur_gp" else "apex_lagune"
+			garage.setup.kart = "comet"
+			garage.setup.driver = "fox"
 		return
 	garage.setup.erase("race_rule")
 	garage.setup.erase("explore")
@@ -1291,7 +1339,7 @@ func race_laps() -> int:
 
 
 func _rules_grand_prix() -> bool:
-	return rules_profile == "grand_prix" or track_id == WORLD.PORTAL_QA_ID
+	return sport_race() or rules_profile == "grand_prix" or track_id == WORLD.PORTAL_QA_ID
 
 
 func _rules_hud_lap() -> int:
@@ -1348,9 +1396,17 @@ func _rules_prepare_race() -> void:
 		rules_race_seed = RULES_SEED.new_race_seed(seed_rng)
 	if not _rules_grand_prix() or mode in ["time_trial", "training", "arena"]:
 		return
-	var rivals: int = RULES_FIELD.rival_count("grand_prix", graphics_profile, mode)
+	var rivals: int = _field_rivals()
 	opponent_distances.clear()
 	opponent_lanes.clear()
+	if sport_race():
+		if track_id==WORLD.TRACKS.CIRCUIT.ID:
+			lane = 3.2
+		for i in rivals:
+			var slot := i if i<5 else i+1
+			opponent_distances.append((5.0-slot)*6.0)
+			opponent_lanes.append(3.2 if slot%2 else -3.2)
+		return
 	for slot in RULES_FIELD.grid(rivals, ROAD_WIDTH):
 		opponent_distances.append(float(slot.distance))
 		opponent_lanes.append(float(slot.lane))
@@ -1776,6 +1832,8 @@ func _resume_saved_race() -> void:
 	track_id = str(session_config.get_value("race", "track_id", "sonnenhafen"))
 	selected_driver = str(session_config.get_value("race", "selected_driver", "fox"))
 	selected_kart = str(session_config.get_value("race", "selected_kart", "comet"))
+	if sport_race():
+		_rules_prepare_race()
 	_refresh_kart_factors()
 	_close_garage_for_race()
 	menu_active = false
@@ -2771,12 +2829,14 @@ func _race_physics_step(delta: float) -> void:
 			_sound_effect("start" if tick == 0 else "countdown")
 		# Die große Zahl steht an der Startampel; darunter bleibt der Steuerungshinweis.
 		if countdown == 0:
-			message.text = "LOS! Finde deinen Weg."
+			message.text = "GRÜN" if sport != null else "LOS! Finde deinen Weg."
 		if countdown == 0:
 			start_green_left = START_GREEN_SECONDS
 			racing = true
 			_update_audio()
 	if racing and not paused and not finished:
+		if sport != null and elapsed>1.0 and message.text=="GRÜN":
+			message.text = ""
 		if mode == "arena":
 			var remaining := maxf(0.0,arena_time_limit()-elapsed)
 			if remaining <= delta + 0.0000001:
@@ -2918,7 +2978,7 @@ func _rival_karts() -> Array[String]:
 			pool.append(id)
 	var result: Array[String] = []
 	var offset: int = absi(hash(track_id)) % pool.size()
-	for index in range(5):
+	for index in range(10 if sport_race() else 5):
 		result.append(pool[(offset + index) % pool.size()])
 	return result
 
@@ -3086,7 +3146,7 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 	if _cross_reference_loop(before_horizontal, delta, axis, braking):
 		return
 	_constrain_tunnel_motion(before_horizontal)
-	if drifting and speed > 6 and not airborne:
+	if sport == null and drifting and speed > 6 and not airborne:
 		drift_charge = minf(3, drift_charge + delta * POWERTRAIN.drift_charge_rate(kart_factors, axis))
 	if mode == "arena":
 		player.position.y = 0.035
@@ -3116,6 +3176,16 @@ func _drive_player(delta: float, axis: float, braking: float) -> void:
 	_update_action_course(road)
 	var road_distance: float = float(road.distance)
 	var travel: float = fposmod(road_distance - previous_road_distance + track_length * 0.5, track_length) - track_length * 0.5
+	if sport != null:
+		if drifting and not airborne and hit_timer <= 0.0 and player_spin_time <= 0.0:
+			var heading := Vector2(forward.x,forward.z)
+			var velocity := Vector2(physical_velocity.x,physical_velocity.z).normalized()
+			sport.charge = SPORT.drift_step(sport.charge,delta,speed,travel,axis,
+				absf(heading.angle_to(velocity)),forward.dot(world.forward(road_distance)),
+				surface_grip,_factor("drift_charge"))
+		else:
+			sport.charge = 0.0
+		drift_charge = sport.charge
 	# An einer offenen Kante gibt es neben der Fahrbahn keinen Boden: dort beginnt der Sturz sofort.
 	var edge_margin: float = 0.3 if mode != "arena" and world.open_edge_side(road_distance) == signf(lane) else 2.0
 	var passage_void: bool = mode != "arena" and PASSAGES.void_at(world, road_distance)
@@ -3327,6 +3397,10 @@ func _advance_spatial_flight(delta: float, axis: float) -> void:
 	# the actual trajectory; the approach marker predicts unchanged input.
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
 	horizontal = horizontal.rotated(Vector3.UP, -axis * delta * 0.32 * _factor("air_turn"))
+	if sport != null and sport.air_brake:
+		# Airbrake trades speed for a shorter approach. Recompute the impact from
+		# the actual velocity so scoring and the recovery zone still agree.
+		horizontal *= exp(-.23*delta)
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
 	var gravity: float = float(kicker.flight_gravity)
@@ -4217,7 +4291,8 @@ func _drive_opponents(delta: float) -> void:
 		var sampled: Dictionary = world.sample_road(rival.position, fposmod(opponent_distances[i], track_length))
 		var reference_plan: Dictionary = REFERENCE_RIVALS.update_before_drive(self, i, delta, sampled)
 		var bend: float = RIVAL_RACECRAFT.curvature(world, float(sampled.distance))
-		var character: Dictionary = RIVAL_RACECRAFT.DRIVERS.get(rival.animal,RIVAL_RACECRAFT.DRIVERS.fox)
+		var persona: String = "apex_guest" if sport!=null and i==9 else rival.animal
+		var character: Dictionary = RIVAL_RACECRAFT.DRIVERS.get(persona,RIVAL_RACECRAFT.DRIVERS.fox)
 		var target_lane: float = -2.8 + float(i) * 1.35 + character.bias
 		target_lane += sin(elapsed * float(profile.wobble_hz) + float(i)) * float(profile.wobble)
 		if float(profile.mistake) > 0.0:
@@ -4263,7 +4338,7 @@ func _drive_opponents(delta: float) -> void:
 			if to_repair > -30 and to_repair < 140 and traffic.is_empty():
 				target_lane = 3.4
 		target_lane = RIVAL_RACECRAFT.choose_lane(
-			float(sampled.lateral), target_lane, traffic, float(profile.overtake) * character.preview + 10.0, i, rival.animal
+			float(sampled.lateral), target_lane, traffic, float(profile.overtake) * character.preview + 10.0, i, persona
 		)
 		if is_instance_valid(item_ext):
 			target_lane += item_ext.rival_lane_bias(i)
@@ -4646,7 +4721,7 @@ func _update_hud() -> void:
 	var drift_state: String = RACE_RULES.drift_label(drift_charge)
 	if airborne and air_trick.is_empty():
 		drift_state = "TRICK!"
-	drift_button.text = "DRIFT\n" + drift_state
+	drift_button.text = "LUFTBREMSE" if sport != null and not spatial_flight.is_empty() else "DRIFT\n" + drift_state
 	drift_button.disabled = not enabled
 	if item.is_empty() or item in ["shield", "pulse", "boost"]:
 		item_button.text = {"": "TAKTIK\n◇", "shield": "SCHILD\n◎", "pulse": "IMPULS\n✧", "boost": "SCHUB\n➜"}.get(item, "TAKTIK")
@@ -5004,6 +5079,8 @@ func _update_vehicles(_delta: float) -> void:
 	player.set_drift_spark_tier(spark_tier)
 	player.set_braking(brake_visual_amount if enabled else 0.0)
 	player.set_driver_runtime_state(airborne, hit_timer > 0.0, paused)
+	if sport != null:
+		sport.sync(self, _delta)
 	if is_instance_valid(drive_feedback):
 		drive_feedback.advance(
 			_delta, racing and not finished and not menu_active, paused, airborne, reduced_motion
@@ -5090,6 +5167,8 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 	# steadier angle. Wide and square screens keep their authored chase view.
 	var upright: float = clampf((0.82 - view.x / maxf(view.y, 1.0)) / 0.44, 0.0, 1.0)
 	var chase_distance: float = VISUAL_GRADE.camera_distance(speed_ratio) + upright * 0.5
+	if sport != null and not reduced_motion:
+		chase_distance += .32 + .87*sport.deployment
 	var reference_extra: float = 0.0
 	if is_instance_valid(reference_runtime):
 		reference_extra = clampf(absf(speed) / maxf(1.0, REFERENCE_RULES.reference_speed(kart_factors)) - 1.0, 0.0, 4.0)
@@ -5109,6 +5188,10 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 		+ ahead * (VISUAL_GRADE.CAMERA_LOOK_AHEAD + speed_ratio * 1.8)
 		+ Vector3.UP * VISUAL_GRADE.CAMERA_TARGET_HEIGHT
 	)
+	if sport != null and not reduced_motion:
+		desired.y -= .27*(1.0-upright)
+		target.y -= .35
+		target += right*steer_view*.56
 	if reference_extra > 0.0:
 		target += ahead * reference_extra * 5.0
 		desired.y += reference_extra * 0.65
@@ -5258,6 +5341,8 @@ func _update_camera_speed_effects(delta: float, snap: bool, speed_ratio: float) 
 	)
 	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 	var aspect: float = viewport_size.x / maxf(1.0, viewport_size.y)
+	if sport != null and not reduced_motion:
+		baseline_fov = 54.0+10.0*smoothstep(4,48,absf(speed))+(3.0 if boost_time>0 else 0.0)
 	var target_fov: float = _resize_compensated_fov(baseline_fov, aspect)
 	# The eased base value is kept apart from the short kicks: easing from a
 	# value that already contains a kick lets the kicks pile up frame by frame
@@ -5308,6 +5393,19 @@ func _boost() -> void:
 
 func _release_drift() -> void:
 	drifting = false
+	if sport != null:
+		var level := SPORT.tier(sport.charge)
+		sport.air_brake = false
+		sport.charge = 0.0
+		drift_charge = 0.0
+		if level > 0 and racing and not paused and not finished and not airborne and speed >= 9 and hit_timer <= 0:
+			sport.counts[level-1] += 1
+			boost_time = maxf(boost_time,_boost_for(SPORT.DURATIONS[level-1]))
+			camera_punch = maxf(camera_punch,level*.07)
+			_sound_effect("drift")
+			_award_boost("drift_gp_%d" % level,0.0,"")
+			message.text = "DRIFT  %d/5    +%.2f s" % [level,_boost_for(SPORT.DURATIONS[level-1])]
+		return
 	if racing and not paused and not finished and drift_charge >= DRIFT_TIERS[0]:
 		var tier: int = RACE_RULES.drift_tier(drift_charge)
 		drift_tier_count[tier] += 1
@@ -5947,6 +6045,8 @@ func _celebrate_opponents() -> void:
 
 
 func _rival_display_name(index: int) -> String:
+	if sport != null and index == 9:
+		return "Vega"
 	if index < 0 or index >= opponents.size():
 		return "Rivale"
 	var rival: LumoRaceKart = opponents[index]
@@ -6638,8 +6738,9 @@ func _save_session() -> void:
 		config.set_value("race", "combat", combat.snapshot())
 		if is_instance_valid(item_runtime):
 			config.set_value("race","next_pair",item_runtime._next_pair)
-	if rules_regulator != null and is_instance_valid(reference_runtime):
-		config.set_value("race", "gates_v2", [rules_regulator.racers, rules_regulator.finish_order, reference_runtime.crane_start])
+	if rules_regulator != null and (sport_race() or is_instance_valid(reference_runtime)):
+		var crane: float = reference_runtime.crane_start if is_instance_valid(reference_runtime) else 0.0
+		config.set_value("race", "gates_v2", [rules_regulator.racers, rules_regulator.finish_order, crane])
 	if is_instance_valid(outing):
 		config.set_value("race","outing",outing.entered)
 	config.set_value("race", "protection_v2", [rocket_fairness._protect_until, rocket_fairness._hit_protect_until])
@@ -6715,12 +6816,13 @@ func _restore_session() -> bool:
 		if is_instance_valid(item_runtime):
 			item_runtime._next_pair = config.get_value("race","next_pair",item_runtime._next_pair)
 	var gates: Array = config.get_value("race", "gates_v2", [])
-	if gates.size() == 3 and is_instance_valid(reference_runtime) and gates[0].size() == opponents.size()+1:
+	if gates.size() == 3 and (sport_race() or is_instance_valid(reference_runtime)) and gates[0].size() == opponents.size()+1:
 		_rules_attach_regulator()
 		rules_regulator.racers = gates[0]
 		rules_regulator.finish_order.assign(gates[1])
 		rules_regulator.racers[0].distance = distance
-		reference_runtime.crane_start = gates[2]
+		if is_instance_valid(reference_runtime):
+			reference_runtime.crane_start = gates[2]
 	if is_instance_valid(outing):
 		outing.entered = config.get_value("race","outing",false)
 	var protection: Array = config.get_value("race", "protection_v2", [0.0,0.0])
@@ -7341,6 +7443,8 @@ func _stat(key: String, amount: int = 1) -> void:
 func _rival_name(index: int) -> String:
 	if index < 0 or index >= opponents.size():
 		return "Ein Rivale"
+	if sport != null and index == 9:
+		return "Vega"
 	return str(RIVAL_DISPLAY_NAMES.get(str(opponents[index].animal), "Ein Rivale"))
 
 
@@ -7372,7 +7476,7 @@ func _gameplay_speed_factor() -> float:
 		factor *= 1.22
 	elif magnet_time > 0.0:
 		factor *= 1.06
-	if mode in ["race", "cup"] and not opponents.is_empty():
+	if sport == null and mode in ["race", "cup"] and not opponents.is_empty():
 		factor *= RACE_RULES.player_catch_up(_leader_progress() - distance, difficulty)
 	if is_instance_valid(item_ext):
 		factor *= item_ext.speed_factor(-1)
@@ -7389,7 +7493,7 @@ func _rival_gameplay_factor(index: int) -> float:
 		)
 	if index < opponent_aurora_times.size() and opponent_aurora_times[index] > 0.0:
 		factor *= 1.2
-	if mode in ["race", "cup"] and index < opponent_distances.size():
+	if sport == null and mode in ["race", "cup"] and index < opponent_distances.size():
 		factor *= RACE_RULES.rival_rubber_band(opponent_distances[index] - distance, difficulty)
 	if is_instance_valid(item_ext):
 		factor *= item_ext.speed_factor(index)
@@ -7796,6 +7900,9 @@ func _update_aurora_contacts() -> void:
 
 
 func _press_drift() -> void:
+	if sport != null and not spatial_flight.is_empty() and racing and not paused and not finished:
+		sport.air_brake = true
+		return
 	# Holding DRIFT in the air starts the HEAD air-trick system (kart_air_trick.gd);
 	# its landing reward feeds the combo chain.
 	drifting = racing and not paused and not finished

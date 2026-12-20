@@ -1008,6 +1008,9 @@ func _choose_group(group: String) -> void:
 
 func _contests() -> void:
 	var first := _overlay_list.get_child_count()
+	_option("AzurGP","Port Azur GP   /   Comet R · 10 Rivalen",_start.bind("azur_gp"))
+	_option("ApexGP","Apex-Lagune GP   /   Flug mit Comet R",_start.bind("apex_gp"))
+	_option("CustomGP","Grand Prix   /   Aktuelles Kart und Strecke",_start.bind("custom_gp"))
 	_option("SoccerModes","Kristallwerft · Sternenball 2 gegen 2",_choose_group.bind("sports"))
 	_option("WorkshopModes","Werkstatt-Duell · Kart ausrüsten",_choose_group.bind("duel"))
 	_option("Explore","Erkunden · Aussichtsrampen ohne Wertung",_start.bind("explore"))

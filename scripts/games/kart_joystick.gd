@@ -148,8 +148,22 @@ func _draw_kart3d(center: Vector2, side: float) -> void:
 		draw_circle(reflex, radius, Color(1, 1, 1, 0.42 if held else 0.3))
 
 
+var sport_skin := false
+
+
 func _draw() -> void:
 	var center: Vector2 = size * 0.5
+	if sport_skin:
+		var r := minf(size.x,size.y)*.45
+		draw_circle(center,r,Color("071526cc"),true,-1,true)
+		draw_arc(center,r,0,TAU,64,Color("8ca5bc"),2,true)
+		var pos := center+axis*r*.57
+		draw_circle(pos,r*.36,Color("05a1aa"),true,-1,true)
+		draw_arc(pos,r*.36,0,TAU,48,Color("88ffff"),1.8,true)
+		for s in [-1,1]:
+			var x := Vector2(s*r*.73,0)
+			draw_polyline(PackedVector2Array([center+x*.74+Vector2.UP*r*.2,center+x,center+x*.74+Vector2.DOWN*r*.2]),Color.WHITE,3,true)
+		return
 	if skin == "kart3d":
 		_draw_kart3d(center, minf(size.x, size.y))
 		return

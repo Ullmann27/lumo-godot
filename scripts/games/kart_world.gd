@@ -159,6 +159,9 @@ func build(
 	_make_curve()
 	jump={}
 	loop_layout={}
+	if track_id == TRACKS.CIRCUIT.ID:
+		TRACKS.CIRCUIT.build(self, geometry_only)
+		return
 	if track_id == PORTAL_QA_ID:
 		# Portal jump stations are ordinary kickers: same flight physics and rival arcs.
 		action = {"pads": [], "gates": [], "kickers": PORTAL_CITY.EVENTS.kickers(), "dives": [], "edges": []}
@@ -321,6 +324,8 @@ func build(
 func _make_curve() -> void:
 	if track_id == PORTAL_QA_ID:
 		curve = PORTAL_ROAD.make_curve()
+	elif track_id == TRACKS.CIRCUIT.ID:
+		curve = TRACKS.CIRCUIT.curve()
 	elif track_id == TRACKS.DINO.ID:
 		curve = TRACKS.DINO.make_curve()
 	elif REFERENCES.has(track_id):
@@ -386,6 +391,8 @@ func _make_legacy_curve() -> void:
 func road_width_at(distance: float) -> float:
 	if track_id == PORTAL_QA_ID:
 		return PORTAL_ROAD.HALF_WIDTH * 2.0
+	if track_id == TRACKS.CIRCUIT.ID:
+		return TRACKS.CIRCUIT.WIDTH
 	if track_id == TRACKS.DINO.ID:
 		return 2.0 * TRACKS.DINO.half_width(fposmod(distance, length))
 	if REFERENCES.has(track_id):
@@ -402,7 +409,7 @@ func road_width_at(distance: float) -> float:
 	return JUNGLE.width_at(distance) if track_id == JUNGLE.ID else WIDTH
 
 func wall_lateral_at(distance: float) -> float:
-	if REFERENCES.has(track_id) or track_id in [TRACKS.DINO.ID, PORTAL_QA_ID]:
+	if REFERENCES.has(track_id) or track_id in [TRACKS.DINO.ID, PORTAL_QA_ID, TRACKS.CIRCUIT.ID]:
 		return road_width_at(distance) * 0.5 - 0.9
 	var base_wall: float = WALL_LATERAL
 	if track_id == TRACKS.WINDWERK.ID:

@@ -144,19 +144,30 @@ static func top_speed_kmh(game: Node) -> float:
 
 ## Real race values into the bar and the live button rings (called from _update_hud).
 static func push(game: Node, place: int, display_speed: int) -> void:
+	var sport: bool = game.has_method("sport_race") and game.sport_race()
+	if game.joystick.get("sport_skin") != null and game.joystick.sport_skin != sport:
+		game.joystick.sport_skin = sport
+		game.joystick.queue_redraw()
+		for key in [game.drift_button,game.gas_button,game.brake_button,game.boost_button,game.item_button]:
+			key.sport_skin = sport
+			key._sync_caption()
+			key.queue_redraw()
 	var delta: float = game.get_process_delta_time()
 	var top: float = top_speed_kmh(game)
 	var panel: Control = game.hud.get_parent()
 	var bar: Control = panel.get_node_or_null("KartRaceBar")
 	if bar != null:
 		var lap: int = mini(game.TOTAL_LAPS, int(game.distance / maxf(game.track_length, 0.001)) + 1)
+		if game.has_method("_rules_hud_lap"):
+			lap = game._rules_hud_lap()
 		var gear_text := ""
 		if is_instance_valid(game.kart_audio) and game.kart_audio.player_motor != null:
 			var voice = game.kart_audio.player_motor
 			if voice.body.playing:
 				gear_text = "R" if game.speed < -0.5 else ("E" if voice.electric >= 0.9 else "G%d" % (voice.gear + 1))
 		bar.show_values({
-			"gear": gear_text,
+			"gear": gear_text, "sport": sport, "stage": preload("res://scripts/games/kart_sport.gd").tier(game.drift_charge),
+			"flying": sport and not game.spatial_flight.is_empty(),
 			"mode": game.mode, "lap": lap, "laps": game.race_laps() if game.has_method("race_laps") else game.TOTAL_LAPS, "place": place, "field": game.opponents.size()+1 if game.get("opponents") != null else 6,
 			"hearts": game.combat.states[0].hearts if game.get("combat") != null else -1,
 			"speed": display_speed, "top": top, "stars": game.collected.size(),

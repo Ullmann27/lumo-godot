@@ -16,6 +16,7 @@ const STYLES: Array[Dictionary] = [
 ## Preferred apex, clearance and how far ahead to commit to an overtake.
 ## These belong to the driver, independently of grid order and engine parts.
 const DRIVERS := {
+	"apex_guest": {"line":0.93,"clearance":1.76,"preview":1.29,"bias":-0.18},
 	"fox":      {"line":0.65,"clearance":1.85,"preview":1.00,"bias":0.00},
 	"rabbit":   {"line":0.98,"clearance":1.72,"preview":1.13,"bias":0.22},
 	"otter":    {"line":0.38,"clearance":2.09,"preview":1.08,"bias":-0.18},

@@ -18,7 +18,7 @@ const MUSIC_THEMES := {
 	"windwerk_3000": "coast", "vulkanexpress_3100": "mountain", "wolkensturm_3300": "coast",
 	"kristallflut_2800": "neon", "jungle_emerald_3600": "forest",
 	"sternwarte_2700": "mountain",
-	"apex_lagune": "coast", "tiefenrausch": "mountain", "dino_schlucht": "forest",
+	"port_azur_gp": "neon", "apex_lagune": "coast", "tiefenrausch": "mountain", "dino_schlucht": "forest",
 	# Portal-Expedition: dasselbe Neon-Thema, das im Rennen ohnehin läuft (kart_island.gd).
 	"portal_expedition_qa": "neon",
 	# The cavern uses a different licensed master, not a second alias of mountain.

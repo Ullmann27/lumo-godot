@@ -2,6 +2,7 @@ class_name LumoKartTracks
 extends RefCounted
 ## Original course designs. Distances and heights are metres in the shared world.
 
+const CIRCUIT = preload("res://scripts/games/kart_circuit.gd")
 const ADVENTURE = preload("res://scripts/games/kart_adventure_routes.gd")
 const EXPANSION = preload("res://scripts/games/kart_expansion_tracks.gd")
 const HARBOR_LONG = preload("res://scripts/games/kart_sonnenhafen_long_course.gd")
@@ -29,6 +30,7 @@ static func _all_ids() -> Array[String]:
 	result.append_array(REFERENCES.IDS)
 	result.append(DINO.ID)
 	result.append(PORTAL_ID)
+	result.append(CIRCUIT.ID)
 	result.make_read_only()
 	return result
 
@@ -38,6 +40,8 @@ static func definition(id: String) -> Dictionary:
 
 
 static func _unversioned_definition(id: String) -> Dictionary:
+	if id == CIRCUIT.ID:
+		return CIRCUIT.definition()
 	if id == PORTAL_ID:
 		# Fährt auf der Holo-City-Grundlinie mit eigener Portal-Straße; eigene
 		# Kursrevision, damit Bestzeiten nicht mit Holo City vermischt werden.

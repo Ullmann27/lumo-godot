@@ -180,6 +180,10 @@ func _notification(what: int) -> void:
 
 
 func _apply_label_size() -> void:
+	if sport_skin and is_instance_valid(label):
+		label.hide()
+		badge.hide()
+		return
 	if not is_instance_valid(label):
 		return
 	var side: float = minf(size.x, size.y)
@@ -446,6 +450,9 @@ func _draw_kart3d(side: float) -> void:
 
 func _draw() -> void:
 	var side: float = minf(size.x, size.y)
+	if sport_skin:
+		_sport_draw(side)
+		return
 	if skin == "kart3d" and RENDERED_STATES.has(icon_id):
 		_draw_kart3d(side)
 		return
@@ -481,3 +488,33 @@ func _draw() -> void:
 	if is_instance_valid(badge) and badge.visible:
 		draw_circle(Vector2(side * 0.865, side * 0.145), side * 0.125, Color("113657"))
 		draw_arc(Vector2(side * 0.865, side * 0.145), side * 0.125, 0, TAU, 32, tint, side * 0.015, true)
+
+
+var sport_skin := false
+const SPORT_FACE = preload("res://assets/fonts/BarlowSemiCondensed-ExtraBoldItalic.ttf")
+
+
+func _sport_draw(side: float) -> void:
+	var mid := size*.5
+	var lead := Color("fb782d") if icon_id in ["gas","boost"] else Color("39e4dc")
+	if icon_id == "brake":
+		lead = Color("ff5e43")
+	if disabled:
+		lead = Color("72879c")
+	var radius := side*.454
+	var fill := Color("091627d9").lerp(lead,.54 if held else .06)
+	draw_circle(mid,radius,fill,true,-1,true)
+	draw_arc(mid,radius,0,TAU,64,lead,side*.018,true)
+	if meter>0:
+		draw_arc(mid,radius-side*.053,-PI/2,-PI/2+TAU*meter,60,lead,side*.04,true)
+	var word := text.get_slice("\n",0)
+	if icon_id=="boost":
+		word = "BOOST"
+	if word.length()>7:
+		word = "AERO" if word=="LUFTBREMSE" else word.left(7)
+	var px := roundi(side*(.245 if word.length()<5 else .182))
+	var width := SPORT_FACE.get_string_size(word,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
+	var origin := mid+Vector2(-width*.5,px*.31)
+	draw_string(SPORT_FACE,origin,word,HORIZONTAL_ALIGNMENT_LEFT,-1,px,Color.WHITE if not disabled else lead)
+	if icon_id=="boost" and stock>0:
+		draw_string(SPORT_FACE,mid+Vector2(-.045,.289)*side,str(stock),HORIZONTAL_ALIGNMENT_LEFT,-1,roundi(side*.172),lead)

@@ -105,6 +105,9 @@ func _group_width(group: Array, h: float, words: bool) -> float:
 func _draw() -> void:
 	if values.is_empty() or size.x < 40.0:
 		return
+	if values.get("sport",false):
+		_sport_draw()
+		return
 	var h: float = size.y
 	var groups: Array = _groups()
 	var gap: float = h * 0.38
@@ -197,3 +200,41 @@ func _draw_tacho(centre: Vector2, u: float) -> void:
 	var gear_text: String = str(values.get("gear", ""))
 	if not gear_text.is_empty():
 		_text(gear_text, centre + Vector2(0, -u * 0.33), u * 0.20, GOLD, HORIZONTAL_ALIGNMENT_CENTER, 0.0)
+
+
+const FACE = preload("res://assets/fonts/BarlowSemiCondensed-ExtraBoldItalic.ttf")
+
+
+func _sport_text(title: String, x: float, y: float, height: float, tint: Color) -> void:
+	var px := maxi(8,roundi(height))
+	var extent := FACE.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,px)
+	var pos := Vector2(x-extent.x*.5,y+(FACE.get_ascent(px)-FACE.get_descent(px))*.5)
+	draw_string(FACE,pos,title,HORIZONTAL_ALIGNMENT_LEFT,-1,px,tint)
+
+
+func _sport_draw() -> void:
+	var unit := minf(size.y,size.x/12.8)
+	var centre := size*.5
+	var ink := Color("0b182c")
+	var teal := Color("42f1de")
+	var accent := Color("ff893f")
+	var left := centre.x-6.2*unit
+	var right := centre.x+6.2*unit
+	draw_colored_polygon(PackedVector2Array([Vector2(left,centre.y+.46*unit),
+		Vector2(left+.36*unit,centre.y-.46*unit),Vector2(right,centre.y-.46*unit),
+		Vector2(right-.36*unit,centre.y+.46*unit)]),ink)
+	var y := centre.y
+	_sport_text("%02d / %02d" % [values.place,values.field],left+1.55*unit,y,unit*.68,Color.WHITE)
+	_sport_text("RUNDE  %d / %d" % [values.lap,values.laps],left+4.18*unit,y,unit*.43,teal)
+	var level: int = values.stage
+	var tint: Color = preload("res://scripts/games/kart_sport.gd").COLORS[maxi(0,level-1)]
+	_sport_text("AERO" if values.flying else "DRIFT",centre.x+.94*unit,y-.17*unit,unit*.33,Color.WHITE)
+	for j in 5:
+		var at := Vector2(centre.x+(j*.44-.1)*unit,y+.085*unit)
+		draw_rect(Rect2(at,Vector2(.382,.183)*unit),tint if level>j else Color("354960"))
+	_sport_text(str(values.gear),right-3.54*unit,y,unit*.48,accent)
+	_sport_text("%03d" % maxi(0,values.speed),right-2.27*unit,y,unit*.75,Color.WHITE)
+	_sport_text("KM/H",right-.93*unit,y+.085*unit,unit*.33,Color.WHITE)
+	for dx in [2.83,5.62,8.35]:
+		var x: float = left+dx*unit
+		draw_line(Vector2(x-.12*unit,y+.32*unit),Vector2(x+.12*unit,y-.32*unit),teal,1.8,true)
