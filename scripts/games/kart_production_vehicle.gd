@@ -150,7 +150,7 @@ static func _scene(path: String) -> PackedScene:
 	return _scenes[path] as PackedScene
 
 
-func build(id: String, look: Dictionary, stock: Dictionary) -> bool:
+func build(id: String, look: Dictionary, stock: Dictionary, use_fitted_panels := false) -> bool:
 	if not supports(id) or asset_root != null:
 		return false
 	variant = body_of(id)
@@ -208,7 +208,7 @@ func build(id: String, look: Dictionary, stock: Dictionary) -> bool:
 			source.free()
 		for mesh in _lod_meshes[level]:
 			_apply_appearance(mesh, look, stock)
-	if not _install_shell(look, stock):
+	if not _install_shell(look, stock, use_fitted_panels):
 		return false
 	steering_wheel = asset_root.find_child("SteeringWheel", true, false) as Node3D
 	if steering_wheel == null:
@@ -239,6 +239,8 @@ func build(id: String, look: Dictionary, stock: Dictionary) -> bool:
 	asset_root.add_child(modern_trim)
 	_dressing.append(modern_trim)
 	_build_sprung_body(modern_trim)
+	if use_fitted_panels:
+		_fit_running_gear()
 	for mesh: MeshInstance3D in modern_trim.find_children("*", "MeshInstance3D", true, false):
 		for surface in range(mesh.mesh.get_surface_count()):
 			var original := mesh.mesh.surface_get_material(surface) as StandardMaterial3D
@@ -252,7 +254,48 @@ func build(id: String, look: Dictionary, stock: Dictionary) -> bool:
 	return true
 
 
-func _install_shell(look: Dictionary, stock: Dictionary) -> bool:
+# Only the tyre surface changes. Keep the original material slots and all
+# mechanical nodes so that rim tuning, steering, spin and LOD remain coherent.
+static var _endurance_cache := {}
+
+
+func _fit_running_gear() -> void:
+	var scene := _scene("res://assets/kart/comet_r/running_gear.glb")
+	if scene == null:
+		return
+	var kit := scene.instantiate() as Node3D
+	var tyre := kit.find_child("Endurance", true, false) as MeshInstance3D
+	for rotor in wheel_rotors:
+		for node in rotor.get_children():
+			var wheel := node as MeshInstance3D
+			if wheel == null or not _lod_meshes[0].has(wheel):
+				continue
+			var source := wheel.mesh
+			if not _endurance_cache.has(source):
+				var replacement := ArrayMesh.new()
+				for i in source.get_surface_count():
+					var mat := source.surface_get_material(i)
+					var rubber := mat != null and mat.resource_name == "VulcanisedRubber"
+					var data := tyre.mesh.surface_get_arrays(0) if rubber else source.surface_get_arrays(i)
+					replacement.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data)
+					replacement.surface_set_material(i, tyre.mesh.surface_get_material(0) if rubber else mat)
+				_endurance_cache[source] = replacement
+			var overrides: Array[Material] = []
+			for i in source.get_surface_count():
+				overrides.append(wheel.get_surface_override_material(i))
+			wheel.mesh = _endurance_cache[source]
+			for i in overrides.size():
+				wheel.set_surface_override_material(i, overrides[i])
+	for part in ["FrontBlade", "Diffuser"]:
+		var panel := kit.find_child(part, true, false) as MeshInstance3D
+		panel.owner = null
+		panel.reparent(_sprung_body, false)
+		panel.scale.x = absf(wheel_pivots[0].position.x)/.77
+		_dressing.append(panel)
+	kit.free()
+
+
+func _install_shell(look: Dictionary, stock: Dictionary, use_fitted_panels := false) -> bool:
 	shell_path = SHELL_DIRECTORY + design + ".glb"
 	var packed := _scene(shell_path)
 	if packed == null:
@@ -265,7 +308,10 @@ func _install_shell(look: Dictionary, stock: Dictionary) -> bool:
 	if stock_close_mesh == null:
 		return false
 	source_paths.append(shell_path)
-	var meshy_ready := _install_meshy_close_shell(shell, stock_close_mesh)
+	# The optional scanned family is normalized to an overall bounding box.
+	# Its wheel arches cannot follow the steering envelope of the actual
+	# platform. Use the complete design-specific Blender family as a set.
+	var meshy_ready := not use_fitted_panels and _install_meshy_close_shell(shell, stock_close_mesh)
 	if meshy_ready:
 		_apply_meshy_paint(look, stock)
 	for level in range(3):

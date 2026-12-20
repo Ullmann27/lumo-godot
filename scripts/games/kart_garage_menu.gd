@@ -1629,6 +1629,7 @@ func _refresh_preview() -> void:
 		preview_pivot.remove_child(preview_kart)
 		preview_kart.queue_free()
 	preview_kart = VEHICLE.new()
+	preview_kart.fitted_panels = true
 	preview_kart.set_preview_detail(true)
 	var driver: Dictionary = CATALOG.entry(CATALOG.DRIVERS, str(setup.driver))
 	if workshop != null:

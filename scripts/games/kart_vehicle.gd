@@ -38,6 +38,8 @@ var look: Dictionary = {}
 var chassis_look: Dictionary = {}
 var vehicle_color: Color = Color("357cba")
 var animal: String = "fox"
+## Match the authored wheel cutouts on every detail tier across preview and race.
+var fitted_panels := false
 var kart_style: String = "comet"
 var wheel_pivots: Array[Node3D] = []
 var wheel_rotors: Array[Node3D] = []
@@ -859,7 +861,7 @@ func _build_production_vehicle() -> bool:
 		return false
 	var candidate = PRODUCTION_VEHICLE.new()
 	var body: String = PRODUCTION_VEHICLE.body_of(kart_style)
-	if not candidate.build(kart_style, look, FLEET.entry(kart_style).look):
+	if not candidate.build(kart_style, look, FLEET.entry(kart_style).look, fitted_panels):
 		candidate.free()
 		return false
 	production_vehicle = candidate

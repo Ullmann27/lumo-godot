@@ -493,6 +493,7 @@ func _refresh_preview() -> void:
 				look["underglow"] = str(option.id) != "werk" or look.underglow
 	if not is_instance_valid(preview_kart):
 		preview_kart = VEHICLE.new()
+		preview_kart.fitted_panels = true
 		preview_kart.set_preview_detail(true)
 		var driver: Dictionary = CATALOG.entry(CATALOG.DRIVERS, driver_id)
 		preview_kart.set_look(look)

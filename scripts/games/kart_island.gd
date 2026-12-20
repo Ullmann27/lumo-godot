@@ -783,6 +783,7 @@ func _build_world() -> void:
 					previous_catalog_indices.append(catalog_boxes.size())
 				_catalog_box(float(zone.distance), float(lateral))
 	player = VEHICLE.new()
+	player.fitted_panels = true
 	player.set_meta("roadside_speed_factor", 1.0)
 	var driver: Dictionary = CATALOG.entry(CATALOG.DRIVERS, selected_driver)
 	player.set_look(_ensure_workshop().look(selected_kart))
@@ -896,6 +897,7 @@ func _build_world() -> void:
 	PRODUCTION_PREFETCH.finish()
 	for i in range(rival_count):
 		var opponent: LumoRaceKart = VEHICLE.new()
+		opponent.fitted_panels = true
 		opponent.set_road_contact_drop(GROUND_CLEARANCE)
 		opponent.set_meta("roadside_speed_factor", 1.0)
 		opponent.set_meta("reference_rival", reference_rivals)
